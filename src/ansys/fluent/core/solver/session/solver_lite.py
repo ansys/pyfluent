@@ -56,7 +56,7 @@ class SolverLite(Solver):
         scheme_eval=None,
         start_transcript: bool = True,
         launcher_args: dict[str, Any] | None = None,
-    ):
+    ) -> None:
         """SolverLite session.
 
         Parameters
@@ -79,7 +79,7 @@ class SolverLite(Solver):
 
     # One can inherit methods from 'Solver' and re-define it here to make it unavailable in solver-Lite
 
-    def switch_to_full_solver(self):
+    def switch_to_full_solver(self) -> Solver:
         """A switch to move to the full-solver session from solver-lite."""
         solver_session = Solver(
             fluent_connection=self._fluent_connection, scheme_eval=self.scheme
