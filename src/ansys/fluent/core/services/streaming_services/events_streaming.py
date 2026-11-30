@@ -34,6 +34,11 @@ from ansys.fluent.core.diagnostics.exceptions import (
     InvalidArgument,
     PyFluentDeprecationWarning,
 )
+from ansys.fluent.core.services._service_protocols import (
+    ErrorStateProtocol,
+    EventsServiceProtocol,
+    SessionIdProtocol,
+)
 from ansys.fluent.core.services.streaming_services._events_info_store import (
     AboutToInitializeSolutionEventInfo,
     AboutToLoadCaseEventInfo,
@@ -62,7 +67,7 @@ from ansys.fluent.core.services.streaming_services._events_info_store import (
 )
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
 
-network_logger = logging.getLogger("pyfluent.networking")
+network_logger: logging.Logger = logging.getLogger("pyfluent.networking")
 
 # Backward-compatibility alias
 Event = SolverEvent
@@ -108,10 +113,10 @@ class EventsManager(Generic[TEvent]):
     def __init__(
         self,
         event_type: type[TEvent],
-        session_events_service,
-        fluent_error_state,
-        session,
-    ):
+        session_events_service: EventsServiceProtocol,
+        fluent_error_state: ErrorStateProtocol,
+        session: SessionIdProtocol,
+    ) -> None:
         """__init__ method of EventsManager class."""
         self._event_type = event_type
         self._impl = StreamingService(
@@ -259,10 +264,10 @@ class EventsManager(Generic[TEvent]):
         event_types: (
             SolverEvent | MeshingEvent | Sequence[SolverEvent] | Sequence[MeshingEvent]
         ),
-        callback: Callable,
-        *args,
-        **kwargs,
-    ):
+        callback: Callable[..., object],
+        *args: object,
+        **kwargs: object,
+    ) -> str | list[str]:
         """Register the callback.
 
         Parameters
@@ -275,9 +280,9 @@ class EventsManager(Generic[TEvent]):
             signature must be precisely <function>(session, event_info).
             Otherwise, the arguments for args and/or kwargs
             must precede the other arguments in the signature.
-        args : Any
+        args
             Arguments.
-        kwargs : Any
+        kwargs
             Keyword arguments.
 
         Returns
@@ -300,7 +305,7 @@ class EventsManager(Generic[TEvent]):
             )
         return cb_ids[0] if len(cb_ids) == 1 else cb_ids
 
-    def unregister_callback(self, callback_id: str):
+    def unregister_callback(self, callback_id: str) -> None:
         """Unregister the callback.
 
         Parameters
@@ -330,7 +335,7 @@ class EventsManager(Generic[TEvent]):
             self._service.resume_on_solution_event(registration_id=registration_id)
             self._active_sync_event_ids.remove(registration_id)
 
-    def start(self, *args, **kwargs) -> None:
+    def start(self, *args: object, **kwargs: object) -> None:
         """Start streaming."""
         self._impl.start(*args, **kwargs)
 

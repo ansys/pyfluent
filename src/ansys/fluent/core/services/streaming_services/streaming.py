@@ -27,16 +27,26 @@ from collections.abc import Callable
 import itertools
 import logging
 import threading
+from typing import Generic, TypeVar
 
-logger = logging.getLogger("pyfluent.networking")
+from ansys.fluent.core.services._service_protocols import StreamingBackendProtocol
+
+logger: logging.Logger = logging.getLogger("pyfluent.networking")
+
+_BackendT = TypeVar("_BackendT", bound=StreamingBackendProtocol)
 
 
-class StreamingService:
+class StreamingService(Generic[_BackendT]):
     """Encapsulates a Fluent streaming service."""
 
     _service_id = itertools.count()
 
-    def __init__(self, stream_begin_method, target, streaming_service):
+    def __init__(
+        self,
+        stream_begin_method: str,
+        target: Callable[..., object],
+        streaming_service: _BackendT,
+    ) -> None:
         """__init__ method of StreamingService class."""
         self._lock: threading.RLock = threading.RLock()
         self._streaming: bool = False
@@ -49,21 +59,23 @@ class StreamingService:
         self._service_callbacks: dict = {}
 
     @property
-    def is_streaming(self):
+    def is_streaming(self) -> bool:
         """Checks whether it is streaming."""
         with self._lock:
             return self._streaming
 
-    def register_callback(self, callback: Callable, *args, **kwargs) -> str:
+    def register_callback(
+        self, callback: Callable[..., object], *args: object, **kwargs: object
+    ) -> str:
         """Register the callback.
 
         Parameters
         ----------
         callback : Callable
             Callback to register.
-        args : Any
+        args
             Arguments.
-        kwargs : Any
+        kwargs
             Keyword arguments.
 
         Returns
@@ -76,7 +88,7 @@ class StreamingService:
             self._service_callbacks[callback_id] = [callback, args, kwargs]
             return callback_id
 
-    def unregister_callback(self, callback_id: str):
+    def unregister_callback(self, callback_id: str) -> None:
         """Unregister the callback.
 
         Parameters
@@ -88,7 +100,7 @@ class StreamingService:
             if callback_id in self._service_callbacks:
                 del self._service_callbacks[callback_id]
 
-    def start(self, *args, **kwargs) -> None:
+    def start(self, *args: object, **kwargs: object) -> None:
         """Start streaming."""
         with self._lock:
             if not self.is_streaming:

@@ -25,39 +25,50 @@
 
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING, TextIO
 
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.transcript_service import (  # noqa: F401
+        TranscriptService as TranscriptServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.transcript_service_v0 import (  # noqa: F401
+        TranscriptService as TranscriptServiceV0,
+    )
 
 
 class AppendToFile:
     """Class representing append to file action."""
 
-    def __init__(self, file_name: str):
+    def __init__(self, file_name: str) -> None:
         """__init__ method of AppendToFile class."""
-        self.f = open(file_name, "a")
+        self.f: TextIO = open(file_name, "a")
 
-    def __call__(self, transcript):
+    def __call__(self, transcript: str) -> None:
         self.f.write(transcript)
         self.f.flush()
 
-    def __del__(self):
+    def __del__(self) -> None:
         self.f.close()
 
 
-class Transcript(StreamingService):
+class Transcript(StreamingService["TranscriptServiceV0 | TranscriptServiceV1"]):
     """Encapsulates a Fluent Transcript streaming service."""
 
-    def __init__(self, transcript_service):
+    def __init__(
+        self, transcript_service: "TranscriptServiceV0 | TranscriptServiceV1"
+    ) -> None:
         """__init__ method of Transcript class."""
         super().__init__(
             stream_begin_method="BeginStreaming",
             target=type(self)._process_streaming,
             streaming_service=transcript_service,
         )
-        self.callback_ids = []
+        self.callback_ids: list[str] = []
         self._writing_transcript_to_interpreter = False
 
-    def start(
+    def start(  # pyright: ignore[reportIncompatibleMethodOverride]
         self, file_name: str | None = None, write_to_stdout: bool = False
     ) -> None:
         """Start streaming of Fluent transcript.

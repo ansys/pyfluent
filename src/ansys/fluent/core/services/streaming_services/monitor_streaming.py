@@ -24,10 +24,19 @@
 """Module for monitors management."""
 
 import threading
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.monitor_service import (  # noqa: F401
+        MonitorService as MonitorServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.monitor_service_v0 import (  # noqa: F401
+        MonitorService as MonitorServiceV0,
+    )
 
 
 def _pandas():
@@ -36,7 +45,7 @@ def _pandas():
     return pandas
 
 
-class MonitorsManager(StreamingService):
+class MonitorsManager(StreamingService["MonitorServiceV0 | MonitorServiceV1"]):
     """Manages monitors (Fluent residuals and report definitions monitors).
 
     Parameters
@@ -47,7 +56,9 @@ class MonitorsManager(StreamingService):
         Monitors streaming service.
     """
 
-    def __init__(self, session_id: str, service):
+    def __init__(
+        self, session_id: str, service: "MonitorServiceV0 | MonitorServiceV1"
+    ) -> None:
         """__init__ method of MonitorsManager class."""
         super().__init__(
             stream_begin_method="BeginStreaming",
@@ -92,7 +103,9 @@ class MonitorsManager(StreamingService):
         with self._lock:
             return self._monitors_info.get(monitor_set_name, {}).get(property)
 
-    def get_monitor_set_plot(self, monitor_set_name, *args, **kwargs) -> None | object:
+    def get_monitor_set_plot(
+        self, monitor_set_name: str, *args: object, **kwargs: object
+    ) -> None | object:
         """Get monitor set plot.
 
         Parameters
@@ -116,7 +129,7 @@ class MonitorsManager(StreamingService):
 
     def get_monitor_set_data(
         self,
-        monitor_set_name,
+        monitor_set_name: str,
         start_index: int = 0,
         end_index: int | None = None,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
@@ -152,7 +165,7 @@ class MonitorsManager(StreamingService):
                 )
             )
 
-    def refresh(self, session, event_info) -> None:
+    def refresh(self, session: object, event_info: object) -> None:
         """Refresh plots on-initialized and data-read events.
 
         This method is registered with the EventsManager and is called

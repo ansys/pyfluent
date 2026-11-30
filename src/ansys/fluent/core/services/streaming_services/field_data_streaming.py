@@ -24,12 +24,21 @@
 """Module for Field data streaming."""
 
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING
 
+from ansys.fluent.core.services._service_protocols import ChunkParserProtocol
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
 
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.field_data_service import (  # noqa: F401
+        FieldDataService as FieldDataServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.field_data_service_v0 import (  # noqa: F401
+        FieldDataService as FieldDataServiceV0,
+    )
 
-class FieldDataStreaming(StreamingService):
+
+class FieldDataStreaming(StreamingService["FieldDataServiceV0 | FieldDataServiceV1"]):
     """Class wrapping the Field gRPC streaming service of Fluent.
 
     Parameters
@@ -40,7 +49,11 @@ class FieldDataStreaming(StreamingService):
         FieldData streaming service.
     """
 
-    def __init__(self, service, chunk_parser):
+    def __init__(
+        self,
+        service: "FieldDataServiceV0 | FieldDataServiceV1",
+        chunk_parser: Callable[["FieldDataStreaming"], ChunkParserProtocol],
+    ) -> None:
         """Initialize FieldDataStreaming."""
         super().__init__(
             stream_begin_method="BeginFieldsStreaming",
@@ -61,6 +74,6 @@ class FieldDataStreaming(StreamingService):
             )
         )
 
-    def callbacks(self) -> list[Any]:
+    def callbacks(self) -> list[list[object]]:
         """Get list of callbacks along with arguments and keyword arguments."""
         return list(self._service_callbacks.values())
