@@ -91,6 +91,7 @@ from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
 )
 from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
+from ansys.fluent.core.services.batch_ops import BatchOps
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 from ansys.fluent.core.utils.get_completer_info import (
@@ -975,7 +976,19 @@ class Base:
         attr = self.get_attr(_InlineConstants.is_active)
         return False if attr is False else True
 
-    def _check_active(self) -> None:
+    def _is_batching(self) -> bool:
+        batch = BatchOps.instance()
+        return (
+            batch is not None
+            and batch.batching
+            and batch._settings_service is self.flproxy
+        )
+
+    def _check_active(self, *, for_mutation: bool = False) -> None:
+        # Queued writes see the effects of earlier queued operations only at execution.
+        # Reads and operations on other sessions must still check the live state.
+        if for_mutation and self._is_batching():
+            return
         obj = self
         path = []
         while obj is not None:
@@ -1456,7 +1469,7 @@ class SettingsBase(Base, Generic[StateT]):
 
     def set_state(self, state: StateT | None = None, **kwargs: StateType) -> None:
         """Set the state of the object."""
-        self._check_active()
+        self._check_active(for_mutation=True)
         with self._while_setting_state():
             if isinstance(state, (tuple, ansys.units.Quantity)) and hasattr(
                 self, "value"
@@ -2082,7 +2095,7 @@ class NamedObject(
                 self._create_child_object(name)
 
     def __delitem__(self, name: str) -> None:
-        self._check_active()
+        self._check_active(for_mutation=True)
         with self._while_deleting():
             self.flproxy.delete(self.path, name)
         if name in self._objects:
@@ -2283,7 +2296,7 @@ def _rename(obj: NamedObject | _Alias, new: str, old: str):
     old : str
         Current name.
     """
-    obj._check_active()
+    obj._check_active(for_mutation=True)
     with obj._while_renaming():
         obj.flproxy.rename(obj.path, new, old)
     if old in obj._objects:
@@ -2459,7 +2472,7 @@ class ListObject(SettingsBase[ListStateType], Generic[ChildTypeT]):
 
     def _sync_list_size(self, size: int) -> None:
         # Keep list-object cardinality in sync before the final bulk set.
-        self._check_active()
+        self._check_active(for_mutation=True)
         if self.get_size() != size:
             with self._while_resizing():
                 self.flproxy.resize_list_object(self.path, size)
@@ -2655,7 +2668,7 @@ class BaseCommand(Action):
 
     def execute_command(self, *args: StateType, **kwds: StateType) -> StateType:
         """Execute command."""
-        self._check_active()
+        self._check_active(for_mutation=True)
         kwds = _get_new_keywords(self, *args, **kwds)
         # Normalize any settings-expression arguments to their rendered string
         # form *before* the file hooks run. ``before_execute`` / ``after_execute``
@@ -2734,10 +2747,12 @@ class Command(BaseCommand):
 
     def __call__(self, **kwds: Any) -> StateType | None:
         """Call a command with the specified keyword arguments."""
-        if not self.is_active():
-            raise InactiveObjectError(self.python_path)
-        if self.is_read_only():
-            raise ReadOnlyActionError(self.python_path)
+        # Earlier queued commands may activate this command or make it writable.
+        if not self._is_batching():
+            if not self.is_active():
+                raise InactiveObjectError(self.python_path)
+            if self.is_read_only():
+                raise ReadOnlyActionError(self.python_path)
         try:
             return self.execute_command(**kwds)
         except KeyboardInterrupt:
@@ -2765,10 +2780,12 @@ class CommandWithPositionalArgs(BaseCommand):
 
     def __call__(self, *args: Any, **kwds: Any) -> StateType | None:
         """Call a command with the specified positional and keyword arguments."""
-        if not self.is_active():
-            raise InactiveObjectError(self.python_path)
-        if self.is_read_only():
-            raise ReadOnlyActionError(self.python_path)
+        # Earlier queued commands may activate this command or make it writable.
+        if not self._is_batching():
+            if not self.is_active():
+                raise InactiveObjectError(self.python_path)
+            if self.is_read_only():
+                raise ReadOnlyActionError(self.python_path)
         try:
             return self.execute_command(*args, **kwds)
         except KeyboardInterrupt:
@@ -2925,7 +2942,7 @@ class CreatableNamedObjectMixin(collections.abc.MutableMapping[str, ChildTypeT])
                     self,
                 )
             else:
-                self._check_active()
+                self._check_active(for_mutation=True)
                 with self._while_creating():
                     self.flproxy.create(self.path, name)
                 child = self._create_child_object(name)
@@ -2953,7 +2970,7 @@ class CreatableNamedObjectMixinOld(CreatableNamedObjectMixin[ChildTypeT]):
         Object
             Object that has been created.
         """
-        self._check_active()
+        self._check_active(for_mutation=True)
         with self._while_creating():
             self.flproxy.create(self.path, name)
         return self._create_child_object(name)

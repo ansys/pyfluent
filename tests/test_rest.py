@@ -359,6 +359,21 @@ class TestFluentRestClientReads:
         assert "attrs=min%2Cmax" in endpoint
         assert "recursive=true" in endpoint
 
+    def test_get_attrs_encodes_question_mark_in_setting_path(self):
+        import urllib.parse
+
+        strategy = FakeStrategy(default={"active?": False})
+        result = FluentRestClient(strategy).get_attrs(
+            "setup/models/discrete-phase/general-settings/unsteady-tracking/enabled?",
+            ["active?"],
+        )
+        method, endpoint, _ = strategy.calls[0]
+        url = urllib.parse.urlsplit(endpoint)
+        assert method == "GET"
+        assert url.path.endswith("/unsteady-tracking/enabled%3F")
+        assert urllib.parse.parse_qs(url.query) == {"attrs": ["active?"]}
+        assert result == {"active?": False}
+
     def test_get_object_names_from_list(self):
         strategy = FakeStrategy(default=["a", "b"])
         assert FluentRestClient(strategy).get_object_names(
