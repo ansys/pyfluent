@@ -68,11 +68,11 @@ class DatamodelEvents(StreamingService["ObjectModelServiceV0 | ObjectModelServic
             target=DatamodelEvents._process_streaming,
             streaming_service=grpc_service,
         )
-        self._cbs: dict[str, Callable] = {}
+        self._cbs: dict[str, Callable[..., object]] = {}
         setattr(grpc_service, "event_streaming", self)
         self._lock = threading.RLock()
 
-    def register_callback(self, tag: str, cb: Callable) -> None:
+    def register_callback(self, tag: str, cb: Callable[..., object]) -> None:
         """Register a callback for a subscription tag."""
         with self._lock:
             self._cbs[tag] = cb

@@ -56,7 +56,9 @@ class MonitorsManager(StreamingService["MonitorServiceV0 | MonitorServiceV1"]):
         Monitors streaming service.
     """
 
-    def __init__(self, session_id: str, service):
+    def __init__(
+        self, session_id: str, service: "MonitorServiceV0 | MonitorServiceV1"
+    ) -> None:
         """__init__ method of MonitorsManager class."""
         super().__init__(
             stream_begin_method="BeginStreaming",
@@ -101,7 +103,9 @@ class MonitorsManager(StreamingService["MonitorServiceV0 | MonitorServiceV1"]):
         with self._lock:
             return self._monitors_info.get(monitor_set_name, {}).get(property)
 
-    def get_monitor_set_plot(self, monitor_set_name, *args, **kwargs) -> None | object:
+    def get_monitor_set_plot(
+        self, monitor_set_name: str, *args: object, **kwargs: object
+    ) -> None | object:
         """Get monitor set plot.
 
         Parameters
@@ -125,7 +129,7 @@ class MonitorsManager(StreamingService["MonitorServiceV0 | MonitorServiceV1"]):
 
     def get_monitor_set_data(
         self,
-        monitor_set_name,
+        monitor_set_name: str,
         start_index: int = 0,
         end_index: int | None = None,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
@@ -161,7 +165,7 @@ class MonitorsManager(StreamingService["MonitorServiceV0 | MonitorServiceV1"]):
                 )
             )
 
-    def refresh(self, session, event_info) -> None:
+    def refresh(self, session: object, event_info: object) -> None:
         """Refresh plots on-initialized and data-read events.
 
         This method is registered with the EventsManager and is called

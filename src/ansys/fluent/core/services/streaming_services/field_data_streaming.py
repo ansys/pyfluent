@@ -23,8 +23,10 @@
 
 """Module for Field data streaming."""
 
-from typing import TYPE_CHECKING, Any
+from collections.abc import Callable
+from typing import TYPE_CHECKING
 
+from ansys.fluent.core.services._service_protocols import ChunkParserProtocol
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
 
 if TYPE_CHECKING:
@@ -47,7 +49,11 @@ class FieldDataStreaming(StreamingService["FieldDataServiceV0 | FieldDataService
         FieldData streaming service.
     """
 
-    def __init__(self, service, chunk_parser):
+    def __init__(
+        self,
+        service: "FieldDataServiceV0 | FieldDataServiceV1",
+        chunk_parser: Callable[["FieldDataStreaming"], ChunkParserProtocol],
+    ) -> None:
         """Initialize FieldDataStreaming."""
         super().__init__(
             stream_begin_method="BeginFieldsStreaming",
@@ -68,6 +74,6 @@ class FieldDataStreaming(StreamingService["FieldDataServiceV0 | FieldDataService
             )
         )
 
-    def callbacks(self) -> list[Any]:
+    def callbacks(self) -> list[list[object]]:
         """Get list of callbacks along with arguments and keyword arguments."""
         return list(self._service_callbacks.values())
