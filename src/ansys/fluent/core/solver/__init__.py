@@ -21,30 +21,33 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Solver settings and context-management APIs for PyFluent.
+"""Solver settings and session classes.
 
-This package exposes generated solver settings objects and the :func:`using`
-context manager. Solver session classes are defined in modules under
-:mod:`ansys.fluent.core.solver.session`: ``Solver`` directly inherits from
-:class:`~ansys.fluent.core.execution.session.session.BaseSession`, and the
-``SolverAero``, ``SolverIcing``, ``SolverLite``, and ``PrePost`` variants
-inherit from ``Solver``. The session classes are re-exported through
-:mod:`ansys.fluent.core.execution.session` and the top-level
-``ansys.fluent.core`` API.
+Use the hierarchical Python settings API to configure and run the Fluent
+solver. Start at the :ref:`settings root <ref_root>` to navigate the full
+hierarchy.
+
+Solver sessions are created and managed through session objects
+( See :ref:`session <ref_ansys_fluent_core_solver_session>` ).
+
+Import commonly used settings classes such as ``Viscous`` and
+``VelocityInlet`` directly from this package, rather than navigating
+the hierarchy to find them.
+
 """
 
 from importlib import import_module
 import logging
 
-from ansys.fluent.core import using  # noqa: F401
+from ansys.fluent.core.execution import using
 
 logger = logging.getLogger("pyfluent.general")
 
 try:
+    from ansys.fluent.core.generated.solver.settings_builtin import *  # noqa: F401, F403
     from ansys.fluent.core.generated.solver.settings_builtin import (
         __all__ as _settings_all,
     )
-    from ansys.fluent.core.generated.solver.settings_builtin import *  # noqa: F401, F403
 except (ImportError, AttributeError, SyntaxError, ValueError) as ex:
     _settings_all = []
     logger.debug(ex)

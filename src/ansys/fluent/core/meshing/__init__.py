@@ -27,11 +27,15 @@ This package exposes the :class:`Meshing` and :class:`PureMeshing` session
 classes, along with helpers for creating and loading Fluent meshing workflows.
 Both session classes inherit from the internal :class:`~ansys.fluent.core.meshing.session.base_meshing.BaseMeshing` class, which
 extends :class:`~ansys.fluent.core.execution.session.session.BaseSession`.
+
+Meshing workflows use the underlying meshing workflow object. See the
+:ref:`meshing workflow API <ref_meshing_datamodel_meshing_workflow>` for details.
 """
 
 import warnings
 
 from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
+from ansys.fluent.core.execution import using
 from ansys.fluent.core.meshing.session import Meshing, PureMeshing
 from ansys.fluent.core.meshing.session.meshing import BaseMeshing
 from ansys.fluent.core.utils.fluent_version import FluentVersion
@@ -393,6 +397,7 @@ class LoadMeshingWorkflow:
 
 
 __all__ = [
+    "using",
     "Meshing",
     "PureMeshing",
     "WatertightMeshing",

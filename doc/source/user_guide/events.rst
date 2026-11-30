@@ -14,6 +14,9 @@ of graphics.
 
 Supported events are enumerated by the PyFluent :obj:`~ansys.fluent.core.services.streaming_services.events_streaming.SolverEvent` and :obj:`~ansys.fluent.core.services.streaming_services.events_streaming.MeshingEvent` classes.
 
+For interrupting and resuming calculations, including callback holds and
+self-unregistration, see :ref:`ref_run_control`.
+
 The following code triggers a callback at the end of every iteration.
 
 .. code-block:: python
@@ -40,8 +43,7 @@ case file is read into the solver.
 
 .. code-block:: python
 
-  >>> import ansys.fluent.core as pyfluent
-  >>> from ansys.fluent.core import SolverEvent, examples
+  >>> from ansys.fluent.core import Solver, SolverEvent, examples
   >>> case_file_name = examples.download_file(
   >>>     "mixing_elbow.cas.h5", "pyfluent/mixing_elbow"
   >>> )
@@ -50,7 +52,7 @@ case file is read into the solver.
 
   >>> on_case_loaded.loaded = False
 
-  >>> solver_session = pyfluent.Solver.from_install()
+  >>> solver_session = Solver.from_install()
   >>> solver_session.events.register_callback(SolverEvent.CASE_LOADED, on_case_loaded)
 
   >>> on_case_loaded.loaded
@@ -75,8 +77,7 @@ All three callbacks run, in order, whenever a case file is loaded.
 
 .. code-block:: python
 
-  >>> import ansys.fluent.core as pyfluent
-  >>> from ansys.fluent.core import SolverEvent, examples
+  >>> from ansys.fluent.core import Solver, SolverEvent, examples
   >>> case_file_name = examples.download_file(
   >>>     "mixing_elbow.cas.h5", "pyfluent/mixing_elbow"
   >>> )
@@ -95,7 +96,7 @@ All three callbacks run, in order, whenever a case file is loaded.
 
   >>> on_case_loaded_with_args.state = None
 
-  >>> solver_session = pyfluent.Solver.from_install()
+  >>> solver_session = Solver.from_install()
 
   >>> solver_session.events.register_callback(SolverEvent.CASE_LOADED, on_case_loaded)
   >>> solver_session.events.register_callback(SolverEvent.CASE_LOADED, on_case_loaded_with_args_optional_first, 12, y=42)
@@ -183,12 +184,12 @@ and UI refresh work should be scheduled onto the active event loop thread.
   >>> graphics = Graphics(session=solver_session)
   >>>
   >>> contour1 = graphics.Contours["contour-1"]
-  >>> contour1.field = "temperature"
-  >>> contour1.surfaces_list = ["symmetry"]
+  >>> contour1.field.set_state("temperature")
+  >>> contour1.surfaces_list.set_state(["symmetry"])
   >>>
   >>> contour2 = graphics.Contours["contour-2"]
-  >>> contour2.field = "velocity-magnitude"
-  >>> contour2.surfaces_list = ["symmetry"]
+  >>> contour2.field.set_state("velocity-magnitude")
+  >>> contour2.surfaces_list.set_state(["symmetry"])
   >>> 
   >>> @execute_in_event_loop_threadsafe
   >>> def auto_refersh_call_back_iteration(session, event_info: IterationEndedEventInfo):
