@@ -30,6 +30,7 @@ can be implemented with other service providers through the service factory.
 """
 
 from functools import cached_property
+from typing import TYPE_CHECKING, cast
 
 from ansys.fluent.core.fields.field_data.transport import (
     FieldData,
@@ -41,6 +42,7 @@ from ansys.fluent.core.fields.solution_variables import (
     SolutionVariableData,
     SolutionVariableInfo,
 )
+from ansys.fluent.core.services._service_protocols import ErrorStateProtocol
 from ansys.fluent.core.services.application_runtime import (
     ApplicationRuntime,
     ApplicationRuntimeOld,
@@ -73,6 +75,12 @@ from ansys.fluent.core.services.text_interface import TextInterface
 from ansys.fluent.core.services.transcript import Transcript
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services import GRPCServiceFactory
+    from ansys.fluent.core._grpc_services.batch_ops_service_v0 import (
+        BatchOpsService as BatchOpsServiceV0,
+    )
+
 
 class ServiceFactory:
     """Abstract base factory providing version-appropriate high-level service wrappers.
@@ -89,7 +97,7 @@ class ServiceFactory:
         Source of the underlying raw gRPC service objects.
     """
 
-    def __init__(self, service_factory):
+    def __init__(self, service_factory: "GRPCServiceFactory") -> None:
         """Initialize ServiceFactory."""
         self._service_factory = service_factory
 
@@ -118,12 +126,12 @@ class ServiceFactory:
         return Transcript(self._service_factory.transcript)
 
     @property
-    def transcript_streaming(self):
+    def transcript_streaming(self) -> TranscriptStreaming:
         """Transcript streaming service."""
         return TranscriptStreaming(self._service_factory.transcript)
 
     @cached_property
-    def batch_ops(self):
+    def batch_ops(self) -> "BatchOpsServiceV0":
         """Batch operations service."""
         return self._service_factory.batch_ops
 
@@ -164,7 +172,7 @@ class ServiceFactory:
         )
 
     @property
-    def field_data_streaming(self):
+    def field_data_streaming(self) -> FieldDataStreaming:
         """Field data streaming service."""
         return FieldDataStreaming(
             self._service_factory.field_data,
@@ -176,7 +184,7 @@ class ServiceFactory:
         return EventsManager[event_type](
             event_type,
             self.events,
-            self._service_factory._error_state,
+            cast(ErrorStateProtocol, self._service_factory._error_state),
             session_ref,
         )
 
@@ -192,27 +200,34 @@ class ServiceFactory:
     # ------------------------------------------------------------------
 
     @cached_property
-    def application_runtime(self):
+    def application_runtime(
+        self,
+    ) -> (
+        ApplicationRuntime
+        | ApplicationRuntimeV261
+        | ApplicationRuntimeV252
+        | ApplicationRuntimeOld
+    ):
         """Application runtime, version and session lifecycle service."""
         raise NotImplementedError
 
     @cached_property
-    def settings(self):
+    def settings(self) -> Settings | SettingsV261 | SettingsV251:
         """Solver settings service."""
         raise NotImplementedError
 
     @cached_property
-    def field_data(self):
+    def field_data(self) -> FieldData | FieldDataV261 | FieldDataV251:
         """Field data service."""
         raise NotImplementedError
 
     @cached_property
-    def events(self):
+    def events(self) -> Events | EventsV261 | EventsV251:
         """Events service."""
         raise NotImplementedError
 
     @cached_property
-    def object_model(self):
+    def object_model(self) -> ObjectModel | ObjectModelV261:
         """Object model service."""
         raise NotImplementedError
 
@@ -264,7 +279,9 @@ class ServiceFactoryV261(ServiceFactory):
         from ``ApplicationRuntimeV252``.
     """
 
-    def __init__(self, service_factory, product_version):
+    def __init__(
+        self, service_factory: "GRPCServiceFactory", product_version: FluentVersion
+    ) -> None:
         """Initialize ServiceFactoryV261."""
         super().__init__(service_factory)
         self._product_version = product_version
@@ -362,7 +379,7 @@ class ServiceFactoryLegacy(ServiceFactory):
 
 
 def create_service_factory(
-    service_factory, product_version: FluentVersion = None
+    service_factory: "GRPCServiceFactory", product_version: FluentVersion | None = None
 ) -> ServiceFactory:
     """Return the correct :class:`ServiceFactory` subclass for *service_factory*.
 

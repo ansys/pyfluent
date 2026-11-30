@@ -24,14 +24,28 @@
 """Interceptor classes to use with gRPC services."""
 
 import builtins
+from collections.abc import Callable
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, TypeAlias, TypeVar, cast
 
 from google.protobuf.json_format import MessageToDict
 from google.protobuf.message import DecodeError, Message
 import grpc
 
+from ansys.fluent.core.services._service_protocols import ErrorStateProtocol
 from ansys.fluent.core.services.batch_ops import BatchOps
+
+if TYPE_CHECKING:
+    # The Future that ``grpc`` hands to interceptors is also a ``grpc.Call``.
+    _Continuation: TypeAlias = Callable[
+        [grpc.ClientCallDetails, "_TRequest"], "grpc._CallFuture[_TResponse]"
+    ]
+    _FutureBase: TypeAlias = grpc.Future[Message]
+else:
+    _FutureBase = grpc.Future
+
+_TRequest = TypeVar("_TRequest")
+_TResponse = TypeVar("_TResponse")
 
 network_logger: logging.Logger = logging.getLogger("pyfluent.networking")
 
@@ -65,29 +79,29 @@ class TracingInterceptor(grpc.UnaryUnaryClientInterceptor):
 
     def _intercept_call(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         from ansys.fluent.core.module_config import config
 
         network_logger.debug(
-            f"GRPC_TRACE: RPC = {client_call_details.method}, request = {_truncate_grpc_str(request)}"
+            f"GRPC_TRACE: RPC = {client_call_details.method}, request = {_truncate_grpc_str(cast(Message, request))}"
         )
         response = continuation(client_call_details, request)
         if not response.exception():
             # call _truncate_grpc_str early to get the size warning even when hiding secrets
-            response_str = _truncate_grpc_str(response.result())
+            response_str = _truncate_grpc_str(cast(Message, response.result()))
             if not config.hide_log_secrets:
                 network_logger.debug(f"GRPC_TRACE: response = {response_str}")
         return response
 
     def intercept_unary_unary(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         """Intercept unary-unary call for tracing."""
         return self._intercept_call(continuation, client_call_details, request)
 
@@ -96,18 +110,21 @@ class ErrorStateInterceptor(grpc.UnaryUnaryClientInterceptor):
     """Interceptor class to check Fluent server error state before gRPC calls are
     made."""
 
-    def __init__(self, fluent_error_state) -> None:
+    def __init__(self, fluent_error_state: ErrorStateProtocol | None) -> None:
         """__init__ method of ErrorStateInterceptor class."""
         super().__init__()
         self._fluent_error_state = fluent_error_state
 
     def _intercept_call(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
-        if self._fluent_error_state.name == "fatal":
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
+        if (
+            self._fluent_error_state is not None
+            and self._fluent_error_state.name == "fatal"
+        ):
             details = self._fluent_error_state.details
             raise RuntimeError(
                 f"Fatal error identified on the Fluent server: {details}."
@@ -116,10 +133,10 @@ class ErrorStateInterceptor(grpc.UnaryUnaryClientInterceptor):
 
     def intercept_unary_unary(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         """Intercept unary-unary call for error state checking."""
         return self._intercept_call(continuation, client_call_details, request)
 
@@ -130,10 +147,10 @@ class GrpcErrorInterceptor(grpc.UnaryUnaryClientInterceptor):
 
     def _intercept_call(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         response = continuation(client_call_details, request)
         if response.exception() is not None and response.code() != grpc.StatusCode.OK:
             new_ex_cls = RuntimeError
@@ -159,7 +176,9 @@ class GrpcErrorInterceptor(grpc.UnaryUnaryClientInterceptor):
                 pass
             ex = response.exception()
             new_ex = new_ex_cls(
-                ex.details() if isinstance(ex, grpc.RpcError) else str(ex)
+                cast("grpc.Call", cast(object, ex)).details()
+                if isinstance(ex, grpc.RpcError)
+                else str(ex)
             )
             new_ex.__context__ = ex
             raise new_ex from None
@@ -167,22 +186,22 @@ class GrpcErrorInterceptor(grpc.UnaryUnaryClientInterceptor):
 
     def intercept_unary_unary(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         """Intercept unary-unary call for error state checking."""
         return self._intercept_call(continuation, client_call_details, request)
 
 
-class BatchedFuture(grpc.Future):
+class BatchedFuture(_FutureBase):
     """Class implementing gRPC.Future interface.
 
     An instance of BatchedFuture is returned if the gRPC method is queued to be executed
     in batch later.
     """
 
-    def __init__(self, result_cls) -> None:
+    def __init__(self, result_cls: type[Message]) -> None:
         """__init__ method of BatchedFuture class."""
         self._result_cls = result_cls
 
@@ -202,19 +221,19 @@ class BatchedFuture(grpc.Future):
         """Describes whether the computation has taken place."""
         return True
 
-    def result(self, timeout=None) -> Any:
+    def result(self, timeout: float | None = None) -> Message:
         """Returns the result of the computation or raises its exception."""
         return self._result_cls()
 
-    def exception(self, timeout=None) -> None:
+    def exception(self, timeout: float | None = None) -> None:
         """Return the exception raised by the computation."""
         return None
 
-    def traceback(self, timeout=None) -> None:
+    def traceback(self, timeout: float | None = None) -> None:
         """Access the traceback of the exception raised by the computation."""
         return None
 
-    def add_done_callback(self, fn) -> None:
+    def add_done_callback(self, fn: Callable[[_FutureBase], None]) -> None:
         """Adds a function to be called at completion of the computation."""
         pass
 
@@ -228,26 +247,29 @@ class BatchInterceptor(grpc.UnaryUnaryClientInterceptor):
 
     def _intercept_call(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         batchOps = BatchOps.instance()
         if batchOps and batchOps.batching:
             qual_method = client_call_details.method
             package_and_service, method = qual_method.lstrip("/").split("/")
             package, service = package_and_service.rsplit(".", 1)
-            op = batchOps.add_op(package, service, method, request)
-            if op.queued:
-                return BatchedFuture(op.response_cls)
+            op = batchOps.add_op(package, service, method, cast(Message, request))
+            if op.queued and op.response_cls is not None:
+                return cast(
+                    "grpc._CallFuture[_TResponse]",
+                    cast(object, BatchedFuture(op.response_cls)),
+                )
 
         return continuation(client_call_details, request)
 
     def intercept_unary_unary(
         self,
-        continuation: Any,
+        continuation: "_Continuation[_TRequest, _TResponse]",
         client_call_details: grpc.ClientCallDetails,
-        request: Any,
-    ) -> Any:
+        request: _TRequest,
+    ) -> "grpc._CallFuture[_TResponse]":
         """Intercept unary-unary call for batch operation."""
         return self._intercept_call(continuation, client_call_details, request)
