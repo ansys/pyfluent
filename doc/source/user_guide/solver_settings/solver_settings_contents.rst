@@ -386,6 +386,18 @@ Objects and commands can be active or inactive based on the application state.
 The ``is_active()`` method returns ``True`` if an object or command
 is currently active.
 
+You can access and keep references to settings objects even when they or their
+parents are inactive. For concrete paths, state reads and writes and command or
+query execution raise ``InactiveObjectError`` if the object or an ancestor is
+inactive. When static allowed values are available, ``allowed_values()``,
+``get_attr("allowed-values")`` and non-recursive
+``get_attrs(["allowed-values"])`` return them with a warning. These values are
+for reference and can differ from the values allowed by Fluent's current state.
+Other metadata queries, or allowed-values queries without static data, raise
+``InactiveObjectError``. The ``is_active()`` method reports the object's own
+activity, which can differ from its ancestors' activity. Named objects must
+still exist when they are accessed by name.
+
 The ``get_active_child_names()`` method returns a list of
 active children::
 

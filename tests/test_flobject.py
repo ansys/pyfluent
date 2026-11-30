@@ -33,9 +33,13 @@ import pytest
 from test_utils import MockTracingInterceptor, count_key_recursive
 
 from ansys.fluent.core import ExposureLevel
-from ansys.fluent.core.diagnostics.exceptions import PyFluentDeprecationWarning
+from ansys.fluent.core.diagnostics.exceptions import (
+    PyFluentDeprecationWarning,
+    PyFluentUserWarning,
+)
 from ansys.fluent.core.examples import download_file
 from ansys.fluent.core.services.interceptors import TracingInterceptor
+from ansys.fluent.core.services.settings import BaseSettings
 from ansys.fluent.core.solver import flobject
 from ansys.fluent.core.solver.flobject import (
     InactiveObjectError,
@@ -642,6 +646,243 @@ def test_attrs():
     assert not r.g_1.s_4.get_attr("active?")
     with pytest.raises(InactiveObjectError):
         r.g_1.s_4.get_attr("allowed-values")
+
+
+@pytest.mark.parametrize("version", ["251", "271", "272"])
+def test_inactive_group_traversal_and_operations(version, monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = mocker.Mock(spec=BaseSettings)
+    proxy.get_static_info.return_value = {
+        "type": "group",
+        "children": {
+            "outer": {
+                "type": "group",
+                "children": {
+                    "inner": {
+                        "type": "group",
+                        "children": {
+                            "value": {"type": "integer", "has_allowed_values": True},
+                            "option": {
+                                "type": "string",
+                                "has_allowed_values": True,
+                                "allowed_values": ["static-a", "static-b"],
+                            },
+                            "beta": {
+                                "type": "integer",
+                                "api_exposure_level": "beta",
+                            },
+                        },
+                    }
+                },
+                "child_aliases": {"old-value": "inner/value"},
+                "commands": {
+                    "run": {
+                        "type": "command",
+                        "arguments": {"input": {"type": "integer"}},
+                    }
+                },
+                "queries": {"inspect": {"type": "query"}},
+            }
+        },
+    }
+    active = False
+
+    def get_attrs(path, attrs, recursive=False):
+        return {
+            attr: (
+                active or path != "outer"
+                if attr == "active?"
+                else ["server-value"] if attr == "allowed-values" else False
+            )
+            for attr in attrs
+        }
+
+    proxy.get_attrs.side_effect = get_attrs
+    proxy.get_var.return_value = 42
+    proxy.is_interactive_mode.return_value = False
+    root = flobject.get_root(proxy, version=version)
+    proxy.reset_mock()
+
+    outer = root.outer
+    value = outer.inner.value
+    option = outer.inner.option
+    alias = outer.old_value
+    command = outer.run
+    argument = command.input
+    query = outer.inspect
+    with pytest.raises(AttributeError):
+        _ = outer.inner.beta
+    assert proxy.mock_calls == []
+    assert alias.path == value.path
+    assert argument.path == "outer/run/input"
+
+    with pytest.raises(AttributeError):
+        _ = outer.missing
+    assert not outer.is_active()
+    assert value.is_active()
+    with pytest.raises(InactiveObjectError):
+        value.get_attr("read-only?")
+    with pytest.raises(InactiveObjectError):
+        value.allowed_values()
+    with pytest.raises(InactiveObjectError):
+        value.get_attrs(["allowed-values"])
+    proxy.get_attrs.reset_mock()
+    for read in (
+        option.allowed_values,
+        lambda: option.get_attr("allowed-values"),
+        lambda: option.get_attrs(["allowed-values"])["allowed-values"],
+    ):
+        with pytest.warns(PyFluentUserWarning, match="static.*reference"):
+            assert read() == ["static-a", "static-b"]
+    assert all(call.args[1] == ["active?"] for call in proxy.get_attrs.call_args_list)
+    with pytest.warns(PyFluentUserWarning):
+        returned = option.allowed_values()
+    returned.append("mutated")
+    with pytest.warns(PyFluentUserWarning):
+        assert option.allowed_values() == ["static-a", "static-b"]
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", PyFluentUserWarning)
+        with pytest.raises(PyFluentUserWarning):
+            option.allowed_values()
+    with pytest.raises(InactiveObjectError):
+        option.get_attrs(["active?", "allowed-values"])
+    with pytest.raises(InactiveObjectError):
+        option.get_attrs(["allowed-values"], recursive=True)
+    with pytest.raises(InactiveObjectError):
+        option.default_value()
+    with pytest.raises(InactiveObjectError):
+        value.get_state()
+    with pytest.raises(InactiveObjectError):
+        value.set_state(42)
+    with pytest.warns(PyFluentDeprecationWarning), pytest.raises(InactiveObjectError):
+        outer.inner.value = 42
+    with pytest.raises(InactiveObjectError):
+        alias.set_state(42)
+    with pytest.raises(InactiveObjectError):
+        command()
+    with pytest.raises(InactiveObjectError):
+        command.execute_command()
+    with pytest.raises(InactiveObjectError):
+        query()
+    proxy.execute_cmd.assert_not_called()
+    proxy.execute_query.assert_not_called()
+    proxy.get_var.assert_not_called()
+    proxy.set_var.assert_not_called()
+
+    active = True
+    assert outer.is_active()
+    assert value.allowed_values() == ["server-value"]
+    with warnings.catch_warnings(record=True) as captured:
+        warnings.simplefilter("always", PyFluentUserWarning)
+        assert option.allowed_values() == ["server-value"]
+    assert not captured
+    assert value.get_state() == 42
+    value.set_state(42)
+    command()
+    query()
+    proxy.execute_cmd.assert_called_once()
+    proxy.execute_query.assert_called_once()
+
+    def get_attrs_after_deactivation(path, attrs, recursive=False):
+        if attrs == ["allowed-values"]:
+            return {"attrs": {"active?": False}}
+        return get_attrs(path, attrs, recursive)
+
+    proxy.get_attrs.side_effect = get_attrs_after_deactivation
+    with pytest.warns(PyFluentUserWarning, match="static.*reference"):
+        assert option.allowed_values() == ["static-a", "static-b"]
+    with pytest.raises(InactiveObjectError):
+        value.allowed_values()
+
+
+def test_inactive_named_object_descendant(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = Proxy()
+    root = flobject.get_root(proxy, version="271")
+    root.n_1["existing"] = {}
+    get_attrs = mocker.spy(proxy, "get_attrs")
+    get_names = mocker.spy(proxy, "get_object_names")
+
+    item = root.n_1["existing"]
+    get_names.assert_called_once()
+    get_attrs.reset_mock()
+    monkeypatch.setattr(
+        proxy.r.objs["n-1"]._objs["existing"], "attrs", {"active?": lambda _: False}
+    )
+    child = item.rl_1
+    get_attrs.assert_not_called()
+    assert child.path == "n-1/existing/rl-1"
+    with pytest.raises(KeyError):
+        _ = root.n_1["missing"]
+
+
+def test_inactive_ancestor_checked_before_descendant(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = Proxy()
+    root = flobject.get_root(proxy, version="271")
+    value = root.g_1.r_1
+    monkeypatch.setattr(proxy.r.objs["g-1"], "attrs", {"active?": lambda _: False})
+    original_get_attrs = proxy.get_attrs
+
+    def get_attrs(path, attrs, recursive=False):
+        if path == "g-1/r-1":
+            raise RuntimeError("descendant is inaccessible")
+        return original_get_attrs(path, attrs, recursive)
+
+    get_attrs_mock = mocker.patch.object(proxy, "get_attrs", side_effect=get_attrs)
+    with pytest.raises(InactiveObjectError, match="g_1"):
+        value.set_state(42)
+    assert [call.args[0] for call in get_attrs_mock.call_args_list] == ["", "g-1"]
+
+
+def test_inactive_containers_do_not_modify_state(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = Proxy()
+    root = flobject.get_root(proxy, version="271")
+    root.n_1["existing"] = {}
+    create = mocker.spy(proxy, "create")
+    delete = mocker.spy(proxy, "delete")
+    resize = mocker.spy(proxy, "resize_list_object")
+    monkeypatch.setattr(proxy.r.objs["n-1"], "attrs", {"active?": lambda _: False})
+    monkeypatch.setattr(proxy.r.objs["l-1"], "attrs", {"active?": lambda _: False})
+
+    with pytest.raises(InactiveObjectError):
+        root.n_1["new"] = {}
+    with pytest.raises(InactiveObjectError):
+        del root.n_1["existing"]
+    with pytest.raises(InactiveObjectError):
+        root.l_1.set_state(ansys.units.Quantity([1, 2], "m"))
+    create.assert_not_called()
+    delete.assert_not_called()
+    resize.assert_not_called()
+
+
+def test_wildcard_state_checks_concrete_ancestors(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = Proxy()
+    root = flobject.get_root(proxy, version="271")
+    mocker.patch.object(proxy, "has_wildcard", return_value=True)
+    get_var = mocker.patch.object(proxy, "get_var", return_value={})
+
+    child = root.n_1["*"].rl_1
+    assert child.get_state() == {}
+    get_var.assert_called_once_with("n-1/*/rl-1")
+
+    monkeypatch.setattr(proxy.r.objs["n-1"], "attrs", {"active?": lambda _: False})
+    get_var.reset_mock()
+    with pytest.raises(InactiveObjectError):
+        child.get_state()
+    get_var.assert_not_called()
 
 
 def test_get_cls_base_resolution_and_fallback(caplog):
@@ -2054,7 +2295,7 @@ def test_bc_set_state_performance(static_mixer_settings_session, monkeypatch):
         }
 
     calls = mock_interceptor.get_traced_calls()
-    assert len(calls) == 5
+    assert len(calls) == 7
     is_v1 = solver.get_fluent_version() > FluentVersion.v261
     service = (
         "/ansys.api.fluent.v0.settings.Settings/"
@@ -2062,16 +2303,20 @@ def test_bc_set_state_performance(static_mixer_settings_session, monkeypatch):
         else "/ansys.api.fluent.v1.settings.Settings/"
     )
     set_var_method = "SetState" if is_v1 else "SetVar"
-    assert all(x.method == service + "GetAttrs" for x in calls[0:3])
-    assert all(x.request.attrs == ["active?"] for x in calls[0:3])
-    assert calls[0].request.path_info.path == ""
-    assert calls[1].request.path_info.path == "setup"
-    assert calls[2].request.path_info.path == "setup/boundary-conditions"
-    assert calls[3].method == service + "GetObjectNames"
-    assert calls[3].request.path_info.path == "setup/boundary-conditions/velocity-inlet"
-    assert calls[4].method == service + set_var_method
+    assert calls[0].method == service + "GetObjectNames"
+    assert calls[0].request.path_info.path == "setup/boundary-conditions/velocity-inlet"
+    assert all(call.method == service + "GetAttrs" for call in calls[1:6])
+    assert all(call.request.attrs == ["active?"] for call in calls[1:6])
+    assert [call.request.path_info.path for call in calls[1:6]] == [
+        "",
+        "setup",
+        "setup/boundary-conditions",
+        "setup/boundary-conditions/velocity-inlet",
+        "setup/boundary-conditions/velocity-inlet/inlet1",
+    ]
+    assert calls[6].method == service + set_var_method
     assert (
-        calls[4].request.path_info.path
+        calls[6].request.path_info.path
         == "setup/boundary-conditions/velocity-inlet/inlet1"
     )
 

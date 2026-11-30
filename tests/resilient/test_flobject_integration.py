@@ -66,7 +66,7 @@ def test_crash_fails_over_while_navigating_the_settings_tree(tmp_path):
     inlet = session.settings.bc.inlet
     inlet.intensity = 0.3
     session.crash()
-    # Navigation reads attributes of the dead server before anything is written.
+    # The activity checks on the write detect the dead server.
     with pytest.warns(ResilientFailoverWarning):
         session.settings.bc.inlet.intensity = 0.4
     standby = session.resilient.active_session
@@ -77,20 +77,24 @@ def test_crash_fails_over_while_navigating_the_settings_tree(tmp_path):
     assert [e.kind for e in events] == [EventKind.FAILOVER]
 
 
-def test_inactive_navigation_raises_without_resilient_mode():
+def test_inactive_operations_raise_without_resilient_mode():
     session = ModelSession()
+    temperature = session.settings.bc.inlet.thermal.temperature
     with pytest.raises(InactiveObjectError):
-        session.settings.bc.inlet.thermal.temperature
+        temperature.get_state()
+    with pytest.raises(InactiveObjectError):
+        temperature.set_state(350.0)
 
 
-def test_inactive_navigation_raises_with_resilient_mode(tmp_path):
+def test_inactive_operations_raise_with_resilient_mode(tmp_path):
     # Resilient mode never activates a governing model: an inactive object
     # raises the usual error, whether reading or writing.
     session, events = _resilient(tmp_path)
+    temperature = session.settings.bc.inlet.thermal.temperature
     with pytest.raises(InactiveObjectError):
-        session.settings.bc.inlet.thermal.temperature
+        temperature.get_state()
     with pytest.raises(InactiveObjectError):
-        session.settings.bc.inlet.thermal.temperature = 350.0
+        temperature.set_state(350.0)
     assert session.settings.setup.models.energy.enabled() is False
     assert events == []
 
@@ -144,7 +148,8 @@ def test_undo_through_the_settings_tree(tmp_path):
 def test_disable_restores_plain_settings_behavior(tmp_path):
     session, _ = _resilient(tmp_path)
     session.resilient.disable()
+    temperature = session.settings.bc.inlet.thermal.temperature
     with pytest.raises(InactiveObjectError):
-        session.settings.bc.inlet.thermal.temperature
+        temperature.get_state()
     with pytest.raises(RuntimeError, match="not in range"):
         session.settings.bc.inlet.intensity = 5.0

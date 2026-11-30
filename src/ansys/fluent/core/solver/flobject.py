@@ -90,6 +90,7 @@ from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
 )
+from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 from ansys.fluent.core.utils.get_completer_info import (
@@ -509,6 +510,7 @@ def _get_hidden_names(names, child_classes, obj) -> set:
 
 def _get_active_names(obj, names: list) -> list:
     """Return entries from ``names`` that are active and visible at the current exposure level."""
+    obj._check_active()
     ret = []
     child_classes = type(obj)._child_classes
     for name in names:
@@ -731,7 +733,9 @@ def _is_deprecated(obj) -> bool | None:
         # "_deprecated_version" is part of generated data since 25R2
         deprecated_version = getattr(obj, "_deprecated_version", None)
     else:
-        deprecated_version = obj.get_attrs(["deprecated-version"])
+        deprecated_version = obj.flproxy.get_attrs(
+            obj.path, ["deprecated-version"], False
+        )
         if deprecated_version:
             deprecated_version = deprecated_version.get("attrs", deprecated_version)
         deprecated_version = (
@@ -889,8 +893,37 @@ class Base:
         -------
         StateType
             Requested attributes.
+
+        Raises
+        ------
+        InactiveObjectError
+            If any attribute is queried when the object is not active.
         """
-        return self.flproxy.get_attrs(self.path, attrs, recursive)
+        if not any(attr != _InlineConstants.is_active for attr in attrs):
+            return self.flproxy.get_attrs(self.path, attrs, recursive)
+        try:
+            self._check_active()
+            result = self.flproxy.get_attrs(self.path, attrs, recursive)
+            if not recursive and result:
+                values = result.get("attrs", result)
+                if values.get(_InlineConstants.is_active, True) is False:
+                    raise InactiveObjectError(self.python_path)
+            return result
+        except InactiveObjectError as ex:
+            static_values = getattr(type(self), "_allowed_values", None)
+            if (
+                recursive
+                or attrs != [_InlineConstants.allowed_values]
+                or static_values is None
+            ):
+                raise
+            warnings.warn(
+                f"{ex} Returning static allowed values for '{self.python_path}' "
+                "for reference only; they may not be valid in the current Fluent state.",
+                PyFluentUserWarning,
+                stacklevel=2,
+            )
+            return {_InlineConstants.allowed_values: list(static_values)}
 
     def get_attr(
         self,
@@ -914,7 +947,7 @@ class Base:
         Raises
         ------
         InactiveObjectError
-            If any attribute other than ``"active?`` is queried when the object is not active.
+            If any attribute is queried when the object is not active.
         """
         attrs = self.get_attrs([attr])
         if attrs:
@@ -941,6 +974,16 @@ class Base:
         """Whether the object is active."""
         attr = self.get_attr(_InlineConstants.is_active)
         return False if attr is False else True
+
+    def _check_active(self) -> None:
+        obj = self
+        path = []
+        while obj is not None:
+            path.append(obj)
+            obj = obj._parent
+        for obj in reversed(path):
+            if not isinstance(obj, WildcardPath) and not obj.is_active():
+                raise InactiveObjectError(obj.python_path)
 
     def is_read_only(self) -> bool:
         """Whether the object is read-only."""
@@ -1135,6 +1178,8 @@ class RealNumerical(Numerical):
         TypeError
             If an expression object's kind or dimensions are incompatible with
             this leaf.
+        InactiveObjectError
+            If any attribute is queried when the object is not active.
         """
         # Expression-object support: an object implementing the
         # settings-expression protocol is validated (kind + dimensions) and
@@ -1173,6 +1218,8 @@ class RealNumerical(Numerical):
                     state = state[0]
                 else:
                     raise UnhandledQuantity(self.path, state)
+        except InactiveObjectError:
+            raise
         except Exception as ex:
             raise UnhandledQuantity(self.path, state) from ex
 
@@ -1392,8 +1439,6 @@ class SettingsBase(Base, Generic[StateT]):
         if kwargs:
             # Send value of the first key only
             if len(kwargs) > 1:
-                from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
-
                 warnings.warn(
                     f"Only the first keyword argument is used when setting state at {self.python_path}.",
                     PyFluentUserWarning,
@@ -1406,10 +1451,12 @@ class SettingsBase(Base, Generic[StateT]):
 
     def get_state(self) -> StateT:
         """Get the state of the object."""
+        self._check_active()
         return self.to_python_keys(self.flproxy.get_var(self.path))
 
     def set_state(self, state: StateT | None = None, **kwargs: StateType) -> None:
         """Set the state of the object."""
+        self._check_active()
         with self._while_setting_state():
             if isinstance(state, (tuple, ansys.units.Quantity)) and hasattr(
                 self, "value"
@@ -1716,6 +1763,7 @@ class Group(SettingsBase[DictStateType]):
 
     def get_active_child_names(self) -> list[str]:
         """Names of children that are currently active."""
+        self._check_active()
         ret = []
         child_classes = type(self)._child_classes
         for child_name in self.child_names:
@@ -1748,11 +1796,6 @@ class Group(SettingsBase[DictStateType]):
         # Avoiding server queries for static attributes
         if name in _static_class_attributes:
             return super().__getattribute__(name)
-        if (
-            name in super().__getattribute__("child_names")
-            and self.is_active() is False
-        ):
-            raise InactiveObjectError(self.python_path)
         _raise_if_exposure_hidden(
             name, super().__getattribute__("_child_classes"), self
         )
@@ -1799,6 +1842,8 @@ class Group(SettingsBase[DictStateType]):
             _warn_state_assignment(name)
         try:
             return attr.set_state(value)
+        except InactiveObjectError:
+            raise
         except Exception as ex:
             if hasattr(attr, "allowed_values"):
                 allowed = attr.allowed_values()
@@ -2037,6 +2082,7 @@ class NamedObject(
                 self._create_child_object(name)
 
     def __delitem__(self, name: str) -> None:
+        self._check_active()
         with self._while_deleting():
             self.flproxy.delete(self.path, name)
         if name in self._objects:
@@ -2237,6 +2283,7 @@ def _rename(obj: NamedObject | _Alias, new: str, old: str):
     old : str
         Current name.
     """
+    obj._check_active()
     with obj._while_renaming():
         obj.flproxy.rename(obj.path, new, old)
     if old in obj._objects:
@@ -2412,6 +2459,7 @@ class ListObject(SettingsBase[ListStateType], Generic[ChildTypeT]):
 
     def _sync_list_size(self, size: int) -> None:
         # Keep list-object cardinality in sync before the final bulk set.
+        self._check_active()
         if self.get_size() != size:
             with self._while_resizing():
                 self.flproxy.resize_list_object(self.path, size)
@@ -2496,8 +2544,6 @@ def _get_new_keywords(obj, *args, **kwds):
                 unknown_keywords.add(k)
     for k in unknown_keywords:
         # Noisily ignore unknown keywords
-        from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
-
         warnings.warn(
             f"Unknown keyword '{k}' for command '{obj.python_path}'. "
             "It will be ignored.",
@@ -2609,6 +2655,7 @@ class BaseCommand(Action):
 
     def execute_command(self, *args: StateType, **kwds: StateType) -> StateType:
         """Execute command."""
+        self._check_active()
         kwds = _get_new_keywords(self, *args, **kwds)
         # Normalize any settings-expression arguments to their rendered string
         # form *before* the file hooks run. ``before_execute`` / ``after_execute``
@@ -2878,6 +2925,7 @@ class CreatableNamedObjectMixin(collections.abc.MutableMapping[str, ChildTypeT])
                     self,
                 )
             else:
+                self._check_active()
                 with self._while_creating():
                     self.flproxy.create(self.path, name)
                 child = self._create_child_object(name)
@@ -2905,6 +2953,7 @@ class CreatableNamedObjectMixinOld(CreatableNamedObjectMixin[ChildTypeT]):
         Object
             Object that has been created.
         """
+        self._check_active()
         with self._while_creating():
             self.flproxy.create(self.path, name)
         return self._create_child_object(name)
@@ -2940,9 +2989,17 @@ class AllowedValuesMixin:
     """Provides allowed values."""
 
     def allowed_values(self) -> list[StateType] | str:
-        """Get the allowed values of the object."""
+        """Get the allowed values of the object.
+
+        Raises
+        ------
+        InactiveObjectError
+            If any attribute is queried when the object is not active.
+        """
         try:
             return self.get_attr(_InlineConstants.allowed_values, (list, str))
+        except (InactiveObjectError, PyFluentUserWarning):
+            raise
         except Exception:
             return []
 
