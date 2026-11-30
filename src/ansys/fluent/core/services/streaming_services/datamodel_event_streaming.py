@@ -26,15 +26,25 @@
 from collections.abc import Callable
 import logging
 import threading
+from typing import TYPE_CHECKING, cast
 
 from google.protobuf.json_format import MessageToDict
 
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
 
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.object_model_service import (
+        ObjectModelService as ObjectModelServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.object_model_service_v0 import (
+        ObjectModelService as ObjectModelServiceV0,
+    )
+    from ansys.fluent.core.services.object_model import ObjectModelBase
+
 network_logger: logging.Logger = logging.getLogger("pyfluent.networking")
 
 
-class DatamodelEvents(StreamingService):
+class DatamodelEvents(StreamingService["ObjectModelServiceV0 | ObjectModelServiceV1"]):
     """Encapsulates a datamodel events streaming service (version-agnostic).
 
     All proto-specific logic (request construction, response field access, and
@@ -42,18 +52,24 @@ class DatamodelEvents(StreamingService):
     ``_process_event_streaming`` and ``parse_event_response``.
     """
 
-    def __init__(self, service):
+    def __init__(
+        self,
+        service: "ObjectModelBase | ObjectModelServiceV0 | ObjectModelServiceV1",
+    ) -> None:
         """Initialize DatamodelEvents."""
         # `service` may be a high-level wrapper (ObjectModel / ObjectModelV261).
         # The underlying gRPC service is accessible via ``_service``.
-        grpc_service = getattr(service, "_service", service)
+        grpc_service = cast(
+            "ObjectModelServiceV0 | ObjectModelServiceV1",
+            getattr(service, "_service", service),
+        )
         super().__init__(
             stream_begin_method=grpc_service._event_stream_begin_method,
             target=DatamodelEvents._process_streaming,
             streaming_service=grpc_service,
         )
         self._cbs: dict[str, Callable] = {}
-        grpc_service.event_streaming = self
+        setattr(grpc_service, "event_streaming", self)
         self._lock = threading.RLock()
 
     def register_callback(self, tag: str, cb: Callable) -> None:

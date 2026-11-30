@@ -23,13 +23,20 @@
 
 """Module for Field data streaming."""
 
-from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
 
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.field_data_service import (  # noqa: F401
+        FieldDataService as FieldDataServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.field_data_service_v0 import (  # noqa: F401
+        FieldDataService as FieldDataServiceV0,
+    )
 
-class FieldDataStreaming(StreamingService):
+
+class FieldDataStreaming(StreamingService["FieldDataServiceV0 | FieldDataServiceV1"]):
     """Class wrapping the Field gRPC streaming service of Fluent.
 
     Parameters

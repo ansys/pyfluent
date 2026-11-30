@@ -24,10 +24,19 @@
 """Module for monitors management."""
 
 import threading
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.monitor_service import (  # noqa: F401
+        MonitorService as MonitorServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.monitor_service_v0 import (  # noqa: F401
+        MonitorService as MonitorServiceV0,
+    )
 
 
 def _pandas():
@@ -36,7 +45,7 @@ def _pandas():
     return pandas
 
 
-class MonitorsManager(StreamingService):
+class MonitorsManager(StreamingService["MonitorServiceV0 | MonitorServiceV1"]):
     """Manages monitors (Fluent residuals and report definitions monitors).
 
     Parameters

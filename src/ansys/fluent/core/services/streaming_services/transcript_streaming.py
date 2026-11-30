@@ -25,8 +25,17 @@
 
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.transcript_service import (  # noqa: F401
+        TranscriptService as TranscriptServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.transcript_service_v0 import (  # noqa: F401
+        TranscriptService as TranscriptServiceV0,
+    )
 
 
 class AppendToFile:
@@ -44,7 +53,7 @@ class AppendToFile:
         self.f.close()
 
 
-class Transcript(StreamingService):
+class Transcript(StreamingService["TranscriptServiceV0 | TranscriptServiceV1"]):
     """Encapsulates a Fluent Transcript streaming service."""
 
     def __init__(self, transcript_service):
@@ -57,7 +66,7 @@ class Transcript(StreamingService):
         self.callback_ids = []
         self._writing_transcript_to_interpreter = False
 
-    def start(
+    def start(  # pyright: ignore[reportIncompatibleMethodOverride]
         self, file_name: str | None = None, write_to_stdout: bool = False
     ) -> None:
         """Start streaming of Fluent transcript.

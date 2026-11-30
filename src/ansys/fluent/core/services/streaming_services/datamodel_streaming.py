@@ -24,19 +24,35 @@
 """Provides a module for datamodel streaming."""
 
 import logging
+from typing import TYPE_CHECKING, cast
 
 from ansys.fluent.core.module_config import config
 from ansys.fluent.core.services.streaming_services.streaming import StreamingService
 
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.object_model_service import (
+        ObjectModelService as ObjectModelServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.object_model_service_v0 import (
+        ObjectModelService as ObjectModelServiceV0,
+    )
+    from ansys.fluent.core.services.object_model import ObjectModelBase
+
 network_logger: logging.Logger = logging.getLogger("pyfluent.networking")
 
 
-class DatamodelStream(StreamingService):
+class DatamodelStream(StreamingService["ObjectModelServiceV0 | ObjectModelServiceV1"]):
     """Encapsulates a datamodel streaming service."""
 
-    def __init__(self, service):
+    def __init__(
+        self,
+        service: "ObjectModelBase | ObjectModelServiceV0 | ObjectModelServiceV1",
+    ) -> None:
         """Initialize DatamodelStream."""
-        grpc_service = getattr(service, "_service", service)
+        grpc_service = cast(
+            "ObjectModelServiceV0 | ObjectModelServiceV1",
+            getattr(service, "_service", service),
+        )
         super().__init__(
             stream_begin_method=grpc_service._stream_begin_method,
             target=DatamodelStream._process_streaming,
