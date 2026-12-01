@@ -14,10 +14,10 @@ repos:
   - id: isort
 
 - repo: https://github.com/PyCQA/flake8
-  rev: 7.4.1
+  rev: 7.5.0
   hooks:
   - id: flake8
-    additional_dependencies: [flake8-bugbear==26.10.27]
+    additional_dependencies: [flake8-bugbear==26.11.22]
     args: [
       --exclude, src/ansys/fluent/core/generated,
       --count,
@@ -72,7 +72,7 @@ repos:
     - id: check-yaml
 
 - repo: https://github.com/PyCQA/pylint
-  rev: v4.1.3
+  rev: v4.1.4
   hooks:
     - id: pylint
       args:
@@ -83,14 +83,14 @@ repos:
         ]
 
 - repo: https://github.com/compilerla/conventional-pre-commit
-  rev: v4.4.0
+  rev: v4.5.0
   hooks:
     - id: conventional-pre-commit
       stages: [commit-msg]
       args: []
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: 55c5b6a5439abd847613579c6924da750e8b78b2 # frozen: v0.8.0
+  rev: 5040e1fffc2867225e12b55a15e11d207663f1a6 # frozen: v0.8.4
   hooks:
     - id: add-license-headers
       args:
