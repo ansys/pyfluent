@@ -796,15 +796,18 @@ def test_general_exception_behaviour_in_session(new_solver_session):
     # Doesn't throw exception in 26.1 - Fluent bug 1354052
     if fluent_version < FluentVersion.v261:
         # Post-process without data
-        with pytest.raises(RuntimeError) as exec_info:
+        with pytest.raises(
+            InactiveObjectError,
+            match=r"'<session>.settings.results.graphics.contour' is currently inactive.",
+        ) as exec_info:
             # Invalid result.
             graphics.contour["contour-velocity"] = {
                 "field": "velocity-magnitude",
                 "surfaces_list": ["wall-elbow"],
             }
             graphics.contour["contour-velocity"].display()
-        # Assert that exception is propagated from the Fluent server
-        assert isinstance(exec_info.value.__context__, grpc.RpcError)
+        # The inactive write is rejected locally, before creation reaches Fluent.
+        assert not isinstance(exec_info.value.__context__, grpc.RpcError)
 
     solver.solution.run_calculation.iterate(iter_count=5)
     graphics.contour["contour-velocity"] = {
