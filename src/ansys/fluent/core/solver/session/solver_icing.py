@@ -37,6 +37,7 @@ from typing import Any
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
+from ansys.fluent.core.services.object_model import PyMenu
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.solver.session.solver import Solver
 
@@ -63,7 +64,7 @@ class SolverIcing(Solver):
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
         launcher_args: dict[str, Any] | None = None,
-    ):
+    ) -> None:
         """SolverIcing session.
 
         Parameters
@@ -101,6 +102,6 @@ class SolverIcing(Solver):
         return self._flserver_root
 
     @property
-    def icing(self):
+    def icing(self) -> PyMenu:
         """Instance of icing (Case.App) -> root datamodel object."""
         return self._flserver.Case.App

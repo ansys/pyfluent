@@ -26,7 +26,7 @@
 from collections.abc import Iterable
 import difflib
 from functools import partial
-from typing import Any
+from typing import cast
 
 
 def closest_allowed_names(trial_name: str, allowed_names: Iterable[str]) -> list[str]:
@@ -36,9 +36,9 @@ def closest_allowed_names(trial_name: str, allowed_names: Iterable[str]) -> list
 
 
 def allowed_name_error_message(
-    allowed_values: Iterable[Any] | None = None,
+    allowed_values: Iterable[object] | None = None,
     context: str | None = None,
-    trial_name: Any | None = None,
+    trial_name: object | None = None,
     message: str | None = None,
 ) -> str:
     """Provide an error message with the closest names matching the 'trial_name' from
@@ -49,7 +49,9 @@ def allowed_name_error_message(
     if allowed_values:
         matches = None
         if all(isinstance(item, str) for item in allowed_values) and allowed_values:
-            matches = closest_allowed_names(trial_name, allowed_values)
+            matches = closest_allowed_names(
+                cast("str", trial_name), cast("Iterable[str]", allowed_values)
+            )
         if matches:
             message += f"The most similar names are: {', '.join(matches)}"
         else:
