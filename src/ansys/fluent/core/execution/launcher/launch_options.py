@@ -407,6 +407,13 @@ def _get_argvals_and_session(
 ) -> tuple[
     LauncherArgsT, type["Meshing | PureMeshing | Solver | SolverIcing | SolverAero"]
 ]:
+    if (
+        argvals.get("mode") in (FluentMode.SOLVER_AERO, FluentMode.SOLVER_AERO.value)
+        and Dimension(argvals.get("dimension")) == Dimension.TWO
+    ):
+        raise exceptions.AeroDimensionError(
+            "Fluent Aero supports only 3D simulations; 2D launches are not supported."
+        )
     _validate_gpu(argvals.get("gpu"), argvals.get("dimension"))
     argvals["graphics_driver"] = _get_graphics_driver(
         argvals.get("graphics_driver"), argvals.get("ui_mode")

@@ -48,6 +48,7 @@ class SolverAero(Solver):
     ``aero`` Scheme add-on at construction time and exposing the Aero project
     and simulation management API.  All attributes of
     :class:`~ansys.fluent.core.solver.session.solver.Solver` are available here.
+    Fluent Aero supports only three-dimensional simulations.
 
     Attributes
     ----------

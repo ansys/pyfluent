@@ -402,6 +402,7 @@ def launch_fluent(
         Geometric dimensionality of the Fluent simulation. The default is ``None``,
         in which case ``Dimension.THREE`` is used. Options are either the values of the
         ``Dimension`` enum (``Dimension.TWO`` or ``Dimension.THREE``) or any of ``2`` and ``3``.
+        Fluent Aero supports only three-dimensional simulations.
     precision : Precision or str, optional
         Floating point precision. The default is ``None``, in which case ``Precision.DOUBLE``
         is used. Options are either the values of the ``Precision`` enum (``Precision.SINGLE``
@@ -539,6 +540,8 @@ def launch_fluent(
     ------
     UnexpectedKeywordArgument
         If an unexpected keyword argument is provided.
+    LaunchFluentError
+        If a two-dimensional Fluent Aero session is requested.
     ValueError
         If both ``use_docker_compose`` and ``use_podman_compose`` are set to ``True``.
 

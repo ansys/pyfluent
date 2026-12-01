@@ -48,6 +48,9 @@ Use this method when:
   solver_icing = SolverIcing.from_install()
   pre_post = PrePost.from_install()
 
+Fluent Aero supports only three-dimensional simulations. Requesting a
+two-dimensional Aero session raises ``LaunchFluentError`` before launch.
+
 
 .. _launch_in_container:
 

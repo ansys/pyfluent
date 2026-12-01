@@ -51,11 +51,13 @@ from ansys.fluent.core.execution.launcher.fluent_container import (
     configure_container_dict,
 )
 from ansys.fluent.core.execution.launcher.launch_options import (
+    Dimension,
     FluentLinuxGraphicsDriver,
     FluentMode,
     FluentWindowsGraphicsDriver,
     LaunchMode,
     UIMode,
+    _get_argvals_and_session,
     _get_graphics_driver,
 )
 from ansys.fluent.core.execution.launcher.launcher import create_launcher
@@ -108,6 +110,52 @@ def test_gpu_version_error():
             gpu=True,
             **grpc_kwds,
         )
+
+
+@pytest.mark.parametrize("dimension", [2, Dimension.TWO])
+@pytest.mark.parametrize("mode", ["solver_aero", FluentMode.SOLVER_AERO])
+def test_aero_rejects_2d_before_launch(mode, dimension):
+    with pytest.raises(LaunchFluentError, match="Aero.*3D"):
+        _get_argvals_and_session({"mode": mode, "dimension": dimension})
+
+
+@pytest.mark.parametrize("dimension", [None, 3, Dimension.THREE])
+def test_aero_accepts_3d(dimension):
+    argvals, session_cls = _get_argvals_and_session(
+        {"mode": "solver_aero", "dimension": dimension}
+    )
+    assert argvals["mode"] == FluentMode.SOLVER_AERO
+    assert session_cls is pyfluent.SolverAero
+
+
+def test_2d_solver_is_allowed():
+    _, session_cls = _get_argvals_and_session({"mode": "solver", "dimension": 2})
+    assert session_cls is pyfluent.Solver
+
+
+@pytest.mark.parametrize("method", ["from_install", "from_container", "from_pim"])
+def test_aero_2d_session_launch_rejected(method, mocker):
+    popen = mocker.patch("subprocess.Popen")
+    pim_connect = mocker.patch("ansys.platform.instancemanagement.connect")
+    kwargs = {"insecure_mode": True} if method == "from_container" else {}
+    with pytest.raises(LaunchFluentError, match="Aero.*3D"):
+        getattr(pyfluent.SolverAero, method)(dimension=2, **kwargs)
+    popen.assert_not_called()
+    pim_connect.assert_not_called()
+
+
+def test_aero_2d_launch_fluent_rejected(mocker):
+    popen = mocker.patch("subprocess.Popen")
+    with pytest.raises(LaunchFluentError, match="Aero.*3D"):
+        pyfluent.launch_fluent(mode="solver_aero", dimension=2, start_container=False)
+    popen.assert_not_called()
+
+
+def test_aero_2d_slurm_launch_rejected(mocker):
+    popen = mocker.patch("subprocess.Popen")
+    with pytest.raises(LaunchFluentError, match="Aero.*3D"):
+        SlurmLauncher(mode="solver_aero", dimension=2, insecure_mode=True)
+    popen.assert_not_called()
 
 
 def test_mode():
