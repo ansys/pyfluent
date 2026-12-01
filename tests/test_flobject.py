@@ -722,6 +722,11 @@ def test_inactive_group_traversal_and_operations(version, monkeypatch, mocker):
         _ = outer.missing
     assert not outer.is_active()
     assert value.is_active()
+    proxy.get_attrs.reset_mock()
+    assert not value.is_effectively_active()
+    assert [call.args[0] for call in proxy.get_attrs.call_args_list] == ["", "outer"]
+    assert not command.is_effectively_active()
+    assert not query.is_effectively_active()
     with pytest.raises(InactiveObjectError):
         value.get_attr("read-only?")
     with pytest.raises(InactiveObjectError):
@@ -773,6 +778,9 @@ def test_inactive_group_traversal_and_operations(version, monkeypatch, mocker):
 
     active = True
     assert outer.is_active()
+    assert value.is_effectively_active()
+    assert command.is_effectively_active()
+    assert query.is_effectively_active()
     assert value.allowed_values() == ["server-value"]
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter("always", PyFluentUserWarning)
@@ -816,8 +824,19 @@ def test_inactive_named_object_descendant(monkeypatch, mocker):
     child = item.rl_1
     get_attrs.assert_not_called()
     assert child.path == "n-1/existing/rl-1"
+    assert child.is_active()
+    assert not child.is_effectively_active()
+    with pytest.raises(InactiveObjectError, match="existing"):
+        child.get_state()
     with pytest.raises(KeyError):
         _ = root.n_1["missing"]
+    with pytest.raises(AttributeError):
+        _ = root.n_1.rl_1
+
+    monkeypatch.setattr(proxy.r.objs["n-1"], "attrs", {"active?": lambda _: False})
+    assert root.n_1["existing"].rl_1.path == child.path
+    with pytest.raises(InactiveObjectError, match="n_1"):
+        root.n_1["existing"].rl_1.get_state()
 
 
 def test_inactive_ancestor_checked_before_descendant(monkeypatch, mocker):
@@ -875,14 +894,86 @@ def test_wildcard_state_checks_concrete_ancestors(monkeypatch, mocker):
     get_var = mocker.patch.object(proxy, "get_var", return_value={})
 
     child = root.n_1["*"].rl_1
+    get_attrs = mocker.spy(proxy, "get_attrs")
+    assert child.is_effectively_active()
+    assert all("*" not in call.args[0] for call in get_attrs.call_args_list)
     assert child.get_state() == {}
     get_var.assert_called_once_with("n-1/*/rl-1")
 
     monkeypatch.setattr(proxy.r.objs["n-1"], "attrs", {"active?": lambda _: False})
     get_var.reset_mock()
+    assert not child.is_effectively_active()
     with pytest.raises(InactiveObjectError):
         child.get_state()
     get_var.assert_not_called()
+
+
+def test_effective_activity_propagates_server_errors(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = Proxy()
+    root = flobject.get_root(proxy, version="271")
+    mocker.patch.object(proxy, "get_attrs", side_effect=RuntimeError("server error"))
+
+    with pytest.raises(RuntimeError, match="server error"):
+        root.g_1.r_1.is_effectively_active()
+
+
+def test_effective_activity_checks_entire_path(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = Proxy()
+    root = flobject.get_root(proxy, version="271")
+    child = root.g_1.r_1
+    get_attrs = mocker.spy(proxy, "get_attrs")
+
+    assert child.is_effectively_active()
+    assert [call.args[0] for call in get_attrs.call_args_list] == [
+        "",
+        "g-1",
+        "g-1/r-1",
+    ]
+    monkeypatch.setattr(
+        proxy.r.objs["g-1"].objs["r-1"], "attrs", {"active?": lambda _: False}
+    )
+    assert not child.is_effectively_active()
+
+
+def test_actions_check_inactive_ancestor_first(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    root_cls, _ = flobject.get_cls(
+        "",
+        {
+            "type": "group",
+            "children": {
+                "outer": {
+                    "type": "group",
+                    "commands": {"run": {"type": "command"}},
+                    "queries": {"inspect": {"type": "query"}},
+                }
+            },
+        },
+        version="271",
+    )
+    proxy = mocker.Mock(spec=BaseSettings)
+
+    def get_attrs(path, attrs, recursive=False):
+        if path.startswith("outer/"):
+            raise RuntimeError("descendant is inaccessible")
+        return {"active?": path != "outer"}
+
+    proxy.get_attrs.side_effect = get_attrs
+    root = root_cls()
+    root.set_flproxy(proxy)
+    create_cls, _ = flobject.get_cls("create", {"type": "command"}, version="271")
+    positional_command = create_cls(parent=root.outer)
+    for action in (root.outer.run, positional_command, root.outer.inspect):
+        with pytest.raises(InactiveObjectError, match="outer"):
+            action()
 
 
 def test_get_cls_base_resolution_and_fallback(caplog):

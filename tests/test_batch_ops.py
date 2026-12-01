@@ -71,6 +71,8 @@ def test_batch_mutations_defer_activity_checks(monkeypatch, mocker):
         root.run()
         root.rename()
         proxy.get_attrs.assert_not_called()
+        assert not root.mesh.is_effectively_active()
+        assert proxy.get_attrs.call_args_list[0].args[0] == ""
         with pytest.raises(InactiveObjectError):
             root.mesh.get_state()
         with pytest.raises(InactiveObjectError):

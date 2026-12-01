@@ -972,9 +972,30 @@ class Base:
         return val
 
     def is_active(self) -> bool:
-        """Whether the object is active."""
+        """Whether the object itself is active, without checking its ancestors."""
         attr = self.get_attr(_InlineConstants.is_active)
         return False if attr is False else True
+
+    def _first_inactive(self) -> "Base | None":
+        path = []
+        obj = self
+        while obj is not None:
+            path.append(obj)
+            obj = obj._parent
+        for obj in reversed(path):
+            if not isinstance(obj, WildcardPath) and not obj.is_active():
+                return obj
+        return None
+
+    def is_effectively_active(self) -> bool:
+        """Return whether the object and its ancestors are active.
+
+        This checks the current Fluent state, even in a batch, and can require
+        one server call per path level. Wildcard segments are not checked, so
+        ``True`` does not guarantee that every matching object is active. This
+        does not check whether the object is read-only.
+        """
+        return self._first_inactive() is None
 
     def _is_batching(self) -> bool:
         batch = BatchOps.instance()
@@ -989,14 +1010,9 @@ class Base:
         # Reads and operations on other sessions must still check the live state.
         if for_mutation and self._is_batching():
             return
-        obj = self
-        path = []
-        while obj is not None:
-            path.append(obj)
-            obj = obj._parent
-        for obj in reversed(path):
-            if not isinstance(obj, WildcardPath) and not obj.is_active():
-                raise InactiveObjectError(obj.python_path)
+        inactive = self._first_inactive()
+        if inactive is not None:
+            raise InactiveObjectError(inactive.python_path)
 
     def is_read_only(self) -> bool:
         """Whether the object is read-only."""
@@ -2749,8 +2765,6 @@ class Command(BaseCommand):
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
-            if not self.is_active():
-                raise InactiveObjectError(self.python_path)
             if self.is_read_only():
                 raise ReadOnlyActionError(self.python_path)
         try:
@@ -2782,8 +2796,6 @@ class CommandWithPositionalArgs(BaseCommand):
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
-            if not self.is_active():
-                raise InactiveObjectError(self.python_path)
             if self.is_read_only():
                 raise ReadOnlyActionError(self.python_path)
         try:
@@ -2813,8 +2825,6 @@ class Query(Action):
 
     def __call__(self, **kwds: Any) -> StateType | None:
         """Call a query with the specified keyword arguments."""
-        if not self.is_active():
-            raise InactiveObjectError(self.python_path)
         if self.is_read_only():
             raise ReadOnlyActionError(self.python_path)
         kwds = _get_new_keywords(self, **kwds)
