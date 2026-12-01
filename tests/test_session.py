@@ -798,7 +798,7 @@ def test_general_exception_behaviour_in_session(new_solver_session):
         # Post-process without data
         with pytest.raises(
             InactiveObjectError,
-            match=r"'<session>.settings.results.graphics.contour' is currently inactive.",
+            match=r"'results.graphics.contour' is currently inactive.",
         ) as exec_info:
             # Invalid result.
             graphics.contour["contour-velocity"] = {
