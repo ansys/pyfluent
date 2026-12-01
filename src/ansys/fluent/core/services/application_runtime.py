@@ -142,6 +142,26 @@ class ApplicationRuntime(AbstractApplicationRuntime):
         """Get GPU config."""
         return self.service.get_gpu_config()
 
+    def is_gpu_enabled(self) -> bool:
+        """Return whether the GPU solver is enabled."""
+        return self.service.is_gpu_enabled()
+
+    def activate_gpu_solver_filter(self) -> None:
+        """Activate the GPU solver settings filter."""
+        self.service.activate_gpu_solver_filter()
+
+    def deactivate_gpu_solver_filter(self) -> None:
+        """Deactivate the GPU solver settings filter."""
+        self.service.deactivate_gpu_solver_filter()
+
+    def activate_cpu_solver_filter(self) -> None:
+        """Activate the CPU solver settings filter."""
+        self.service.activate_cpu_solver_filter()
+
+    def deactivate_cpu_solver_filter(self) -> None:
+        """Deactivate the CPU solver settings filter."""
+        self.service.deactivate_cpu_solver_filter()
+
     def start_python_journal(self, journal_name: str | None = None) -> str:
         """Start python journal."""
         return self.service.start_python_journal(journal_name=journal_name)
@@ -171,7 +191,31 @@ class ApplicationRuntime(AbstractApplicationRuntime):
         self.service.set_idle_timeout(timeout=timeout)
 
 
-class ApplicationRuntimeV261V252:
+class _SchemeSolverFilters:
+    """Solver filter operations for servers without the v1 RPCs."""
+
+    def is_gpu_enabled(self) -> bool:
+        """Return whether the GPU solver is enabled."""
+        return self.scheme.eval("(gpuapp-enabled?)")
+
+    def activate_gpu_solver_filter(self) -> None:
+        """Activate the GPU solver settings filter."""
+        self.scheme.eval("(api-activate-filter 'gpu-solver)")
+
+    def deactivate_gpu_solver_filter(self) -> None:
+        """Deactivate the GPU solver settings filter."""
+        self.scheme.eval("(api-deactivate-filter 'gpu-solver)")
+
+    def activate_cpu_solver_filter(self) -> None:
+        """Activate the CPU solver settings filter."""
+        self.scheme.eval("(api-activate-filter 'cpu-solver)")
+
+    def deactivate_cpu_solver_filter(self) -> None:
+        """Deactivate the CPU solver settings filter."""
+        self.scheme.eval("(api-deactivate-filter 'cpu-solver)")
+
+
+class ApplicationRuntimeV261V252(_SchemeSolverFilters):
     """Application runtime for Fluent 26R1 and 25R2.
 
     ``is_wildcard`` is migrated to settings in 27R1.
@@ -404,7 +448,7 @@ class ApplicationRuntimeV252(ApplicationRuntimeV261V252):
         )
 
 
-class ApplicationRuntimeOld:
+class ApplicationRuntimeOld(_SchemeSolverFilters):
     """Application runtime backed by Scheme evaluation (Fluent < 25R2)."""
 
     def __init__(self, scheme_eval):

@@ -117,6 +117,31 @@ class AbstractApplicationRuntime(ABC):
         pass
 
     @abstractmethod
+    def is_gpu_enabled(self) -> bool:
+        """Return whether the GPU solver is enabled."""
+        pass
+
+    @abstractmethod
+    def activate_gpu_solver_filter(self) -> None:
+        """Activate the GPU solver settings filter."""
+        pass
+
+    @abstractmethod
+    def deactivate_gpu_solver_filter(self) -> None:
+        """Deactivate the GPU solver settings filter."""
+        pass
+
+    @abstractmethod
+    def activate_cpu_solver_filter(self) -> None:
+        """Activate the CPU solver settings filter."""
+        pass
+
+    @abstractmethod
+    def deactivate_cpu_solver_filter(self) -> None:
+        """Deactivate the CPU solver settings filter."""
+        pass
+
+    @abstractmethod
     def start_python_journal(self, journal_name: str | None = None) -> int:
         """Start python journal."""
         pass

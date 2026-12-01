@@ -173,6 +173,13 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             event_type=SolverEvent,
             get_zones_info=weakref.WeakMethod(self._get_zones_info),
         )
+        gpu_enabled = self.application_runtime.is_gpu_enabled()
+        if not isinstance(gpu_enabled, bool):
+            raise RuntimeError("Unable to determine whether the GPU solver is enabled.")
+        if gpu_enabled:
+            self.application_runtime.activate_gpu_solver_filter()
+        else:
+            self.application_runtime.activate_cpu_solver_filter()
         self._settings = None
         self._build_from_fluent_connection(
             fluent_connection, scheme_eval, launcher_args=launcher_args

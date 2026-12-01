@@ -221,6 +221,32 @@ class ApplicationRuntimeService(ServiceProtocol):
             case "specific_gpu_ids":
                 return list(response.specific_gpu_ids.gpu_ids)
 
+    def is_gpu_enabled(self) -> bool:
+        """IsGPUEnabled RPC."""
+        request = application_runtime_pb2.IsGPUEnabledRequest()
+        response = self._stub.IsGPUEnabled(request, metadata=self._metadata)
+        return response.is_gpu_enabled
+
+    def activate_gpu_solver_filter(self) -> None:
+        """ActivateGPUSolverFilter RPC."""
+        request = application_runtime_pb2.ActivateGPUSolverFilterRequest()
+        self._stub.ActivateGPUSolverFilter(request, metadata=self._metadata)
+
+    def deactivate_gpu_solver_filter(self) -> None:
+        """DeactivateGPUSolverFilter RPC."""
+        request = application_runtime_pb2.DeactivateGPUSolverFilterRequest()
+        self._stub.DeactivateGPUSolverFilter(request, metadata=self._metadata)
+
+    def activate_cpu_solver_filter(self) -> None:
+        """ActivateCPUSolverFilter RPC."""
+        request = application_runtime_pb2.ActivateCPUSolverFilterRequest()
+        self._stub.ActivateCPUSolverFilter(request, metadata=self._metadata)
+
+    def deactivate_cpu_solver_filter(self) -> None:
+        """DeactivateCPUSolverFilter RPC."""
+        request = application_runtime_pb2.DeactivateCPUSolverFilterRequest()
+        self._stub.DeactivateCPUSolverFilter(request, metadata=self._metadata)
+
     def start_python_journal(self, journal_name: str | None = None) -> str:
         """StartPythonJournal RPC."""
         request = application_runtime_pb2.StartPythonJournalRequest()
