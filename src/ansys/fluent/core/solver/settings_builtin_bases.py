@@ -25,7 +25,6 @@
 
 from typing import Any, ClassVar, Protocol, TypeGuard, runtime_checkable
 
-from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core.execution import _get_active_session
 from ansys.fluent.core.solver.flobject import (
     InactiveObjectError,
@@ -43,6 +42,7 @@ class Solver(Protocol):
     settings: SettingsBase[Any]
 
 
+@runtime_checkable
 class _BuiltinSettingsObj(Protocol):
     """Structural type for generated builtin-setting instances."""
 
@@ -65,7 +65,6 @@ def _get_settings_root(
         )
 
 
-@no_runtime_type_check
 def _get_settings_obj(
     settings_root: SettingsBase[Any], builtin_settings_obj: _BuiltinSettingsObj
 ) -> Any:

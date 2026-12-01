@@ -88,6 +88,9 @@ pyfluent_logger = logging.getLogger("pyfluent.general")
 datamodel_logger = logging.getLogger("pyfluent.datamodel")
 
 
+# Most accessors return version-specific generated types (for example
+# ``main_menu`` and ``meshing_root``) that are imported only for static type
+# checking, so beartype cannot resolve them at runtime.
 @no_runtime_type_check
 class BaseMeshing(BaseSession):
     """Base class providing the full public API for all meshing sessions.

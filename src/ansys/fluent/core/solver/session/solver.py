@@ -87,7 +87,6 @@ tui_logger = logging.getLogger("pyfluent.tui")
 datamodel_logger = logging.getLogger("pyfluent.datamodel")
 
 
-@no_runtime_type_check
 def _set_state_safe(obj: SettingsBase, state: StateType):
     try:
         obj.set_state(state)
@@ -263,7 +262,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             weakref.WeakMethod(self._stop_bg_sessions), at_start=True
         )
 
+    # The return hint names a generated, version-specific class imported only
+    # under TYPE_CHECKING, so a runtime checker cannot resolve it.
     @property
+    @no_runtime_type_check
     def settings(self) -> "settings_root.root":
         """Settings root handle.
 
@@ -308,7 +310,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             self._fluent_version = get_version_for_file_name(session=self)
         return self._fluent_version
 
+    # The return hint names a generated, version-specific class imported only
+    # under TYPE_CHECKING, so a runtime checker cannot resolve it.
     @property
+    @no_runtime_type_check
     def tui(self) -> "main_menu":
         """Instance of ``main_menu`` on which Fluent's SolverTUI methods can be
         executed. See the :ref:`solver TUI <ref_solver_tui>` documentation for

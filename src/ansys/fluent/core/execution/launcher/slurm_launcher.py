@@ -229,7 +229,6 @@ SessionT = TypeVar(
 )
 
 
-@no_runtime_type_check
 class SlurmFuture(Generic[SessionT]):
     """Encapsulates asynchronous launch of Fluent within a Slurm environment.
 
@@ -347,6 +346,9 @@ class SlurmFuture(Generic[SessionT]):
         )
         return self._get_state() in ["", "CANCELLED", "COMPLETED"]
 
+    # ``SessionT`` is bound to session classes that are imported only under
+    # TYPE_CHECKING, so a runtime checker cannot resolve the return hint.
+    @no_runtime_type_check
     def result(self, timeout: int | None = None) -> SessionT:
         """Return the session instance corresponding to the Fluent launch. If Fluent
         hasn't yet launched, then this method will wait up to timeout seconds. If Fluent
@@ -371,7 +373,7 @@ class SlurmFuture(Generic[SessionT]):
         """
         return self._future.result(timeout)
 
-    def exception(self, timeout: int | None = None) -> Exception:
+    def exception(self, timeout: int | None = None) -> BaseException | None:
         """Return the exception raised by the Fluent launch. If Fluent hasn't yet
         launched, then this method will wait up to timeout seconds. If Fluent hasn't
         launched in timeout seconds, then a TimeoutError will be raised. If timeout is
@@ -386,8 +388,9 @@ class SlurmFuture(Generic[SessionT]):
 
         Returns
         -------
-        Exception
-            The exception raised by the Fluent launch.
+        BaseException or None
+            The exception raised by the Fluent launch, or ``None`` if the launch
+            succeeded.
         """
         return self._future.exception(timeout)
 
@@ -695,6 +698,9 @@ class SlurmLauncher:
         self._argvals["slurm_job_id"] = slurm_job_id
         return slurm_job_id
 
+    # The return hint names session classes that are imported only under
+    # TYPE_CHECKING, so a runtime checker cannot resolve them.
+    @no_runtime_type_check
     def _launch(self, slurm_job_id) -> Meshing | PureMeshing | Solver | SolverIcing:
         _await_fluent_launch(
             self._server_info_file_name,
@@ -713,6 +719,8 @@ class SlurmLauncher:
         )
         return session
 
+    # The return hint names session classes that are imported only under
+    # TYPE_CHECKING, so a runtime checker cannot resolve them.
     @no_runtime_type_check
     def __call__(
         self,

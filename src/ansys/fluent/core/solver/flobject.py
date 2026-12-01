@@ -64,7 +64,6 @@ import string
 import sys
 import types
 from typing import (
-    TYPE_CHECKING,
     Any,
     ForwardRef,
     Generic,
@@ -82,15 +81,11 @@ from typing import (
 import warnings
 import weakref
 
-if TYPE_CHECKING:
-    from ansys.fluent.core.connectivity.file_transfer_service import (
-        FileTransferStrategy,
-    )
-
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
 )
+from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 from ansys.fluent.core.utils.get_completer_info import (
@@ -733,7 +728,7 @@ def _get_class_from_paths(
     return cls, full_path
 
 
-def _is_deprecated(obj) -> bool | None:
+def _is_deprecated(obj) -> bool:
     """Whether the object is deprecated in a specific Fluent version."""
     if FluentVersion(obj._version) >= FluentVersion.v252:
         # "_deprecated_version" is part of generated data since 25R2
@@ -745,7 +740,7 @@ def _is_deprecated(obj) -> bool | None:
         deprecated_version = (
             deprecated_version.get("deprecated-version") if deprecated_version else None
         )
-    return deprecated_version and FluentVersion(obj._version) >= FluentVersion(
+    return bool(deprecated_version) and FluentVersion(obj._version) >= FluentVersion(
         deprecated_version
     )
 
@@ -1309,7 +1304,12 @@ class _Alias:
         return self._print_newer_api()
 
 
-def _create_child(cls, name, parent: weakref.CallableProxyType, alias_path=None):
+def _create_child(
+    cls,
+    name,
+    parent: Base | weakref.ProxyType | weakref.CallableProxyType,
+    alias_path=None,
+):
     if alias_path or isinstance(parent, _Alias):
         bases = (cls,)
         # True child of parent alias is already derived from _Alias.
@@ -2571,7 +2571,8 @@ class Action(Base):
         if hasattr(attr, "set_state"):
             _warn_state_assignment(name)
         try:
-            return attr.set_state(value)
+            # set_state() ever returns something that isn't `None`, typechecker would report a Violation on a perfectly valid assignment
+            attr.set_state(value)
         except Exception as ex:
             if hasattr(attr, "allowed_values"):
                 allowed = attr.allowed_values()
@@ -3466,13 +3467,12 @@ def _gethash(obj_info):
     return dhash.hexdigest()
 
 
-@no_runtime_type_check
 def get_root(
     flproxy: Any,
     version: str = "",
     interrupt: Any | None = None,
     is_interruptible_command: Callable[[str], bool] | None = None,
-    file_transfer_service: "FileTransferStrategy | None" = None,
+    file_transfer_service: FileTransferStrategy | None = None,
     scheme_eval: Callable[[str], StateType] | None = None,
 ) -> Group:
     """Get the root settings object.

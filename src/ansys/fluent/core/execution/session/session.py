@@ -63,7 +63,6 @@ if TYPE_CHECKING:
         ContainerArgsWithoutDryRunMode,
     )
     from ansys.fluent.core.execution.launcher.pim_launcher import PIMArgsWithoutMode
-    from ansys.fluent.core.resilient import ResilientConfig
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
@@ -72,6 +71,7 @@ from ansys.fluent.core.diagnostics.exceptions import (
     PyFluentUserWarning,
 )
 from ansys.fluent.core.diagnostics.journaling import Journal
+from ansys.fluent.core.resilient.engine.config import ResilientConfig
 from ansys.fluent.core.rpvars import RPVars
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.utils.deprecate import deprecate_function
@@ -99,7 +99,6 @@ def _parse_server_info_file(file_name: str):
         return ip, port, password
 
 
-@no_runtime_type_check
 class BaseSession:
     """Encapsulates a Fluent session.
 
@@ -581,6 +580,7 @@ class BaseSession:
     ) -> tuple[str, str]: ...
 
     @classmethod
+    # beartype does not support `**kwargs: Unpack[TypedDict]` hints.
     @no_runtime_type_check
     def from_install(  # pylint: disable=missing-param-doc
         cls,
@@ -708,6 +708,7 @@ class BaseSession:
     ) -> dict[str, Any]: ...
 
     @classmethod
+    # beartype does not support `**kwargs: Unpack[TypedDict]` hints.
     @no_runtime_type_check
     def from_container(  # pylint: disable=missing-param-doc
         cls,
@@ -817,6 +818,7 @@ class BaseSession:
         )
 
     @classmethod
+    # beartype does not support `**kwargs: Unpack[TypedDict]` hints.
     @no_runtime_type_check
     def from_pim(  # pylint: disable=missing-param-doc
         cls,
@@ -972,7 +974,7 @@ class BaseSession:
 def _apply_resilient_mode(
     session: Any,
     resilient_mode: bool,
-    resilient_config: "ResilientConfig | None",
+    resilient_config: ResilientConfig | None,
     *,
     launched: bool,
 ) -> Any:

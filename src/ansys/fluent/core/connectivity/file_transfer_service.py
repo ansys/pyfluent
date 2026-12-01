@@ -47,7 +47,7 @@ import os
 import pathlib
 import secrets
 import shutil
-from typing import Any, Protocol
+from typing import Any, Protocol, runtime_checkable
 import warnings
 
 from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
@@ -78,6 +78,7 @@ class PyPIMConfigurationError(ConnectionError):
         super().__init__("PyPIM is not configured.")
 
 
+@runtime_checkable
 class FileTransferStrategy(Protocol):
     """Provides the file transfer strategy."""
 

@@ -31,7 +31,8 @@ These types describe values exchanged with a settings backend:
 * ``PrimitiveStateType`` combines scalar and typed-list states.
 * ``DictStateType`` maps child names to states; ``ListStateType`` holds states
   in order.
-* ``StateType`` combines primitive, dictionary, and list states recursively.
+* ``StateType`` combines primitive, ``None``, dictionary, and list states
+  recursively.
 
 Transport and service contracts can use these definitions without depending on
 Fluent's object framework. ``ansys.fluent.core.solver.flobject`` re-exports them
@@ -56,6 +57,7 @@ PrimitiveStateType = Union[
     StringListType,
     BoolListType,
 ]
-DictStateType = dict[str, "StateType"]
-ListStateType = list["StateType"]
-StateType = Union[PrimitiveStateType, DictStateType, ListStateType]
+# A PEP 695 alias lets runtime checkers resolve the recursion.
+type StateType = PrimitiveStateType | None | dict[str, StateType] | list[StateType]
+DictStateType = dict[str, StateType]
+ListStateType = list[StateType]

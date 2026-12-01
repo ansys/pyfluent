@@ -402,6 +402,8 @@ def _validate_gpu(gpu: bool | list[int] | None, dimension: Dimension | int | Non
 LauncherArgsT = TypeVar("LauncherArgsT", bound=LauncherArgsBase)
 
 
+# The return hint names session classes that would cause a circular import
+# (session.py imports this module), so beartype cannot resolve it at runtime.
 @no_runtime_type_check
 def _get_argvals_and_session(
     argvals: LauncherArgsT,
