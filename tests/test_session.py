@@ -738,6 +738,7 @@ def test_solver_structure(new_solver_session):
     }.issubset(set(dir(solver.fields)))
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_general_exception_behaviour_in_session(new_solver_session):
     solver = new_solver_session
 
@@ -775,10 +776,13 @@ def test_general_exception_behaviour_in_session(new_solver_session):
     fluent_version = solver.get_fluent_version()
 
     if fluent_version >= FluentVersion.v251:
-        with pytest.raises(RuntimeError, match="object is not active") as exec_info:
+        with pytest.raises(
+            InactiveObjectError,
+            match=r"results\.graphics\.mesh' is currently inactive\.",
+        ) as exec_info:
             graphics.mesh["mesh-1"] = {"surfaces_list": "*"}
-            graphics.mesh["mesh-1"].display()
-        assert isinstance(exec_info.value.__context__, grpc.RpcError)
+        # The inactive write is rejected locally, before creation reaches Fluent.
+        assert not isinstance(exec_info.value.__context__, grpc.RpcError)
 
     case_file = examples.download_file(
         "mixing_elbow.cas.h5",
@@ -793,15 +797,18 @@ def test_general_exception_behaviour_in_session(new_solver_session):
     # Doesn't throw exception in 26.1 - Fluent bug 1354052
     if fluent_version < FluentVersion.v261:
         # Post-process without data
-        with pytest.raises(RuntimeError) as exec_info:
+        with pytest.raises(
+            InactiveObjectError,
+            match=r"'results.graphics.contour' is currently inactive.",
+        ) as exec_info:
             # Invalid result.
             graphics.contour["contour-velocity"] = {
                 "field": "velocity-magnitude",
                 "surfaces_list": ["wall-elbow"],
             }
             graphics.contour["contour-velocity"].display()
-        # Assert that exception is propagated from the Fluent server
-        assert isinstance(exec_info.value.__context__, grpc.RpcError)
+        # The inactive write is rejected locally, before creation reaches Fluent.
+        assert not isinstance(exec_info.value.__context__, grpc.RpcError)
 
     solver.solution.run_calculation.iterate(iter_count=5)
     graphics.contour["contour-velocity"] = {

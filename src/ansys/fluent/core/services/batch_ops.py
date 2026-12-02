@@ -51,6 +51,10 @@ class BatchOps:
     queueing an operation for batch execution, and we must ensure that they do not
     depend on previously queued operations.
 
+    Solver settings mutations defer activity checks to Fluent during batch execution,
+    since earlier queued operations may activate their targets. Reads still inspect
+    the current server state.
+
 
     For example,
 
@@ -107,6 +111,8 @@ class BatchOps:
         if cls.instance() is None:
             instance = super().__new__(cls)
             instance._service = session._batch_ops_service
+            # Only this session's settings may defer mutation checks to this batch.
+            instance._settings_service = session._settings_service
             instance._ops: list[BatchOps.Op] = []
             instance.batching = False
             cls._instance = weakref.ref(instance)
