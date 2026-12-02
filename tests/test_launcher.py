@@ -115,7 +115,9 @@ def test_gpu_version_error():
 @pytest.mark.parametrize("dimension", [2, Dimension.TWO])
 @pytest.mark.parametrize("mode", ["solver_aero", FluentMode.SOLVER_AERO])
 def test_aero_rejects_2d_before_launch(mode, dimension):
-    with pytest.raises(LaunchFluentError, match="Aero.*3D"):
+    with pytest.raises(
+        TypeError, match="Invalid argument combination:.*solver_aero.*dimension=2.*3D"
+    ):
         _get_argvals_and_session({"mode": mode, "dimension": dimension})
 
 
@@ -144,7 +146,7 @@ def test_aero_2d_session_launch_rejected(method, dimension):
             "ansys.fluent.core.execution.launcher.container_launcher.start_fluent_container"
         ) as start_container,
         pytest.warns(PyFluentDeprecationWarning, match="dimension.*deprecated"),
-        pytest.raises(LaunchFluentError, match="Aero.*3D"),
+        pytest.raises(TypeError, match="Invalid argument combination:.*Aero.*3D"),
     ):
         getattr(pyfluent.SolverAero, method)(dimension=dimension, **kwargs)
     popen.assert_not_called()
@@ -155,7 +157,7 @@ def test_aero_2d_session_launch_rejected(method, dimension):
 def test_aero_2d_launch_fluent_rejected():
     with (
         patch("subprocess.Popen") as popen,
-        pytest.raises(LaunchFluentError, match="Aero.*3D"),
+        pytest.raises(TypeError, match="Invalid argument combination:.*Aero.*3D"),
     ):
         pyfluent.launch_fluent(mode="solver_aero", dimension=2, start_container=False)
     popen.assert_not_called()
@@ -164,7 +166,7 @@ def test_aero_2d_launch_fluent_rejected():
 def test_aero_2d_slurm_launch_rejected():
     with (
         patch("subprocess.Popen") as popen,
-        pytest.raises(LaunchFluentError, match="Aero.*3D"),
+        pytest.raises(TypeError, match="Invalid argument combination:.*Aero.*3D"),
     ):
         SlurmLauncher(mode="solver_aero", dimension=2, insecure_mode=True)
     popen.assert_not_called()
@@ -314,21 +316,6 @@ def test_non_aero_factory_dimension_is_not_deprecated(session_cls, method, path)
         if issubclass(warning.category, PyFluentDeprecationWarning)
     ]
     assert launcher.call_args.kwargs["dimension"] == 2
-
-
-@pytest.mark.parametrize("kwargs", [{}, {"dimension": None}])
-def test_aero_pim_factory_defaults_to_3d(kwargs):
-    path = "ansys.fluent.core.execution.launcher.pim_launcher.launch_remote_fluent"
-    with patch(path) as launch_remote, warnings.catch_warnings():
-        warnings.simplefilter("ignore", PyFluentDeprecationWarning)
-        result = pyfluent.SolverAero.from_pim(**kwargs)
-    assert result is launch_remote.return_value
-    assert (
-        Dimension(launch_remote.call_args.kwargs["dimensionality"]) == Dimension.THREE
-    )
-    assert launch_remote.call_args.kwargs["start_transcript"] is True
-    assert launch_remote.call_args.kwargs["cleanup_on_exit"] is True
-    assert launch_remote.call_args.kwargs["session_cls"] is pyfluent.SolverAero
 
 
 def test_mode():

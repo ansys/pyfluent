@@ -540,8 +540,8 @@ def launch_fluent(
     ------
     UnexpectedKeywordArgument
         If an unexpected keyword argument is provided.
-    LaunchFluentError
-        If a two-dimensional Fluent Aero session is requested.
+    TypeError
+        If an invalid argument combination requests a two-dimensional Fluent Aero session.
     ValueError
         If both ``use_docker_compose`` and ``use_podman_compose`` are set to ``True``.
 

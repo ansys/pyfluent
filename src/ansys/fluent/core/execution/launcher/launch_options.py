@@ -411,8 +411,9 @@ def _get_argvals_and_session(
         argvals.get("mode") in (FluentMode.SOLVER_AERO, FluentMode.SOLVER_AERO.value)
         and Dimension(argvals.get("dimension")) == Dimension.TWO
     ):
-        raise exceptions.AeroDimensionError(
-            "Fluent Aero supports only 3D simulations; 2D launches are not supported."
+        raise TypeError(
+            "Invalid argument combination: mode='solver_aero' and dimension=2. "
+            "Fluent Aero supports only 3D simulations."
         )
     _validate_gpu(argvals.get("gpu"), argvals.get("dimension"))
     argvals["graphics_driver"] = _get_graphics_driver(

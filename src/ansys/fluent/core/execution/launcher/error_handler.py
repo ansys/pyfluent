@@ -71,14 +71,6 @@ class LaunchFluentError(Exception):
         super().__init__(details)
 
 
-class AeroDimensionError(LaunchFluentError):
-    """Raised when a two-dimensional Fluent Aero session is requested."""
-
-    def __init__(self, message):  # noqa: B042
-        # No launch command exists yet for this validation error.
-        Exception.__init__(self, message)
-
-
 def _process_kwargs(kwargs):
     """Verify whether keyword arguments are valid or not.
 
