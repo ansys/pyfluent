@@ -164,12 +164,6 @@ class PIMLauncher:
             )
         self.argvals, self.new_session = _get_argvals_and_session(kwargs)
         self.file_transfer_service = file_transfer_service
-        self.argvals.setdefault("product_version", None)
-        self.argvals.setdefault("dimension", Dimension.THREE)
-        if self.argvals.get("cleanup_on_exit") is None:
-            self.argvals["cleanup_on_exit"] = True
-        if self.argvals.get("start_transcript") is None:
-            self.argvals["start_transcript"] = True
         if self.argvals.get("start_timeout") is None:
             self.argvals["start_timeout"] = 60
 
