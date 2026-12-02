@@ -49,8 +49,7 @@ Use this method when:
   pre_post = PrePost.from_install()
 
 Fluent Aero supports only three-dimensional simulations. 
-The ``dimension`` argument is deprecated for the ``SolverAero`` launch methods;
-omit it when launching Aero.
+The ``dimension`` argument is deprecated for the ``SolverAero`` launch methods.
 
 
 .. _launch_in_container:
