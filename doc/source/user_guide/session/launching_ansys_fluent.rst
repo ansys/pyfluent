@@ -50,6 +50,8 @@ Use this method when:
 
 Fluent Aero supports only three-dimensional simulations. Requesting a
 two-dimensional Aero session raises ``LaunchFluentError`` before launch.
+The ``dimension`` argument is deprecated for the ``SolverAero`` launch methods;
+omit it when launching Aero.
 
 
 .. _launch_in_container:

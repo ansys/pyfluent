@@ -32,13 +32,25 @@ Inheritance
         └── SolverAero      ← this class
 """
 
-from typing import Any
+from typing import TYPE_CHECKING, Any, Literal, overload
+
+from typing_extensions import Unpack
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.services.object_model import PySimpleMenuGeneric
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.solver.session.solver import Solver
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.execution.launcher.container_launcher import (
+        ContainerArgsWithoutDryRunMode,
+    )
+    from ansys.fluent.core.execution.launcher.pim_launcher import PIMArgsWithoutMode
+    from ansys.fluent.core.execution.launcher.standalone_launcher import (
+        StandaloneArgsWithoutDryRunMode,
+    )
+    from ansys.fluent.core.execution.session.session import BaseSession
 
 
 class SolverAero(Solver):
@@ -55,6 +67,86 @@ class SolverAero(Solver):
     aero
         Root of the Aero datamodel application object (``Case.App``).
     """
+
+    @overload
+    @classmethod
+    def from_install(
+        cls,
+        *,
+        dry_run: Literal[False] = False,
+        **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
+    ) -> "BaseSession": ...
+
+    @overload
+    @classmethod
+    def from_install(
+        cls,
+        *,
+        dry_run: Literal[True],
+        **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
+    ) -> tuple[str, str]: ...
+
+    @classmethod
+    def from_install(
+        cls,
+        *,
+        dry_run: bool = False,
+        **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
+    ) -> "BaseSession | tuple[str, str]":
+        """Launch Fluent Aero from a local Fluent installation.
+
+        Fluent Aero supports only 3D simulations. For launcher options, see
+        :meth:`~ansys.fluent.core.execution.session.session.BaseSession.from_install`.
+        """
+        if dry_run:
+            return super().from_install(dry_run=True, **kwargs)
+        return super().from_install(dry_run=False, **kwargs)
+
+    @overload
+    @classmethod
+    def from_container(
+        cls,
+        *,
+        dry_run: Literal[False] = False,
+        **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
+    ) -> "BaseSession": ...
+
+    @overload
+    @classmethod
+    def from_container(
+        cls,
+        *,
+        dry_run: Literal[True],
+        **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
+    ) -> dict[str, Any]: ...
+
+    @classmethod
+    def from_container(
+        cls,
+        *,
+        dry_run: bool = False,
+        **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
+    ) -> "BaseSession | dict[str, Any]":
+        """Launch Fluent Aero in a container.
+
+        Fluent Aero supports only 3D simulations. For launcher options, see
+        :meth:`~ansys.fluent.core.execution.session.session.BaseSession.from_container`.
+        """
+        if dry_run:
+            return super().from_container(dry_run=True, **kwargs)
+        return super().from_container(dry_run=False, **kwargs)
+
+    @classmethod
+    def from_pim(
+        cls,
+        **kwargs: Unpack["PIMArgsWithoutMode"],
+    ) -> "BaseSession":
+        """Launch Fluent Aero using PyPIM.
+
+        Fluent Aero supports only 3D simulations. For launcher options, see
+        :meth:`~ansys.fluent.core.execution.session.session.BaseSession.from_pim`.
+        """
+        return super().from_pim(**kwargs)
 
     def __init__(
         self,
