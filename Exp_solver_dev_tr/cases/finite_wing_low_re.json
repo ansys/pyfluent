@@ -1,0 +1,28 @@
+{
+  "case_id": "finite_wing_low_re",
+  "description": "Steady low-Re flow past a finite rectangular wing with configurable angle of attack.",
+  "settings": {
+    "length_x": 6.0,
+    "length_y": 3.0,
+    "length_z": 3.0,
+    "nx": 48,
+    "ny": 25,
+    "nz": 25,
+    "density": 1.0,
+    "dynamic_viscosity": 0.001,
+    "wing_leading_edge_x": 1.5,
+    "wing_chord": 1.0,
+    "wing_span": 1.5,
+    "wing_thickness": 0.12,
+    "angle_of_attack_degrees": 5.0,
+    "inlet_speed": 1.0,
+    "inlet_velocity_x": null,
+    "inlet_velocity_y": null,
+    "pseudo_time_step_cap": 0.005,
+    "minimum_pseudo_time_step": 1e-8,
+    "max_iterations": 200,
+    "cfl_limit": 0.25,
+    "pressure_tolerance": 1e-8,
+    "max_pressure_iterations": 1000
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "heated_rectangular_plate",
+  "description": "Steady plate heating with optional convective cooling on side edges.",
+  "settings": {
+    "width": 1.0,
+    "height": 1.0,
+    "nx": 50,
+    "ny": 50,
+    "thermal_conductivity": 10.0,
+    "left_temperature_c": null,
+    "right_temperature_c": null,
+    "bottom_temperature_c": 0.0,
+    "top_temperature_c": 100.0,
+    "max_iterations": 10000,
+    "residual_tolerance": 1e-8,
+    "relaxation_factor": 1.7,
+    "convection_enabled": true,
+    "convection_heat_transfer_coefficient_w_m2_k": 25.0,
+    "ambient_temperature_c": 20.0
+  }
+}

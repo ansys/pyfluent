@@ -1,0 +1,30 @@
+{
+  "case_id": "turek_hron_fsi1",
+  "description": "Channel flow past a fixed cylinder with a flexible cantilever beam.",
+  "settings": {
+    "width": 2.5,
+    "height": 0.41,
+    "nx": 120,
+    "ny": 24,
+    "fluid_density": 1000.0,
+    "dynamic_viscosity": 1.0,
+    "inlet_mean_speed": 1.0,
+    "cylinder_center_x": 0.2,
+    "cylinder_center_y": 0.2,
+    "cylinder_radius": 0.05,
+    "beam_root_x": 0.25,
+    "beam_root_y": 0.2,
+    "beam_length": 0.35,
+    "beam_thickness": 0.02,
+    "beam_density": 10000.0,
+    "youngs_modulus": 1400000.0,
+    "beam_elements": 12,
+    "time_step": 0.001,
+    "max_steps": 100,
+    "end_time": null,
+    "minimum_time_step": 1e-12,
+    "cfl_limit": 0.4,
+    "coupling_tolerance": 1e-6,
+    "max_inner_iterations_per_time_step": 200
+  }
+}

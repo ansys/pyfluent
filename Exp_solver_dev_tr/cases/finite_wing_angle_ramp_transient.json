@@ -1,0 +1,39 @@
+{
+  "case_id": "finite_wing_angle_ramp_transient",
+  "description": "Transient low-Re flow past a finite wing as angle of attack ramps from 0 to 5 degrees over 5 seconds.",
+  "settings": {
+    "length_x": 10.0,
+    "length_y": 3.0,
+    "length_z": 3.0,
+    "nx": 80,
+    "ny": 25,
+    "nz": 25,
+    "density": 1.0,
+    "dynamic_viscosity": 0.001,
+    "wing_leading_edge_x": 2.0,
+    "wing_chord": 1.0,
+    "wing_span": 1.5,
+    "wing_thickness": 0.12,
+    "angle_of_attack_degrees": 0.0,
+    "inlet_speed": 1.0,
+    "inlet_velocity_x": null,
+    "inlet_velocity_y": null,
+    "cfl_limit": 0.25,
+    "pressure_tolerance": 1e-8,
+    "max_pressure_iterations": 1000
+  },
+  "transient": {
+    "end_time": 5.0,
+    "time_step_cap": 0.01,
+    "minimum_time_step": 1e-8,
+    "outlet_sponge_length": 2.0,
+    "angle_of_attack_schedule": [
+      [0.0, 0.0],
+      [1.0, 1.0],
+      [2.0, 2.0],
+      [3.0, 3.0],
+      [4.0, 4.0],
+      [5.0, 5.0]
+    ]
+  }
+}
