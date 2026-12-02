@@ -54,14 +54,6 @@ DETAIL_MODULES = {
 }
 
 
-DETAIL_MODULES = {
-    "ansys.fluent.core.meshing.meshing_workflow",
-    "ansys.fluent.core.solver.error_message",
-    "ansys.fluent.core.solver.flobject",
-    "ansys.fluent.core.solver.flunits",
-}
-
-
 def _write_common_options(rst_file, module_name):
     excluded = "__weakref__, __dict__"
     if module_name in {
@@ -123,10 +115,7 @@ def _write_module_page(source_path):
     with output_path.open("w", encoding="utf8") as rst_file:
         if module_name in DETAIL_MODULES:
             rst_file.write(":orphan:\n\n")
-        title = (
-            module_name if source_path.parent == SOURCE_PACKAGE else source_path.stem
-        )
-        _write_api_page(rst_file, title, "automodule", module_name)
+        _write_api_page(rst_file, module_name)
 
 
 def _write_hidden_pages():
@@ -156,7 +145,6 @@ def _write_package_index(source_path):
         else "api_contents.rst"
     )
     output_path = output_directory / index_name
-    title = package_name if len(relative_path.parts) <= 1 else source_path.name
 
     with output_path.open("w", encoding="utf8") as rst_file:
         if package_name == "ansys.fluent.core.meshing":
@@ -221,11 +209,11 @@ def _write_package_index(source_path):
         }:
             rst_file.write(
                 f".. _ref_{package_name.replace('.', '_')}:\n\n"
-                f"{title}\n{'=' * len(title)}\n\n"
+                f"{package_name}\n{'=' * len(package_name)}\n\n"
                 f".. automodule:: {package_name}\n    :no-members:\n"
             )
         else:
-            _write_api_page(rst_file, title, "automodule", package_name)
+            _write_api_page(rst_file, package_name)
         rst_file.write("\n.. toctree::\n")
         rst_file.write("    :maxdepth: 2\n")
         rst_file.write("    :hidden:\n\n")
