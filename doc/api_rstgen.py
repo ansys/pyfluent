@@ -35,15 +35,15 @@ SKIP_FILES = {
 
 # Modules documented on standalone pages that are reachable through
 # cross-references from docstrings but kept out of the API reference toctree.
-HIDDEN_MODULES = {
-    "ansys.fluent.core.workflow": "Workflow",
-    "ansys.fluent.core.services.events": "Events",
-    "ansys.fluent.core.services.monitors": "Monitor",
-    "ansys.fluent.core.services.health_check": "Health check",
-    "ansys.fluent.core.services.application_runtime": "Application runtime",
-    "ansys.fluent.core.services.scheme_interpreter": "Scheme interpreter",
-    "ansys.fluent.core.rpvars": "RP Vars",
-}
+HIDDEN_MODULES = (
+    "ansys.fluent.core.workflow",
+    "ansys.fluent.core.services.events",
+    "ansys.fluent.core.services.monitors",
+    "ansys.fluent.core.services.health_check",
+    "ansys.fluent.core.services.application_runtime",
+    "ansys.fluent.core.services.scheme_interpreter",
+    "ansys.fluent.core.rpvars",
+)
 
 
 DETAIL_MODULES = {
@@ -75,11 +75,10 @@ def _write_common_options(rst_file, module_name):
     )
 
 
-def _write_api_page(rst_file, title, directive, module_name):
+def _write_api_page(rst_file, module_name):
     rst_file.write(f".. _ref_{module_name.replace('.', '_')}:\n\n")
-    rst_file.write(f"{title}\n")
-    rst_file.write(f"{'=' * len(title)}\n\n")
-    rst_file.write(f".. {directive}:: {module_name}\n")
+    rst_file.write(f"{module_name}\n{'=' * len(module_name)}\n\n")
+    rst_file.write(f".. automodule:: {module_name}\n")
     _write_common_options(rst_file, module_name)
 
 
@@ -100,7 +99,7 @@ def _documented_children(source_path):
     for child in source_path.iterdir():
         if (
             child.name in SKIP_DIRECTORIES
-            or child.name.startswith("_")
+            or child.name.startswith((".", "_"))
             or child.stem in SKIP_FILES
         ):
             continue
@@ -116,10 +115,7 @@ def _write_module_page(source_path):
     with output_path.open("w", encoding="utf8") as rst_file:
         if module_name in DETAIL_MODULES:
             rst_file.write(":orphan:\n\n")
-        title = (
-            module_name if source_path.parent == SOURCE_PACKAGE else source_path.stem
-        )
-        _write_api_page(rst_file, title, "automodule", module_name)
+        _write_api_page(rst_file, module_name)
 
 
 def _write_hidden_pages():
@@ -131,11 +127,11 @@ def _write_hidden_pages():
     """
     output_directory = API_DIR / "hidden"
     output_directory.mkdir(parents=True, exist_ok=True)
-    for module_name, title in HIDDEN_MODULES.items():
+    for module_name in HIDDEN_MODULES:
         output_path = output_directory / f"{module_name.replace('.', '_')}.rst"
         with output_path.open("w", encoding="utf8") as rst_file:
             rst_file.write(":orphan:\n\n")
-            _write_api_page(rst_file, title, "automodule", module_name)
+            _write_api_page(rst_file, module_name)
 
 
 def _write_package_index(source_path):
@@ -149,7 +145,6 @@ def _write_package_index(source_path):
         else "api_contents.rst"
     )
     output_path = output_directory / index_name
-    title = package_name if len(relative_path.parts) <= 1 else source_path.name
 
     with output_path.open("w", encoding="utf8") as rst_file:
         if package_name == "ansys.fluent.core.meshing":
@@ -214,11 +209,11 @@ def _write_package_index(source_path):
         }:
             rst_file.write(
                 f".. _ref_{package_name.replace('.', '_')}:\n\n"
-                f"{title}\n{'=' * len(title)}\n\n"
+                f"{package_name}\n{'=' * len(package_name)}\n\n"
                 f".. automodule:: {package_name}\n    :no-members:\n"
             )
         else:
-            _write_api_page(rst_file, title, "automodule", package_name)
+            _write_api_page(rst_file, package_name)
         rst_file.write("\n.. toctree::\n")
         rst_file.write("    :maxdepth: 2\n")
         rst_file.write("    :hidden:\n\n")

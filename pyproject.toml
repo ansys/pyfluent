@@ -246,7 +246,7 @@ name = "Changed"
 showcontent = true
 
 [tool.bandit]
-exclude_dirs = ["src/ansys/fluent/core/generated", "examples", "tests"]
+exclude_dirs = ["src/ansys/fluent/core/generated", "doc/_build/*", "examples", "tests"]
 skips = [
     "B403", # Only for pickle module.
     "B404",
