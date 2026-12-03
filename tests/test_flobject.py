@@ -1041,6 +1041,7 @@ def test_get_cls_named_object_mixins_and_command_filtering():
 def test_get_cls_aliases_allowed_values_and_deprecation_metadata():
     info = {
         "type": "string",
+        "has_allowed_values": True,
         "deprecated_version": "22.2",
         "has_migration_adapter": True,
         "child_aliases": {"legacy-name": "new-name"},
@@ -1066,6 +1067,68 @@ def test_get_cls_aliases_allowed_values_and_deprecation_metadata():
         "node", {"type": "real", "deprecated_version": "22.1"}, version="271"
     )
     assert cls_not_deprecated._deprecated_version == ""
+
+
+def test_allowed_value_object_api():
+    allowed_values = ["laminar", "k-omega"]
+    current_state = ["laminar"]
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: allowed_values if attr == "allowed-values" else True
+                for attr in attrs
+            }
+
+        def get_var(self, path):
+            return current_state[0]
+
+        def set_var(self, path, value):
+            current_state[0] = value
+
+    setting_class, _ = flobject.get_cls(
+        "model",
+        {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": ["laminar", "k-omega"],
+        },
+        version="271",
+    )
+    setting = setting_class("model")
+    setting.set_flproxy(ValueProxy())
+
+    allowed_objects = setting.allowed_values_as_objects()
+    assert allowed_objects == ["laminar", "k-omega"]
+    assert all(
+        isinstance(value, flobject._MaybeActiveString) for value in allowed_objects
+    )
+
+    current_value = setting.get()
+    assert current_value == setting.LAMINAR
+    assert current_value.is_active()
+
+    set_laminar = setting.set.laminar
+    allowed_values[:] = ["k-omega"]
+    with pytest.raises(ValueError):
+        set_laminar()
+    assert current_state[0] == "laminar"
+    assert not setting.LAMINAR.is_active()
+    assert "laminar" not in dir(setting.set)
+    assert "k_omega" in dir(setting.set)
+
+    setting.set.k_omega()
+    assert current_state[0] == "k-omega"
+
+    allowed_values[:] = ["server-only-value"]
+    dynamic_value = setting.allowed_values_as_objects()[0]
+    assert isinstance(dynamic_value, flobject._MaybeActiveString)
+    assert dynamic_value.is_active()
+    setting.set.server_only_value()
+    assert current_state[0] == "server-only-value"
+
+    with pytest.warns(PyFluentUserWarning, match="no generated setting constant"):
+        assert setting.get() == "server-only-value"
 
 
 def test_get_cls_list_command_name_handling_by_version():

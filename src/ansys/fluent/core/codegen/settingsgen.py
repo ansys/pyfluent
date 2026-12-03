@@ -40,6 +40,7 @@ from ansys.fluent.core.solver.flobject import (
     ListObject,
     NamedObject,
     _NamedObjectCommandBase,
+    _to_set_method_name,
     get_cls,
     to_constant_name,
     to_python_name,
@@ -400,6 +401,18 @@ def _write_optional_attrs(s, s_stub, data):
     if data["allowed_values"]:
         s.write(f"    _allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _allowed_values: list[str]\n")
+        set_methods = [
+            _to_set_method_name(value)
+            for value in data["allowed_values"]
+            if isinstance(value, str)
+        ]
+        s_stub.write("    class _Set:\n")
+        if set_methods:
+            for method in set_methods:
+                s_stub.write(f"        def {method}(self) -> None: ...\n")
+        else:
+            s_stub.write("        ...\n")
+        s_stub.write("    set: _Set\n")
     if data["has_migration_adapter"]:
         s.write("    _has_migration_adapter = True\n")
         s_stub.write("    _has_migration_adapter: bool\n")

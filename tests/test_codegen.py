@@ -905,6 +905,31 @@ def _prepare_settings_rstgen(monkeypatch, root):
     return settings_rstgen
 
 
+def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
+    monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
+    settings_static_info = {
+        "children": {
+            "model": {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar", "k-omega"],
+            }
+        },
+        "commands": {},
+        "queries": {},
+        "type": "group",
+    }
+
+    settingsgen.generate("271", {StaticInfoType.SETTINGS: settings_static_info})
+    stub = (tmp_path / "v271" / "solver" / "settings.pyi").read_text(encoding="utf-8")
+    ast.parse(stub)
+
+    assert "class _Set:" in stub
+    assert "        def laminar(self) -> None: ...\n" in stub
+    assert "        def k_omega(self) -> None: ...\n" in stub
+    assert "    set: _Set\n" in stub
+
+
 @pytest.mark.parametrize("version", ["242", "251", "261"])
 def test_named_object_commands_share_generated_bases(
     monkeypatch, tmp_path, mocker, version
