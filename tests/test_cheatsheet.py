@@ -20,13 +20,33 @@
 # SOFTWARE.
 
 import cheatsheet_validation
-from cheatsheet_validation import Block, checked_blocks, extract_blocks
+from cheatsheet_validation import (
+    Block,
+    _normalize_fluent_version,
+    checked_blocks,
+    extract_blocks,
+)
 import pytest
 
 
 def test_cheatsheet_blocks_are_classified_and_valid_python():
     for block in checked_blocks():
         block.compile()
+
+
+@pytest.mark.parametrize(
+    ("version", "expected"),
+    [
+        ("242", "24.2.0"),
+        ("251", "25.1.0"),
+        ("252", "25.2.0"),
+        ("261", "26.1.0"),
+        ("27.1", "27.1.0"),
+        ("27.2", "27.2.0"),
+    ],
+)
+def test_normalize_fluent_version(version, expected):
+    assert str(_normalize_fluent_version(version)) == expected
 
 
 def test_unclosed_python_block_is_rejected():

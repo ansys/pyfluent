@@ -33,6 +33,7 @@ import pytest
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
 from ansys.fluent.core.execution.docker.utils import get_grpc_launcher_args_for_gh_runs
+from ansys.fluent.core.utils.fluent_version import FluentVersion
 
 CHEATSHEET = (
     Path(__file__).resolve().parents[1]
@@ -118,6 +119,11 @@ def checked_blocks():
     return blocks
 
 
+def _normalize_fluent_version(version):
+    """Normalize CI aliases such as ``242`` to a canonical Fluent version."""
+    return Version(FluentVersion(version).value)
+
+
 def substitute_placeholders(block, replacements):
     """Replace only quoted file placeholders, leaving the example code unchanged."""
     counts = {}
@@ -185,7 +191,9 @@ def cheatsheet_context(tmp_path_factory, request):
             sessions.append(session)
             version = request.config.getoption("--fluent-version")
             if version:
-                assert Version(session.get_fluent_version().value) == Version(version)
+                assert Version(
+                    session.get_fluent_version().value
+                ) == _normalize_fluent_version(version)
             if _is_solver:
                 properties = session.connection_properties
                 namespace.update(
