@@ -645,6 +645,16 @@ def to_constant_name(fluent_name: str) -> str:
     return name
 
 
+def _to_set_method_name(fluent_name: str) -> str:
+    """Convert an allowed value to a Python method name for the set proxy."""
+    name = to_python_name(fluent_name).lower()
+    if not name or not name.isidentifier():
+        name = to_constant_name(fluent_name).lower()
+    if keyword.iskeyword(name):
+        name += "_"
+    return name
+
+
 _to_field_name_str = naming_strategy().to_string
 
 
@@ -3015,6 +3025,11 @@ class _NonCreatableNamedObjectMixin(collections.abc.MutableMapping[str, ChildTyp
 class AllowedValuesMixin:
     """Provides allowed values."""
 
+    @property
+    def set(self) -> "_AllowedValueSetter":
+        """Return methods for setting currently allowed values."""
+        return _AllowedValueSetter(self)
+
     def allowed_values(self) -> list[StateType] | str:
         """Get the allowed values of the object.
 
@@ -3029,6 +3044,49 @@ class AllowedValuesMixin:
             raise
         except Exception:
             return []
+
+    def allowed_values_as_objects(self) -> list[StateType]:
+        """Return allowed values as setting value objects where available.
+
+        Generated string constants are returned for represented values.
+        Values supplied dynamically by Fluent are returned as active string
+        objects. Non-string allowed values are returned unchanged.
+        """
+        allowed_values = self.allowed_values()
+        if isinstance(allowed_values, str):
+            allowed_values = [allowed_values]
+
+        values = []
+        for value in allowed_values:
+            if not isinstance(value, str):
+                values.append(value)
+                continue
+            value_object = getattr(self, to_constant_name(value), None)
+            if isinstance(value_object, _MaybeActiveString) and value_object == value:
+                values.append(value_object)
+            else:
+                values.append(
+                    _MaybeActiveString(
+                        value,
+                        is_active=lambda value=value: value in self.allowed_values(),
+                    )
+                )
+        return values
+
+    def get(self) -> StateType:
+        """Return the current value as its generated constant when available."""
+        state = self.get_state()
+        if isinstance(state, str):
+            value_object = getattr(self, to_constant_name(state), None)
+            if isinstance(value_object, _MaybeActiveString) and value_object == state:
+                return value_object
+        warnings.warn(
+            f"The current value {state!r} of '{self.python_path}' has no generated "
+            "setting constant; returning the value from get_state().",
+            PyFluentUserWarning,
+            stacklevel=2,
+        )
+        return state
 
 
 class _MaybeActiveString(str):
@@ -3056,6 +3114,51 @@ class _FlStringConstant:
 
     def __set__(self, instance, value):
         raise AttributeError("Cannot set a constant value.")
+
+
+class _AllowedValueSetter:
+    """Expose currently allowed setting values as no-argument methods."""
+
+    def __init__(self, setting: AllowedValuesMixin):
+        self._setting = setting
+
+    def _allowed_values(self) -> list[StateType]:
+        values = self._setting.allowed_values()
+        return [values] if isinstance(values, str) else values
+
+    def __dir__(self) -> set[str]:
+        names = {name for name in super().__dir__() if not name.startswith("_")}
+        names.update(
+            _to_set_method_name(value)
+            for value in self._allowed_values()
+            if isinstance(value, str)
+        )
+        return names
+
+    def __getattr__(self, name: str) -> Callable[[], None]:
+        value = next(
+            (
+                value
+                for value in self._allowed_values()
+                if isinstance(value, str) and _to_set_method_name(value) == name
+            ),
+            None,
+        )
+        if value is None:
+            raise AttributeError(
+                f"'{self._setting.python_path}.set' has no method '{name}'"
+            )
+
+        def set_value() -> None:
+            allowed_values = self._allowed_values()
+            if value not in allowed_values:
+                raise allowed_values_error(
+                    self._setting.python_path, value, allowed_values
+                )
+            self._setting.set_state(value)
+
+        set_value.__name__ = name
+        return set_value
 
 
 _bases_by_class = {}
