@@ -48,6 +48,11 @@ Use this method when:
   solver_icing = SolverIcing.from_install()
   pre_post = PrePost.from_install()
 
+Fluent Aero supports only three-dimensional simulations. 
+The ``dimension`` argument is deprecated for the ``SolverAero`` launch methods.
+If 2D is requested through these methods, a warning is issued and Fluent Aero
+starts in 3D.
+
 
 .. _launch_in_container:
 
