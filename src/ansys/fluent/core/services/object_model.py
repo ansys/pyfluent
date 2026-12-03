@@ -125,7 +125,7 @@ class ObjectModelBase:
         """Get state."""
         return self._service.get_state(rules, path)
 
-    def get_object_names(self, rules: str, path: str) -> list[str]:
+    def get_object_names(self, rules: str, path: str) -> Sequence[str]:
         """Get object names."""
         return self._service.get_object_names(rules, path)
 
@@ -272,11 +272,11 @@ class ObjectModelBase:
         """Get static info."""
         return self._service.get_static_info(rules)
 
-    def subscribe_events(self, request_dict: dict[str, Any]) -> dict[str, Any]:
+    def subscribe_events(self, request_dict: dict[str, Any]) -> list[dict[str, Any]]:
         """Subscribe events."""
         return self._service.subscribe_events(request_dict)
 
-    def unsubscribe_events(self, tags: list[str]) -> dict[str, Any]:
+    def unsubscribe_events(self, tags: list[str]) -> list[dict[str, Any]]:
         """Unsubscribe events."""
         return self._service.unsubscribe_events(tags)
 
@@ -1031,7 +1031,7 @@ class PyNamedObjectContainer:
         else:
             self.path = path
 
-    def get_object_names(self) -> list[str]:
+    def get_object_names(self) -> Sequence[str]:
         """Displays the name of objects within a container."""
         return self.service.get_object_names(
             self.rules, convert_path_to_se_path(self.path)
@@ -1399,7 +1399,7 @@ class PyArgumentsSubItem(_PyArgumentsSetattrMixin, PyCallableStateObject):
 
     getState = get_state
 
-    def set_state(self, state: ValueT) -> ValueT:
+    def set_state(self, state: ValueT) -> None:
         """Set state of the command argument."""
         self.parent.set_state({self.name: state})
 

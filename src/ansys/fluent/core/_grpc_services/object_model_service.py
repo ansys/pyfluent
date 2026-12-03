@@ -23,7 +23,7 @@
 
 """Wrapper over the object model gRPC service of Fluent (v1 proto API)."""
 
-from collections.abc import Callable, Generator, Sequence
+from collections.abc import Callable, Generator, Mapping, Sequence
 import logging
 from threading import Event, RLock
 from typing import Any
@@ -167,7 +167,7 @@ class SubscriptionList:
 class SubscribeEventError(RuntimeError):
     """Raised when server fails to subscribe from event."""
 
-    def __init__(self, request: dict[str, Any]) -> None:
+    def __init__(self, request: Mapping[str, object]) -> None:
         """Initialize SubscribeEventError."""
         super().__init__(f"Failed to subscribe event: {request}!")
 
@@ -240,13 +240,15 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.GetState(request, metadata=self._metadata)
         return _convert_variant_to_value(response.state)
 
-    def get_object_names(self, rules: str, path: str) -> list[str]:
+    def get_object_names(self, rules: str, path: str) -> Sequence[str]:
         """Get object names."""
         request = object_model_pb2.GetObjectNamesRequest(rules=rules, path=path)
         response = self._stub.GetObjectNames(request, metadata=self._metadata)
         return response.names
 
-    def rename(self, rules: str, path: str, new_name: str) -> None:
+    def rename(
+        self, rules: str, path: str, new_name: str
+    ) -> tuple[Variant, Sequence[str]]:
         """Rename an object."""
         request = object_model_pb2.RenameRequest(
             rules=rules, path=path, new_name=new_name, wait=True
@@ -256,7 +258,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def delete_child_objects(
         self, rules: str, path: str, obj_type: str, child_names: list[str]
-    ) -> None:
+    ) -> tuple[Variant, Sequence[str]]:
         """Delete child objects."""
         request = object_model_pb2.DeleteChildObjectsRequest(
             rules=rules, path=path + "/" + obj_type, wait=True
@@ -265,7 +267,9 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.DeleteChildObjects(request, metadata=self._metadata)
         return response.state, response.deleted_paths
 
-    def delete_all_child_objects(self, rules: str, path: str, obj_type: str) -> None:
+    def delete_all_child_objects(
+        self, rules: str, path: str, obj_type: str
+    ) -> tuple[Variant, Sequence[str]]:
         """Delete all child objects."""
         request = object_model_pb2.DeleteChildObjectsRequest(
             rules=rules, path=path + "/" + obj_type, delete_all=True, wait=True
@@ -273,14 +277,16 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.DeleteChildObjects(request, metadata=self._metadata)
         return response.state, response.deleted_paths
 
-    def set_state(self, rules: str, path: str, state: ValueT) -> None:
+    def set_state(
+        self, rules: str, path: str, state: ValueT
+    ) -> tuple[Variant, Sequence[str]]:
         """Set state."""
         request = object_model_pb2.SetStateRequest(rules=rules, path=path, wait=True)
         _convert_value_to_variant(state, request.state)
         response = self._stub.SetState(request, metadata=self._metadata)
         return response.state, response.deleted_paths
 
-    def fix_state(self, rules, path) -> None:
+    def fix_state(self, rules, path) -> tuple[Variant, Sequence[str]]:
         """Fix state."""
         request = object_model_pb2.FixStateRequest(
             rules=rules,
@@ -295,7 +301,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         path: str,
         dict_state: dict[str, ValueT],
         recursive=False,
-    ) -> None:
+    ) -> tuple[Variant, Sequence[str]]:
         """Update the dict."""
         request = object_model_pb2.UpdateDictRequest(
             rules=rules, path=path, wait=True, recursive=recursive
@@ -304,7 +310,9 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.UpdateDict(request, metadata=self._metadata)
         return response.state, response.deleted_paths
 
-    def create_object(self, rules: str, path: str, name: str) -> None:
+    def create_object(
+        self, rules: str, path: str, name: str
+    ) -> tuple[Variant, Sequence[str]]:
         """Create a named object."""
         request = object_model_pb2.CreateObjectRequest(
             rules=rules, path=path, name=name, wait=True
@@ -312,7 +320,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.CreateObject(request, metadata=self._metadata)
         return response.state, response.deleted_paths
 
-    def delete_object(self, rules: str, path: str) -> None:
+    def delete_object(self, rules: str, path: str) -> tuple[Variant, Sequence[str]]:
         """Delete an object."""
         request = object_model_pb2.DeleteObjectRequest(
             rules=rules, path=path, wait=True
@@ -322,7 +330,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def execute_command(
         self, rules: str, path: str, command: str, args: dict[str, ValueT]
-    ) -> ValueT:
+    ) -> tuple[ValueT, Variant, Sequence[str]]:
         """Execute the command."""
         request = object_model_pb2.ExecuteCommandRequest(
             rules=rules, path=path, command=command, wait=True
@@ -583,9 +591,9 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         rules: str,
         datamodel_return_state_changes: bool,
         no_commands_diff_state: bool,
-        *args: Any,
-        **kwargs: Any,
-    ) -> Generator[Any, None, None]:
+        *args,
+        **kwargs,
+    ) -> Generator[object_model_pb2.StreamStateChangesResponse, None, None] | None:
         """Processes events streaming."""
         data_model_request = object_model_pb2.StreamStateChangesRequest(*args, **kwargs)
         data_model_request.rules = rules
@@ -599,9 +607,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             stream_begin_method=stream_begin_method,
         )
 
-    def parse_streaming_response(
-        self, response: object_model_pb2.StreamStateChangesResponse
-    ) -> tuple[Variant, Sequence[str]]:
+    def parse_streaming_response(self, response) -> tuple[Variant, Sequence[str]]:
         """Parse v1 streaming response into canonical (state, deleted_paths) form."""
         return response.state, response.deleted_paths
 
@@ -620,9 +626,9 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         id: str,
         started_evt: Event,
         # v1 StreamEventsRequest carries no arguments; v0 forwards them.
-        *args: Any,  # pyright: ignore[reportUnusedParameter]
-        **kwargs: Any,  # pyright: ignore[reportUnusedParameter]
-    ) -> Generator[Any, None, None]:
+        *args,  # pyright: ignore[reportUnusedParameter]
+        **kwargs,  # pyright: ignore[reportUnusedParameter]
+    ) -> Generator[object_model_pb2.StreamEventsResponse, None, None] | None:
         """Begin v1 event streaming."""
         request = object_model_pb2.StreamEventsRequest()
         return self.begin_streaming(
@@ -632,9 +638,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             stream_begin_method=self._event_stream_begin_method,
         )
 
-    def parse_event_response(
-        self, response: object_model_pb2.StreamEventsResponse
-    ) -> tuple[str | None, tuple[ValueT, ...]]:
+    def parse_event_response(self, response) -> tuple[str | None, tuple[ValueT, ...]]:
         """Parse a v1 event streaming response into (event_type, cb_args) form."""
         if response.HasField("created_event_response"):
             return "created", (
