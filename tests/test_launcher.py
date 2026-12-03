@@ -116,7 +116,7 @@ def test_gpu_version_error():
 @pytest.mark.parametrize("mode", ["solver_aero", FluentMode.SOLVER_AERO])
 def test_aero_rejects_2d_before_launch(mode, dimension):
     with pytest.raises(
-        TypeError, match="Invalid argument combination:.*solver_aero.*dimension=2.*3D"
+        ValueError, match="Invalid argument combination:.*solver_aero.*dimension=2.*3D"
     ):
         _get_argvals_and_session({"mode": mode, "dimension": dimension})
 
@@ -158,7 +158,7 @@ def test_aero_2d_session_launch_switches_to_3d(method, dimension):
 def test_aero_2d_launch_fluent_rejected():
     with (
         patch("subprocess.Popen") as popen,
-        pytest.raises(TypeError, match="Invalid argument combination:.*Aero.*3D"),
+        pytest.raises(ValueError, match="Invalid argument combination:.*Aero.*3D"),
     ):
         pyfluent.launch_fluent(mode="solver_aero", dimension=2, start_container=False)
     popen.assert_not_called()
@@ -167,7 +167,7 @@ def test_aero_2d_launch_fluent_rejected():
 def test_aero_2d_slurm_launch_rejected():
     with (
         patch("subprocess.Popen") as popen,
-        pytest.raises(TypeError, match="Invalid argument combination:.*Aero.*3D"),
+        pytest.raises(ValueError, match="Invalid argument combination:.*Aero.*3D"),
     ):
         SlurmLauncher(mode="solver_aero", dimension=2, insecure_mode=True)
     popen.assert_not_called()
