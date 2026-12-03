@@ -64,6 +64,7 @@ import string
 import sys
 import types
 from typing import (
+    TYPE_CHECKING,
     Any,
     ForwardRef,
     Generic,
@@ -85,11 +86,15 @@ from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
 )
-from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
 from ansys.fluent.core.services.batch_ops import BatchOps
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.connectivity.file_transfer_service import (
+        FileTransferStrategy,
+    )
 from ansys.fluent.core.utils.get_completer_info import (
     get_completer_info as _get_completer_info,
 )
@@ -3551,6 +3556,9 @@ def _gethash(obj_info):
     return dhash.hexdigest()
 
 
+# ``FileTransferStrategy`` is imported only under TYPE_CHECKING,
+# so a runtime checker cannot resolve this hint.
+@no_runtime_type_check
 def get_root(
     flproxy: Any,
     version: str = "",

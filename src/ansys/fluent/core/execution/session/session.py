@@ -60,6 +60,9 @@ if TYPE_CHECKING:
         ContainerArgsWithoutDryRunMode,
     )
     from ansys.fluent.core.execution.launcher.pim_launcher import PIMArgsWithoutMode
+    from ansys.fluent.core.execution.launcher.standalone_launcher import (
+        StandaloneArgsWithoutDryRunMode,
+    )
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
