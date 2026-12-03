@@ -240,14 +240,3 @@ def cheatsheet_context(tmp_path_factory, request):
                 cleanup.callback(path.unlink, missing_ok=True)
             for session in sessions:
                 cleanup.callback(session.exit)
-
-
-@pytest.mark.parametrize("block", checked_blocks(), ids=lambda block: block.section)
-def test_cheatsheet_examples(block, cheatsheet_context, request):
-    """Run each documented block as a separately reported Fluent test."""
-    namespace, case, created_files, replacements = cheatsheet_context
-    if block.section == "Watertight geometry workflow":
-        replacements["<geometry_file>"] = [
-            request.getfixturevalue("mixing_elbow_geometry_filename")
-        ]
-    execute_block(block, namespace, case, created_files, replacements)

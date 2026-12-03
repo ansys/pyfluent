@@ -23,10 +23,47 @@ import cheatsheet_validation
 from cheatsheet_validation import Block, checked_blocks, extract_blocks
 import pytest
 
+cheatsheet_context = cheatsheet_validation.cheatsheet_context
+
 
 def test_cheatsheet_blocks_are_classified_and_valid_python():
     for block in checked_blocks():
         block.compile()
+
+
+@pytest.mark.fluent_version(">=26.1")
+def test_cheatsheet_examples(cheatsheet_context, request):
+    """Run the documented blocks in order with their shared Fluent sessions."""
+    namespace, case, created_files, replacements = cheatsheet_context
+    for block in cheatsheet_validation.checked_blocks():
+        if block.section == "Watertight geometry workflow":
+            replacements["<geometry_file>"] = [
+                request.getfixturevalue("mixing_elbow_geometry_filename")
+            ]
+        cheatsheet_validation.execute_block(
+            block, namespace, case, created_files, replacements
+        )
+
+
+def test_cheatsheet_examples_run_in_order(mocker):
+    blocks = [
+        Block("Quick Start", 1, ""),
+        Block("Watertight geometry workflow", 1, ""),
+        Block("Solution", 1, ""),
+    ]
+    mocker.patch.object(cheatsheet_validation, "checked_blocks", return_value=blocks)
+    execute = mocker.patch.object(cheatsheet_validation, "execute_block")
+    request = mocker.Mock()
+    request.getfixturevalue.return_value = "geometry.pmdb"
+    namespace, case, created_files, replacements = {}, "case", [], {}
+
+    test_cheatsheet_examples((namespace, case, created_files, replacements), request)
+
+    assert [call.args[0] for call in execute.call_args_list] == blocks
+    for call in execute.call_args_list:
+        assert call.args[1:] == (namespace, case, created_files, replacements)
+    assert replacements["<geometry_file>"] == ["geometry.pmdb"]
+    request.getfixturevalue.assert_called_once_with("mixing_elbow_geometry_filename")
 
 
 def test_unclosed_python_block_is_rejected():
