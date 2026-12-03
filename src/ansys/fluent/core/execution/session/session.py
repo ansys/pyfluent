@@ -926,8 +926,8 @@ class BaseSession:
         cls,
         ip: str | None = None,
         port: int | None = None,
-        server_info_file_name: str | None = None,
         password: str | None = None,
+        server_info_file_name: str | None = None,
         allow_remote_host: bool = False,
         certificates_folder: str | None = None,
         insecure_mode: bool = False,
@@ -946,12 +946,12 @@ class BaseSession:
             environment variable ``PYFLUENT_FLUENT_PORT=<port>`` to set a default
             value. The explicit value of ``port`` takes precedence over
             ``PYFLUENT_FLUENT_PORT=<port>``.
+        password : str, optional
+            Password to connect to existing Fluent instance.
         server_info_file_name: str
             Path to server-info file written out by Fluent server. The default is
             ``None``. PyFluent uses the connection information in the file to
             connect to a running Fluent session.
-        password : str, optional
-            Password to connect to existing Fluent instance.
         allow_remote_host : bool, optional
             Whether to allow connecting to a remote Fluent instance.
         certificates_folder : str, optional
@@ -971,8 +971,8 @@ class BaseSession:
         session = connect_to_fluent(
             ip=ip,
             port=port,
-            server_info_file_name=server_info_file_name,
             password=password,
+            server_info_file_name=server_info_file_name,
             allow_remote_host=allow_remote_host,
             certificates_folder=certificates_folder,
             insecure_mode=insecure_mode,
