@@ -25,6 +25,71 @@ import pytest
 
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
+from ansys.fluent.core.services.settings import BaseSettings
+from ansys.fluent.core.solver import flobject
+from ansys.fluent.core.solver.flobject import InactiveObjectError
+
+
+def test_batch_mutations_defer_activity_checks(monkeypatch, mocker):
+    monkeypatch.setattr(pyfluent.BatchOps, "_instance", lambda: None)
+    root_cls, _ = flobject.get_cls(
+        "",
+        {
+            "type": "group",
+            "children": {
+                "mesh": {
+                    "type": "named-object",
+                    "user_creatable": True,
+                    "object_type": {"type": "group"},
+                }
+            },
+            "commands": {
+                "run": {"type": "command"},
+                "rename": {"type": "command"},
+            },
+            "queries": {"inspect": {"type": "query"}},
+        },
+        version="271",
+    )
+    proxy = mocker.Mock(spec=BaseSettings)
+    proxy.get_attrs.return_value = {"active?": False}
+    proxy.get_object_names.return_value = []
+    proxy.has_wildcard = mocker.Mock(return_value=False)
+    proxy.is_interactive_mode.return_value = False
+    root = root_cls()
+    root.set_flproxy(proxy)
+    other = root_cls()
+    other_proxy = mocker.Mock(spec=BaseSettings)
+    other_proxy.get_attrs.return_value = {"active?": False}
+    other.set_flproxy(other_proxy)
+    session = mocker.Mock()
+    session._settings_service = proxy
+    session._batch_ops_service.execute.return_value = []
+
+    with pyfluent.BatchOps(session):
+        root.mesh["mesh-1"] = {}
+        root.run()
+        root.rename()
+        proxy.get_attrs.assert_not_called()
+        assert not root.mesh.is_effectively_active()
+        assert proxy.get_attrs.call_args_list[0].args[0] == ""
+        with pytest.raises(InactiveObjectError):
+            root.mesh.get_state()
+        with pytest.raises(InactiveObjectError):
+            root.inspect()
+        with pytest.raises(KeyError):
+            _ = root.mesh["mesh-1"]
+        with pytest.raises(InactiveObjectError):
+            other.mesh.set_state({})
+
+    proxy.create.assert_called_once_with("mesh", "mesh-1")
+    proxy.set_var.assert_called_once_with("mesh/mesh-1", {})
+    assert proxy.execute_cmd.call_count == 2
+    other_proxy.set_var.assert_not_called()
+    with pytest.raises(InactiveObjectError):
+        root.mesh["mesh-2"] = {}
+    with pytest.raises(InactiveObjectError):
+        root.run()
 
 
 def test_batch_ops_create_mesh():

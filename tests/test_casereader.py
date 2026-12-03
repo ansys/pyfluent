@@ -36,6 +36,7 @@ from ansys.fluent.core.offline.case_file import (
     InputParameter,
     InputParameterOld,
     MeshType,
+    _get_case_file_name_from_flprj,
     _get_processed_string,
 )
 
@@ -174,6 +175,30 @@ def test_processed_string():
         _get_processed_string(b"Hello! World (37 ( Get this part of the string ))")
         == "(37 ( Get this part of the string ))"
     )
+
+
+@pytest.mark.parametrize("normal_folder", ["populated", "empty", "missing"])
+@pytest.mark.filterwarnings("error::DeprecationWarning")
+def test_project_case_file_folder_lookup(tmp_path, normal_folder):
+    def folder(name, case_file):
+        return (
+            f'<{name}><Input><Case><Target value="{case_file}"/>'
+            f"</Case></Input></{name}>"
+        )
+
+    normal = {
+        "populated": folder("simulation", "normal.cas.h5"),
+        "empty": "<simulation/>",
+        "missing": "",
+    }[normal_folder]
+    project = tmp_path / "test.flprj"
+    project.write_text(
+        '<Project><Metadata><CurrentSimulation value="12345simulation!"/>'
+        f'</Metadata>{normal}{folder("_simulation", "fallback.cas.h5")}</Project>',
+        encoding="utf-8",
+    )
+    expected = "normal.cas.h5" if normal_folder == "populated" else "fallback.cas.h5"
+    assert _get_case_file_name_from_flprj(project) == expected
 
 
 def test_casereader_no_file():

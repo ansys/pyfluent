@@ -382,9 +382,48 @@ in a single solver session:
 
 Active objects and commands
 ---------------------------
-Objects and commands can be active or inactive based on the application state.
-The ``is_active()`` method returns ``True`` if an object or command
-is currently active.
+Objects and commands can be active or inactive, depending on the application
+state. A setting is usable only if it and all its ancestors are active.
+Nothing beneath an inactive object can be used.
+
+The ``is_active()`` method reports only the object's or command's own status,
+so it can return ``True`` when an ancestor is inactive. Use
+``is_effectively_active()`` to check the entire hierarchy. It checks the
+current Fluent state, including inside a ``BatchOps`` block, and can require
+one server call per path level. It does not check whether the object is
+read-only. When using a setting immediately, catching ``InactiveObjectError``
+avoids repeating these checks.
+
+Activity is checked when you use a setting, not when you reference it. You can
+therefore keep a reference to a setting that is not yet usable, and use it once
+the application state changes. PyFluent checks the path from the root and
+reports the first inactive object:
+
+.. code-block:: python
+
+   model = solver.settings.setup.models.turbulence.model
+   solver.settings.file.read(file_type="case", file_name=case_file_name)
+   model.set_state("inviscid")
+
+While a setting or any of its ancestors is inactive:
+
+* Reading or changing its state raises ``InactiveObjectError``. Changes include
+  creating, renaming, and deleting named objects.
+* Executing a command or query raises ``InactiveObjectError``.
+* ``get_active_child_names()`` and metadata queries, such as ``is_read_only()``
+  and ``default_value()``, raise ``InactiveObjectError``.
+* ``is_active()`` still reports the object's own status.
+* If static allowed values are available, ``allowed_values()``,
+  ``get_attr("allowed-values")``, and non-recursive
+  ``get_attrs(["allowed-values"])`` return them with a warning. They are for
+  reference only and can differ from the values valid in the current state.
+  Without static values, these calls raise ``InactiveObjectError``.
+
+For paths containing wildcards, PyFluent checks only the objects above the first
+wildcard. Therefore, ``is_effectively_active()`` can return ``True`` even if
+some matches are inactive. Inside a ``BatchOps`` block, PyFluent leaves checks
+on changes and commands to Fluent because an earlier queued operation might
+activate the target.
 
 The ``get_active_child_names()`` method returns a list of
 active children::

@@ -747,9 +747,7 @@ def _get_case_file_name_from_flprj(flprj_file):
         # If the project file name begins with a digit then the node to find will be prepended
         # with "_". Rather than making any assumptions that this is a hard rule, or what
         # the scope of the rule is, simply retry with the name prepended:
-        folder_obj = (
-            root.find(folder_name)
-            if root.find(folder_name) and len(root.find(folder_name)) > 0
-            else root.find("_" + folder_name)
-        )
+        folder_obj = root.find(folder_name)
+        if folder_obj is None or len(folder_obj) == 0:
+            folder_obj = root.find("_" + folder_name)
         return folder_obj.find("Input").find("Case").find("Target").get("value")
