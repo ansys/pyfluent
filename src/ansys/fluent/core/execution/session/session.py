@@ -43,7 +43,7 @@ from typing_extensions import Unpack
 
 from ansys.fluent.core._types import PathType
 from ansys.fluent.core.execution import using
-from ansys.fluent.core.execution.launcher.launch_options import FluentMode
+from ansys.fluent.core.execution.launcher.launch_options import Dimension, FluentMode
 from ansys.fluent.core.fields.field_data.abstract_field_data import (
     AbstractFieldData,
     FieldDataSource,
@@ -120,18 +120,26 @@ class BaseSession:
     """
 
     @classmethod
-    def _warn_if_aero_dimension(cls, kwargs: dict[str, Any]) -> None:
-        """Warn when an Aero factory receives its deprecated option."""
+    def _handle_aero_dimension(cls, kwargs: dict[str, Any]) -> None:
+        """Warn about the deprecated Aero option and switch 2D requests to 3D."""
         if (
             "dimension" in kwargs
             and FluentMode.from_session_class(cls) == FluentMode.SOLVER_AERO
         ):
-            warnings.warn(
+            switch_to_3d = kwargs["dimension"] in (2, Dimension.TWO)
+            message = (
                 "The 'dimension' argument is deprecated for SolverAero launch "
-                "methods; omit it because Fluent Aero supports only 3D simulations.",
+                "methods; omit it because Fluent Aero supports only 3D simulations."
+            )
+            if switch_to_3d:
+                message += " Switching to 3D mode."
+            warnings.warn(
+                message,
                 PyFluentDeprecationWarning,
                 stacklevel=4,
             )
+            if switch_to_3d:
+                kwargs["dimension"] = Dimension.THREE
 
     @classmethod
     def _validate_mode_not_in_kwargs(
@@ -687,7 +695,7 @@ class BaseSession:
         and core counts are queried from these environments before being passed to Fluent.
         """
         cls._validate_mode_not_in_kwargs(kwargs, "from_install")
-        cls._warn_if_aero_dimension(kwargs)
+        cls._handle_aero_dimension(kwargs)
         from ansys.fluent.core.execution.launcher.standalone_launcher import (
             StandaloneLauncher,
         )
@@ -814,7 +822,7 @@ class BaseSession:
         and core counts are queried from these environments before being passed to Fluent.
         """
         cls._validate_mode_not_in_kwargs(kwargs, "from_container")
-        cls._warn_if_aero_dimension(kwargs)
+        cls._handle_aero_dimension(kwargs)
         from ansys.fluent.core.execution.launcher.container_launcher import (
             DockerLauncher,
         )
@@ -902,7 +910,7 @@ class BaseSession:
         In job scheduler environments (e.g., SLURM, LSF, PBS), resources and compute nodes are allocated,
         and core counts are queried from these environments before being passed to Fluent.
         """
-        cls._warn_if_aero_dimension(kwargs)
+        cls._handle_aero_dimension(kwargs)
         from ansys.fluent.core.execution.launcher.pim_launcher import PIMLauncher
 
         resilient_mode = kwargs.pop("resilient_mode", False)

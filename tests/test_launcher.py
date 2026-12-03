@@ -137,21 +137,22 @@ def test_2d_solver_is_allowed():
 
 @pytest.mark.parametrize("method", ["from_install", "from_container", "from_pim"])
 @pytest.mark.parametrize("dimension", [2, Dimension.TWO])
-def test_aero_2d_session_launch_rejected(method, dimension):
-    kwargs = {"insecure_mode": True} if method == "from_container" else {}
+def test_aero_2d_session_launch_switches_to_3d(method, dimension):
+    launcher_paths = {
+        "from_install": "ansys.fluent.core.execution.launcher.standalone_launcher.StandaloneLauncher",
+        "from_container": "ansys.fluent.core.execution.launcher.container_launcher.DockerLauncher",
+        "from_pim": "ansys.fluent.core.execution.launcher.pim_launcher.PIMLauncher",
+    }
     with (
-        patch("subprocess.Popen") as popen,
-        patch("ansys.platform.instancemanagement.connect") as pim_connect,
-        patch(
-            "ansys.fluent.core.execution.launcher.container_launcher.start_fluent_container"
-        ) as start_container,
-        pytest.warns(PyFluentDeprecationWarning, match="dimension.*deprecated"),
-        pytest.raises(TypeError, match="Invalid argument combination:.*Aero.*3D"),
+        patch(launcher_paths[method]) as launcher,
+        pytest.warns(
+            PyFluentDeprecationWarning, match="dimension.*deprecated.*Switching to 3D"
+        ),
     ):
-        getattr(pyfluent.SolverAero, method)(dimension=dimension, **kwargs)
-    popen.assert_not_called()
-    pim_connect.assert_not_called()
-    start_container.assert_not_called()
+        result = getattr(pyfluent.SolverAero, method)(dimension=dimension)
+    assert result is launcher.return_value.return_value
+    assert launcher.call_args.kwargs["mode"] == FluentMode.SOLVER_AERO
+    assert launcher.call_args.kwargs["dimension"] == Dimension.THREE
 
 
 def test_aero_2d_launch_fluent_rejected():
@@ -209,7 +210,7 @@ def test_aero_factory_dimension_deprecation(method, launcher_path, kwargs):
     assert len(deprecations) == (1 if "dimension" in kwargs else 0)
     if deprecations:
         assert "dimension" in str(deprecations[0].message)
-        assert deprecations[0].filename == __file__
+        assert Path(deprecations[0].filename) == Path(__file__)
     assert result is launcher.return_value.return_value
     assert launcher.call_args.kwargs["mode"] == FluentMode.SOLVER_AERO
     if "dimension" in kwargs:
@@ -268,6 +269,40 @@ def test_aero_factory_container_launch_command(tmp_path):
         },
     )
     assert "3ddp" in config["command"]
+
+
+@pytest.mark.parametrize("dimension", [2, Dimension.TWO])
+@pytest.mark.parametrize("method", ["from_install", "from_container"])
+def test_aero_2d_factory_dry_run_uses_3d(method, dimension, tmp_path):
+    kwargs = (
+        {"fluent_path": r"\x\y\z\fluent.exe", "ui_mode": "no_gui"}
+        if method == "from_install"
+        else {
+            "insecure_mode": True,
+            "container_dict": {
+                "mount_source": str(tmp_path),
+                "license_server": "1055@localhost",
+                "fluent_image": "fluent:test",
+            },
+        }
+    )
+    with pytest.warns(
+        PyFluentDeprecationWarning, match="dimension.*deprecated.*Switching to 3D"
+    ):
+        result = getattr(pyfluent.SolverAero, method)(
+            dimension=dimension, dry_run=True, **kwargs
+        )
+    command = result[0].split() if method == "from_install" else result["command"]
+    assert "3ddp" in command
+    assert "2ddp" not in command
+
+
+def test_aero_factory_invalid_dimension_is_not_converted():
+    with (
+        pytest.warns(PyFluentDeprecationWarning, match="dimension.*deprecated"),
+        pytest.raises(DisallowedValuesError),
+    ):
+        pyfluent.SolverAero.from_install(dimension=4, dry_run=True)
 
 
 def test_aero_direct_launch_dimension_is_not_deprecated():
