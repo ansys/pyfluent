@@ -964,3 +964,26 @@ def test_action_behavior(mixing_elbow_case_session):
         ["active?"], recursive=True
     )
     assert "iter-count" in result["children"]
+
+
+@pytest.mark.fluent_version(">=27.1")
+def test_enum_discoverability(mixing_elbow_settings_session):
+
+    solver = mixing_elbow_settings_session
+    assert solver.settings.setup.models.turbulence.model.get_state() == "k-omega"
+    assert "laminar" in solver.settings.setup.models.turbulence.model.allowed_values()
+
+    assert (
+        solver.settings.setup.models.turbulence.model.LAMINAR
+        in solver.settings.setup.models.turbulence.model.allowed_values_as_objects()
+    )
+    assert (
+        solver.settings.setup.models.turbulence.model.get()
+        == solver.settings.setup.models.turbulence.model.K_OMEGA
+    )
+    assert "laminar" in dir(solver.settings.setup.models.turbulence.model.set)
+    solver.settings.setup.models.turbulence.model.set.laminar()
+    assert (
+        solver.settings.setup.models.turbulence.model.get()
+        == solver.settings.setup.models.turbulence.model.LAMINAR
+    )
