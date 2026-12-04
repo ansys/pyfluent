@@ -709,7 +709,7 @@ jobs:
 
   test-pyconsole:
     name: Test PyConsole
-    if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     needs: build
     runs-on: [public-ubuntu-latest-16-cores]
     timeout-minutes: 30
@@ -718,6 +718,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         with:
           persist-credentials: false
 
@@ -728,6 +729,7 @@ jobs:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
@@ -812,6 +814,11 @@ jobs:
           python -m pip install ansys-fluent-core[reader,tests]
           python -m pip install -q --force-reinstall dist/*.whl > /dev/null
           python -m pytest --fluent-version=27.2 tests/test_pyconsole.py
+
+      - name: Report success for skipped PyConsole tests
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); PyConsole test steps are skipped and the job is reported as successful."
 
   nightly-dev-test:
     name: Release Testing
