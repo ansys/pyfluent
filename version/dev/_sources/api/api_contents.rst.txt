@@ -1,0 +1,35 @@
+.. _ref_api:
+
+API reference
+=============
+
+This API reference corresponds to Ansys Fluent 2027 R1. PyFluent maintains strong backward compatibility guarantees, so scripts targeting older Ansys versions are expected to work without modification.
+
+This is PyFluent's class and function reference. Please refer to the :ref:`ref_user_guide` for full guidelines on their use.
+
+The package tree starts at ``ansys.fluent.core``. Choose a package in the sidebar or start with one of the interfaces below.
+
+Meshing mode
+------------
+
+Choose a :ref:`meshing session <ref_ansys_fluent_core_meshing_session>` (``Meshing`` or ``PureMeshing``) and follow the :ref:`meshing workflows guide <ref_meshing_guide>` to generate a mesh. For mesh queries, see the :ref:`meshing utilities <ref_meshing_datamodel_meshing_utilities>`.
+
+Solution mode
+-------------
+
+Choose a :ref:`solver session <ref_ansys_fluent_core_solver_session>`, such as ``Solver`` for a standard calculation or ``PrePost`` for setup and postprocessing. Use its :ref:`settings root <ref_root>` to configure the case. See the :ref:`solver settings guide <ref_solver_settings_guide>` for examples.
+
+.. toctree::
+    :maxdepth: 2
+    :hidden:
+
+    connectivity/connectivity_contents
+    diagnostics/diagnostics_contents
+    execution/execution_contents
+    fields/fields_contents
+    meshing/meshing_contents
+    offline/offline_contents
+    resilient/resilient_contents
+    solver/solver_contents
+    module_config
+    system_coupling
