@@ -35,14 +35,22 @@ SKIP_FILES = {
 
 # Modules documented on standalone pages that are reachable through
 # cross-references from docstrings but kept out of the API reference toctree.
-HIDDEN_MODULES = {
-    "ansys.fluent.core.workflow": "Workflow",
-    "ansys.fluent.core.services.events": "Events",
-    "ansys.fluent.core.services.monitors": "Monitor",
-    "ansys.fluent.core.services.health_check": "Health check",
-    "ansys.fluent.core.services.application_runtime": "Application runtime",
-    "ansys.fluent.core.services.scheme_interpreter": "Scheme interpreter",
-    "ansys.fluent.core.rpvars": "RP Vars",
+HIDDEN_MODULES = (
+    "ansys.fluent.core.workflow",
+    "ansys.fluent.core.services.events",
+    "ansys.fluent.core.services.monitors",
+    "ansys.fluent.core.services.health_check",
+    "ansys.fluent.core.services.application_runtime",
+    "ansys.fluent.core.services.scheme_interpreter",
+    "ansys.fluent.core.rpvars",
+)
+
+
+DETAIL_MODULES = {
+    "ansys.fluent.core.meshing.meshing_workflow",
+    "ansys.fluent.core.solver.error_message",
+    "ansys.fluent.core.solver.flobject",
+    "ansys.fluent.core.solver.flunits",
 }
 
 
@@ -55,6 +63,8 @@ def _write_common_options(rst_file, module_name):
     }:
         # Document the using() aliases only at their canonical execution entry.
         excluded += ", using"
+    if module_name == "ansys.fluent.core.solver":
+        excluded += ", Solver, SolverAero, SolverIcing, SolverLite, PrePost"
     rst_file.write(
         "    :members:\n"
         "    :show-inheritance:\n"
@@ -65,11 +75,10 @@ def _write_common_options(rst_file, module_name):
     )
 
 
-def _write_api_page(rst_file, title, directive, module_name):
+def _write_api_page(rst_file, module_name):
     rst_file.write(f".. _ref_{module_name.replace('.', '_')}:\n\n")
-    rst_file.write(f"{title}\n")
-    rst_file.write(f"{'=' * len(title)}\n\n")
-    rst_file.write(f".. {directive}:: {module_name}\n")
+    rst_file.write(f"{module_name}\n{'=' * len(module_name)}\n\n")
+    rst_file.write(f".. automodule:: {module_name}\n")
     _write_common_options(rst_file, module_name)
 
 
@@ -90,7 +99,7 @@ def _documented_children(source_path):
     for child in source_path.iterdir():
         if (
             child.name in SKIP_DIRECTORIES
-            or child.name.startswith("_")
+            or child.name.startswith((".", "_"))
             or child.stem in SKIP_FILES
         ):
             continue
@@ -104,7 +113,9 @@ def _write_module_page(source_path):
     output_path = API_DIR / source_path.relative_to(SOURCE_PACKAGE).with_suffix(".rst")
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf8") as rst_file:
-        _write_api_page(rst_file, source_path.stem, "automodule", module_name)
+        if module_name in DETAIL_MODULES:
+            rst_file.write(":orphan:\n\n")
+        _write_api_page(rst_file, module_name)
 
 
 def _write_hidden_pages():
@@ -116,11 +127,11 @@ def _write_hidden_pages():
     """
     output_directory = API_DIR / "hidden"
     output_directory.mkdir(parents=True, exist_ok=True)
-    for module_name, title in HIDDEN_MODULES.items():
+    for module_name in HIDDEN_MODULES:
         output_path = output_directory / f"{module_name.replace('.', '_')}.rst"
         with output_path.open("w", encoding="utf8") as rst_file:
             rst_file.write(":orphan:\n\n")
-            _write_api_page(rst_file, title, "automodule", module_name)
+            _write_api_page(rst_file, module_name)
 
 
 def _write_package_index(source_path):
@@ -134,15 +145,82 @@ def _write_package_index(source_path):
         else "api_contents.rst"
     )
     output_path = output_directory / index_name
-    title = source_path.name if relative_path.parts else PACKAGE_NAME
 
     with output_path.open("w", encoding="utf8") as rst_file:
-        _write_api_page(rst_file, title, "automodule", package_name)
+        if package_name == "ansys.fluent.core.meshing":
+            rst_file.write(
+                ".. _ref_ansys_fluent_core_meshing:\n\n"
+                f"{package_name}\n{'=' * len(package_name)}\n\n"
+                f".. py:module:: {package_name}\n\n"
+                "Choose a :ref:`meshing session <ref_ansys_fluent_core_meshing_session>` "
+                "from ``ansys.fluent.core.meshing.session``. Use ``Meshing`` if you "
+                "want to switch to solution mode in the same process, or ``PureMeshing`` "
+                "if solving takes place in a separate process.\n\n"
+                "Start with the :ref:`meshing workflows guide <ref_meshing_guide>` "
+                "to generate a mesh using session methods. For details, see the "
+                ":ref:`workflow objects <ref_ansys_fluent_core_meshing_meshing_workflow>` "
+                "or the :doc:`workflow constructors <workflow_constructors>`.\n"
+            )
+            with (output_directory / "workflow_constructors.rst").open(
+                "w", encoding="utf8"
+            ) as detail:
+                detail.write(
+                    ":orphan:\n\nWorkflow constructors\n=====================\n\n"
+                )
+                detail.write(f".. currentmodule:: {package_name}\n\n")
+                for name in (
+                    "WatertightMeshing",
+                    "FaultTolerantMeshing",
+                    "TwoDimensionalMeshing",
+                    "TopologyBasedMeshing",
+                    "CreateMeshingWorkflow",
+                    "LoadMeshingWorkflow",
+                ):
+                    detail.write(f".. autoclass:: {name}\n\n")
+        elif package_name == "ansys.fluent.core.solver":
+            rst_file.write(
+                ".. _ref_ansys_fluent_core_solver:\n\n"
+                f"{package_name}\n{'=' * len(package_name)}\n\n"
+                "Start at the :ref:`solver settings root <ref_root>`. Each solver "
+                "session object exposes this hierarchy through its ``settings`` "
+                "attribute. For example, if your session is named ``solver_session``, "
+                "use ``solver_session.settings``. "
+                "Use it to set up a case, run a calculation, and inspect results.\n\n"
+                "To start Fluent, choose a :ref:`solver session "
+                "<ref_ansys_fluent_core_solver_session>`. For a worked introduction, "
+                "see the :ref:`solver settings guide <ref_solver_settings_guide>`.\n\n"
+                "If you know the setting you need, look it up in the "
+                ":doc:`direct-access settings catalog <settings_classes>`. "
+                "For settings object types, units, or error messages, see "
+                ":doc:`flobject`, :doc:`flunits`, or :doc:`error_message`.\n"
+            )
+            with (output_directory / "settings_classes.rst").open(
+                "w", encoding="utf8"
+            ) as detail:
+                detail.write(
+                    ":orphan:\n\n.. _ref_solver_settings_classes:\n\n"
+                    "Direct-access settings classes\n==============================\n\n"
+                    f".. automodule:: {package_name}\n"
+                )
+                _write_common_options(detail, package_name)
+        elif package_name in {
+            "ansys.fluent.core.meshing.session",
+            "ansys.fluent.core.solver.session",
+        }:
+            rst_file.write(
+                f".. _ref_{package_name.replace('.', '_')}:\n\n"
+                f"{package_name}\n{'=' * len(package_name)}\n\n"
+                f".. automodule:: {package_name}\n    :no-members:\n"
+            )
+        else:
+            _write_api_page(rst_file, package_name)
         rst_file.write("\n.. toctree::\n")
         rst_file.write("    :maxdepth: 2\n")
         rst_file.write("    :hidden:\n\n")
 
         for child in _documented_children(source_path):
+            if _module_name(child) in DETAIL_MODULES:
+                continue
             if child.is_dir():
                 rst_file.write(f"    {child.name}/{child.name}_contents\n")
             else:
@@ -174,18 +252,22 @@ def _write_api_index():
             "versions are expected to work without modification.\n\n"
             "This is PyFluent's class and function reference. Please refer to the "
             ":ref:`ref_user_guide` for full guidelines on their use.\n\n"
-            "All the public APIs for PyFluent are listed in the left hand margin. "
-            "Some key APIs are mentioned below:\n\n"
+            "The package tree starts at ``ansys.fluent.core``. Choose a package "
+            "in the sidebar or start with one of the interfaces below.\n\n"
             "Meshing mode\n"
             "------------\n\n"
-            "The :ref:`meshing workflow <ref_ansys_fluent_core_meshing_meshing_workflow>` and "
-            ":ref:`meshing utilities <ref_meshing_datamodel_meshing_utilities>` "
-            "provide the primary interface for creating, editing, managing, and "
-            "querying mesh data.\n\n"
+            "Choose a :ref:`meshing session <ref_ansys_fluent_core_meshing_session>` "
+            "(``Meshing`` or ``PureMeshing``) and "
+            "follow the :ref:`meshing workflows guide <ref_meshing_guide>` to "
+            "generate a mesh. For mesh queries, see the "
+            ":ref:`meshing utilities <ref_meshing_datamodel_meshing_utilities>`.\n\n"
             "Solution mode\n"
             "-------------\n\n"
-            "The solver :ref:`settings API <ref_root>` is the main interface for "
-            "controlling and running the solver.\n\n"
+            "Choose a :ref:`solver session <ref_ansys_fluent_core_solver_session>`, "
+            "such as ``Solver`` for a standard calculation or ``PrePost`` for setup "
+            "and postprocessing. Use its :ref:`settings root <ref_root>` to configure "
+            "the case. See the :ref:`solver settings guide <ref_solver_settings_guide>` "
+            "for examples.\n\n"
             ".. toctree::\n"
             "    :maxdepth: 2\n"
             "    :hidden:\n\n"
