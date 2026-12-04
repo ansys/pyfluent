@@ -43,7 +43,7 @@ from typing_extensions import Unpack
 
 from ansys.fluent.core._types import PathType
 from ansys.fluent.core.execution import using
-from ansys.fluent.core.execution.launcher.launch_options import FluentMode
+from ansys.fluent.core.execution.launcher.launch_options import Dimension, FluentMode
 from ansys.fluent.core.fields.field_data.abstract_field_data import (
     AbstractFieldData,
     FieldDataSource,
@@ -55,13 +55,13 @@ from ansys.fluent.core.fields.field_data.live_field_data import (
 )
 
 if TYPE_CHECKING:
-    from ansys.fluent.core.execution.launcher.standalone_launcher import (
-        StandaloneArgsWithoutDryRunMode,
-    )
     from ansys.fluent.core.execution.launcher.container_launcher import (
         ContainerArgsWithoutDryRunMode,
     )
     from ansys.fluent.core.execution.launcher.pim_launcher import PIMArgsWithoutMode
+    from ansys.fluent.core.execution.launcher.standalone_launcher import (
+        StandaloneArgsWithoutDryRunMode,
+    )
     from ansys.fluent.core.resilient import ResilientConfig
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
@@ -118,6 +118,28 @@ class BaseSession:
     exit()
         Close the Fluent connection and exit Fluent.
     """
+
+    @classmethod
+    def _handle_aero_dimension(cls, kwargs: dict[str, Any]) -> None:
+        """Warn about the deprecated Aero option and switch 2D requests to 3D."""
+        if (
+            "dimension" in kwargs
+            and FluentMode.from_session_class(cls) == FluentMode.SOLVER_AERO
+        ):
+            switch_to_3d = kwargs["dimension"] in (2, Dimension.TWO)
+            message = (
+                "The 'dimension' argument is deprecated for SolverAero launch "
+                "methods; omit it because Fluent Aero supports only 3D simulations."
+            )
+            if switch_to_3d:
+                message += " Switching to 3D mode."
+            warnings.warn(
+                message,
+                PyFluentDeprecationWarning,
+                stacklevel=4,
+            )
+            if switch_to_3d:
+                kwargs["dimension"] = Dimension.THREE
 
     @classmethod
     def _validate_mode_not_in_kwargs(
@@ -673,6 +695,7 @@ class BaseSession:
         and core counts are queried from these environments before being passed to Fluent.
         """
         cls._validate_mode_not_in_kwargs(kwargs, "from_install")
+        cls._handle_aero_dimension(kwargs)
         from ansys.fluent.core.execution.launcher.standalone_launcher import (
             StandaloneLauncher,
         )
@@ -799,6 +822,7 @@ class BaseSession:
         and core counts are queried from these environments before being passed to Fluent.
         """
         cls._validate_mode_not_in_kwargs(kwargs, "from_container")
+        cls._handle_aero_dimension(kwargs)
         from ansys.fluent.core.execution.launcher.container_launcher import (
             DockerLauncher,
         )
@@ -886,6 +910,7 @@ class BaseSession:
         In job scheduler environments (e.g., SLURM, LSF, PBS), resources and compute nodes are allocated,
         and core counts are queried from these environments before being passed to Fluent.
         """
+        cls._handle_aero_dimension(kwargs)
         from ansys.fluent.core.execution.launcher.pim_launcher import PIMLauncher
 
         resilient_mode = kwargs.pop("resilient_mode", False)
@@ -901,8 +926,8 @@ class BaseSession:
         cls,
         ip: str | None = None,
         port: int | None = None,
-        server_info_file_name: str | None = None,
         password: str | None = None,
+        server_info_file_name: str | None = None,
         allow_remote_host: bool = False,
         certificates_folder: str | None = None,
         insecure_mode: bool = False,
@@ -921,12 +946,12 @@ class BaseSession:
             environment variable ``PYFLUENT_FLUENT_PORT=<port>`` to set a default
             value. The explicit value of ``port`` takes precedence over
             ``PYFLUENT_FLUENT_PORT=<port>``.
+        password : str, optional
+            Password to connect to existing Fluent instance.
         server_info_file_name: str
             Path to server-info file written out by Fluent server. The default is
             ``None``. PyFluent uses the connection information in the file to
             connect to a running Fluent session.
-        password : str, optional
-            Password to connect to existing Fluent instance.
         allow_remote_host : bool, optional
             Whether to allow connecting to a remote Fluent instance.
         certificates_folder : str, optional
@@ -946,8 +971,8 @@ class BaseSession:
         session = connect_to_fluent(
             ip=ip,
             port=port,
-            server_info_file_name=server_info_file_name,
             password=password,
+            server_info_file_name=server_info_file_name,
             allow_remote_host=allow_remote_host,
             certificates_folder=certificates_folder,
             insecure_mode=insecure_mode,
