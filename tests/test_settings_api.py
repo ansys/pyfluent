@@ -966,7 +966,7 @@ def test_action_behavior(mixing_elbow_case_session):
     assert "iter-count" in result["children"]
 
 
-@pytest.mark.fluent_version(">=26.1")
+@pytest.mark.fluent_version(">=27.1")
 def test_enum_discoverability(mixing_elbow_settings_session):
 
     solver = mixing_elbow_settings_session
