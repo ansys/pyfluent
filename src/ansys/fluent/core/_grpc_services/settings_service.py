@@ -147,7 +147,7 @@ class SettingsService(ServiceProtocol):
         request = _get_request_instance_for_path(
             settings_pb2.GetObjectNamesRequest, path
         )
-        return self._stub.GetObjectNames(request, metadata=self._metadata).names
+        return list(self._stub.GetObjectNames(request, metadata=self._metadata).names)
 
     def get_list_size(self, path: str) -> int:
         """Get the number of elements in a list object."""

@@ -22,9 +22,9 @@
 
 """Wrapper over the datamodel gRPC service of Fluent (v0 proto API)."""
 
-from collections.abc import Callable, Generator, Mapping, Sequence
+from collections.abc import Callable, Sequence
 import logging
-from threading import Event, RLock
+from threading import RLock
 from typing import Any
 
 from google.protobuf.json_format import MessageToDict, ParseDict
@@ -37,13 +37,17 @@ from ansys.fluent.core._grpc_services._command_arguments_mixin import (
 )
 from ansys.fluent.core._grpc_services._streaming import StreamingService
 from ansys.fluent.core.services._protocols import ServiceProtocol
+from ansys.fluent.core.services.abstract_object_model import ValueT
 from ansys.fluent.core.services.object_model_utilities import (
     convert_path_to_se_path,
     convert_se_path_to_path,
 )
 
-ValueT = None | bool | int | float | str | Sequence["ValueT"] | dict[str, "ValueT"]
 logger: logging.Logger = logging.getLogger("pyfluent.object_model_v0")
+
+# Mutating RPCs return the new state and the deleted paths so that the
+# caller can update its datamodel cache.
+_StateChange = tuple[Variant, Sequence[str]]
 
 
 class EventSubscription:
@@ -52,7 +56,7 @@ class EventSubscription:
     def __init__(
         self,
         service,
-        path: str,
+        path,
         request_dict: dict[str, Any],
     ) -> None:
         """Subscribe to a datamodel event.
@@ -93,9 +97,9 @@ class EventSubscription:
 class SubscriptionList:
     """Stores subscription objects by tag."""
 
-    def __init__(self) -> None:
+    def __init__(self):
         """Initialize SubscriptionList."""
-        self._subscriptions: dict[str, EventSubscription] = {}
+        self._subscriptions = {}
         self._lock = RLock()
 
     def __contains__(self, tag: str) -> bool:
@@ -166,7 +170,7 @@ class SubscriptionList:
 class SubscribeEventError(RuntimeError):
     """Raised when server fails to subscribe from event."""
 
-    def __init__(self, request: Mapping[str, object]) -> None:
+    def __init__(self, request):
         """Initialize SubscribeEventError."""
         super().__init__(f"Failed to subscribe event: {request}!")
 
@@ -174,7 +178,7 @@ class SubscribeEventError(RuntimeError):
 class UnsubscribeEventError(RuntimeError):
     """Raised when server fails to unsubscribe from event."""
 
-    def __init__(self, request: str) -> None:
+    def __init__(self, request):
         """Initialize UnsubscribeEventError."""
         super().__init__(f"Failed to unsubscribe event: {request}!")
 
@@ -186,7 +190,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def __init__(
         self,
-        intercept_channel: grpc.Channel,
+        intercept_channel,
         metadata: list[tuple[str, str]],
     ) -> None:
         """__init__ method of DatamodelService class."""
@@ -217,7 +221,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             request = datamodel_se_pb2.DeleteCommandArgumentsRequest(
                 rules=rules, path=path, command=command, commandid=commandid
             )
-            return self._stub.deleteCommandArguments(request, metadata=self._metadata)
+            self._stub.deleteCommandArguments(request, metadata=self._metadata)
         except grpc.RpcError as ex:
             raise RuntimeError(
                 f"The following exception was caught\n {ex.details()}\n "
@@ -239,15 +243,13 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.getState(request, metadata=self._metadata)
         return _convert_variant_to_value(response.state)
 
-    def get_object_names(self, rules: str, path: str) -> Sequence[str]:
+    def get_object_names(self, rules: str, path: str) -> list[str]:
         """Get object names."""
         request = datamodel_se_pb2.GetObjectNamesRequest(rules=rules, path=path)
         response = self._stub.getObjectNames(request, metadata=self._metadata)
-        return response.names
+        return list(response.names)
 
-    def rename(
-        self, rules: str, path: str, new_name: str
-    ) -> tuple[Variant, Sequence[str]]:
+    def rename(self, rules: str, path: str, new_name: str) -> _StateChange:
         """Rename an object."""
         request = datamodel_se_pb2.RenameRequest(
             rules=rules, path=path, new_name=new_name, wait=True
@@ -257,7 +259,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def delete_child_objects(
         self, rules: str, path: str, obj_type: str, child_names: list[str]
-    ) -> tuple[Variant, Sequence[str]]:
+    ) -> _StateChange:
         """Delete child objects."""
         request = datamodel_se_pb2.DeleteChildObjectsRequest(
             rules=rules, path=path + "/" + obj_type, wait=True
@@ -268,7 +270,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def delete_all_child_objects(
         self, rules: str, path: str, obj_type: str
-    ) -> tuple[Variant, Sequence[str]]:
+    ) -> _StateChange:
         """Delete all child objects."""
         request = datamodel_se_pb2.DeleteChildObjectsRequest(
             rules=rules, path=path + "/" + obj_type, delete_all=True, wait=True
@@ -276,16 +278,14 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.deleteChildObjects(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def set_state(
-        self, rules: str, path: str, state: ValueT
-    ) -> tuple[Variant, Sequence[str]]:
+    def set_state(self, rules: str, path: str, state: ValueT) -> _StateChange:
         """Set state."""
         request = datamodel_se_pb2.SetStateRequest(rules=rules, path=path, wait=True)
         _convert_value_to_variant(state, request.state)
         response = self._stub.setState(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def fix_state(self, rules: str, path: str) -> tuple[Variant, Sequence[str]]:
+    def fix_state(self, rules: str, path: str) -> _StateChange:
         """Fix state."""
         request = datamodel_se_pb2.FixStateRequest(
             rules=rules,
@@ -300,7 +300,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         path: str,
         dict_state: dict[str, ValueT],
         recursive=False,
-    ) -> tuple[Variant, Sequence[str]]:
+    ) -> _StateChange:
         """Update the dict."""
         request = datamodel_se_pb2.UpdateDictRequest(
             rules=rules, path=path, wait=True, recursive=recursive
@@ -309,7 +309,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.updateDict(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def delete_object(self, rules: str, path: str) -> tuple[Variant, Sequence[str]]:
+    def delete_object(self, rules: str, path: str) -> _StateChange:
         """Delete an object."""
         request = datamodel_se_pb2.DeleteObjectRequest(
             rules=rules, path=path, wait=True
@@ -365,7 +365,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             use_integers_for_enums=True,
         )
 
-    def subscribe_events(self, request_dict: dict[str, Any]) -> list[dict[str, Any]]:
+    def subscribe_events(self, request_dict: dict[str, Any]) -> dict[str, Any]:
         """Subscribe events."""
         request = datamodel_se_pb2.SubscribeEventsRequest()
         ParseDict(request_dict, request)
@@ -376,7 +376,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             ).response
         ]
 
-    def unsubscribe_events(self, tags: list[str]) -> list[dict[str, Any]]:
+    def unsubscribe_events(self, tags: list[str]) -> dict[str, Any]:
         """Unsubscribe events."""
         request = datamodel_se_pb2.UnsubscribeEventsRequest()
         request.tag[:] = tags
@@ -572,15 +572,15 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def _process_streaming(
         self,
-        id: str,
-        stream_begin_method: str,
-        started_evt: Event,
-        rules: str,
-        datamodel_return_state_changes: bool,
-        no_commands_diff_state: bool,
-        *args,  # pyright: ignore[reportUnusedParameter]
-        **kwargs,  # pyright: ignore[reportUnusedParameter]
-    ) -> Generator[datamodel_se_pb2.DataModelResponse, None, None] | None:
+        id,
+        stream_begin_method,
+        started_evt,
+        rules,
+        datamodel_return_state_changes,
+        no_commands_diff_state,
+        *args,
+        **kwargs,
+    ):
         """Processes events streaming."""
         data_model_request = datamodel_se_pb2.DataModelRequest(*args, **kwargs)
         data_model_request.rules = rules
@@ -594,7 +594,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             stream_begin_method=stream_begin_method,
         )
 
-    def parse_streaming_response(self, response) -> tuple[Variant, Sequence[str]]:
+    def parse_streaming_response(self, response):
         """Parse v0 streaming response into canonical (state, deleted_paths) form."""
         return response.state, response.deletedpaths
 
@@ -604,9 +604,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
     _event_stream_begin_method = "BeginEventStreaming"
     _event_streaming_rpc_path = "/grpcRemoting.DataModel/BeginEventStreaming"
 
-    def _process_event_streaming(
-        self, id: str, started_evt: Event, *args: Any, **kwargs: Any
-    ) -> Generator[datamodel_se_pb2.EventResponse, None, None] | None:
+    def _process_event_streaming(self, id, started_evt, *args, **kwargs):
         """Begin v0 event streaming."""
         request = datamodel_se_pb2.EventRequest(*args, **kwargs)
         return self.begin_streaming(
@@ -616,7 +614,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             stream_begin_method=self._event_stream_begin_method,
         )
 
-    def parse_event_response(self, response) -> tuple[str | None, tuple[ValueT, ...]]:
+    def parse_event_response(self, response):
         """Parse a v0 event streaming response into (event_type, cb_args) form."""
         if response.HasField("createdEventResponse"):
             return "created", (
