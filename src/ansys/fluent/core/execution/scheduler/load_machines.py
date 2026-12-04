@@ -395,9 +395,7 @@ def _construct_machine_list_slurm(host_list):  # noqa: C901
                     machineList.add(Machine(machineName, coresPerMachine))
             else:
                 machineIDs = pIDOne.match(hosts)
-                id = int(machineIDs.group(1))
-                numch = len(machineIDs.group(1))
-                machineName = machinePrefix + str(id).rjust(numch, "0")
+                machineName = machinePrefix + machineIDs.group(1)
                 machineList.add(Machine(machineName, coresPerMachine))
 
             entry += 1
