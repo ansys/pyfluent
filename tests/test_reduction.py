@@ -192,6 +192,27 @@ def _test_count_if(solver):
     solver_named_expressions.pop(key="test_expr_1")
 
 
+def _test_functional_count_if(solver):
+    condition = "AbsolutePressure > 0[Pa]"
+    inlets = solver.setup.boundary_conditions.velocity_inlet
+    assert reduction.count_if(condition, ["inlet1"], ctxt=solver) == pytest.approx(
+        solver.fields.reduction.count_if(condition, ["inlet1"])
+    )
+    assert reduction.count_if(condition, inlets) == pytest.approx(
+        solver.fields.reduction.count_if(condition, inlets)
+    )
+    assert reduction.count_if("AbsolutePressure < 0[Pa]", inlets) == 0
+
+
+def _test_functional_mass_flow_average_absolute(solver):
+    locations = ["inlet1", "outlet"]
+    expression = "VelocityMagnitude"
+    expected = solver.fields.reduction.mass_flow_average_absolute(expression, locations)
+    assert reduction.mass_flow_average_absolute(
+        expression, locations, ctxt=solver
+    ) == pytest.approx(expected)
+
+
 def _test_centroid(solver):
     solver.solution.initialization.hybrid_initialize()
     solver_named_expressions = solver.setup.named_expressions
@@ -497,6 +518,8 @@ def test_reductions(
     _test_area_average(solver1)
     _test_count(solver1)
     _test_count_if(solver1)
+    _test_functional_count_if(solver1)
+    _test_functional_mass_flow_average_absolute(solver1)
     _test_centroid(solver1)
     _test_area_integrated_average(solver1, solver2)
     _test_error_handling(solver1)
@@ -517,6 +540,46 @@ def test_reductions(
     solver2.file.read_case_data(file_name=case_path1)
     _test_min(solver1, solver2)
     _test_centroid_2_sources(solver1, solver2)
+
+
+def test_functional_conditional_and_absolute_reductions_multiple_solvers(
+    static_mixer_case_session, new_solver_session_t4
+):
+    solver1 = static_mixer_case_session
+    solver2 = new_solver_session_t4
+    case_name = download_file("Static_Mixer_main.cas.h5", "pyfluent/static_mixer")
+    solver2.file.read(file_type="case", file_name=case_name)
+    solver1.solution.initialization.hybrid_initialize()
+    solver2.solution.initialization.hybrid_initialize()
+
+    inlet = solver1.setup.boundary_conditions.velocity_inlet["inlet1"]
+    outlet = solver2.setup.boundary_conditions.pressure_outlet["outlet"]
+    condition = "AbsolutePressure > 0[Pa]"
+    counts = [
+        solver1.fields.reduction.count_if(condition, ["inlet1"]),
+        solver2.fields.reduction.count_if(condition, ["outlet"]),
+    ]
+    assert reduction.count_if(condition, [inlet, outlet]) == pytest.approx(
+        counts[0] + counts[1]
+    )
+
+    expression = "VelocityMagnitude"
+    averages = [
+        solver1.fields.reduction.mass_flow_average_absolute(expression, ["inlet1"]),
+        solver2.fields.reduction.mass_flow_average_absolute(expression, ["outlet"]),
+    ]
+    weights = []
+    for solver, location in ((solver1, "inlet1"), (solver2, "outlet")):
+        expressions = solver.setup.named_expressions
+        expressions["test_expr_1"] = {}
+        expressions["test_expr_1"].definition = f"MassFlowAbs(['{location}'])"
+        weights.append(expressions["test_expr_1"].get_value())
+        expressions.pop(key="test_expr_1")
+    assert sum(weights) > 0
+    expected = sum(a * w for a, w in zip(averages, weights)) / sum(weights)
+    assert reduction.mass_flow_average_absolute(
+        expression, [inlet, outlet]
+    ) == pytest.approx(expected)
 
 
 def test_reduction_does_not_modify_case(static_mixer_case_session: Any):

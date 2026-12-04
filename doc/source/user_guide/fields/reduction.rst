@@ -167,7 +167,8 @@ The following reduction functions are available in PyFluent:
 
   >>> reduction.count(locations)
 
-- **Count if**: Compute the conditional count.
+- **Count if**: Count cells or faces satisfying a condition. For multiple
+  Fluent sessions, the functional API adds the counts.
 
 .. code-block:: python
 
@@ -203,7 +204,9 @@ The following reduction functions are available in PyFluent:
 .. note::
    Only boundaries and face zones are allowed locations. It cannot be a user-defined surface.
 
-- **Mass flow average absolute**: Compute the mass-flow-weighted absolute average of an expression.
+- **Mass flow average absolute**: Compute the absolute mass-flow-weighted
+  average of an expression. For multiple Fluent sessions, the functional API
+  combines the averages using each session's absolute mass flow.
 
 .. code-block:: python
 
