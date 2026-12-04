@@ -3,6 +3,7 @@
 from contextlib import suppress
 from dataclasses import is_dataclass
 from datetime import datetime
+import importlib
 import inspect
 import os
 import platform
@@ -10,6 +11,8 @@ import subprocess
 import sys
 
 from ansys_sphinx_theme import ansys_favicon, get_version_match, pyansys_logo_black
+from docutils import nodes
+from sphinx import addnodes
 from sphinx_gallery.sorting import FileNameSortKey
 
 from ansys.fluent.core import __version__
@@ -109,6 +112,7 @@ html_favicon = ansys_favicon
 
 # static path
 html_static_path = ["_static"]
+html_css_files = ["settings_tree.css"]
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ["_templates"]
@@ -321,10 +325,38 @@ def skip(app, what, name, obj, would_skip, options):
     return would_skip
 
 
+def _drop_settings_class_signature(
+    app, what, name, obj, options, signature, return_annotation
+):
+    """Hide the constructor signature of settings classes on their pages."""
+    if what == "class" and getattr(obj, "__module__", "").endswith(".solver.settings"):
+        return ("", None)
+    return None
+
+
+def _show_settings_class_python_name(app, doctree):
+    """Show settings classes by their Python name, e.g. ``velocity_inlet``."""
+    for sig in doctree.findall(addnodes.desc_signature):
+        module, fullname = sig.get("module"), sig.get("fullname")
+        if not module or not module.endswith(".solver.settings") or not fullname:
+            continue
+        name = fullname.removeprefix(f"{module}.")
+        if "." in name:
+            continue
+        cls = getattr(importlib.import_module(module), name, None)
+        python_name = getattr(cls, "_python_name", None)
+        if not python_name or python_name == name:
+            continue
+        for name_node in sig.findall(addnodes.desc_name):
+            name_node.children = [nodes.Text(python_name)]
+
+
 def setup(app):
     """Setup function for Sphinx builder."""
     app.connect("autodoc-skip-member", skip)
     app.connect("autodoc-process-bases", _process_autodoc_bases)
+    app.connect("autodoc-process-signature", _drop_settings_class_signature, priority=0)
+    app.connect("doctree-read", _show_settings_class_python_name)
 
 
 # PyAnsys tags configuration
