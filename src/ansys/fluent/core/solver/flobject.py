@@ -48,6 +48,7 @@ from collections.abc import (
     ItemsView,
     Iterator,
     KeysView,
+    Sequence,
     ValuesView,
 )
 from contextlib import contextmanager, nullcontext, suppress
@@ -78,6 +79,7 @@ from typing import (
     _eval_type,
     get_args,
     get_origin,
+    overload,
 )
 import warnings
 import weakref
@@ -755,7 +757,6 @@ def _is_deprecated(obj) -> bool:
     )
 
 
-@no_runtime_type_check
 class Base:
     """Provides the base class for settings and command objects.
 
@@ -937,7 +938,7 @@ class Base:
     def get_attr(
         self,
         attr: str,
-        attr_type_or_types: type | tuple[type] | None = None,
+        attr_type_or_types: type | tuple[type, ...] | None = None,
     ) -> StateType:
         """Get the requested attribute for the object.
 
@@ -1406,7 +1407,6 @@ def _create_child(
     return cls(name, parent)
 
 
-@no_runtime_type_check
 class SettingsBase(Base, Generic[StateT]):
     """Base class for settings objects.
 
@@ -1713,7 +1713,6 @@ _type_name_map = {
 }
 
 
-@no_runtime_type_check
 class Group(SettingsBase[DictStateType]):
     """A ``Group`` container object.
 
@@ -1895,7 +1894,6 @@ class Group(SettingsBase[DictStateType]):
                 raise
 
 
-@no_runtime_type_check
 class WildcardPath(Group):
     """Class wrapping a wildcard path to perform get_var and set_var on flproxy."""
 
@@ -2000,7 +1998,7 @@ class NamedObjectWildcardPath(WildcardPath):
         self[name].set_state(value)
 
 
-ChildTypeT = TypeVar("ChildTypeT")
+ChildTypeT = TypeVar("ChildTypeT", bound="SettingsBase")
 
 
 class _NamedObjectCommandMixin:
@@ -2027,7 +2025,6 @@ class _NamedObjectCommandMixin:
             return self.list_properties_1(object_name=object_name)
 
 
-@no_runtime_type_check
 class NamedObject(
     SettingsBase[DictStateType], _NamedObjectCommandMixin, Generic[ChildTypeT]
 ):
@@ -2375,8 +2372,7 @@ def _convert_to_target_units(path, state, quantity, target_units):
         raise UnhandledQuantity(path, state) from ex
 
 
-@no_runtime_type_check
-class ListObject(SettingsBase[ListStateType], Generic[ChildTypeT]):
+class ListObject(SettingsBase[ListStateType], Sequence[ChildTypeT]):
     """A ``ListObject`` container is a container object, similar to a Python list
     object. Generally, many such objects can be created.
 
@@ -2475,10 +2471,17 @@ class ListObject(SettingsBase[ListStateType], Generic[ChildTypeT]):
         """
         return self.flproxy.get_list_size(self.path)
 
-    def __getitem__(self, index: int) -> ChildTypeT:
+    @overload
+    def __getitem__(self, index: int) -> ChildTypeT: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> list[ChildTypeT]: ...
+
+    def __getitem__(self, index: int | slice) -> ChildTypeT | list[ChildTypeT]:
         size = self.get_size()
-        if index >= size:
-            raise IndexError(index)
+        if isinstance(index, int):
+            if index >= size:
+                raise IndexError(index)
         if len(self._objects) != size:
             self._update_objects()
         return self._objects[index]
@@ -2596,7 +2599,6 @@ def _get_new_keywords(obj, *args, **kwds):
     return newkwds
 
 
-@no_runtime_type_check
 class Action(Base):
     """Intermediate Base class for Command and Query class."""
 
@@ -2698,7 +2700,11 @@ class BaseCommand(Action):
                 ret = _fix_parameter_list_return(ret)
             return ret
 
-    def execute_command(self, *args: StateType, **kwds: StateType) -> StateType:
+    # ``create`` and ``make-a-copy`` on a named object return the new child
+    # settings object rather than a state value.
+    def execute_command(
+        self, *args: StateType, **kwds: StateType
+    ) -> StateType | SettingsBase:
         """Execute command."""
         self._check_active(for_mutation=True)
         kwds = _get_new_keywords(self, *args, **kwds)
@@ -2777,7 +2783,7 @@ _fix_parameter_list_return.scheme_eval = None
 class Command(BaseCommand):
     """Command object."""
 
-    def __call__(self, **kwds: Any) -> StateType | None:
+    def __call__(self, **kwds: Any) -> StateType | SettingsBase | None:
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2808,7 +2814,7 @@ class Command(BaseCommand):
 class CommandWithPositionalArgs(BaseCommand):
     """Command Object supporting positional arguments."""
 
-    def __call__(self, *args: Any, **kwds: Any) -> StateType | None:
+    def __call__(self, *args: Any, **kwds: Any) -> StateType | SettingsBase | None:
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():

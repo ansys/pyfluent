@@ -28,15 +28,18 @@ from contextlib import contextmanager
 import copy
 from enum import Enum
 from threading import RLock
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-if TYPE_CHECKING:
-    from ansys.api.fluent.v0.variant_pb2 import Variant
-
+from ansys.api.fluent.v0.variant_pb2 import Variant as VariantV0
+from ansys.api.fluent.v1.variant_pb2 import Variant as VariantV1
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 
+# Streamed state comes from either the v0 or the v1 object model service.
+Variant = VariantV0 | VariantV1
+
 type StateType = (
-    bool
+    None
+    | bool
     | int
     | float
     | str
@@ -49,8 +52,8 @@ type StateType = (
 )
 """Recursive type alias for cached state values in the datamodel.
 
-Supports primitives and nested collections. Both static checkers and
-beartype see this same recursive definition.
+Supports ``None`` (an empty variant), primitives and nested collections. Both
+static checkers and beartype see this same recursive definition.
 """
 
 
@@ -66,7 +69,9 @@ class NameKey(Enum):
 
 
 class _CacheImpl:
-    def __init__(self, name_key: NameKey):
+    # ``DataModelCache.get_config`` returns ``False`` when no name key is
+    # configured for the rules, so ``name_key`` can be ``False`` here.
+    def __init__(self, name_key: NameKey | bool):
         self.name_key = name_key
 
     @staticmethod
@@ -79,7 +84,7 @@ class _CacheImpl:
             if NameKey.INTERNAL.value in v and v[NameKey.INTERNAL.value] != name_in_key:
                 v[NameKey.DISPLAY.value] = name_in_key
 
-    def find(self, d: dict[str, Any], key: str, default: Any) -> tuple[str, Any]:
+    def find(self, d: dict[str, Any], key: str, default: Any) -> tuple[str | None, Any]:
         """Find in dict."""
         if key in d:
             return key, d[key]
@@ -242,7 +247,7 @@ class DataModelCache:
         rules: str,
         source: dict[str, StateType],
         key: str,
-        state: "Variant",
+        state: Variant,
         updater_fn,
         rules_str: str,
         version,
@@ -334,7 +339,7 @@ class DataModelCache:
         source: dict[str, StateType],
         internal_names_as_keys: bool,
         key: str,
-        state: "Variant",
+        state: Variant,
         type_: str,
         iname: str,
     ) -> str:
@@ -360,7 +365,11 @@ class DataModelCache:
         return new_key
 
     def update_cache(
-        self, rules: str, state: "Variant", deleted_paths: list[str], version=None
+        self,
+        rules: str,
+        state: Variant,
+        deleted_paths: abc.Sequence[str],
+        version=None,
     ):
         """Update datamodel cache from streamed state.
 
@@ -370,8 +379,8 @@ class DataModelCache:
             datamodel rules
         state : Variant
             streamed state
-        deleted_paths : List[str]
-            list of deleted paths
+        deleted_paths : Sequence[str]
+            deleted paths (a protobuf repeated field when streamed)
         version : FluentVersion, optional
             Fluent version
         """
@@ -400,7 +409,7 @@ class DataModelCache:
     def _process_deleted_paths(
         self,
         cache: dict[str, Any],
-        deleted_paths: list[str],
+        deleted_paths: abc.Sequence[str],
         internal_names_as_keys: bool,
     ):
         """Process and delete paths from the cache based on the deleted paths list."""

@@ -28,6 +28,9 @@ from typing import Protocol, runtime_checkable
 import grpc
 
 
+# Bound of the ``S`` TypeVar in ``FluentConnection.create_grpc_service``. A
+# runtime checker validates a TypeVar against its bound with ``isinstance()``,
+# which Python only allows on ``@runtime_checkable`` protocols.
 @runtime_checkable
 class ServiceProtocol(Protocol):
     """Protocol for gRPC service classes."""

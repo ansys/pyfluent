@@ -57,7 +57,12 @@ PrimitiveStateType = Union[
     StringListType,
     BoolListType,
 ]
-# A PEP 695 alias lets runtime checkers resolve the recursion.
+# ``StateType`` refers to itself (a dict or list can hold more states). The old
+# ``Union[..., "StateType"]`` string form crashed Runtime checkers at decoration time,
+# leaving every function using it unchecked. A PEP 695 ``type`` alias is
+# evaluated lazily, so the self-reference needs no string and both static and
+# runtime checkers can resolve it. beartype checks the outer value and one
+# randomly chosen item inside it.
 type StateType = PrimitiveStateType | None | dict[str, StateType] | list[StateType]
 DictStateType = dict[str, StateType]
 ListStateType = list[StateType]

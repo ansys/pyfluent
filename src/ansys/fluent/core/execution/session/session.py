@@ -168,7 +168,7 @@ class BaseSession:
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
         launcher_args: dict[str, Any] | None = None,
-        event_type: Enum | None = None,
+        event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ):
         """BaseSession.
@@ -186,8 +186,8 @@ class BaseSession:
             The default is ``True``, in which case the Fluent
             transcript can be subsequently started and stopped
             using method calls on the ``Session`` object.
-        event_type : Enum, optional
-            Event enumeration specific to the session type.
+        event_type : type[Enum], optional
+            Event enumeration class specific to the session type.
         """
         self._start_transcript = start_transcript
         self._launcher_args = launcher_args
@@ -217,7 +217,7 @@ class BaseSession:
         fluent_connection: FluentConnection,
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
-        event_type=None,
+        event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
         launcher_args: dict[str, Any] | None = None,
     ):

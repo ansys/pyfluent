@@ -42,6 +42,9 @@ class Solver(Protocol):
     settings: SettingsBase[Any]
 
 
+# Hint of ``_get_settings_obj``'s ``builtin_settings_obj`` parameter. A runtime
+# checker validates a Protocol hint with ``isinstance()``, which Python only
+# allows on ``@runtime_checkable`` protocols.
 @runtime_checkable
 class _BuiltinSettingsObj(Protocol):
     """Structural type for generated builtin-setting instances."""
