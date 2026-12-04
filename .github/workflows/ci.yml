@@ -609,7 +609,7 @@ jobs:
 
   test:
     name: Unit Testing
-    if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     needs: build
     runs-on: [public-ubuntu-latest-16-cores]
     strategy:
@@ -634,6 +634,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         with:
           persist-credentials: false
 
@@ -644,6 +645,7 @@ jobs:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
@@ -688,16 +690,22 @@ jobs:
           make unittest-dev-${MATRIX_VERSION}
 
       - name: Upload 26.1 Coverage Artifacts
-        if: matrix.image-tag == 'v26.1.latest'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && matrix.image-tag == 'v26.1.latest' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage_report
           path: ./htmlcov
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
+
+      - name: Report success for skipped unit tests
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); unit test steps are skipped and the job is reported as successful."
 
   test-pyconsole:
     name: Test PyConsole
