@@ -42,6 +42,8 @@ import weakref
 
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core._type_checking import no_runtime_type_check
+from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
+from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.diagnostics.exceptions import (
     BetaFeaturesNotEnabled,
     DeprecatedSettingWarning,
@@ -64,6 +66,7 @@ from ansys.fluent.core.solver.flobject import (
     StateT,
     StateType,
 )
+from ansys.fluent.core.solver.session.http_solver import HttpSolver
 from ansys.fluent.core.system_coupling import SystemCoupling
 from ansys.fluent.core.utils.fluent_version import (
     get_version_for_file_name,
@@ -71,16 +74,11 @@ from ansys.fluent.core.utils.fluent_version import (
 from ansys.fluent.core.workflow_old import ClassicWorkflow
 
 if TYPE_CHECKING:
-    from ansys.fluent.core.connectivity.file_transfer_service import (
-        FileTransferStrategy,
-    )
-    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
     from ansys.fluent.core.generated.v261.object_model.preferences import (
         Root as preferences_root,
     )
     import ansys.fluent.core.generated.v261.solver.settings as settings_root
     from ansys.fluent.core.generated.v261.solver.tui import main_menu
-    from ansys.fluent.core.solver.session.http_solver import HttpSolver
 
 
 tui_logger = logging.getLogger("pyfluent.tui")
@@ -212,7 +210,6 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         >>> solver.settings.setup.models.energy.enabled()
         """
         from ansys.fluent.core.rest.client import FluentRestClient
-        from ansys.fluent.core.solver.session.http_solver import HttpSolver
 
         rest_client = FluentRestClient.connect(
             url=url,
@@ -367,7 +364,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             self._system_coupling = SystemCoupling(self)
         return self._system_coupling
 
+    # The return hint names a generated, version-specific class imported only
+    # under TYPE_CHECKING, so a runtime checker cannot resolve it.
     @property
+    @no_runtime_type_check
     def preferences(self) -> "preferences_root":
         """Datamodel root of preferences.
 

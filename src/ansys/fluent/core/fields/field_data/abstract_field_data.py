@@ -25,9 +25,9 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from typing import Any
 
-import numpy as np
 import numpy.typing as npt
 
 from ansys.fluent.core.fields.field_data.data_types import (
@@ -75,7 +75,7 @@ class BaseFieldDataSource(ABC):
             | VectorFieldDataRequest
             | PathlinesFieldDataRequest
         ),
-    ) -> "dict[int | str, SurfaceData | PathlinesData | np.ndarray]":
+    ) -> "dict[int | str, SurfaceData | PathlinesData | npt.NDArray[Any]]":
         """
         Retrieve the field data for a given request.
 
@@ -150,7 +150,7 @@ class FieldBatch(ABC):
         pass
 
     @abstractmethod
-    def get_response(self) -> FieldDataSource:
+    def get_response(self) -> BaseFieldDataSource:
         """
         Retrieve the response containing data for previously added field requests.
 
@@ -253,8 +253,11 @@ class AbstractFieldData(ABC):
         data_types: list["SurfaceDataType"],
         surfaces: list[int | str],
         overset_mesh: bool | None = False,
-    ) -> dict[int | str, dict["SurfaceDataType", np.ndarray | list[np.ndarray]]]:
-        """Get surface data (vertices, faces connectivity, centroids, and normals)."""
+    ) -> Iterator[Any]:
+        """Get surface data (vertices, faces connectivity, centroids, and normals).
+
+        Returns the gRPC chunk stream; pass it to ``extract_fields``.
+        """
         pass
 
     @abstractmethod
@@ -263,8 +266,8 @@ class AbstractFieldData(ABC):
         data_types: list["SurfaceDataType"],
         surfaces: list[int | str],
         overset_mesh: bool | None = False,
-    ) -> dict[int | str, dict["SurfaceDataType", np.ndarray | list[np.ndarray]]]:
-        """Get surface data (vertices, faces connectivity, centroids, and normals)."""
+    ) -> None:
+        """Add a surface data request to the batched fields request."""
         pass
 
     @abstractmethod
@@ -274,8 +277,11 @@ class AbstractFieldData(ABC):
         surfaces: list[int | str],
         node_value: bool | None = True,
         boundary_value: bool | None = True,
-    ) -> dict[int | str, np.ndarray]:
-        """Get scalar field data on a surface."""
+    ) -> Iterator[Any]:
+        """Get scalar field data on a surface.
+
+        Returns the gRPC chunk stream; pass it to ``extract_fields``.
+        """
         pass
 
     @abstractmethod
@@ -294,8 +300,11 @@ class AbstractFieldData(ABC):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ) -> dict[int | str, np.ndarray]:
-        """Get vector field data on a surface."""
+    ) -> Iterator[Any]:
+        """Get vector field data on a surface.
+
+        Returns the gRPC chunk stream; pass it to ``extract_fields``.
+        """
         pass
 
     @abstractmethod
@@ -312,7 +321,7 @@ class AbstractFieldData(ABC):
         provide_particle_time_field: bool | None = False,
         node_value: bool | None = True,
         steps: int | None = 500,
-        step_size: float | None = 500,
+        step_size: float | int | None = 500,
         skip: int | None = 0,
         reverse: bool | None = False,
         accuracy_control_on: bool | None = False,
@@ -320,8 +329,11 @@ class AbstractFieldData(ABC):
         coarsen: int | None = 1,
         velocity_domain: str | None = "all-phases",
         zones: list | None = None,
-    ) -> dict:
-        """Get the pathlines field data on a surface."""
+    ) -> Iterator[Any]:
+        """Get the pathlines field data on a surface.
+
+        Returns the gRPC chunk stream; pass it to ``extract_fields``.
+        """
         pass
 
     @abstractmethod
@@ -333,7 +345,7 @@ class AbstractFieldData(ABC):
         provide_particle_time_field: bool | None = False,
         node_value: bool | None = True,
         steps: int | None = 500,
-        step_size: float | None = 500,
+        step_size: float | int | None = 500,
         skip: int | None = 0,
         reverse: bool | None = False,
         accuracy_control_on: bool | None = False,
@@ -346,11 +358,16 @@ class AbstractFieldData(ABC):
         pass
 
     @abstractmethod
-    def extract_fields(self, chunk_iterator) -> dict[Any, dict[str, npt.NDArray[Any]]]:
+    def extract_fields(
+        self, chunk_iterator
+    ) -> dict[Any, dict[int, dict[str, npt.NDArray[Any]]]]:
         """Extract fields from the chunk iterator."""
         pass
 
     @abstractmethod
-    def get_batched_fields(self) -> dict[Any, dict[str, npt.NDArray[Any]]]:
-        """Get the batched fields from the service."""
+    def get_batched_fields(self) -> Iterator[Any]:
+        """Get the batched fields from the service.
+
+        Returns the gRPC chunk stream; pass it to ``extract_fields``.
+        """
         pass
