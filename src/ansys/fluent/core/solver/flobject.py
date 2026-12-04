@@ -41,6 +41,7 @@ Example
 
 from __future__ import annotations
 
+import ast
 import collections
 import collections.abc  # needed so `collections.abc.X` resolves for the type checker
 from collections.abc import (
@@ -60,6 +61,7 @@ import logging
 import os
 import os.path
 import pickle
+import re
 import string
 import sys
 import types
@@ -1321,12 +1323,39 @@ def _show_warning(message, category, *args, **kwargs):
 warnings.showwarning = _show_warning
 
 
+def _journal_set_state_syntax(journal: str) -> str:
+    match = re.fullmatch(
+        r"""(?P<target>[^\W\d]\w*(?:\.[^\W\d]\w*|\[(?:'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\d+)\])+)"""
+        r"\s*=\s*(?P<value>.+)",
+        journal,
+        re.DOTALL,
+    )
+    if not match or match["target"].endswith("]"):
+        return journal
+    try:
+        statements = ast.parse(journal).body
+    except SyntaxError:
+        return journal
+    if (
+        len(statements) != 1
+        or not isinstance(statements[0], ast.Assign)
+        or len(statements[0].targets) != 1
+    ):
+        return journal
+    value = match["value"]
+    if "#" in value:
+        value += "\n"
+    if isinstance(statements[0].value, ast.Tuple):
+        value = f"({value})"
+    return f"{match['target']}.set_state({value})"
+
+
 class _Alias:
     scheme_eval = None
     once = False
 
     @contextmanager
-    def _print_newer_api(self):
+    def _print_newer_api(self, setting_state=False):
         scheme_eval = _Alias.scheme_eval
         if scheme_eval:
             scheme_eval("(define pyfluent-journal-str-port (open-output-string))")
@@ -1344,9 +1373,12 @@ class _Alias:
                 )
 
                 if isinstance(journal_str, str):
+                    journal_str = journal_str.strip()
+                    if setting_state:
+                        journal_str = _journal_set_state_syntax(journal_str)
                     warnings.warn(
                         "A newer syntax is available to perform the last operation:\n"
-                        f"{journal_str.strip()}",
+                        f"{journal_str}",
                         DeprecatedSettingWarning,
                     )
                 if not _Alias.once:
@@ -1359,7 +1391,7 @@ class _Alias:
                     _Alias.once = True
 
     def _while_setting_state(self):
-        return self._print_newer_api()
+        return self._print_newer_api(setting_state=True)
 
     def _while_renaming(self):
         return self._print_newer_api()

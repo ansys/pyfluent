@@ -550,7 +550,7 @@ def test_child_alias_with_parent_path(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor = 0.6"
+            r"solver.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor.set_state\(0.6\)"
         ),
     ):
         solver.settings.setup.models.discrete_phase.numerics.node_based_averaging.kernel.gaussian_factor = (
@@ -577,7 +577,7 @@ def test_nested_alias_till_26r1(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction = False"
+            r"solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction.set_state\(False\)"
         ),
     ):
         solver.settings.setup.models.viscous.k_omega_options.k_omega_low_re_correction = (
@@ -587,7 +587,7 @@ def test_nested_alias_till_26r1(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction = True"
+            r"solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction.set_state\(True\)"
         ),
     ):
         solver.settings.setup.models.viscous.k_omega_options.kw_low_re_correction = True
@@ -595,7 +595,7 @@ def test_nested_alias_till_26r1(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction = False"
+            r"solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction.set_state\(False\)"
         ),
     ):
         solver.settings.setup.models.viscous.k_omega.kw_low_re_correction = False
@@ -616,7 +616,7 @@ def test_nested_alias(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled = False"
+            r"solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled.set_state\(False\)"
         ),
     ):
         solver.settings.setup.models.viscous.k_omega_options.k_omega_low_re_correction.enabled = (
@@ -626,7 +626,7 @@ def test_nested_alias(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled = True"
+            r"solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled.set_state\(True\)"
         ),
     ):
         solver.settings.setup.models.viscous.k_omega_options.kw_low_re_correction.enabled = (
@@ -636,7 +636,7 @@ def test_nested_alias(mixing_elbow_settings_session):
         DeprecatedSettingWarning,
         match=(
             "A newer syntax is available to perform the last operation:\n"
-            "solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled = False"
+            r"solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled.set_state\(False\)"
         ),
     ):
         solver.settings.setup.models.viscous.k_omega.kw_low_re_correction.enabled = (
