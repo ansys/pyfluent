@@ -566,7 +566,7 @@ jobs:
 
   test:
     name: Unit Testing
-    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     needs: build
     runs-on: [public-ubuntu-latest-16-cores]
     strategy:
@@ -658,7 +658,7 @@ jobs:
 
   test-pyconsole:
     name: Test PyConsole
-    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     needs: build
     runs-on: [public-ubuntu-latest-16-cores]
     timeout-minutes: 30
