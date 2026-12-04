@@ -1,0 +1,9 @@
+.settings-tree details.sd-dropdown > summary.sd-summary-title {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.5em;
+}
+
+.settings-tree details.sd-dropdown > summary.sd-summary-title .sd-summary-state-marker {
+    margin-left: 0;
+}
