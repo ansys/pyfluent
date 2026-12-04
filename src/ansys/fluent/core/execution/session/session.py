@@ -41,6 +41,7 @@ import weakref
 from deprecated.sphinx import deprecated
 from typing_extensions import Unpack
 
+from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._types import PathType
 from ansys.fluent.core.execution import using
 from ansys.fluent.core.execution.launcher.launch_options import Dimension, FluentMode
@@ -65,7 +66,6 @@ if TYPE_CHECKING:
         StandaloneArgsWithoutDryRunMode,
     )
     from ansys.fluent.core.meshing.session import Meshing, PureMeshing
-    from ansys.fluent.core.resilient import ResilientConfig
     from ansys.fluent.core.solver.session import (
         PrePost,
         Solver,
@@ -85,6 +85,7 @@ from ansys.fluent.core.diagnostics.exceptions import (
     PyFluentUserWarning,
 )
 from ansys.fluent.core.diagnostics.journaling import Journal
+from ansys.fluent.core.resilient.engine.config import ResilientConfig
 from ansys.fluent.core.rpvars import RPVars
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.utils.deprecate import deprecate_function
@@ -203,7 +204,7 @@ class BaseSession:
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
         launcher_args: dict[str, Any] | None = None,
-        event_type: Enum | None = None,
+        event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ):
         """BaseSession.
@@ -221,8 +222,8 @@ class BaseSession:
             The default is ``True``, in which case the Fluent
             transcript can be subsequently started and stopped
             using method calls on the ``Session`` object.
-        event_type : Enum, optional
-            Event enumeration specific to the session type.
+        event_type : type[Enum], optional
+            Event enumeration class specific to the session type.
         """
         self._start_transcript = start_transcript
         self._launcher_args = launcher_args
@@ -252,7 +253,7 @@ class BaseSession:
         fluent_connection: FluentConnection,
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
-        event_type=None,
+        event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
         launcher_args: dict[str, Any] | None = None,
     ):
@@ -624,6 +625,8 @@ class BaseSession:
     ) -> "_LaunchSession | tuple[str, str]": ...
 
     @classmethod
+    # beartype does not support `**kwargs: Unpack[TypedDict]` hints.
+    @no_runtime_type_check
     def from_install(  # pylint: disable=missing-param-doc
         cls: type["_LaunchSession"],
         *,
@@ -764,6 +767,8 @@ class BaseSession:
     ) -> "_LaunchSession | dict[str, Any]": ...
 
     @classmethod
+    # beartype does not support `**kwargs: Unpack[TypedDict]` hints.
+    @no_runtime_type_check
     def from_container(  # pylint: disable=missing-param-doc
         cls: type["_LaunchSession"],
         *,
@@ -875,6 +880,8 @@ class BaseSession:
         )
 
     @classmethod
+    # beartype does not support `**kwargs: Unpack[TypedDict]` hints.
+    @no_runtime_type_check
     def from_pim(  # pylint: disable=missing-param-doc
         cls,
         **kwargs: Unpack["PIMArgsWithoutMode"],
@@ -1030,7 +1037,7 @@ class BaseSession:
 def _apply_resilient_mode(
     session: Any,
     resilient_mode: bool,
-    resilient_config: "ResilientConfig | None",
+    resilient_config: ResilientConfig | None,
     *,
     launched: bool,
 ) -> Any:
