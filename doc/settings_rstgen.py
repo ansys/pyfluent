@@ -5,16 +5,16 @@ settings classes. The out is placed at:
 - doc/source/api/solver/_autosummary/settings
 Process
 -------
-    - From the settings API classes recursively generate the list of parents for the current class.
-    -- Populate a parents dictionary with current class file name (not class name) as key and list of parents file names (not class names) as value.
-    - Recursively Generate the rst files for classes starting with settings.root.
-    -- Add target reference as the file name for the given class. This is used by other classes to generate hyperlinks
-    -- Add properties like members, undoc-members, show-inheritance to the autoclass directive.
-    -- Generate the tables of children, commands, arguments, and parents.
-    --- Get access to the respective properties and members on the class with get_attr.
-    --- Use the file name of the child class to generate the hyperlink to that class.
-    --- Use the __doc__ property to generate the short summary for the corresponding child
-    --- Use the previously generated parents dict to populate the parents table.
+    - Collect every access path from ``root`` to each class (``paths_dict``) and
+      the classes that get pages (``subtree_names``).
+    - Recursively generate one rst file per class, starting at ``root`` or at the
+      start path given on the command line.
+    -- Each page gets a label for ``:ref:`` links, an optional deprecation notice,
+       an Access section, and an autoclass directive.
+    -- Attributes, methods, and arguments are tables of links to child pages.
+    -- The Examples section shows usage through the first access path.
+    -- ``root`` also gets a collapsible tree of its settings.
+    - Write the deprecated APIs table after all pages are generated.
 Usage
 -----
 python <path to settings_rstgen.py>
@@ -57,6 +57,7 @@ tree_root = None
 
 
 def _generate_table_for_rst(r, data_dict=None):
+    """Write a simple RST table from ``data_dict``, using its first item as header."""
     if data_dict is None:
         data_dict = {}
     # Get dimensions for columns
@@ -87,7 +88,11 @@ argument_owner = {}
 
 
 def _write_common(initial_param, r, cls, attr, names=None):
-    # TODO Add clarifying comments here
+    """Write a summary table of the children named by ``attr``.
+
+    Each row links to the child's page and uses the first line of its docstring
+    as the summary. ``names`` overrides the names read from ``attr``.
+    """
     data_dict = {initial_param: "Summary"}
     for child in getattr(cls, attr) if names is None else names:
         child_cls = cls._child_classes[child]
@@ -97,6 +102,11 @@ def _write_common(initial_param, r, cls, attr, names=None):
 
 
 def _named_object_command_base(cls):
+    """Return the shared named-object command base of ``cls``, or None.
+
+    Commands from this base are written once on a common page rather than on
+    every named-object page.
+    """
     return next(
         (
             base
@@ -139,11 +149,12 @@ def _collect_subtree(cls):
 
 
 def _page_label(cls):
+    """Return the RST label for ``cls``'s page. The root page uses ``ref_root``."""
     return "ref_root" if cls._python_name == "root" else cls.__name__
 
 
 def _settings_usage(segments):
-    """Return the copyable usage path, for example ``solver_session.settings.setup.models``."""
+    """Return the copyable usage path, e.g. ``solver_session.settings.setup.models``."""
     return ".".join(["solver_session", "settings", *segments[1:]])
 
 
@@ -165,17 +176,20 @@ def _write_search_meta(r, cls):
 
 
 def _summary(cls):
+    """Return the first docstring line of ``cls`` without RST markup characters."""
     text = (cls.__doc__ or "").strip().split("\n")[0].strip()
     return text.replace("*", "").replace("`", "")
 
 
 def _sorted(cls, attr):
+    """Return the names in ``cls.<attr>`` sorted, or an empty list if absent."""
     return sorted(getattr(cls, attr, None) or [])
 
 
 def _access(segments):
-    """Return the copyable access path, for example ``solver_session.settings.setup``."""
+    """Return the copyable access path, e.g. ``solver_session.settings.setup``."""
     text = "solver_session.settings"
+    # ``<name>`` and ``<index>`` placeholders become the Python subscript forms.
     for segment in segments[1:]:
         if segment == "<name>":
             text += '["name"]'
@@ -194,6 +208,8 @@ def _access_links(segments, chain):
             return f":ref:`{text} <{_page_label(ancestor)}>`"
         return f"``{text}``"
 
+    # Each piece is joined with a backslash-space escape where needed, so RST
+    # does not merge adjacent inline markup such as a link and a subscript.
     pieces = [link("solver_session.settings", chain[0])]
     for segment, ancestor in zip(segments[1:], chain[1:]):
         if segment == "<name>":
@@ -206,7 +222,11 @@ def _access_links(segments, chain):
 
 
 def _write_access(r, cls, entries=None):
-    """Write the navigable access path and the copyable code block for ``cls``."""
+    """Write the Access section listing the navigable access paths of ``cls``.
+
+    Writes an ``<cls>_access`` label that other pages link to. At most
+    ``_MAX_LISTED`` paths are listed.
+    """
     if entries is None:
         entries = paths_dict.get(cls.__name__, [])
     if not entries:
@@ -219,9 +239,15 @@ def _write_access(r, cls, entries=None):
     r.write("\n")
 
 
+# Depth of nested dropdowns in the settings tree on the root page.
 _TREE_MAX_DEPTH = 3
+# Maximum access paths listed in one Access section.
 _MAX_LISTED = 10
-_EXAMPLE_CAVEAT = "Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type."
+# Shared note for every Example/Examples section.
+_EXAMPLE_CAVEAT = (
+    "Certain arguments cannot be combined. Refer to this section to see each "
+    "argument's expected value and data type."
+)
 FILE_HINTS = (
     ("journal", "journal.jou"),
     ("mesh", "mesh.msh.h5"),
@@ -236,6 +262,7 @@ LIST_TYPES = {"StringList", "FilenameList", "FileNameList", "RealList", "Integer
 
 
 def _file_hint(name):
+    """Return an example file name whose key appears in ``name``, else ``file-name``."""
     for key, hint in FILE_HINTS:
         if key in name:
             return hint
@@ -273,6 +300,7 @@ def _value(name, child, command=""):
 
 
 def _is_value(child):
+    """Return True for a leaf setting that holds a value, not a container or action."""
     return (
         issubclass(child, SettingsBase)
         and not issubclass(child, Action)
@@ -282,6 +310,10 @@ def _is_value(child):
 
 
 def _args(cmd_cls):
+    """Return the ``name=value`` argument string and the ``#`` notes for a command.
+
+    Notes list the allowed values of arguments that have a fixed set of choices.
+    """
     parts, notes = [], []
     for arg in getattr(cmd_cls, "argument_names", []):
         literal, note = _value(arg, cmd_cls._child_classes[arg], cmd_cls.__name__)
@@ -292,16 +324,22 @@ def _args(cmd_cls):
 
 
 def _example_note(cls, entries):
-    """Return the example caveat, pointing to the Access section when there are several access paths."""
+    """Return the example caveat, linking to Access when there are several paths."""
     if len(entries) < 2:
         return _EXAMPLE_CAVEAT
     return (
         f"{_EXAMPLE_CAVEAT} One access path is used here for brevity, but the same "
-        f"syntax applies to all :ref:`access paths <{cls.__name__}_access>` listed above."
+        f"syntax applies to all :ref:`access paths <{cls.__name__}_access>` "
+        "listed above."
     )
 
 
 def _example(r, lines, note):
+    """Write an Example section with ``note`` and ``lines`` as a Python code block.
+
+    The heading is "Examples" when there is more than one statement. Comment-only
+    lines do not count.
+    """
     statements = [
         line for line in lines if line.strip() and not line.lstrip().startswith("#")
     ]
@@ -316,6 +354,7 @@ def _example(r, lines, note):
 
 
 def _with_gap(lines, extra):
+    """Append ``extra`` to ``lines``, with a blank line between when both exist."""
     if lines and extra:
         lines.append("")
     lines.extend(extra)
@@ -323,6 +362,7 @@ def _with_gap(lines, extra):
 
 
 def _write_named(r, cls, usage):
+    """Write the Named objects or Items heading and return its example lines."""
     if issubclass(cls, NamedObject):
         r.write(".. rubric:: Named objects\n\n")
         return [f"names = {usage}.get_object_names()", f'{usage}["name"]']
@@ -333,6 +373,7 @@ def _write_named(r, cls, usage):
 
 
 def _write_methods(r, cls, usage, commands):
+    """Write the Methods table for ``commands`` and return their example lines."""
     if not commands:
         return []
     r.write(".. rubric:: Methods\n\n")
@@ -347,6 +388,12 @@ def _write_methods(r, cls, usage, commands):
 
 
 def _write_body(r, cls, usage, shared=(), show_attributes=True):
+    """Write the Attributes, Methods, and Arguments sections of ``cls``.
+
+    Commands in ``shared`` are skipped because they live on the common page.
+    Returns the example lines for the body. The attributes are shown only
+    when ``show_attributes`` is True.
+    """
     lines = []
     children = _sorted(cls, "child_names") if show_attributes else []
     if children:
@@ -373,8 +420,9 @@ def _write_body(r, cls, usage, shared=(), show_attributes=True):
 
 
 def _write_tree_level(r, cls, level, indent, show_summary=False):
-    """Write children in one alphabetical sequence: dropdowns for branches, bullets for leaves."""
+    """Write children alphabetically: dropdowns for branches, bullets for leaves."""
     pending_leaves = []
+    # Leaves are batched so consecutive bullets form a single RST list.
 
     def flush_leaves():
         if pending_leaves:
@@ -418,6 +466,11 @@ def _write_collapsible_tree(r, cls, show_summary=False):
 
 
 def _process_autodoc_bases(app, name, obj, options, bases):
+    """Rewrite a generic base such as ``Dict[Child]`` to link to the Python names.
+
+    Connected to ``autodoc-process-bases``. Only bases whose type arguments include
+    ``child_object_type`` are changed.
+    """
     child_type = getattr(obj, "child_object_type", None)
     if child_type is None:
         return
@@ -448,6 +501,11 @@ def _write_rst_header(
     version,
     current_path,
 ):
+    """Write the page header: label, title, deprecation notice, and Access section.
+
+    The title is the Python name. The root page is titled "Settings APIs". The
+    ``autoclass`` directive is omitted for the tree root, which only hosts the tree.
+    """
     title = cls_orig_name
     r.write(":orphan:\n")
     # Hide the right-hand "On this page" secondary sidebar on settings pages.
@@ -475,6 +533,7 @@ def _write_rst_header(
         release_version = str(pyfluent_fluent_version)
         r.write(f".. deprecated:: {release_version}\n\n")
         deprecated_class_version.update({current_path: (cls_name, release_version)})
+    # The tree root page has no autoclass. It only hosts the settings tree.
     if cls is not tree_root:
         _write_access(r, cls, paths_dict.get(cls.__name__, []))
         r.write(
@@ -483,6 +542,11 @@ def _write_rst_header(
 
 
 def _write_rst_body(r, cls, cls_name):
+    """Write the page body: the Example section built from the class's usage lines.
+
+    The usage path comes from the first access path. Nothing is written when there
+    are no example lines.
+    """
     entries = paths_dict.get(cls.__name__, [])
     usage = _access(entries[0][0]) if entries else "solver_session.settings"
     command_base = _named_object_command_base(cls)
@@ -512,6 +576,11 @@ def _write_rst_body(r, cls, cls_name):
 
 
 def _recurse_rst_children(rst_dir, cls, version, current_path):
+    """Write the shared named-object commands page once, then recurse into children.
+
+    ``argument_owner`` records which command each argument class belongs to, so
+    argument pages can show the parent command's usage.
+    """
     base = _named_object_command_base(cls)
     if base:
         rstpath = os.path.normpath(os.path.join(rst_dir, base.__name__ + ".rst"))
@@ -539,6 +608,11 @@ def _recurse_rst_children(rst_dir, cls, version, current_path):
 
 
 def _populate_rst_from_settings(rst_dir, cls, version, path=""):
+    """Write the rst page for ``cls``, then write pages for its children.
+
+    A class is written at most once, tracked by ``rst_list``. ``path`` is the
+    dotted path to ``cls``'s parent and is used for the deprecation table.
+    """
     current_path = f"{path}.{cls._python_name}" if path else cls._python_name
     cls_name = cls.__name__
     cls_orig_name = cls._python_name
@@ -561,6 +635,10 @@ def _populate_rst_from_settings(rst_dir, cls, version, path=""):
 
 
 def _write_deprecated_rst_table(rst_dir, deprecated_class_version):
+    """Write ``deprecated_apis.rst`` listing deprecated settings and their versions.
+
+    The file is written into the doc source root, three levels above ``rst_dir``.
+    """
     deprecated_rst = (Path(rst_dir).parents[3] / "deprecated_apis.rst").resolve()
     if deprecated_rst.exists():
         deprecated_rst.unlink()
