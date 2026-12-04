@@ -68,7 +68,7 @@ Choose any optional content before running the build in step 3:
 
   To generate the cheat sheet instead, leave this variable unset and:
 
-  1. Install Poppler:
+  1. Install poppler:
 
      * **Windows:** download and unzip
        `Release-24.08.0-0.zip <https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip>`_,
@@ -76,7 +76,7 @@ Choose any optional content before running the build in step 3:
        to ``PATH``.
      * **Linux:** run ``sudo apt-get update`` and
        ``sudo apt-get install -y poppler-utils``.
-     * **macOS:** install Poppler with ``brew install poppler``.
+     * **macOS:** install poppler with ``brew install poppler``.
 
   2. Install TinyTeX with ``quarto install tinytex --no-prompt --update-path``.
   3. Run the HTML build in step 3 without setting
