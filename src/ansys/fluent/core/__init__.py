@@ -34,6 +34,7 @@ from ansys.fluent.core.diagnostics.logger import *
 # isort: on
 
 from ansys.fluent.core.diagnostics.exceptions import *
+from ansys.fluent.core.diagnostics.journaling import convert_journal
 from ansys.fluent.core.diagnostics.search import *
 from ansys.fluent.core.execution import using as using
 from ansys.fluent.core.execution.launcher.launch_options import *
