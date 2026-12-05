@@ -572,7 +572,9 @@ def test_functional_conditional_and_absolute_reductions_multiple_solvers(
     for solver, location in ((solver1, "inlet1"), (solver2, "outlet")):
         expressions = solver.setup.named_expressions
         expressions["test_expr_1"] = {}
-        expressions["test_expr_1"].definition = f"MassFlowAbs(['{location}'])"
+        expressions["test_expr_1"].definition = (
+            f"MassFlowAveAbs(VelocityMagnitude, ['{location}'])"
+        )
         weights.append(expressions["test_expr_1"].get_value())
         expressions.pop(key="test_expr_1")
     assert sum(weights) > 0

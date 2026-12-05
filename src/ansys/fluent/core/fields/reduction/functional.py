@@ -236,7 +236,7 @@ def _extent_expression(
         )
         extent = (
             _eval_reduction(
-                solver, extent_name, names, weight=weight, condition=condition
+                solver, extent_name, names, expr, weight=weight, condition=condition
             )
             if len(locns) > 1
             else 1
@@ -609,7 +609,7 @@ def mass_flow_average_absolute(expression, locations, ctxt=None):
     float
     """
     return _extent_expression(
-        "MassFlowAveAbs", "MassFlowAbs", expression, locations, ctxt
+        "MassFlowAveAbs", "MassFlowAveAbs", expression, locations, ctxt
     )
 
 
