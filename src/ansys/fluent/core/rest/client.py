@@ -156,7 +156,9 @@ class FluentRestClient:
         if recursive:
             params["recursive"] = "true"
         query = urllib.parse.urlencode(params)
-        return self._strategy.request("GET", f"{self._api_base}/{path}?{query}")
+        # Setting names can end in "?"; keep it in the path, not the query.
+        encoded_path = urllib.parse.quote(path, safe="/")
+        return self._strategy.request("GET", f"{self._api_base}/{encoded_path}?{query}")
 
     def get_object_names(self, path: str) -> list[str]:
         """Return child object names at *path*; ``[]`` on 404.

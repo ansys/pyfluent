@@ -24,6 +24,7 @@
 import pytest
 
 import ansys.fluent.core as pyfluent
+from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
 from ansys.fluent.core.examples import download_file
 from ansys.fluent.core.solver import *  # noqa: F401, F403
 from ansys.fluent.core.solver.flobject import InactiveObjectError
@@ -563,5 +564,20 @@ def test_context_manager_2(new_solver_session):
 def test_inactive_objects(new_solver_session):
     solver = new_solver_session
 
-    with pytest.raises(InactiveObjectError):
-        pyfluent.solver.Viscous(solver)
+    assert not solver.settings.setup.models.is_active()
+    viscous = pyfluent.solver.Viscous(solver)
+    assert viscous == solver.settings.setup.models.viscous
+    models = [viscous.model]
+    if solver.get_fluent_version() >= FluentVersion.v271:
+        models.append(solver.settings.setup.models.turbulence.model)
+    for model in models:
+        with pytest.raises(InactiveObjectError):
+            model.set_state("inviscid")
+        if getattr(type(model), "_allowed_values", None):
+            with pytest.warns(PyFluentUserWarning, match="static.*reference"):
+                assert "inviscid" in model.allowed_values()
+        else:
+            with pytest.raises(InactiveObjectError):
+                model.allowed_values()
+        with pytest.raises(InactiveObjectError):
+            model.get_state()

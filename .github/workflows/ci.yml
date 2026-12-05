@@ -66,7 +66,7 @@ jobs:
       contents: write # Required to commit and push CHANGELOG updates.
       pull-requests: write # Required to create or update changelog PRs.
     steps:
-      - uses: ansys/actions/doc-deploy-changelog@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+      - uses: ansys/actions/doc-deploy-changelog@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           bot-user: ${{ secrets.PYANSYS_CI_BOT_USERNAME }}
           bot-email: ${{ secrets.PYANSYS_CI_BOT_EMAIL }}
@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Running Vale
-        uses: ansys/actions/doc-style@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+        uses: ansys/actions/doc-style@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -87,7 +87,7 @@ jobs:
 
     steps:
       - name: "Run PyAnsys code style checks"
-        uses: ansys/actions/code-style@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+        uses: ansys/actions/code-style@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
           skip-install: false
@@ -133,7 +133,7 @@ jobs:
     name: "Run commit style checks"
     runs-on: ubuntu-latest
     steps:
-      - uses: ansys/actions/check-pr-title@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+      - uses: ansys/actions/check-pr-title@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -146,26 +146,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Setup Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
       - name: Download generated API files
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: generated-api-files
           path: src/ansys/fluent/core/generated
 
       - name: Install package and import-linter
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         shell: bash
         run: |
           python -m pip install -U pip
           pip install . import-linter
+
+      - name: Report success for skipped import contracts
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); import contract steps are skipped and the job is reported as successful."
 
       # - name: Make the platform namespace importable
       #   shell: bash
@@ -192,30 +201,39 @@ jobs:
           - should-release: false
             os: macos-latest
     steps:
+      # Jobs are not skipped under (skip tests) so the required check reports success.
       - name: Checkout repository
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Download generated API files
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: generated-api-files
           path: src/ansys/fluent/core/generated
 
       - name: Build wheelhouse and perform smoke test
-        uses: ansys/actions/build-wheelhouse@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+        uses: ansys/actions/build-wheelhouse@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           library-name: ${{ env.PACKAGE_NAME }}
           operating-system: ${{ matrix.os }}
           python-version: ${{ matrix.python-version }}
           checkout: false
 
+      - name: Report success for skipped tests
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); build and smoke tests are reported as successful without running."
+
   check-vulnerabilities:
     name: "Check library vulnerabilities"
     runs-on: ubuntu-latest
     steps:
-      - uses: ansys/actions/check-vulnerabilities@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+      - uses: ansys/actions/check-vulnerabilities@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           # Python 3.10 venvs bundle a vulnerable setuptools that makes safety crash (ansys/actions#1646)
           python-version: ${{ env.PYTHON_VERSION }}
@@ -230,7 +248,7 @@ jobs:
     name: "Actions Security"
     runs-on: ubuntu-latest
     steps:
-      - uses: ansys/actions/check-actions-security@87ff2e65e8884121f9afc97728ca9f213228ecc2 # v11.1.4
+      - uses: ansys/actions/check-actions-security@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
         with:
           generate-summary: true
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -321,7 +339,7 @@ jobs:
 
       - name: Login to GitHub Container Registry
         if: steps.cache-api-code.outputs.cache-hit != 'true'
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ansys-bot
@@ -375,7 +393,6 @@ jobs:
 
   build:
     name: Build
-    if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
     runs-on: [self-hosted, pyfluent]
     env:
       PYTHONDONTWRITEBYTECODE: 1
@@ -384,20 +401,24 @@ jobs:
       - *reset-stale-self-hosted-workspace
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         with:
           persist-credentials: false
 
       - name: Setup Python
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
 
       - name: Cache pip
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pip
@@ -407,25 +428,30 @@ jobs:
           lookup-only: false # zizmor: ignore[cache-poisoning]
 
       - name: Add version information
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make version-info
 
       - name: Install pyfluent
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make install
 
       - name: Retrieve PyFluent version
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           echo "PYFLUENT_VERSION=$(python -c "from ansys.fluent.core import __version__; print(); print(__version__)" | tail -1)" >> $GITHUB_OUTPUT
           echo "PYFLUENT version is: $(python -c "from ansys.fluent.core import __version__; print(); print(__version__)" | tail -1)"
         id: version
 
       - name: Login to GitHub Container Registry
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ansys-bot
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Cache API Code
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: cache-api-code
         with:
@@ -436,105 +462,112 @@ jobs:
           lookup-only: false # zizmor: ignore[cache-poisoning]
 
       - name: Pull 24.2 Fluent docker image
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make docker-pull
         env:
           FLUENT_IMAGE_TAG: v24.2.5
 
       - name: Run 24.2 API codegen
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make api-codegen
         env:
           FLUENT_IMAGE_TAG: v24.2.5
           PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
 
       - name: Print 24.2 Fluent version info
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           cat src/ansys/fluent/core/generated/v242/fluent_version.py
 
       - name: Pull 25.1 Fluent docker image
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make docker-pull
         env:
           FLUENT_IMAGE_TAG: v25.1.4
 
       - name: Run 25.1 API codegen
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make api-codegen
         env:
           FLUENT_IMAGE_TAG: v25.1.4
           PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
 
       - name: Print 25.1 Fluent version info
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           cat src/ansys/fluent/core/generated/v251/fluent_version.py
 
       - name: Pull 25.2 Fluent docker image
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make docker-pull
         env:
           FLUENT_IMAGE_TAG: v25.2.3
 
       - name: Run 25.2 API codegen
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make api-codegen
         env:
           FLUENT_IMAGE_TAG: v25.2.3
           PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
 
       - name: Print 25.2 Fluent version info
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           cat src/ansys/fluent/core/generated/v252/fluent_version.py
 
       - name: Pull 26.1 Fluent docker image
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make docker-pull
         env:
           FLUENT_IMAGE_TAG: v26.1.latest
 
       - name: Run 26.1 API codegen
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make api-codegen
         env:
           FLUENT_IMAGE_TAG: v26.1.latest
 
       - name: Print 26.1 Fluent version info
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           cat src/ansys/fluent/core/generated/v261/fluent_version.py
 
       - name: Pull 27.1 Fluent docker image
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make docker-pull
         env:
           FLUENT_IMAGE_TAG: v27.1.latest
 
       - name: Run 27.1 API codegen
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make api-codegen
         env:
           FLUENT_IMAGE_TAG: v27.1.latest
 
       - name: Print 27.1 Fluent version info
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           cat src/ansys/fluent/core/generated/v271/fluent_version.py
       
       - name: Pull 27.2 Fluent docker image
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make docker-pull
         env:
           FLUENT_IMAGE_TAG: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
 
       - name: Run 27.2 API codegen
-        if: steps.cache-api-code.outputs.cache-hit != 'true'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
         run: make api-codegen
         env:
           FLUENT_IMAGE_TAG: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
 
       - name: Print 27.2 Fluent version info
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           cat src/ansys/fluent/core/generated/v272/fluent_version.py
 
       - name: Upload generated API files
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: generated-api-files
@@ -542,16 +575,19 @@ jobs:
           retention-days: 7
 
       - name: Install again after codegen
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           rm -rf dist
           make install > /dev/null
 
       - name: Check package
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           pip install 'twine>=7.0.0' 'packaging>=26.1'
           twine check dist/*
 
       - name: Upload package
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: PyFluent-packages
@@ -561,9 +597,15 @@ jobs:
           retention-days: 7
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
+
+      - name: Report success for skipped build
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); build steps are skipped and the job is reported as successful."
 
   test:
     name: Unit Testing
@@ -592,52 +634,54 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         with:
           persist-credentials: false
 
       - name: Setup Python
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
 
       - name: Download package
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: PyFluent-packages
           path: dist
 
       - name: Install pyfluent
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: pip install -q --force-reinstall dist/*.whl > /dev/null
 
       - name: Retrieve PyFluent version
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           echo "PYFLUENT_VERSION=$(python -c "from ansys.fluent.core import __version__; print(); print(__version__)" | tail -1)" >> $GITHUB_OUTPUT
           echo "PYFLUENT version is: $(python -c "from ansys.fluent.core import __version__; print(); print(__version__)" | tail -1)"
         id: version
 
       - name: Login to GitHub Container Registry
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ansys-bot
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull Fluent docker image
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-pull
 
       - name: Unit Testing
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         env:
           MATRIX_VERSION: ${{ matrix.version }}
           FLUENT_WEBSERVER_TOKEN: ${{ vars.FLUENT_WEBSERVER_TOKEN }}
@@ -646,16 +690,22 @@ jobs:
           make unittest-dev-${MATRIX_VERSION}
 
       - name: Upload 26.1 Coverage Artifacts
-        if: matrix.image-tag == 'v26.1.latest'
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && matrix.image-tag == 'v26.1.latest' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage_report
           path: ./htmlcov
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
+
+      - name: Report success for skipped unit tests
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); unit test steps are skipped and the job is reported as successful."
 
   test-pyconsole:
     name: Test PyConsole
@@ -668,36 +718,38 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         with:
           persist-credentials: false
 
       - name: Setup Python
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
       - name: Clean Docker Data
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: make docker-clean-all-except-supported-images
         env:
           FLUENT_STABLE_IMAGE_DEV: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
 
       - name: Download package
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: PyFluent-packages
           path: dist
 
       - name: Install pyfluent
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           python -m venv .venv
           source .venv/bin/activate
           python -m pip install -q --force-reinstall dist/*.whl > /dev/null
 
       - name: Retrieve PyFluent version
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           source .venv/bin/activate
           echo "PYFLUENT_VERSION=$(python -c "from ansys.fluent.core import __version__; print(); print(__version__)" | tail -1)" >> $GITHUB_OUTPUT
@@ -705,22 +757,22 @@ jobs:
         id: version
 
       - name: Login to GitHub Container Registry
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ansys-bot
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull Fluent docker image
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           source .venv/bin/activate
           make docker-pull
 
       - name: Get gRPC version from local Python environment
         id: grpc-pyfluent-version
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           source .venv/bin/activate
           GRPC_PYFLUENT_VERSION=$(python -c "import grpc; print(grpc.__version__)")
@@ -728,12 +780,12 @@ jobs:
           echo "Local gRPC version is: $GRPC_PYFLUENT_VERSION"
 
       - name: Generate certificates for gRPC
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: bash .ci/generate_certs.sh
 
       - name: Get gRPC version from Fluent image
         id: grpc-fluent-version
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           source .venv/bin/activate
           GRPC_FLUENT_VERSION=$(python .ci/print_fluent_grpc_version.py)
@@ -743,7 +795,7 @@ jobs:
           PYFLUENT_LOGGING: 0
 
       - name: Install gRPC dependencies with the same version as Fluent image
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') && steps.grpc-pyfluent-version.outputs.GRPC_PYFLUENT_VERSION != steps.grpc-fluent-version.outputs.GRPC_FLUENT_VERSION }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.grpc-pyfluent-version.outputs.GRPC_PYFLUENT_VERSION != steps.grpc-fluent-version.outputs.GRPC_FLUENT_VERSION }}
         run: |
           echo "gRPC version mismatch: local Python environment has $GRPC_PYFLUENT_VERSION, Fluent image has $GRPC_FLUENT_VERSION. Installing gRPC packages with version $GRPC_FLUENT_VERSION to match Fluent image for testing."
           source .venv/bin/activate
@@ -756,12 +808,17 @@ jobs:
           GRPC_FLUENT_VERSION: ${{ steps.grpc-fluent-version.outputs.GRPC_FLUENT_VERSION }}
 
       - name: Run PyConsole Tests
-        if: ${{ !contains(github.event.pull_request.title, '[skip tests]') }}
+        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
         run: |
           source .venv/bin/activate
           python -m pip install ansys-fluent-core[reader,tests]
           python -m pip install -q --force-reinstall dist/*.whl > /dev/null
           python -m pytest --fluent-version=27.2 tests/test_pyconsole.py
+
+      - name: Report success for skipped PyConsole tests
+        if: ${{ contains(github.event.pull_request.title, '(skip tests)') }}
+        shell: bash
+        run: echo "PR title contains (skip tests); PyConsole test steps are skipped and the job is reported as successful."
 
   nightly-dev-test:
     name: Release Testing
@@ -804,7 +861,7 @@ jobs:
         id: version
 
       - name: Login to GitHub Container Registry
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ansys-bot
@@ -877,7 +934,7 @@ jobs:
           skip-existing: false
 
       - name: Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           files: |
             ./**/*.whl

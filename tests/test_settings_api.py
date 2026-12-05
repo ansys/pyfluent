@@ -898,6 +898,27 @@ def test_set_state_via_call(mixing_elbow_settings_session_grpc_rest):
     solver.settings.results.graphics.views.camera.position(xyz=[1.70, 1.14, 0.29])
 
 
+@pytest.mark.fluent_version(">=27.1")
+def test_inactive_model_reference_after_activation(new_solver_session):
+    solver = new_solver_session
+    models = solver.settings.setup.models
+    model = models.turbulence.model
+    assert not models.is_active()
+    with pytest.raises(InactiveObjectError):
+        model.set_state("inviscid")
+    with pytest.warns(PyFluentUserWarning, match="static.*reference"):
+        assert "inviscid" in model.allowed_values()
+
+    case_name = download_file("Static_Mixer_main.cas.h5", "pyfluent/static_mixer")
+    solver.settings.file.read(
+        file_type="case", file_name=case_name, lightweight_setup=True
+    )
+    assert models.is_active()
+    assert "inviscid" in model.allowed_values()
+    model.set_state("inviscid")
+    assert model.get_state() == "inviscid"
+
+
 @pytest.mark.fluent_version(">=26.1")
 def test_read_only_command_execution(mixing_elbow_case_session_grpc_rest):
     solver = mixing_elbow_case_session_grpc_rest

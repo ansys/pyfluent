@@ -85,7 +85,7 @@ import_geom()
 
 surf_mesh = watertight.create_surface_mesh
 mesh_controls = surf_mesh.cfd_surface_mesh_controls
-mesh_controls.max_size.set_state(0.3)
+mesh_controls.max_size.set_state(0.5)
 surf_mesh()
 
 watertight.describe_geometry.setup_type.set_state("fluid")
