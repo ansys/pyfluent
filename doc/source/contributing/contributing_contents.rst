@@ -66,7 +66,7 @@ Choose any optional content before running the build in step 3:
   * **Windows Command Prompt:** ``set PYFLUENT_DOC_SKIP_CHEATSHEET=1``
   * **Linux or macOS:** ``export PYFLUENT_DOC_SKIP_CHEATSHEET=1``
 
-  To generate the cheat sheet instead, leave this variable unset and:
+  To include the cheat sheet, leave this variable unset and:
 
   1. Install poppler:
 
