@@ -54,10 +54,22 @@ Class hierarchy
 """
 
 from functools import wraps
-from typing import Any
+from typing import TYPE_CHECKING
 
 from ansys.fluent.core._tools.settings.state_types import StateType
+from ansys.fluent.core.services._service_protocols import (
+    ApplicationRuntimeServiceV0Protocol,
+    SettingsServiceProtocol,
+    SettingsServiceV1Protocol,
+)
+from ansys.fluent.core.services.abstract_object_model import ValueT
 from ansys.fluent.core.services.abstract_settings import AbstractSettings
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service_v0 import (
+        SchemeInterpreterService as SchemeInterpreterServiceV0,
+    )
+
 
 trace: bool = False
 _indent: int = 0
@@ -87,7 +99,7 @@ class BaseSettings(AbstractSettings):
     This contains the shared methods for SettingsV251, SettingsV261 and Settings classes.
     """
 
-    def __init__(self, service) -> None:
+    def __init__(self, service: SettingsServiceProtocol) -> None:
         """__init__ method of BaseSettings class."""
         self.service = service
 
@@ -132,7 +144,7 @@ class BaseSettings(AbstractSettings):
         self.service.resize_list_object(path, size)
 
     @_trace
-    def get_static_info(self) -> dict[str, Any]:
+    def get_static_info(self) -> dict[str, ValueT]:
         """Get static-info for settings.
 
         Raises
@@ -143,12 +155,12 @@ class BaseSettings(AbstractSettings):
         return self.service.get_static_info()
 
     @_trace
-    def execute_cmd(self, path: str, command: str, **kwds) -> StateType:
+    def execute_cmd(self, path: str, command: str, **kwds: StateType) -> StateType:
         """Execute a given command with the provided keyword arguments."""
         return self.service.execute_cmd(path, command, **kwds)
 
     @_trace
-    def execute_query(self, path: str, query: str, **kwds) -> StateType:
+    def execute_query(self, path: str, query: str, **kwds: StateType) -> StateType:
         """Execute a given query with the provided keyword arguments."""
         return self.service.execute_query(path, query, **kwds)
 
@@ -168,7 +180,11 @@ class BaseSettings(AbstractSettings):
 class SettingsV251(BaseSettings):
     """Service for accessing and modifying Fluent settings before Fluent 26R1."""
 
-    def __init__(self, service, scheme_interpreter_service) -> None:
+    def __init__(
+        self,
+        service: SettingsServiceProtocol,
+        scheme_interpreter_service: "SchemeInterpreterServiceV0",
+    ) -> None:
         """__init__ method of SettingsV251 class."""
         super().__init__(service)
         self._scheme_interpreter_service = scheme_interpreter_service
@@ -198,7 +214,10 @@ class SettingsV261(BaseSettings):
     """Service for accessing and modifying Fluent settings before Fluent 27R1."""
 
     def __init__(
-        self, service, application_runtime_service, scheme_interpreter_service
+        self,
+        service: SettingsServiceProtocol,
+        application_runtime_service: ApplicationRuntimeServiceV0Protocol,
+        scheme_interpreter_service: "SchemeInterpreterServiceV0",
     ) -> None:
         """__init__ method of SettingsV261 class."""
         super().__init__(service)
@@ -227,14 +246,15 @@ class SettingsV261(BaseSettings):
 class Settings(BaseSettings):
     """Service for accessing and modifying Fluent settings since Fluent 27R1."""
 
-    def __init__(self, service) -> None:
+    def __init__(self, service: SettingsServiceV1Protocol) -> None:
         """__init__ method of Settings class."""
         super().__init__(service)
+        self._service_v1 = service
 
     @_trace
     def is_wildcard(self, input: str | None = None) -> bool:
         """Check whether a name contains a wildcard pattern (v1: Settings.IsWildcard)."""
-        return self.service.is_wildcard(input)
+        return self._service_v1.is_wildcard(input)
 
     @_trace
     def has_wildcard(self, name: str) -> bool:

@@ -24,8 +24,14 @@
 """Batch RPC service."""
 
 import logging
-from typing import TypeVar
+from types import TracebackType
+from typing import TYPE_CHECKING, TypeVar
 import weakref
+
+if TYPE_CHECKING:
+    from google.protobuf.message import Message
+
+    from ansys.fluent.core.execution.session.session import BaseSession
 
 __all__ = ("BatchOps",)
 
@@ -67,6 +73,8 @@ class BatchOps:
     access the ``mesh-1`` mesh object which has not been created yet.
     """
 
+    batching: bool = False
+
     def _instance():
         return None
 
@@ -97,17 +105,17 @@ class BatchOps:
             self._method = method
             self._request_body = request_body
             self._supported = False
-            self.response_cls = None
+            self.response_cls: type[Message] | None = None
             self._status = None
             self._result = None
             self.queued = False
 
-        def update_result(self, status, result) -> None:
+        def update_result(self, status: int, result: "Message | None") -> None:
             """Update results after the batch operation is executed."""
             self._status = status
             self._result = result
 
-    def __new__(cls, session) -> _TBatchOps:
+    def __new__(cls, session: "BaseSession") -> "BatchOps":
         if cls.instance() is None:
             instance = super().__new__(cls)
             instance._service = session._batch_ops_service
@@ -124,7 +132,12 @@ class BatchOps:
         self.batching = True
         return self
 
-    def __exit__(self, exc_type, exc_value, exc_tb) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
         """Exiting from the with block."""
         network_logger.debug("Executing batch operations")
         self.batching = False
@@ -133,7 +146,7 @@ class BatchOps:
             for op, (status, result) in zip(self._ops, results):
                 op.update_result(status, result)
 
-    def add_op(self, package: str, service: str, method: str, request) -> Op:
+    def add_op(self, package: str, service: str, method: str, request: "Message") -> Op:
         """Queue a single batch operation. Only the non-getter operations will be
         queued.
 
@@ -145,7 +158,7 @@ class BatchOps:
             gRPC service name
         method : str
             gRPC method name
-        request : Any
+        request : Message
             gRPC request message
 
         Returns

@@ -35,11 +35,29 @@ command adapters used to navigate and execute TUI commands.
 
 import keyword
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+from ansys.fluent.core.services._service_protocols import (
+    ApplicationRuntimeServiceProtocol,
+    ApplicationRuntimeServiceV0Protocol,
+)
 from ansys.fluent.core.services.abstract_text_interface import AbstractTextInterface
 from ansys.fluent.core.services.api_upgrade import ApiUpgradeAdvisor
 from ansys.fluent.core.services.object_model import ValueT
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service import (
+        SchemeInterpreterService as SchemeInterpreterServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service_v0 import (
+        SchemeInterpreterService as SchemeInterpreterServiceV0,
+    )
+    from ansys.fluent.core._grpc_services.text_interface_service import (
+        TextInterfaceService as TextInterfaceServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.text_interface_service_v0 import (
+        TextInterfaceService as TextInterfaceServiceV0,
+    )
 
 Path = list[str]
 
@@ -51,9 +69,11 @@ class TextInterface(AbstractTextInterface):
 
     def __init__(
         self,
-        service,
-        application_runtime_service,
-        scheme_interpreter_service,
+        service: "TextInterfaceServiceV0 | TextInterfaceServiceV1",
+        application_runtime_service: (
+            ApplicationRuntimeServiceProtocol | ApplicationRuntimeServiceV0Protocol
+        ),
+        scheme_interpreter_service: "SchemeInterpreterServiceV0 | SchemeInterpreterServiceV1",
     ) -> None:
         """__init__ method of DatamodelService class."""
         self.service = service
@@ -81,7 +101,7 @@ class TextInterface(AbstractTextInterface):
         """
         return self.service.get_attribute_value(path, attribute, include_unavailable)
 
-    def execute_command(self, path: str, *args, **kwargs) -> ValueT:
+    def execute_command(self, path: str, *args: ValueT, **kwargs: ValueT) -> ValueT:
         """Execute a command at a path with positional or keyword arguments.
 
         Parameters
@@ -100,7 +120,7 @@ class TextInterface(AbstractTextInterface):
         """
         return self.service.execute_command(path, *args, **kwargs)
 
-    def execute_query(self, path: str, *args, **kwargs) -> ValueT:
+    def execute_query(self, path: str, *args: ValueT, **kwargs: ValueT) -> ValueT:
         """Execute a query at a path with positional or keyword arguments.
 
         Parameters
@@ -119,7 +139,7 @@ class TextInterface(AbstractTextInterface):
         """
         return self.service.execute_query(path, *args, **kwargs)
 
-    def get_static_info(self, path: str):
+    def get_static_info(self, path: str) -> dict[str, ValueT]:
         """Get static info at a path.
 
         Parameters
@@ -129,7 +149,7 @@ class TextInterface(AbstractTextInterface):
 
         Returns
         -------
-        dict[str, Any]
+        dict[str, ValueT]
             Static info at the menu level.
         """
         return self.service.get_static_info(path)
@@ -187,7 +207,9 @@ class PyMenu:
         Get docstring for a menu.
     """
 
-    def __init__(self, service, version, mode, path: Path | str) -> None:
+    def __init__(
+        self, service: TextInterface, version: str, mode: str, path: Path | str
+    ) -> None:
         """__init__ method of PyMenu class."""
         self._service = service
         self._version = version
@@ -209,7 +231,7 @@ class PyMenu:
         """
         return self._service.get_child_names(self._path, include_unavailable)
 
-    def execute(self, *args, **kwargs) -> ValueT:
+    def execute(self, *args: ValueT, **kwargs: ValueT) -> ValueT:
         """Execute a command or query at a path with positional or keyword arguments.
 
         Parameters
@@ -249,7 +271,7 @@ class PyMenu:
         """
         return self._service.get_doc_string(self._path, include_unavailable)
 
-    def get_static_info(self) -> dict[str, Any]:
+    def get_static_info(self) -> dict[str, ValueT]:
         """Get static info at menu level.
 
         Returns
@@ -294,14 +316,16 @@ class TUIMethod:
     Methods like ___repr__ are inserted at PyConsole side.
     """
 
-    def __init__(self, service, version, mode, path):
+    def __init__(
+        self, service: TextInterface, version: str, mode: str, path: Path | str
+    ) -> None:
         """Initialize TUIMethod."""
         self._service = service
         self._version = version
         self._mode = mode
         self._path = path
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args: ValueT, **kwargs: ValueT) -> ValueT:
         return PyMenu(self._service, self._version, self._mode, self._path).execute(
             *args, **kwargs
         )
@@ -310,7 +334,9 @@ class TUIMethod:
 class TUIMenu:
     """Base class for the generated menu classes."""
 
-    def __init__(self, service, version, mode, path) -> None:
+    def __init__(
+        self, service: TextInterface, version: str, mode: str, path: Path
+    ) -> None:
         """__init__ method of TUIMenu class."""
         self._service = service
         self._version = version
@@ -326,7 +352,7 @@ class TUIMenu:
             if x not in ["exit", "switch_to_meshing_mode"]
         ]
 
-    def __getattribute__(self, name) -> Any:
+    def __getattribute__(self, name: str) -> "TUIMenu | TUIMethod | TUICommand":
         if name in ["exit"] and not self._path:
             raise AttributeError(
                 f"'{self.__class__.__name__}' object has no attribute '{name}'"
@@ -358,7 +384,7 @@ class TUIMenu:
 class TUICommand(TUIMenu):
     """Generic command class for when the explicit menu classes aren't available."""
 
-    def __call__(self, *args, **kwargs) -> ValueT:
+    def __call__(self, *args: ValueT, **kwargs: ValueT) -> ValueT:
         return PyMenu(self._service, self._version, self._mode, self._path).execute(
             *args, **kwargs
         )

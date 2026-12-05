@@ -43,14 +43,29 @@ Class hierarchy
     pause/resume registration delegated to Scheme.
 """
 
+from collections.abc import Generator
+import threading
+from typing import TYPE_CHECKING
+
+from google.protobuf.message import Message
+
+from ansys.fluent.core.services._service_protocols import (
+    ApplicationRuntimeServiceV0Protocol,
+    EventsServiceProtocol,
+)
 from ansys.fluent.core.services.abstract_events import AbstractEvents
 from ansys.fluent.core.services.streaming_services.events_streaming import SolverEvent
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service_v0 import (
+        SchemeInterpreterService as SchemeInterpreterServiceV0,
+    )
 
 
 class Events(AbstractEvents):
     """Events backed by the Events gRPC service."""
 
-    def __init__(self, service):
+    def __init__(self, service: EventsServiceProtocol) -> None:
         """Initialize Events."""
         self.service = service
 
@@ -83,13 +98,19 @@ class Events(AbstractEvents):
             **kwargs,
         )
 
-    def begin_streaming(self, request, started_evt, id, stream_begin_method):
+    def begin_streaming(
+        self,
+        request: Message,
+        started_evt: threading.Event,
+        id: str,
+        stream_begin_method: str,
+    ) -> Generator[Message, None, None] | None:
         """Begin streaming from Fluent."""
         return self.service.begin_streaming(
             request, started_evt, id=id, stream_begin_method=stream_begin_method
         )
 
-    def end_streaming(self, id, stream_begin_method) -> None:
+    def end_streaming(self, id: str, stream_begin_method: str) -> None:
         """End streaming from Fluent."""
         self.service.end_streaming(id, stream_begin_method)
 
@@ -97,7 +118,11 @@ class Events(AbstractEvents):
 class EventsV261(AbstractEvents):
     """Events backed by the Events gRPC service."""
 
-    def __init__(self, service, application_runtime_service):
+    def __init__(
+        self,
+        service: EventsServiceProtocol,
+        application_runtime_service: ApplicationRuntimeServiceV0Protocol,
+    ) -> None:
         """Initialize ApplicationRuntime."""
         self.service = service
         self.application_runtime_service = application_runtime_service
@@ -135,13 +160,19 @@ class EventsV261(AbstractEvents):
             **kwargs,
         )
 
-    def begin_streaming(self, request, started_evt, id, stream_begin_method):
+    def begin_streaming(
+        self,
+        request: Message,
+        started_evt: threading.Event,
+        id: str,
+        stream_begin_method: str,
+    ) -> Generator[Message, None, None] | None:
         """Begin streaming from Fluent."""
         return self.service.begin_streaming(
             request, started_evt, id=id, stream_begin_method=stream_begin_method
         )
 
-    def end_streaming(self, id, stream_begin_method) -> None:
+    def end_streaming(self, id: str, stream_begin_method: str) -> None:
         """End streaming from Fluent."""
         self.service.end_streaming(id, stream_begin_method)
 
@@ -149,7 +180,11 @@ class EventsV261(AbstractEvents):
 class EventsV251(AbstractEvents):
     """Events backed by the Events gRPC service."""
 
-    def __init__(self, service, scheme_interpreter_service):
+    def __init__(
+        self,
+        service: EventsServiceProtocol,
+        scheme_interpreter_service: "SchemeInterpreterServiceV0",
+    ) -> None:
         """Initialize ApplicationRuntime."""
         self.service = service
         self.scheme_interpreter_service = scheme_interpreter_service
@@ -214,12 +249,18 @@ class EventsV251(AbstractEvents):
             **kwargs,
         )
 
-    def begin_streaming(self, request, started_evt, id, stream_begin_method):
+    def begin_streaming(
+        self,
+        request: Message,
+        started_evt: threading.Event,
+        id: str,
+        stream_begin_method: str,
+    ) -> Generator[Message, None, None] | None:
         """Begin streaming from Fluent."""
         return self.service.begin_streaming(
             request, started_evt, id=id, stream_begin_method=stream_begin_method
         )
 
-    def end_streaming(self, id, stream_begin_method) -> None:
+    def end_streaming(self, id: str, stream_begin_method: str) -> None:
         """End streaming from Fluent."""
         self.service.end_streaming(id, stream_begin_method)

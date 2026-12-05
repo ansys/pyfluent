@@ -49,6 +49,7 @@ Class hierarchy
 
 import os
 import platform
+from typing import TYPE_CHECKING
 
 from ansys.fluent.core._types import PathType
 from ansys.fluent.core.execution.launcher.launch_options import (
@@ -59,6 +60,10 @@ from ansys.fluent.core.execution.launcher.launch_options import (
     Precision,
     UIMode,
 )
+from ansys.fluent.core.services._service_protocols import (
+    ApplicationRuntimeServiceProtocol,
+    ApplicationRuntimeServiceV0Protocol,
+)
 from ansys.fluent.core.services.abstract_application_runtime import (
     AbstractApplicationRuntime,
     BuildInfo,
@@ -67,11 +72,16 @@ from ansys.fluent.core.services.abstract_application_runtime import (
 from ansys.fluent.core.services.streaming_services.events_streaming import SolverEvent
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service_v0 import (
+        SchemeInterpreterService as SchemeInterpreterServiceV0,
+    )
+
 
 class ApplicationRuntime(AbstractApplicationRuntime):
     """Application runtime backed by the ApplicationRuntime gRPC service."""
 
-    def __init__(self, service):
+    def __init__(self, service: ApplicationRuntimeServiceProtocol) -> None:
         """Initialize ApplicationRuntime."""
         self.service = service
 
@@ -181,7 +191,11 @@ class ApplicationRuntimeV261V252:
     ``unregister_pause_on_solution_events`` is migrated to events in 27R1.
     """
 
-    def __init__(self, service, scheme):
+    def __init__(
+        self,
+        service: ApplicationRuntimeServiceV0Protocol,
+        scheme: "SchemeInterpreterServiceV0",
+    ) -> None:
         """Initialize ApplicationRuntime."""
         self.service = service
         self.scheme = scheme
@@ -377,8 +391,12 @@ class ApplicationRuntimeV261(ApplicationRuntimeV261V252):
     ``enable_beta`` is implemented in the 26R1 server.
     """
 
-    def __init__(self, service, scheme):
-        """Initialize ApplicationRuntimeV252."""
+    def __init__(
+        self,
+        service: ApplicationRuntimeServiceV0Protocol,
+        scheme: "SchemeInterpreterServiceV0",
+    ) -> None:
+        """Initialize ApplicationRuntimeV261."""
         super().__init__(service, scheme)
 
     def enable_beta(self) -> None:
@@ -393,7 +411,11 @@ class ApplicationRuntimeV252(ApplicationRuntimeV261V252):
     back to a Scheme call.
     """
 
-    def __init__(self, service, scheme):
+    def __init__(
+        self,
+        service: ApplicationRuntimeServiceV0Protocol,
+        scheme: "SchemeInterpreterServiceV0",
+    ) -> None:
         """Initialize ApplicationRuntimeV252."""
         super().__init__(service, scheme)
 
@@ -407,7 +429,7 @@ class ApplicationRuntimeV252(ApplicationRuntimeV261V252):
 class ApplicationRuntimeOld:
     """Application runtime backed by Scheme evaluation (Fluent < 25R2)."""
 
-    def __init__(self, scheme_eval):
+    def __init__(self, scheme_eval: "SchemeInterpreterServiceV0") -> None:
         """Initialize ApplicationRuntimeOld."""
         self.scheme = scheme_eval
 
@@ -578,7 +600,7 @@ class ApplicationRuntimeOld:
         """Return whether beta features are enabled."""
         return self.scheme.eval("(is-beta-feature-available?)")
 
-    def enable_beta(self):
+    def enable_beta(self) -> None:
         """Enable beta features.
 
         Raises

@@ -24,7 +24,8 @@
 """Abstract text interface wrapper."""
 
 from abc import ABC, abstractmethod
-from typing import Any
+
+from ansys.fluent.core.services.abstract_object_model import ValueT
 
 
 class AbstractTextInterface(ABC):
@@ -33,7 +34,7 @@ class AbstractTextInterface(ABC):
     @abstractmethod
     def get_attribute_value(
         self, path: str, attribute: str, include_unavailable: bool
-    ) -> Any:
+    ) -> ValueT:
         """Get attribute value at a path.
 
         Parameters
@@ -47,13 +48,13 @@ class AbstractTextInterface(ABC):
 
         Returns
         -------
-        Any
+        ValueT
             Attribute value (any Python datatype)
         """
         pass
 
     @abstractmethod
-    def execute_command(self, path: str, *args, **kwargs) -> Any:
+    def execute_command(self, path: str, *args: ValueT, **kwargs: ValueT) -> ValueT:
         """Execute a command at a path with positional or keyword arguments.
 
         Parameters
@@ -67,13 +68,13 @@ class AbstractTextInterface(ABC):
 
         Returns
         -------
-        Any
+        ValueT
             Command result (any Python datatype)
         """
         pass
 
     @abstractmethod
-    def execute_query(self, path: str, *args, **kwargs) -> Any:
+    def execute_query(self, path: str, *args: ValueT, **kwargs: ValueT) -> ValueT:
         """Execute a query at a path with positional or keyword arguments.
 
         Parameters
@@ -87,13 +88,13 @@ class AbstractTextInterface(ABC):
 
         Returns
         -------
-        Any
+        ValueT
             Query result (any Python datatype)
         """
         pass
 
     @abstractmethod
-    def get_static_info(self, path: str):
+    def get_static_info(self, path: str) -> dict[str, ValueT]:
         """Get static info at a path.
 
         Parameters
@@ -103,7 +104,7 @@ class AbstractTextInterface(ABC):
 
         Returns
         -------
-        dict[str, Any]
+        dict[str, ValueT]
             Static info at the menu level.
         """
         pass

@@ -42,13 +42,19 @@ Class hierarchy
     Implementation for Fluent versions 27R1 and later.
 """
 
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 import functools
 import logging
-from typing import Any, Iterable, TypeVar
+from typing import TYPE_CHECKING, TypeVar, cast
 
 from ansys.fluent.core._data_model_cache import DataModelCache, NameKey
 from ansys.fluent.core.module_config import config
+from ansys.fluent.core.services._service_protocols import (
+    EventSubscriptionProtocol,
+    ObjectModelServiceProtocol,
+    ObjectModelServiceV1Protocol,
+    SubscriptionListProtocol,
+)
 from ansys.fluent.core.services.abstract_object_model import AbstractObjectModel
 from ansys.fluent.core.services.object_model_utilities import (
     Attribute,
@@ -66,6 +72,20 @@ from ansys.fluent.core.services.object_model_utilities import (
 )
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
+
+if TYPE_CHECKING:
+    from ansys.fluent.core._grpc_services.object_model_service import (
+        ObjectModelService as ObjectModelServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service import (
+        SchemeInterpreterService as SchemeInterpreterServiceV1,
+    )
+    from ansys.fluent.core._grpc_services.scheme_interpreter_service_v0 import (
+        SchemeInterpreterService as SchemeInterpreterServiceV0,
+    )
+    from ansys.fluent.core.connectivity.file_transfer_service import (
+        FileTransferStrategy,
+    )
 
 PyMenuT = TypeVar("PyMenuT", bound="PyMenu")
 ValueT = None | bool | int | float | str | Sequence["ValueT"] | dict[str, "ValueT"]
@@ -98,12 +118,12 @@ class ObjectModelBase:
 
     def __init__(
         self,
-        service,
-        scheme_interpreter_service,
-    ):
+        service: ObjectModelServiceProtocol,
+        scheme_interpreter_service: "SchemeInterpreterServiceV0 | SchemeInterpreterServiceV1",
+    ) -> None:
         self._service = service
         self._cache = DataModelCache() if config.datamodel_use_state_cache else None
-        self.file_transfer_service = None
+        self.file_transfer_service: "FileTransferStrategy | None" = None
         self._version = FluentVersion(
             ".".join(
                 scheme_interpreter_service.string_eval("(cx-version)")
@@ -117,7 +137,7 @@ class ObjectModelBase:
         return self._service.get_attribute_value(rules, path, attribute)
 
     @property
-    def subscriptions(self):
+    def subscriptions(self) -> SubscriptionListProtocol:
         """Access the subscription list of the underlying gRPC service."""
         return self._service.subscriptions
 
@@ -170,16 +190,16 @@ class ObjectModelBase:
 
     def set_state(self, rules: str, path: str, state: ValueT) -> None:
         """Set state."""
-        state, deleted_paths = self._service.set_state(rules, path, state)
+        new_state, deleted_paths = self._service.set_state(rules, path, state)
         if self._cache is not None:
             self._cache.update_cache(
                 rules,
-                state,
+                new_state,
                 deleted_paths,
                 version=self._version,
             )
 
-    def fix_state(self, rules: str, path: str) -> None:
+    def fix_state(self, rules: str, path: str | Path) -> None:
         """Fix state."""
         state, deleted_paths = self._service.fix_state(rules, path)
         if self._cache is not None:
@@ -195,7 +215,7 @@ class ObjectModelBase:
         rules: str,
         path: str,
         dict_state: dict[str, ValueT],
-        recursive=False,
+        recursive: bool = False,
     ) -> None:
         """Update the dict."""
         state, deleted_paths = self._service.update_dict(
@@ -268,15 +288,17 @@ class ObjectModelBase:
         """Delete all tracked command arguments as part of shutdown finalization."""
         return self._service.delete_all_command_arguments()
 
-    def get_static_info(self, rules: str) -> dict[str, Any]:
+    def get_static_info(self, rules: str) -> dict[str, ValueT]:
         """Get static info."""
         return self._service.get_static_info(rules)
 
-    def subscribe_events(self, request_dict: dict[str, Any]) -> dict[str, Any]:
+    def subscribe_events(
+        self, request_dict: dict[str, ValueT]
+    ) -> list[dict[str, ValueT]]:
         """Subscribe events."""
         return self._service.subscribe_events(request_dict)
 
-    def unsubscribe_events(self, tags: list[str]) -> dict[str, Any]:
+    def unsubscribe_events(self, tags: list[str]) -> list[dict[str, ValueT]]:
         """Unsubscribe events."""
         return self._service.unsubscribe_events(tags)
 
@@ -286,25 +308,31 @@ class ObjectModelBase:
 
     def add_on_child_created(
         self, rules: str, path: str, child_type: str, cb: Callable[[str], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Add on child created."""
         return self._service.add_on_child_created(rules, path, child_type, cb)
 
-    def add_on_deleted(self, rules: str, path: str, cb: Callable[[], None]):
+    def add_on_deleted(
+        self, rules: str, path: str, cb: Callable[[], None]
+    ) -> EventSubscriptionProtocol:
         """Add on deleted."""
         return self._service.add_on_deleted(rules, path, cb)
 
-    def add_on_changed(self, rules: str, path: str, cb: Callable[[ValueT], None]):
+    def add_on_changed(
+        self, rules: str, path: str, cb: Callable[[ValueT], None]
+    ) -> EventSubscriptionProtocol:
         """Add on changed."""
         return self._service.add_on_changed(rules, path, cb)
 
-    def add_on_affected(self, rules: str, path: str, cb: Callable[[], None]):
+    def add_on_affected(
+        self, rules: str, path: str, cb: Callable[[], None]
+    ) -> EventSubscriptionProtocol:
         """Add on affected."""
         return self._service.add_on_affected(rules, path, cb)
 
     def add_on_affected_at_type_path(
         self, rules: str, path: str, child_type: str, cb: Callable[[], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Add on affected at type path."""
         return self._service.add_on_affected_at_type_path(rules, path, child_type, cb)
 
@@ -313,21 +341,21 @@ class ObjectModelBase:
         rules: str,
         path: str,
         command: str,
-        obj,
+        obj: object,
         cb: Callable[[str, ValueT], None],
-    ):
+    ) -> EventSubscriptionProtocol:
         """Add on command executed."""
         return self._service.add_on_command_executed_old(rules, path, command, obj, cb)
 
     def add_on_command_executed(
         self, rules: str, path: str, cb: Callable[[str, ValueT], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Add on command executed."""
         return self._service.add_on_command_executed(rules, path, cb)
 
     def add_on_attribute_changed(
         self, rules: str, path: str, attribute: str, cb: Callable[[ValueT], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Add on attribute changed."""
         return self._service.add_on_attribute_changed(rules, path, attribute, cb)
 
@@ -338,7 +366,7 @@ class ObjectModelBase:
         command: str,
         attribute: str,
         cb: Callable[[ValueT], None],
-    ):
+    ) -> EventSubscriptionProtocol:
         """Add on command attribute changed."""
         return self._service.add_on_command_attribute_changed(
             rules, path, command, attribute, cb
@@ -350,9 +378,9 @@ class ObjectModelV261(ObjectModelBase, AbstractObjectModel):
 
     def __init__(
         self,
-        service,
-        scheme_interpreter_service,
-    ):
+        service: ObjectModelServiceProtocol,
+        scheme_interpreter_service: "SchemeInterpreterServiceV0",
+    ) -> None:
         super().__init__(service, scheme_interpreter_service)
 
     def create_object(self, rules: str, path: str, name: str) -> None:
@@ -368,14 +396,15 @@ class ObjectModel(ObjectModelBase, AbstractObjectModel):
 
     def __init__(
         self,
-        service,
-        scheme_interpreter_service,
-    ):
+        service: ObjectModelServiceV1Protocol,
+        scheme_interpreter_service: "SchemeInterpreterServiceV1",
+    ) -> None:
         super().__init__(service, scheme_interpreter_service)
+        self._service_v1 = service
 
     def create_object(self, rules: str, path: str, name: str) -> None:
         """Create an object."""
-        state, deleted_paths = self._service.create_object(rules, path, name)
+        state, deleted_paths = self._service_v1.create_object(rules, path, name)
         if self._cache is not None:
             self._cache.update_cache(
                 rules,
@@ -394,7 +423,7 @@ class PyCallableStateObject:
         Get the state of the current object.
     """
 
-    def __call__(self, *args, **kwds) -> ValueT:
+    def __call__(self, *args: ValueT, **kwds: ValueT) -> ValueT:
         return self.get_state()
 
 
@@ -422,9 +451,18 @@ class PyStateContainer(PyCallableStateObject):
         Set the state of the current object if state is provided else get its state.
     """
 
-    def __init__(self, service, rules: str, path: Path | None = None) -> None:
+    def __init__(
+        self,
+        service: "ObjectModelBase | ObjectModelServiceV1",
+        rules: str,
+        path: Path | None = None,
+    ) -> None:
         """__init__ method of PyStateContainer class."""
         super().__init__()
+        # Set through ``__dict__`` below to bypass ``__setattr__``.
+        self.service: "ObjectModelBase | ObjectModelServiceV1"
+        self.rules: str
+        self.path: Path
         self.__dict__.update(
             dict(
                 service=service,
@@ -440,9 +478,10 @@ class PyStateContainer(PyCallableStateObject):
 
     def get_state(self) -> ValueT:
         """Get state."""
-        if self.service._cache is not None:
-            state = self.service._cache.get_state(self.rules, self, NameKey.DISPLAY)
-            if self.service._cache.is_unassigned(state):
+        cache: DataModelCache | None = getattr(self.service, "_cache", None)
+        if cache is not None:
+            state = cache.get_state(self.rules, self, NameKey.DISPLAY)
+            if cache.is_unassigned(state):
                 state = self.get_remote_state()
         else:
             state = self.get_remote_state()
@@ -480,7 +519,7 @@ class PyStateContainer(PyCallableStateObject):
     setState = set_state
 
     def get_completer_info(
-        self, prefix: str = "", excluded: Iterable | None = None
+        self, prefix: str = "", excluded: Iterable[str] | None = None
     ) -> list[list[str]]:
         """Get completer information of all children.
 
@@ -542,7 +581,7 @@ class PyStateContainer(PyCallableStateObject):
         """Checks whether the object is read only."""
         return false_if_none(self.get_attr(Attribute.IS_READ_ONLY.value))
 
-    def __call__(self, *args, **kwargs) -> ValueT | None:
+    def __call__(self, *args: ValueT, **kwargs: ValueT) -> ValueT | None:
         if kwargs:
             self.set_state(kwargs)
         elif args:
@@ -550,7 +589,9 @@ class PyStateContainer(PyCallableStateObject):
         else:
             return self.get_state()
 
-    def add_on_attribute_changed(self, attribute: str, cb: Callable[[ValueT], None]):
+    def add_on_attribute_changed(
+        self, attribute: str, cb: Callable[[ValueT], None]
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when an attribute is changed.
 
         Parameters
@@ -571,7 +612,7 @@ class PyStateContainer(PyCallableStateObject):
 
     def add_on_command_attribute_changed(
         self, command: str, attribute: str, cb: Callable[[ValueT], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when an attribute is changed.
 
         Parameters
@@ -592,7 +633,7 @@ class PyStateContainer(PyCallableStateObject):
             self.rules, convert_path_to_se_path(self.path), command, attribute, cb
         )
 
-    def __dir__(self):
+    def __dir__(self) -> list[str]:
         all_children = list(self.__dict__) + dir(type(self))
 
         filtered_children = _FilterDatamodelNames(self.service)(self, all_children)
@@ -615,7 +656,12 @@ class PyMenu(PyStateContainer):
     create_command_arguments(command)
     """
 
-    def __init__(self, service, rules: str, path: Path | None = None) -> None:
+    def __init__(
+        self,
+        service: "ObjectModelBase | ObjectModelServiceV1",
+        rules: str,
+        path: Path | None = None,
+    ) -> None:
         """__init__ method of PyMenu class."""
         super().__init__(service, rules, path)
 
@@ -635,7 +681,7 @@ class PyMenu(PyStateContainer):
         else:
             super().__setattr__(name, value)
 
-    def delete_child_objects(self, obj_type: str, child_names: list[str]):
+    def delete_child_objects(self, obj_type: str, child_names: list[str]) -> None:
         """Delete the named objects in 'child_names' from  the container..
 
         Parameters
@@ -659,7 +705,7 @@ class PyMenu(PyStateContainer):
 
     deleteChildObjects = delete_child_objects
 
-    def delete_all_child_objects(self, obj_type):
+    def delete_all_child_objects(self, obj_type: str) -> None:
         """Delete all the named objects in the container.
 
          Parameters
@@ -697,7 +743,9 @@ class PyMenu(PyStateContainer):
             self.rules, convert_path_to_se_path(self.path), command
         )
 
-    def add_on_child_created(self, child_type: str, cb: Callable[[PyMenuT], None]):
+    def add_on_child_created(
+        self, child_type: str, cb: Callable[[PyMenuT], None]
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when a child object is created.
 
         Parameters
@@ -723,7 +771,7 @@ class PyMenu(PyStateContainer):
             self.rules, convert_path_to_se_path(self.path), child_type, cb_service
         )
 
-    def add_on_deleted(self, cb: Callable[[], None]):
+    def add_on_deleted(self, cb: Callable[[], None]) -> EventSubscriptionProtocol:
         """Register a callback for when the object is deleted.
 
         Parameters
@@ -740,7 +788,9 @@ class PyMenu(PyStateContainer):
             self.rules, convert_path_to_se_path(self.path), cb
         )
 
-    def add_on_changed(self, cb: Callable[[PyMenuT], None]):
+    def add_on_changed(
+        self, cb: Callable[[PyMenuT], None]
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when the object is modified.
 
         Parameters
@@ -761,7 +811,9 @@ class PyMenu(PyStateContainer):
             self.rules, convert_path_to_se_path(self.path), cb_service
         )
 
-    def add_on_affected(self, cb: Callable[[PyMenuT], None]):
+    def add_on_affected(
+        self, cb: Callable[[PyMenuT], None]
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when the object is affected.
 
         Parameters
@@ -784,7 +836,7 @@ class PyMenu(PyStateContainer):
 
     def add_on_affected_at_type_path(
         self, child_type: str, cb: Callable[[PyMenuT], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when the object is affected at child type.
 
         Parameters
@@ -809,7 +861,7 @@ class PyMenu(PyStateContainer):
 
     def add_on_command_executed_old(
         self, command: str, cb: Callable[[PyMenuT, str, ValueT], None]
-    ):
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when a command is executed.
 
         Parameters
@@ -832,7 +884,9 @@ class PyMenu(PyStateContainer):
             self.rules, convert_path_to_se_path(self.path), command, self, cb_service
         )
 
-    def add_on_command_executed(self, cb: Callable[[PyMenuT, str, ValueT], None]):
+    def add_on_command_executed(
+        self, cb: Callable[[PyMenuT, str, ValueT], None]
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when a command is executed.
 
         Parameters
@@ -911,7 +965,9 @@ class PyParameter(PyStateContainer):
         """Get default value of the parameter."""
         return self.get_attr(Attribute.DEFAULT.value)
 
-    def add_on_changed(self, cb: Callable[[PyMenuT], None]):
+    def add_on_changed(
+        self, cb: Callable[[PyMenuT], None]
+    ) -> EventSubscriptionProtocol:
         """Register a callback for when the object is modified.
 
         Parameters
@@ -970,14 +1026,16 @@ class PyDictionary(PyParameter):
         to dict.update semantics (same as update_dict(dict_state))]
     """
 
-    def update_dict(self, dict_state: dict[str, Any], recursive=False) -> None:
+    def update_dict(
+        self, dict_state: dict[str, ValueT], recursive: bool = False
+    ) -> None:
         """Update the state of the current object if the current object is a Dict in the
         data model, else throws RuntimeError (currently not showing up in Python).
         Update is executed according to dict.update semantics.
 
         Parameters
         ----------
-        dict_state : dict[str, Any]
+        dict_state : dict[str, ValueT]
             Incoming dict state
 
         recursive: bool
@@ -996,7 +1054,7 @@ class PyDictionary(PyParameter):
 
     updateDict = update_dict
 
-    def __dir__(self):
+    def __dir__(self) -> list[str]:
         dir_list = set(list(self.__dict__.keys()) + dir(type(self)))
         if self.get_attr(Attribute.IS_READ_ONLY.value):
             dir_list = dir_list - {"updateDict", "update_dict"}
@@ -1022,14 +1080,13 @@ class PyNamedObjectContainer:
         Delete the child object by name.
     """
 
-    def __init__(self, service, rules: str, path: Path | None = None) -> None:
+    def __init__(
+        self, service: ObjectModelBase, rules: str, path: Path | None = None
+    ) -> None:
         """__init__ method of PyNamedObjectContainer class."""
         self.service = service
         self.rules = rules
-        if path is None:
-            self.path = []
-        else:
-            self.path = path
+        self.path: Path = [] if path is None else path
 
     def get_object_names(self) -> list[str]:
         """Displays the name of objects within a container."""
@@ -1040,7 +1097,7 @@ class PyNamedObjectContainer:
     getChildObjectDisplayNames = get_object_names
 
     def get_completer_info(
-        self, prefix: str = "", excluded: Iterable | None = None
+        self, prefix: str = "", excluded: Iterable[str] | None = None
     ) -> list[list[str]]:
         """Get completer information of all children.
 
@@ -1182,10 +1239,13 @@ class PyNamedObjectContainer:
         child_obj_type = self.path[-1][0]
         return child_obj_type == obj_type
 
-    def get_state(self):
+    def get_state(self) -> dict[str, ValueT]:
         """Returns state of the container."""
-        parent_state = PyMenu(self.service, self.rules, self.path[:-1]).get_state()
-        returned_state = {}
+        parent_state = cast(
+            dict[str, ValueT],
+            PyMenu(self.service, self.rules, self.path[:-1]).get_state(),
+        )
+        returned_state: dict[str, ValueT] = {}
 
         for key, value in parent_state.items():
             type_and_name = self._get_type_and_name(key)
@@ -1194,7 +1254,8 @@ class PyNamedObjectContainer:
 
         return dict(sorted(returned_state.items()))
 
-    getState = __call__ = get_state
+    getState = get_state
+    __call__ = get_state
 
 
 class PyAction:
@@ -1204,7 +1265,7 @@ class PyAction:
 
     def __init__(
         self,
-        service,
+        service: ObjectModelBase,
         rules: str,
         name: str,
         path: Path | None = None,
@@ -1213,9 +1274,9 @@ class PyAction:
         self.service = service
         self.rules = rules
         setattr(self, self._operation, name)
-        self.path = path or []
+        self.path: Path = path or []
 
-    def __call__(self, *args, **kwds) -> ValueT:
+    def __call__(self, *args: ValueT, **kwds: ValueT) -> ValueT:
         """Execute the operation (command or query)."""
         execute_method = getattr(self.service, f"execute_{self._operation}")
         return execute_method(
@@ -1260,10 +1321,12 @@ class PyAction:
         """
         args = self._get_create_instance_args()
         if args is not None:
-            return PyArguments(*args)
+            return PyArguments(
+                *cast(tuple[ObjectModelBase, str, str, Path, str], tuple(args))
+            )
 
     def get_completer_info(
-        self, prefix: str = "", excluded: Iterable | None = None
+        self, prefix: str = "", excluded: Iterable[str] | None = None
     ) -> list[list[str]]:
         """Get completer information of all children.
 
@@ -1290,14 +1353,14 @@ class PyCommand(PyAction):
 
     def __init__(
         self,
-        service,
+        service: ObjectModelBase,
         rules: str,
         command: str,
         path: Path | None = None,
-    ):
+    ) -> None:
         """__init__ method of PyCommand class."""
         super().__init__(service, rules, command, path)
-        self.file_behavior = None
+        self.file_behavior: _InputFile | _OutputFile | _InOutFile | None = None
 
     def _update_file_behavior(self, file_purpose):
         purpose_to_class = {
@@ -1327,19 +1390,21 @@ class PyCommand(PyAction):
         except AttributeError:
             pass
 
-    def before_execute(self, value):
+    def before_execute(self, value: ValueT) -> ValueT:
         """Executes before command execution."""
-        if hasattr(self.file_behavior, "_do_before_execute"):
-            return self.file_behavior._do_before_execute(value)
+        do_before_execute = getattr(self.file_behavior, "_do_before_execute", None)
+        if do_before_execute is not None:
+            return do_before_execute(value)
         else:
             return value
 
-    def after_execute(self, value):
+    def after_execute(self, value: ValueT) -> None:
         """Executes after command execution."""
-        if hasattr(self.file_behavior, "_do_after_execute"):
-            self.file_behavior._do_after_execute(value)
+        do_after_execute = getattr(self.file_behavior, "_do_after_execute", None)
+        if do_after_execute is not None:
+            do_after_execute(value)
 
-    def __call__(self, *args, **kwds) -> ValueT:
+    def __call__(self, *args: ValueT, **kwds: ValueT) -> ValueT:
         """Execute the command.
 
         Returns
@@ -1375,9 +1440,9 @@ class PyArgumentsSubItem(_PyArgumentsSetattrMixin, PyCallableStateObject):
 
     def __init__(
         self,
-        parent,
+        parent: "PyArguments",
         name: str,
-        service,
+        service: ObjectModelBase,
         rules: str,
         path: Path,
     ) -> None:
@@ -1429,7 +1494,7 @@ class PyArguments(_PyArgumentsSetattrMixin, PyStateContainer):
 
     def __init__(
         self,
-        service,
+        service: ObjectModelBase,
         rules: str,
         command: str,
         path: Path,
@@ -1483,9 +1548,9 @@ class PyArgumentsTextualSubItem(PyArgumentsSubItem, PyTextual):
 
     def __init__(
         self,
-        parent,
+        parent: "PyArguments",
         attr: str,
-        service,
+        service: ObjectModelBase,
         rules: str,
         path: Path,
     ) -> None:
@@ -1499,9 +1564,9 @@ class PyArgumentsNumericalSubItem(PyArgumentsSubItem, PyNumerical):
 
     def __init__(
         self,
-        parent,
+        parent: "PyArguments",
         attr: str,
-        service,
+        service: ObjectModelBase,
         rules: str,
         path: Path,
     ) -> None:
@@ -1515,9 +1580,9 @@ class PyArgumentsDictionarySubItem(PyArgumentsSubItem, PyDictionary):
 
     def __init__(
         self,
-        parent,
+        parent: "PyArguments",
         attr: str,
-        service,
+        service: ObjectModelBase,
         rules: str,
         path: Path,
     ) -> None:
@@ -1531,9 +1596,9 @@ class PyArgumentsParameterSubItem(PyArgumentsSubItem, PyParameter):
 
     def __init__(
         self,
-        parent,
+        parent: "PyArguments",
         attr: str,
-        service,
+        service: ObjectModelBase,
         rules: str,
         path: Path,
     ) -> None:
@@ -1554,9 +1619,9 @@ class PyArgumentsSingletonSubItem(PyArgumentsSubItem):
 
     def __init__(
         self,
-        parent,
+        parent: "PyArguments",
         attr: str,
-        service,
+        service: ObjectModelBase,
         rules: str,
         path: Path,
     ) -> None:
@@ -1578,20 +1643,20 @@ class PySimpleMenuGeneric(PyMenu, PyDictionary):
     'service.get_specs'
     """
 
-    attrs = ("service", "rules", "path")
+    attrs: tuple[str, ...] = ("service", "rules", "path")
 
     def _get_child(self, name: str) -> "PySimpleMenuGeneric":
         child_path = self.path + [(name, "")]
         return PySimpleMenuGeneric(self.service, self.rules, child_path)
 
-    def __getattr__(self, name: str):
+    def __getattr__(self, name: str) -> "PySimpleMenuGeneric":
         if name in PySimpleMenuGeneric.attrs:
             return super().__getattr__(name)
         else:
             return self._get_child(name)
 
 
-arg_class_by_type = {
+arg_class_by_type: dict[str, type[PyArgumentsSubItem]] = {
     **dict.fromkeys(["String", "ListString", "String List"], PyArgumentsTextualSubItem),
     **dict.fromkeys(
         ["Real", "Int", "ListReal", "Real List", "Integer", "ListInt", "Integer List"],
