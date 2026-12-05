@@ -25,9 +25,9 @@
 from typing import Any
 
 from google.protobuf.json_format import MessageToDict
+from google.protobuf.struct_pb2 import Value
 
 from ansys.api.fluent.v0 import datamodel_tui_pb2, datamodel_tui_pb2_grpc
-from ansys.api.fluent.v0.variant_pb2 import Variant
 from ansys.fluent.core.services._protocols import ServiceProtocol
 
 
@@ -114,7 +114,7 @@ class TextInterfaceService(ServiceProtocol):
         return self.get_attribute_value(path, attribute, include_unavailable)
 
 
-def _convert_value_to_gvalue(val: Any, gval: Variant) -> None:
+def _convert_value_to_gvalue(val: Any, gval: Value) -> None:
     """Convert Python datatype to Value type of google/protobuf/struct.proto."""
     if isinstance(val, bool):
         gval.bool_value = val
@@ -134,7 +134,7 @@ def _convert_value_to_gvalue(val: Any, gval: Variant) -> None:
             _convert_value_to_gvalue(v, gval.struct_value.fields[k])
 
 
-def _convert_gvalue_to_value(gval: Variant) -> Any:
+def _convert_gvalue_to_value(gval: Value) -> Any:
     """Convert Value type of google/protobuf/struct.proto to Python datatype."""
     if gval.HasField("bool_value"):
         return gval.bool_value

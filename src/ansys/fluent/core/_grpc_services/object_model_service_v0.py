@@ -37,13 +37,17 @@ from ansys.fluent.core._grpc_services._command_arguments_mixin import (
 )
 from ansys.fluent.core._grpc_services._streaming import StreamingService
 from ansys.fluent.core.services._protocols import ServiceProtocol
+from ansys.fluent.core.services.abstract_object_model import ValueT
 from ansys.fluent.core.services.object_model_utilities import (
     convert_path_to_se_path,
     convert_se_path_to_path,
 )
 
-ValueT = None | bool | int | float | str | Sequence["ValueT"] | dict[str, "ValueT"]
 logger: logging.Logger = logging.getLogger("pyfluent.object_model_v0")
+
+# Mutating RPCs return the new state and the deleted paths so that the
+# caller can update its datamodel cache.
+_StateChange = tuple[Variant, Sequence[str]]
 
 
 class EventSubscription:
@@ -217,7 +221,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
             request = datamodel_se_pb2.DeleteCommandArgumentsRequest(
                 rules=rules, path=path, command=command, commandid=commandid
             )
-            return self._stub.deleteCommandArguments(request, metadata=self._metadata)
+            self._stub.deleteCommandArguments(request, metadata=self._metadata)
         except grpc.RpcError as ex:
             raise RuntimeError(
                 f"The following exception was caught\n {ex.details()}\n "
@@ -243,9 +247,9 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         """Get object names."""
         request = datamodel_se_pb2.GetObjectNamesRequest(rules=rules, path=path)
         response = self._stub.getObjectNames(request, metadata=self._metadata)
-        return response.names
+        return list(response.names)
 
-    def rename(self, rules: str, path: str, new_name: str) -> None:
+    def rename(self, rules: str, path: str, new_name: str) -> _StateChange:
         """Rename an object."""
         request = datamodel_se_pb2.RenameRequest(
             rules=rules, path=path, new_name=new_name, wait=True
@@ -255,7 +259,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def delete_child_objects(
         self, rules: str, path: str, obj_type: str, child_names: list[str]
-    ) -> None:
+    ) -> _StateChange:
         """Delete child objects."""
         request = datamodel_se_pb2.DeleteChildObjectsRequest(
             rules=rules, path=path + "/" + obj_type, wait=True
@@ -264,7 +268,9 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.deleteChildObjects(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def delete_all_child_objects(self, rules: str, path: str, obj_type: str) -> None:
+    def delete_all_child_objects(
+        self, rules: str, path: str, obj_type: str
+    ) -> _StateChange:
         """Delete all child objects."""
         request = datamodel_se_pb2.DeleteChildObjectsRequest(
             rules=rules, path=path + "/" + obj_type, delete_all=True, wait=True
@@ -272,14 +278,14 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.deleteChildObjects(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def set_state(self, rules: str, path: str, state: ValueT) -> None:
+    def set_state(self, rules: str, path: str, state: ValueT) -> _StateChange:
         """Set state."""
         request = datamodel_se_pb2.SetStateRequest(rules=rules, path=path, wait=True)
         _convert_value_to_variant(state, request.state)
         response = self._stub.setState(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def fix_state(self, rules: str, path: str) -> None:
+    def fix_state(self, rules: str, path: str) -> _StateChange:
         """Fix state."""
         request = datamodel_se_pb2.FixStateRequest(
             rules=rules,
@@ -294,7 +300,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         path: str,
         dict_state: dict[str, ValueT],
         recursive=False,
-    ) -> None:
+    ) -> _StateChange:
         """Update the dict."""
         request = datamodel_se_pb2.UpdateDictRequest(
             rules=rules, path=path, wait=True, recursive=recursive
@@ -303,7 +309,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
         response = self._stub.updateDict(request, metadata=self._metadata)
         return response.state, response.deletedpaths
 
-    def delete_object(self, rules: str, path: str) -> None:
+    def delete_object(self, rules: str, path: str) -> _StateChange:
         """Delete an object."""
         request = datamodel_se_pb2.DeleteObjectRequest(
             rules=rules, path=path, wait=True
@@ -313,7 +319,7 @@ class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
 
     def execute_command(
         self, rules: str, path: str, command: str, args: dict[str, ValueT]
-    ) -> ValueT:
+    ) -> tuple[ValueT, Variant, Sequence[str]]:
         """Execute the command."""
         request = datamodel_se_pb2.ExecuteCommandRequest(
             rules=rules, path=path, command=command, wait=True

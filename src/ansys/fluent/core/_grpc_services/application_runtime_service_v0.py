@@ -48,7 +48,7 @@ class ApplicationRuntimeService(ServiceProtocol):
         response = self._stub.GetProductVersion(request, metadata=self._metadata)
         return f"{response.major}.{response.minor}.{response.patch}"
 
-    def get_build_info(self) -> tuple[str, str, str, str]:
+    def get_build_info(self) -> tuple[str, int, str, str]:
         """GetBuildInfo RPC."""
         request = app_utilities_pb2.GetBuildInfoRequest()
         response = self._stub.GetBuildInfo(request, metadata=self._metadata)
