@@ -40,9 +40,12 @@ Usage::
     >>> solver.settings.setup.models.energy.enabled()
 """
 
+from types import TracebackType
+
 from ansys.fluent.core.rest.client import FluentRestClient
 from ansys.fluent.core.services.rest_settings import RestSettings
 from ansys.fluent.core.solver import flobject
+from ansys.fluent.core.solver.flobject import Group
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 
 # REST API is only available from Fluent 27.1 onward.
@@ -73,10 +76,10 @@ class HttpSolver:
         self._rest_client = rest_client
         self._rest_settings_service = RestSettings(rest_client)
         self._version = version
-        self._settings = None
+        self._settings: Group | None = None
 
     @property
-    def settings(self):
+    def settings(self) -> Group:
         """Root settings object (built at runtime via REST ``get_static_info()``)."""
         if self._settings is None:
             self._settings = flobject.get_root(
@@ -107,5 +110,10 @@ class HttpSolver:
     def __enter__(self) -> "HttpSolver":
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_val: BaseException | None,
+        exc_tb: TracebackType | None,
+    ) -> None:
         self.exit()

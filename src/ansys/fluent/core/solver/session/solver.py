@@ -52,9 +52,13 @@ from ansys.fluent.core.execution.session._shared import (
 )
 from ansys.fluent.core.execution.session.session import BaseSession
 from ansys.fluent.core.fields.field_data.live_field_data import ZoneInfo, ZoneType
+from ansys.fluent.core.fields.reduction import Reduction
 from ansys.fluent.core.module_config import config
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.services.streaming_services.events_streaming import SolverEvent
+from ansys.fluent.core.services.streaming_services.monitor_streaming import (
+    MonitorsManager,
+)
 from ansys.fluent.core.solver import flobject
 from ansys.fluent.core.solver.flobject import (
     Group,
@@ -79,11 +83,12 @@ if TYPE_CHECKING:
     )
     import ansys.fluent.core.generated.v261.solver.settings as settings_root
     from ansys.fluent.core.generated.v261.solver.tui import main_menu
+    from ansys.fluent.core.meshing.session.meshing import Meshing
     from ansys.fluent.core.solver.session.http_solver import HttpSolver
 
 
-tui_logger = logging.getLogger("pyfluent.tui")
-datamodel_logger = logging.getLogger("pyfluent.datamodel")
+tui_logger: logging.Logger = logging.getLogger("pyfluent.tui")
+datamodel_logger: logging.Logger = logging.getLogger("pyfluent.datamodel")
 
 
 def _set_state_safe(obj: SettingsBase, state: StateType):
@@ -147,7 +152,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         file_transfer_service: "FileTransferStrategy | None" = None,
         start_transcript: bool = True,
         launcher_args: dict[str, Any] | None = None,
-    ):
+    ) -> None:
         """Solver session.
 
         Parameters
@@ -244,8 +249,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         )
 
         #: Manage Fluent's solution monitors.
-        self.monitors = fluent_connection._service_factory._get_monitors_manager(
-            fluent_connection._id
+        self.monitors: MonitorsManager = (
+            fluent_connection._service_factory._get_monitors_manager(
+                fluent_connection._id
+            )
         )
         if not config.disable_monitor_refresh_on_init:
             self.events.register_callback(
@@ -291,7 +298,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         ]
 
     @property
-    def reduction(self):
+    def reduction(self) -> Reduction:
         """``Reduction`` handle."""
         warnings.warn(
             "reduction is deprecated. Use fields.reduction instead.",
@@ -399,7 +406,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             if thread.is_alive():
                 thread.join()
 
-    def read_case_lightweight(self, file_name: str):
+    def read_case_lightweight(self, file_name: str) -> None:
         """Read a case file using light IO mode.
 
         Parameters
@@ -424,11 +431,11 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         """Get the state of the object."""
         return self.settings.get_state()
 
-    def set_state(self, state: StateT | None = None, **kwargs):
+    def set_state(self, state: StateT | None = None, **kwargs: StateType) -> None:
         """Set the state of the object."""
         self.settings.set_state(state, **kwargs)
 
-    def __call__(self):
+    def __call__(self) -> StateT:
         return self.get_state()
 
     if not TYPE_CHECKING:
@@ -459,7 +466,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
                     return getattr(settings, item)
                 raise
 
-    def __dir__(self):
+    def __dir__(self) -> list[str]:
         dir_list = set(super().__dir__()) - {
             "svar_data",
             "svar_info",
@@ -467,7 +474,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         }
         return sorted(dir_list)
 
-    def switch_to_meshing(self):
+    def switch_to_meshing(self) -> "Meshing":
         """Switch to meshing mode and return a meshing session object. Deactivate this
         object's public interface and streaming services.
 
