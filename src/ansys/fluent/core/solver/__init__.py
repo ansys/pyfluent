@@ -38,19 +38,27 @@ the hierarchy to find them.
 
 from importlib import import_module
 import logging
+from typing import TYPE_CHECKING
 
 from ansys.fluent.core.execution import using
 
-logger = logging.getLogger("pyfluent.general")
+if TYPE_CHECKING:
+    from .session.solver import Solver as Solver  # noqa: F401
+    from .session.solver_aero import SolverAero as SolverAero  # noqa: F401
+    from .session.solver_icing import SolverIcing as SolverIcing  # noqa: F401
+    from .session.solver_lite import SolverLite as SolverLite  # noqa: F401
+    from .session.solver_pre_post import PrePost as PrePost  # noqa: F401
+
+logger: logging.Logger = logging.getLogger("pyfluent.general")
 
 try:
     from ansys.fluent.core.generated.solver.settings_builtin import *  # noqa: F401, F403
     from ansys.fluent.core.generated.solver.settings_builtin import (
         __all__ as _settings_all,
     )
-except (ImportError, AttributeError, SyntaxError, ValueError) as ex:
+except (ImportError, AttributeError, SyntaxError, ValueError) as _ex:
     _settings_all = []
-    logger.debug(ex)
+    logger.debug(_ex)
 
 _SESSION_MODULES = {
     "Solver": "solver",
@@ -63,7 +71,9 @@ _SESSION_MODULES = {
 __all__ = ["using", *_settings_all, *_SESSION_MODULES]
 
 
-def __getattr__(name: str):
+def __getattr__(
+    name: str,
+) -> "type[Solver] | type[SolverAero] | type[SolverIcing] | type[SolverLite] | type[PrePost]":
     module_name = _SESSION_MODULES.get(name)
     if module_name is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

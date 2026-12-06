@@ -23,6 +23,9 @@
 
 """Utilities methods for ui rendering."""
 
+from collections.abc import Callable, Iterable
+from typing import cast
+
 from ansys.fluent.core.solver.flobject import (
     BaseCommand,
     Boolean,
@@ -79,7 +82,7 @@ def _safe_get_properties(settings_obj):
     props["allowed_values"] = None
     if hasattr(settings_obj, "allowed_values"):
         try:
-            av = settings_obj.allowed_values()
+            av = cast("Callable[[], Iterable[object]]", settings_obj.allowed_values)()
             props["allowed_values"] = list(av) if av else None
         except RuntimeError:
             pass
