@@ -40,7 +40,7 @@ from ansys.fluent.core.solver.flobject import (
     ListObject,
     NamedObject,
     _NamedObjectCommandBase,
-    _to_set_method_name,
+    _set_method_values,
     get_cls,
     to_constant_name,
     to_python_name,
@@ -82,6 +82,8 @@ def _construct_bases_stub(original_bases, child_object_name):
             "ListObject",
         ):
             bases.append(f"{base}[{child_object_name}]")
+        elif base == "_StaticStringAllowedValuesMixin":
+            bases.append("AllowedValuesMixin")
         else:
             bases.append(base)
     return bases
@@ -401,10 +403,11 @@ def _write_optional_attrs(s, s_stub, data):
     if data["allowed_values"]:
         s.write(f"    _allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _allowed_values: list[str]\n")
+    if "_StaticStringAllowedValuesMixin" in data["bases"]:
         set_methods = [
-            _to_set_method_name(value)
-            for value in data["allowed_values"]
-            if isinstance(value, str)
+            name
+            for name, values in _set_method_values(data["allowed_values"]).items()
+            if len(values) == 1
         ]
         s_stub.write("    class _Set:\n")
         if set_methods:
@@ -547,6 +550,7 @@ def generate(version: str, static_infos: dict, verbose: bool = False) -> None:
         header.write("    _ChildNamedObjectAccessorMixin,\n")
         header.write("    _NonCreatableNamedObjectMixin,\n")
         header.write("    _NamedObjectCommandBase,\n")
+        header.write("    _StaticStringAllowedValuesMixin,\n")
         header.write("    _merge_named_object_child_classes,\n")
         header.write("    _merge_named_object_command_names,\n")
         header.write("    _InputFile,\n")

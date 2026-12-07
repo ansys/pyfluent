@@ -974,10 +974,6 @@ def test_enum_discoverability(mixing_elbow_settings_session):
     assert "laminar" in solver.settings.setup.models.turbulence.model.allowed_values()
 
     assert (
-        solver.settings.setup.models.turbulence.model.LAMINAR
-        in solver.settings.setup.models.turbulence.model.allowed_values_as_objects()
-    )
-    assert (
         solver.settings.setup.models.turbulence.model.get()
         == solver.settings.setup.models.turbulence.model.K_OMEGA
     )

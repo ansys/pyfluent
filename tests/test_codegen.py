@@ -898,8 +898,19 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
             "model": {
                 "type": "string",
                 "has_allowed_values": True,
-                "allowed_values": ["laminar", "k-omega"],
-            }
+                "allowed_values": ["laminar", "k-omega", "a-b", "a_b", "__class__"],
+            },
+            "list-model": {
+                "type": "string-list",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar"],
+            },
+            "dynamic-model": {"type": "string", "has_allowed_values": True},
+            "integer-model": {
+                "type": "integer",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar"],
+            },
         },
         "commands": {},
         "queries": {},
@@ -908,12 +919,60 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
 
     settingsgen.generate("271", {StaticInfoType.SETTINGS: settings_static_info})
     stub = (tmp_path / "v271" / "solver" / "settings.pyi").read_text(encoding="utf-8")
-    ast.parse(stub)
+    classes = {
+        node.name: node
+        for node in ast.parse(stub).body
+        if isinstance(node, ast.ClassDef)
+    }
 
-    assert "class _Set:" in stub
-    assert "        def laminar(self) -> None: ...\n" in stub
-    assert "        def k_omega(self) -> None: ...\n" in stub
-    assert "    set: _Set\n" in stub
+    model = classes["model"]
+    setter = next(node for node in model.body if isinstance(node, ast.ClassDef))
+    assert {node.name for node in setter.body if isinstance(node, ast.FunctionDef)} == {
+        "laminar",
+        "k_omega",
+        "__class___",
+    }
+    for name in ("list_model", "dynamic_model", "integer_model"):
+        assert not any(
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == "set"
+            for node in classes[name].body
+        )
+
+    directory = tmp_path / "v271" / "solver"
+    spec = importlib.util.spec_from_file_location(
+        "test_generated_enum_settings", directory / "settings.py"
+    )
+    generated = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generated)
+    for name in ("model", "list_model", "dynamic_model", "integer_model"):
+        cls = generated.root._child_classes[name]
+        assert hasattr(cls, "set") is (name == "model")
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: (
+                    ["laminar", "__class__", "server-only"]
+                    if attr == "allowed-values"
+                    else True
+                )
+                for attr in attrs
+            }
+
+        def set_var(self, path, value):
+            self.value = value
+
+    setting = generated.root._child_classes["model"]("model")
+    proxy = ValueProxy()
+    setting.set_flproxy(proxy)
+    assert "laminar" in dir(setting.set)
+    assert "server_only" not in dir(setting.set)
+    setting.set.laminar()
+    assert proxy.value == "laminar"
+    setting.set.__class___()
+    assert proxy.value == "__class__"
 
 
 @pytest.mark.parametrize("version", ["242", "251", "261"])

@@ -1098,12 +1098,6 @@ def test_allowed_value_object_api():
     setting = setting_class("model")
     setting.set_flproxy(ValueProxy())
 
-    allowed_objects = setting.allowed_values_as_objects()
-    assert allowed_objects == ["laminar", "k-omega"]
-    assert all(
-        isinstance(value, flobject._MaybeActiveString) for value in allowed_objects
-    )
-
     current_value = setting.get()
     assert current_value == setting.LAMINAR
     assert current_value.is_active()
@@ -1122,14 +1116,121 @@ def test_allowed_value_object_api():
     assert current_state[0] == "k-omega"
 
     allowed_values[:] = ["server-only-value"]
-    dynamic_value = setting.allowed_values_as_objects()[0]
-    assert isinstance(dynamic_value, flobject._MaybeActiveString)
-    assert dynamic_value.is_active()
-    setting.set.server_only_value()
-    assert current_state[0] == "server-only-value"
-
-    with pytest.warns(PyFluentUserWarning, match="no generated setting constant"):
+    assert "server_only_value" not in dir(setting.set)
+    with pytest.raises(AttributeError):
+        setting.set.server_only_value
+    current_state[0] = "server-only-value"
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
         assert setting.get() == "server-only-value"
+
+
+@pytest.mark.parametrize(
+    ("obj_type", "has_allowed_values", "values", "expected"),
+    [
+        ("string", True, ["a"], True),
+        ("string/symbol", True, ["a"], True),
+        ("string-list", True, ["a"], False),
+        ("integer", True, ["a"], False),
+        ("string", True, [], False),
+        ("string", False, ["a"], False),
+    ],
+)
+def test_set_only_for_static_single_string_enums(
+    obj_type, has_allowed_values, values, expected
+):
+    cls, _ = flobject.get_cls(
+        "node",
+        {
+            "type": obj_type,
+            "has_allowed_values": has_allowed_values,
+            "allowed_values": values,
+        },
+        version="271",
+    )
+    assert hasattr(cls, "set") is expected
+
+
+def test_set_detects_colliding_generated_names():
+    cls, _ = flobject.get_cls(
+        "node",
+        {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": ["a-b", "a_b", "_setting", "_setting_", "other"],
+        },
+        version="271",
+    )
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: ["a-b", "other"] if attr == "allowed-values" else True
+                for attr in attrs
+            }
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert "other" in dir(setting.set)
+    assert "a_b" not in dir(setting.set)
+    with pytest.raises(ValueError, match="a-b.*a_b"):
+        setting.set.a_b
+    with pytest.raises(ValueError, match="_setting.*_setting_"):
+        setting.set._setting_
+
+
+@pytest.mark.parametrize(
+    ("value", "name"),
+    [
+        ("Class", "class_"),
+        ("2d", "case_2d"),
+        ("", "empty_string"),
+        ("_setting", "_setting_"),
+        ("_allowed_values", "_allowed_values_"),
+        ("__class__", "__class___"),
+    ],
+)
+def test_set_method_name_edge_cases(value, name):
+    cls, _ = flobject.get_cls(
+        "node",
+        {"type": "string", "has_allowed_values": True, "allowed_values": [value]},
+        version="271",
+    )
+    state = []
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: [value] if attr == "allowed-values" else True for attr in attrs
+            }
+
+        def set_var(self, path, new_value):
+            state.append(new_value)
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert name in dir(setting.set)
+    getattr(setting.set, name)()
+    assert state == [value]
+
+
+def test_get_string_list_does_not_warn():
+    cls, _ = flobject.get_cls(
+        "node", {"type": "string-list", "has_allowed_values": True}, version="271"
+    )
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {attr: True for attr in attrs}
+
+        def get_var(self, path):
+            return ["one", "two"]
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert setting.get() == ["one", "two"]
 
 
 def test_get_cls_list_command_name_handling_by_version():
