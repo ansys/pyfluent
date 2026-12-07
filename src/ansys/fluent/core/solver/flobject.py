@@ -3127,7 +3127,7 @@ class _AllowedValueSetter:
         return [values] if isinstance(values, str) else values
 
     def __dir__(self) -> set[str]:
-        names = {name for name in super().__dir__() if not name.startswith("_")}
+        names = set(super().__dir__())
         names.update(
             _to_set_method_name(value)
             for value in self._allowed_values()

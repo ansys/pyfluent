@@ -1116,6 +1116,7 @@ def test_allowed_value_object_api():
     assert not setting.LAMINAR.is_active()
     assert "laminar" not in dir(setting.set)
     assert "k_omega" in dir(setting.set)
+    assert "_setting" in dir(setting.set)
 
     setting.set.k_omega()
     assert current_state[0] == "k-omega"
