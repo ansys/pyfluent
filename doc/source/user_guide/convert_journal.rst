@@ -13,7 +13,9 @@ For a shorter call that starts and closes Fluent automatically, use
 
   >>> from ansys.fluent.core import convert_journal
   >>> convert_journal("journal.jou")
-  >>> convert_journal("journal.jou", convert_to="journal.py")
+  >>> convert_journal("journal.jou", save_to="journal.py")
+  >>> # Convert both journals, in order, into one Python journal.
+  >>> convert_journal(["journal_1.jou", "journal_2.jou"], save_to="combined.py")
 
 .. code-block:: python
 
@@ -57,7 +59,7 @@ recording the executed commands to a Python journal:
 .. code-block:: python
 
   >>> solver_session.journal.run("journal.jou")
-  >>> solver_session.journal.run("journal.jou", convert_to="journal.py")
+  >>> solver_session.journal.run("journal.jou", save_to="journal.py")
 
 **Limitations**:
 
