@@ -55,6 +55,8 @@ from ansys.fluent.core.fields.field_data.live_field_data import (
 )
 
 if TYPE_CHECKING:
+    from typing import TypeVar
+
     from ansys.fluent.core.execution.launcher.container_launcher import (
         ContainerArgsWithoutDryRunMode,
     )
@@ -62,7 +64,19 @@ if TYPE_CHECKING:
     from ansys.fluent.core.execution.launcher.standalone_launcher import (
         StandaloneArgsWithoutDryRunMode,
     )
+    from ansys.fluent.core.meshing.session import Meshing, PureMeshing
     from ansys.fluent.core.resilient import ResilientConfig
+    from ansys.fluent.core.solver.session import (
+        PrePost,
+        Solver,
+        SolverAero,
+        SolverIcing,
+    )
+
+    # Launchers construct a registered mode, not an arbitrary subclass of cls.
+    _LaunchSession = TypeVar(
+        "_LaunchSession", Meshing, PureMeshing, Solver, SolverAero, SolverIcing, PrePost
+    )
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
@@ -585,11 +599,11 @@ class BaseSession:
     @overload
     @classmethod
     def from_install(
-        cls,
+        cls: type["_LaunchSession"],
         *,
         dry_run: Literal[False] = False,
         **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
-    ) -> "BaseSession": ...
+    ) -> "_LaunchSession": ...
 
     @overload
     @classmethod
@@ -600,15 +614,28 @@ class BaseSession:
         **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
     ) -> tuple[str, str]: ...
 
+    @overload
+    @classmethod
+    def from_install(
+        cls: type["_LaunchSession"],
+        *,
+        dry_run: bool,
+        **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
+    ) -> "_LaunchSession | tuple[str, str]": ...
+
     @classmethod
     def from_install(  # pylint: disable=missing-param-doc
-        cls,
+        cls: type["_LaunchSession"],
         *,
         dry_run: bool = False,
         **kwargs: Unpack["StandaloneArgsWithoutDryRunMode"],
-    ) -> "BaseSession | tuple[str, str]":
+    ) -> "_LaunchSession | tuple[str, str]":
         """
         Launch a Fluent session in standalone mode.
+
+        Calling ``Meshing.from_install()``, for example, returns a ``Meshing``
+        session. With ``dry_run=True``, no session is created; the result is a
+        pair containing the launch string and server-info filename.
 
         Parameters
         ----------
@@ -712,11 +739,11 @@ class BaseSession:
     @overload
     @classmethod
     def from_container(
-        cls,
+        cls: type["_LaunchSession"],
         *,
         dry_run: Literal[False] = False,
         **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
-    ) -> "BaseSession": ...
+    ) -> "_LaunchSession": ...
 
     @overload
     @classmethod
@@ -727,13 +754,22 @@ class BaseSession:
         **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
     ) -> dict[str, Any]: ...
 
+    @overload
+    @classmethod
+    def from_container(
+        cls: type["_LaunchSession"],
+        *,
+        dry_run: bool,
+        **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
+    ) -> "_LaunchSession | dict[str, Any]": ...
+
     @classmethod
     def from_container(  # pylint: disable=missing-param-doc
-        cls,
+        cls: type["_LaunchSession"],
         *,
         dry_run: bool = False,
         **kwargs: Unpack["ContainerArgsWithoutDryRunMode"],
-    ) -> "BaseSession | dict[str, Any]":
+    ) -> "_LaunchSession | dict[str, Any]":
         """
         Launch a Fluent session in container mode.
 
@@ -805,8 +841,10 @@ class BaseSession:
 
         Returns
         -------
-        Meshing | PureMeshing | Solver | SolverIcing | dict
-            Session object or configuration dictionary if ``dry_run`` is True.
+        session or dict
+            Session for the requested Fluent mode (for example, ``Meshing``
+            for ``Meshing.from_container()``), or the container configuration
+            dictionary if ``dry_run`` is True.
 
         Raises
         ------
@@ -926,8 +964,8 @@ class BaseSession:
         cls,
         ip: str | None = None,
         port: int | None = None,
-        server_info_file_name: str | None = None,
         password: str | None = None,
+        server_info_file_name: str | None = None,
         allow_remote_host: bool = False,
         certificates_folder: str | None = None,
         insecure_mode: bool = False,
@@ -946,12 +984,12 @@ class BaseSession:
             environment variable ``PYFLUENT_FLUENT_PORT=<port>`` to set a default
             value. The explicit value of ``port`` takes precedence over
             ``PYFLUENT_FLUENT_PORT=<port>``.
+        password : str, optional
+            Password to connect to existing Fluent instance.
         server_info_file_name: str
             Path to server-info file written out by Fluent server. The default is
             ``None``. PyFluent uses the connection information in the file to
             connect to a running Fluent session.
-        password : str, optional
-            Password to connect to existing Fluent instance.
         allow_remote_host : bool, optional
             Whether to allow connecting to a remote Fluent instance.
         certificates_folder : str, optional
@@ -971,8 +1009,8 @@ class BaseSession:
         session = connect_to_fluent(
             ip=ip,
             port=port,
-            server_info_file_name=server_info_file_name,
             password=password,
+            server_info_file_name=server_info_file_name,
             allow_remote_host=allow_remote_host,
             certificates_folder=certificates_folder,
             insecure_mode=insecure_mode,

@@ -990,6 +990,20 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     assert proxy.value == "__class__"
 
 
+def _prepare_settings_rstgen(monkeypatch, root):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
+    settings_rstgen = importlib.import_module("settings_rstgen")
+    monkeypatch.setattr(settings_rstgen, "rst_list", [])
+    monkeypatch.setattr(settings_rstgen, "paths_dict", {})
+    monkeypatch.setattr(settings_rstgen, "subtree_names", set())
+    monkeypatch.setattr(settings_rstgen, "argument_owner", {})
+    monkeypatch.setattr(settings_rstgen, "deprecated_class_version", {})
+    monkeypatch.setattr(settings_rstgen, "tree_root", root)
+    settings_rstgen._collect_paths(root, ["root"], [root])
+    settings_rstgen._collect_subtree(root)
+    return settings_rstgen
+
+
 @pytest.mark.parametrize("version", ["242", "251", "261"])
 def test_named_object_commands_share_generated_bases(
     monkeypatch, tmp_path, mocker, version
@@ -1147,13 +1161,9 @@ def test_named_object_commands_share_generated_bases(
             root.hidden.make_a_copy
 
     if version == "251":
-        monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
-        settings_rstgen = importlib.import_module("settings_rstgen")
-        monkeypatch.setattr(settings_rstgen, "rst_list", [])
-        monkeypatch.setattr(settings_rstgen, "parents_dict", {})
+        settings_rstgen = _prepare_settings_rstgen(monkeypatch, generated.root)
         rst_dir = tmp_path / "rst"
         rst_dir.mkdir()
-        settings_rstgen._populate_parents_list(generated.root)
         settings_rstgen._populate_rst_from_settings(rst_dir, generated.root, version)
         container_page = (rst_dir / f"{second.__name__}.rst").read_text()
         base_page = (rst_dir / f"{second.__bases__[0].__name__}.rst").read_text()
@@ -1170,10 +1180,6 @@ def test_named_object_commands_share_generated_bases(
 def test_named_object_command_base_rendered_docs(monkeypatch, tmp_path):
     sphinx = pytest.importorskip("sphinx.application")
     monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
-    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
-    settings_rstgen = importlib.import_module("settings_rstgen")
-    monkeypatch.setattr(settings_rstgen, "rst_list", [])
-    monkeypatch.setattr(settings_rstgen, "parents_dict", {})
     commands = (
         _get_command_settings_static_info("create", [("name", "string")])
         | _get_command_settings_static_info("delete", [("name", "string")])
@@ -1218,13 +1224,10 @@ def test_named_object_command_base_rendered_docs(monkeypatch, tmp_path):
     generated.container_1_item = child_type
     source = tmp_path / "docs"
     source.mkdir()
-    settings_rstgen._populate_parents_list(generated.root)
+    settings_rstgen = _prepare_settings_rstgen(monkeypatch, generated.root)
     settings_rstgen._populate_rst_from_settings(source, generated.root, "271")
     container_rst = (source / f"{container.__name__}.rst").read_text()
-    assert (
-        "organised like a Python dictionary holding objects of type "
-        ":ref:`container_item <container_1_item>` by name."
-    ) in container_rst
+    assert ".. rubric:: Named objects" in container_rst
     (source / "conf.py").write_text(
         "extensions = ['sphinx.ext.autodoc']\nmaster_doc = 'index'\n",
         encoding="utf-8",
@@ -1269,6 +1272,10 @@ def test_named_object_command_base_rendered_docs(monkeypatch, tmp_path):
     assert "display.html" in container_html
     assert "create.html" not in container_html
     assert "delete.html" not in container_html
+    assert (
+        f'id="ansys.fluent.core.generated.v271.solver.settings.{base.__name__}"'
+        in base_html
+    )
     assert "create.html" in base_html
     assert "delete.html" in base_html
 
