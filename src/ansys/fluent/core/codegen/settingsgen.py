@@ -404,6 +404,7 @@ def _write_optional_attrs(s, s_stub, data):
         s.write(f"    _allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _allowed_values: list[str]\n")
     if "_StaticStringAllowedValuesMixin" in data["bases"]:
+        s_stub.write("    def get(self) -> str: ...\n")
         set_methods = [
             name
             for name, values in _set_method_values(data["allowed_values"]).items()

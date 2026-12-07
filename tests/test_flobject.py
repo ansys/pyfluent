@@ -1136,7 +1136,7 @@ def test_allowed_value_object_api():
         ("string", False, ["a"], False),
     ],
 )
-def test_set_only_for_static_single_string_enums(
+def test_get_and_set_only_for_static_single_string_enums(
     obj_type, has_allowed_values, values, expected
 ):
     cls, _ = flobject.get_cls(
@@ -1149,6 +1149,7 @@ def test_set_only_for_static_single_string_enums(
         version="271",
     )
     assert hasattr(cls, "set") is expected
+    assert hasattr(cls, "get") is expected
 
 
 def test_set_detects_colliding_generated_names():
@@ -1162,6 +1163,8 @@ def test_set_detects_colliding_generated_names():
         version="271",
     )
 
+    state = []
+
     class ValueProxy:
         def get_attrs(self, path, attrs, recursive=False):
             return {
@@ -1169,14 +1172,27 @@ def test_set_detects_colliding_generated_names():
                 for attr in attrs
             }
 
+        def get_var(self, path):
+            return "a-b"
+
+        def set_var(self, path, value):
+            state.append(value)
+
     setting = cls("node")
     setting.set_flproxy(ValueProxy())
+    assert setting.get() == "a-b"
+    assert type(setting.get()) is str
     assert "other" in dir(setting.set)
     assert "a_b" not in dir(setting.set)
-    with pytest.raises(ValueError, match="a-b.*a_b"):
+    with pytest.raises(AttributeError, match=r"a_b.*a-b.*a_b.*set_state") as exc:
         setting.set.a_b
-    with pytest.raises(ValueError, match="_setting.*_setting_"):
+    assert setting.python_path in str(exc.value)
+    assert not hasattr(setting.set, "a_b")
+    assert getattr(setting.set, "a_b", None) is None
+    with pytest.raises(AttributeError, match="_setting.*_setting_.*set_state"):
         setting.set._setting_
+    setting.set_state("a-b")
+    assert state == ["a-b"]
 
 
 @pytest.mark.parametrize(
@@ -1214,7 +1230,7 @@ def test_set_method_name_edge_cases(value, name):
     assert state == [value]
 
 
-def test_get_string_list_does_not_warn():
+def test_string_list_uses_get_state():
     cls, _ = flobject.get_cls(
         "node", {"type": "string-list", "has_allowed_values": True}, version="271"
     )
@@ -1228,9 +1244,8 @@ def test_get_string_list_does_not_warn():
 
     setting = cls("node")
     setting.set_flproxy(ValueProxy())
-    with warnings.catch_warnings():
-        warnings.simplefilter("error")
-        assert setting.get() == ["one", "two"]
+    assert not hasattr(setting, "get")
+    assert setting.get_state() == ["one", "two"]
 
 
 def test_get_cls_list_command_name_handling_by_version():
