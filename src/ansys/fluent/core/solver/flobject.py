@@ -1324,14 +1324,6 @@ warnings.showwarning = _show_warning
 
 
 def _journal_set_state_syntax(journal: str) -> str:
-    match = re.fullmatch(
-        r"""(?P<target>[^\W\d]\w*(?:\.[^\W\d]\w*|\[(?:'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\d+)\])+)"""
-        r"\s*=\s*(?P<value>.+)",
-        journal,
-        re.DOTALL,
-    )
-    if not match or match["target"].endswith("]"):
-        return journal
     try:
         statements = ast.parse(journal).body
     except SyntaxError:
@@ -1340,14 +1332,31 @@ def _journal_set_state_syntax(journal: str) -> str:
         len(statements) != 1
         or not isinstance(statements[0], ast.Assign)
         or len(statements[0].targets) != 1
+        or not isinstance(statements[0].targets[0], ast.Attribute)
     ):
         return journal
-    value = match["value"]
+
+    assignment = statements[0]
+    target = ast.get_source_segment(journal, assignment.targets[0])
+    value = ast.get_source_segment(journal, assignment.value)
+    if target is None or value is None:
+        return journal
+
+    # Keep a trailing comment attached to the value so the generated call stays valid.
+    value_line = journal.splitlines(keepends=True)[assignment.value.end_lineno - 1]
+    # AST column offsets are UTF-8 byte offsets, so slice the encoded source line.
+    trailing = value_line.encode("utf-8")[assignment.value.end_col_offset :].decode(
+        "utf-8"
+    )
+    if "#" in trailing:
+        value += trailing
     if "#" in value:
-        value += "\n"
-    if isinstance(statements[0].value, ast.Tuple):
+        if not value.endswith("\n"):
+            value += "\n"
+    if isinstance(assignment.value, ast.Tuple):
+        # A tuple must be grouped so its elements are passed as one state value.
         value = f"({value})"
-    return f"{match['target']}.set_state({value})"
+    return f"{target}.set_state({value})"
 
 
 class _Alias:

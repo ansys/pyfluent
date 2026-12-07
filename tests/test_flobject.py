@@ -63,6 +63,10 @@ import ansys.units
             "solver.settings.inlet['a = b'].value.set_state({'name': 'c = d'})",
         ),
         (
+            'A.B["name"].C = 0.6',
+            'A.B["name"].C.set_state(0.6)',
+        ),
+        (
             "solver.settings.materials.fluid['new'] = {}",
             "solver.settings.materials.fluid['new'] = {}",
         ),
