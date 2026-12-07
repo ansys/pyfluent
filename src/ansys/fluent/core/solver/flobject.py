@@ -652,7 +652,20 @@ def _to_set_method_name(fluent_name: str) -> str:
         name = to_constant_name(fluent_name).lower()
     if keyword.iskeyword(name):
         name += "_"
+    while name == "_setting" or hasattr(_AllowedValueSetter, name):
+        name += "_"
     return name
+
+
+def _set_method_values(values: list[str]) -> dict[str, list[str]]:
+    """Group generated values by setter name to detect ambiguous names."""
+    methods = {}
+    for value in values:
+        name = _to_set_method_name(value)
+        matches = methods.setdefault(name, [])
+        if value not in matches:
+            matches.append(value)
+    return methods
 
 
 _to_field_name_str = naming_strategy().to_string
@@ -3025,11 +3038,6 @@ class _NonCreatableNamedObjectMixin(collections.abc.MutableMapping[str, ChildTyp
 class AllowedValuesMixin:
     """Provides allowed values."""
 
-    @property
-    def set(self) -> "_AllowedValueSetter":
-        """Return methods for setting currently allowed values."""
-        return _AllowedValueSetter(self)
-
     def allowed_values(self) -> list[StateType] | str:
         """Get the allowed values of the object.
 
@@ -3045,48 +3053,28 @@ class AllowedValuesMixin:
         except Exception:
             return []
 
-    def allowed_values_as_objects(self) -> list[StateType]:
-        """Return allowed values as setting value objects where available.
-
-        Generated string constants are returned for represented values.
-        Values supplied dynamically by Fluent are returned as active string
-        objects. Non-string allowed values are returned unchanged.
-        """
-        allowed_values = self.allowed_values()
-        if isinstance(allowed_values, str):
-            allowed_values = [allowed_values]
-
-        values = []
-        for value in allowed_values:
-            if not isinstance(value, str):
-                values.append(value)
-                continue
-            value_object = getattr(self, to_constant_name(value), None)
-            if isinstance(value_object, _MaybeActiveString) and value_object == value:
-                values.append(value_object)
-            else:
-                values.append(
-                    _MaybeActiveString(
-                        value,
-                        is_active=lambda value=value: value in self.allowed_values(),
-                    )
-                )
-        return values
-
     def get(self) -> StateType:
-        """Return the current value as its generated constant when available."""
+        """Return the generated constant when available, otherwise the raw state."""
         state = self.get_state()
         if isinstance(state, str):
             value_object = getattr(self, to_constant_name(state), None)
             if isinstance(value_object, _MaybeActiveString) and value_object == state:
                 return value_object
-        warnings.warn(
-            f"The current value {state!r} of '{self.python_path}' has no generated "
-            "setting constant; returning the value from get_state().",
-            PyFluentUserWarning,
-            stacklevel=2,
-        )
         return state
+
+
+class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
+    """Provide setters for generated single-string values."""
+
+    _allowed_values: list[str]
+
+    @property
+    def set(self) -> "_AllowedValueSetter":
+        """Return setters for currently allowed, unambiguous generated values.
+
+        Accessing an ambiguous setter name raises ``ValueError``.
+        """
+        return _AllowedValueSetter(self)
 
 
 class _MaybeActiveString(str):
@@ -3119,7 +3107,7 @@ class _FlStringConstant:
 class _AllowedValueSetter:
     """Expose currently allowed setting values as no-argument methods."""
 
-    def __init__(self, setting: AllowedValuesMixin):
+    def __init__(self, setting: _StaticStringAllowedValuesMixin):
         self._setting = setting
 
     def _allowed_values(self) -> list[StateType]:
@@ -3128,26 +3116,25 @@ class _AllowedValueSetter:
 
     def __dir__(self) -> set[str]:
         names = set(super().__dir__())
+        allowed_values = self._allowed_values()
         names.update(
-            _to_set_method_name(value)
-            for value in self._allowed_values()
-            if isinstance(value, str)
+            name
+            for name, values in _set_method_values(
+                self._setting._allowed_values
+            ).items()
+            if len(values) == 1 and values[0] in allowed_values
         )
         return names
 
     def __getattr__(self, name: str) -> Callable[[], None]:
-        value = next(
-            (
-                value
-                for value in self._allowed_values()
-                if isinstance(value, str) and _to_set_method_name(value) == name
-            ),
-            None,
-        )
-        if value is None:
+        values = _set_method_values(self._setting._allowed_values).get(name, [])
+        if len(values) > 1:
+            raise ValueError(f"Ambiguous setter method '{name}' for values {values!r}.")
+        if not values or values[0] not in self._allowed_values():
             raise AttributeError(
                 f"'{self._setting.python_path}.set' has no method '{name}'"
             )
+        value = values[0]
 
         def set_value() -> None:
             allowed_values = self._allowed_values()
@@ -3214,7 +3201,10 @@ def _augment_generated_bases(
     elif obj_type == "named-object":
         bases = bases + (_NonCreatableNamedObjectMixin,)
     elif info.get("has_allowed_values"):
-        bases += (AllowedValuesMixin,)
+        if obj_type in ("string", "string/symbol") and info.get("allowed_values"):
+            bases += (_StaticStringAllowedValuesMixin,)
+        else:
+            bases += (AllowedValuesMixin,)
     elif info.get("file_purpose") == "input":
         bases += (_InputFile,)
     elif info.get("file_purpose") == "output":
