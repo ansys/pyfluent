@@ -38,16 +38,8 @@ the hierarchy to find them.
 
 from importlib import import_module
 import logging
-from typing import TYPE_CHECKING
 
 from ansys.fluent.core.execution import using
-
-if TYPE_CHECKING:
-    from .session.solver import Solver as Solver  # noqa: F401
-    from .session.solver_aero import SolverAero as SolverAero  # noqa: F401
-    from .session.solver_icing import SolverIcing as SolverIcing  # noqa: F401
-    from .session.solver_lite import SolverLite as SolverLite  # noqa: F401
-    from .session.solver_pre_post import PrePost as PrePost  # noqa: F401
 
 logger: logging.Logger = logging.getLogger("pyfluent.general")
 
@@ -71,9 +63,9 @@ _SESSION_MODULES = {
 __all__ = ["using", *_settings_all, *_SESSION_MODULES]
 
 
-def __getattr__(
-    name: str,
-) -> "type[Solver] | type[SolverAero] | type[SolverIcing] | type[SolverLite] | type[PrePost]":
+# Return type intentionally left unannotated: annotating it requires importing the
+# session classes, and those imports create import cycles with this package.
+def __getattr__(name: str):
     module_name = _SESSION_MODULES.get(name)
     if module_name is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -976,6 +976,41 @@ def test_actions_check_inactive_ancestor_first(monkeypatch, mocker):
             action()
 
 
+def test_create_command_returns_child_object(monkeypatch, mocker):
+    from ansys.fluent.core.module_config import config
+
+    monkeypatch.setattr(config, "_use_runtime_python_classes", True, raising=False)
+    proxy = mocker.Mock(spec=BaseSettings)
+    proxy.get_static_info.return_value = {
+        "type": "group",
+        "children": {
+            "items": {
+                "type": "named-object",
+                "user_creatable": True,
+                "object_type": {"type": "group"},
+                "commands": {
+                    "create": {
+                        "type": "command",
+                        "arguments": {"name": {"type": "string"}},
+                    }
+                },
+            }
+        },
+    }
+    proxy.get_attrs.side_effect = lambda path, attrs, recursive=False: {
+        attr: attr == "active?" for attr in attrs
+    }
+    proxy.is_interactive_mode.return_value = False
+    proxy.execute_cmd.return_value = "item-1"
+    proxy.get_object_names.return_value = ["item-1"]
+    root = flobject.get_root(proxy, version="271")
+
+    created = root.items.create(name="item-1")
+
+    assert isinstance(created, flobject.Base)
+    assert created.path == "items/item-1"
+
+
 def test_get_cls_base_resolution_and_fallback(caplog):
     cls, _ = flobject.get_cls("create", {"type": "command"}, version="271")
     assert issubclass(cls, flobject.CommandWithPositionalArgs)

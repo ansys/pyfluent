@@ -66,6 +66,7 @@ import sys
 import types
 from typing import (
     TYPE_CHECKING,
+    Any,
     ForwardRef,
     Generic,
     Iterable,
@@ -915,7 +916,10 @@ class Base:
             self._check_active()
             result = self.flproxy.get_attrs(self.path, attrs, recursive)
             if not recursive and result:
-                values = result.get("attrs", result)
+                # Type-only cast (no runtime effect): the value under "attrs" (or the
+                # flat result itself) is an attribute dict, but ``dict.get`` types it
+                # as the generic ``StateType``.
+                values = cast("dict[str, StateType]", result.get("attrs", result))
                 if values.get(_InlineConstants.is_active, True) is False:
                     raise InactiveObjectError(self.python_path)
             return result
@@ -2320,7 +2324,9 @@ class CombinedNamedObject(Generic[ChildTypeT]):
     def __call__(self) -> dict[str, StateType]:
         temp_dict: dict[str, StateType] = {}
         for obj in self.objects:
-            temp_dict.update(obj())
+            # Type-only cast (no runtime effect): each combined object is a named
+            # object, whose state is always a dict.
+            temp_dict.update(cast("DictStateType", obj()))
         return temp_dict
 
 
@@ -2709,8 +2715,12 @@ class BaseCommand(Action):
                 ret = _fix_parameter_list_return(ret)
             return ret
 
-    def execute_command(self, *args: object, **kwds: object) -> StateType | None:
-        """Execute command."""
+    def execute_command(self, *args: object, **kwds: object) -> StateType | Base | None:
+        """Execute command.
+
+        ``create`` and ``make-a-copy`` on a named object return the new child
+        settings object; other commands return their state value or ``None``.
+        """
         self._check_active(for_mutation=True)
         kwds = _get_new_keywords(self, *args, **kwds)
         # Normalize any settings-expression arguments to their rendered string
@@ -2744,9 +2754,10 @@ class BaseCommand(Action):
         if (
             self.obj_name in ["create", "make-a-copy"]
             and isinstance(self._parent, NamedObject)
+            and isinstance(ret, str)
             and ret in self._parent
         ):
-            return cast("StateType", self._parent[cast("str", ret)])
+            return self._parent[ret]
         return_t = getattr(self, "return_type", None)
         if return_t:
             base_t = _baseTypes.get(return_t)
@@ -2788,7 +2799,7 @@ _fix_parameter_list_return.scheme_eval = None
 class Command(BaseCommand):
     """Command object."""
 
-    def __call__(self, **kwds: object) -> StateType | None:
+    def __call__(self, **kwds: object) -> StateType | Base | None:
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2819,7 +2830,7 @@ class Command(BaseCommand):
 class CommandWithPositionalArgs(BaseCommand):
     """Command Object supporting positional arguments."""
 
-    def __call__(self, *args: object, **kwds: object) -> StateType | None:
+    def __call__(self, *args: object, **kwds: object) -> StateType | Base | None:
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2869,9 +2880,11 @@ class Query(Action):
         )
 
 
-# Value of a dynamically resolved attribute: a settings object (`Base` covers `Group`,
-# `NamedObject`, `ListObject`, `Command` and `Query`), a state value or a method.
-SettingsAttribute = Base | StateType | Callable[..., object]
+# Value of a dynamically resolved attribute (a child settings object, a state value or
+# a method). Kept as ``Any`` on purpose: names resolved only at runtime (no generated
+# class) must stay usable for chaining, calling and assignment. A union here makes a
+# type checker reject common calls such as ``group.child()`` or ``group.child.leaf``.
+SettingsAttribute = Any
 
 
 _baseTypes = {
