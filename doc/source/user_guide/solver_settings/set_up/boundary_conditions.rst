@@ -14,7 +14,7 @@ Boundary conditions
     >>> solver_session = Solver.from_install()
     >>> solver_session.settings.file.read_case(file_name=file_name)
     >>> cold_inlet = VelocityInlet(settings_source=solver_session, name="cold-inlet")
-    >>> cold_inlet.momentum.velocity.set_state(0.4)
+    >>> cold_inlet.momentum.velocity_magnitude.set_state(0.4)
     >>> inlet_turbulence = cold_inlet.turbulence
     >>> turbulence_specification = inlet_turbulence.turbulence_specification
     >>> turbulence_specification.allowed_values()
@@ -35,4 +35,4 @@ Cell zone conditions
 
     >>> from ansys.fluent.core.solver import FluidCellZone
     >>> elbow_fluid = FluidCellZone(settings_source=solver_session, name="elbow-fluid")
-    >>> elbow_fluid.laminar.set_state(True)
+    >>> elbow_fluid.general.laminar.set_state(True)

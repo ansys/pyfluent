@@ -236,7 +236,7 @@ def _extent_expression(
         )
         extent = (
             _eval_reduction(
-                solver, extent_name, names, weight=weight, condition=condition
+                solver, extent_name, names, expr, weight=weight, condition=condition
             )
             if len(locns) > 1
             else 1
@@ -276,12 +276,16 @@ def _extent_integrated_average(extent_name, expr, locations, ctxt):
     return _extent_expression(f"{extent_name}Int", extent_name, expr, locations, ctxt)
 
 
-def _extent(extent_name, locations, ctxt):
+def _extent(extent_name, locations, ctxt, expression=None):
     locns = _locns(locations, ctxt)
     total = 0.0
     for solver, names in locns:
         solver = solver or _root(ctxt)
-        extent = _eval_expr(solver, f"{extent_name}({names})")
+        extent = (
+            _eval_expr(solver, f"{extent_name}({names})")
+            if expression is None
+            else _eval_reduction(solver, extent_name, names, expression)
+        )
         try:
             total += extent
         except TypeError:
@@ -422,6 +426,21 @@ def count(locations, ctxt=None):
     float
     """
     return _extent("Count", locations, ctxt)
+
+
+def count_if(condition, locations, ctxt=None):
+    """Count faces or cells satisfying the specified condition.
+
+    Parameters
+    ----------
+    condition : str
+    locations : Any
+    ctxt : Any, optional
+    Returns
+    -------
+    float
+    """
+    return _extent("CountIf", locations, ctxt, expression=condition)
 
 
 def centroid(locations, ctxt=None):
@@ -575,6 +594,23 @@ def mass_flow_average(expression, locations, ctxt=None):
     float
     """
     return _extent_average("MassFlow", expression, locations, ctxt)
+
+
+def mass_flow_average_absolute(expression, locations, ctxt=None):
+    """Compute the absolute mass-flow-weighted average of the specified expression.
+
+    Parameters
+    ----------
+    expression : Any
+    locations : Any
+    ctxt : Any, optional
+    Returns
+    -------
+    float
+    """
+    return _extent_expression(
+        "MassFlowAveAbs", "MassFlowAveAbs", expression, locations, ctxt
+    )
 
 
 def mass_flow_integral(expression, locations, ctxt=None):
