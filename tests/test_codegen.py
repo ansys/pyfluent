@@ -926,6 +926,12 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     }
 
     model = classes["model"]
+    get_method = next(
+        node
+        for node in model.body
+        if isinstance(node, ast.FunctionDef) and node.name == "get"
+    )
+    assert isinstance(get_method.returns, ast.Name) and get_method.returns.id == "str"
     setter = next(node for node in model.body if isinstance(node, ast.ClassDef))
     assert {node.name for node in setter.body if isinstance(node, ast.FunctionDef)} == {
         "laminar",
@@ -939,6 +945,10 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
             and node.target.id == "set"
             for node in classes[name].body
         )
+        assert not any(
+            isinstance(node, ast.FunctionDef) and node.name == "get"
+            for node in classes[name].body
+        )
 
     directory = tmp_path / "v271" / "solver"
     spec = importlib.util.spec_from_file_location(
@@ -949,6 +959,7 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     for name in ("model", "list_model", "dynamic_model", "integer_model"):
         cls = generated.root._child_classes[name]
         assert hasattr(cls, "set") is (name == "model")
+        assert hasattr(cls, "get") is (name == "model")
 
     class ValueProxy:
         def get_attrs(self, path, attrs, recursive=False):
@@ -964,6 +975,9 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
         def set_var(self, path, value):
             self.value = value
 
+        def get_var(self, path):
+            return self.value
+
     setting = generated.root._child_classes["model"]("model")
     proxy = ValueProxy()
     setting.set_flproxy(proxy)
@@ -971,6 +985,7 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     assert "server_only" not in dir(setting.set)
     setting.set.laminar()
     assert proxy.value == "laminar"
+    assert setting.get().is_active()
     setting.set.__class___()
     assert proxy.value == "__class__"
 

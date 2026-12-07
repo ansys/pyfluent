@@ -3053,26 +3053,25 @@ class AllowedValuesMixin:
         except Exception:
             return []
 
-    def get(self) -> StateType:
-        """Return the generated constant when available, otherwise the raw state."""
-        state = self.get_state()
-        if isinstance(state, str):
-            value_object = getattr(self, to_constant_name(state), None)
-            if isinstance(value_object, _MaybeActiveString) and value_object == state:
-                return value_object
-        return state
-
 
 class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
-    """Provide setters for generated single-string values."""
+    """Provide accessors for generated single-string values."""
 
     _allowed_values: list[str]
+
+    def get(self) -> str:
+        """Return the generated constant when available, otherwise the raw state."""
+        state = self.get_state()
+        value_object = getattr(self, to_constant_name(state), None)
+        if isinstance(value_object, _MaybeActiveString) and value_object == state:
+            return value_object
+        return state
 
     @property
     def set(self) -> "_AllowedValueSetter":
         """Return setters for currently allowed, unambiguous generated values.
 
-        Accessing an ambiguous setter name raises ``ValueError``.
+        Accessing an ambiguous setter name raises ``AttributeError``.
         """
         return _AllowedValueSetter(self)
 
@@ -3129,7 +3128,11 @@ class _AllowedValueSetter:
     def __getattr__(self, name: str) -> Callable[[], None]:
         values = _set_method_values(self._setting._allowed_values).get(name, [])
         if len(values) > 1:
-            raise ValueError(f"Ambiguous setter method '{name}' for values {values!r}.")
+            raise AttributeError(
+                f"'{self._setting.python_path}.set.{name}' is ambiguous: "
+                f"it maps to {values!r}. Use "
+                f"'{self._setting.python_path}.set_state(value)' instead."
+            )
         if not values or values[0] not in self._allowed_values():
             raise AttributeError(
                 f"'{self._setting.python_path}.set' has no method '{name}'"
