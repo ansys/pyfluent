@@ -3047,8 +3047,15 @@ class _NonCreatableNamedObjectMixin(collections.abc.MutableMapping[str, ChildTyp
 class AllowedValuesMixin:
     """Provides allowed values."""
 
-    def allowed_values(self) -> list[StateType] | str:
+    def allowed_values(self) -> list[StateType] | None:
         """Get the allowed values of the object.
+
+        Returns
+        -------
+        list[StateType] | None
+            The currently allowed values, or ``None`` if no constraint
+            currently applies or Fluent returns a value that is not a list.
+            An empty list is returned if Fluent cannot be queried.
 
         Raises
         ------
@@ -3056,7 +3063,7 @@ class AllowedValuesMixin:
             If any attribute is queried when the object is not active.
         """
         try:
-            return self.get_attr(_InlineConstants.allowed_values, (list, str))
+            return self.get_attr(_InlineConstants.allowed_values, list)
         except (InactiveObjectError, PyFluentUserWarning):
             raise
         except Exception:

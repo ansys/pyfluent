@@ -1224,6 +1224,7 @@ def test_non_list_dynamic_allowed_values_allow_nothing(dynamic_values):
 
     setting = cls("node")
     setting.set_flproxy(ValueProxy())
+    assert setting.allowed_values() is None
     assert "laminar" not in dir(setting.set)
     with pytest.raises(AttributeError, match="has no method 'laminar'"):
         setting.set.laminar
