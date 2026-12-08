@@ -59,6 +59,7 @@ Global variable indicating the version info of the PyFluent package.
 Build timestamp and commit hash are added to this variable during packaging.
 """
 
+import importlib as _importlib  # noqa: E402
 import os as _os  # noqa: E402
 import sys as _sys  # noqa: E402
 import warnings as _warnings  # noqa: E402
@@ -75,9 +76,23 @@ from ansys.fluent.core.connectivity import fluent_connection as _fluent_connecti
 from ansys.fluent.core.diagnostics import exceptions as _exceptions
 from ansys.fluent.core.diagnostics import journaling as _journaling
 from ansys.fluent.core.diagnostics import logger as _logger
-from ansys.fluent.core.diagnostics.search import search as _search
+from ansys.fluent.core.diagnostics import search as _search
+from ansys.fluent.core.execution import docker as docker
+from ansys.fluent.core.execution import scheduler as scheduler
+from ansys.fluent.core.execution.docker import docker_compose as _docker_compose
+from ansys.fluent.core.execution.docker import utils as _docker_utils
+from ansys.fluent.core.execution.scheduler import machine_list as _machine_list
 from ansys.fluent.core.execution.session import file as _session_file
 from ansys.fluent.core.offline import parametric_study as _local_parametric_study
+
+_sys.modules["ansys.fluent.core.docker"] = docker
+_sys.modules["ansys.fluent.core.docker.docker_compose"] = _docker_compose
+_sys.modules["ansys.fluent.core.docker.utils"] = _docker_utils
+_sys.modules["ansys.fluent.core.scheduler"] = scheduler
+_sys.modules["ansys.fluent.core.scheduler.load_machines"] = _importlib.import_module(
+    "ansys.fluent.core.execution.scheduler.load_machines"
+)
+_sys.modules["ansys.fluent.core.scheduler.machine_list"] = _machine_list
 
 _sys.modules["ansys.fluent.core.file_session"] = _session_file
 _sys.modules["ansys.fluent.core.fluent_connection"] = _fluent_connection
