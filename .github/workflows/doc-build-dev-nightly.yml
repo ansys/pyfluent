@@ -1,8 +1,8 @@
 name: Doc Build Dev Nightly
 
 on:
-  schedule: # UTC at 0500
-    - cron: "0 5 * * *"
+  schedule: # UTC at 2200
+    - cron: "0 22 * * *"
   workflow_dispatch:
 
 concurrency:

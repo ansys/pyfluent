@@ -537,8 +537,11 @@ def _write_rst_header(
     if cls is not tree_root:
         _write_access(r, cls, paths_dict.get(cls.__name__, []))
         r.write(
-            f".. autoclass:: ansys.fluent.core.generated.v{version}.solver.settings.{cls_name}\n\n"
+            f".. autoclass:: ansys.fluent.core.generated.v{version}.solver.settings.{cls_name}\n"
         )
+        if _named_object_command_base(cls):
+            r.write("   :show-inheritance:\n")
+        r.write("\n")
 
 
 def _write_rst_body(r, cls, cls_name):
@@ -590,7 +593,7 @@ def _recurse_rst_children(rst_dir, cls, version, current_path):
                 r.write("Common named-object methods\n===========================\n\n")
                 r.write(
                     f".. autoclass:: ansys.fluent.core.generated.v{version}."
-                    f"solver_session.settings.{base.__name__}\n\n"
+                    f"solver.settings.{base.__name__}\n\n"
                 )
                 r.write(".. rubric:: Methods\n\n")
                 _write_common("Method", r, base, "command_names")
