@@ -290,6 +290,25 @@ for that object or returns ``None`` otherwise.
   {'allowed-values': ['inviscid', 'laminar', 'k-epsilon', 'k-omega', 'mixing-length', 'spalart-allmaras', 'k-kl-w', 'transition-sst', 'reynolds-stress', 'scale-adaptive-simulation', 'detached-eddy-simulation', 'large-eddy-simulation']}
 
 
+For single-string settings with static allowed values, ``get()`` returns the
+current value as a string-like constant when one is available. The ``set``
+object provides methods for static values currently allowed by Fluent. For
+example, in Fluent 2027 R1 or later, with the turbulence model active and
+``laminar`` currently allowed:
+
+.. code-block:: python
+
+  >>> model = solver_session.settings.setup.models.turbulence.model
+  >>> model.set_state("k-omega")
+  >>> model.get() == model.K_OMEGA
+  True
+  >>> "laminar" in dir(model.set)
+  True
+  >>> model.set.laminar()
+  >>> model.get()
+  'laminar'
+
+
 These examples accesses the list of zone surfaces:
 
 .. code-block::

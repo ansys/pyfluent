@@ -943,7 +943,7 @@ class Base:
                     raise InactiveObjectError(self.python_path)
             return result
         except InactiveObjectError as ex:
-            static_values = getattr(type(self), "_allowed_values", None)
+            static_values = getattr(type(self), "_static_allowed_values", None)
             if (
                 recursive
                 or attrs != [_InlineConstants.allowed_values]
@@ -3066,7 +3066,9 @@ class AllowedValuesMixin:
 class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
     """Provide accessors for generated single-string values."""
 
-    _allowed_values: list[str]
+    # Values known when the class was generated; the server may allow fewer at runtime.
+    _static_allowed_values: list[str]
+    # Setter method name -> static allowed value, computed when the class is built.
     _set_methods: dict[str, str]
 
     def get(self) -> str:
@@ -3102,7 +3104,9 @@ class _FlStringConstant:
 
     def __get__(self, instance, owner):
         def is_active():
-            return self._value in instance.allowed_values()
+            # Same rule as the setter: only a live list can allow the value.
+            dynamic_values = instance.allowed_values()
+            return isinstance(dynamic_values, list) and self._value in dynamic_values
 
         return _MaybeActiveString(self._value, is_active=is_active)
 
@@ -3116,34 +3120,41 @@ class _AllowedValueSetter:
     def __init__(self, setting: _StaticStringAllowedValuesMixin):
         self._setting = setting
 
-    def _allowed_values(self) -> list[StateType]:
-        values = self._setting.allowed_values()
-        return [values] if isinstance(values, str) else values
+    def _dynamic_allowed_values(self) -> list[str]:
+        # ``allowed_values()`` returns a list, or ``None`` when no constraint
+        # currently applies; anything other than a list means nothing is allowed now.
+        dynamic_values = self._setting.allowed_values()
+        return dynamic_values if isinstance(dynamic_values, list) else []
 
     def __dir__(self) -> set[str]:
         names = set(super().__dir__())
-        allowed_values = self._allowed_values()
+        dynamic_values = self._dynamic_allowed_values()
+        # The live list from the server may be a subset of the static list, so
+        # expose only static setters whose value is currently allowed.
         names.update(
             name
-            for name, value in self._setting._set_methods.items()
-            if value in allowed_values
+            for name, static_value in self._setting._set_methods.items()
+            if static_value in dynamic_values
         )
         return names
 
     def __getattr__(self, name: str) -> Callable[[], None]:
-        value = self._setting._set_methods.get(name)
-        if value is None or value not in self._allowed_values():
+        static_value = self._setting._set_methods.get(name)
+        # Same intersection as ``__dir__``: a static setter exists only while the
+        # server currently allows its value.
+        if static_value is None or static_value not in self._dynamic_allowed_values():
             raise AttributeError(
                 f"'{self._setting.python_path}.set' has no method '{name}'"
             )
 
         def set_value() -> None:
-            allowed_values = self._allowed_values()
-            if value not in allowed_values:
+            # Re-check when called: the server state may have changed since lookup.
+            dynamic_values = self._dynamic_allowed_values()
+            if static_value not in dynamic_values:
                 raise allowed_values_error(
-                    self._setting.python_path, value, allowed_values
+                    self._setting.python_path, static_value, dynamic_values
                 )
-            self._setting.set_state(value)
+            self._setting.set_state(static_value)
 
         set_value.__name__ = name
         return set_value
@@ -3489,7 +3500,7 @@ def _set_generated_allowed_values(cls, info: dict):
             to_constant_name(allowed_value),
             _FlStringConstant(allowed_value),
         )
-    cls._allowed_values = allowed_values
+    cls._static_allowed_values = allowed_values
     if issubclass(cls, _StaticStringAllowedValuesMixin):
         cls._set_methods = _set_method_values(allowed_values)
 

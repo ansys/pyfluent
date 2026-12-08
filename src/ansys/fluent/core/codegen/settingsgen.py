@@ -162,7 +162,7 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
         data["child_object_type"]["doc"] = f"'child_object_type' of {cls.__name__}."
     else:
         data["child_object_type"] = None
-    data["allowed_values"] = getattr(cls, "_allowed_values", [])
+    data["allowed_values"] = getattr(cls, "_static_allowed_values", [])
     data["set_methods"] = getattr(cls, "_set_methods", {})
     data["has_migration_adapter"] = getattr(cls, "_has_migration_adapter", False)
     return data
@@ -401,8 +401,8 @@ def _write_optional_attrs(s, s_stub, data):
             f"    {to_constant_name(allowed_value)}: Final[str] = {allowed_value!r}\n"
         )
     if data["allowed_values"]:
-        s.write(f"    _allowed_values = {data['allowed_values']!r}\n")
-        s_stub.write("    _allowed_values: list[str]\n")
+        s.write(f"    _static_allowed_values = {data['allowed_values']!r}\n")
+        s_stub.write("    _static_allowed_values: list[str]\n")
     if "_StaticStringAllowedValuesMixin" in data["bases"]:
         s.write(f"    _set_methods = {data['set_methods']!r}\n")
         s_stub.write("    _set_methods: dict[str, str]\n")

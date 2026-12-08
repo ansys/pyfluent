@@ -1052,7 +1052,7 @@ def test_get_cls_aliases_allowed_values_and_deprecation_metadata():
 
     assert cls._deprecated_version == "22.2"
     assert cls._has_migration_adapter is True
-    assert cls._allowed_values == ["yes", "1st choice", ""]
+    assert cls._static_allowed_values == ["yes", "1st choice", ""]
 
     assert "legacy_name" in cls._child_aliases
     assert cls._child_aliases["legacy_name"] == ("new_name", "legacy-name")
@@ -1207,6 +1207,29 @@ def test_set_uses_precomputed_set_methods():
     assert state == ["a-b"]
 
 
+@pytest.mark.parametrize("dynamic_values", [None, "laminar"])
+def test_non_list_dynamic_allowed_values_allow_nothing(dynamic_values):
+    cls, _ = flobject.get_cls(
+        "node",
+        {"type": "string", "has_allowed_values": True, "allowed_values": ["laminar"]},
+        version="271",
+    )
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: dynamic_values if attr == "allowed-values" else True
+                for attr in attrs
+            }
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert "laminar" not in dir(setting.set)
+    with pytest.raises(AttributeError, match="has no method 'laminar'"):
+        setting.set.laminar
+    assert not setting.LAMINAR.is_active()
+
+
 @pytest.mark.parametrize(
     ("value", "name"),
     [
@@ -1214,7 +1237,7 @@ def test_set_uses_precomputed_set_methods():
         ("2d", "case_2d"),
         ("", "empty_string"),
         ("_setting", "_setting_"),
-        ("_allowed_values", "_allowed_values_"),
+        ("_dynamic_allowed_values", "_dynamic_allowed_values_"),
         ("__class__", "__class___"),
     ],
 )

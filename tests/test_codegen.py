@@ -131,12 +131,12 @@ def test_settings_allowed_values(new_solver_session):
     )
 
     file_type_1 = getattr(module, "file_type_1")
-    assert set(file_type_1._allowed_values) == set(
+    assert set(file_type_1._static_allowed_values) == set(
         ["case", "case-data", "data", "mesh"]
     )
 
     unit = getattr(module, "unit")
-    assert set(unit._allowed_values) == set(["m", "cm", "mm", "in", "ft"])
+    assert set(unit._static_allowed_values) == set(["m", "cm", "mm", "in", "ft"])
 
 
 def test_codegen_with_no_static_info(monkeypatch):
