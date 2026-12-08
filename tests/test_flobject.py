@@ -64,16 +64,41 @@ import ansys.units
         ),
         (
             'A.B["name"].C = 0.6',
-            'A.B["name"].C.set_state(0.6)',
+            "A.B['name'].C.set_state(0.6)",
         ),
         (
             "solver.settings.materials.fluid['new'] = {}",
             "solver.settings.materials.fluid['new'] = {}",
         ),
-        ("solver.settings.value = 1, 2", "solver.settings.value.set_state((1, 2))"),
+        (
+            "solver.settings.value = 1, 2",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value = (1, 2)",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value = (((1, 2)))",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value = ((1), (2))",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        ("solver.settings.value = ()", "solver.settings.value.set_state(())"),
+        ("solver.settings.value = 1,", "solver.settings.value.set_state((1,))"),
+        (
+            "solver.settings.value = (0.4, 'm/s')",
+            "solver.settings.value.set_state((0.4, 'm/s'))",
+        ),
         (
             "solver.settings.value = 1 # note",
-            "solver.settings.value.set_state(1 # note\n)",
+            "solver.settings.value.set_state(1)",
+        ),
+        (
+            "solver.settings.value = (1, 2) # note",
+            "solver.settings.value.set_state((1, 2))",
         ),
         (
             "solver.settings.value.set_state(0.4)",

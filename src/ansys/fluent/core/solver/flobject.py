@@ -1323,39 +1323,17 @@ warnings.showwarning = _show_warning
 
 
 def _journal_set_state_syntax(journal: str) -> str:
+    """Rewrite ``obj.attr = value`` as ``obj.attr.set_state(value)``."""
     try:
         statements = ast.parse(journal).body
     except SyntaxError:
         return journal
-    if (
-        len(statements) != 1
-        or not isinstance(statements[0], ast.Assign)
-        or len(statements[0].targets) != 1
-        or not isinstance(statements[0].targets[0], ast.Attribute)
-    ):
-        return journal
 
-    assignment = statements[0]
-    target = ast.get_source_segment(journal, assignment.targets[0])
-    value = ast.get_source_segment(journal, assignment.value)
-    if target is None or value is None:
-        return journal
-
-    # Keep a trailing comment attached to the value so the generated call stays valid.
-    value_line = journal.splitlines(keepends=True)[assignment.value.end_lineno - 1]
-    # AST column offsets are UTF-8 byte offsets, so slice the encoded source line.
-    trailing = value_line.encode("utf-8")[assignment.value.end_col_offset :].decode(
-        "utf-8"
-    )
-    if "#" in trailing:
-        value += trailing
-    if "#" in value:
-        if not value.endswith("\n"):
-            value += "\n"
-    if isinstance(assignment.value, ast.Tuple):
-        # A tuple must be grouped so its elements are passed as one state value.
-        value = f"({value})"
-    return f"{target}.set_state({value})"
+    match statements:
+        case [ast.Assign(targets=[ast.Attribute() as target], value=value)]:
+            method = ast.Attribute(target, "set_state", ast.Load())
+            return ast.unparse(ast.Call(method, [value], []))
+    return journal
 
 
 class _Alias:
