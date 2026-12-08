@@ -461,59 +461,59 @@ jobs:
           key: API-Code-v${{ env.API_CODE_CACHE }}-${{ steps.version.outputs.PYFLUENT_VERSION }}-v24.2.5-v26.1.latest-${{ vars.FLUENT_STABLE_IMAGE_DEV }}-${{ hashFiles('src/ansys/fluent/core/codegen/**') }}
           lookup-only: false # zizmor: ignore[cache-poisoning]
 
-      - name: Pull 24.2 Fluent docker image
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
-        run: make docker-pull
-        env:
-          FLUENT_IMAGE_TAG: v24.2.5
+      # - name: Pull 24.2 Fluent docker image
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
+      #   run: make docker-pull
+      #   env:
+      #     FLUENT_IMAGE_TAG: v24.2.5
 
-      - name: Run 24.2 API codegen
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
-        run: make api-codegen
-        env:
-          FLUENT_IMAGE_TAG: v24.2.5
-          PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
+      # - name: Run 24.2 API codegen
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
+      #   run: make api-codegen
+      #   env:
+      #     FLUENT_IMAGE_TAG: v24.2.5
+      #     PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
 
-      - name: Print 24.2 Fluent version info
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
-        run: |
-          cat src/ansys/fluent/core/generated/v242/fluent_version.py
+      # - name: Print 24.2 Fluent version info
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+      #   run: |
+      #     cat src/ansys/fluent/core/generated/v242/fluent_version.py
 
-      - name: Pull 25.1 Fluent docker image
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
-        run: make docker-pull
-        env:
-          FLUENT_IMAGE_TAG: v25.1.4
+      # - name: Pull 25.1 Fluent docker image
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
+      #   run: make docker-pull
+      #   env:
+      #     FLUENT_IMAGE_TAG: v25.1.4
 
-      - name: Run 25.1 API codegen
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
-        run: make api-codegen
-        env:
-          FLUENT_IMAGE_TAG: v25.1.4
-          PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
+      # - name: Run 25.1 API codegen
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
+      #   run: make api-codegen
+      #   env:
+      #     FLUENT_IMAGE_TAG: v25.1.4
+      #     PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
 
-      - name: Print 25.1 Fluent version info
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
-        run: |
-          cat src/ansys/fluent/core/generated/v251/fluent_version.py
+      # - name: Print 25.1 Fluent version info
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+      #   run: |
+      #     cat src/ansys/fluent/core/generated/v251/fluent_version.py
 
-      - name: Pull 25.2 Fluent docker image
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
-        run: make docker-pull
-        env:
-          FLUENT_IMAGE_TAG: v25.2.3
+      # - name: Pull 25.2 Fluent docker image
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
+      #   run: make docker-pull
+      #   env:
+      #     FLUENT_IMAGE_TAG: v25.2.3
 
-      - name: Run 25.2 API codegen
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
-        run: make api-codegen
-        env:
-          FLUENT_IMAGE_TAG: v25.2.3
-          PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
+      # - name: Run 25.2 API codegen
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
+      #   run: make api-codegen
+      #   env:
+      #     FLUENT_IMAGE_TAG: v25.2.3
+      #     PYFLUENT_CODEGEN_SKIP_BUILTIN_SETTINGS: 1
 
-      - name: Print 25.2 Fluent version info
-        if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
-        run: |
-          cat src/ansys/fluent/core/generated/v252/fluent_version.py
+      # - name: Print 25.2 Fluent version info
+      #   if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
+      #   run: |
+      #     cat src/ansys/fluent/core/generated/v252/fluent_version.py
 
       - name: Pull 26.1 Fluent docker image
         if: ${{ !contains(github.event.pull_request.title, '(skip tests)') && steps.cache-api-code.outputs.cache-hit != 'true' }}
