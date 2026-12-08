@@ -167,7 +167,8 @@ The following reduction functions are available in PyFluent:
 
   >>> reduction.count(locations)
 
-- **Count if**: Compute the conditional count.
+- **Count if**: Count cells or faces satisfying a condition. For multiple
+  Fluent sessions, the functional API adds the counts.
 
 .. code-block:: python
 
@@ -203,7 +204,9 @@ The following reduction functions are available in PyFluent:
 .. note::
    Only boundaries and face zones are allowed locations. It cannot be a user-defined surface.
 
-- **Mass flow average absolute**: Compute the mass-flow-weighted absolute average of an expression.
+- **Mass flow average absolute**: Compute the absolute mass-flow-weighted
+  average of an expression. For multiple Fluent sessions, the functional API
+  combines the averages using each session's absolute mass flow.
 
 .. code-block:: python
 
@@ -288,12 +291,14 @@ Object-Oriented:
 
 **Example: Geometric centroid of the velocity inlet 2**
 
+The result is a tuple of coordinates.
+
 .. code-block:: python
 
   >>> cent = reduction.centroid(
-  >>>   locations=[solver_session.settings.setup.boundary_conditions.velocity_inlet["inlet2"]]
-  >>> )
-  >>> cent.array
+  ...     locations=[solver_session.settings.setup.boundary_conditions.velocity_inlet["inlet2"]]
+  ... )
+  >>> cent
   (np.float64(-0.02857511761260053), np.float64(-7.925555381767642e-20), np.float64(-0.04419517904333026))
 
 **Example: Geometric centroid of the velocity inlets over multiple solvers**
@@ -301,9 +306,9 @@ Object-Oriented:
 .. code-block:: python
 
   >>> cent = reduction.centroid(
-  >>>   locations=VelocityInlets(settings_source=solver1) + VelocityInlets(settings_source=solver2)
-  >>> )
-  >>> cent.array
+  ...     locations=VelocityInlets(settings_source=solver1) + VelocityInlets(settings_source=solver2)
+  ... )
+  >>> cent
   (np.float64(-0.35755705583644837), np.float64(-0.1570620132480841), np.float64(-0.023607876218682954))
 
 
