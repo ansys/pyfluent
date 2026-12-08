@@ -145,7 +145,6 @@ build-all-docs:
 	@python doc/settings_rstgen.py
 	@sudo rm -rf /home/ansys/Downloads/ansys_fluent_core_examples/*
 	@xvfb-run make -C doc html
-	@python doc/modify_html.py
 
 write-and-run-fluent-tests:
 	@pip install -r requirements/requirements_build.txt
