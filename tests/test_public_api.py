@@ -351,8 +351,7 @@ def test_backward_compatibility_sys_modules_aliases():
 
     These aliases let old ``import ansys.fluent.core.<legacy>`` paths keep
     working after modules were relocated. Removing or repointing one breaks
-    backward compatibility. Identity is checked (not ``__name__``) because some
-    aliases point to a re-exported callable rather than a module.
+    backward compatibility. Identity is checked to prevent duplicate modules.
     """
     import importlib
     import sys
@@ -361,11 +360,21 @@ def test_backward_compatibility_sys_modules_aliases():
     from ansys.fluent.core import offline
     from ansys.fluent.core.connectivity import fluent_connection
     from ansys.fluent.core.diagnostics import exceptions, journaling, logger
-    from ansys.fluent.core.diagnostics.search import search
+    from ansys.fluent.core.execution import docker, scheduler
+    from ansys.fluent.core.execution.docker import docker_compose, utils
+    from ansys.fluent.core.execution.scheduler import machine_list
     from ansys.fluent.core.execution.session import file as session_file
     from ansys.fluent.core.offline import parametric_study
 
     expected_aliases = {
+        "ansys.fluent.core.docker": docker,
+        "ansys.fluent.core.docker.docker_compose": docker_compose,
+        "ansys.fluent.core.docker.utils": utils,
+        "ansys.fluent.core.scheduler": scheduler,
+        "ansys.fluent.core.scheduler.load_machines": importlib.import_module(
+            "ansys.fluent.core.execution.scheduler.load_machines"
+        ),
+        "ansys.fluent.core.scheduler.machine_list": machine_list,
         "ansys.fluent.core.file_session": session_file,
         "ansys.fluent.core.fluent_connection": fluent_connection,
         "ansys.fluent.core.parametric": parametric_study,
@@ -374,7 +383,9 @@ def test_backward_compatibility_sys_modules_aliases():
         "ansys.fluent.core.logger": logger,
         "ansys.fluent.core.journaling": journaling,
         "ansys.fluent.core.exceptions": exceptions,
-        "ansys.fluent.core.search": search,
+        "ansys.fluent.core.search": importlib.import_module(
+            "ansys.fluent.core.diagnostics.search"
+        ),
     }
 
     for alias, target in expected_aliases.items():
