@@ -40,7 +40,6 @@ from ansys.fluent.core.solver.flobject import (
     ListObject,
     NamedObject,
     _NamedObjectCommandBase,
-    _set_method_values,
     get_cls,
     to_constant_name,
     to_python_name,
@@ -164,6 +163,7 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
     else:
         data["child_object_type"] = None
     data["allowed_values"] = getattr(cls, "_allowed_values", [])
+    data["set_methods"] = getattr(cls, "_set_methods", {})
     data["has_migration_adapter"] = getattr(cls, "_has_migration_adapter", False)
     return data
 
@@ -404,15 +404,12 @@ def _write_optional_attrs(s, s_stub, data):
         s.write(f"    _allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _allowed_values: list[str]\n")
     if "_StaticStringAllowedValuesMixin" in data["bases"]:
+        s.write(f"    _set_methods = {data['set_methods']!r}\n")
+        s_stub.write("    _set_methods: dict[str, str]\n")
         s_stub.write("    def get(self) -> str: ...\n")
-        set_methods = [
-            name
-            for name, values in _set_method_values(data["allowed_values"]).items()
-            if len(values) == 1
-        ]
         s_stub.write("    class _Set:\n")
-        if set_methods:
-            for method in set_methods:
+        if data["set_methods"]:
+            for method in data["set_methods"]:
                 s_stub.write(f"        def {method}(self) -> None: ...\n")
         else:
             s_stub.write("        ...\n")

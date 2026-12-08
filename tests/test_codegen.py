@@ -899,7 +899,7 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
             "model": {
                 "type": "string",
                 "has_allowed_values": True,
-                "allowed_values": ["laminar", "k-omega", "a-b", "a_b", "__class__"],
+                "allowed_values": ["laminar", "k-omega", "a-b", "__class__"],
             },
             "list-model": {
                 "type": "string-list",
@@ -937,6 +937,7 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     assert {node.name for node in setter.body if isinstance(node, ast.FunctionDef)} == {
         "laminar",
         "k_omega",
+        "a_b",
         "__class___",
     }
     for name in ("list_model", "dynamic_model", "integer_model"):

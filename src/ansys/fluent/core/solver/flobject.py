@@ -657,14 +657,23 @@ def _to_set_method_name(fluent_name: str) -> str:
     return name
 
 
-def _set_method_values(values: list[str]) -> dict[str, list[str]]:
-    """Group generated values by setter name to detect ambiguous names."""
+def _set_method_values(values: list[str]) -> dict[str, str]:
+    """Map generated setter names to allowed values.
+
+    Raises
+    ------
+    ValueError
+        If distinct values map to the same setter name.
+    """
     methods = {}
     for value in values:
         name = _to_set_method_name(value)
-        matches = methods.setdefault(name, [])
-        if value not in matches:
-            matches.append(value)
+        existing = methods.setdefault(name, value)
+        if existing != value:
+            raise ValueError(
+                f"Allowed values {existing!r} and {value!r} both map to the "
+                f"setter name '{name}'."
+            )
     return methods
 
 
@@ -3058,6 +3067,7 @@ class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
     """Provide accessors for generated single-string values."""
 
     _allowed_values: list[str]
+    _set_methods: dict[str, str]
 
     def get(self) -> str:
         """Return the generated constant when available, otherwise the raw state."""
@@ -3069,10 +3079,7 @@ class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
 
     @property
     def set(self) -> "_AllowedValueSetter":
-        """Return setters for currently allowed, unambiguous generated values.
-
-        Accessing an ambiguous setter name raises ``AttributeError``.
-        """
+        """Return setters for currently allowed generated values."""
         return _AllowedValueSetter(self)
 
 
@@ -3118,26 +3125,17 @@ class _AllowedValueSetter:
         allowed_values = self._allowed_values()
         names.update(
             name
-            for name, values in _set_method_values(
-                self._setting._allowed_values
-            ).items()
-            if len(values) == 1 and values[0] in allowed_values
+            for name, value in self._setting._set_methods.items()
+            if value in allowed_values
         )
         return names
 
     def __getattr__(self, name: str) -> Callable[[], None]:
-        values = _set_method_values(self._setting._allowed_values).get(name, [])
-        if len(values) > 1:
-            raise AttributeError(
-                f"'{self._setting.python_path}.set.{name}' is ambiguous: "
-                f"it maps to {values!r}. Use "
-                f"'{self._setting.python_path}.set_state(value)' instead."
-            )
-        if not values or values[0] not in self._allowed_values():
+        value = self._setting._set_methods.get(name)
+        if value is None or value not in self._allowed_values():
             raise AttributeError(
                 f"'{self._setting.python_path}.set' has no method '{name}'"
             )
-        value = values[0]
 
         def set_value() -> None:
             allowed_values = self._allowed_values()
@@ -3204,7 +3202,15 @@ def _augment_generated_bases(
     elif obj_type == "named-object":
         bases = bases + (_NonCreatableNamedObjectMixin,)
     elif info.get("has_allowed_values"):
-        if obj_type in ("string", "string/symbol") and info.get("allowed_values"):
+        allowed_values = info.get("allowed_values")
+        if obj_type in ("string", "string/symbol") and allowed_values:
+            if not isinstance(allowed_values, list) or not all(
+                isinstance(value, str) for value in allowed_values
+            ):
+                raise TypeError(
+                    "Static allowed values must be a list[str], got "
+                    f"{type(allowed_values).__name__}: {allowed_values!r}."
+                )
             bases += (_StaticStringAllowedValuesMixin,)
         else:
             bases += (AllowedValuesMixin,)
@@ -3484,6 +3490,8 @@ def _set_generated_allowed_values(cls, info: dict):
             _FlStringConstant(allowed_value),
         )
     cls._allowed_values = allowed_values
+    if issubclass(cls, _StaticStringAllowedValuesMixin):
+        cls._set_methods = _set_method_values(allowed_values)
 
 
 def _set_generated_migration_adapter(cls, info: dict):

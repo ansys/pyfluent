@@ -1152,16 +1152,34 @@ def test_get_and_set_only_for_static_single_string_enums(
     assert hasattr(cls, "get") is expected
 
 
-def test_set_detects_colliding_generated_names():
+@pytest.mark.parametrize(
+    "allowed_values",
+    [["a-b", "a_b"], ["_setting", "_setting_"], ["Laminar", "laminar"]],
+)
+def test_colliding_set_method_names_raise_at_build_time(allowed_values):
+    with pytest.raises(ValueError, match="both map to the setter name"):
+        flobject.get_cls(
+            "node",
+            {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": allowed_values,
+            },
+            version="271",
+        )
+
+
+def test_set_uses_precomputed_set_methods():
     cls, _ = flobject.get_cls(
         "node",
         {
             "type": "string",
             "has_allowed_values": True,
-            "allowed_values": ["a-b", "a_b", "_setting", "_setting_", "other"],
+            "allowed_values": ["a-b", "_setting", "other"],
         },
         version="271",
     )
+    assert cls._set_methods == {"a_b": "a-b", "_setting_": "_setting", "other": "other"}
 
     state = []
 
@@ -1181,17 +1199,11 @@ def test_set_detects_colliding_generated_names():
     setting = cls("node")
     setting.set_flproxy(ValueProxy())
     assert setting.get() == "a-b"
-    assert type(setting.get()) is str
-    assert "other" in dir(setting.set)
-    assert "a_b" not in dir(setting.set)
-    with pytest.raises(AttributeError, match=r"a_b.*a-b.*a_b.*set_state") as exc:
-        setting.set.a_b
-    assert setting.python_path in str(exc.value)
-    assert not hasattr(setting.set, "a_b")
-    assert getattr(setting.set, "a_b", None) is None
-    with pytest.raises(AttributeError, match="_setting.*_setting_.*set_state"):
+    assert {"a_b", "other"} <= set(dir(setting.set))
+    assert "_setting_" not in dir(setting.set)
+    with pytest.raises(AttributeError, match="has no method '_setting_'"):
         setting.set._setting_
-    setting.set_state("a-b")
+    setting.set.a_b()
     assert state == ["a-b"]
 
 
@@ -1228,6 +1240,29 @@ def test_set_method_name_edge_cases(value, name):
     assert name in dir(setting.set)
     getattr(setting.set, name)()
     assert state == [value]
+
+
+@pytest.mark.parametrize("allowed_values", ["laminar", ("laminar",), ["laminar", 1]])
+def test_static_allowed_values_must_be_list_of_str(allowed_values):
+    with pytest.raises(TypeError, match=r"list\[str\]"):
+        flobject.get_cls(
+            "node",
+            {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": allowed_values,
+            },
+            version="271",
+        )
+
+
+@pytest.mark.parametrize("info", [{"allowed_values": []}, {}])
+def test_empty_static_allowed_values_use_plain_mixin(info):
+    cls, _ = flobject.get_cls(
+        "node", {"type": "string", "has_allowed_values": True, **info}, version="271"
+    )
+    assert issubclass(cls, flobject.AllowedValuesMixin)
+    assert not issubclass(cls, flobject._StaticStringAllowedValuesMixin)
 
 
 def test_string_list_uses_get_state():
