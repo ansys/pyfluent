@@ -27,6 +27,7 @@ from typing import Any, ClassVar, Protocol, TypeGuard, runtime_checkable
 
 from ansys.fluent.core.execution import _get_active_session
 from ansys.fluent.core.solver.flobject import (
+    DictStateType,
     InactiveObjectError,
     NamedObject,
     SettingsBase,
@@ -39,7 +40,10 @@ from ansys.fluent.core.utils.fluent_version import FluentVersion
 class Solver(Protocol):
     """Solver session class for type hinting."""
 
-    settings: SettingsBase[Any]
+    @property
+    def settings(self) -> SettingsBase[DictStateType]:
+        """Root settings object."""
+        ...
 
 
 class _BuiltinSettingsObj(Protocol):
