@@ -36,11 +36,12 @@ Examples
 >>> pim_solver_session = pim_solver_launcher()
 """
 
+from collections.abc import Mapping
 import logging
 import os
 import tempfile
 import time
-from typing import TYPE_CHECKING, Any, TypedDict
+from typing import TYPE_CHECKING, Any, TypedDict, cast
 
 from typing_extensions import Unpack
 
@@ -249,7 +250,7 @@ def launch_remote_fluent(
     cleanup_on_exit: bool = True,
     mode: FluentMode = FluentMode.SOLVER,
     dimensionality: Dimension | int = Dimension.THREE,
-    launcher_args: dict[str, Any] | None = None,
+    launcher_args: Mapping[str, object] | None = None,
     file_transfer_service: Any | None = None,
 ) -> "Meshing | PureMeshing | Solver | SolverIcing | SolverAero":
     """Launch Fluent remotely using `PyPIM <https://pypim.docs.pyansys.com>`.
@@ -274,7 +275,7 @@ def launch_remote_fluent(
         Geometric dimensionality of the Fluent simulation. Default is Dimension.THREE.
     file_transfer_service : optional
         Service for uploading/downloading files to/from the server.
-    launcher_args : Any
+    launcher_args : Mapping[str, object], optional
         Launcher arguments.
 
     Returns
@@ -355,10 +356,11 @@ def create_fluent_connection(
     channel,
     cleanup_on_exit: bool,
     instance,
-    launcher_args: dict[str, Any] | None,
+    launcher_args: Mapping[str, object] | None,
 ):
     """Create a Fluent connection."""
 
+    slurm_job_id = launcher_args.get("slurm_job_id") if launcher_args else None
     return FluentConnection(
         ip=ip,
         port=port,
@@ -366,7 +368,7 @@ def create_fluent_connection(
         channel=channel,
         cleanup_on_exit=cleanup_on_exit,
         remote_instance=instance,
-        slurm_job_id=launcher_args.get("slurm_job_id") if launcher_args else None,
+        slurm_job_id=cast("str | None", slurm_job_id),
     )
 
 

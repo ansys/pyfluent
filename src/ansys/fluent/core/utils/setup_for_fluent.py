@@ -23,8 +23,13 @@
 
 """Provides a module to get global PyConsole objects."""
 
+from typing import TYPE_CHECKING, cast
+
 from ansys.fluent.core.execution.launcher.launcher import launch_fluent
 from ansys.fluent.core.solver.session.solver import Solver
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 
 __all__ = ("setup_for_fluent",)
 
@@ -37,9 +42,10 @@ def setup_for_fluent(*args, **kwargs):
         globals["meshing"] = session
         globals["PartManagement"] = session.PartManagement
         globals["PMFileManagement"] = session.PMFileManagement
+        fluent_connection = cast("FluentConnection", session._fluent_connection)
         globals["solver"] = Solver(
-            fluent_connection=session._fluent_connection,
-            scheme_eval=session._fluent_connection.scheme_eval,
+            fluent_connection=fluent_connection,
+            scheme_eval=fluent_connection.scheme_eval,
         )
     else:
         globals["solver"] = session

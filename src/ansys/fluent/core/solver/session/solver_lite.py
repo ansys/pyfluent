@@ -32,9 +32,14 @@ Inheritance
         └── SolverLite      ← this class
 """
 
-from typing import Any
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, cast
 
+from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.solver.session.solver import Solver
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 
 
 class SolverLite(Solver):
@@ -52,18 +57,18 @@ class SolverLite(Solver):
 
     def __init__(
         self,
-        fluent_connection=None,
-        scheme_eval=None,
+        fluent_connection: "FluentConnection",
+        scheme_eval: SchemeInterpreter,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
-    ):
+        launcher_args: Mapping[str, object] | None = None,
+    ) -> None:
         """SolverLite session.
 
         Parameters
         ----------
             fluent_connection : FluentConnection
                 Encapsulates a :class:`~ansys.fluent.core.connectivity.fluent_connection.FluentConnection`.
-            scheme_eval: SchemeEval
+            scheme_eval: SchemeInterpreter
                 Instance of :class:`~ansys.fluent.core.services.scheme_interpreter.SchemeInterpreter` to execute Fluent's scheme code on.
             start_transcript : bool, optional
                 Whether to start the Fluent transcript in the client.
@@ -79,9 +84,11 @@ class SolverLite(Solver):
 
     # One can inherit methods from 'Solver' and re-define it here to make it unavailable in solver-Lite
 
-    def switch_to_full_solver(self):
+    def switch_to_full_solver(self) -> Solver:
         """A switch to move to the full-solver session from solver-lite."""
+        # Public methods are blocked on inactive sessions, so the connection is set here.
         solver_session = Solver(
-            fluent_connection=self._fluent_connection, scheme_eval=self.scheme
+            fluent_connection=cast("FluentConnection", self._fluent_connection),
+            scheme_eval=self.scheme,
         )
         return solver_session

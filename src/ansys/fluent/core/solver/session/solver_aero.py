@@ -32,6 +32,7 @@ Inheritance
         └── SolverAero      ← this class
 """
 
+from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, Literal, overload
 
 from typing_extensions import Unpack
@@ -154,8 +155,8 @@ class SolverAero(Solver):
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
-    ):
+        launcher_args: Mapping[str, object] | None = None,
+    ) -> None:
         """SolverAero session.
 
         Parameters
@@ -183,24 +184,24 @@ class SolverAero(Solver):
         # TODO: Update Aero DM
         scheme_eval.eval("(aero-load-addon)")
 
-    def new_project(self, project_name: str):
+    def new_project(self, project_name: str) -> None:
         """Define a new project."""
         # TODO: Update Aero DM
         self.scheme.eval(f"""(prjapp-new-project-cb #f "{project_name}")""")
 
-    def open_project(self, project_name: str):
+    def open_project(self, project_name: str) -> None:
         """Open a saved project."""
         # TODO: Update Aero DM
         self.scheme.eval(f"""(prjapp-project-open-project-cb #f "{project_name}")""")
 
-    def new_simulation(self, case_file_name: str):
+    def new_simulation(self, case_file_name: str) -> None:
         """Add a new simulation by loading a case-file."""
         # TODO: Update Aero DM
         self.scheme.eval(
             f"""(gui-aero-project-add-workflow-cb #f "{case_file_name}" #f #f)"""
         )
 
-    def open_simulation(self, simulation_file_name: str):
+    def open_simulation(self, simulation_file_name: str) -> None:
         """Open a saved simulation."""
         # TODO: Update Aero DM
         self.scheme.eval(
@@ -214,6 +215,6 @@ class SolverAero(Solver):
         return PySimpleMenuGeneric(service=self._se_service, rules="flserver")
 
     @property
-    def aero(self):
+    def aero(self) -> PySimpleMenuGeneric:
         """Instance of aero (Case.App) -> root datamodel object."""
         return self._flserver.Case.App
