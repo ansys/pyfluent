@@ -549,7 +549,7 @@ def test_child_alias_with_parent_path(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor.set_state\(0.6\)"
         ),
     ):
@@ -576,7 +576,7 @@ def test_nested_alias_till_26r1(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction.set_state\(False\)"
         ),
     ):
@@ -586,7 +586,7 @@ def test_nested_alias_till_26r1(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction.set_state\(True\)"
         ),
     ):
@@ -594,7 +594,7 @@ def test_nested_alias_till_26r1(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.viscous.k_omega.k_omega_low_re_correction.set_state\(False\)"
         ),
     ):
@@ -615,7 +615,7 @@ def test_nested_alias(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled.set_state\(False\)"
         ),
     ):
@@ -625,7 +625,7 @@ def test_nested_alias(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled.set_state\(True\)"
         ),
     ):
@@ -635,7 +635,7 @@ def test_nested_alias(mixing_elbow_settings_session):
     with pytest.warns(
         DeprecatedSettingWarning,
         match=(
-            "A newer syntax is available to perform the last operation:\n"
+            "This setting has been renamed or moved. Use the current path:\n"
             r"solver.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled.set_state\(False\)"
         ),
     ):

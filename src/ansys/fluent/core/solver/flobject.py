@@ -61,7 +61,6 @@ import logging
 import os
 import os.path
 import pickle
-import re
 import string
 import sys
 import types
@@ -1385,9 +1384,16 @@ class _Alias:
                     journal_str = journal_str.strip()
                     if setting_state:
                         journal_str = _journal_set_state_syntax(journal_str)
+                        message = (
+                            "This setting has been renamed or moved. "
+                            "Use the current path:"
+                        )
+                    else:
+                        message = (
+                            "A newer syntax is available to perform the last operation:"
+                        )
                     warnings.warn(
-                        "A newer syntax is available to perform the last operation:\n"
-                        f"{journal_str}",
+                        f"{message}\n{journal_str}",
                         DeprecatedSettingWarning,
                     )
                 if not _Alias.once:

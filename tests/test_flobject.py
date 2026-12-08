@@ -94,7 +94,9 @@ def test_alias_setting_warning_uses_set_state(monkeypatch, journal, expected):
         with flobject._Alias()._while_setting_state():
             pass
 
-    assert str(recorded[0].message).split("\n", 1)[1] == expected
+    assert str(recorded[0].message) == (
+        "This setting has been renamed or moved. Use the current path:\n" + expected
+    )
 
 
 @pytest.mark.parametrize(
@@ -116,7 +118,9 @@ def test_alias_non_setting_warning_is_unchanged(monkeypatch, operation, journal)
         with getattr(flobject._Alias(), operation)():
             pass
 
-    assert str(recorded[0].message).split("\n", 1)[1] == journal
+    assert str(recorded[0].message) == (
+        "A newer syntax is available to perform the last operation:\n" + journal
+    )
 
 
 class Setting:
