@@ -32,8 +32,8 @@ Inheritance
         └── SolverIcing     ← this class
 """
 
+from collections.abc import Mapping
 import importlib
-from typing import Any
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
@@ -63,7 +63,7 @@ class SolverIcing(Solver):
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ) -> None:
         """SolverIcing session.
 

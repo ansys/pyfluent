@@ -32,6 +32,7 @@ Inheritance
         └── SolverAero      ← this class
 """
 
+from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, Literal, overload
 
 from typing_extensions import Unpack
@@ -154,7 +155,7 @@ class SolverAero(Solver):
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ) -> None:
         """SolverAero session.
 

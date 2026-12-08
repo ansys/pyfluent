@@ -32,11 +32,14 @@ Inheritance
         └── Meshing          ← this class
 """
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from ansys.fluent.core.execution.session.session import BaseSession
 from ansys.fluent.core.meshing.session.base_meshing import BaseMeshing
 from ansys.fluent.core.solver.session.solver import Solver
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 
 
 class Meshing(BaseMeshing):
@@ -64,11 +67,13 @@ class Meshing(BaseMeshing):
         :class:`~ansys.fluent.core.solver.session.solver.Solver`
             Solver session connected to the same Fluent process.
         """
-        for cb in self._fluent_connection.finalizer_cbs:
+        # Public methods are blocked on inactive sessions, so the connection is set here.
+        fluent_connection = cast("FluentConnection", self._fluent_connection)
+        for cb in fluent_connection.finalizer_cbs:
             cb()
         self.tui.switch_to_solution_mode("yes")
         solver_session = Solver(
-            fluent_connection=self._fluent_connection,
+            fluent_connection=fluent_connection,
             scheme_eval=self.scheme,
             file_transfer_service=self._file_transfer_service,
         )

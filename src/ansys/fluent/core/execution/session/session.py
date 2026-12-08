@@ -27,7 +27,7 @@
 exposed by :mod:`ansys.fluent.core.execution.session`.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from enum import Enum
 from functools import cached_property
 import json
@@ -202,7 +202,7 @@ class BaseSession:
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
         event_type: Enum | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ):
@@ -254,10 +254,10 @@ class BaseSession:
         file_transfer_service: FileTransferStrategy | None = None,
         event_type=None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ):
         """Build a BaseSession object from fluent_connection object."""
-        self._fluent_connection = fluent_connection
+        self._fluent_connection: FluentConnection | None = fluent_connection
         # Stores the backup of the fluent connection for later reference.
         self._fluent_connection_backup = self._fluent_connection
         self._file_transfer_service = file_transfer_service
@@ -384,7 +384,7 @@ class BaseSession:
         server_info_file_name: str,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
         **connection_kwargs,
     ):
         """Create a Session instance from server-info file.
@@ -448,7 +448,7 @@ class BaseSession:
         compose_config = args.get("compose_config", None)
 
         container = self._fluent_connection._container
-        if compose_config and compose_config.is_compose:
+        if compose_config and getattr(compose_config, "is_compose", False):
             container.stop()
 
     def wait_process_finished(self, wait: float | int | bool = 100):
