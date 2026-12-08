@@ -599,6 +599,7 @@ from ansys.fluent.core.solver.flobject import (
     _ChildNamedObjectAccessorMixin,
     _NonCreatableNamedObjectMixin,
     _NamedObjectCommandBase,
+    _StaticStringAllowedValuesMixin,
     _merge_named_object_child_classes,
     _merge_named_object_command_names,
     _InputFile,
