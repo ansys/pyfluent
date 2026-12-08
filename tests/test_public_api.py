@@ -351,8 +351,7 @@ def test_backward_compatibility_sys_modules_aliases():
 
     These aliases let old ``import ansys.fluent.core.<legacy>`` paths keep
     working after modules were relocated. Removing or repointing one breaks
-    backward compatibility. Identity is checked (not ``__name__``) because some
-    aliases point to a re-exported callable rather than a module.
+    backward compatibility. Identity is checked to prevent duplicate modules.
     """
     import importlib
     import sys
@@ -361,11 +360,21 @@ def test_backward_compatibility_sys_modules_aliases():
     from ansys.fluent.core import offline
     from ansys.fluent.core.connectivity import fluent_connection
     from ansys.fluent.core.diagnostics import exceptions, journaling, logger
-    from ansys.fluent.core.diagnostics.search import search
+    from ansys.fluent.core.execution import docker, scheduler
+    from ansys.fluent.core.execution.docker import docker_compose, utils
+    from ansys.fluent.core.execution.scheduler import machine_list
     from ansys.fluent.core.execution.session import file as session_file
     from ansys.fluent.core.offline import parametric_study
 
     expected_aliases = {
+        "ansys.fluent.core.docker": docker,
+        "ansys.fluent.core.docker.docker_compose": docker_compose,
+        "ansys.fluent.core.docker.utils": utils,
+        "ansys.fluent.core.scheduler": scheduler,
+        "ansys.fluent.core.scheduler.load_machines": importlib.import_module(
+            "ansys.fluent.core.execution.scheduler.load_machines"
+        ),
+        "ansys.fluent.core.scheduler.machine_list": machine_list,
         "ansys.fluent.core.file_session": session_file,
         "ansys.fluent.core.fluent_connection": fluent_connection,
         "ansys.fluent.core.parametric": parametric_study,
@@ -374,7 +383,9 @@ def test_backward_compatibility_sys_modules_aliases():
         "ansys.fluent.core.logger": logger,
         "ansys.fluent.core.journaling": journaling,
         "ansys.fluent.core.exceptions": exceptions,
-        "ansys.fluent.core.search": search,
+        "ansys.fluent.core.search": importlib.import_module(
+            "ansys.fluent.core.diagnostics.search"
+        ),
     }
 
     for alias, target in expected_aliases.items():
@@ -387,6 +398,53 @@ def test_backward_compatibility_sys_modules_aliases():
         )
         # The alias must also resolve through the normal import machinery.
         assert importlib.import_module(alias) is target
+
+
+def test_legacy_scheduler_and_docker_imports():
+    """Keep package attributes and the reported legacy imports working."""
+    import ansys.fluent.core
+    from ansys.fluent.core.docker.utils import get_grpc_launcher_args_for_gh_runs
+    from ansys.fluent.core.execution import docker, scheduler
+    from ansys.fluent.core.execution.docker.utils import (
+        get_grpc_launcher_args_for_gh_runs as current_docker_utils,
+    )
+    from ansys.fluent.core.execution.scheduler.load_machines import (
+        _construct_machine_list_slurm as current_construct,
+    )
+    from ansys.fluent.core.execution.scheduler.load_machines import (
+        _parse_host_info as current_parse_host_info,
+    )
+    from ansys.fluent.core.execution.scheduler.load_machines import (
+        _parse_machine_data as current_parse_machine_data,
+    )
+    from ansys.fluent.core.execution.scheduler.load_machines import (
+        load_machines as current_load_machines,
+    )
+    from ansys.fluent.core.execution.scheduler.machine_list import (
+        Machine as CurrentMachine,
+    )
+    from ansys.fluent.core.execution.scheduler.machine_list import (
+        MachineList as CurrentMachineList,
+    )
+    from ansys.fluent.core.scheduler import build_parallel_options
+    from ansys.fluent.core.scheduler.load_machines import (
+        _construct_machine_list_slurm,
+        _parse_host_info,
+        _parse_machine_data,
+        load_machines,
+    )
+    from ansys.fluent.core.scheduler.machine_list import Machine, MachineList
+
+    assert ansys.fluent.core.docker is docker
+    assert ansys.fluent.core.scheduler is scheduler
+    assert get_grpc_launcher_args_for_gh_runs is current_docker_utils
+    assert build_parallel_options is scheduler.build_parallel_options
+    assert Machine is CurrentMachine
+    assert MachineList is CurrentMachineList
+    assert _construct_machine_list_slurm is current_construct
+    assert _parse_host_info is current_parse_host_info
+    assert _parse_machine_data is current_parse_machine_data
+    assert load_machines is current_load_machines
 
 
 # Fully-qualified "module:qualname" of the public session classes. Baseline
