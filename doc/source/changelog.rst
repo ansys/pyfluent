@@ -9,6 +9,22 @@ This document contains the release notes for the project.
 
 .. towncrier release notes start
 
+`0.45.1 <https://github.com/ansys/pyfluent/releases/tag/v0.45.1>`_ - December 08, 2026
+======================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Fixed
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Repair release documentation changelog
+          - `#5684 <https://github.com/ansys/pyfluent/pull/5684>`_
+
+
 `0.45.0 <https://github.com/ansys/pyfluent/releases/tag/v0.45.0>`_ - November 26, 2026
 ======================================================================================
 
