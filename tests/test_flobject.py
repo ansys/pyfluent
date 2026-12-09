@@ -34,6 +34,7 @@ from test_utils import MockTracingInterceptor, count_key_recursive
 
 from ansys.fluent.core import ExposureLevel
 from ansys.fluent.core.diagnostics.exceptions import (
+    DeprecatedSettingWarning,
     PyFluentDeprecationWarning,
     PyFluentUserWarning,
 )
@@ -48,6 +49,103 @@ from ansys.fluent.core.solver.flobject import (
 )
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 import ansys.units
+
+
+@pytest.mark.parametrize(
+    "journal, expected",
+    [
+        (
+            "solver.settings.velocity = 0.4",
+            "solver.settings.velocity.set_state(0.4)",
+        ),
+        (
+            "solver.settings.inlet['a = b'].value = {'name': 'c = d'}",
+            "solver.settings.inlet['a = b'].value.set_state({'name': 'c = d'})",
+        ),
+        (
+            'A.B["name"].C = 0.6',
+            "A.B['name'].C.set_state(0.6)",
+        ),
+        (
+            "solver.settings.materials.fluid['new'] = {}",
+            "solver.settings.materials.fluid['new'] = {}",
+        ),
+        (
+            "solver.settings.value = 1, 2",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value = (1, 2)",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value = (((1, 2)))",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value = ((1), (2))",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        ("solver.settings.value = ()", "solver.settings.value.set_state(())"),
+        ("solver.settings.value = 1,", "solver.settings.value.set_state((1,))"),
+        (
+            "solver.settings.value = (0.4, 'm/s')",
+            "solver.settings.value.set_state((0.4, 'm/s'))",
+        ),
+        (
+            "solver.settings.value = 1 # note",
+            "solver.settings.value.set_state(1)",
+        ),
+        (
+            "solver.settings.value = (1, 2) # note",
+            "solver.settings.value.set_state((1, 2))",
+        ),
+        (
+            "solver.settings.value.set_state(0.4)",
+            "solver.settings.value.set_state(0.4)",
+        ),
+        ("solver.settings.value = ", "solver.settings.value ="),
+    ],
+)
+def test_alias_setting_warning_uses_set_state(monkeypatch, journal, expected):
+    monkeypatch.setattr(
+        flobject._Alias,
+        "scheme_eval",
+        lambda expression: journal if "close-output-port" in expression else None,
+    )
+    monkeypatch.setattr(flobject._Alias, "once", True)
+
+    with pytest.warns(DeprecatedSettingWarning) as recorded:
+        with flobject._Alias()._while_setting_state():
+            pass
+
+    assert str(recorded[0].message) == (
+        "This setting has been renamed or moved. Use the current path:\n" + expected
+    )
+
+
+@pytest.mark.parametrize(
+    "operation, journal",
+    [
+        ("_while_executing_command", "solver.settings.copy(from_ = 'a', to = 'b')"),
+        ("_while_creating", "solver.settings.materials.fluid['new'] = {}"),
+    ],
+)
+def test_alias_non_setting_warning_is_unchanged(monkeypatch, operation, journal):
+    monkeypatch.setattr(
+        flobject._Alias,
+        "scheme_eval",
+        lambda expression: journal if "close-output-port" in expression else None,
+    )
+    monkeypatch.setattr(flobject._Alias, "once", True)
+
+    with pytest.warns(DeprecatedSettingWarning) as recorded:
+        with getattr(flobject._Alias(), operation)():
+            pass
+
+    assert str(recorded[0].message) == (
+        "A newer syntax is available to perform the last operation:\n" + journal
+    )
 
 
 class Setting:

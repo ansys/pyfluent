@@ -41,6 +41,7 @@ Example
 
 from __future__ import annotations
 
+import ast
 import collections
 import collections.abc  # needed so `collections.abc.X` resolves for the type checker
 from collections.abc import (
@@ -1321,12 +1322,26 @@ def _show_warning(message, category, *args, **kwargs):
 warnings.showwarning = _show_warning
 
 
+def _journal_set_state_syntax(journal: str) -> str:
+    """Rewrite ``obj.attr = value`` as ``obj.attr.set_state(value)``."""
+    try:
+        statements = ast.parse(journal).body
+    except SyntaxError:
+        return journal
+
+    match statements:
+        case [ast.Assign(targets=[ast.Attribute() as target], value=value)]:
+            method = ast.Attribute(target, "set_state", ast.Load())
+            return ast.unparse(ast.Call(method, [value], []))
+    return journal
+
+
 class _Alias:
     scheme_eval = None
     once = False
 
     @contextmanager
-    def _print_newer_api(self):
+    def _print_newer_api(self, setting_state=False):
         scheme_eval = _Alias.scheme_eval
         if scheme_eval:
             scheme_eval("(define pyfluent-journal-str-port (open-output-string))")
@@ -1344,9 +1359,19 @@ class _Alias:
                 )
 
                 if isinstance(journal_str, str):
+                    journal_str = journal_str.strip()
+                    if setting_state:
+                        journal_str = _journal_set_state_syntax(journal_str)
+                        message = (
+                            "This setting has been renamed or moved. "
+                            "Use the current path:"
+                        )
+                    else:
+                        message = (
+                            "A newer syntax is available to perform the last operation:"
+                        )
                     warnings.warn(
-                        "A newer syntax is available to perform the last operation:\n"
-                        f"{journal_str.strip()}",
+                        f"{message}\n{journal_str}",
                         DeprecatedSettingWarning,
                     )
                 if not _Alias.once:
@@ -1359,7 +1384,7 @@ class _Alias:
                     _Alias.once = True
 
     def _while_setting_state(self):
-        return self._print_newer_api()
+        return self._print_newer_api(setting_state=True)
 
     def _while_renaming(self):
         return self._print_newer_api()
