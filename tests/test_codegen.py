@@ -850,6 +850,30 @@ def test_codegen_with_settings_static_info(monkeypatch):
     shutil.rmtree(str(codegen_outdir))
 
 
+def test_populate_settings_tree_avoids_list_object_subclass_scan(monkeypatch):
+    static_info = {
+        "type": "group",
+        "children": {
+            "items": {"type": "list-object", "object_type": {"type": "string"}},
+            "model": {"type": "string"},
+        },
+    }
+    root, _ = flobject.get_cls("", static_info, version="271")
+
+    def reject_subclass_scan(cls, subclass):
+        raise AssertionError("codegen must not scan ListObject subclasses")
+
+    monkeypatch.setattr(
+        flobject.ListObject, "__subclasshook__", classmethod(reject_subclass_scan)
+    )
+    flobject.ListObject._abc_caches_clear()
+
+    api_tree = {}
+    settingsgen._populate_data(root, api_tree, "271")
+
+    assert api_tree == {"items:<index>": "Parameter", "model": "Parameter"}
+
+
 def test_settings_command_stub_generates_command_objects(monkeypatch, tmp_path):
     monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
     settings_static_info = {
