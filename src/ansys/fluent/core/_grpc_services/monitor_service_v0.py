@@ -30,9 +30,7 @@ from ansys.fluent.core._grpc_services._streaming import StreamingService
 from ansys.fluent.core.services._protocols import ServiceProtocol
 
 
-class MonitorService(
-    StreamingService, ServiceProtocol
-):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class MonitorService(StreamingService, ServiceProtocol):  # type: ignore
     """Class wrapping the monitor gRPC service of Fluent (v0 proto API)."""
 
     def __init__(

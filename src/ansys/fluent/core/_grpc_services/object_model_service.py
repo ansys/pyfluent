@@ -180,7 +180,7 @@ class UnsubscribeEventError(RuntimeError):
         super().__init__(f"Failed to unsubscribe event: {request}!")
 
 
-class ObjectModelService(  # pyright: ignore[reportUnsafeMultipleInheritance]
+class ObjectModelService(  # type: ignore
     CommandArgumentsCleanupMixin, StreamingService, ServiceProtocol
 ):
     """Class wrapping the object model gRPC service of Fluent (v1 proto API)."""
