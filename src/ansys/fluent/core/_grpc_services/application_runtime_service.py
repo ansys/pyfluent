@@ -32,7 +32,7 @@ from ansys.fluent.core.services._protocols import ServiceProtocol
 class ApplicationRuntimeService(ServiceProtocol):
     """ApplicationRuntime gRPC service wrapper (v1 proto API)."""
 
-    def __init__(  # pyright: ignore[reportMissingSuperCall]
+    def __init__(  # type: ignore
         self,
         intercept_channel,
         metadata: list[tuple[str, str]],

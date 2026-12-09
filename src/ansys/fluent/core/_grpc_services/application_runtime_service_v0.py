@@ -33,7 +33,7 @@ from ansys.fluent.core.services.streaming_services.events_streaming import Solve
 class ApplicationRuntimeService(ServiceProtocol):
     """AppUtilities gRPC service wrapper (v0 proto API)."""
 
-    def __init__(  # pyright: ignore[reportMissingSuperCall]
+    def __init__(  # type: ignore
         self,
         intercept_channel,
         metadata: list[tuple[str, str]],
