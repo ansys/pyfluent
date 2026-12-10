@@ -3632,6 +3632,20 @@ def get_cls(
 ) -> tuple[type, str]:
     """Create a class for the object identified by "path"."""
     try:
+        if (
+            version == "261"
+            and name == "calculation-method"
+            and isinstance(info.get("allowed_values"), dict)
+            and _build_fluent_path(name, parent)
+            == "setup.models.system-coupling.htc.calculation-method"
+        ):
+            warnings.warn(
+                "Fluent 26.1 returned a dictionary for the allowed values of "
+                "setup.models.system-coupling.htc.calculation-method; using its values.",
+                PyFluentUserWarning,
+                stacklevel=2,
+            )
+            info = {**info, "allowed_values": list(info["allowed_values"].values())}
         cls, parent_attr_name, taboo, user_creatable = _create_generated_class(
             name,
             info,

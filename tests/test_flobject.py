@@ -1346,6 +1346,51 @@ def test_static_allowed_values_must_be_list_of_str(allowed_values):
         )
 
 
+def test_v261_htc_calculation_method_dict_allowed_values():
+    info = {
+        "type": "string",
+        "has_allowed_values": True,
+        "allowed_values": {"label": "tref"},
+    }
+
+    def parent_chain(names):
+        parent = None
+        for name in names:
+            parent = type(
+                name,
+                (),
+                {
+                    "fluent_name": name,
+                    "_parent_class": parent,
+                    "exposure_level": ExposureLevel.STABLE,
+                },
+            )
+        return parent
+
+    parent = parent_chain(["setup", "models", "system-coupling", "htc"])
+    with pytest.warns(PyFluentUserWarning, match="using its values"):
+        cls, _ = flobject.get_cls("calculation-method", info, parent, version="261")
+    assert cls._static_allowed_values == ["tref"]
+    assert str(cls.TREF) == "tref"
+    assert cls._set_methods == {"tref": "tref"}
+    assert info["allowed_values"] == {"label": "tref"}
+    generated, stub = io.StringIO(), io.StringIO()
+    settingsgen._write_optional_attrs(
+        generated, stub, settingsgen._populate_data(cls, {}, "261")
+    )
+    assert "_static_allowed_values = ['tref']" in generated.getvalue()
+    assert "TREF = _FlStringConstant('tref')" in generated.getvalue()
+
+    other_parent = parent_chain(["setup", "models", "other", "htc"])
+    for version, test_parent, name in (
+        ("271", parent, "calculation-method"),
+        ("261", other_parent, "calculation-method"),
+        ("261", parent, "other"),
+    ):
+        with pytest.raises(TypeError, match=r"list\[str\]"):
+            flobject.get_cls(name, info, test_parent, version=version)
+
+
 @pytest.mark.parametrize("info", [{"allowed_values": []}, {}])
 def test_empty_static_allowed_values_use_plain_mixin(info):
     cls, _ = flobject.get_cls(
