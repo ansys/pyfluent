@@ -660,7 +660,15 @@ def _to_set_method_name(fluent_name: str) -> str:
 # These settings have distinct allowed values that normalize to the same
 # setter name. Refer to their allowed-values lists to see the conflicts.
 _EXCLUDED_ALLOWED_VALUE_SETTINGS = frozenset(
-    ["pattern", "bitrate_scale", "player", "criteria"]
+    [
+        "pattern",
+        "bitrate_scale",
+        "player",
+        "criteria",
+        "profile_point_marker",
+        "symbol",
+        "marker_symbol",
+    ]
 )
 
 
