@@ -36,6 +36,7 @@ from ansys.fluent.core import launch_fluent
 from ansys.fluent.core.codegen import StaticInfoType, walk_api
 from ansys.fluent.core.solver import _docstrings
 from ansys.fluent.core.solver.flobject import (
+    _EXCLUDED_ALLOWED_VALUE_SETTINGS,
     _NAMED_OBJECT_COMMANDS,
     ListObject,
     NamedObject,
@@ -163,6 +164,9 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
     else:
         data["child_object_type"] = None
     data["allowed_values"] = getattr(cls, "_static_allowed_values", [])
+    data["generate_allowed_value_constants"] = (
+        to_python_name(cls.fluent_name) not in _EXCLUDED_ALLOWED_VALUE_SETTINGS
+    )
     data["set_methods"] = getattr(cls, "_set_methods", {})
     data["has_migration_adapter"] = getattr(cls, "_has_migration_adapter", False)
     return data
@@ -393,13 +397,14 @@ def _write_optional_attrs(s, s_stub, data):
     if return_type:
         s.write(f"    return_type = {return_type!r}\n")
         s_stub.write("    return_type: str\n")
-    for allowed_value in data["allowed_values"]:
-        s.write(
-            f"    {to_constant_name(allowed_value)} = _FlStringConstant({allowed_value!r})\n"
-        )
-        s_stub.write(
-            f"    {to_constant_name(allowed_value)}: Final[str] = {allowed_value!r}\n"
-        )
+    if data["generate_allowed_value_constants"]:
+        for allowed_value in data["allowed_values"]:
+            s.write(
+                f"    {to_constant_name(allowed_value)} = _FlStringConstant({allowed_value!r})\n"
+            )
+            s_stub.write(
+                f"    {to_constant_name(allowed_value)}: Final[str] = {allowed_value!r}\n"
+            )
     if data["allowed_values"]:
         s.write(f"    _static_allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _static_allowed_values: list[str]\n")

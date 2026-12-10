@@ -657,25 +657,30 @@ def _to_set_method_name(fluent_name: str) -> str:
     return name
 
 
-def _set_method_values(values: list[str]) -> dict[str, str]:
+# These settings have distinct allowed values that normalize to the same
+# setter name. Refer to their allowed-values lists to see the conflicts.
+_EXCLUDED_ALLOWED_VALUE_SETTINGS = frozenset(
+    ["pattern", "bitrate_scale", "player", "criteria"]
+)
+
+
+def _set_method_values(values: list[str], setting_name: str = "") -> dict[str, str]:
     """Map generated setter names to allowed values.
 
-    Omit ambiguous setters only for explicitly excluded line patterns.
+    Omit ambiguous setters only for explicitly excluded settings.
 
     Raises
     ------
     ValueError
-        If distinct values other than the exempted line patterns map to the
-        same setter name.
+        If distinct values map to the same setter name for a non-exempt setting.
     """
-    excluded_line_patterns = ["----", "....", "-.-.", "-...", "-..-..", "-- -- "]
     methods = {}
     ambiguous_names = set()
     for value in values:
         name = _to_set_method_name(value)
         existing = methods.setdefault(name, value)
         if existing != value:
-            if existing in excluded_line_patterns and value in excluded_line_patterns:
+            if setting_name in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
                 ambiguous_names.add(name)
                 continue
             raise ValueError(
@@ -3511,15 +3516,17 @@ def _set_generated_allowed_values(cls, info: dict):
     allowed_values = info.get("allowed_values", [])
     if not allowed_values:
         return
-    for allowed_value in allowed_values:
-        setattr(
-            cls,
-            to_constant_name(allowed_value),
-            _FlStringConstant(allowed_value),
-        )
+    setting_name = to_python_name(cls.fluent_name)
+    if setting_name not in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
+        for allowed_value in allowed_values:
+            setattr(
+                cls,
+                to_constant_name(allowed_value),
+                _FlStringConstant(allowed_value),
+            )
     cls._static_allowed_values = allowed_values
     if issubclass(cls, _StaticStringAllowedValuesMixin):
-        cls._set_methods = _set_method_values(allowed_values)
+        cls._set_methods = _set_method_values(allowed_values, setting_name=setting_name)
 
 
 def _set_generated_migration_adapter(cls, info: dict):

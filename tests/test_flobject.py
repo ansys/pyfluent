@@ -33,6 +33,7 @@ import pytest
 from test_utils import MockTracingInterceptor, count_key_recursive
 
 from ansys.fluent.core import ExposureLevel
+from ansys.fluent.core.codegen import settingsgen
 from ansys.fluent.core.diagnostics.exceptions import (
     PyFluentDeprecationWarning,
     PyFluentUserWarning,
@@ -1169,41 +1170,69 @@ def test_colliding_set_method_names_raise_at_build_time(allowed_values):
         )
 
 
-def test_line_pattern_setter_exclusions(mocker):
-    allowed_values = ["----", "....", "-.-.", "solid"]
-    cls, _ = flobject.get_cls(
-        "pattern",
-        {
+def test_setting_setter_exclusions(mocker):
+    proxy = mocker.Mock()
+    for setting_name, allowed_values, ambiguous_name, expected_methods in (
+        ("pattern", ["----", "....", "-.-.", "solid"], "____", {"solid": "solid"}),
+        ("bitrate-scale", ["k", "K", "other"], "k", {"other": "other"}),
+    ):
+        info = {
             "type": "string",
             "has_allowed_values": True,
             "allowed_values": allowed_values,
-        },
+        }
+        cls, _ = flobject.get_cls(setting_name, info, version="271")
+        assert cls._static_allowed_values == allowed_values
+        assert cls._set_methods == expected_methods
+        assert all(
+            flobject.to_constant_name(value) not in cls.__dict__
+            for value in allowed_values
+        )
+        data = settingsgen._populate_data(cls, {}, "271")
+        generated, stub = io.StringIO(), io.StringIO()
+        settingsgen._write_optional_attrs(generated, stub, data)
+        assert "_FlStringConstant" not in generated.getvalue()
+        assert "Final[str]" not in stub.getvalue()
+        assert repr(allowed_values) in generated.getvalue()
+
+        proxy.get_attrs.side_effect = (
+            lambda path, attrs, recursive=False, values=allowed_values: {
+                attr: values if attr == "allowed-values" else True for attr in attrs
+            }
+        )
+        setting = cls(setting_name)
+        setting.set_flproxy(proxy)
+        proxy.get_var.return_value = allowed_values[0]
+        assert setting.get() == allowed_values[0]
+        assert ambiguous_name not in dir(setting.set)
+        with pytest.raises(AttributeError, match="has no method"):
+            getattr(setting.set, ambiguous_name)
+        for value in allowed_values:
+            setting.set_state(value)
+            proxy.set_var.assert_called_with(setting_name, value)
+        with pytest.raises(ValueError, match="both map to the setter name"):
+            flobject.get_cls("other_setting", info, version="271")
+
+    normal, _ = flobject.get_cls(
+        "other_setting",
+        {"type": "string", "has_allowed_values": True, "allowed_values": ["solid"]},
         version="271",
     )
-    assert cls._static_allowed_values == allowed_values
-    assert cls._set_methods == {"solid": "solid"}
+    assert str(normal.SOLID) == "solid"
+    generated, stub = io.StringIO(), io.StringIO()
+    settingsgen._write_optional_attrs(
+        generated, stub, settingsgen._populate_data(normal, {}, "271")
+    )
+    assert "SOLID = _FlStringConstant('solid')" in generated.getvalue()
+    assert "SOLID: Final[str] = 'solid'" in stub.getvalue()
 
-    proxy = mocker.Mock()
-    proxy.get_attrs.side_effect = lambda path, attrs, recursive=False: {
-        attr: allowed_values if attr == "allowed-values" else True for attr in attrs
-    }
-    setting = cls("pattern")
-    setting.set_flproxy(proxy)
-    assert "____" not in dir(setting.set)
-    with pytest.raises(AttributeError, match="has no method"):
-        getattr(setting.set, "____")
-    for value in allowed_values:
-        setting.set_state(value)
-        proxy.set_var.assert_called_with("pattern", value)
-
-    assert flobject._set_method_values(["----", "..", "----"]) == {
+    assert flobject._set_method_values(["----", "..", "----"], "pattern") == {
         "____": "----",
         "__": "..",
     }
-    assert flobject._set_method_values(["-.-.", "....", "----", "-.-."]) == {}
-    for values in (["----", "....", "____"], ["----", "--.."], ["--", ".."]):
-        with pytest.raises(ValueError, match="both map to the setter name"):
-            flobject._set_method_values(values)
+    assert (
+        flobject._set_method_values(["-.-.", "....", "----", "-.-."], "pattern") == {}
+    )
 
 
 def test_set_uses_precomputed_set_methods():
