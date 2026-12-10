@@ -146,7 +146,9 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
         else:
             if issubclass(v, NamedObject):
                 api_key = f"{k}:<name>"
-            elif issubclass(v, ListObject):
+            # Generated classes inherit ListObject directly or indirectly. Avoid
+            # the ABC subclass scan over other generated ListObject classes.
+            elif ListObject in v.__mro__:
                 api_key = f"{k}:<index>"
             else:
                 api_key = k

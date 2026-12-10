@@ -49,6 +49,7 @@ from collections.abc import (
     ItemsView,
     Iterator,
     KeysView,
+    Sequence,
     ValuesView,
 )
 from contextlib import contextmanager, nullcontext, suppress
@@ -73,19 +74,16 @@ from typing import (
     NewType,
     NoReturn,
     TextIO,
+    TypeAliasType,
     TypeVar,
     Union,
     _eval_type,
     get_args,
     get_origin,
+    overload,
 )
 import warnings
 import weakref
-
-if TYPE_CHECKING:
-    from ansys.fluent.core.connectivity.file_transfer_service import (
-        FileTransferStrategy,
-    )
 
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
@@ -95,6 +93,11 @@ from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
 from ansys.fluent.core.services.batch_ops import BatchOps
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.connectivity.file_transfer_service import (
+        FileTransferStrategy,
+    )
 from ansys.fluent.core.utils.get_completer_info import (
     get_completer_info as _get_completer_info,
 )
@@ -566,7 +569,14 @@ from ansys.fluent.core._tools.settings.state_types import (  # noqa: E402, F401
 
 
 def check_type(val: Any, tp: Any) -> bool:
-    """Check type of object."""
+    """Check type of object.
+
+    Handles PEP 695 TypeAliasType and validates values against recursive type definitions.
+    """
+    # Handle TypeAliasType (PEP 695 `type` statements)
+    if isinstance(tp, TypeAliasType):
+        return check_type(val, tp.__value__)
+
     if hasattr(tp, "__supertype__"):
         return check_type(val, tp.__supertype__)
     if isinstance(tp, str):
@@ -729,7 +739,7 @@ def _get_class_from_paths(
     return cls, full_path
 
 
-def _is_deprecated(obj) -> bool | None:
+def _is_deprecated(obj) -> bool:
     """Whether the object is deprecated in a specific Fluent version."""
     if FluentVersion(obj._version) >= FluentVersion.v252:
         # "_deprecated_version" is part of generated data since 25R2
@@ -743,12 +753,11 @@ def _is_deprecated(obj) -> bool | None:
         deprecated_version = (
             deprecated_version.get("deprecated-version") if deprecated_version else None
         )
-    return deprecated_version and FluentVersion(obj._version) >= FluentVersion(
+    return bool(deprecated_version) and FluentVersion(obj._version) >= FluentVersion(
         deprecated_version
     )
 
 
-@no_runtime_type_check
 class Base:
     """Provides the base class for settings and command objects.
 
@@ -930,7 +939,7 @@ class Base:
     def get_attr(
         self,
         attr: str,
-        attr_type_or_types: type | tuple[type] | None = None,
+        attr_type_or_types: type | tuple[type, ...] | None = None,
     ) -> StateType:
         """Get the requested attribute for the object.
 
@@ -1402,7 +1411,12 @@ class _Alias:
         return self._print_newer_api()
 
 
-def _create_child(cls, name, parent: weakref.CallableProxyType, alias_path=None):
+def _create_child(
+    cls,
+    name,
+    parent: Base | weakref.ProxyType | weakref.CallableProxyType,
+    alias_path=None,
+):
     if alias_path or isinstance(parent, _Alias):
         bases = (cls,)
         # True child of parent alias is already derived from _Alias.
@@ -1418,7 +1432,6 @@ def _create_child(cls, name, parent: weakref.CallableProxyType, alias_path=None)
     return cls(name, parent)
 
 
-@no_runtime_type_check
 class SettingsBase(Base, Generic[StateT]):
     """Base class for settings objects.
 
@@ -1725,7 +1738,6 @@ _type_name_map = {
 }
 
 
-@no_runtime_type_check
 class Group(SettingsBase[DictStateType]):
     """A ``Group`` container object.
 
@@ -1907,7 +1919,6 @@ class Group(SettingsBase[DictStateType]):
                 raise
 
 
-@no_runtime_type_check
 class WildcardPath(Group):
     """Class wrapping a wildcard path to perform get_var and set_var on flproxy."""
 
@@ -1961,7 +1972,9 @@ class WildcardPath(Group):
         except KeyError as ex:
             raise AttributeError(
                 allowed_name_error_message(
-                    context=self._state_cls._python_name,
+                    # class attr, so fall back like the python_name property does
+                    context=getattr(self._state_cls, "_python_name", None)
+                    or self._state_cls.__name__,
                     trial_name=name,
                     allowed_values=self.get_active_child_names(),
                 )
@@ -2010,7 +2023,7 @@ class NamedObjectWildcardPath(WildcardPath):
         self[name].set_state(value)
 
 
-ChildTypeT = TypeVar("ChildTypeT")
+ChildTypeT = TypeVar("ChildTypeT", bound="SettingsBase")
 
 
 class _NamedObjectCommandMixin:
@@ -2037,7 +2050,6 @@ class _NamedObjectCommandMixin:
             return self.list_properties_1(object_name=object_name)
 
 
-@no_runtime_type_check
 class NamedObject(
     SettingsBase[DictStateType], _NamedObjectCommandMixin, Generic[ChildTypeT]
 ):
@@ -2385,8 +2397,7 @@ def _convert_to_target_units(path, state, quantity, target_units):
         raise UnhandledQuantity(path, state) from ex
 
 
-@no_runtime_type_check
-class ListObject(SettingsBase[ListStateType], Generic[ChildTypeT]):
+class ListObject(SettingsBase[ListStateType], Sequence[ChildTypeT]):
     """A ``ListObject`` container is a container object, similar to a Python list
     object. Generally, many such objects can be created.
 
@@ -2485,10 +2496,17 @@ class ListObject(SettingsBase[ListStateType], Generic[ChildTypeT]):
         """
         return self.flproxy.get_list_size(self.path)
 
-    def __getitem__(self, index: int) -> ChildTypeT:
+    @overload
+    def __getitem__(self, index: int) -> ChildTypeT: ...
+
+    @overload
+    def __getitem__(self, index: slice) -> list[ChildTypeT]: ...
+
+    def __getitem__(self, index: int | slice) -> ChildTypeT | list[ChildTypeT]:
         size = self.get_size()
-        if index >= size:
-            raise IndexError(index)
+        if isinstance(index, int):
+            if index >= size:
+                raise IndexError(index)
         if len(self._objects) != size:
             self._update_objects()
         return self._objects[index]
@@ -2606,7 +2624,6 @@ def _get_new_keywords(obj, *args, **kwds):
     return newkwds
 
 
-@no_runtime_type_check
 class Action(Base):
     """Intermediate Base class for Command and Query class."""
 
@@ -2661,7 +2678,8 @@ class Action(Base):
         if hasattr(attr, "set_state"):
             _warn_state_assignment(name)
         try:
-            return attr.set_state(value)
+            # set_state() ever returns something that isn't `None`, typechecker would report a Violation on a perfectly valid assignment
+            attr.set_state(value)
         except Exception as ex:
             if hasattr(attr, "allowed_values"):
                 allowed = attr.allowed_values()
@@ -2707,7 +2725,11 @@ class BaseCommand(Action):
                 ret = _fix_parameter_list_return(ret)
             return ret
 
-    def execute_command(self, *args: StateType, **kwds: StateType) -> StateType:
+    # ``create`` and ``make-a-copy`` on a named object return the new child
+    # settings object rather than a state value.
+    def execute_command(
+        self, *args: StateType, **kwds: StateType
+    ) -> StateType | SettingsBase:
         """Execute command."""
         self._check_active(for_mutation=True)
         kwds = _get_new_keywords(self, *args, **kwds)
@@ -2786,7 +2808,7 @@ _fix_parameter_list_return.scheme_eval = None
 class Command(BaseCommand):
     """Command object."""
 
-    def __call__(self, **kwds: Any) -> StateType | None:
+    def __call__(self, **kwds: Any) -> StateType | SettingsBase | None:
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2817,7 +2839,7 @@ class Command(BaseCommand):
 class CommandWithPositionalArgs(BaseCommand):
     """Command Object supporting positional arguments."""
 
-    def __call__(self, *args: Any, **kwds: Any) -> StateType | None:
+    def __call__(self, *args: Any, **kwds: Any) -> StateType | SettingsBase | None:
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -3565,12 +3587,15 @@ def _gethash(obj_info):
     return dhash.hexdigest()
 
 
+# ``FileTransferStrategy`` is imported only under TYPE_CHECKING,
+# so a runtime checker cannot resolve this hint.
+@no_runtime_type_check
 def get_root(
     flproxy: Any,
     version: str = "",
     interrupt: Any | None = None,
     is_interruptible_command: Callable[[str], bool] | None = None,
-    file_transfer_service: "FileTransferStrategy | None" = None,
+    file_transfer_service: FileTransferStrategy | None = None,
     scheme_eval: Callable[[str], StateType] | None = None,
 ) -> Group:
     """Get the root settings object.
