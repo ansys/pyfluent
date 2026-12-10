@@ -656,6 +656,61 @@ def to_constant_name(fluent_name: str) -> str:
     return name
 
 
+def _to_set_method_name(fluent_name: str) -> str:
+    """Convert an allowed value to a Python method name for the set proxy."""
+    name = to_python_name(fluent_name).lower()
+    if not name or not name.isidentifier():
+        name = to_constant_name(fluent_name).lower()
+    if keyword.iskeyword(name):
+        name += "_"
+    while name == "_setting" or hasattr(_AllowedValueSetter, name):
+        name += "_"
+    return name
+
+
+# These settings have distinct allowed values that normalize to the same
+# setter name. Refer to their allowed-values lists to see the conflicts.
+_EXCLUDED_ALLOWED_VALUE_SETTINGS = frozenset(
+    [
+        "pattern",
+        "bitrate_scale",
+        "player",
+        "criteria",
+        "profile_point_marker",
+        "symbol",
+        "marker_symbol",
+    ]
+)
+
+
+def _set_method_values(values: list[str], setting_name: str = "") -> dict[str, str]:
+    """Map generated setter names to allowed values.
+
+    Omit ambiguous setters only for explicitly excluded settings.
+
+    Raises
+    ------
+    ValueError
+        If distinct values map to the same setter name for a non-exempt setting.
+    """
+    methods = {}
+    ambiguous_names = set()
+    for value in values:
+        name = _to_set_method_name(value)
+        existing = methods.setdefault(name, value)
+        if existing != value:
+            if setting_name in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
+                ambiguous_names.add(name)
+                continue
+            raise ValueError(
+                f"Allowed values {existing!r} and {value!r} both map to the "
+                f"setter name '{name}'."
+            )
+    for name in ambiguous_names:
+        del methods[name]
+    return methods
+
+
 _to_field_name_str = naming_strategy().to_string
 
 
@@ -921,7 +976,7 @@ class Base:
                     raise InactiveObjectError(self.python_path)
             return result
         except InactiveObjectError as ex:
-            static_values = getattr(type(self), "_allowed_values", None)
+            static_values = getattr(type(self), "_static_allowed_values", None)
             if (
                 recursive
                 or attrs != [_InlineConstants.allowed_values]
@@ -3062,8 +3117,15 @@ class _NonCreatableNamedObjectMixin(collections.abc.MutableMapping[str, ChildTyp
 class AllowedValuesMixin:
     """Provides allowed values."""
 
-    def allowed_values(self) -> list[StateType] | str:
+    def allowed_values(self) -> list[StateType] | None:
         """Get the allowed values of the object.
+
+        Returns
+        -------
+        list[StateType] | None
+            The currently allowed values, or ``None`` if no constraint
+            currently applies or Fluent returns a value that is not a list.
+            An empty list is returned if Fluent cannot be queried.
 
         Raises
         ------
@@ -3071,11 +3133,33 @@ class AllowedValuesMixin:
             If any attribute is queried when the object is not active.
         """
         try:
-            return self.get_attr(_InlineConstants.allowed_values, (list, str))
+            return self.get_attr(_InlineConstants.allowed_values, list)
         except (InactiveObjectError, PyFluentUserWarning):
             raise
         except Exception:
             return []
+
+
+class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
+    """Provide accessors for generated single-string values."""
+
+    # Values known when the class was generated; the server may allow fewer at runtime.
+    _static_allowed_values: list[str]
+    # Setter method name -> static allowed value, computed when the class is built.
+    _set_methods: dict[str, str]
+
+    def get(self) -> str:
+        """Return the generated constant when available, otherwise the raw state."""
+        state = self.get_state()
+        value_object = getattr(self, to_constant_name(state), None)
+        if isinstance(value_object, _MaybeActiveString) and value_object == state:
+            return value_object
+        return state
+
+    @property
+    def set(self) -> "_AllowedValueSetter":
+        """Return setters for currently allowed generated values."""
+        return _AllowedValueSetter(self)
 
 
 class _MaybeActiveString(str):
@@ -3097,12 +3181,60 @@ class _FlStringConstant:
 
     def __get__(self, instance, owner):
         def is_active():
-            return self._value in instance.allowed_values()
+            # Same rule as the setter: only a live list can allow the value.
+            dynamic_values = instance.allowed_values()
+            return isinstance(dynamic_values, list) and self._value in dynamic_values
 
         return _MaybeActiveString(self._value, is_active=is_active)
 
     def __set__(self, instance, value):
         raise AttributeError("Cannot set a constant value.")
+
+
+class _AllowedValueSetter:
+    """Expose currently allowed setting values as no-argument methods."""
+
+    def __init__(self, setting: _StaticStringAllowedValuesMixin):
+        self._setting = setting
+
+    def _dynamic_allowed_values(self) -> list[str]:
+        # ``allowed_values()`` returns a list, or ``None`` when no constraint
+        # currently applies; anything other than a list means nothing is allowed now.
+        dynamic_values = self._setting.allowed_values()
+        return dynamic_values if isinstance(dynamic_values, list) else []
+
+    def __dir__(self) -> set[str]:
+        names = set(super().__dir__())
+        dynamic_values = self._dynamic_allowed_values()
+        # The live list from the server may be a subset of the static list, so
+        # expose only static setters whose value is currently allowed.
+        names.update(
+            name
+            for name, static_value in self._setting._set_methods.items()
+            if static_value in dynamic_values
+        )
+        return names
+
+    def __getattr__(self, name: str) -> Callable[[], None]:
+        static_value = self._setting._set_methods.get(name)
+        # Same intersection as ``__dir__``: a static setter exists only while the
+        # server currently allows its value.
+        if static_value is None or static_value not in self._dynamic_allowed_values():
+            raise AttributeError(
+                f"'{self._setting.python_path}.set' has no method '{name}'"
+            )
+
+        def set_value() -> None:
+            # Re-check when called: the server state may have changed since lookup.
+            dynamic_values = self._dynamic_allowed_values()
+            if static_value not in dynamic_values:
+                raise allowed_values_error(
+                    self._setting.python_path, static_value, dynamic_values
+                )
+            self._setting.set_state(static_value)
+
+        set_value.__name__ = name
+        return set_value
 
 
 _bases_by_class = {}
@@ -3158,7 +3290,18 @@ def _augment_generated_bases(
     elif obj_type == "named-object":
         bases = bases + (_NonCreatableNamedObjectMixin,)
     elif info.get("has_allowed_values"):
-        bases += (AllowedValuesMixin,)
+        allowed_values = info.get("allowed_values")
+        if obj_type in ("string", "string/symbol") and allowed_values:
+            if not isinstance(allowed_values, list) or not all(
+                isinstance(value, str) for value in allowed_values
+            ):
+                raise TypeError(
+                    "Static allowed values must be a list[str], got "
+                    f"{type(allowed_values).__name__}: {allowed_values!r}."
+                )
+            bases += (_StaticStringAllowedValuesMixin,)
+        else:
+            bases += (AllowedValuesMixin,)
     elif info.get("file_purpose") == "input":
         bases += (_InputFile,)
     elif info.get("file_purpose") == "output":
@@ -3428,13 +3571,17 @@ def _set_generated_allowed_values(cls, info: dict):
     allowed_values = info.get("allowed_values", [])
     if not allowed_values:
         return
-    for allowed_value in allowed_values:
-        setattr(
-            cls,
-            to_constant_name(allowed_value),
-            _FlStringConstant(allowed_value),
-        )
-    cls._allowed_values = allowed_values
+    setting_name = to_python_name(cls.fluent_name)
+    if setting_name not in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
+        for allowed_value in allowed_values:
+            setattr(
+                cls,
+                to_constant_name(allowed_value),
+                _FlStringConstant(allowed_value),
+            )
+    cls._static_allowed_values = allowed_values
+    if issubclass(cls, _StaticStringAllowedValuesMixin):
+        cls._set_methods = _set_method_values(allowed_values, setting_name=setting_name)
 
 
 def _set_generated_migration_adapter(cls, info: dict):
@@ -3540,6 +3687,20 @@ def get_cls(
 ) -> tuple[type, str]:
     """Create a class for the object identified by "path"."""
     try:
+        if (
+            version == "261"
+            and name == "calculation-method"
+            and isinstance(info.get("allowed_values"), dict)
+            and _build_fluent_path(name, parent)
+            == "setup.models.system-coupling.htc.calculation-method"
+        ):
+            warnings.warn(
+                "Fluent 26.1 returned a dictionary for the allowed values of "
+                "setup.models.system-coupling.htc.calculation-method; using its values.",
+                PyFluentUserWarning,
+                stacklevel=2,
+            )
+            info = {**info, "allowed_values": list(info["allowed_values"].values())}
         cls, parent_attr_name, taboo, user_creatable = _create_generated_class(
             name,
             info,

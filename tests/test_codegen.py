@@ -131,12 +131,12 @@ def test_settings_allowed_values(new_solver_session):
     )
 
     file_type_1 = getattr(module, "file_type_1")
-    assert set(file_type_1._allowed_values) == set(
+    assert set(file_type_1._static_allowed_values) == set(
         ["case", "case-data", "data", "mesh"]
     )
 
     unit = getattr(module, "unit")
-    assert set(unit._allowed_values) == set(["m", "cm", "mm", "in", "ft"])
+    assert set(unit._static_allowed_values) == set(["m", "cm", "mm", "in", "ft"])
 
 
 def test_codegen_with_no_static_info(monkeypatch):
@@ -599,6 +599,7 @@ from ansys.fluent.core.solver.flobject import (
     _ChildNamedObjectAccessorMixin,
     _NonCreatableNamedObjectMixin,
     _NamedObjectCommandBase,
+    _StaticStringAllowedValuesMixin,
     _merge_named_object_child_classes,
     _merge_named_object_command_names,
     _InputFile,
@@ -913,6 +914,106 @@ def test_settings_command_stub_generates_command_objects(monkeypatch, tmp_path):
     assert "    read_case: read_case\n" in stub
     assert "    rename: rename\n" in stub
     assert "    def status(self, name: str):\n" in stub
+
+
+def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
+    monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
+    settings_static_info = {
+        "children": {
+            "model": {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar", "k-omega", "a-b", "__class__"],
+            },
+            "list-model": {
+                "type": "string-list",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar"],
+            },
+            "dynamic-model": {"type": "string", "has_allowed_values": True},
+            "integer-model": {
+                "type": "integer",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar"],
+            },
+        },
+        "commands": {},
+        "queries": {},
+        "type": "group",
+    }
+
+    settingsgen.generate("271", {StaticInfoType.SETTINGS: settings_static_info})
+    stub = (tmp_path / "v271" / "solver" / "settings.pyi").read_text(encoding="utf-8")
+    classes = {
+        node.name: node
+        for node in ast.parse(stub).body
+        if isinstance(node, ast.ClassDef)
+    }
+
+    model = classes["model"]
+    get_method = next(
+        node
+        for node in model.body
+        if isinstance(node, ast.FunctionDef) and node.name == "get"
+    )
+    assert isinstance(get_method.returns, ast.Name) and get_method.returns.id == "str"
+    setter = next(node for node in model.body if isinstance(node, ast.ClassDef))
+    assert {node.name for node in setter.body if isinstance(node, ast.FunctionDef)} == {
+        "laminar",
+        "k_omega",
+        "a_b",
+        "__class___",
+    }
+    for name in ("list_model", "dynamic_model", "integer_model"):
+        assert not any(
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == "set"
+            for node in classes[name].body
+        )
+        assert not any(
+            isinstance(node, ast.FunctionDef) and node.name == "get"
+            for node in classes[name].body
+        )
+
+    directory = tmp_path / "v271" / "solver"
+    spec = importlib.util.spec_from_file_location(
+        "test_generated_enum_settings", directory / "settings.py"
+    )
+    generated = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generated)
+    for name in ("model", "list_model", "dynamic_model", "integer_model"):
+        cls = generated.root._child_classes[name]
+        assert hasattr(cls, "set") is (name == "model")
+        assert hasattr(cls, "get") is (name == "model")
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: (
+                    ["laminar", "__class__", "server-only"]
+                    if attr == "allowed-values"
+                    else True
+                )
+                for attr in attrs
+            }
+
+        def set_var(self, path, value):
+            self.value = value
+
+        def get_var(self, path):
+            return self.value
+
+    setting = generated.root._child_classes["model"]("model")
+    proxy = ValueProxy()
+    setting.set_flproxy(proxy)
+    assert "laminar" in dir(setting.set)
+    assert "server_only" not in dir(setting.set)
+    setting.set.laminar()
+    assert proxy.value == "laminar"
+    assert setting.get().is_active()
+    setting.set.__class___()
+    assert proxy.value == "__class__"
 
 
 def _prepare_settings_rstgen(monkeypatch, root):

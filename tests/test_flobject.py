@@ -33,6 +33,7 @@ import pytest
 from test_utils import MockTracingInterceptor, count_key_recursive
 
 from ansys.fluent.core import ExposureLevel
+from ansys.fluent.core.codegen import settingsgen
 from ansys.fluent.core.diagnostics.exceptions import (
     DeprecatedSettingWarning,
     PyFluentDeprecationWarning,
@@ -1154,6 +1155,7 @@ def test_get_cls_named_object_mixins_and_command_filtering():
 def test_get_cls_aliases_allowed_values_and_deprecation_metadata():
     info = {
         "type": "string",
+        "has_allowed_values": True,
         "deprecated_version": "22.2",
         "has_migration_adapter": True,
         "child_aliases": {"legacy-name": "new-name"},
@@ -1164,7 +1166,7 @@ def test_get_cls_aliases_allowed_values_and_deprecation_metadata():
 
     assert cls._deprecated_version == "22.2"
     assert cls._has_migration_adapter is True
-    assert cls._allowed_values == ["yes", "1st choice", ""]
+    assert cls._static_allowed_values == ["yes", "1st choice", ""]
 
     assert "legacy_name" in cls._child_aliases
     assert cls._child_aliases["legacy_name"] == ("new_name", "legacy-name")
@@ -1179,6 +1181,354 @@ def test_get_cls_aliases_allowed_values_and_deprecation_metadata():
         "node", {"type": "real", "deprecated_version": "22.1"}, version="271"
     )
     assert cls_not_deprecated._deprecated_version == ""
+
+
+def test_allowed_value_object_api():
+    allowed_values = ["laminar", "k-omega"]
+    current_state = ["laminar"]
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: allowed_values if attr == "allowed-values" else True
+                for attr in attrs
+            }
+
+        def get_var(self, path):
+            return current_state[0]
+
+        def set_var(self, path, value):
+            current_state[0] = value
+
+    setting_class, _ = flobject.get_cls(
+        "model",
+        {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": ["laminar", "k-omega"],
+        },
+        version="271",
+    )
+    setting = setting_class("model")
+    setting.set_flproxy(ValueProxy())
+
+    current_value = setting.get()
+    assert current_value == setting.LAMINAR
+    assert current_value.is_active()
+
+    set_laminar = setting.set.laminar
+    allowed_values[:] = ["k-omega"]
+    with pytest.raises(ValueError):
+        set_laminar()
+    assert current_state[0] == "laminar"
+    assert not setting.LAMINAR.is_active()
+    assert "laminar" not in dir(setting.set)
+    assert "k_omega" in dir(setting.set)
+    assert "_setting" in dir(setting.set)
+
+    setting.set.k_omega()
+    assert current_state[0] == "k-omega"
+
+    allowed_values[:] = ["server-only-value"]
+    assert "server_only_value" not in dir(setting.set)
+    with pytest.raises(AttributeError):
+        setting.set.server_only_value
+    current_state[0] = "server-only-value"
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert setting.get() == "server-only-value"
+
+
+@pytest.mark.parametrize(
+    ("obj_type", "has_allowed_values", "values", "expected"),
+    [
+        ("string", True, ["a"], True),
+        ("string/symbol", True, ["a"], True),
+        ("string-list", True, ["a"], False),
+        ("integer", True, ["a"], False),
+        ("string", True, [], False),
+        ("string", False, ["a"], False),
+    ],
+)
+def test_get_and_set_only_for_static_single_string_enums(
+    obj_type, has_allowed_values, values, expected
+):
+    cls, _ = flobject.get_cls(
+        "node",
+        {
+            "type": obj_type,
+            "has_allowed_values": has_allowed_values,
+            "allowed_values": values,
+        },
+        version="271",
+    )
+    assert hasattr(cls, "set") is expected
+    assert hasattr(cls, "get") is expected
+
+
+@pytest.mark.parametrize(
+    "allowed_values",
+    [["a-b", "a_b"], ["_setting", "_setting_"], ["Laminar", "laminar"]],
+)
+def test_colliding_set_method_names_raise_at_build_time(allowed_values):
+    with pytest.raises(ValueError, match="both map to the setter name"):
+        flobject.get_cls(
+            "node",
+            {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": allowed_values,
+            },
+            version="271",
+        )
+
+
+def test_setting_setter_exclusions(mocker):
+    proxy = mocker.Mock()
+    for setting_name, allowed_values, ambiguous_name, expected_methods in (
+        ("pattern", ["----", "....", "-.-.", "solid"], "____", {"solid": "solid"}),
+        ("bitrate-scale", ["k", "K", "other"], "k", {"other": "other"}),
+    ):
+        info = {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": allowed_values,
+        }
+        cls, _ = flobject.get_cls(setting_name, info, version="271")
+        assert cls._static_allowed_values == allowed_values
+        assert cls._set_methods == expected_methods
+        assert all(
+            flobject.to_constant_name(value) not in cls.__dict__
+            for value in allowed_values
+        )
+        data = settingsgen._populate_data(cls, {}, "271")
+        generated, stub = io.StringIO(), io.StringIO()
+        settingsgen._write_optional_attrs(generated, stub, data)
+        assert "_FlStringConstant" not in generated.getvalue()
+        assert "Final[str]" not in stub.getvalue()
+        assert repr(allowed_values) in generated.getvalue()
+
+        proxy.get_attrs.side_effect = (
+            lambda path, attrs, recursive=False, values=allowed_values: {
+                attr: values if attr == "allowed-values" else True for attr in attrs
+            }
+        )
+        setting = cls(setting_name)
+        setting.set_flproxy(proxy)
+        proxy.get_var.return_value = allowed_values[0]
+        assert setting.get() == allowed_values[0]
+        assert ambiguous_name not in dir(setting.set)
+        with pytest.raises(AttributeError, match="has no method"):
+            getattr(setting.set, ambiguous_name)
+        for value in allowed_values:
+            setting.set_state(value)
+            proxy.set_var.assert_called_with(setting_name, value)
+        with pytest.raises(ValueError, match="both map to the setter name"):
+            flobject.get_cls("other_setting", info, version="271")
+
+    normal, _ = flobject.get_cls(
+        "other_setting",
+        {"type": "string", "has_allowed_values": True, "allowed_values": ["solid"]},
+        version="271",
+    )
+    assert str(normal.SOLID) == "solid"
+    generated, stub = io.StringIO(), io.StringIO()
+    settingsgen._write_optional_attrs(
+        generated, stub, settingsgen._populate_data(normal, {}, "271")
+    )
+    assert "SOLID = _FlStringConstant('solid')" in generated.getvalue()
+    assert "SOLID: Final[str] = 'solid'" in stub.getvalue()
+
+    assert flobject._set_method_values(["----", "..", "----"], "pattern") == {
+        "____": "----",
+        "__": "..",
+    }
+    assert (
+        flobject._set_method_values(["-.-.", "....", "----", "-.-."], "pattern") == {}
+    )
+
+
+def test_set_uses_precomputed_set_methods():
+    cls, _ = flobject.get_cls(
+        "node",
+        {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": ["a-b", "_setting", "other"],
+        },
+        version="271",
+    )
+    assert cls._set_methods == {"a_b": "a-b", "_setting_": "_setting", "other": "other"}
+
+    state = []
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: ["a-b", "other"] if attr == "allowed-values" else True
+                for attr in attrs
+            }
+
+        def get_var(self, path):
+            return "a-b"
+
+        def set_var(self, path, value):
+            state.append(value)
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert setting.get() == "a-b"
+    assert {"a_b", "other"} <= set(dir(setting.set))
+    assert "_setting_" not in dir(setting.set)
+    with pytest.raises(AttributeError, match="has no method '_setting_'"):
+        setting.set._setting_
+    setting.set.a_b()
+    assert state == ["a-b"]
+
+
+@pytest.mark.parametrize("dynamic_values", [None, "laminar"])
+def test_non_list_dynamic_allowed_values_allow_nothing(dynamic_values):
+    cls, _ = flobject.get_cls(
+        "node",
+        {"type": "string", "has_allowed_values": True, "allowed_values": ["laminar"]},
+        version="271",
+    )
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: dynamic_values if attr == "allowed-values" else True
+                for attr in attrs
+            }
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert setting.allowed_values() is None
+    assert "laminar" not in dir(setting.set)
+    with pytest.raises(AttributeError, match="has no method 'laminar'"):
+        setting.set.laminar
+    assert not setting.LAMINAR.is_active()
+
+
+@pytest.mark.parametrize(
+    ("value", "name"),
+    [
+        ("Class", "class_"),
+        ("2d", "case_2d"),
+        ("", "empty_string"),
+        ("_setting", "_setting_"),
+        ("_dynamic_allowed_values", "_dynamic_allowed_values_"),
+        ("__class__", "__class___"),
+    ],
+)
+def test_set_method_name_edge_cases(value, name):
+    cls, _ = flobject.get_cls(
+        "node",
+        {"type": "string", "has_allowed_values": True, "allowed_values": [value]},
+        version="271",
+    )
+    state = []
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: [value] if attr == "allowed-values" else True for attr in attrs
+            }
+
+        def set_var(self, path, new_value):
+            state.append(new_value)
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert name in dir(setting.set)
+    getattr(setting.set, name)()
+    assert state == [value]
+
+
+@pytest.mark.parametrize("allowed_values", ["laminar", ("laminar",), ["laminar", 1]])
+def test_static_allowed_values_must_be_list_of_str(allowed_values):
+    with pytest.raises(TypeError, match=r"list\[str\]"):
+        flobject.get_cls(
+            "node",
+            {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": allowed_values,
+            },
+            version="271",
+        )
+
+
+def test_v261_htc_calculation_method_dict_allowed_values():
+    info = {
+        "type": "string",
+        "has_allowed_values": True,
+        "allowed_values": {"label": "tref"},
+    }
+
+    def parent_chain(names):
+        parent = None
+        for name in names:
+            parent = type(
+                name,
+                (),
+                {
+                    "fluent_name": name,
+                    "_parent_class": parent,
+                    "exposure_level": ExposureLevel.STABLE,
+                },
+            )
+        return parent
+
+    parent = parent_chain(["setup", "models", "system-coupling", "htc"])
+    with pytest.warns(PyFluentUserWarning, match="using its values"):
+        cls, _ = flobject.get_cls("calculation-method", info, parent, version="261")
+    assert cls._static_allowed_values == ["tref"]
+    assert str(cls.TREF) == "tref"
+    assert cls._set_methods == {"tref": "tref"}
+    assert info["allowed_values"] == {"label": "tref"}
+    generated, stub = io.StringIO(), io.StringIO()
+    settingsgen._write_optional_attrs(
+        generated, stub, settingsgen._populate_data(cls, {}, "261")
+    )
+    assert "_static_allowed_values = ['tref']" in generated.getvalue()
+    assert "TREF = _FlStringConstant('tref')" in generated.getvalue()
+
+    other_parent = parent_chain(["setup", "models", "other", "htc"])
+    for version, test_parent, name in (
+        ("271", parent, "calculation-method"),
+        ("261", other_parent, "calculation-method"),
+        ("261", parent, "other"),
+    ):
+        with pytest.raises(TypeError, match=r"list\[str\]"):
+            flobject.get_cls(name, info, test_parent, version=version)
+
+
+@pytest.mark.parametrize("info", [{"allowed_values": []}, {}])
+def test_empty_static_allowed_values_use_plain_mixin(info):
+    cls, _ = flobject.get_cls(
+        "node", {"type": "string", "has_allowed_values": True, **info}, version="271"
+    )
+    assert issubclass(cls, flobject.AllowedValuesMixin)
+    assert not issubclass(cls, flobject._StaticStringAllowedValuesMixin)
+
+
+def test_string_list_uses_get_state():
+    cls, _ = flobject.get_cls(
+        "node", {"type": "string-list", "has_allowed_values": True}, version="271"
+    )
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {attr: True for attr in attrs}
+
+        def get_var(self, path):
+            return ["one", "two"]
+
+    setting = cls("node")
+    setting.set_flproxy(ValueProxy())
+    assert not hasattr(setting, "get")
+    assert setting.get_state() == ["one", "two"]
 
 
 def test_get_cls_list_command_name_handling_by_version():
