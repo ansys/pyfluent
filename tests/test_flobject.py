@@ -1169,6 +1169,43 @@ def test_colliding_set_method_names_raise_at_build_time(allowed_values):
         )
 
 
+def test_line_pattern_setter_exclusions(mocker):
+    allowed_values = ["----", "....", "-.-.", "solid"]
+    cls, _ = flobject.get_cls(
+        "pattern",
+        {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": allowed_values,
+        },
+        version="271",
+    )
+    assert cls._static_allowed_values == allowed_values
+    assert cls._set_methods == {"solid": "solid"}
+
+    proxy = mocker.Mock()
+    proxy.get_attrs.side_effect = lambda path, attrs, recursive=False: {
+        attr: allowed_values if attr == "allowed-values" else True for attr in attrs
+    }
+    setting = cls("pattern")
+    setting.set_flproxy(proxy)
+    assert "____" not in dir(setting.set)
+    with pytest.raises(AttributeError, match="has no method"):
+        getattr(setting.set, "____")
+    for value in allowed_values:
+        setting.set_state(value)
+        proxy.set_var.assert_called_with("pattern", value)
+
+    assert flobject._set_method_values(["----", "..", "----"]) == {
+        "____": "----",
+        "__": "..",
+    }
+    assert flobject._set_method_values(["-.-.", "....", "----", "-.-."]) == {}
+    for values in (["----", "....", "____"], ["----", "--.."], ["--", ".."]):
+        with pytest.raises(ValueError, match="both map to the setter name"):
+            flobject._set_method_values(values)
+
+
 def test_set_uses_precomputed_set_methods():
     cls, _ = flobject.get_cls(
         "node",

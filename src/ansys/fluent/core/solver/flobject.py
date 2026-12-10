@@ -660,20 +660,30 @@ def _to_set_method_name(fluent_name: str) -> str:
 def _set_method_values(values: list[str]) -> dict[str, str]:
     """Map generated setter names to allowed values.
 
+    Omit ambiguous setters only for explicitly excluded line patterns.
+
     Raises
     ------
     ValueError
-        If distinct values map to the same setter name.
+        If distinct values other than the exempted line patterns map to the
+        same setter name.
     """
+    excluded_line_patterns = ["----", "....", "-.-.", "-...", "-..-..", "-- -- "]
     methods = {}
+    ambiguous_names = set()
     for value in values:
         name = _to_set_method_name(value)
         existing = methods.setdefault(name, value)
         if existing != value:
+            if existing in excluded_line_patterns and value in excluded_line_patterns:
+                ambiguous_names.add(name)
+                continue
             raise ValueError(
                 f"Allowed values {existing!r} and {value!r} both map to the "
                 f"setter name '{name}'."
             )
+    for name in ambiguous_names:
+        del methods[name]
     return methods
 
 
