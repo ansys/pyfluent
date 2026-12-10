@@ -49,7 +49,7 @@ try:
         __all__ as _settings_all,
     )
 except (ImportError, AttributeError, SyntaxError, ValueError) as ex:
-    _settings_all = []
+    _settings_all: list[str] = []
     logger.debug(ex)
 
 _SESSION_MODULES = {

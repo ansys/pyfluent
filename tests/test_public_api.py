@@ -94,6 +94,7 @@ def test_ansys_fluent_core_public_api():
         "VectorFieldDataRequest",
         "config",
         "connect_to_fluent",
+        "convert_journal",
         "examples",
         "connectivity",
         "diagnostics",

@@ -273,7 +273,7 @@ class BaseSession:
 
         self._application_runtime = self._fluent_connection.application_runtime
 
-        self.journal = Journal(self.application_runtime)
+        self.journal = Journal(self.application_runtime, self.scheme)
 
         self._datamodel_service_tui = fluent_connection._service_factory.text_interface
 
