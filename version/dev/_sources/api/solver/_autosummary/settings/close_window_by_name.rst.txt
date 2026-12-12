@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.close_window_by_name, results.graphics.windows.close_window_by_name
+
+.. _close_window_by_name:
+
+close_window_by_name
+====================
+
+.. _close_window_by_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`close_window_by_name <close_window_by_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.close_window_by_name
+
+.. rubric:: Arguments
+
+==================================   =============================================
+
+Argument                                                                   Summary
+
+==================================   =============================================
+:ref:`window_name <window_name_1>`   Close a reserved graphics window by its name.
+
+==================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.close_window_by_name(window_name="name")
+

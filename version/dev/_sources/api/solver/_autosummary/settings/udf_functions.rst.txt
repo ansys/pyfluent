@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.udf_functions, setup.user_defined.udf_functions, solver_session.settings.setup.user_defined.udf_functions.source_files, setup.user_defined.udf_functions.source_files, solver_session.settings.setup.user_defined.udf_functions.header_files, setup.user_defined.udf_functions.header_files, solver_session.settings.setup.user_defined.udf_functions.use_built_in_compiler, setup.user_defined.udf_functions.use_built_in_compiler, solver_session.settings.setup.user_defined.udf_functions.library_name, setup.user_defined.udf_functions.library_name, solver_session.settings.setup.user_defined.udf_functions.unload_library_name, setup.user_defined.udf_functions.unload_library_name
+
+.. _udf_functions:
+
+udf_functions
+=============
+
+.. _udf_functions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`udf_functions <udf_functions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.udf_functions
+
+.. rubric:: Attributes
+
+====================================================   ================================================
+
+Attribute                                                                                       Summary
+
+====================================================   ================================================
+:ref:`header_files <header_files>`                                                    The header files.
+
+:ref:`library_name <library_name>`                                                   The UDF libraries.
+
+:ref:`source_files <source_files>`                                                    The source files.
+
+:ref:`unload_library_name <unload_library_name>`                     Name of the UDF library to unload.
+
+:ref:`use_built_in_compiler <use_built_in_compiler>`   Enable/disable the use of the built-in compiler.
+
+====================================================   ================================================
+
+.. rubric:: Methods
+
+========================   ============================================================
+
+Method                                                                          Summary
+
+========================   ============================================================
+:ref:`compile <compile>`   Compile user-defined functions using the data in this group.
+
+:ref:`load <load>`                   Load the UDF library using the data in this group.
+
+:ref:`unload <unload>`             Unload the UDF library using the data in this group.
+
+========================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.udf_functions.header_files = ["file-name"]
+   solver_session.settings.setup.user_defined.udf_functions.library_name = "name"
+   solver_session.settings.setup.user_defined.udf_functions.source_files = ["file-name"]
+   solver_session.settings.setup.user_defined.udf_functions.unload_library_name = ["name"]
+   solver_session.settings.setup.user_defined.udf_functions.use_built_in_compiler = True
+
+   solver_session.settings.setup.user_defined.udf_functions.compile(library_name="name", source_files=["file-name"], header_files=["file-name"], use_built_in_compiler=True)
+
+   solver_session.settings.setup.user_defined.udf_functions.load(udf_library_name="name")
+
+   solver_session.settings.setup.user_defined.udf_functions.unload(udf_library_name=["name"])
+

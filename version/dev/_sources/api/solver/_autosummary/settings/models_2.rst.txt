@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.models, solution.controls.contact_solution_controls.models, solver_session.settings.solution.controls.contact_solution_controls.models.model_ramping, solution.controls.contact_solution_controls.models.model_ramping, solver_session.settings.solution.controls.contact_solution_controls.models.ramp_flow, solution.controls.contact_solution_controls.models.ramp_flow, solver_session.settings.solution.controls.contact_solution_controls.models.ramp_turbulence, solution.controls.contact_solution_controls.models.ramp_turbulence, solver_session.settings.solution.controls.contact_solution_controls.models.ramp_scalars, solution.controls.contact_solution_controls.models.ramp_scalars
+
+.. _models_2:
+
+models
+======
+
+.. _models_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`models <models_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.models_2
+
+.. rubric:: Attributes
+
+========================================   =====================================================================================
+
+Attribute                                                                                                                Summary
+
+========================================   =====================================================================================
+:ref:`model_ramping <model_ramping>`                             Enable/disable model ramping for solver stability and accuracy.
+
+:ref:`ramp_flow <ramp_flow>`                                         Enable/disable ramp flow for solver stability and accuracy.
+
+:ref:`ramp_scalars <ramp_scalars>`         Enable/disable ramp all scalar transport equations for solver stability and accuracy.
+
+:ref:`ramp_turbulence <ramp_turbulence>`                       Enable/disable ramp turbulence for solver stability and accuracy.
+
+========================================   =====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.models.model_ramping = True
+   solver_session.settings.solution.controls.contact_solution_controls.models.ramp_flow = True
+   solver_session.settings.solution.controls.contact_solution_controls.models.ramp_scalars = True
+   solver_session.settings.solution.controls.contact_solution_controls.models.ramp_turbulence = True
+

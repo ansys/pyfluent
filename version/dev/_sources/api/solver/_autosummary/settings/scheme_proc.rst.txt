@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc, parameter_workspace.parameters.input_parameters.scheme_proc
+
+.. _scheme_proc:
+
+scheme_proc
+===========
+
+.. _scheme_proc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`input_parameters <input_parameters_1>`.\ :ref:`scheme_proc <scheme_proc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scheme_proc
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc.get_object_names()
+   solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc["name"]
+

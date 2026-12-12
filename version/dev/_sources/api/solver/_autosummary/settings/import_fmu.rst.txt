@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.import_.import_fmu, file.import_.import_fmu
+
+.. _import_fmu:
+
+import_fmu
+==========
+
+.. _import_fmu_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`import_ <import_>`.\ :ref:`import_fmu <import_fmu>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_fmu
+
+.. rubric:: Arguments
+
+================================   ================
+
+Argument                                    Summary
+
+================================   ================
+:ref:`file_name <file_name_1_3>`   Import FMU file.
+
+================================   ================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.import_.import_fmu(file_name="file-name")
+

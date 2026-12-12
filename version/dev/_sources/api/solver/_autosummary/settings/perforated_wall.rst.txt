@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall, setup.boundary_conditions.perforated_wall, solver_session.settings.setup.boundary_conditions.perforated_wall.setup_method, setup.boundary_conditions.perforated_wall.setup_method, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup, setup.boundary_conditions.perforated_wall.model_setup
+
+.. _perforated_wall:
+
+perforated_wall
+===============
+
+.. _perforated_wall_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.perforated_wall
+
+.. rubric:: Attributes
+
+==================================   ==================================================================
+
+Attribute                                                                                       Summary
+
+==================================   ==================================================================
+:ref:`model_setup <model_setup>`     Accesses the detailed configuration for the perforated wall model.
+
+:ref:`setup_method <setup_method>`                      The method to set up the perforated wall model.
+
+==================================   ==================================================================
+
+.. rubric:: Methods
+
+========================================   ===================================================
+
+Method                                                                                 Summary
+
+========================================   ===================================================
+:ref:`read_input_file <read_input_file>`   Reads the perforated wall model from an input file.
+
+========================================   ===================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.setup_method = "None"  # one of: None, Input File, Manual Input
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.read_input_file(file_name="file-name")
+

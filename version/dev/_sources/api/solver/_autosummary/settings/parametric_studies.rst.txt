@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies, parameter_workspace.parametric_studies
+
+.. _parametric_studies:
+
+parametric_studies
+==================
+
+.. _parametric_studies_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parametric_studies
+   :show-inheritance:
+
+.. rubric:: Methods
+
+================================================   ===========================
+
+Method                                                                 Summary
+
+================================================   ===========================
+:ref:`duplicate <duplicate>`                       Duplicate Parametric Study.
+
+:ref:`export_design_table <export_design_table>`    Export Design Point Table.
+
+:ref:`import_design_table <import_design_table>`    Import Design Point Table.
+
+:ref:`initialize <initialize_5>`                       Start Parametric Study.
+
+:ref:`set_as_current <set_as_current_2>`                 Set As Current Study.
+
+================================================   ===========================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies.duplicate(copy_design_points=True)
+
+   solver_session.settings.parameter_workspace.parametric_studies.export_design_table(filepath="name")
+
+   solver_session.settings.parameter_workspace.parametric_studies.import_design_table(filepath="name", delete_existing=True)
+
+   solver_session.settings.parameter_workspace.parametric_studies.initialize(project_filename="name")
+
+   solver_session.settings.parameter_workspace.parametric_studies.set_as_current(study_name="name")
+
+   names = solver_session.settings.parameter_workspace.parametric_studies.get_object_names()
+   solver_session.settings.parameter_workspace.parametric_studies["name"]
+

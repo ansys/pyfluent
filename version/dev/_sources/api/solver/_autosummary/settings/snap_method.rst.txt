@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.point_surface.<name>.snap_method, results.surfaces.point_surface.<name>.snap_method
+
+.. _snap_method:
+
+snap_method
+===========
+
+.. _snap_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`point_surface <point_surface>`\ ``["name"]``.\ :ref:`snap_method <snap_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.snap_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.point_surface["name"].snap_method = "node"  # one of: node, cellcenter, off
+

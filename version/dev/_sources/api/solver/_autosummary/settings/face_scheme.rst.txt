@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking.interpolation.face_scheme, setup.gap_model.gap_regions.<name>.flow_blocking.interpolation.face_scheme
+
+.. _face_scheme:
+
+face_scheme
+===========
+
+.. _face_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_blocking <flow_blocking>`.\ :ref:`interpolation <interpolation>`.\ :ref:`face_scheme <face_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.face_scheme
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_blocking.interpolation.face_scheme = 1
+

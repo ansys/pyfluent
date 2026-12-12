@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.solution_plot.write, results.plot.solution_plot.write
+
+.. _write_8:
+
+write
+=====
+
+.. _write_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`write <write_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_8
+
+.. rubric:: Arguments
+
+===============================   ======================================
+
+Argument                                                         Summary
+
+===============================   ======================================
+:ref:`file_name <file_name_27>`   The name you want the file saved with.
+
+===============================   ======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.solution_plot.write(file_name="file-name")
+

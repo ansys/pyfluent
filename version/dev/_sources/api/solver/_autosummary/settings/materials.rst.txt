@@ -1,0 +1,90 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials, setup.materials, solver_session.settings.setup.materials.database, setup.materials.database, solver_session.settings.setup.materials.fluid, setup.materials.fluid, solver_session.settings.setup.materials.solid, setup.materials.solid, solver_session.settings.setup.materials.mixture, setup.materials.mixture, solver_session.settings.setup.materials.inert_particle, setup.materials.inert_particle, solver_session.settings.setup.materials.droplet_particle, setup.materials.droplet_particle, solver_session.settings.setup.materials.combusting_particle, setup.materials.combusting_particle, solver_session.settings.setup.materials.particle_mixture, setup.materials.particle_mixture
+
+.. _materials:
+
+materials
+=========
+
+.. _materials_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.materials
+
+.. rubric:: Attributes
+
+================================================   ===================================================================
+
+Attribute                                                                                                      Summary
+
+================================================   ===================================================================
+:ref:`combusting_particle <combusting_particle>`           Accesses the list of defined combusting particle materials.
+
+:ref:`database <database>`                         Backward-compatibility namespace for legacy database command paths.
+
+:ref:`droplet_particle <droplet_particle>`                    Accesses the list of defined droplet particle materials.
+
+:ref:`fluid <fluid>`                                                     Accesses the list of defined fluid materials.
+
+:ref:`inert_particle <inert_particle>`                          Accesses the list of defined inert particle materials.
+
+:ref:`mixture <mixture>`                                               Accesses the list of defined mixture materials.
+
+:ref:`particle_mixture <particle_mixture>`                    Accesses the list of defined particle mixture materials.
+
+:ref:`solid <solid>`                                                     Accesses the list of defined solid materials.
+
+================================================   ===================================================================
+
+.. rubric:: Methods
+
+==============================================   ============================================
+
+Method                                                                                Summary
+
+==============================================   ============================================
+:ref:`copy_by_formula <copy_by_formula>`                   Copy database material by formula.
+
+:ref:`copy_by_name <copy_by_name>`                            Copy database material by name.
+
+:ref:`copy_from_database <copy_from_database>`                  Copy materials from database.
+
+:ref:`export_to_database <export_to_database>`   Export a case material to the user database.
+
+:ref:`list_materials <list_materials>`                                   List case materials.
+
+:ref:`list_properties <list_properties_3>`                     List case material properties.
+
+==============================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.copy_by_formula(type="all-type", formula="name", new_name="name", new_formula="name")
+
+   # type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.copy_by_name(type="all-type", name="name", new_name="name", new_formula="name")
+
+   # database_type: one of: fluent-database, granta-mds, user-defined
+   # material_type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.copy_from_database(database_type="fluent-database", user_db_name="data-file-name", material_type="all-type", copy_by_formula=True, material_names=["name"])
+
+   # materials_type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.export_to_database(user_db_name="data-file-name", materials_type="all-type", materials_name=["name"])
+
+   solver_session.settings.setup.materials.list_materials()
+
+   solver_session.settings.setup.materials.list_properties(name="name")
+

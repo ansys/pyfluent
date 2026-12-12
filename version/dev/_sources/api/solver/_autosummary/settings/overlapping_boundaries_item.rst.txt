@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>, setup.physics.interfaces.<name>.overlapping_boundaries.<name>, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.name, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.name, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.momentum, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.momentum, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.turbulence, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.turbulence, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.thermal, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.thermal, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.radiation, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.radiation, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.species, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.species, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.discrete_phase, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.discrete_phase, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.wall_film, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.wall_film, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.multiphase, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.multiphase, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.potential, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.potential, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.structure, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.structure, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.uds, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.uds, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.icing, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.icing, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.ablation, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.ablation, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.geometry, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.geometry
+
+.. _overlapping_boundaries_item:
+
+overlapping_boundaries_item
+===========================
+
+.. _overlapping_boundaries_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`overlapping_boundaries <overlapping_boundaries>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.overlapping_boundaries_item
+
+.. rubric:: Attributes
+
+========================================   ========================================================
+
+Attribute                                                                                   Summary
+
+========================================   ========================================================
+:ref:`ablation <ablation_1>`                 Allows to change ablation model variables or settings.
+
+:ref:`discrete_phase <discrete_phase_1>`          Allows to change DPM model variables or settings.
+
+:ref:`geometry <geometry_8>`                 Allows to change geometry model variables or settings.
+
+:ref:`icing <icing>`                            Allows to change icing model variables or settings.
+
+:ref:`momentum <momentum>`                   Allows to change momentum model variables or settings.
+
+:ref:`multiphase <multiphase_3>`           Allows to change multiphase model variables or settings.
+
+:ref:`name <name_5>`                                                            Name of the object.
+
+:ref:`potential <potential>`                Allows to change potential model variables or settings.
+
+:ref:`radiation <radiation_1>`                      Radiation settings for this boundary-condition.
+
+:ref:`species <species_8>`                    Allows to change species model variables or settings.
+
+:ref:`structure <structure_1>`              Allows to change structure model variables or settings.
+
+:ref:`thermal <thermal>`                      Allows to change thermal model variables or settings.
+
+:ref:`turbulence <turbulence_1>`           Allows to change turbulence model variables or settings.
+
+:ref:`uds <uds>`                                  Allows to change UDS model variables or settings.
+
+:ref:`wall_film <wall_film_1>`                           Wall Film Settings for boundary-condition.
+
+========================================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].overlapping_boundaries["name"].name = "name"
+

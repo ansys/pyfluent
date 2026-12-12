@@ -1,0 +1,145 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.function_hooks, setup.user_defined.function_hooks, solver_session.settings.setup.user_defined.function_hooks.initialization, setup.user_defined.function_hooks.initialization, solver_session.settings.setup.user_defined.function_hooks.adjust, setup.user_defined.function_hooks.adjust, solver_session.settings.setup.user_defined.function_hooks.execute_at_end, setup.user_defined.function_hooks.execute_at_end, solver_session.settings.setup.user_defined.function_hooks.read_legacy_case, setup.user_defined.function_hooks.read_legacy_case, solver_session.settings.setup.user_defined.function_hooks.read_case, setup.user_defined.function_hooks.read_case, solver_session.settings.setup.user_defined.function_hooks.write_legacy_case, setup.user_defined.function_hooks.write_legacy_case, solver_session.settings.setup.user_defined.function_hooks.write_case, setup.user_defined.function_hooks.write_case, solver_session.settings.setup.user_defined.function_hooks.read_legacy_data, setup.user_defined.function_hooks.read_legacy_data, solver_session.settings.setup.user_defined.function_hooks.read_data, setup.user_defined.function_hooks.read_data, solver_session.settings.setup.user_defined.function_hooks.write_legacy_data, setup.user_defined.function_hooks.write_legacy_data, solver_session.settings.setup.user_defined.function_hooks.write_data, setup.user_defined.function_hooks.write_data, solver_session.settings.setup.user_defined.function_hooks.execute_at_exit, setup.user_defined.function_hooks.execute_at_exit, solver_session.settings.setup.user_defined.function_hooks.wall_heat_flux, setup.user_defined.function_hooks.wall_heat_flux, solver_session.settings.setup.user_defined.function_hooks.wall_nodal_displacement, setup.user_defined.function_hooks.wall_nodal_displacement, solver_session.settings.setup.user_defined.function_hooks.wall_nodal_force, setup.user_defined.function_hooks.wall_nodal_force, solver_session.settings.setup.user_defined.function_hooks.net_reaction_rate, setup.user_defined.function_hooks.net_reaction_rate, solver_session.settings.setup.user_defined.function_hooks.relax_to_equilibrium, setup.user_defined.function_hooks.relax_to_equilibrium, solver_session.settings.setup.user_defined.function_hooks.vol_reaction_rate, setup.user_defined.function_hooks.vol_reaction_rate, solver_session.settings.setup.user_defined.function_hooks.dynamic_cd_for_perforated_walls, setup.user_defined.function_hooks.dynamic_cd_for_perforated_walls, solver_session.settings.setup.user_defined.function_hooks.surface_reaction_rate, setup.user_defined.function_hooks.surface_reaction_rate, solver_session.settings.setup.user_defined.function_hooks.particle_reaction_rate, setup.user_defined.function_hooks.particle_reaction_rate, solver_session.settings.setup.user_defined.function_hooks.electrochemical_reaction_rate, setup.user_defined.function_hooks.electrochemical_reaction_rate, solver_session.settings.setup.user_defined.function_hooks.turbulent_premixed_source, setup.user_defined.function_hooks.turbulent_premixed_source, solver_session.settings.setup.user_defined.function_hooks.thickened_flame, setup.user_defined.function_hooks.thickened_flame, solver_session.settings.setup.user_defined.function_hooks.chemistry_step, setup.user_defined.function_hooks.chemistry_step, solver_session.settings.setup.user_defined.function_hooks.cphi_mixing_model, setup.user_defined.function_hooks.cphi_mixing_model, solver_session.settings.setup.user_defined.function_hooks.flame_area_density, setup.user_defined.function_hooks.flame_area_density, solver_session.settings.setup.user_defined.function_hooks.ignition_source, setup.user_defined.function_hooks.ignition_source, solver_session.settings.setup.user_defined.function_hooks.cavitation_mass_rate, setup.user_defined.function_hooks.cavitation_mass_rate, solver_session.settings.setup.user_defined.function_hooks.do_source, setup.user_defined.function_hooks.do_source, solver_session.settings.setup.user_defined.function_hooks.do_diffuse_reflectivity, setup.user_defined.function_hooks.do_diffuse_reflectivity, solver_session.settings.setup.user_defined.function_hooks.do_specular_reflectivity, setup.user_defined.function_hooks.do_specular_reflectivity, solver_session.settings.setup.user_defined.function_hooks.emissivity_weighting_factor, setup.user_defined.function_hooks.emissivity_weighting_factor, solver_session.settings.setup.user_defined.function_hooks.solar_transmissivity, setup.user_defined.function_hooks.solar_transmissivity, solver_session.settings.setup.user_defined.function_hooks.pdf_table, setup.user_defined.function_hooks.pdf_table, solver_session.settings.setup.user_defined.function_hooks.reacting_channel_solver, setup.user_defined.function_hooks.reacting_channel_solver
+
+.. _function_hooks:
+
+function_hooks
+==============
+
+.. _function_hooks_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`function_hooks <function_hooks>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.function_hooks
+
+.. rubric:: Attributes
+
+========================================================================   ============================================================================
+
+Attribute                                                                                                                                       Summary
+
+========================================================================   ============================================================================
+:ref:`adjust <adjust>`                                                                                    Hook up user-defined functions for adjusting.
+
+:ref:`cavitation_mass_rate <cavitation_mass_rate>`                                             Hook up user-defined functions for Cavitation Mass Rate.
+
+:ref:`chemistry_step <chemistry_step>`                                                               Hook up user-defined functions for chemistry step.
+
+:ref:`cphi_mixing_model <cphi_mixing_model>`                                           Hook up user-defined functions for Mixing Model Constant (Cphi).
+
+:ref:`do_diffuse_reflectivity <do_diffuse_reflectivity>`                    Hook up user-defined functions for Discrete Ordinates Diffuse Reflectivity.
+
+:ref:`do_source <do_source>`                                                              Hook up user-defined functions for Discrete Ordinates Source.
+
+:ref:`do_specular_reflectivity <do_specular_reflectivity>`                 Hook up user-defined functions for Discrete Ordinates Specular Reflectivity.
+
+:ref:`dynamic_cd_for_perforated_walls <dynamic_cd_for_perforated_walls>`            Hook up user-defined functions for Dynamic Cd for Perforated Walls.
+
+:ref:`electrochemical_reaction_rate <electrochemical_reaction_rate>`                  Hook up user-defined functions for electrochemical reaction rate.
+
+:ref:`emissivity_weighting_factor <emissivity_weighting_factor>`                        Hook up user-defined functions for Emissivity Weighting Factor.
+
+:ref:`execute_at_end <execute_at_end>`                                                         Hook up user-defined functions for executing at the end.
+
+:ref:`execute_at_exit <execute_at_exit>`                                                          Hook up user-defined functions for executing at exit.
+
+:ref:`flame_area_density <flame_area_density_1>`                                                 Hook up user-defined functions for Flame Area Density.
+
+:ref:`ignition_source <ignition_source>`                                                            Hook up user-defined functions for Ignition Source.
+
+:ref:`initialization <initialization>`                                                               Hook up user-defined functions for initialization.
+
+:ref:`net_reaction_rate <net_reaction_rate>`                                                      Hook up user-defined functions for net reaction rate.
+
+:ref:`particle_reaction_rate <particle_reaction_rate>`                                            Hook up user-defined functions for particle reaction.
+
+:ref:`pdf_table <pdf_table>`                                                                              Hook up user-defined functions for PDF Table.
+
+:ref:`reacting_channel_solver <reacting_channel_solver>`                                    Hook up user-defined functions for Reacting Channel Solver.
+
+:ref:`read_case <read_case_1>`                                                                         Hook up user-defined functions for reading case.
+
+:ref:`read_data <read_data_2>`                                                                         Hook up user-defined functions for reading data.
+
+:ref:`read_legacy_case <read_legacy_case>`                                                      Hook up user-defined functions for reading legacy case.
+
+:ref:`read_legacy_data <read_legacy_data>`                                                      Hook up user-defined functions for reading legacy data.
+
+:ref:`relax_to_equilibrium <relax_to_equilibrium>`                                          Hook up user-defined functions for relaxing to equilibrium.
+
+:ref:`solar_transmissivity <solar_transmissivity>`                                             Hook up user-defined functions for Solar Transmissivity.
+
+:ref:`surface_reaction_rate <surface_reaction_rate>`                                          Hook up user-defined functions for surface reaction rate.
+
+:ref:`thickened_flame <thickened_flame_1>`                                         Hook up user-defined functions for Thickened Flame Model Parameters.
+
+:ref:`turbulent_premixed_source <turbulent_premixed_source>`                              Hook up user-defined functions for turbulent premixed source.
+
+:ref:`vol_reaction_rate <vol_reaction_rate>`                                                   Hook up user-defined functions for volume reaction rate.
+
+:ref:`wall_heat_flux <wall_heat_flux>`                                                               Hook up user-defined functions for wall heat flux.
+
+:ref:`wall_nodal_displacement <wall_nodal_displacement>`                                    Hook up user-defined functions for wall nodal displacement.
+
+:ref:`wall_nodal_force <wall_nodal_force>`                                                         Hook up user-defined functions for wall nodal force.
+
+:ref:`write_case <write_case_1>`                                                                       Hook up user-defined functions for writing case.
+
+:ref:`write_data <write_data_2>`                                                                       Hook up user-defined functions for writing data.
+
+:ref:`write_legacy_case <write_legacy_case>`                                                    Hook up user-defined functions for writing legacy case.
+
+:ref:`write_legacy_data <write_legacy_data>`                                                    Hook up user-defined functions for writing legacy data.
+
+========================================================================   ============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.function_hooks.adjust = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.cavitation_mass_rate = "name"
+   solver_session.settings.setup.user_defined.function_hooks.chemistry_step = "name"
+   solver_session.settings.setup.user_defined.function_hooks.cphi_mixing_model = "name"
+   solver_session.settings.setup.user_defined.function_hooks.do_diffuse_reflectivity = "name"
+   solver_session.settings.setup.user_defined.function_hooks.do_source = "name"
+   solver_session.settings.setup.user_defined.function_hooks.do_specular_reflectivity = "name"
+   solver_session.settings.setup.user_defined.function_hooks.dynamic_cd_for_perforated_walls = "name"
+   solver_session.settings.setup.user_defined.function_hooks.electrochemical_reaction_rate = "name"
+   solver_session.settings.setup.user_defined.function_hooks.emissivity_weighting_factor = "name"
+   solver_session.settings.setup.user_defined.function_hooks.execute_at_end = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.execute_at_exit = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.flame_area_density = "name"
+   solver_session.settings.setup.user_defined.function_hooks.ignition_source = "name"
+   solver_session.settings.setup.user_defined.function_hooks.initialization = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.net_reaction_rate = "name"
+   solver_session.settings.setup.user_defined.function_hooks.particle_reaction_rate = "name"
+   solver_session.settings.setup.user_defined.function_hooks.pdf_table = "name"
+   solver_session.settings.setup.user_defined.function_hooks.reacting_channel_solver = "name"
+   solver_session.settings.setup.user_defined.function_hooks.read_case = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.read_data = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.read_legacy_case = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.read_legacy_data = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.relax_to_equilibrium = "name"
+   solver_session.settings.setup.user_defined.function_hooks.solar_transmissivity = "name"
+   solver_session.settings.setup.user_defined.function_hooks.surface_reaction_rate = "name"
+   solver_session.settings.setup.user_defined.function_hooks.thickened_flame = "name"
+   solver_session.settings.setup.user_defined.function_hooks.turbulent_premixed_source = "name"
+   solver_session.settings.setup.user_defined.function_hooks.vol_reaction_rate = "name"
+   solver_session.settings.setup.user_defined.function_hooks.wall_heat_flux = "name"
+   solver_session.settings.setup.user_defined.function_hooks.wall_nodal_displacement = "name"
+   solver_session.settings.setup.user_defined.function_hooks.wall_nodal_force = "name"
+   solver_session.settings.setup.user_defined.function_hooks.write_case = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.write_data = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.write_legacy_case = ["name"]
+   solver_session.settings.setup.user_defined.function_hooks.write_legacy_data = ["name"]
+

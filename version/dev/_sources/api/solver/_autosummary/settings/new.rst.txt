@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.parametric_project.new, file.parametric_project.new
+
+.. _new:
+
+new
+===
+
+.. _new_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`parametric_project <parametric_project>`.\ :ref:`new <new>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.new
+
+.. rubric:: Arguments
+
+============================================   ========================================
+
+Argument                                                                        Summary
+
+============================================   ========================================
+:ref:`project_file_name <project_file_name>`   The name of new parametric project file.
+
+============================================   ========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.parametric_project.new(project_file_name="file-name")
+

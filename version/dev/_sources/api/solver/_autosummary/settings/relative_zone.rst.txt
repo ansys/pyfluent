@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.relative_zone, setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.relative_zone
+
+.. _relative_zone:
+
+relative_zone
+=============
+
+.. _relative_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`relative_motion <relative_motion>`.\ :ref:`relative_zone <relative_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relative_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.relative_motion.relative_zone = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.aeromechanics.<name>.integrate_over, solution.report_definitions.aeromechanics.<name>.integrate_over
+
+.. _integrate_over:
+
+integrate_over
+==============
+
+.. _integrate_over_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`aeromechanics <aeromechanics>`\ ``["name"]``.\ :ref:`integrate_over <integrate_over>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.integrate_over
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.aeromechanics["name"].integrate_over = 1
+

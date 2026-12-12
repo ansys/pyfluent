@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.solution_steering.settings, solution.run_calculation.solution_steering.settings
+
+.. _settings_4:
+
+settings
+========
+
+.. _settings_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`solution_steering <solution_steering>`.\ :ref:`settings <settings_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_4
+
+.. rubric:: Arguments
+
+==================================================   ==================================================================
+
+Argument                                                                                                        Summary
+
+==================================================   ==================================================================
+:ref:`cfl_max <cfl_max>`                                                                        Maximum Courant number.
+
+:ref:`cfl_start <cfl_start>`                                                                   Starting Courant number.
+
+:ref:`cfl_update_frequency <cfl_update_frequency>`                       Frequency of Courant number updates (Stage 2).
+
+:ref:`explicit_relaxation <explicit_relaxation>`                                      Explicit Under Relaxation Factor.
+
+:ref:`initial_iterations <initial_iterations_1>`                                Number of initial iterations (Stage 1).
+
+:ref:`pre_iterations <pre_iterations>`               Number of iterations before updating the Courant number (Stage 2).
+
+:ref:`ramp <ramp>`                                                                   Use Courant number linear ramping.
+
+:ref:`ramp_it <ramp_it>`                                                             Courant number ramping iterations.
+
+==================================================   ==================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.solution_steering.settings(explicit_relaxation=1.0, initial_iterations=1, pre_iterations=1, cfl_update_frequency=1, cfl_start=1.0, cfl_max=1.0, ramp=True, ramp_it=1)
+

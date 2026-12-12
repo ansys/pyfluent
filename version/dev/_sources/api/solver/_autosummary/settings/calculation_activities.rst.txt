@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities, design.sensitivity_analysis.calculation.calculation_activities, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave, design.sensitivity_analysis.calculation.calculation_activities.autosave, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.execute_commands, design.sensitivity_analysis.calculation.calculation_activities.execute_commands
+
+.. _calculation_activities:
+
+calculation_activities
+======================
+
+.. _calculation_activities_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`calculation <calculation>`.\ :ref:`calculation_activities <calculation_activities>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calculation_activities
+
+.. rubric:: Attributes
+
+============================================   ============================================
+
+Attribute                                                                           Summary
+
+============================================   ============================================
+:ref:`autosave <autosave>`                                       Menu for adjoint autosave.
+
+:ref:`execute_commands <execute_commands_1>`   Execute commands during adjoint calculation.
+
+============================================   ============================================
+

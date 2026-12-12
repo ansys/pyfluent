@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design, design, solver_session.settings.design.enabled, design.enabled, solver_session.settings.design.observables, design.observables, solver_session.settings.design.sensitivity_analysis, design.sensitivity_analysis, solver_session.settings.design.design_tool, design.design_tool, solver_session.settings.design.optimizer, design.optimizer, solver_session.settings.design.parameterize_and_explore, design.parameterize_and_explore, solver_session.settings.design.utilities, design.utilities, solver_session.settings.design.gradient_based, design.gradient_based, solver_session.settings.design.geometry, design.geometry
+
+.. _design:
+
+design
+======
+
+.. _design_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design
+
+.. rubric:: Attributes
+
+==========================================================   ==================================
+
+Attribute                                                                               Summary
+
+==========================================================   ==================================
+:ref:`design_tool <design_tool>`                             Gradient-based design tool object.
+
+:ref:`enabled <enabled_84>`                                    Toggle to enable adjoint module.
+
+:ref:`geometry <geometry_14>`                                                  Geometry object.
+
+:ref:`gradient_based <gradient_based>`                            Gradient-based design object.
+
+:ref:`observables <observables>`                                    Adjoint observables object.
+
+:ref:`optimizer <optimizer>`                                   Gradient-based optimizer object.
+
+:ref:`parameterize_and_explore <parameterize_and_explore>`     Parameterize and explore object.
+
+:ref:`sensitivity_analysis <sensitivity_analysis>`                 Sensitivity analysis object.
+
+:ref:`utilities <utilities>`                                          Adjoint utilities object.
+
+==========================================================   ==================================
+
+.. rubric:: Methods
+
+=========================   ====================================================================================
+
+Method                                                                                                   Summary
+
+=========================   ====================================================================================
+:ref:`enable <enable_54>`   Enables and loads adjoint module. Deprecated: use 'Enabled' boolean setting instead.
+
+=========================   ====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.enabled = True
+
+   solver_session.settings.design.enable()
+

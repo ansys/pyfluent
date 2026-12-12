@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.contingency_tools, solution.methods.stabilization_tools.contingency_tools, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.enhanced_limiter, solution.methods.stabilization_tools.contingency_tools.enhanced_limiter, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention, solution.methods.stabilization_tools.contingency_tools.divergence_prevention, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.linear_solver_adjustment, solution.methods.stabilization_tools.contingency_tools.linear_solver_adjustment
+
+.. _contingency_tools:
+
+contingency_tools
+=================
+
+.. _contingency_tools_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`contingency_tools <contingency_tools>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.contingency_tools
+
+.. rubric:: Attributes
+
+==========================================================   ================================================================================
+
+Attribute                                                                                                                             Summary
+
+==========================================================   ================================================================================
+:ref:`divergence_prevention <divergence_prevention_1>`       Adjust numerical settings automatically when a divergence pattern is identified.
+
+:ref:`enhanced_limiter <enhanced_limiter>`                                     Enable enhanced gradient limiting to improve solver stability.
+
+:ref:`linear_solver_adjustment <linear_solver_adjustment>`      Adjust AMG and parallel settings for improved robustness on distorted meshes.
+
+==========================================================   ================================================================================
+
+.. rubric:: Methods
+
+==================================================   ==========================================================================================================
+
+Method                                                                                                                                                  Summary
+
+==================================================   ==========================================================================================================
+:ref:`delete_invalid_cells <delete_invalid_cells>`   Permanently delete invalid cells from the simulation domain and create new symmetry thread zones for them.
+
+==================================================   ==========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.enhanced_limiter = True
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.linear_solver_adjustment = True
+
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.delete_invalid_cells(mode="name", augment=True)
+

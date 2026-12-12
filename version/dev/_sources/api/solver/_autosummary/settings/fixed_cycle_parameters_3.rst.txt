@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters, solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters.pre_sweeps, solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters.pre_sweeps, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters.post_sweeps, solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters.post_sweeps
+
+.. _fixed_cycle_parameters_3:
+
+fixed_cycle_parameters
+======================
+
+.. _fixed_cycle_parameters_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`fas_mg_controls <fas_mg_controls>`.\ :ref:`fixed_cycle_parameters <fixed_cycle_parameters_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fixed_cycle_parameters_3
+
+.. rubric:: Attributes
+
+==================================   ==========================================
+
+Attribute                                                               Summary
+
+==================================   ==========================================
+:ref:`post_sweeps <post_sweeps_2>`   Number of relaxations after interpolation.
+
+:ref:`pre_sweeps <pre_sweeps_3>`               Number of fine grid relaxations.
+
+==================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters.post_sweeps = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters.pre_sweeps = 1
+

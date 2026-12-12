@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.named_expressions, setup.named_expressions, solver_session.settings.design.observables.named_expressions, design.observables.named_expressions, solver_session.settings.design.gradient_based.observables.named_expressions, design.gradient_based.observables.named_expressions
+
+.. _named_expressions:
+
+named_expressions
+=================
+
+.. _named_expressions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`named_expressions <named_expressions>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`named_expressions <named_expressions>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`named_expressions <named_expressions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.named_expressions
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==========================   =============================================
+
+Method                                                             Summary
+
+==========================   =============================================
+:ref:`compute <compute_2>`   Compute the value of the named expression(s).
+
+==========================   =============================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <named_expressions_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.named_expressions.compute(names=["name"])
+
+   names = solver_session.settings.setup.named_expressions.get_object_names()
+   solver_session.settings.setup.named_expressions["name"]
+

@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control, setup.dynamic_mesh.options.contact_detection.flow_control, solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.enabled, setup.dynamic_mesh.options.contact_detection.flow_control.enabled, solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.method, setup.dynamic_mesh.options.contact_detection.flow_control.method, solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.solution_stabilization, setup.dynamic_mesh.options.contact_detection.flow_control.solution_stabilization
+
+.. _flow_control:
+
+flow_control
+============
+
+.. _flow_control_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`contact_detection <contact_detection>`.\ :ref:`flow_control <flow_control>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_control
+
+.. rubric:: Attributes
+
+======================================================   ==========================================================================
+
+Attribute                                                                                                                   Summary
+
+======================================================   ==========================================================================
+:ref:`enabled <enabled_65>`                                                                            Enable/disable flow control.
+
+:ref:`method <method_12>`                                                   The method used for flow control in the contact region.
+
+:ref:`solution_stabilization <solution_stabilization>`   Enable/disable the performance of additional iterations per time step and 
+
+======================================================   ==========================================================================
+
+.. rubric:: Methods
+
+==================================================   ===========================================================================
+
+Method                                                                                                                   Summary
+
+==================================================   ===========================================================================
+:ref:`create_zone <create_zone>`                                                                     Create a flow control zone.
+
+:ref:`delete_zone <delete_zone_2>`                                                                   Delete a flow control zone.
+
+:ref:`render_contact_cells <render_contact_cells>`                   Set the option to include contact-cells in post-processing.
+
+:ref:`update_contact_marks <update_contact_marks>`   Update which cells are marked in order to block flow in the contact region.
+
+==================================================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.enabled = True
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.method = "Contact Marks"  # one of: Contact Marks, Contact Zones
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.solution_stabilization = True
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.create_zone(zone="name", new_name="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.delete_zone(zone="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.render_contact_cells(include=True)
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.update_contact_marks()
+

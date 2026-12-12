@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.zone_types_to_calc_exchange_data_on, results.report.discrete_phase.zone_types_to_calc_exchange_data_on
+
+.. _zone_types_to_calc_exchange_data_on:
+
+zone_types_to_calc_exchange_data_on
+===================================
+
+.. _zone_types_to_calc_exchange_data_on_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`zone_types_to_calc_exchange_data_on <zone_types_to_calc_exchange_data_on>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_types_to_calc_exchange_data_on
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.zone_types_to_calc_exchange_data_on = "none"  # one of: none, lagr-wall-film-zones, cell-zones, all-zones
+

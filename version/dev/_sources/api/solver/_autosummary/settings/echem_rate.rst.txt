@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.customization.echem_rate, setup.models.echemistry.electrolysis.customization.echem_rate
+
+.. _echem_rate:
+
+echem_rate
+==========
+
+.. _echem_rate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`customization <customization>`.\ :ref:`echem_rate <echem_rate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.echem_rate
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.customization.echem_rate = "name"
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _interface_zones:
+
+interface_zones
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interface_zones
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface.display_interfaces_with_parents(interface_zones=["name"])
+

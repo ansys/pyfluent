@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_bub, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_bub
+
+.. _drag_hyb_bub:
+
+drag_hyb_bub
+============
+
+.. _drag_hyb_bub_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`drag <drag>`\ ``[0]``.\ :ref:`drag_hyb_bub <drag_hyb_bub>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.drag_hyb_bub
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_hyb_bub = "schiller-naumann"  # one of: schiller-naumann, symmetric, morsi-alexander, ishii-zuber, constant, user-defined
+

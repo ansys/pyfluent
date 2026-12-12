@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.time_stepping_method, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.time_stepping_method, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.max_time, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.max_time, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.dt_0, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.dt_0, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.dt_max, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.dt_max, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.increment_factor, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.increment_factor, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.n_time_step_per_setting, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.n_time_step_per_setting, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.max_n_per_time_step, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.max_n_per_time_step, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.file_name, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.file_name, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.stop_range_fraction, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.stop_range_fraction
+
+.. _transient_setup:
+
+transient_setup
+===============
+
+.. _transient_setup_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`transient_setup <transient_setup>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transient_setup
+
+.. rubric:: Attributes
+
+========================================================   =================================================================
+
+Attribute                                                                                                            Summary
+
+========================================================   =================================================================
+:ref:`dt_0 <dt_0>`                                                        Initial time step size used in the ROM simulation.
+
+:ref:`dt_max <dt_max>`                                                       Max. time step size used in the ROM simulation.
+
+:ref:`file_name <file_name_1_32>`                                                  Time-stepping file in the ROM simulation.
+
+:ref:`increment_factor <increment_factor>`                            Time step increment factor used in the ROM simulation.
+
+:ref:`max_n_per_time_step <max_n_per_time_step>`                         Max iterations per time-step in the ROM simulation.
+
+:ref:`max_time <max_time>`                                                               Max time to run the ROM simulation.
+
+:ref:`n_time_step_per_setting <n_time_step_per_setting>`   Number of time steps before setting change in the ROM simulation.
+
+:ref:`stop_range_fraction <stop_range_fraction>`                      Max dT_duration/T-range to stop in the ROM simulation.
+
+:ref:`time_stepping_method <time_stepping_method>`                               Time stepping method in the ROM simulation.
+
+========================================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.dt_0 = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.dt_max = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.file_name = "file-name"
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.increment_factor = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.max_n_per_time_step = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.max_time = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.n_time_step_per_setting = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.stop_range_fraction = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.time_stepping_method = "parametric"  # one of: parametric, file
+

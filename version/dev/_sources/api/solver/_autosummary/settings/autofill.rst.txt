@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _autofill:
+
+autofill
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.autofill
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.edit_displacement(displacement_name="name", autofill=True, mode_shape_profile="name", real=True, mode_shape_profile_cmplx="name", x_displacement_use_profile=True, x_displacement_use_udf=True, x_displacement_type="name", x_displacement_profile="name", x_displacement_field="name", x_displacement=1.0, y_displacement_use_profile=True, y_displacement_use_udf=True, y_displacement_type="name", y_displacement_profile="name", y_displacement_field="name", y_displacement=1.0, z_displacement_use_profile=True, z_displacement_use_udf=True, z_displacement_type="name", z_displacement_profile="name", z_displacement_field="name", z_displacement=1.0, x_imaginary_displacement_use_profile=True, x_imaginary_displacement_use_udf=True, x_imaginary_displacement_type="name", x_imaginary_displacement_profile="name", x_imaginary_displacement_field="name", x_imaginary_displacement=1.0, y_imaginary_displacement_use_profile=True, y_imaginary_displacement_use_udf=True, y_imaginary_displacement_type="name", y_imaginary_displacement_profile="name", y_imaginary_displacement_field="name", y_imaginary_displacement=1.0, z_imaginary_displacement_use_profile=True, z_imaginary_displacement_use_udf=True, z_imaginary_displacement_type="name", z_imaginary_displacement_profile="name", z_imaginary_displacement_field="name", z_imaginary_displacement=1.0, frequency_use_profile=True, frequency_use_udf=True, frequency_type="name", frequency_profile="name", frequency_field="name", frequency=1.0, normalized=True, amplitude_use_profile=True, amplitude_use_udf=True, amplitude_type="name", amplitude_profile="name", amplitude_field="name", amplitude=1.0, method=1, nodal_diameter=1, forward=True, passage_number_use_profile=True, passage_number_use_udf=True, passage_number_type="name", passage_number_profile="name", passage_number_field="name", passage_number=1.0, aerodamping=True, structural_damping_ratio=1.0)
+

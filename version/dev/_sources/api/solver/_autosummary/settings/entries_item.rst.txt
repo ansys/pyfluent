@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.linear_combination.<name>.entries.<index>, design.observables.definitions.linear_combination.<name>.entries.<index>, solver_session.settings.design.observables.definitions.linear_combination.<name>.entries.<index>.coefficient, design.observables.definitions.linear_combination.<name>.entries.<index>.coefficient, solver_session.settings.design.observables.definitions.linear_combination.<name>.entries.<index>.observable, design.observables.definitions.linear_combination.<name>.entries.<index>.observable, solver_session.settings.design.observables.definitions.linear_combination.<name>.entries.<index>.power, design.observables.definitions.linear_combination.<name>.entries.<index>.power, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>, design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.coefficient, design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.coefficient, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.observable, design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.observable, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.power, design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.power
+
+.. _entries_item:
+
+entries_item
+============
+
+.. _entries_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`entries <entries>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`entries <entries>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.entries_item
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`coefficient <coefficient_3>`   Coefficient that multiplies the observable.
+
+:ref:`observable <observable>`             Observable in the linear combination.
+
+:ref:`power <power>`                         Exponent applied to the observable.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <entries_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries[0].coefficient = 1.0
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries[0].observable = "name"
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries[0].power = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.energy.phasic_wall_heat_flux_form, solution.methods.multiphase_numerics.energy.phasic_wall_heat_flux_form
+
+.. _phasic_wall_heat_flux_form:
+
+phasic_wall_heat_flux_form
+==========================
+
+.. _phasic_wall_heat_flux_form_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`energy <energy_1>`.\ :ref:`phasic_wall_heat_flux_form <phasic_wall_heat_flux_form>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phasic_wall_heat_flux_form
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.energy.phasic_wall_heat_flux_form = True
+

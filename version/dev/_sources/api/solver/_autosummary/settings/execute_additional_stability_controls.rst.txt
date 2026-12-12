@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.execute_additional_stability_controls, solution.methods.multiphase_numerics.solution_stabilization.execute_additional_stability_controls
+
+.. _execute_additional_stability_controls:
+
+execute_additional_stability_controls
+=====================================
+
+.. _execute_additional_stability_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`solution_stabilization <solution_stabilization_2>`.\ :ref:`execute_additional_stability_controls <execute_additional_stability_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.execute_additional_stability_controls
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.execute_additional_stability_controls = "Off"  # one of: Off, Custom
+

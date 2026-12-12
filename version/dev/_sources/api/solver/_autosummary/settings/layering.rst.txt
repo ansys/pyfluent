@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.layering, setup.dynamic_mesh.methods.layering, solver_session.settings.setup.dynamic_mesh.methods.layering.enabled, setup.dynamic_mesh.methods.layering.enabled, solver_session.settings.setup.dynamic_mesh.methods.layering.settings, setup.dynamic_mesh.methods.layering.settings
+
+.. _layering:
+
+layering
+========
+
+.. _layering_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`layering <layering>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.layering
+
+.. rubric:: Attributes
+
+============================   =================
+
+Attribute                                Summary
+
+============================   =================
+:ref:`enabled <enabled_63>`     Enable layering.
+
+:ref:`settings <settings_3>`   'settings' child.
+
+============================   =================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.layering.enabled = True
+

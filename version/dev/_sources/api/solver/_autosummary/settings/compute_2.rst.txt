@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.named_expressions.compute, setup.named_expressions.compute, solver_session.settings.design.observables.named_expressions.compute, design.observables.named_expressions.compute, solver_session.settings.design.gradient_based.observables.named_expressions.compute, design.gradient_based.observables.named_expressions.compute
+
+.. _compute_2:
+
+compute
+=======
+
+.. _compute_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`named_expressions <named_expressions>`.\ :ref:`compute <compute_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`named_expressions <named_expressions>`.\ :ref:`compute <compute_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`named_expressions <named_expressions>`.\ :ref:`compute <compute_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_2
+
+.. rubric:: Arguments
+
+======================   ================================
+
+Argument                                          Summary
+
+======================   ================================
+:ref:`names <names_2>`   The named expression to compute.
+
+======================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <compute_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.named_expressions.compute(names=["name"])
+

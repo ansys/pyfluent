@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.contour.<name>.range_options.compute, results.graphics.contour.<name>.range_options.compute, solver_session.settings.results.graphics.vector.<name>.range_options.compute, results.graphics.vector.<name>.range_options.compute, solver_session.settings.results.graphics.pathline.<name>.range_options.compute, results.graphics.pathline.<name>.range_options.compute, solver_session.settings.results.graphics.particle_track.<name>.range_options.compute, results.graphics.particle_track.<name>.range_options.compute, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range_options.compute, results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range_options.compute, solver_session.settings.results.graphics.lic.<name>.range_options.compute, results.graphics.lic.<name>.range_options.compute, solver_session.settings.results.graphics.olic.<name>.range_options.compute, results.graphics.olic.<name>.range_options.compute
+
+.. _compute_8:
+
+compute
+=======
+
+.. _compute_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`range_options <range_options>`.\ :ref:`compute <compute_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`range_options <range_options>`.\ :ref:`compute <compute_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`range_options <range_options_1>`.\ :ref:`compute <compute_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`range_options <range_options_1>`.\ :ref:`compute <compute_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute_1>`.\ :ref:`sphere_settings <sphere_settings>`.\ :ref:`options <options_21>`.\ :ref:`variable <variable_1>`.\ :ref:`range_options <range_options_2>`.\ :ref:`compute <compute_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lic <lic>`\ ``["name"]``.\ :ref:`range_options <range_options>`.\ :ref:`compute <compute_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`olic <olic>`\ ``["name"]``.\ :ref:`range_options <range_options>`.\ :ref:`compute <compute_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <compute_8_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.contour["name"].range_options.compute()
+

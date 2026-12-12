@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.solve, parallel.multidomain.solve
+
+.. _solve_1:
+
+solve
+=====
+
+.. _solve_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`solve <solve_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solve_1
+
+.. rubric:: Methods
+
+==============================================   ==========================================================
+
+Method                                                                                              Summary
+
+==============================================   ==========================================================
+:ref:`dual_time_iterate <dual_time_iterate_1>`   Dual-time iterate the multidomain conjugate heat transfer.
+
+:ref:`iterate <iterate_1>`                               Iteration the multidomain conjugate heat transfer.
+
+==============================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.solve.dual_time_iterate(iter_count=1, time_steps_count=1, iter_per_time_step_count=1)
+
+   solver_session.settings.parallel.multidomain.solve.iterate(iter_count=1, time_steps_count=1, iter_per_time_step_count=1)
+
+   solver_session.settings.parallel.multidomain.solve = "name"
+

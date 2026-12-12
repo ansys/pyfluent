@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.arithmetic_average.<name>.observable_list, design.observables.definitions.arithmetic_average.<name>.observable_list, solver_session.settings.design.observables.definitions.mean_variance.<name>.observable_list, design.observables.definitions.mean_variance.<name>.observable_list, solver_session.settings.design.gradient_based.observables.definitions.arithmetic_average.<name>.observable_list, design.gradient_based.observables.definitions.arithmetic_average.<name>.observable_list, solver_session.settings.design.gradient_based.observables.definitions.mean_variance.<name>.observable_list, design.gradient_based.observables.definitions.mean_variance.<name>.observable_list
+
+.. _observable_list:
+
+observable_list
+===============
+
+.. _observable_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`arithmetic_average <arithmetic_average>`\ ``["name"]``.\ :ref:`observable_list <observable_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`mean_variance <mean_variance>`\ ``["name"]``.\ :ref:`observable_list <observable_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`arithmetic_average <arithmetic_average>`\ ``["name"]``.\ :ref:`observable_list <observable_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`mean_variance <mean_variance>`\ ``["name"]``.\ :ref:`observable_list <observable_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.observable_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <observable_list_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.arithmetic_average["name"].observable_list = ["name"]
+

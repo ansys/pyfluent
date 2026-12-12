@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.expert.diagnosis.retain_cell_residuals, design.utilities.expert.diagnosis.retain_cell_residuals, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.retain_cell_residuals, design.gradient_based.utilities.expert.diagnosis.retain_cell_residuals
+
+.. _retain_cell_residuals:
+
+retain_cell_residuals
+=====================
+
+.. _retain_cell_residuals_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`retain_cell_residuals <retain_cell_residuals>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`retain_cell_residuals <retain_cell_residuals>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.retain_cell_residuals
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <retain_cell_residuals_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.expert.diagnosis.retain_cell_residuals = True
+

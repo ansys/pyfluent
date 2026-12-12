@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.solar_load.illumination_parameters.direct_solar_irradiation.user_defined, setup.models.radiation.solar_load.illumination_parameters.direct_solar_irradiation.user_defined
+
+.. _user_defined_18:
+
+user_defined
+============
+
+.. _user_defined_18_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`solar_load <solar_load>`.\ :ref:`illumination_parameters <illumination_parameters>`.\ :ref:`direct_solar_irradiation <direct_solar_irradiation>`.\ :ref:`user_defined <user_defined_18>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_18
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.solar_load.illumination_parameters.direct_solar_irradiation.user_defined = "name"
+

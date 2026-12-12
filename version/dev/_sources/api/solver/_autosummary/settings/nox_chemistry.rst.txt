@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.nox_chemistry, setup.models.species.nox.nox_chemistry, solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_nox, setup.models.species.nox.nox_chemistry.thermal_nox, solver_session.settings.setup.models.species.nox.nox_chemistry.prompt_nox, setup.models.species.nox.nox_chemistry.prompt_nox, solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_nox, setup.models.species.nox.nox_chemistry.fuel_nox, solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream, setup.models.species.nox.nox_chemistry.fuel_stream, solver_session.settings.setup.models.species.nox.nox_chemistry.n2o_path, setup.models.species.nox.nox_chemistry.n2o_path, solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters, setup.models.species.nox.nox_chemistry.thermal_parameters, solver_session.settings.setup.models.species.nox.nox_chemistry.n2o_parameters, setup.models.species.nox.nox_chemistry.n2o_parameters, solver_session.settings.setup.models.species.nox.nox_chemistry.udf_nox, setup.models.species.nox.nox_chemistry.udf_nox, solver_session.settings.setup.models.species.nox.nox_chemistry.option, setup.models.species.nox.nox_chemistry.option
+
+.. _nox_chemistry:
+
+nox_chemistry
+=============
+
+.. _nox_chemistry_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`nox_chemistry <nox_chemistry>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nox_chemistry
+
+.. rubric:: Attributes
+
+==============================================   ===========================
+
+Attribute                                                            Summary
+
+==============================================   ===========================
+:ref:`fuel_nox <fuel_nox>`                          Enable/disable fuel nox.
+
+:ref:`fuel_stream <fuel_stream>`                     Fuel stream parameters.
+
+:ref:`n2o_parameters <n2o_parameters>`                       N2O Path model.
+
+:ref:`n2o_path <n2o_path>`                          Enable/disable n2o path.
+
+:ref:`option <option_27>`                                               UDF.
+
+:ref:`prompt_nox <prompt_nox>`                    Enable/disable prompt nox.
+
+:ref:`thermal_nox <thermal_nox>`                 Enable/disable thermal nox.
+
+:ref:`thermal_parameters <thermal_parameters>`            Thermal NOx model.
+
+:ref:`udf_nox <udf_nox>`                                   User-defined NOx.
+
+==============================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_nox = True
+   solver_session.settings.setup.models.species.nox.nox_chemistry.n2o_path = True
+   solver_session.settings.setup.models.species.nox.nox_chemistry.option = "name"
+   solver_session.settings.setup.models.species.nox.nox_chemistry.prompt_nox = True
+   solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_nox = True
+   solver_session.settings.setup.models.species.nox.nox_chemistry.udf_nox = True
+

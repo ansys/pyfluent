@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.dsmc.advanced, solution.methods.dsmc.advanced, solver_session.settings.solution.methods.dsmc.advanced.use_cell_pressure_for_symmetry_boundary, solution.methods.dsmc.advanced.use_cell_pressure_for_symmetry_boundary, solver_session.settings.solution.methods.dsmc.advanced.visualize_sampling_fields, solution.methods.dsmc.advanced.visualize_sampling_fields, solver_session.settings.solution.methods.dsmc.advanced.auto_redistribute_particles, solution.methods.dsmc.advanced.auto_redistribute_particles, solver_session.settings.solution.controls.dsmc.advanced, solution.controls.dsmc.advanced, solver_session.settings.solution.controls.dsmc.advanced.use_cell_pressure_for_symmetry_boundary, solution.controls.dsmc.advanced.use_cell_pressure_for_symmetry_boundary, solver_session.settings.solution.controls.dsmc.advanced.visualize_sampling_fields, solution.controls.dsmc.advanced.visualize_sampling_fields, solver_session.settings.solution.controls.dsmc.advanced.auto_redistribute_particles, solution.controls.dsmc.advanced.auto_redistribute_particles, solver_session.settings.solution.run_calculation.dsmc.advanced, solution.run_calculation.dsmc.advanced, solver_session.settings.solution.run_calculation.dsmc.advanced.use_cell_pressure_for_symmetry_boundary, solution.run_calculation.dsmc.advanced.use_cell_pressure_for_symmetry_boundary, solver_session.settings.solution.run_calculation.dsmc.advanced.visualize_sampling_fields, solution.run_calculation.dsmc.advanced.visualize_sampling_fields, solver_session.settings.solution.run_calculation.dsmc.advanced.auto_redistribute_particles, solution.run_calculation.dsmc.advanced.auto_redistribute_particles
+
+.. _advanced_4:
+
+advanced
+========
+
+.. _advanced_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`dsmc <dsmc>`.\ :ref:`advanced <advanced_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`dsmc <dsmc>`.\ :ref:`advanced <advanced_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`dsmc <dsmc>`.\ :ref:`advanced <advanced_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advanced_4
+
+.. rubric:: Attributes
+
+========================================================================================   ===================================================================================================================================
+
+Attribute                                                                                                                                                                                                              Summary
+
+========================================================================================   ===================================================================================================================================
+:ref:`auto_redistribute_particles <auto_redistribute_particles>`                           When enabled (default), DSMC particles are automatically redistributed across partitions after a mesh change or a partition change.
+
+:ref:`use_cell_pressure_for_symmetry_boundary <use_cell_pressure_for_symmetry_boundary>`                                                                           Use cell pressure for symmetry boundary in DSMC simulation.
+
+:ref:`visualize_sampling_fields <visualize_sampling_fields>`                                                                                                                               Show advanced DSMC sampling fields.
+
+========================================================================================   ===================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <advanced_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.dsmc.advanced.auto_redistribute_particles = True
+   solver_session.settings.solution.methods.dsmc.advanced.use_cell_pressure_for_symmetry_boundary = True
+   solver_session.settings.solution.methods.dsmc.advanced.visualize_sampling_fields = True
+

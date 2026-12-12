@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.power_law_model, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.power_law_model, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.power_law_model, setup.cell_zone_conditions.fluid.<name>.porous_zone.power_law_model, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.power_law_model, setup.physics.volumes.fluid.<name>.porous_zone.power_law_model, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.power_law_model, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.power_law_model
+
+.. _power_law_model:
+
+power_law_model
+===============
+
+.. _power_law_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`power_law_model <power_law_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`power_law_model <power_law_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`power_law_model <power_law_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`power_law_model <power_law_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.power_law_model
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <power_law_model_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.power_law_model.list_properties(object_at=1)
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.power_law_model.resize(size=1)
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.power_law_model[0]
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.porous_media, solution.methods.multiphase_numerics.porous_media, solver_session.settings.solution.methods.multiphase_numerics.porous_media.relative_permeability, solution.methods.multiphase_numerics.porous_media.relative_permeability, solver_session.settings.solution.methods.multiphase_numerics.porous_media.capillary_pressure_as_diffusion, solution.methods.multiphase_numerics.porous_media.capillary_pressure_as_diffusion
+
+.. _porous_media:
+
+porous_media
+============
+
+.. _porous_media_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`porous_media <porous_media>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.porous_media
+
+.. rubric:: Attributes
+
+========================================================================   ============================================
+
+Attribute                                                                                                       Summary
+
+========================================================================   ============================================
+:ref:`capillary_pressure_as_diffusion <capillary_pressure_as_diffusion>`         Model capillary pressure as diffusion.
+
+:ref:`relative_permeability <relative_permeability_2>`                     Multiphase relative permeability fix option.
+
+========================================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.porous_media.capillary_pressure_as_diffusion = True
+   solver_session.settings.solution.methods.multiphase_numerics.porous_media.relative_permeability = True
+

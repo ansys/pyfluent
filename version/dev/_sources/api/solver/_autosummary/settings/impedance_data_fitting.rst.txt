@@ -1,0 +1,87 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.impedance_data_fitting, setup.general.impedance_data_fitting, solver_session.settings.setup.general.impedance_data_fitting.iterations, setup.general.impedance_data_fitting.iterations, solver_session.settings.setup.general.impedance_data_fitting.convergence_tolerance, setup.general.impedance_data_fitting.convergence_tolerance, solver_session.settings.setup.general.impedance_data_fitting.residue_tolerance, setup.general.impedance_data_fitting.residue_tolerance, solver_session.settings.setup.general.impedance_data_fitting.verbosity, setup.general.impedance_data_fitting.verbosity, solver_session.settings.setup.general.impedance_data_fitting.phase_mode, setup.general.impedance_data_fitting.phase_mode, solver_session.settings.setup.general.impedance_data_fitting.input_data, setup.general.impedance_data_fitting.input_data
+
+.. _impedance_data_fitting:
+
+impedance_data_fitting
+======================
+
+.. _impedance_data_fitting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`impedance_data_fitting <impedance_data_fitting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.impedance_data_fitting
+
+.. rubric:: Attributes
+
+====================================================   ======================================================
+
+Attribute                                                                                             Summary
+
+====================================================   ======================================================
+:ref:`convergence_tolerance <convergence_tolerance>`     The convergence tolerance for the fitting algorithm.
+
+:ref:`input_data <input_data>`                         The type and file path of the experimental input data.
+
+:ref:`iterations <iterations_1>`                          The number of iterations for the fitting algorithm.
+
+:ref:`phase_mode <phase_mode>`                           The phase unwrapping mode for the fitting algorithm.
+
+:ref:`residue_tolerance <residue_tolerance>`                 The residue tolerance for the fitting algorithm.
+
+:ref:`verbosity <verbosity_1>`                              Verbosity level [0, 1] for the fitting algorithm.
+
+====================================================   ======================================================
+
+.. rubric:: Methods
+
+============================================   =======================================================================================================
+
+Method                                                                                                                                         Summary
+
+============================================   =======================================================================================================
+:ref:`absorption_data <absorption_data>`       Read experimental absorption coefficient data and output impedance parameters for a boundary condition.
+
+:ref:`export_data <export_data>`                                                                                      Write the fitted data to a file.
+
+:ref:`export_model <export_model>`                                                        Write the impedance pole/residue model parameters to a file.
+
+:ref:`impedance_data <impedance_data>`                      Read experimental impedance data and output impedance parameters for a boundary condition.
+
+:ref:`import_parameters <import_parameters>`                                Import impedance pole/residue parameters from a file into a boundary zone.
+
+:ref:`reflection_data <reflection_data>`       Read experimental reflection coefficient data and output impedance parameters for a boundary condition.
+
+============================================   =======================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.convergence_tolerance = 1.0
+   solver_session.settings.setup.general.impedance_data_fitting.iterations = 1
+   solver_session.settings.setup.general.impedance_data_fitting.phase_mode = "zero"  # one of: zero, continuous
+   solver_session.settings.setup.general.impedance_data_fitting.residue_tolerance = 1.0
+   solver_session.settings.setup.general.impedance_data_fitting.verbosity = 1
+
+   solver_session.settings.setup.general.impedance_data_fitting.absorption_data(input_file="data-file-name", pole_residue_file="data-file-name", fitted_data_file="data-file-name")
+
+   solver_session.settings.setup.general.impedance_data_fitting.export_data(data_file="data-file-name")
+
+   solver_session.settings.setup.general.impedance_data_fitting.export_model(model_file="file-name")
+
+   solver_session.settings.setup.general.impedance_data_fitting.impedance_data(input_file="data-file-name", pole_residue_file="data-file-name", fitted_data_file="data-file-name")
+
+   solver_session.settings.setup.general.impedance_data_fitting.import_parameters(model_file="file-name", zone_name="name")
+
+   solver_session.settings.setup.general.impedance_data_fitting.reflection_data(input_file="data-file-name", pole_residue_file="data-file-name", fitted_data_file="data-file-name")
+

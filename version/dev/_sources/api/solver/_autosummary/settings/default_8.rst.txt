@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.default, design.optimizer.turbulence_model_design_tool.model.default, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.default, design.gradient_based.optimizer.turbulence_model_design_tool.model.default
+
+.. _default_8:
+
+default
+=======
+
+.. _default_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`default <default_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`default <default_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.default_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <default_8_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.default()
+

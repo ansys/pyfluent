@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.server.web_server, server.web_server
+
+.. _web_server:
+
+web_server
+==========
+
+.. _web_server_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`server <server>`.\ :ref:`web_server <web_server>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.web_server
+
+.. rubric:: Methods
+
+============================================   =================================
+
+Method                                                                   Summary
+
+============================================   =================================
+:ref:`print_server_info <print_server_info>`   Print the web server information.
+
+:ref:`start <start>`                                       Start the web server.
+
+:ref:`stop <stop>`                                          Stop the web server.
+
+============================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.web_server.print_server_info()
+
+   solver_session.settings.server.web_server.start(session_name="name", port=1, port_span=1, job_service_url="name", email_id="name")
+
+   solver_session.settings.server.web_server.stop()
+
+   solver_session.settings.server.web_server = "name"
+

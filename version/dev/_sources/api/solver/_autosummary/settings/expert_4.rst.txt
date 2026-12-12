@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.structure.expert, setup.models.structure.expert, solver_session.settings.setup.models.structure.expert.include_pop_in_fsi_force, setup.models.structure.expert.include_pop_in_fsi_force, solver_session.settings.setup.models.structure.expert.steady_2way_fsi, setup.models.structure.expert.steady_2way_fsi, solver_session.settings.setup.models.structure.expert.include_viscous_fsi_force, setup.models.structure.expert.include_viscous_fsi_force, solver_session.settings.setup.models.structure.expert.explicit_fsi_force, setup.models.structure.expert.explicit_fsi_force, solver_session.settings.setup.models.structure.expert.starting_t_re_initialization, setup.models.structure.expert.starting_t_re_initialization
+
+.. _expert_4:
+
+expert
+======
+
+.. _expert_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`structure <structure>`.\ :ref:`expert <expert_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_4
+
+.. rubric:: Attributes
+
+==================================================================   ===============================================
+
+Attribute                                                                                                    Summary
+
+==================================================================   ===============================================
+:ref:`explicit_fsi_force <explicit_fsi_force>`                                            Enable explicit fsi force.
+
+:ref:`include_pop_in_fsi_force <include_pop_in_fsi_force>`           Enable inclusion of operating p into fsi force.
+
+:ref:`include_viscous_fsi_force <include_viscous_fsi_force>`                  Enable inclusion of viscous fsi force.
+
+:ref:`starting_t_re_initialization <starting_t_re_initialization>`        Starting T-field re-initialization method.
+
+:ref:`steady_2way_fsi <steady_2way_fsi>`                                           Enable steady 2-way fsi workflow.
+
+==================================================================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.structure.expert.explicit_fsi_force = True
+   solver_session.settings.setup.models.structure.expert.include_pop_in_fsi_force = True
+   solver_session.settings.setup.models.structure.expert.include_viscous_fsi_force = True
+   solver_session.settings.setup.models.structure.expert.starting_t_re_initialization = "none"  # one of: none, use-existing-calculated-temperature
+   solver_session.settings.setup.models.structure.expert.steady_2way_fsi = True
+

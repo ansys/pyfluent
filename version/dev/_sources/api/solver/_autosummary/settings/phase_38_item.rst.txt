@@ -1,0 +1,65 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.turbulence, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.turbulence, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.thermal, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.thermal, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.radiation, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.radiation, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.species, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.species, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.discrete_phase, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.potential, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.potential, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.structure, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.structure, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.uds, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.uds, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.icing, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.icing, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.geometry, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.geometry
+
+.. _phase_38_item:
+
+phase_item
+==========
+
+.. _phase_38_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_38_item
+
+.. rubric:: Attributes
+
+========================================   ========================================================
+
+Attribute                                                                                   Summary
+
+========================================   ========================================================
+:ref:`discrete_phase <discrete_phase_4>`          Allows to change DPM model variables or settings.
+
+:ref:`geometry <geometry_8>`                 Allows to change geometry model variables or settings.
+
+:ref:`icing <icing_2>`                          Allows to change icing model variables or settings.
+
+:ref:`momentum <momentum_5>`                 Allows to change momentum model variables or settings.
+
+:ref:`multiphase <multiphase_7>`           Allows to change multiphase model variables or settings.
+
+:ref:`potential <potential_2>`              Allows to change potential model variables or settings.
+
+:ref:`radiation <radiation_5>`                      Radiation settings for this boundary-condition.
+
+:ref:`species <species_12>`                   Allows to change species model variables or settings.
+
+:ref:`structure <structure_1>`              Allows to change structure model variables or settings.
+
+:ref:`thermal <thermal_4>`                    Allows to change thermal model variables or settings.
+
+:ref:`turbulence <turbulence_5>`           Allows to change turbulence model variables or settings.
+
+:ref:`uds <uds>`                                  Allows to change UDS model variables or settings.
+
+========================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.mass_flow_outlet["name"].phase["name"].potential = "name"
+   solver_session.settings.setup.boundary_conditions.mass_flow_outlet["name"].phase["name"].species = "name"
+   solver_session.settings.setup.boundary_conditions.mass_flow_outlet["name"].phase["name"].thermal = "name"
+   solver_session.settings.setup.boundary_conditions.mass_flow_outlet["name"].phase["name"].turbulence = "name"
+

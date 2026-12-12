@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings.optimizer_type, design.optimizer.settings.optimizer_type, solver_session.settings.design.gradient_based.optimizer.settings.optimizer_type, design.gradient_based.optimizer.settings.optimizer_type
+
+.. _optimizer_type:
+
+optimizer_type
+==============
+
+.. _optimizer_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`optimizer_type <optimizer_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`optimizer_type <optimizer_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.optimizer_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <optimizer_type_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.settings.optimizer_type = "shape-opt"  # one of: shape-opt, topology-opt, turb-model-opt
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_jump, solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_jump
+
+.. _cfl_jump:
+
+cfl_jump
+========
+
+.. _cfl_jump_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`solution_based_pmn <solution_based_pmn>`.\ :ref:`cfl_jump <cfl_jump>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cfl_jump
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_jump = 1.0
+

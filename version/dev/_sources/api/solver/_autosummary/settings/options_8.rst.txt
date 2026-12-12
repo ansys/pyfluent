@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options, setup.dynamic_mesh.options, solver_session.settings.setup.dynamic_mesh.options.in_cylinder, setup.dynamic_mesh.options.in_cylinder, solver_session.settings.setup.dynamic_mesh.options.six_dof, setup.dynamic_mesh.options.six_dof, solver_session.settings.setup.dynamic_mesh.options.implicit_update, setup.dynamic_mesh.options.implicit_update, solver_session.settings.setup.dynamic_mesh.options.contact_detection, setup.dynamic_mesh.options.contact_detection, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements, setup.dynamic_mesh.options.periodic_displacements
+
+.. _options_8:
+
+options
+=======
+
+.. _options_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_8
+
+.. rubric:: Attributes
+
+======================================================   ===============================
+
+Attribute                                                                        Summary
+
+======================================================   ===============================
+:ref:`contact_detection <contact_detection>`                  'contact_detection' child.
+
+:ref:`implicit_update <implicit_update>`                        'implicit_update' child.
+
+:ref:`in_cylinder <in_cylinder>`                                    'in_cylinder' child.
+
+:ref:`periodic_displacements <periodic_displacements>`   'periodic_displacements' child.
+
+:ref:`six_dof <six_dof>`                                                'six_dof' child.
+
+======================================================   ===============================
+

@@ -1,0 +1,81 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram, results.report.discrete_phase.histogram, solver_session.settings.results.report.discrete_phase.histogram.histogram_selections, results.report.discrete_phase.histogram.histogram_selections, solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters, results.report.discrete_phase.histogram.histogram_parameters, solver_session.settings.results.report.discrete_phase.histogram.histogram_options, results.report.discrete_phase.histogram.histogram_options, solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram, results.report.discrete_phase.histogram.plot_write_histogram, solver_session.settings.results.report.discrete_phase.histogram.reduction, results.report.discrete_phase.histogram.reduction
+
+.. _histogram_1:
+
+histogram
+=========
+
+.. _histogram_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.histogram_1
+
+.. rubric:: Attributes
+
+==================================================   =================================================================================================
+
+Attribute                                                                                                                                      Summary
+
+==================================================   =================================================================================================
+:ref:`histogram_options <histogram_options>`                                                                                      The settings object.
+
+:ref:`histogram_parameters <histogram_parameters>`                                                                               The parameter object.
+
+:ref:`histogram_selections <histogram_selections>`                                        Make selections for the DPM sample histogram to be computed.
+
+:ref:`plot_write_histogram <plot_write_histogram>`   Commands to plot (or write a data file from) a distribution histogram based on a DPM sample file.
+
+:ref:`reduction <reduction>`                                             Pick a sample to reduce and set up the data reduction options and parameters.
+
+==================================================   =================================================================================================
+
+.. rubric:: Methods
+
+==========================================================   =================================================================================================================
+
+Method                                                                                                                                                                 Summary
+
+==========================================================   =================================================================================================================
+:ref:`compute_range <compute_range>`                                                                                             Compute minimum/maximum of a sample variable.
+
+:ref:`compute_sample <compute_sample>`                                                                                           Compute minimum/maximum of a sample variable.
+
+:ref:`delete_sample <delete_sample>`                                                          Delete a sample from the list of samples loaded into this Fluent session memory.
+
+:ref:`dpm_sample_contour_plots <dpm_sample_contour_plots>`   Prepare named expressions from data in a DPM sample file (collected at a cut plane surface) for contour plotting.
+
+:ref:`list_samples <list_samples>`                                                                                               Print a list of all samples currently loaded.
+
+:ref:`read_sample_file <read_sample_file>`                                                                                   Read a sample file and add it to the sample list.
+
+==========================================================   =================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram = "name"
+
+   solver_session.settings.results.report.discrete_phase.histogram.compute_range()
+
+   solver_session.settings.results.report.discrete_phase.histogram.compute_sample(sample="name", variable="name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.delete_sample(sample="name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.dpm_sample_contour_plots(sample_name="name", interval_size=1.0, writing_radial_profile_files_enabled=True)
+
+   solver_session.settings.results.report.discrete_phase.histogram.list_samples()
+
+   solver_session.settings.results.report.discrete_phase.histogram.read_sample_file(sample_file="file-name")
+

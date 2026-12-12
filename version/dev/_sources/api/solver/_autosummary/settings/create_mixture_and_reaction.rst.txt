@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.water_corrosion_pre.create_mixture_and_reaction, setup.models.species.water_corrosion_pre.create_mixture_and_reaction
+
+.. _create_mixture_and_reaction:
+
+create_mixture_and_reaction
+===========================
+
+.. _create_mixture_and_reaction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`water_corrosion_pre <water_corrosion_pre>`.\ :ref:`create_mixture_and_reaction <create_mixture_and_reaction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_mixture_and_reaction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.water_corrosion_pre.create_mixture_and_reaction()
+

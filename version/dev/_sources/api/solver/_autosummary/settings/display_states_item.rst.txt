@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.display_states.<name>, results.graphics.views.display_states.<name>, solver_session.settings.results.graphics.views.display_states.<name>.name, results.graphics.views.display_states.<name>.name, solver_session.settings.results.graphics.views.display_states.<name>.front_faces_transparent, results.graphics.views.display_states.<name>.front_faces_transparent, solver_session.settings.results.graphics.views.display_states.<name>.projection, results.graphics.views.display_states.<name>.projection, solver_session.settings.results.graphics.views.display_states.<name>.axes, results.graphics.views.display_states.<name>.axes, solver_session.settings.results.graphics.views.display_states.<name>.ruler, results.graphics.views.display_states.<name>.ruler, solver_session.settings.results.graphics.views.display_states.<name>.title, results.graphics.views.display_states.<name>.title, solver_session.settings.results.graphics.views.display_states.<name>.boundary_marker, results.graphics.views.display_states.<name>.boundary_marker, solver_session.settings.results.graphics.views.display_states.<name>.anti_aliasing, results.graphics.views.display_states.<name>.anti_aliasing, solver_session.settings.results.graphics.views.display_states.<name>.reflections, results.graphics.views.display_states.<name>.reflections, solver_session.settings.results.graphics.views.display_states.<name>.static_shadows, results.graphics.views.display_states.<name>.static_shadows, solver_session.settings.results.graphics.views.display_states.<name>.dynamic_shadows, results.graphics.views.display_states.<name>.dynamic_shadows, solver_session.settings.results.graphics.views.display_states.<name>.grid_plane, results.graphics.views.display_states.<name>.grid_plane, solver_session.settings.results.graphics.views.display_states.<name>.headlights, results.graphics.views.display_states.<name>.headlights, solver_session.settings.results.graphics.views.display_states.<name>.lighting, results.graphics.views.display_states.<name>.lighting, solver_session.settings.results.graphics.views.display_states.<name>.view_name, results.graphics.views.display_states.<name>.view_name, solver_session.settings.results.graphics.views.display_states.<name>.light_id, results.graphics.views.display_states.<name>.light_id
+
+.. _display_states_item:
+
+display_states_item
+===================
+
+.. _display_states_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`display_states <display_states>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_states_item
+
+.. rubric:: Attributes
+
+========================================================   =======================================================================
+
+Attribute                                                                                                                  Summary
+
+========================================================   =======================================================================
+:ref:`anti_aliasing <anti_aliasing>`                                            Controls whether or not lines and text are smooth.
+
+:ref:`axes <axes_2>`                                                          Controls whether or not the axes triad is displayed.
+
+:ref:`boundary_marker <boundary_marker>`                                   Controls whether or not boundary markers are displayed.
+
+:ref:`dynamic_shadows <dynamic_shadows>`                                    Controls whether or not dynamic shadows are displayed.
+
+:ref:`front_faces_transparent <front_faces_transparent>`                         Controls whether the front faces are transparent.
+
+:ref:`grid_plane <grid_plane>`                                                    Controls whether or not the grid plane is shown.
+
+:ref:`headlights <headlights>`                                                        Controls whether the headlight is on or off.
+
+:ref:`light_id <light_id>`                                                                Specifies the light id for the lighting.
+
+:ref:`lighting <lighting_1>`                                           Specifies the lighting method that is used for the display.
+
+:ref:`name <name_5>`                                                                                           Name of the object.
+
+:ref:`projection <projection_1>`                           Specifies whether the display is in a perspective or orthographic view.
+
+:ref:`reflections <reflections>`                                       Controls whether or not a reflection of the model is shown.
+
+:ref:`ruler <ruler>`                                                               Controls whether or not the ruler is displayed.
+
+:ref:`static_shadows <static_shadows>`                                       Controls whether or not static shadows are displayed.
+
+:ref:`title <title_1>`                                                        Controls whether or not the titles bar is displayed.
+
+:ref:`view_name <view_name>`                                                                                    View name setting.
+
+========================================================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.display_states["name"].anti_aliasing = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].axes = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].boundary_marker = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].dynamic_shadows = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].front_faces_transparent = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].grid_plane = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].headlights = "on"  # one of: on, off, automatic, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].light_id = "name"
+   solver_session.settings.results.graphics.views.display_states["name"].lighting = "automatic"  # one of: automatic, flat, gouraud, phong, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].name = "name"
+   solver_session.settings.results.graphics.views.display_states["name"].projection = "perspective"  # one of: perspective, orthographic, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].reflections = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].ruler = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].static_shadows = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].title = "enable"  # one of: enable, disable, dont-save
+   solver_session.settings.results.graphics.views.display_states["name"].view_name = "name"
+

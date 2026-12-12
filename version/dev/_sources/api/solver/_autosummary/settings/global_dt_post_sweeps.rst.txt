@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.fixed_cycle_parameters.global_dt_post_sweeps, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.fixed_cycle_parameters.global_dt_post_sweeps
+
+.. _global_dt_post_sweeps:
+
+global_dt_post_sweeps
+=====================
+
+.. _global_dt_post_sweeps_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`amg_controls_scalar <amg_controls_scalar>`.\ :ref:`fixed_cycle_parameters <fixed_cycle_parameters>`.\ :ref:`global_dt_post_sweeps <global_dt_post_sweeps>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.global_dt_post_sweeps
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.fixed_cycle_parameters.global_dt_post_sweeps = 1
+

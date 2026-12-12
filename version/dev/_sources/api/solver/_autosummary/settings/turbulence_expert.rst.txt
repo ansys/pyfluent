@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.turbulence_expert, setup.models.turbulence.turbulence_expert, solver_session.settings.setup.models.turbulence.turbulence_expert.k_omega_vorticity_based_production, setup.models.turbulence.turbulence_expert.k_omega_vorticity_based_production, solver_session.settings.setup.models.turbulence.turbulence_expert.kw_add_sas, setup.models.turbulence.turbulence_expert.kw_add_sas, solver_session.settings.setup.models.turbulence.turbulence_expert.kw_add_des, setup.models.turbulence.turbulence_expert.kw_add_des, solver_session.settings.setup.models.turbulence.turbulence_expert.turbulence_damping, setup.models.turbulence.turbulence_expert.turbulence_damping, solver_session.settings.setup.models.turbulence.turbulence_expert.rke_cmu_rotation_term, setup.models.turbulence.turbulence_expert.rke_cmu_rotation_term, solver_session.settings.setup.models.turbulence.turbulence_expert.turb_non_newtonian, setup.models.turbulence.turbulence_expert.turb_non_newtonian, solver_session.settings.setup.models.turbulence.turbulence_expert.non_newtonian_modification, setup.models.turbulence.turbulence_expert.non_newtonian_modification, solver_session.settings.setup.models.turbulence.turbulence_expert.turb_pk_compressible, setup.models.turbulence.turbulence_expert.turb_pk_compressible, solver_session.settings.setup.models.turbulence.turbulence_expert.thermal_p_function, setup.models.turbulence.turbulence_expert.thermal_p_function, solver_session.settings.setup.models.turbulence.turbulence_expert.restore_sst_v61, setup.models.turbulence.turbulence_expert.restore_sst_v61
+
+.. _turbulence_expert:
+
+turbulence_expert
+=================
+
+.. _turbulence_expert_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`turbulence_expert <turbulence_expert>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence_expert
+
+.. rubric:: Attributes
+
+==============================================================================   ===================================================================
+
+Attribute                                                                                                                                    Summary
+
+==============================================================================   ===================================================================
+:ref:`k_omega_vorticity_based_production <k_omega_vorticity_based_production>`                            Enable/disable vorticity based production.
+
+:ref:`kw_add_des <kw_add_des>`                                                            Enable/disable DES-mode with the current turbulence model.
+
+:ref:`kw_add_sas <kw_add_sas>`                                                        Enable/disable the SAS-mode with the current turbulence model.
+
+:ref:`non_newtonian_modification <non_newtonian_modification>`                    Enable/disable non-Newtonian modification for Lam-Bremhorst model.
+
+:ref:`restore_sst_v61 <restore_sst_v61>`                                                                     Enable/disable SST formulation of v6.1.
+
+:ref:`rke_cmu_rotation_term <rke_cmu_rotation_term>`                                        Enable/disable inclusion of omega in the Cmu definition.
+
+:ref:`thermal_p_function <thermal_p_function>`                                                            Enable/disable the Jayatilleke P function.
+
+:ref:`turb_non_newtonian <turb_non_newtonian>`                                                   Enable/disable turbulence for non-Newtonian fluids.
+
+:ref:`turb_pk_compressible <turb_pk_compressible>`                               Enable/disable turbulent production due to compressible divergence.
+
+:ref:`turbulence_damping <turbulence_damping>`                                                                           Turbulence Damping options.
+
+==============================================================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.turbulence_expert.k_omega_vorticity_based_production = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.kw_add_des = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.kw_add_sas = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.non_newtonian_modification = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.restore_sst_v61 = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.rke_cmu_rotation_term = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.thermal_p_function = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.turb_non_newtonian = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.turb_pk_compressible = True
+

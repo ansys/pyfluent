@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _thread_name_list:
+
+thread_name_list
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thread_name_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.mechanical_apdl(file_name="file-name", thread_name_list=["name"])
+

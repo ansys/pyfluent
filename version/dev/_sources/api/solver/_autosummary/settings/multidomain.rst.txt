@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain, parallel.multidomain, solver_session.settings.parallel.multidomain.conjugate_heat_transfer, parallel.multidomain.conjugate_heat_transfer, solver_session.settings.parallel.multidomain.solve, parallel.multidomain.solve
+
+.. _multidomain:
+
+multidomain
+===========
+
+.. _multidomain_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multidomain
+
+.. rubric:: Attributes
+
+========================================================   ===================================
+
+Attribute                                                                              Summary
+
+========================================================   ===================================
+:ref:`conjugate_heat_transfer <conjugate_heat_transfer>`   The conjugate heat transfer object.
+
+:ref:`solve <solve_1>`                                           The multidomain solve object.
+
+========================================================   ===================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.solve = "name"
+

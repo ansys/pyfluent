@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating, setup.models.echemistry.lithium_battery.aging_model.li_plating, solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.current_exchange_density, setup.models.echemistry.lithium_battery.aging_model.li_plating.current_exchange_density, solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.cathodic_transfer_coefficient, setup.models.echemistry.lithium_battery.aging_model.li_plating.cathodic_transfer_coefficient, solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.equilibrium_potential, setup.models.echemistry.lithium_battery.aging_model.li_plating.equilibrium_potential, solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.molecular_weight, setup.models.echemistry.lithium_battery.aging_model.li_plating.molecular_weight, solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.density, setup.models.echemistry.lithium_battery.aging_model.li_plating.density, solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.spliting_coefficient, setup.models.echemistry.lithium_battery.aging_model.li_plating.spliting_coefficient
+
+.. _li_plating:
+
+li_plating
+==========
+
+.. _li_plating_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`aging_model <aging_model>`.\ :ref:`li_plating <li_plating>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.li_plating
+
+.. rubric:: Attributes
+
+====================================================================   =================================================
+
+Attribute                                                                                                        Summary
+
+====================================================================   =================================================
+:ref:`cathodic_transfer_coefficient <cathodic_transfer_coefficient>`                      Cathodic transfer coefficient.
+
+:ref:`current_exchange_density <current_exchange_density>`             Current exchange density for Li-plating reaction.
+
+:ref:`density <density_1>`                                                                           Li-plating density.
+
+:ref:`equilibrium_potential <equilibrium_potential_1>`                                 Li-plating equilibrium potential.
+
+:ref:`molecular_weight <molecular_weight_2>`                                                Li-plating molecular weight.
+
+:ref:`spliting_coefficient <spliting_coefficient>`                                                 Spliting coefficient.
+
+====================================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.cathodic_transfer_coefficient = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.current_exchange_density = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.density = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.equilibrium_potential = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.molecular_weight = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.li_plating.spliting_coefficient = 1.0
+

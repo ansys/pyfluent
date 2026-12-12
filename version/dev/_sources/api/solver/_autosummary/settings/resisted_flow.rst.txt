@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.customize_inputs, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.customize_inputs, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.correction_coefficient, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.correction_coefficient, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.pressure_drop_formulation, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.pressure_drop_formulation, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.gap_length, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.gap_length, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.gap_width, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.gap_width, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.relative_velocity_formulation, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.relative_velocity_formulation
+
+.. _resisted_flow:
+
+resisted_flow
+=============
+
+.. _resisted_flow_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_modeling <flow_modeling>`.\ :ref:`reduced_order_model <reduced_order_model>`.\ :ref:`resisted_flow <resisted_flow>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.resisted_flow
+
+.. rubric:: Attributes
+
+======================================================================   ============================================================================================================
+
+Attribute                                                                                                                                                                     Summary
+
+======================================================================   ============================================================================================================
+:ref:`correction_coefficient <correction_coefficient>`                                                        Correction coefficient for the resisted flow pressure-drop formulation.
+
+:ref:`customize_inputs <customize_inputs_1>`                                                 Enable manual specification of the correction coefficient and pressure-drop formulation.
+
+:ref:`gap_length <gap_length>`                                           Characteristic length of the gap cross-section used in Couette-Poiseuille or Planar-Poiseuille formulations.
+
+:ref:`gap_width <gap_width>`                                              Characteristic width of the gap cross-section used in Couette-Poiseuille or Planar-Poiseuille formulations.
+
+:ref:`pressure_drop_formulation <pressure_drop_formulation>`                                                  Analytical expression used to compute the pressure drop across the gap.
+
+:ref:`relative_velocity_formulation <relative_velocity_formulation_1>`                                Enable relative velocity formulation for Local Planar-Poiseuille resisted flow.
+
+======================================================================   ============================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.correction_coefficient = 1.0
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.customize_inputs = True
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.gap_length = 1.0
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.gap_width = 1.0
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.pressure_drop_formulation = "couette-poiseuille"  # one of: couette-poiseuille, planar-poiseuille, local-planar-poiseuille
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.relative_velocity_formulation = True
+

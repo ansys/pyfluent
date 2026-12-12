@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type.file_name, setup.models.discrete_phase.injections.<name>.injection_type.file_name
+
+.. _file_name_2_1:
+
+file_name
+=========
+
+.. _file_name_2_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`injection_type <injection_type>`.\ :ref:`file_name <file_name_2_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_name_2_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].injection_type.file_name = "file-name"
+

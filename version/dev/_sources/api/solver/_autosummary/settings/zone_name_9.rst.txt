@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _zone_name_9:
+
+zone_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_name_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.rename_to_default(zone_name=["name"], abbrev=True, exclude=True)
+

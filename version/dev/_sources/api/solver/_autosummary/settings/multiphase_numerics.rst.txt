@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics, solution.methods.multiphase_numerics, solver_session.settings.solution.methods.multiphase_numerics.porous_media, solution.methods.multiphase_numerics.porous_media, solver_session.settings.solution.methods.multiphase_numerics.compressible_flow, solution.methods.multiphase_numerics.compressible_flow, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters, solution.methods.multiphase_numerics.boiling_parameters, solver_session.settings.solution.methods.multiphase_numerics.viscous_flow, solution.methods.multiphase_numerics.viscous_flow, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer, solution.methods.multiphase_numerics.heat_mass_transfer, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions, solution.methods.multiphase_numerics.interphase_interactions, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls, solution.methods.multiphase_numerics.advanced_stability_controls, solver_session.settings.solution.methods.multiphase_numerics.default_controls, solution.methods.multiphase_numerics.default_controls, solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls, solution.methods.multiphase_numerics.face_pressure_controls, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization, solution.methods.multiphase_numerics.solution_stabilization, solver_session.settings.solution.methods.multiphase_numerics.energy, solution.methods.multiphase_numerics.energy, solver_session.settings.solution.methods.multiphase_numerics.species, solution.methods.multiphase_numerics.species
+
+.. _multiphase_numerics:
+
+multiphase_numerics
+===================
+
+.. _multiphase_numerics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiphase_numerics
+
+.. rubric:: Attributes
+
+================================================================   =====================================================================
+
+Attribute                                                                                                                        Summary
+
+================================================================   =====================================================================
+:ref:`advanced_stability_controls <advanced_stability_controls>`                                 Stability controls for multiphase flow.
+
+:ref:`boiling_parameters <boiling_parameters>`                                                     Multiphase boiling parameters object.
+
+:ref:`compressible_flow <compressible_flow>`                                            Multiphase compressible numerics options object.
+
+:ref:`default_controls <default_controls>`                                                           Multiphase default controls object.
+
+:ref:`energy <energy_1>`                                                                               Multiphase energy options object.
+
+:ref:`face_pressure_controls <face_pressure_controls>`                                         The face pressure expert controls object.
+
+:ref:`heat_mass_transfer <heat_mass_transfer_1>`                   Multiphase interphase heat and mass transfer numerics options object.
+
+:ref:`interphase_interactions <interphase_interactions>`                                      The interphase interaction options object.
+
+:ref:`porous_media <porous_media>`                                                Multiphase miscellaneous porous media numerics object.
+
+:ref:`solution_stabilization <solution_stabilization_2>`                                              VOF solution stabilization object.
+
+:ref:`species <species_15>`                                                                           Multiphase species options object.
+
+:ref:`viscous_flow <viscous_flow>`                                                      Multiphase viscous flow numerics options object.
+
+================================================================   =====================================================================
+

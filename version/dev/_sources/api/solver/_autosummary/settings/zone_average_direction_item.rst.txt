@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.pressure_jump_specification.zone_average_direction.<index>, setup.physics.boundaries.fan.<name>.pressure_jump_specification.zone_average_direction.<index>, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.zone_average_direction.<index>, setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.zone_average_direction.<index>, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.zone_average_direction.<index>, setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.zone_average_direction.<index>, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.zone_average_direction.<index>, setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.zone_average_direction.<index>, solver_session.settings.setup.boundary_conditions.fan.<name>.pressure_jump_specification.zone_average_direction.<index>, setup.boundary_conditions.fan.<name>.pressure_jump_specification.zone_average_direction.<index>
+
+.. _zone_average_direction_item:
+
+zone_average_direction_item
+===========================
+
+.. _zone_average_direction_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`zone_average_direction <zone_average_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`zone_average_direction <zone_average_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`zone_average_direction <zone_average_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`zone_average_direction <zone_average_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`zone_average_direction <zone_average_direction>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_average_direction_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <zone_average_direction_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].pressure_jump_specification.zone_average_direction[0] = 1.0
+

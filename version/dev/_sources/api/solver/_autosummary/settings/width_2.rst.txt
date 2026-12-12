@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attributes.width, results.graphics.pathline.<name>.style_attributes.width, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.width, results.graphics.particle_track.<name>.style_attributes.width
+
+.. _width_2:
+
+width
+=====
+
+.. _width_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`width <width_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`width <width_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.width_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <width_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.width = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.iteration_at_creation_or_edit, solution.monitor.convergence_conditions.convergence_reports.<name>.iteration_at_creation_or_edit
+
+.. _iteration_at_creation_or_edit:
+
+iteration_at_creation_or_edit
+=============================
+
+.. _iteration_at_creation_or_edit_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`convergence_conditions <convergence_conditions>`.\ :ref:`convergence_reports <convergence_reports>`\ ``["name"]``.\ :ref:`iteration_at_creation_or_edit <iteration_at_creation_or_edit>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iteration_at_creation_or_edit
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].iteration_at_creation_or_edit = 1
+

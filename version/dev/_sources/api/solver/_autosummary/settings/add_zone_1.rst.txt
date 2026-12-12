@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.add_zone, setup.models.sofc.electrolyte_porous.tortuosity_interface.add_zone, solver_session.settings.setup.models.sofc.electrolyte_porous.pore_size_interface.add_zone, setup.models.sofc.electrolyte_porous.pore_size_interface.add_zone, solver_session.settings.setup.models.sofc.electric_field.conductive_regions.add_zone, setup.models.sofc.electric_field.conductive_regions.add_zone, solver_session.settings.setup.models.sofc.electric_field.contact_resistance_regions.add_zone, setup.models.sofc.electric_field.contact_resistance_regions.add_zone, solver_session.settings.setup.models.pemfc.advanced.contact_resis.add_zone, setup.models.pemfc.advanced.contact_resis.add_zone
+
+.. _add_zone_1:
+
+add_zone
+========
+
+.. _add_zone_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`tortuosity_interface <tortuosity_interface>`.\ :ref:`add_zone <add_zone_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`pore_size_interface <pore_size_interface>`.\ :ref:`add_zone <add_zone_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`conductive_regions <conductive_regions>`.\ :ref:`add_zone <add_zone_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`contact_resistance_regions <contact_resistance_regions>`.\ :ref:`add_zone <add_zone_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`contact_resis <contact_resis_1>`.\ :ref:`add_zone <add_zone_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_zone_1
+
+.. rubric:: Arguments
+
+==============================   ================================
+
+Argument                                                  Summary
+
+==============================   ================================
+:ref:`value <value_16>`              Value in add-zone operation.
+
+:ref:`zone_name <zone_name_8>`   Zone name in add-zone operation.
+
+==============================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <add_zone_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.add_zone(zone_name="name", value=1.0)
+

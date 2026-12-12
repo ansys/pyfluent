@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace, parameter_workspace, solver_session.settings.parameter_workspace.parameters, parameter_workspace.parameters, solver_session.settings.parameter_workspace.parametric_studies, parameter_workspace.parametric_studies, solver_session.settings.parameter_workspace.current_parametric_study, parameter_workspace.current_parametric_study
+
+.. _parameter_workspace:
+
+parameter_workspace
+===================
+
+.. _parameter_workspace_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameter_workspace
+
+.. rubric:: Attributes
+
+==========================================================   ==========================================================================================
+
+Attribute                                                                                                                                       Summary
+
+==========================================================   ==========================================================================================
+:ref:`current_parametric_study <current_parametric_study>`                                                            Name of Current Parametric Study.
+
+:ref:`parameters <parameters_15>`                             Provides access to define, manage, and monitor input/output parameters in the simulation.
+
+:ref:`parametric_studies <parametric_studies>`               Accesses tools for creating, managing, and analyzing parametric studies and design points.
+
+==========================================================   ==========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.current_parametric_study = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.server.web_server.stop, server.web_server.stop
+
+.. _stop:
+
+stop
+====
+
+.. _stop_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`server <server>`.\ :ref:`web_server <web_server>`.\ :ref:`stop <stop>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stop
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.web_server.stop()
+

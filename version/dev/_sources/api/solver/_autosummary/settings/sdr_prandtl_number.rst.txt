@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number, setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number, solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.option, setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.option, solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.value, setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.value, solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.user_defined, setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.user_defined
+
+.. _sdr_prandtl_number:
+
+sdr_prandtl_number
+==================
+
+.. _sdr_prandtl_number_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`sdr_prandtl_number <sdr_prandtl_number>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sdr_prandtl_number
+
+.. rubric:: Attributes
+
+====================================   =============================================
+
+Attribute                                                                    Summary
+
+====================================   =============================================
+:ref:`option <option_6>`                                  SDR Prandtl number option.
+
+:ref:`user_defined <user_defined_3>`   User-Defined Function for SDR Prandtl number.
+
+:ref:`value <value_3>`                        Constant value for SDR Prandtl number.
+
+====================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.option = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.user_defined = "name"
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.value = 1.0
+

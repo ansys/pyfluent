@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.fwh_options.correlation_length_2d, setup.models.acoustics.fwh_options.correlation_length_2d
+
+.. _correlation_length_2d:
+
+correlation_length_2d
+=====================
+
+.. _correlation_length_2d_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`fwh_options <fwh_options>`.\ :ref:`correlation_length_2d <correlation_length_2d>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.correlation_length_2d
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.fwh_options.correlation_length_2d = 1.0
+

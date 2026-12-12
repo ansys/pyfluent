@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor, setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor
+
+.. _gaussian_factor:
+
+gaussian_factor
+===============
+
+.. _gaussian_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`node_based_averaging <node_based_averaging>`.\ :ref:`gaussian_factor <gaussian_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gaussian_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor = 1.0
+

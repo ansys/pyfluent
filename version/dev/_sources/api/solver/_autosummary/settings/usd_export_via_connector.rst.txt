@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options.usd_export_via_connector, results.graphics.raytracing_options.usd_export_via_connector
+
+.. _usd_export_via_connector:
+
+usd_export_via_connector
+========================
+
+.. _usd_export_via_connector_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`.\ :ref:`usd_export_via_connector <usd_export_via_connector>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.usd_export_via_connector
+
+.. rubric:: Arguments
+
+========================================   =================================================
+
+Argument                                                                             Summary
+
+========================================   =================================================
+:ref:`colormap_name <colormap_name>`                                      The colormap name.
+
+:ref:`field_name <field_name_2>`                                             The field name.
+
+:ref:`max_value <max_value_2>`                                            The maximum value.
+
+:ref:`min_value <min_value_2>`                                            The minimum value.
+
+:ref:`node_values <node_values_4>`                               Whether to use node values.
+
+:ref:`num_levels <num_levels>`                                         The number of levels.
+
+:ref:`object_name <object_name_4>`         The object name that needs to be exported to USD.
+
+:ref:`output_usd_path <output_usd_path>`                 The path where USD should be saved.
+
+:ref:`surface_names <surface_names_2>`                    Surface ids to be exported to USD.
+
+========================================   =================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.usd_export_via_connector(output_usd_path="file-name", surface_names=["name"], object_name="name", colormap_name="name", num_levels=1, min_value=1.0, max_value=1.0, node_values=True, field_name="name")
+

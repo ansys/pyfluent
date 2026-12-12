@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>, setup.models.discrete_phase.injections.<name>, solver_session.settings.setup.models.discrete_phase.injections.<name>.name, setup.models.discrete_phase.injections.<name>.name, solver_session.settings.setup.models.discrete_phase.injections.<name>.particle_type, setup.models.discrete_phase.injections.<name>.particle_type, solver_session.settings.setup.models.discrete_phase.injections.<name>.material, setup.models.discrete_phase.injections.<name>.material, solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction, setup.models.discrete_phase.injections.<name>.interaction, solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type, setup.models.discrete_phase.injections.<name>.injection_type, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values, setup.models.discrete_phase.injections.<name>.initial_values, solver_session.settings.setup.models.discrete_phase.injections.<name>.particle_reinjector, setup.models.discrete_phase.injections.<name>.particle_reinjector, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models, setup.models.discrete_phase.injections.<name>.physical_models, solver_session.settings.setup.models.discrete_phase.injections.<name>.parcel_method, setup.models.discrete_phase.injections.<name>.parcel_method, solver_session.settings.setup.models.discrete_phase.injections.<name>.user_defined_functions, setup.models.discrete_phase.injections.<name>.user_defined_functions
+
+.. _injections_item:
+
+injections_item
+===============
+
+.. _injections_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injections_item
+
+.. rubric:: Attributes
+
+========================================================   ===========================================================================================
+
+Attribute                                                                                                                                      Summary
+
+========================================================   ===========================================================================================
+:ref:`initial_values <initial_values>`                                                                         Lagrangian particle initial properties.
+
+:ref:`injection_type <injection_type>`                                       Define the type of the injection, including surface, file, and atomizers.
+
+:ref:`interaction <interaction_1>`                                                                               Lagrangian two-way coupling settings.
+
+:ref:`material <material_2>`                               Pick a particle material, appropriate for the particle type, from the case or the database.
+
+:ref:`name <name_5>`                                                                                                               Name of the object.
+
+:ref:`parcel_method <parcel_method>`                                                                                Lagrangian parcel method settings.
+
+:ref:`particle_reinjector <particle_reinjector>`                                                             Lagrangian particle reinjection settings.
+
+:ref:`particle_type <particle_type>`                                                                                                   Particle type:.
+
+:ref:`physical_models <physical_models_1>`                                                                        Lagrangian physical models settings.
+
+:ref:`user_defined_functions <user_defined_functions_2>`                                                                 DPM Injection User Functions.
+
+========================================================   ===========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].material = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].name = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].particle_type = "name"
+

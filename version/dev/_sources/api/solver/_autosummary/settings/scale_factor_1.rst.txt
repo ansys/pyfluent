@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _scale_factor_1:
+
+scale_factor
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scale_factor_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # quantity: one of: acceleration, angle, angular-velocity, area, area-inverse, area-per-time, area-time-inverse, area-temperature, collision-rate, nucleation-rate, concentration, contact-resistance, contact-resistance-vol, crank-angle, crank-angular-velocity, current, current-density, current-vol-density, density, density-gradient, density-inverse, density*specific-energy, density*specific-heat, density*time, density*velocity, depth, elec-capacity, elec-charge, elec-charge-density, elec-charge-flux-density, elec-concentration, elec-conductivity, elec-contact-resistance, elec-field, elec-permittivity, elec-resistivity, elec-resistance, energy, energy-density, force, force-per-area, force-per-volume, force*time-per-volume, frequency, gas-constant, heat-flux, heat-flux-resolved, heat-generation-rate, heat-transfer-coefficient, ignition-energy, kinematic-viscosity, length, length-inverse, length-temperature, length-time-inverse, length4-per-time, mag-permeability, mass, mass-diffusivity, mass-flow, mass-flow-per-depth, mass-flow-per-time, mass-flux, mass-over-velocity, mass-transfer-rate, mole-transfer-rate, surface-mole-transfer-rate, mole-specific-energy, mole-specific-entropy, molec-wt, moment, moment-of-inertia, momentum, no-unit, number-density, particles-conc, particles-rate, percentage, power, power-per-time, pressure, mole-con-henry-const, pressure-gradient, pressure-time-derivative, pressure-time-deriv-sqr, pressure-2nd-time-derivative, resistance, site-density, soot-formation-constant-unit, soot-limiting-nuclei-rate, soot-linear-termination, soot-oxidation-constant, soot-pre-exponential-constant, soot-surface-growth-scale-factor, soot-sitespecies-concentration, source-elliptic-relaxation-function, source-energy, source-kinetic-energy, source-mass, source-momentum, source-specific-dissipation-rate, source-temperature-variance, source-turbulent-dissipation-rate, source-turbulent-viscosity, specific-area, specific-energy, specific-heat, spring-constant, spring-constant-angular, stefan-boltzmann-constant, surface-density, surface-tension, surface-tension-gradient, temperature, temperature-difference, temperature-gradient, temperature-inverse, temperature-variance, thermal-conductivity, thermal-resistivity, thermal-resistance, thermophoretic-diffusivity, time, time-inverse, time-inverse-squared, time-inverse-cubed, turb-kinetic-energy-production, turbulent-energy-diss-rate, turbulent-energy-diss-rate-gradient, turbulent-kinetic-energy, turbulent-kinetic-energy-gradient, univ-gas-constant, velocity, velocity-inverse, velocity-squared, viscosity, viscosity-consistency-index, volume, volume-flow-rate, volume-flow-rate-per-depth, volume-inverse, volume-temperature, voltage, wave-length, youngs-modulus
+   solver_session.settings.setup.general.units_settings.new_unit(quantity="acceleration", units_name="name", scale_factor=1.0, offset=1.0)
+

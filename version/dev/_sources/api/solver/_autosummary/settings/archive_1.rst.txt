@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.project.archive, file.project.archive
+
+.. _archive_1:
+
+archive
+=======
+
+.. _archive_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`project <project>`.\ :ref:`archive <archive_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.archive_1
+
+.. rubric:: Arguments
+
+====================================   =============================
+
+Argument                                                     Summary
+
+====================================   =============================
+:ref:`archive_name <archive_name_1>`   The path of the archive file.
+
+====================================   =============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.archive(archive_name="file-name")
+

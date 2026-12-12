@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jea, setup.models.echemistry.electrolysis.parameters.anode_jea
+
+.. _anode_jea:
+
+anode_jea
+=========
+
+.. _anode_jea_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`parameters <parameters_4>`.\ :ref:`anode_jea <anode_jea>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_jea
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jea = 1.0
+

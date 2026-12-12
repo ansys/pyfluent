@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.async_optimize, file.async_optimize
+
+.. _async_optimize:
+
+async_optimize
+==============
+
+.. _async_optimize_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`async_optimize <async_optimize>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.async_optimize
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.async_optimize = True
+

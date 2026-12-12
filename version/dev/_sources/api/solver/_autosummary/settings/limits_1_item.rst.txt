@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.limits.<name>, design.optimizer.turbulence_model_design_tool.design_variables.limits.<name>, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.limits.<name>, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.limits.<name>
+
+.. _limits_1_item:
+
+limits_item
+===========
+
+.. _limits_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`design_variables <design_variables>`.\ :ref:`limits <limits_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`design_variables <design_variables>`.\ :ref:`limits <limits_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.limits_1_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <limits_1_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.limits["name"] = [1.0]
+

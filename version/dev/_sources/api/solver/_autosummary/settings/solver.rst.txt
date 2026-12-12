@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.solver, setup.general.solver, solver_session.settings.setup.general.solver.type, setup.general.solver.type, solver_session.settings.setup.general.solver.two_dim_space, setup.general.solver.two_dim_space, solver_session.settings.setup.general.solver.velocity_formulation, setup.general.solver.velocity_formulation, solver_session.settings.setup.general.solver.time, setup.general.solver.time
+
+.. _solver:
+
+solver
+======
+
+.. _solver_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`solver <solver>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solver
+
+.. rubric:: Attributes
+
+==================================================   ====================================================
+
+Attribute                                                                                         Summary
+
+==================================================   ====================================================
+:ref:`time <time>`                                   Solution model formulation type. Steady or Unsteady.
+
+:ref:`two_dim_space <two_dim_space>`                                    The 2D space type for the solver.
+
+:ref:`type <type_4>`                                                                         Solver type.
+
+:ref:`velocity_formulation <velocity_formulation>`                                  Velocity formulation.
+
+==================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.solver.time = "steady"  # one of: steady, transient, unsteady-1st-order, unsteady-2nd-order, unsteady-2nd-order-bounded, explicit
+   solver_session.settings.setup.general.solver.two_dim_space = "swirl"  # one of: swirl, axisymmetric, planar
+   solver_session.settings.setup.general.solver.type = "pressure-based"  # one of: pressure-based, density-based-implicit, density-based-explicit, direct-simulation-monte-carlo
+   solver_session.settings.setup.general.solver.velocity_formulation = "relative"  # one of: relative, absolute
+

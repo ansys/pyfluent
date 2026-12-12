@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.calculation, design.optimizer.calculation, solver_session.settings.design.gradient_based.optimizer.calculation, design.gradient_based.optimizer.calculation
+
+.. _calculation_1:
+
+calculation
+===========
+
+.. _calculation_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation <calculation_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation <calculation_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calculation_1
+
+.. rubric:: Methods
+
+================================   ================================================================================
+
+Method                                                                                                      Summary
+
+================================   ================================================================================
+:ref:`initialize <initialize_4>`                                               Initialize gradient-based optimizer.
+
+:ref:`interrupt <interrupt_3>`                                                      Interrupt optimization process.
+
+:ref:`optimize <optimize>`         Disable warnings detecting possibly wrong settings before running the optimizer.
+
+:ref:`reset <reset_4>`                                                              Reset gradient-based optimizer.
+
+:ref:`summarize <summarize>`                                       Summarize results from gradient-based optimizer.
+
+================================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <calculation_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.calculation.initialize(turbulence_design_variables=True)
+
+   # interrupt_at: one of: end of design iteration, now
+   solver_session.settings.design.optimizer.calculation.interrupt(interrupt_at="end of design iteration")
+
+   solver_session.settings.design.optimizer.calculation.optimize(current_warnings=["name"], disable_settings_validation=True)
+
+   solver_session.settings.design.optimizer.calculation.reset()
+
+   solver_session.settings.design.optimizer.calculation.summarize()
+
+   solver_session.settings.design.optimizer.calculation = "name"
+

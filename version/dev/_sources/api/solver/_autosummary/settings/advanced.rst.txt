@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.tracking.advanced, setup.models.discrete_phase.tracking.advanced, solver_session.settings.setup.models.discrete_phase.tracking.advanced.reference_frame, setup.models.discrete_phase.tracking.advanced.reference_frame, solver_session.settings.setup.models.discrete_phase.tracking.advanced.tracking_statistics_format, setup.models.discrete_phase.tracking.advanced.tracking_statistics_format, solver_session.settings.setup.models.discrete_phase.tracking.advanced.verbosity, setup.models.discrete_phase.tracking.advanced.verbosity, solver_session.settings.setup.models.discrete_phase.tracking.advanced.randomize_every_iteration, setup.models.discrete_phase.tracking.advanced.randomize_every_iteration, solver_session.settings.setup.models.discrete_phase.tracking.advanced.randomize_every_timestep, setup.models.discrete_phase.tracking.advanced.randomize_every_timestep, solver_session.settings.setup.models.discrete_phase.tracking.advanced.immediate_tracking_of_spawned_particles_enabled, setup.models.discrete_phase.tracking.advanced.immediate_tracking_of_spawned_particles_enabled
+
+.. _advanced:
+
+advanced
+========
+
+.. _advanced_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`tracking <tracking>`.\ :ref:`advanced <advanced>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advanced
+
+.. rubric:: Attributes
+
+========================================================================================================   =========================================================================================================
+
+Attribute                                                                                                                                                                                                    Summary
+
+========================================================================================================   =========================================================================================================
+:ref:`immediate_tracking_of_spawned_particles_enabled <immediate_tracking_of_spawned_particles_enabled>`                          Enables tracking of newly spawned particles immediately within the same time step.
+
+:ref:`randomize_every_iteration <randomize_every_iteration>`                                                                                                Re-randomizes all stochastic modeling at each iteration.
+
+:ref:`randomize_every_timestep <randomize_every_timestep>`                                                                                                  Re-randomizes all stochastic modeling at each time step.
+
+:ref:`reference_frame <reference_frame>`                                                                   Tracks particles in the absolute reference frame (recommended default is relative frame unless required).
+
+:ref:`tracking_statistics_format <tracking_statistics_format>`                                                                                                     Selects the format of tracking statistics output.
+
+:ref:`verbosity <verbosity_3>`                                                                                                                    Sets the particle tracker verbosity level for diagnostic messages.
+
+========================================================================================================   =========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.immediate_tracking_of_spawned_particles_enabled = True
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.randomize_every_iteration = True
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.randomize_every_timestep = True
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.reference_frame = "name"
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.tracking_statistics_format = "name"
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.verbosity = 1
+

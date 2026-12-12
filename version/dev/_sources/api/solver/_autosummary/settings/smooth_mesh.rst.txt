@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.smooth_mesh, mesh.smooth_mesh
+
+.. _smooth_mesh:
+
+smooth_mesh
+===========
+
+.. _smooth_mesh_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`smooth_mesh <smooth_mesh>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smooth_mesh
+
+.. rubric:: Arguments
+
+==================================================   ==================================================================
+
+Argument                                                                                                        Summary
+
+==================================================   ==================================================================
+:ref:`number_of_iterations <number_of_iterations>`                                  The number of smoothing iterations.
+
+:ref:`percentage_of_cells <percentage_of_cells>`     The threhold percentage of cells above which smoothing is applied.
+
+:ref:`relaxation_factor <relaxation_factor>`                                           The smoothing relaxation factor.
+
+:ref:`skewness_threshold <skewness_threshold>`          The threhold quality of cells above which smoothing is applied.
+
+:ref:`type_of_smoothing <type_of_smoothing>`                                                      The smoothing method.
+
+==================================================   ==================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.smooth_mesh(type_of_smoothing="name", number_of_iterations=1, relaxation_factor=1.0, percentage_of_cells=1.0, skewness_threshold=1.0)
+

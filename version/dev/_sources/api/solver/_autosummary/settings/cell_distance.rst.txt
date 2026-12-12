@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.boundary_layer.cell_distance, mesh.adapt.predefined_criteria.boundary_layer.cell_distance
+
+.. _cell_distance:
+
+cell_distance
+=============
+
+.. _cell_distance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`boundary_layer <boundary_layer>`.\ :ref:`cell_distance <cell_distance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_distance
+
+.. rubric:: Arguments
+
+====================================   ============================================
+
+Argument                                                                    Summary
+
+====================================   ============================================
+:ref:`boundary_list <boundary_list>`   The source boundary zones for cell distance.
+
+:ref:`layer_count <layer_count>`               The number of cell layers to refine.
+
+====================================   ============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.boundary_layer.cell_distance(boundary_list=["name"], layer_count=1)
+

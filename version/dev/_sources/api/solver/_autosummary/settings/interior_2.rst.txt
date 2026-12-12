@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.interior, setup.boundary_conditions.interior
+
+.. _interior_2:
+
+interior
+========
+
+.. _interior_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interior <interior_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interior_2
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.boundary_conditions.interior.get_object_names()
+   solver_session.settings.setup.boundary_conditions.interior["name"]
+

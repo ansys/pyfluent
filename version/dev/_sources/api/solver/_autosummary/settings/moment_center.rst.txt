@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.cumulative_plot.<name>.moment_center, results.plot.cumulative_plot.<name>.moment_center
+
+.. _moment_center:
+
+moment_center
+=============
+
+.. _moment_center_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`moment_center <moment_center>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.moment_center
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.cumulative_plot["name"].moment_center = [1.0]
+

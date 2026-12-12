@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.display_states, results.graphics.views.display_states
+
+.. _display_states:
+
+display_states
+==============
+
+.. _display_states_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`display_states <display_states>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_states
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==============================   =======================================================================================
+
+Method                                                                                                           Summary
+
+==============================   =======================================================================================
+:ref:`apply <apply_2>`                                                       Apply a display state to the active window.
+
+:ref:`copy <copy_3>`                     Create a new display state with settings copied from an existing display state.
+
+:ref:`read <read_4>`                                                                    Read display states from a file.
+
+:ref:`use_active <use_active>`   Update an existing display state settings to match those of the active graphics window.
+
+:ref:`write <write_4>`                                                                   Write display states to a file.
+
+==============================   =======================================================================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.display_states.apply(state_name="name")
+
+   solver_session.settings.results.graphics.views.display_states.copy(state_name="name")
+
+   solver_session.settings.results.graphics.views.display_states.read(file_name="file-name")
+
+   solver_session.settings.results.graphics.views.display_states.use_active(state_name="name")
+
+   solver_session.settings.results.graphics.views.display_states.write(file_name="file-name", state_name=["name"])
+
+   names = solver_session.settings.results.graphics.views.display_states.get_object_names()
+   solver_session.settings.results.graphics.views.display_states["name"]
+

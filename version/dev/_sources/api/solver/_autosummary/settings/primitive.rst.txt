@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>.type.primitive, mesh.geometry.<name>.type.primitive, solver_session.settings.mesh.geometry.<name>.type.primitive.option, mesh.geometry.<name>.type.primitive.option, solver_session.settings.mesh.geometry.<name>.type.primitive.cone, mesh.geometry.<name>.type.primitive.cone, solver_session.settings.mesh.geometry.<name>.type.primitive.plane, mesh.geometry.<name>.type.primitive.plane, solver_session.settings.mesh.geometry.<name>.type.primitive.sphere, mesh.geometry.<name>.type.primitive.sphere, solver_session.settings.mesh.geometry.<name>.type.primitive.frustum, mesh.geometry.<name>.type.primitive.frustum, solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder, mesh.geometry.<name>.type.primitive.cylinder
+
+.. _primitive:
+
+primitive
+=========
+
+.. _primitive_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`primitive <primitive>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.primitive
+
+.. rubric:: Attributes
+
+==========================   =================
+
+Attribute                              Summary
+
+==========================   =================
+:ref:`cone <cone>`               'cone' child.
+
+:ref:`cylinder <cylinder>`   'cylinder' child.
+
+:ref:`frustum <frustum>`      'frustum' child.
+
+:ref:`option <option_2>`       'option' child.
+
+:ref:`plane <plane>`            'plane' child.
+
+:ref:`sphere <sphere>`         'sphere' child.
+
+==========================   =================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].type.primitive.option = "name"
+

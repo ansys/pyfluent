@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.interpolate, design.utilities.interpolate, solver_session.settings.design.gradient_based.utilities.interpolate, design.gradient_based.utilities.interpolate
+
+.. _interpolate_2:
+
+interpolate
+===========
+
+.. _interpolate_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`interpolate <interpolate_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`interpolate <interpolate_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interpolate_2
+
+.. rubric:: Methods
+
+==================================   ==============================
+
+Method                                                      Summary
+
+==================================   ==============================
+:ref:`export_data <export_data_2>`   Export data for interpolation.
+
+:ref:`import_data <import_data_1>`   Import data for interpolation.
+
+==================================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <interpolate_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.interpolate.export_data(field="name", file_name="data-file-name")
+
+   solver_session.settings.design.utilities.interpolate.import_data(memory_id=1, file_name="data-file-name", ok_to_discard_data=True)
+
+   solver_session.settings.design.utilities.interpolate = "name"
+

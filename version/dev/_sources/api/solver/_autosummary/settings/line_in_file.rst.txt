@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file, solution.monitor.residual.curves.<name>.line_in_file, solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file.pattern, solution.monitor.residual.curves.<name>.line_in_file.pattern, solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file.weight, solution.monitor.residual.curves.<name>.line_in_file.weight, solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file.color, solution.monitor.residual.curves.<name>.line_in_file.color, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file, solution.monitor.report_plots.<name>.curves.<name>.line_in_file, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file.pattern, solution.monitor.report_plots.<name>.curves.<name>.line_in_file.pattern, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file.weight, solution.monitor.report_plots.<name>.curves.<name>.line_in_file.weight, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file.color, solution.monitor.report_plots.<name>.curves.<name>.line_in_file.color, solver_session.settings.results.plot.histogram.curves.line_in_file, results.plot.histogram.curves.line_in_file, solver_session.settings.results.plot.histogram.curves.line_in_file.pattern, results.plot.histogram.curves.line_in_file.pattern, solver_session.settings.results.plot.histogram.curves.line_in_file.weight, results.plot.histogram.curves.line_in_file.weight, solver_session.settings.results.plot.histogram.curves.line_in_file.color, results.plot.histogram.curves.line_in_file.color, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file, results.plot.cumulative_plot.<name>.curves.line_in_file, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file.pattern, results.plot.cumulative_plot.<name>.curves.line_in_file.pattern, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file.weight, results.plot.cumulative_plot.<name>.curves.line_in_file.weight, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file.color, results.plot.cumulative_plot.<name>.curves.line_in_file.color, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file, results.plot.solution_plot.curves.<name>.line_in_file, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file.pattern, results.plot.solution_plot.curves.<name>.line_in_file.pattern, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file.weight, results.plot.solution_plot.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file.color, results.plot.solution_plot.curves.<name>.line_in_file.color, solver_session.settings.results.plot.plot.curves.<name>.line_in_file, results.plot.plot.curves.<name>.line_in_file, solver_session.settings.results.plot.plot.curves.<name>.line_in_file.pattern, results.plot.plot.curves.<name>.line_in_file.pattern, solver_session.settings.results.plot.plot.curves.<name>.line_in_file.weight, results.plot.plot.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.plot.curves.<name>.line_in_file.color, results.plot.plot.curves.<name>.line_in_file.color, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file, results.plot.plot_from_file.curves.<name>.line_in_file, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file.pattern, results.plot.plot_from_file.curves.<name>.line_in_file.pattern, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file.weight, results.plot.plot_from_file.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file.color, results.plot.plot_from_file.curves.<name>.line_in_file.color, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file, results.plot.plot_from_file_list.curves.<name>.line_in_file, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file.pattern, results.plot.plot_from_file_list.curves.<name>.line_in_file.pattern, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file.weight, results.plot.plot_from_file_list.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file.color, results.plot.plot_from_file_list.curves.<name>.line_in_file.color, solver_session.settings.results.plot.profile_data.curves.line_in_file, results.plot.profile_data.curves.line_in_file, solver_session.settings.results.plot.profile_data.curves.line_in_file.pattern, results.plot.profile_data.curves.line_in_file.pattern, solver_session.settings.results.plot.profile_data.curves.line_in_file.weight, results.plot.profile_data.curves.line_in_file.weight, solver_session.settings.results.plot.profile_data.curves.line_in_file.color, results.plot.profile_data.curves.line_in_file.color, solver_session.settings.results.plot.interpolated_data.curves.line_in_file, results.plot.interpolated_data.curves.line_in_file, solver_session.settings.results.plot.interpolated_data.curves.line_in_file.pattern, results.plot.interpolated_data.curves.line_in_file.pattern, solver_session.settings.results.plot.interpolated_data.curves.line_in_file.weight, results.plot.interpolated_data.curves.line_in_file.weight, solver_session.settings.results.plot.interpolated_data.curves.line_in_file.color, results.plot.interpolated_data.curves.line_in_file.color, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file, design.sensitivity_analysis.monitors.curves.<name>.line_in_file, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file.pattern, design.sensitivity_analysis.monitors.curves.<name>.line_in_file.pattern, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file.weight, design.sensitivity_analysis.monitors.curves.<name>.line_in_file.weight, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file.color, design.sensitivity_analysis.monitors.curves.<name>.line_in_file.color
+
+.. _line_in_file:
+
+line_in_file
+============
+
+.. _line_in_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot <plot_7>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file <plot_from_file>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file_list <plot_from_file_list>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`profile_data <profile_data>`.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`interpolated_data <interpolated_data>`.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.line_in_file
+
+.. rubric:: Attributes
+
+========================   =======================
+
+Attribute                                  Summary
+
+========================   =======================
+:ref:`color <color_1>`       Color for plot lines.
+
+:ref:`pattern <pattern>`   Pattern for plot lines.
+
+:ref:`weight <weight_2>`    Weight for plot lines.
+
+========================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <line_in_file_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.curves["name"].line_in_file.color = "blue"  # one of: blue, brown, classic pink, copper, cyan, dark blue, dark gray, dark green, dark red, flush orange, foreground, grayish blue, green, lavender gray, light blue, light gray, light green, light red, light yellow, lime green, magenta, maroon, monte carlo green, orange, pink, red, salmon, scarlet red, silver, tan, teal, yellow
+   solver_session.settings.solution.monitor.residual.curves["name"].line_in_file.pattern = ""  # one of: , ----, - -, ...., -.-., -..-.., -..., -- -- , center, phantom
+   solver_session.settings.solution.monitor.residual.curves["name"].line_in_file.weight = 1.0
+

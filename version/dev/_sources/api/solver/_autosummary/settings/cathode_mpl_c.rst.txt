@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_c, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_c
+
+.. _cathode_mpl_c:
+
+cathode_mpl_c
+=============
+
+.. _cathode_mpl_c_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`cathode <cathode_1>`.\ :ref:`cathode_mpl_zone <cathode_mpl_zone>`.\ :ref:`cathode_mpl_c <cathode_mpl_c>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_mpl_c
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_c = 1.0
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.control, setup.models.species.partially_premixed_model_options.control, solver_session.settings.setup.models.species.partially_premixed_model_options.control.initial_fourier_number, setup.models.species.partially_premixed_model_options.control.initial_fourier_number, solver_session.settings.setup.models.species.partially_premixed_model_options.control.fourier_number_multiplier, setup.models.species.partially_premixed_model_options.control.fourier_number_multiplier, solver_session.settings.setup.models.species.partially_premixed_model_options.control.relative_tolerance, setup.models.species.partially_premixed_model_options.control.relative_tolerance, solver_session.settings.setup.models.species.partially_premixed_model_options.control.absolute_tolerance, setup.models.species.partially_premixed_model_options.control.absolute_tolerance, solver_session.settings.setup.models.species.partially_premixed_model_options.control.flamelet_convergence_tolerance, setup.models.species.partially_premixed_model_options.control.flamelet_convergence_tolerance, solver_session.settings.setup.models.species.partially_premixed_model_options.control.maximum_integration_time, setup.models.species.partially_premixed_model_options.control.maximum_integration_time
+
+.. _control:
+
+control
+=======
+
+.. _control_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`control <control>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.control
+
+.. rubric:: Attributes
+
+======================================================================   ===============================
+
+Attribute                                                                                        Summary
+
+======================================================================   ===============================
+:ref:`absolute_tolerance <absolute_tolerance>`                                 Absolute Error Tolerance.
+
+:ref:`flamelet_convergence_tolerance <flamelet_convergence_tolerance>`   Flamelet Convergence Tolerance.
+
+:ref:`fourier_number_multiplier <fourier_number_multiplier>`                  Fourier Number Multiplier.
+
+:ref:`initial_fourier_number <initial_fourier_number>`                           Initial Fourier Number.
+
+:ref:`maximum_integration_time <maximum_integration_time>`                     Maximum Integration Time.
+
+:ref:`relative_tolerance <relative_tolerance>`                                 Relative Error Tolerance.
+
+======================================================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.control.absolute_tolerance = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.control.flamelet_convergence_tolerance = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.control.fourier_number_multiplier = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.control.initial_fourier_number = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.control.maximum_integration_time = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.control.relative_tolerance = 1.0
+

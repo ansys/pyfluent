@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.p2d_model_settings.anode_ds.option, setup.models.battery.p2d_model_settings.anode_ds.option, solver_session.settings.setup.models.battery.p2d_model_settings.anode_sigma.option, setup.models.battery.p2d_model_settings.anode_sigma.option, solver_session.settings.setup.models.battery.p2d_model_settings.anode_ocv.option, setup.models.battery.p2d_model_settings.anode_ocv.option, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.option, setup.models.battery.p2d_model_settings.anode_entropic_coef.option, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_ds.option, setup.models.battery.p2d_model_settings.cathode_ds.option, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_sigma.option, setup.models.battery.p2d_model_settings.cathode_sigma.option, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_ocv.option, setup.models.battery.p2d_model_settings.cathode_ocv.option, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_entropic_coef.option, setup.models.battery.p2d_model_settings.cathode_entropic_coef.option, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_de.option, setup.models.battery.p2d_model_settings.electrolyte_de.option, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_t_plus.option, setup.models.battery.p2d_model_settings.electrolyte_t_plus.option, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_sigma.option, setup.models.battery.p2d_model_settings.electrolyte_sigma.option, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_activity.option, setup.models.battery.p2d_model_settings.electrolyte_activity.option
+
+.. _option_42:
+
+option
+======
+
+.. _option_42_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_ds <anode_ds>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_sigma <anode_sigma>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_ocv <anode_ocv_1>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_entropic_coef <anode_entropic_coef>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_ds <cathode_ds>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_sigma <cathode_sigma>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_ocv <cathode_ocv_1>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_entropic_coef <cathode_entropic_coef>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`electrolyte_de <electrolyte_de>`.\ :ref:`option <option_42>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`electrolyte_t_plus <electrolyte_t_plus>`.\ :ref:`option <option_42>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_42
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <option_42_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.p2d_model_settings.anode_ds.option = "constant"  # one of: constant, polynomial, piecewise-linear, user-defined
+

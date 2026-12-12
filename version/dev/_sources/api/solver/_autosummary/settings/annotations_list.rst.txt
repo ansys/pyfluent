@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.annotations_list, results.graphics.mesh.<name>.annotations_list, solver_session.settings.results.graphics.contour.<name>.annotations_list, results.graphics.contour.<name>.annotations_list, solver_session.settings.results.graphics.vector.<name>.annotations_list, results.graphics.vector.<name>.annotations_list, solver_session.settings.results.graphics.pathline.<name>.annotations_list, results.graphics.pathline.<name>.annotations_list, solver_session.settings.results.graphics.particle_track.<name>.annotations_list, results.graphics.particle_track.<name>.annotations_list, solver_session.settings.results.graphics.lic.<name>.annotations_list, results.graphics.lic.<name>.annotations_list, solver_session.settings.results.graphics.olic.<name>.annotations_list, results.graphics.olic.<name>.annotations_list
+
+.. _annotations_list:
+
+annotations_list
+================
+
+.. _annotations_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lic <lic>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`olic <olic>`\ ``["name"]``.\ :ref:`annotations_list <annotations_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.annotations_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <annotations_list_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].annotations_list = ["name"]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.orifice_length, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.orifice_length
+
+.. _orifice_length:
+
+orifice_length
+==============
+
+.. _orifice_length_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`atomizer <atomizer>`.\ :ref:`orifice_length <orifice_length>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orifice_length
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.orifice_length = 1.0
+

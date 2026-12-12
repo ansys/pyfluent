@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.setup_method, setup.boundary_conditions.perforated_wall.setup_method
+
+.. _setup_method:
+
+setup_method
+============
+
+.. _setup_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`setup_method <setup_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.setup_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.setup_method = "None"  # one of: None, Input File, Manual Input
+

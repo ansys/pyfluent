@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.knudsen_number_calculator, setup.boundary_conditions.knudsen_number_calculator
+
+.. _knudsen_number_calculator:
+
+knudsen_number_calculator
+=========================
+
+.. _knudsen_number_calculator_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`knudsen_number_calculator <knudsen_number_calculator>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.knudsen_number_calculator
+
+.. rubric:: Arguments
+
+============================   ==============================
+
+Argument                                              Summary
+
+============================   ==============================
+:ref:`boundary <boundary_3>`         Give flow boundary name.
+
+:ref:`length <length_3>`       Characteristic physics length.
+
+============================   ==============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.knudsen_number_calculator(length=1.0, boundary="name")
+

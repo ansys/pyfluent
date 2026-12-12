@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.filter_setting, results.graphics.particle_track.<name>.filter_setting, solver_session.settings.results.graphics.particle_track.<name>.filter_setting.enabled, results.graphics.particle_track.<name>.filter_setting.enabled, solver_session.settings.results.graphics.particle_track.<name>.filter_setting.field, results.graphics.particle_track.<name>.filter_setting.field, solver_session.settings.results.graphics.particle_track.<name>.filter_setting.option, results.graphics.particle_track.<name>.filter_setting.option, solver_session.settings.results.graphics.particle_track.<name>.filter_setting.range, results.graphics.particle_track.<name>.filter_setting.range
+
+.. _filter_setting:
+
+filter_setting
+==============
+
+.. _filter_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`filter_setting <filter_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.filter_setting
+
+.. rubric:: Attributes
+
+===========================   ==========================================
+
+Attribute                                                        Summary
+
+===========================   ==========================================
+:ref:`enabled <enabled_81>`                              Enable Filter?.
+
+:ref:`field <field_10>`                   The field variable for filter.
+
+:ref:`option <option_83>`     The filter option to be Inside or Outside.
+
+:ref:`range <range_6>`              Specifies Range for Filter Settings.
+
+===========================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].filter_setting.enabled = True
+   solver_session.settings.results.graphics.particle_track["name"].filter_setting.field = "name"
+   solver_session.settings.results.graphics.particle_track["name"].filter_setting.option = True
+

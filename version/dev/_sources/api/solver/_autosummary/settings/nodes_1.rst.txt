@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.coloring.manual.nodes, results.graphics.mesh.<name>.coloring.manual.nodes
+
+.. _nodes_1:
+
+nodes
+=====
+
+.. _nodes_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`coloring <coloring>`.\ :ref:`manual <manual_1>`.\ :ref:`nodes <nodes_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nodes_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].coloring.manual.nodes = "name"
+

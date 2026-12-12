@@ -1,0 +1,116 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>, results.graphics.particle_track.<name>, solver_session.settings.results.graphics.particle_track.<name>.name, results.graphics.particle_track.<name>.name, solver_session.settings.results.graphics.particle_track.<name>.field, results.graphics.particle_track.<name>.field, solver_session.settings.results.graphics.particle_track.<name>.injections_list, results.graphics.particle_track.<name>.injections_list, solver_session.settings.results.graphics.particle_track.<name>.range_options, results.graphics.particle_track.<name>.range_options, solver_session.settings.results.graphics.particle_track.<name>.range, results.graphics.particle_track.<name>.range, solver_session.settings.results.graphics.particle_track.<name>.style_attribute, results.graphics.particle_track.<name>.style_attribute, solver_session.settings.results.graphics.particle_track.<name>.style_attributes, results.graphics.particle_track.<name>.style_attributes, solver_session.settings.results.graphics.particle_track.<name>.vector_settings, results.graphics.particle_track.<name>.vector_settings, solver_session.settings.results.graphics.particle_track.<name>.vector_setting, results.graphics.particle_track.<name>.vector_setting, solver_session.settings.results.graphics.particle_track.<name>.option, results.graphics.particle_track.<name>.option, solver_session.settings.results.graphics.particle_track.<name>.color_map, results.graphics.particle_track.<name>.color_map, solver_session.settings.results.graphics.particle_track.<name>.annotations_list, results.graphics.particle_track.<name>.annotations_list, solver_session.settings.results.graphics.particle_track.<name>.filter_settings, results.graphics.particle_track.<name>.filter_settings, solver_session.settings.results.graphics.particle_track.<name>.filter_setting, results.graphics.particle_track.<name>.filter_setting, solver_session.settings.results.graphics.particle_track.<name>.options, results.graphics.particle_track.<name>.options, solver_session.settings.results.graphics.particle_track.<name>.track_single_particle_stream, results.graphics.particle_track.<name>.track_single_particle_stream, solver_session.settings.results.graphics.particle_track.<name>.skip, results.graphics.particle_track.<name>.skip, solver_session.settings.results.graphics.particle_track.<name>.coarsen, results.graphics.particle_track.<name>.coarsen, solver_session.settings.results.graphics.particle_track.<name>.free_stream_particles, results.graphics.particle_track.<name>.free_stream_particles, solver_session.settings.results.graphics.particle_track.<name>.wall_film_particles, results.graphics.particle_track.<name>.wall_film_particles, solver_session.settings.results.graphics.particle_track.<name>.track_pdf_particles, results.graphics.particle_track.<name>.track_pdf_particles, solver_session.settings.results.graphics.particle_track.<name>.draw_mesh, results.graphics.particle_track.<name>.draw_mesh, solver_session.settings.results.graphics.particle_track.<name>.mesh_object, results.graphics.particle_track.<name>.mesh_object, solver_session.settings.results.graphics.particle_track.<name>.display_state_name, results.graphics.particle_track.<name>.display_state_name, solver_session.settings.results.graphics.particle_track.<name>.plot, results.graphics.particle_track.<name>.plot, solver_session.settings.results.graphics.particle_track.<name>.axes, results.graphics.particle_track.<name>.axes, solver_session.settings.results.graphics.particle_track.<name>.curves, results.graphics.particle_track.<name>.curves
+
+.. _particle_track_item:
+
+particle_track_item
+===================
+
+.. _particle_track_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_track_item
+
+.. rubric:: Attributes
+
+==================================================================   ==================================================================================================
+
+Attribute                                                                                                                                                       Summary
+
+==================================================================   ==================================================================================================
+:ref:`annotations_list <annotations_list>`                                                                  The annotation objects to be added to this graphics object.
+
+:ref:`axes <axes_1>`                                                 Contains check buttons that allow you to set abscissa (-axis) or ordinate (-axis) characteristics.
+
+:ref:`coarsen <coarsen_4>`                                                                                                           Coarsen level for particle tracks.
+
+:ref:`color_map <color_map>`                                                                                                         Coloring using the colormap panel.
+
+:ref:`curves <curves_1>`                                                                                                       Line, marker style and color for Curves.
+
+:ref:`display_state_name <display_state_name>`                                                                                Display state settings selection by name.
+
+:ref:`draw_mesh <draw_mesh_1>`                                                     Specifies whether you would like to display the mesh alongside your graphics object.
+
+:ref:`field <field_7>`                                                                                                                          Particle line color by.
+
+:ref:`filter_setting <filter_setting>`                                                                                       Specifies Particle Tracks Filter Settings.
+
+:ref:`filter_settings <filter_settings>`                                                                                                           The filter settings.
+
+:ref:`free_stream_particles <free_stream_particles>`                                                                                             Free stream particles.
+
+:ref:`injections_list <injections_list>`                                                                                                 Release from injections below.
+
+:ref:`mesh_object <mesh_object>`                                                                                                       Properties for your mesh object.
+
+:ref:`name <name_42>`                                                                                                                             A name for an object.
+
+:ref:`option <option_80>`                                                                                                    Check the Particle-tracks control options.
+
+:ref:`options <options_20>`                                                                                                                  Check the control options.
+
+:ref:`plot <plot_6>`                                                                                                                            Enable the plot option.
+
+:ref:`range <range_5>`                                                                                                                 Range using the min max options.
+
+:ref:`range_options <range_options_1>`                                                                                                 Range using the min max options.
+
+:ref:`skip <skip_4>`                                                                                                                  A number to skip particle tracks.
+
+:ref:`style_attribute <style_attribute_1>`                                                                                                        The style attributes.
+
+:ref:`style_attributes <style_attributes>`                                                                                    Specifies Track Style for graphic object.
+
+:ref:`track_pdf_particles <track_pdf_particles>`                                                                                        Track pdf particles for tracks.
+
+:ref:`track_single_particle_stream <track_single_particle_stream>`                                                                 Enable track single particle stream.
+
+:ref:`vector_setting <vector_setting>`                                                                                           Particle-tracks Vector Style Settings.
+
+:ref:`vector_settings <vector_settings>`                                                                                                                  Vector style.
+
+:ref:`wall_film_particles <wall_film_particles>`                                                                                                   Wall film particles.
+
+==================================================================   ==================================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================================================================
+
+Method                                                                                   Summary
+
+===========================   ==================================================================
+:ref:`display <display_11>`   Displays the selected graphics object type in the graphics viewer.
+
+===========================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].annotations_list = ["name"]
+   solver_session.settings.results.graphics.particle_track["name"].coarsen = 1
+   solver_session.settings.results.graphics.particle_track["name"].display_state_name = "name"
+   solver_session.settings.results.graphics.particle_track["name"].draw_mesh = True
+   solver_session.settings.results.graphics.particle_track["name"].field = "name"
+   solver_session.settings.results.graphics.particle_track["name"].free_stream_particles = True
+   solver_session.settings.results.graphics.particle_track["name"].injections_list = ["name"]
+   solver_session.settings.results.graphics.particle_track["name"].mesh_object = "name"
+   solver_session.settings.results.graphics.particle_track["name"].name = "name"
+   solver_session.settings.results.graphics.particle_track["name"].skip = 1
+   solver_session.settings.results.graphics.particle_track["name"].track_pdf_particles = True
+   solver_session.settings.results.graphics.particle_track["name"].wall_film_particles = True
+
+   solver_session.settings.results.graphics.particle_track["name"].display()
+

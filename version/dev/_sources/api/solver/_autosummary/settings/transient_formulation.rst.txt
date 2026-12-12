@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.transient_formulation, solution.methods.transient_formulation
+
+.. _transient_formulation:
+
+transient_formulation
+=====================
+
+.. _transient_formulation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`transient_formulation <transient_formulation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transient_formulation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.transient_formulation = "explicit"  # one of: explicit, unsteady-1st-order, unsteady-2nd-order, unsteady-2nd-order-bounded
+

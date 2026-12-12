@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.network.spawn_node, parallel.network.spawn_node
+
+.. _spawn_node:
+
+spawn_node
+==========
+
+.. _spawn_node_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`network <network_2>`.\ :ref:`spawn_node <spawn_node>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.spawn_node
+
+.. rubric:: Arguments
+
+============================   =======================================================
+
+Argument                                                                       Summary
+
+============================   =======================================================
+:ref:`hostname <hostname>`     The hostname of the machine to spawn a compute node on.
+
+:ref:`username <username_1>`      The username to spawn a compute node on the machine.
+
+============================   =======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.network.spawn_node(hostname="name", username="name")
+

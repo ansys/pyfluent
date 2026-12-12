@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_cref, setup.models.echemistry.electrolysis.parameters.cathode_cref, solver_session.settings.setup.models.pemfc.parameters.cathode_cref, setup.models.pemfc.parameters.cathode_cref
+
+.. _cathode_cref:
+
+cathode_cref
+============
+
+.. _cathode_cref_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`parameters <parameters_4>`.\ :ref:`cathode_cref <cathode_cref>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`.\ :ref:`cathode_cref <cathode_cref>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_cref
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <cathode_cref_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_cref = 1.0
+

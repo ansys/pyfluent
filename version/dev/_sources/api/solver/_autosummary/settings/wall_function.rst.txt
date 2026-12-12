@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _wall_function:
+
+wall_function
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_function
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.custom_heat_flux(file_name="file-name", wall_function=True, surface_name_list=["name"])
+

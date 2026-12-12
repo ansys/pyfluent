@@ -1,0 +1,87 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.name, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.surfaces, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.location, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.location, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.imported_surfaces, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.imported_surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.fit_imported_surfaces, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.fit_imported_surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.bounding_offset, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.bounding_offset, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.scale_factor, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.scale_factor, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.name, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.surfaces, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.location, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.location, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.imported_surfaces, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.imported_surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.fit_imported_surfaces, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.fit_imported_surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.bounding_offset, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.bounding_offset, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.scale_factor, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.scale_factor, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.surfaces, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.location, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.location, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.imported_surfaces, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.imported_surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.fit_imported_surfaces, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.fit_imported_surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.bounding_offset, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.bounding_offset, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.scale_factor, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.scale_factor, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation
+
+.. _bounded_by_surfaces_item:
+
+bounded_by_surfaces_item
+========================
+
+.. _bounded_by_surfaces_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_surfaces <bounded_by_surfaces>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_surfaces <bounded_by_surfaces>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_surfaces <bounded_by_surfaces>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bounded_by_surfaces_item
+
+.. rubric:: Attributes
+
+====================================================   ==============================================================================================================================================================
+
+Attribute                                                                                                                                                                                                     Summary
+
+====================================================   ==============================================================================================================================================================
+:ref:`bounding_offset <bounding_offset>`                                           Bounding Offset that is enforced between the deforming and bounding surfaces to ensure that the two surfaces are never coincident.
+
+:ref:`fit_imported_surfaces <fit_imported_surfaces>`                                                                           Prescribe that the Bounded Surfaces deforms so as to conform to the Imported Surfaces.
+
+:ref:`imported_surfaces <imported_surfaces>`                                                                                                                                                       Bounding surfaces.
+
+:ref:`location <location_6>`                                                                                                                                                                              The object.
+
+:ref:`name <name_5>`                                                                                                                                                                              Name of the object.
+
+:ref:`orientation <orientation_2>`                              Orientation to ensure that surfaces are constrained on the correct side of the Imported Surfaces (that is, the side that has a positive orientation).
+
+:ref:`scale_factor <scale_factor_3>`                   Scale the displacement. A value of 0 will retain the shape of the Bounded Surfaces, while a value of 1 will fit the bounded surfaces to the Imported Surfaces.
+
+:ref:`surfaces <surfaces_19>`                                                                                                                                                                 Surfaces to be bounded.
+
+====================================================   ==============================================================================================================================================================
+
+.. rubric:: Methods
+
+============================================================   ==========================
+
+Method                                                                            Summary
+
+============================================================   ==========================
+:ref:`delete_imported_surfaces <delete_imported_surfaces>`      Delete imported surfaces.
+
+:ref:`display <display_18>`                                     Display design condition.
+
+:ref:`display_imported_surfaces <display_imported_surfaces>`   Display imported surfaces.
+
+:ref:`import_surfaces <import_surfaces>`                             Read surface meshes.
+
+============================================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <bounded_by_surfaces_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].bounding_offset = 1.0
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].fit_imported_surfaces = True
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].imported_surfaces = ["name"]
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].name = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].scale_factor = 1.0
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].surfaces = ["name"]
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].delete_imported_surfaces(surfaces=["name"])
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].display()
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].display_imported_surfaces(original_surfaces=["name"], imported_surfaces=["name"])
+
+   # unit: one of: m, cm, mm, in, ft
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].import_surfaces(file_name="file-name", unit="m")
+

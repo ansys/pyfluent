@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.network, parallel.network, solver_session.settings.parallel.network.shell_script_path, parallel.network.shell_script_path
+
+.. _network_2:
+
+network
+=======
+
+.. _network_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`network <network_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.network_2
+
+.. rubric:: Attributes
+
+============================================   =============================
+
+Attribute                                                            Summary
+
+============================================   =============================
+:ref:`shell_script_path <shell_script_path>`   The Fluent shell script path.
+
+============================================   =============================
+
+.. rubric:: Methods
+
+======================================   ====================================================
+
+Method                                                                                Summary
+
+======================================   ====================================================
+:ref:`kill_all_nodes <kill_all_nodes>`         Delete all compute nodes from virtual machine.
+
+:ref:`kill_node <kill_node>`              Kill a compute node process on a specified machine.
+
+:ref:`load_hosts <load_hosts>`                                             Read a hosts file.
+
+:ref:`save_hosts <save_hosts>`                                            Write a hosts file.
+
+:ref:`spawn_node <spawn_node>`           Spawn a compute node process on a specified machine.
+
+======================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.network.shell_script_path = "name"
+
+   solver_session.settings.parallel.network.kill_all_nodes(delete_all_compute_nodes=True)
+
+   solver_session.settings.parallel.network.kill_node(compute_node=1, invalidate_case=True)
+
+   solver_session.settings.parallel.network.load_hosts(host_file="file-name")
+
+   solver_session.settings.parallel.network.save_hosts(host_file="file-name")
+
+   solver_session.settings.parallel.network.spawn_node(hostname="name", username="name")
+

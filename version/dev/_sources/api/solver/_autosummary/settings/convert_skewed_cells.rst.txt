@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.polyhedra.convert_skewed_cells, mesh.polyhedra.convert_skewed_cells
+
+.. _convert_skewed_cells:
+
+convert_skewed_cells
+====================
+
+.. _convert_skewed_cells_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`polyhedra <polyhedra>`.\ :ref:`convert_skewed_cells <convert_skewed_cells>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convert_skewed_cells
+
+.. rubric:: Arguments
+
+====================================================   ===============================================
+
+Argument                                                                                       Summary
+
+====================================================   ===============================================
+:ref:`cell_thread_list <cell_thread_list>`                      Zones where cells should be converted.
+
+:ref:`convert_skewed_cells <convert_skewed_cells_1>`   Enable conversion of skewed cells to polyhedra.
+
+:ref:`max_cell_skewness <max_cell_skewness>`                             Target maximum cell skewness.
+
+====================================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.polyhedra.convert_skewed_cells(cell_thread_list=["name"], max_cell_skewness=1.0, convert_skewed_cells=True)
+

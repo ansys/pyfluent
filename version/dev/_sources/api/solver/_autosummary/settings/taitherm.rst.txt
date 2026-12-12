@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.taitherm, file.export.taitherm
+
+.. _taitherm:
+
+taitherm
+========
+
+.. _taitherm_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`taitherm <taitherm>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.taitherm
+
+.. rubric:: Arguments
+
+==============================================   ============================================================================
+
+Argument                                                                                                              Summary
+
+==============================================   ============================================================================
+:ref:`file_name <file_name_1>`                                                               The desired file name to export.
+
+:ref:`htc_on_walls <htc_on_walls>`                     Specifies whether to write heat transfer coefficient on all the walls.
+
+:ref:`surface_name_list <surface_name_list_1>`                                                                       Surface.
+
+:ref:`wall_function <wall_function_1>`           Specifies whether to write the heat transfer coefficient from wall function.
+
+==============================================   ============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.taitherm(file_name="file-name", surface_name_list=["name"], wall_function=True, htc_on_walls=True)
+

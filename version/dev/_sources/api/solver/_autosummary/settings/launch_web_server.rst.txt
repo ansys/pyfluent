@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_settings.launch_web_server, solution.run_calculation.remote_compute.job_settings.launch_web_server, solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings.launch_web_server, solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings.launch_web_server
+
+.. _launch_web_server:
+
+launch_web_server
+=================
+
+.. _launch_web_server_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_settings <job_settings>`.\ :ref:`launch_web_server <launch_web_server>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`.\ :ref:`remote_post_processing <remote_post_processing>`.\ :ref:`job_settings <job_settings_1>`.\ :ref:`launch_web_server <launch_web_server>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.launch_web_server
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <launch_web_server_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.launch_web_server = True
+

@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.advanced.contact_resis.<index>.zone_name, setup.models.echemistry.electrolysis.advanced.contact_resis.<index>.zone_name, solver_session.settings.setup.models.battery.advanced_models.contact_resistance.<index>.zone_name, setup.models.battery.advanced_models.contact_resistance.<index>.zone_name, solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.zone_name, setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.zone_name, solver_session.settings.setup.models.sofc.electrolyte_porous.pore_size_interface.<index>.zone_name, setup.models.sofc.electrolyte_porous.pore_size_interface.<index>.zone_name, solver_session.settings.setup.models.sofc.electric_field.conductive_regions.<index>.zone_name, setup.models.sofc.electric_field.conductive_regions.<index>.zone_name, solver_session.settings.setup.models.sofc.electric_field.contact_resistance_regions.<index>.zone_name, setup.models.sofc.electric_field.contact_resistance_regions.<index>.zone_name, solver_session.settings.setup.models.pemfc.advanced.contact_resis.<index>.zone_name, setup.models.pemfc.advanced.contact_resis.<index>.zone_name
+
+.. _zone_name_7:
+
+zone_name
+=========
+
+.. _zone_name_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`advanced <advanced_1>`.\ :ref:`contact_resis <contact_resis>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`contact_resistance <contact_resistance>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`tortuosity_interface <tortuosity_interface>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`pore_size_interface <pore_size_interface>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`conductive_regions <conductive_regions>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`contact_resistance_regions <contact_resistance_regions>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`contact_resis <contact_resis_1>`\ ``[0]``.\ :ref:`zone_name <zone_name_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_name_7
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <zone_name_7_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.contact_resis[0].zone_name = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.structure.controls.unsteady_damping_rayleigh, setup.models.structure.controls.unsteady_damping_rayleigh
+
+.. _unsteady_damping_rayleigh:
+
+unsteady_damping_rayleigh
+=========================
+
+.. _unsteady_damping_rayleigh_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`structure <structure>`.\ :ref:`controls <controls>`.\ :ref:`unsteady_damping_rayleigh <unsteady_damping_rayleigh>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unsteady_damping_rayleigh
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.structure.controls.unsteady_damping_rayleigh = "Backward Euler"  # one of: Backward Euler, Newmark
+

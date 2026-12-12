@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_1, design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_1, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_2, design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_2, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_3, design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_3, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor.axis_1, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor.axis_1, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor.axis_2, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor.axis_2, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor.axis_3, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor.axis_3, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_1, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_1, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_2, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_2, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_3, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor.axis_3
+
+.. _axis_factor:
+
+axis_factor
+===========
+
+.. _axis_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`scaling <scaling_1>`\ ``["name"]``.\ :ref:`axis_factor <axis_factor>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`scaling <scaling_1>`\ ``["name"]``.\ :ref:`axis_factor <axis_factor>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`scaling <scaling_1>`\ ``["name"]``.\ :ref:`axis_factor <axis_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_factor
+
+.. rubric:: Attributes
+
+========================   =====================================
+
+Attribute                                                Summary
+
+========================   =====================================
+:ref:`axis_1 <axis_1_2>`   Prescribed scaling factor for axis 1.
+
+:ref:`axis_2 <axis_2_2>`   Prescribed scaling factor for axis 2.
+
+:ref:`axis_3 <axis_3_1>`   Prescribed scaling factor for axis 3.
+
+========================   =====================================
+

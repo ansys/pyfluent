@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction, setup.models.multiphase.phase_interaction, solver_session.settings.setup.models.multiphase.phase_interaction.forces, setup.models.multiphase.phase_interaction.forces, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list, setup.models.multiphase.phase_interaction.mass_transfer_list, solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list, setup.models.multiphase.phase_interaction.heat_transfer_list, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list, setup.models.multiphase.phase_interaction.reactions_list, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area, setup.models.multiphase.phase_interaction.intf_area, solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization, setup.models.multiphase.phase_interaction.interfacial_discretization
+
+.. _phase_interaction:
+
+phase_interaction
+=================
+
+.. _phase_interaction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_interaction
+
+.. rubric:: Attributes
+
+==============================================================   =============================================
+
+Attribute                                                                                              Summary
+
+==============================================================   =============================================
+:ref:`forces <forces>`                                                                     Interfacial forces.
+
+:ref:`heat_transfer_list <heat_transfer_list>`                   Heat transfer list: one entry per phase pair.
+
+:ref:`interfacial_discretization <interfacial_discretization>`                     Interfacial discretization.
+
+:ref:`intf_area <intf_area>`                                                                 Interfacial area.
+
+:ref:`mass_transfer_list <mass_transfer_list>`                                             Mass transfer list.
+
+:ref:`reactions_list <reactions_list>`                                                         Reactions list.
+
+==============================================================   =============================================
+

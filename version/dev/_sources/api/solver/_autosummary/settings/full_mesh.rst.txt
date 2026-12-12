@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.lpfm.full_mesh, solution.initialization.lpfm.full_mesh
+
+.. _full_mesh:
+
+full_mesh
+=========
+
+.. _full_mesh_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`lpfm <lpfm>`.\ :ref:`full_mesh <full_mesh>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.full_mesh
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.lpfm.full_mesh = True
+

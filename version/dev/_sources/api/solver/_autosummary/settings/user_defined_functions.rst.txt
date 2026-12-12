@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.user_defined_functions, setup.models.turbulence.user_defined_functions, solver_session.settings.setup.models.turbulence.user_defined_functions.subgrid_scale_turb_visc, setup.models.turbulence.user_defined_functions.subgrid_scale_turb_visc, solver_session.settings.setup.models.turbulence.user_defined_functions.turb_visc_mf, setup.models.turbulence.user_defined_functions.turb_visc_mf, solver_session.settings.setup.models.turbulence.user_defined_functions.turb_visc, setup.models.turbulence.user_defined_functions.turb_visc, solver_session.settings.setup.models.turbulence.user_defined_functions.tke_prandtl, setup.models.turbulence.user_defined_functions.tke_prandtl, solver_session.settings.setup.models.turbulence.user_defined_functions.tdr_prandtl, setup.models.turbulence.user_defined_functions.tdr_prandtl, solver_session.settings.setup.models.turbulence.user_defined_functions.sdr_prandtl, setup.models.turbulence.user_defined_functions.sdr_prandtl, solver_session.settings.setup.models.turbulence.user_defined_functions.energy_prandtl, setup.models.turbulence.user_defined_functions.energy_prandtl, solver_session.settings.setup.models.turbulence.user_defined_functions.wall_prandtl, setup.models.turbulence.user_defined_functions.wall_prandtl, solver_session.settings.setup.models.turbulence.user_defined_functions.turbulent_schmidt, setup.models.turbulence.user_defined_functions.turbulent_schmidt
+
+.. _user_defined_functions:
+
+user_defined_functions
+======================
+
+.. _user_defined_functions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`user_defined_functions <user_defined_functions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_functions
+
+.. rubric:: Attributes
+
+========================================================   ===========================================
+
+Attribute                                                                                      Summary
+
+========================================================   ===========================================
+:ref:`energy_prandtl <energy_prandtl>`                                 Energy Prandtl number function.
+
+:ref:`sdr_prandtl <sdr_prandtl>`                                          SDR prandtl number function.
+
+:ref:`subgrid_scale_turb_visc <subgrid_scale_turb_visc>`   Subgrid-scale turbulent viscosity function.
+
+:ref:`tdr_prandtl <tdr_prandtl>`                                          TDR prandtl number function.
+
+:ref:`tke_prandtl <tke_prandtl>`                                          TKE prandtl number function.
+
+:ref:`turb_visc <turb_visc>`                                             Turbulent viscosity function.
+
+:ref:`turb_visc_mf <turb_visc_mf>`                                       Turbulent viscosity function.
+
+:ref:`turbulent_schmidt <turbulent_schmidt>`                        Turbulent Schmidt number function.
+
+:ref:`wall_prandtl <wall_prandtl>`                                       Wall Prandtl number function.
+
+========================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.user_defined_functions.energy_prandtl = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.sdr_prandtl = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.subgrid_scale_turb_visc = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.tdr_prandtl = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.tke_prandtl = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.turb_visc = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.turbulent_schmidt = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_functions.wall_prandtl = "name"
+

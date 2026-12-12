@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.potential, setup.physics.boundaries.mass_flow_outlet.<name>.potential, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.potential, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.potential, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.potential, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.potential, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.potential, setup.boundary_conditions.mass_flow_outlet.<name>.potential
+
+.. _potential_2:
+
+potential
+=========
+
+.. _potential_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`potential <potential_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`potential <potential_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`potential <potential_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`potential <potential_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.potential_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <potential_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].potential = "name"
+

@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.property, setup.models.species.partially_premixed_model_options.property, solver_session.settings.setup.models.species.partially_premixed_model_options.property.nonadiabatic_laminar_flame_speed, setup.models.species.partially_premixed_model_options.property.nonadiabatic_laminar_flame_speed, solver_session.settings.setup.models.species.partially_premixed_model_options.property.strained_flame_speed, setup.models.species.partially_premixed_model_options.property.strained_flame_speed, solver_session.settings.setup.models.species.partially_premixed_model_options.property.number_heat_loss_points, setup.models.species.partially_premixed_model_options.property.number_heat_loss_points
+
+.. _property:
+
+property
+========
+
+.. _property_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`property <property>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.property
+
+.. rubric:: Attributes
+
+==========================================================================   =================================================
+
+Attribute                                                                                                              Summary
+
+==========================================================================   =================================================
+:ref:`nonadiabatic_laminar_flame_speed <nonadiabatic_laminar_flame_speed>`   Enable/disable Non-Adiabatic Laminar Flame Speed.
+
+:ref:`number_heat_loss_points <number_heat_loss_points>`                                           Number of heat loss points.
+
+:ref:`strained_flame_speed <strained_flame_speed>`                                Enable/disable Strained Laminar Flame Speed.
+
+==========================================================================   =================================================
+
+.. rubric:: Methods
+
+==================================================   =============================
+
+Method                                                                     Summary
+
+==================================================   =============================
+:ref:`calculate_strain <calculate_strain>`           Calculate Strained Flamelets.
+
+:ref:`recalculate_property <recalculate_property>`         Recalculate Properties.
+
+:ref:`recompute_strain <recompute_strain>`           Calculate Strained Flamelets.
+
+==================================================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.nonadiabatic_laminar_flame_speed = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.number_heat_loss_points = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.strained_flame_speed = True
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.calculate_strain()
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.recalculate_property()
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.recompute_strain()
+

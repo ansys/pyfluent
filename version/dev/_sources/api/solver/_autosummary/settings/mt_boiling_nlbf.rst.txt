@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_on, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_on, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_length, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_length, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_points, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_points
+
+.. _mt_boiling_nlbf:
+
+mt_boiling_nlbf
+===============
+
+.. _mt_boiling_nlbf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_boiling_group <mt_boiling_group>`.\ :ref:`mt_boiling_nlbf <mt_boiling_nlbf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_boiling_nlbf
+
+.. rubric:: Attributes
+
+======================================================   ==============================================
+
+Attribute                                                                                       Summary
+
+======================================================   ==============================================
+:ref:`mt_boiling_nlbf_length <mt_boiling_nlbf_length>`   Maximum line length per wall element for NLBF.
+
+:ref:`mt_boiling_nlbf_on <mt_boiling_nlbf_on>`                   Enable non-local boundary field model.
+
+:ref:`mt_boiling_nlbf_points <mt_boiling_nlbf_points>`              Number of points per line for NLBF.
+
+======================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_length = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_on = True
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_nlbf.mt_boiling_nlbf_points = 1
+

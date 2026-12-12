@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.automation.solvers, design.sensitivity_analysis.automation.solvers, solver_session.settings.design.sensitivity_analysis.automation.solvers.flow_iterations, design.sensitivity_analysis.automation.solvers.flow_iterations, solver_session.settings.design.sensitivity_analysis.automation.solvers.adjoint_iterations, design.sensitivity_analysis.automation.solvers.adjoint_iterations
+
+.. _solvers:
+
+solvers
+=======
+
+.. _solvers_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`automation <automation>`.\ :ref:`solvers <solvers>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solvers
+
+.. rubric:: Attributes
+
+================================================   ===============================================
+
+Attribute                                                                                  Summary
+
+================================================   ===============================================
+:ref:`adjoint_iterations <adjoint_iterations_1>`   Number of iterations to run the adjoint solver.
+
+:ref:`flow_iterations <flow_iterations>`              Number of iterations to run the flow solver.
+
+================================================   ===============================================
+
+.. rubric:: Methods
+
+================================   ==========================================================
+
+Method                                                                                Summary
+
+================================   ==========================================================
+:ref:`run_adjoint <run_adjoint>`   Run adjoint solver for the specified number of iterations.
+
+:ref:`run_flow <run_flow>`            Run flow solver for the specified number of iterations.
+
+================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.automation.solvers.adjoint_iterations = 1
+   solver_session.settings.design.sensitivity_analysis.automation.solvers.flow_iterations = 1
+
+   solver_session.settings.design.sensitivity_analysis.automation.solvers.run_adjoint()
+
+   solver_session.settings.design.sensitivity_analysis.automation.solvers.run_flow()
+

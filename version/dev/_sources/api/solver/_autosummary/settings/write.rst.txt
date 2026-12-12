@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.write, file.write
+
+.. _write:
+
+write
+=====
+
+.. _write_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`write <write>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write
+
+.. rubric:: Arguments
+
+==============================   ==========================
+
+Argument                                            Summary
+
+==============================   ==========================
+:ref:`file_name <file_name_6>`   Path of the file to write.
+
+:ref:`file_type <file_type_2>`   The type of file to write.
+
+==============================   ==========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # file_type: one of: case, case-data, data
+   solver_session.settings.file.write(file_type="case", file_name="file-name")
+

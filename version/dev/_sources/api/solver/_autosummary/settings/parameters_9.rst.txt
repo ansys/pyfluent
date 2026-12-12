@@ -1,0 +1,96 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.parameters, solution.run_calculation.parameters, solver_session.settings.solution.run_calculation.parameters.period, solution.run_calculation.parameters.period, solver_session.settings.solution.run_calculation.parameters.frequency, solution.run_calculation.parameters.frequency, solver_session.settings.solution.run_calculation.parameters.time_steps_per_period, solution.run_calculation.parameters.time_steps_per_period, solver_session.settings.solution.run_calculation.parameters.time_step_count, solution.run_calculation.parameters.time_step_count, solver_session.settings.solution.run_calculation.parameters.error_tolerance, solution.run_calculation.parameters.error_tolerance, solver_session.settings.solution.run_calculation.parameters.incremental_time, solution.run_calculation.parameters.incremental_time, solver_session.settings.solution.run_calculation.parameters.total_time_step_count, solution.run_calculation.parameters.total_time_step_count, solver_session.settings.solution.run_calculation.parameters.total_time, solution.run_calculation.parameters.total_time, solver_session.settings.solution.run_calculation.parameters.time_step_size, solution.run_calculation.parameters.time_step_size, solver_session.settings.solution.run_calculation.parameters.total_periods, solution.run_calculation.parameters.total_periods, solver_session.settings.solution.run_calculation.parameters.global_courant_number, solution.run_calculation.parameters.global_courant_number, solver_session.settings.solution.run_calculation.parameters.courant_number, solution.run_calculation.parameters.courant_number, solver_session.settings.solution.run_calculation.parameters.fixed_time_step_size, solution.run_calculation.parameters.fixed_time_step_size, solver_session.settings.solution.run_calculation.parameters.initial_time_step_size, solution.run_calculation.parameters.initial_time_step_size, solver_session.settings.solution.run_calculation.parameters.iter_count, solution.run_calculation.parameters.iter_count, solver_session.settings.solution.run_calculation.parameters.max_iter_per_time_step, solution.run_calculation.parameters.max_iter_per_time_step, solver_session.settings.solution.run_calculation.parameters.reporting_interval, solution.run_calculation.parameters.reporting_interval, solver_session.settings.solution.run_calculation.parameters.profile_update_interval, solution.run_calculation.parameters.profile_update_interval, solver_session.settings.solution.run_calculation.parameters.update_interval, solution.run_calculation.parameters.update_interval, solver_session.settings.solution.run_calculation.parameters.adaptive_time_stepping, solution.run_calculation.parameters.adaptive_time_stepping
+
+.. _parameters_9:
+
+parameters
+==========
+
+.. _parameters_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`parameters <parameters_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_9
+
+.. rubric:: Attributes
+
+========================================================   ===========================================================
+
+Attribute                                                                                                      Summary
+
+========================================================   ===========================================================
+:ref:`adaptive_time_stepping <adaptive_time_stepping_1>`                     Adaptive time stepping parameters object.
+
+:ref:`courant_number <courant_number_1>`                                                               Courant Number.
+
+:ref:`error_tolerance <error_tolerance_2>`                                                            Error Tolerance.
+
+:ref:`fixed_time_step_size <fixed_time_step_size>`                                         Number of Fixed Time Steps.
+
+:ref:`frequency <frequency_10>`                                                             Fixed periodic type value.
+
+:ref:`global_courant_number <global_courant_number>`                                            Global Courant Number.
+
+:ref:`incremental_time <incremental_time>`                                                           Incremental Time.
+
+:ref:`initial_time_step_size <initial_time_step_size>`                                         Initial Time Step Size.
+
+:ref:`iter_count <iter_count_2>`                                                                 Number of iterations.
+
+:ref:`max_iter_per_time_step <max_iter_per_time_step>`                                       Max Iterations/Time Step.
+
+:ref:`period <period>`                                                                      Fixed periodic type value.
+
+:ref:`profile_update_interval <profile_update_interval>`   Number of solver iterations after which profile is updated.
+
+:ref:`reporting_interval <reporting_interval>`                 Number of solver iterations before returning to scheme.
+
+:ref:`time_step_count <time_step_count_2>`                                            Inceremtal number of Time steps.
+
+:ref:`time_step_size <time_step_size>`                                                    The physical time step size.
+
+:ref:`time_steps_per_period <time_steps_per_period>`                                  Number of time steps per period.
+
+:ref:`total_periods <total_periods>`                                                          Total number of periods.
+
+:ref:`total_time <total_time>`                                                                  Total Simulation Time.
+
+:ref:`total_time_step_count <total_time_step_count>`                                       Total number of Time steps.
+
+:ref:`update_interval <update_interval_3>`                                             Time Step Size Update Interval.
+
+========================================================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.parameters.courant_number = 1.0
+   solver_session.settings.solution.run_calculation.parameters.error_tolerance = 1.0
+   solver_session.settings.solution.run_calculation.parameters.fixed_time_step_size = 1
+   solver_session.settings.solution.run_calculation.parameters.frequency = 1.0
+   solver_session.settings.solution.run_calculation.parameters.global_courant_number = 1.0
+   solver_session.settings.solution.run_calculation.parameters.incremental_time = 1.0
+   solver_session.settings.solution.run_calculation.parameters.initial_time_step_size = 1.0
+   solver_session.settings.solution.run_calculation.parameters.iter_count = 1
+   solver_session.settings.solution.run_calculation.parameters.max_iter_per_time_step = 1
+   solver_session.settings.solution.run_calculation.parameters.period = 1.0
+   solver_session.settings.solution.run_calculation.parameters.profile_update_interval = 1
+   solver_session.settings.solution.run_calculation.parameters.reporting_interval = 1
+   solver_session.settings.solution.run_calculation.parameters.time_step_count = 1
+   solver_session.settings.solution.run_calculation.parameters.time_step_size = 1.0
+   solver_session.settings.solution.run_calculation.parameters.time_steps_per_period = 1
+   solver_session.settings.solution.run_calculation.parameters.total_periods = 1
+   solver_session.settings.solution.run_calculation.parameters.total_time = 1.0
+   solver_session.settings.solution.run_calculation.parameters.total_time_step_count = 1
+   solver_session.settings.solution.run_calculation.parameters.update_interval = 1
+

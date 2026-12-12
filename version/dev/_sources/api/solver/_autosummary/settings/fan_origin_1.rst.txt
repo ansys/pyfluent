@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.swirl_velocity_specification.fan_origin, setup.physics.boundaries.fan.<name>.swirl_velocity_specification.fan_origin, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.fan_origin, setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.fan_origin, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.fan_origin, setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.fan_origin, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.fan_origin, setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.fan_origin, solver_session.settings.setup.boundary_conditions.fan.<name>.swirl_velocity_specification.fan_origin, setup.boundary_conditions.fan.<name>.swirl_velocity_specification.fan_origin
+
+.. _fan_origin_1:
+
+fan_origin
+==========
+
+.. _fan_origin_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_origin <fan_origin_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_origin <fan_origin_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_origin <fan_origin_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_origin <fan_origin_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_origin <fan_origin_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fan_origin_1
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fan_origin_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].swirl_velocity_specification.fan_origin.list_properties(object_at=1)
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].swirl_velocity_specification.fan_origin.resize(size=1)
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].swirl_velocity_specification.fan_origin[0]
+

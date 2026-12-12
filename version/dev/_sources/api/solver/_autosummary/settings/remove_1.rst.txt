@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives.manage_data.remove, design.design_tool.objectives.manage_data.remove, solver_session.settings.design.parameterize_and_explore.objectives.manage_data.remove, design.parameterize_and_explore.objectives.manage_data.remove, solver_session.settings.design.gradient_based.design_tool.objectives.manage_data.remove, design.gradient_based.design_tool.objectives.manage_data.remove
+
+.. _remove_1:
+
+remove
+======
+
+.. _remove_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`manage_data <manage_data>`.\ :ref:`remove <remove_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`.\ :ref:`manage_data <manage_data>`.\ :ref:`remove <remove_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`manage_data <manage_data>`.\ :ref:`remove <remove_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.remove_1
+
+.. rubric:: Arguments
+
+==============================   =============================
+
+Argument                                               Summary
+
+==============================   =============================
+:ref:`file_list <file_list_2>`   Sensitivities list to remove.
+
+==============================   =============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <remove_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.manage_data.remove(file_list=["name"])
+

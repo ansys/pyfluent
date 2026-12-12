@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.create, parameter_workspace.parametric_studies.<name>.design_points.create
+
+.. _create_23:
+
+create
+======
+
+.. _create_23_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`design_points <design_points>`.\ :ref:`create <create_23>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_23
+
+.. rubric:: Arguments
+
+======================================================================   =======================================================
+
+Argument                                                                                                                 Summary
+
+======================================================================   =======================================================
+:ref:`capture_simulation_report_data <capture_simulation_report_data>`   Capture Simulation Report Data option for Design Point.
+
+:ref:`write_data <write_data_3>`                                                             Write Data option for Design Point.
+
+======================================================================   =======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.create(write_data=True, capture_simulation_report_data=True)
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.function_hooks.thickened_flame, setup.user_defined.function_hooks.thickened_flame
+
+.. _thickened_flame_1:
+
+thickened_flame
+===============
+
+.. _thickened_flame_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`function_hooks <function_hooks>`.\ :ref:`thickened_flame <thickened_flame_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thickened_flame_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.function_hooks.thickened_flame = "name"
+

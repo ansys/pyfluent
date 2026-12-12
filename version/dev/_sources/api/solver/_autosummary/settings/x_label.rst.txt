@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.report_plots.<name>.x_label, solution.monitor.report_plots.<name>.x_label, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.x_label, solution.monitor.convergence_conditions.convergence_reports.<name>.x_label
+
+.. _x_label:
+
+x_label
+=======
+
+.. _x_label_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`x_label <x_label>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`convergence_conditions <convergence_conditions>`.\ :ref:`convergence_reports <convergence_reports>`\ ``["name"]``.\ :ref:`x_label <x_label>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_label
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <x_label_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.report_plots["name"].x_label = "iteration"  # one of: iteration, time-step, flow-time, solid-time
+

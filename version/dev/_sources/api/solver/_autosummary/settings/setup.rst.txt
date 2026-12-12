@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup, setup, solver_session.settings.setup.general, setup.general, solver_session.settings.setup.models, setup.models, solver_session.settings.setup.materials, setup.materials, solver_session.settings.setup.cell_zone_conditions, setup.cell_zone_conditions, solver_session.settings.setup.model_topology, setup.model_topology, solver_session.settings.setup.physics, setup.physics, solver_session.settings.setup.boundary_conditions, setup.boundary_conditions, solver_session.settings.setup.mesh_interfaces, setup.mesh_interfaces, solver_session.settings.setup.dynamic_mesh, setup.dynamic_mesh, solver_session.settings.setup.gap_model, setup.gap_model, solver_session.settings.setup.reference_values, setup.reference_values, solver_session.settings.setup.reference_frames, setup.reference_frames, solver_session.settings.setup.named_expressions, setup.named_expressions, solver_session.settings.setup.turbomachinery, setup.turbomachinery, solver_session.settings.setup.user_defined, setup.user_defined, solver_session.settings.setup.profiles, setup.profiles
+
+.. _setup:
+
+setup
+=====
+
+.. _setup_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.setup
+
+.. rubric:: Attributes
+
+==================================================   ===================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                        Summary
+
+==================================================   ===================================================================================================================================================================================
+:ref:`boundary_conditions <boundary_conditions>`                                                                                                                                                         The boundary conditions object.
+
+:ref:`cell_zone_conditions <cell_zone_conditions>`                                                                                                                                                      The cell zone conditions object.
+
+:ref:`dynamic_mesh <dynamic_mesh>`                                                                                                                                                                                 'dynamic_mesh' child.
+
+:ref:`gap_model <gap_model>`                         Configure the gap model for simulation of narrow passages. The gap model applies special interpolation and flow-blocking or flow-modeling treatments inside identified gap regions.
+
+:ref:`general <general>`                                                                                                              Configures general solver settings such as dimensionality, solver type, and time-stepping options.
+
+:ref:`materials <materials>`                                                                            Accesses the material database and configuration tools for defining fluid, solid, and particle materials used in the simulation.
+
+:ref:`mesh_interfaces <mesh_interfaces>`                                                                                                                                                                     The mesh interfaces object.
+
+:ref:`model_topology <model_topology>`                                                                                                                                                                                List the topology.
+
+:ref:`models <models>`                                                                                                                     Enables and configures physical models such as turbulence, energy, multiphase, and radiation.
+
+:ref:`named_expressions <named_expressions>`                                                                                                                         Accesses the interface for creating and managing named expressions.
+
+:ref:`physics <physics_1>`                                                                                                                                                                                      UTL physics definitions.
+
+:ref:`profiles <profiles>`                                                                                                                                                                                       Profile display object.
+
+:ref:`reference_frames <reference_frames>`                                                                                         Create local coordinate systems with a given position and orientation, either with or without motion.
+
+:ref:`reference_values <reference_values>`                                                                                                 Manages reference values used in calculations of coefficients and non-dimensional quantities.
+
+:ref:`turbomachinery <turbomachinery>`                                                                                                                                                                        The turbomachinery models.
+
+:ref:`user_defined <user_defined_1>`                                                                                                                                                                             User-defined functions.
+
+==================================================   ===================================================================================================================================================================================
+

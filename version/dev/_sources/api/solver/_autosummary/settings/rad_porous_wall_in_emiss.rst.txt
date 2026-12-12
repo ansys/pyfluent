@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.option, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.option, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.value, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.value, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.udf, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.udf, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss, setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.option, setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.option, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.value, setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.value, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.udf, setup.cell_zone_conditions.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.udf, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss, setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.option, setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.option, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.value, setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.value, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.udf, setup.physics.volumes.fluid.<name>.porous_zone.rad_porous_wall_in_emiss.udf, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.option, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.option, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.value, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.value, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.profile_name, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.field_name, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.udf, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.rad_porous_wall_in_emiss.udf
+
+.. _rad_porous_wall_in_emiss:
+
+rad_porous_wall_in_emiss
+========================
+
+.. _rad_porous_wall_in_emiss_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`rad_porous_wall_in_emiss <rad_porous_wall_in_emiss>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`rad_porous_wall_in_emiss <rad_porous_wall_in_emiss>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`rad_porous_wall_in_emiss <rad_porous_wall_in_emiss>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`rad_porous_wall_in_emiss <rad_porous_wall_in_emiss>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rad_porous_wall_in_emiss
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <rad_porous_wall_in_emiss_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.rad_porous_wall_in_emiss.field_name = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.rad_porous_wall_in_emiss.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.rad_porous_wall_in_emiss.profile_name = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.rad_porous_wall_in_emiss.udf = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.rad_porous_wall_in_emiss.value = 1.0
+

@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.customized_udf, setup.models.pemfc.customized_udf, solver_session.settings.setup.models.pemfc.customized_udf.enabled, setup.models.pemfc.customized_udf.enabled, solver_session.settings.setup.models.pemfc.customized_udf.source_file, setup.models.pemfc.customized_udf.source_file
+
+.. _customized_udf_1:
+
+customized_udf
+==============
+
+.. _customized_udf_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`customized_udf <customized_udf_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.customized_udf_1
+
+.. rubric:: Attributes
+
+================================   =======================================
+
+Attribute                                                          Summary
+
+================================   =======================================
+:ref:`enabled <enabled_49>`        Enable/disable customized PEMFC module.
+
+:ref:`source_file <source_file>`                          UDF source file.
+
+================================   =======================================
+
+.. rubric:: Methods
+
+================================================================   ===================================================
+
+Method                                                                                                         Summary
+
+================================================================   ===================================================
+:ref:`copy_user_source_file <copy_user_source_file>`               Copy user modifiable file to the working directory.
+
+:ref:`create_customized_addon_lib <create_customized_addon_lib>`                      Create customized addon library.
+
+================================================================   ===================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.customized_udf.enabled = True
+   solver_session.settings.setup.models.pemfc.customized_udf.source_file = "file-name"
+
+   solver_session.settings.setup.models.pemfc.customized_udf.copy_user_source_file()
+
+   solver_session.settings.setup.models.pemfc.customized_udf.create_customized_addon_lib()
+

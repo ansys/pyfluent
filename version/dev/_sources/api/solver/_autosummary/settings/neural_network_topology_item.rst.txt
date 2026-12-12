@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology.<index>, design.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology.<index>, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology.<index>, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology.<index>
+
+.. _neural_network_topology_item:
+
+neural_network_topology_item
+============================
+
+.. _neural_network_topology_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`settings <settings_10>`.\ :ref:`neural_network_topology <neural_network_topology>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`settings <settings_10>`.\ :ref:`neural_network_topology <neural_network_topology>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.neural_network_topology_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <neural_network_topology_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology[0] = 1
+

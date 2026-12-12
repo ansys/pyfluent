@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_step, setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_step
+
+.. _scalar_dissipation_step:
+
+scalar_dissipation_step
+=======================
+
+.. _scalar_dissipation_step_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`flamelet <flamelet>`.\ :ref:`parameters <parameters_2>`.\ :ref:`scalar_dissipation_step <scalar_dissipation_step>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scalar_dissipation_step
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_step = 1.0
+

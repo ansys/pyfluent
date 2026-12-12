@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _diffusivity:
+
+diffusivity
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diffusivity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.setup(species_name="name", diffusivity=1.0)
+

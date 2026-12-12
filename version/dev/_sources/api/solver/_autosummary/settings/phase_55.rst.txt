@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.surface.<name>.phase, solution.report_definitions.surface.<name>.phase, solver_session.settings.solution.report_definitions.volume.<name>.phase, solution.report_definitions.volume.<name>.phase, solver_session.settings.solution.report_definitions.flux.<name>.phase, solution.report_definitions.flux.<name>.phase
+
+.. _phase_55:
+
+phase
+=====
+
+.. _phase_55_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`phase <phase_55>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`phase <phase_55>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`\ ``["name"]``.\ :ref:`phase <phase_55>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_55
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <phase_55_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.surface["name"].phase = "name"
+

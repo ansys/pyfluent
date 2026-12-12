@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _include_in_domain_particles:
+
+include_in_domain_particles
+===========================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.include_in_domain_particles
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.extended_summary(write_to_file=True, file_name="file-name", include_in_domain_particles=True, pick_injection=True, injection="name")
+

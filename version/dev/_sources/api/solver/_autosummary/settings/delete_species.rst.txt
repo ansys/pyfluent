@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.delete_species, setup.models.echemistry.electrolysis.advanced.membrane_diffusion.delete_species
+
+.. _delete_species:
+
+delete_species
+==============
+
+.. _delete_species_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`advanced <advanced_1>`.\ :ref:`membrane_diffusion <membrane_diffusion>`.\ :ref:`delete_species <delete_species>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_species
+
+.. rubric:: Arguments
+
+====================================   ==================================
+
+Argument                                                          Summary
+
+====================================   ==================================
+:ref:`species_name <species_name_2>`   Pick a species you want to delete.
+
+====================================   ==================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.delete_species(species_name="name")
+

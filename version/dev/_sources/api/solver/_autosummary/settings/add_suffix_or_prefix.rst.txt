@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.add_suffix_or_prefix, setup.boundary_conditions.add_suffix_or_prefix
+
+.. _add_suffix_or_prefix:
+
+add_suffix_or_prefix
+====================
+
+.. _add_suffix_or_prefix_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`add_suffix_or_prefix <add_suffix_or_prefix>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_suffix_or_prefix
+
+.. rubric:: Arguments
+
+==============================   ========================
+
+Argument                                          Summary
+
+==============================   ========================
+:ref:`append <append>`           Add suffix to zone name.
+
+:ref:`text <text>`               Add prefix to zone name.
+
+:ref:`zone_name <zone_name_9>`            Zone name list.
+
+==============================   ========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.add_suffix_or_prefix(zone_name=["name"], append=True, text="name")
+

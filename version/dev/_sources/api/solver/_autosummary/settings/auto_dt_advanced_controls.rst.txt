@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.enable, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.enable, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_init_limit, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_init_limit, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_max, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_max, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_factor_min, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_factor_min, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_factor_max, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_factor_max, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.max_velocity_ratio, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.max_velocity_ratio
+
+.. _auto_dt_advanced_controls:
+
+auto_dt_advanced_controls
+=========================
+
+.. _auto_dt_advanced_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`advanced_stability_controls <advanced_stability_controls>`.\ :ref:`pseudo_transient <pseudo_transient>`.\ :ref:`auto_dt_advanced_controls <auto_dt_advanced_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auto_dt_advanced_controls
+
+.. rubric:: Attributes
+
+==============================================   ==========================================================================
+
+Attribute                                                                                                           Summary
+
+==============================================   ==========================================================================
+:ref:`dt_factor_max <dt_factor_max>`                                   Maximum limit for increase in pseudo time step size.
+
+:ref:`dt_factor_min <dt_factor_min>`                                  Minimum limit for reduction in pseudo time step size.
+
+:ref:`dt_init_limit <dt_init_limit>`                        Maximum value for pseudo time step size during first iteration.
+
+:ref:`dt_max <dt_max_1>`                                                                     Maximum pseudo time step size.
+
+:ref:`enable <enable_31>`                                     Enable advanced automatic time stepping for better stability.
+
+:ref:`max_velocity_ratio <max_velocity_ratio>`   Velocity ratio to freeze the time step size for better solution stability.
+
+==============================================   ==========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_factor_max = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_factor_min = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_init_limit = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.dt_max = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.enable = True
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls.max_velocity_ratio = 1.0
+

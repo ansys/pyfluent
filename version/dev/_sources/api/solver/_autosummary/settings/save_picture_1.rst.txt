@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture.save_picture, results.graphics.picture.save_picture
+
+.. _save_picture_1:
+
+save_picture
+============
+
+.. _save_picture_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`.\ :ref:`save_picture <save_picture_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.save_picture_1
+
+.. rubric:: Arguments
+
+===============================   ===========================================
+
+Argument                                                              Summary
+
+===============================   ===========================================
+:ref:`file_name <file_name_31>`   The output filename for the exported image.
+
+===============================   ===========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.save_picture(file_name="file-name")
+

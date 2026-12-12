@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _new_name_2:
+
+new_name
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.new_name_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.create_zone(zone="name", new_name="name")
+

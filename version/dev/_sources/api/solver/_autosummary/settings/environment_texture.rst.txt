@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.material.<name>.environment_texture, results.graphics.material.<name>.environment_texture, solver_session.settings.results.graphics.material.<name>.environment_texture.texture_name, results.graphics.material.<name>.environment_texture.texture_name, solver_session.settings.results.graphics.material.<name>.environment_texture.texture_path, results.graphics.material.<name>.environment_texture.texture_path
+
+.. _environment_texture:
+
+environment_texture
+===================
+
+.. _environment_texture_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``.\ :ref:`environment_texture <environment_texture>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.environment_texture
+
+.. rubric:: Attributes
+
+==================================   =====================
+
+Attribute                                          Summary
+
+==================================   =====================
+:ref:`texture_name <texture_name>`   'texture_name' child.
+
+:ref:`texture_path <texture_path>`   'texture_path' child.
+
+==================================   =====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material["name"].environment_texture.texture_name = "name"
+   solver_session.settings.results.graphics.material["name"].environment_texture.texture_path = "name"
+

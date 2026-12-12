@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.swelling_coefficient, setup.materials.combusting_particle.<name>.swelling_coefficient, solver_session.settings.setup.materials.combusting_particle.<name>.swelling_coefficient.option, setup.materials.combusting_particle.<name>.swelling_coefficient.option, solver_session.settings.setup.materials.combusting_particle.<name>.swelling_coefficient.value, setup.materials.combusting_particle.<name>.swelling_coefficient.value, solver_session.settings.setup.materials.combusting_particle.<name>.swelling_coefficient.user_defined_function, setup.materials.combusting_particle.<name>.swelling_coefficient.user_defined_function
+
+.. _swelling_coefficient:
+
+swelling_coefficient
+====================
+
+.. _swelling_coefficient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`swelling_coefficient <swelling_coefficient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.swelling_coefficient
+
+.. rubric:: Attributes
+
+======================================================   ======================================
+
+Attribute                                                                               Summary
+
+======================================================   ======================================
+:ref:`option <option_47>`                                             Material property method.
+
+:ref:`user_defined_function <user_defined_function_1>`          User-defined property function.
+
+:ref:`value <value_25>`                                  Constant or expression property value.
+
+======================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].swelling_coefficient.option = "name"
+   solver_session.settings.setup.materials.combusting_particle["name"].swelling_coefficient.user_defined_function = "name"
+   solver_session.settings.setup.materials.combusting_particle["name"].swelling_coefficient.value = 1.0
+

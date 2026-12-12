@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances
+
+.. _user_defined_disturbances:
+
+user_defined_disturbances
+=========================
+
+.. _user_defined_disturbances_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`.\ :ref:`graphics <graphics>`.\ :ref:`frequency_setup <frequency_setup>`\ ``["name"]``.\ :ref:`user_defined_disturbances <user_defined_disturbances>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_disturbances
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances.get_object_names()
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances["name"]
+

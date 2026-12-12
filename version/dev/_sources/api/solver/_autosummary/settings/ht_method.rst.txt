@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_method, setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_method
+
+.. _ht_method:
+
+ht_method
+=========
+
+.. _ht_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`heat_transfer_list <heat_transfer_list>`\ ``[0]``.\ :ref:`ht_method <ht_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ht_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list[0].ht_method = "name"
+

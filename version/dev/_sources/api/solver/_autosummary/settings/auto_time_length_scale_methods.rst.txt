@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.auto_time_length_scale_methods, solution.controls.zonal_pbns_solution_controls.auto_time_length_scale_methods
+
+.. _auto_time_length_scale_methods:
+
+auto_time_length_scale_methods
+==============================
+
+.. _auto_time_length_scale_methods_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`auto_time_length_scale_methods <auto_time_length_scale_methods>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auto_time_length_scale_methods
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.auto_time_length_scale_methods = "aggressive"  # one of: aggressive, conservative, user-specified
+

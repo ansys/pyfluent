@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.histogram.plot, results.plot.histogram.plot
+
+.. _plot_8:
+
+plot
+====
+
+.. _plot_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`plot <plot_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.histogram.plot()
+

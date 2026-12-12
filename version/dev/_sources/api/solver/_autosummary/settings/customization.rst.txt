@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.customization, setup.models.echemistry.electrolysis.customization, solver_session.settings.setup.models.echemistry.electrolysis.customization.echem_rate, setup.models.echemistry.electrolysis.customization.echem_rate, solver_session.settings.setup.models.echemistry.electrolysis.customization.relative_permeability, setup.models.echemistry.electrolysis.customization.relative_permeability, solver_session.settings.setup.models.echemistry.electrolysis.customization.osmotic_drag_coeff, setup.models.echemistry.electrolysis.customization.osmotic_drag_coeff
+
+.. _customization:
+
+customization
+=============
+
+.. _customization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`customization <customization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.customization
+
+.. rubric:: Attributes
+
+====================================================   ======================================
+
+Attribute                                                                             Summary
+
+====================================================   ======================================
+:ref:`echem_rate <echem_rate>`                         Electrochemistry rate factor function.
+
+:ref:`osmotic_drag_coeff <osmotic_drag_coeff>`             Osmotic drag coefficient function.
+
+:ref:`relative_permeability <relative_permeability>`          Relative permeability function.
+
+====================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.customization.echem_rate = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.customization.osmotic_drag_coeff = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.customization.relative_permeability = "name"
+

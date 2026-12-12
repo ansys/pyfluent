@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>, setup.physics.interfaces.<name>, solver_session.settings.setup.physics.interfaces.<name>.name, setup.physics.interfaces.<name>.name, solver_session.settings.setup.physics.interfaces.<name>.type, setup.physics.interfaces.<name>.type, solver_session.settings.setup.physics.interfaces.<name>.boundary_1, setup.physics.interfaces.<name>.boundary_1, solver_session.settings.setup.physics.interfaces.<name>.boundary_2, setup.physics.interfaces.<name>.boundary_2, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries, setup.physics.interfaces.<name>.overlapping_boundaries, solver_session.settings.setup.physics.interfaces.<name>.fan_settings, setup.physics.interfaces.<name>.fan_settings, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings, setup.physics.interfaces.<name>.porous_jump_settings, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings, setup.physics.interfaces.<name>.radiator_settings, solver_session.settings.setup.physics.interfaces.<name>.periodicity, setup.physics.interfaces.<name>.periodicity, solver_session.settings.setup.physics.interfaces.<name>.mesh_connectivity, setup.physics.interfaces.<name>.mesh_connectivity
+
+.. _interfaces_item:
+
+interfaces_item
+===============
+
+.. _interfaces_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interfaces_item
+
+.. rubric:: Attributes
+
+======================================================   =================================================
+
+Attribute                                                                                          Summary
+
+======================================================   =================================================
+:ref:`boundary_1 <boundary_1_1>`                                                Interface side-1 boundary.
+
+:ref:`boundary_2 <boundary_2_1>`                                                Interface side-2 boundary.
+
+:ref:`fan_settings <fan_settings>`                       Define settings for overlapping boundary portion.
+
+:ref:`mesh_connectivity <mesh_connectivity>`                             Interface mesh connectivity type.
+
+:ref:`name <name_26>`                                                 The prefix for mesh interface names.
+
+:ref:`overlapping_boundaries <overlapping_boundaries>`         Define settings for overlapping boundaries.
+
+:ref:`periodicity <periodicity>`                                                       Periodic settings .
+
+:ref:`porous_jump_settings <porous_jump_settings>`       Define settings for overlapping boundary portion.
+
+:ref:`radiator_settings <radiator_settings>`             Define settings for overlapping boundary portion.
+
+:ref:`type <type_12>`                                                                      Interface type.
+
+======================================================   =================================================
+
+.. rubric:: Methods
+
+==================================================   =======================
+
+Method                                                               Summary
+
+==================================================   =======================
+:ref:`display <display_7>`                           Display mesh interface.
+
+:ref:`display_with_parents <display_with_parents>`   Display mesh interface.
+
+:ref:`list_area <list_area>`                            List mesh interface.
+
+==================================================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].boundary_1 = "name"
+   solver_session.settings.setup.physics.interfaces["name"].boundary_2 = "name"
+   solver_session.settings.setup.physics.interfaces["name"].mesh_connectivity = "name"
+   solver_session.settings.setup.physics.interfaces["name"].name = "name"
+   solver_session.settings.setup.physics.interfaces["name"].type = "name"
+
+   solver_session.settings.setup.physics.interfaces["name"].display()
+
+   solver_session.settings.setup.physics.interfaces["name"].display_with_parents()
+
+   solver_session.settings.setup.physics.interfaces["name"].list_area()
+

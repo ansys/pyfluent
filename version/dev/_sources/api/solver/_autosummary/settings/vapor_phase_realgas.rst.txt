@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.vapor_phase_realgas, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.vapor_phase_realgas, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.vapor_phase_realgas, setup.cell_zone_conditions.fluid.<name>.general.vapor_phase_realgas, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.vapor_phase_realgas, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.vapor_phase_realgas, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.vapor_phase_realgas, setup.cell_zone_conditions.solid.<name>.internal.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.fluid.<name>.general.vapor_phase_realgas, setup.physics.volumes.fluid.<name>.general.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.vapor_phase_realgas, setup.physics.volumes.fluid.<name>.phase.<name>.general.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.vapor_phase_realgas, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.solid.<name>.internal.vapor_phase_realgas, setup.physics.volumes.solid.<name>.internal.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.vapor_phase_realgas, setup.physics.volumes.solid.<name>.phase.<name>.internal.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.vapor_phase_realgas, setup.physics.volumes.solid.<name>.netm_solid_region.internal.vapor_phase_realgas
+
+.. _vapor_phase_realgas:
+
+vapor_phase_realgas
+===================
+
+.. _vapor_phase_realgas_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`general <general_2>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`general <general_2>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`general <general_2>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`general <general_2>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`internal <internal>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`internal <internal>`.\ :ref:`vapor_phase_realgas <vapor_phase_realgas>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vapor_phase_realgas
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <vapor_phase_realgas_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.vapor_phase_realgas = "global-setting"  # one of: global-setting, liquid, vapor
+

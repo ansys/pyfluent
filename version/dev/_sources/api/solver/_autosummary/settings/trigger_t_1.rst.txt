@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.venting_model.trigger_t, setup.models.battery.advanced_models.venting_model.trigger_t
+
+.. _trigger_t_1:
+
+trigger_t
+=========
+
+.. _trigger_t_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`venting_model <venting_model>`.\ :ref:`trigger_t <trigger_t_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.trigger_t_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.trigger_t = 1.0
+

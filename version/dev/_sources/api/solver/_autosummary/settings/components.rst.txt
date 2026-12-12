@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.gravity.components, setup.general.operating_conditions.gravity.components
+
+.. _components:
+
+components
+==========
+
+.. _components_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`gravity <gravity>`.\ :ref:`components <components>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.components
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.gravity.components = [1.0]
+

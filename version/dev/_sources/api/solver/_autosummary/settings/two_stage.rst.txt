@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.two_stage, solution.controls.advanced.fast_transient_settings.runge_kutta.two_stage
+
+.. _two_stage:
+
+two_stage
+=========
+
+.. _two_stage_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`fast_transient_settings <fast_transient_settings>`.\ :ref:`runge_kutta <runge_kutta>`.\ :ref:`two_stage <two_stage>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.two_stage
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.two_stage = True
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.backward_compatibility.pre_24r2_mp_discretization, setup.turbomachinery.models.general_turbo_interface.expert.backward_compatibility.pre_24r2_mp_discretization
+
+.. _pre_24r2_mp_discretization:
+
+pre_24r2_mp_discretization
+==========================
+
+.. _pre_24r2_mp_discretization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`.\ :ref:`expert <expert_6>`.\ :ref:`backward_compatibility <backward_compatibility_1>`.\ :ref:`pre_24r2_mp_discretization <pre_24r2_mp_discretization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pre_24r2_mp_discretization
+
+.. rubric:: Arguments
+
+===========================   ============================================================
+
+Argument                                                                           Summary
+
+===========================   ============================================================
+:ref:`enabled <enabled_69>`   Enable/Disable enhanced discretization for the mixing-plane.
+
+===========================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.backward_compatibility.pre_24r2_mp_discretization(enabled=True)
+

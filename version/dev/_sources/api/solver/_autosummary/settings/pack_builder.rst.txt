@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.pack_builder, setup.models.battery.tool_kits.pack_builder, solver_session.settings.setup.models.battery.tool_kits.pack_builder.module_case_file, setup.models.battery.tool_kits.pack_builder.module_case_file, solver_session.settings.setup.models.battery.tool_kits.pack_builder.cold_plate_file, setup.models.battery.tool_kits.pack_builder.cold_plate_file, solver_session.settings.setup.models.battery.tool_kits.pack_builder.nci_face_list, setup.models.battery.tool_kits.pack_builder.nci_face_list, solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix, setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix
+
+.. _pack_builder:
+
+pack_builder
+============
+
+.. _pack_builder_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`pack_builder <pack_builder>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pack_builder
+
+.. rubric:: Attributes
+
+================================================================   ===================================================================
+
+Attribute                                                                                                                      Summary
+
+================================================================   ===================================================================
+:ref:`cold_plate_file <cold_plate_file>`                                                      Cold-plate file name with its full path.
+
+:ref:`module_case_file <module_case_file>`                               Module case name with its full path used in the pack builder.
+
+:ref:`nci_face_list <nci_face_list>`                                                 Non-conformal interface list om the pack builder.
+
+:ref:`translation_rotation_matrix <translation_rotation_matrix>`   Data class to hold translation-rotation-matrix in the pack builder.
+
+================================================================   ===================================================================
+
+.. rubric:: Methods
+
+======================================================   ==========================================================
+
+Method                                                                                                      Summary
+
+======================================================   ==========================================================
+:ref:`construct_battery_pack <construct_battery_pack>`                                      Construct battery pack.
+
+:ref:`nci_pair_creation <nci_pair_creation>`                  Non-conformal Interface Matching in the pack builder.
+
+:ref:`read_location_file <read_location_file>`            Command object to read location file in the pack builder.
+
+:ref:`write_location_file <write_location_file>`         Command object to write location file in the pack builder.
+
+======================================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.cold_plate_file = "name"
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.module_case_file = "case.cas.h5"
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.nci_face_list = ["name"]
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.construct_battery_pack()
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.nci_pair_creation()
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.read_location_file(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.write_location_file(file_name="file-name")
+

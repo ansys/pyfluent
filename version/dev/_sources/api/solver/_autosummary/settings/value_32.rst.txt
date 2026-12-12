@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagy.value, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagy.value
+
+.. _value_32:
+
+value
+=====
+
+.. _value_32_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_properties <perdisp_properties>`\ ``["name"]``.\ :ref:`imagy <imagy>`.\ :ref:`value <value_32>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_32
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].imagy.value = 1.0
+

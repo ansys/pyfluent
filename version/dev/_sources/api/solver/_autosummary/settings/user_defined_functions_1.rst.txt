@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.user_defined_functions, setup.models.discrete_phase.user_defined_functions, solver_session.settings.setup.models.discrete_phase.user_defined_functions.scalar_update, setup.models.discrete_phase.user_defined_functions.scalar_update, solver_session.settings.setup.models.discrete_phase.user_defined_functions.body_force, setup.models.discrete_phase.user_defined_functions.body_force, solver_session.settings.setup.models.discrete_phase.user_defined_functions.erosion_accretion, setup.models.discrete_phase.user_defined_functions.erosion_accretion, solver_session.settings.setup.models.discrete_phase.user_defined_functions.output, setup.models.discrete_phase.user_defined_functions.output, solver_session.settings.setup.models.discrete_phase.user_defined_functions.source_terms, setup.models.discrete_phase.user_defined_functions.source_terms, solver_session.settings.setup.models.discrete_phase.user_defined_functions.collision, setup.models.discrete_phase.user_defined_functions.collision, solver_session.settings.setup.models.discrete_phase.user_defined_functions.dpm_time_step_size, setup.models.discrete_phase.user_defined_functions.dpm_time_step_size, solver_session.settings.setup.models.discrete_phase.user_defined_functions.impingement_model, setup.models.discrete_phase.user_defined_functions.impingement_model, solver_session.settings.setup.models.discrete_phase.user_defined_functions.film_regime, setup.models.discrete_phase.user_defined_functions.film_regime, solver_session.settings.setup.models.discrete_phase.user_defined_functions.splashing_distribution, setup.models.discrete_phase.user_defined_functions.splashing_distribution, solver_session.settings.setup.models.discrete_phase.user_defined_functions.flow_interpolation, setup.models.discrete_phase.user_defined_functions.flow_interpolation, solver_session.settings.setup.models.discrete_phase.user_defined_functions.number_of_scalars, setup.models.discrete_phase.user_defined_functions.number_of_scalars, solver_session.settings.setup.models.discrete_phase.user_defined_functions.max_num_udf_species, setup.models.discrete_phase.user_defined_functions.max_num_udf_species
+
+.. _user_defined_functions_1:
+
+user_defined_functions
+======================
+
+.. _user_defined_functions_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`user_defined_functions <user_defined_functions_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_functions_1
+
+.. rubric:: Attributes
+
+======================================================   ==========================================================================
+
+Attribute                                                                                                                   Summary
+
+======================================================   ==========================================================================
+:ref:`body_force <body_force>`                                                     Specifies a UDF for custom particle body forces.
+
+:ref:`collision <collision>`                                            Specifies a UDF for particle stochastic collision modeling.
+
+:ref:`dpm_time_step_size <dpm_time_step_size_1>`         Specifies a UDF to control particle trajectory integration time step size.
+
+:ref:`erosion_accretion <erosion_accretion>`                              Specifies a UDF for custom erosion or accretion modeling.
+
+:ref:`film_regime <film_regime>`                                                Specifies a UDF for selecting the wall film regime.
+
+:ref:`flow_interpolation <flow_interpolation_1>`                            Specifies a UDF for custom flow variable interpolation.
+
+:ref:`impingement_model <impingement_model>`                                Specifies a UDF for particle wall impingement modeling.
+
+:ref:`max_num_udf_species <max_num_udf_species>`                          Sets the maximum number of species available in DPM UDFs.
+
+:ref:`number_of_scalars <number_of_scalars>`                     Sets the number of user-defined scalar values stored per particle.
+
+:ref:`output <output>`                                                         Specifies a UDF for custom particle sampling output.
+
+:ref:`scalar_update <scalar_update>`                                       Specifies a UDF to update user-defined particle scalars.
+
+:ref:`source_terms <source_terms>`                                                Specifies a UDF for custom particle source terms.
+
+:ref:`splashing_distribution <splashing_distribution>`                              Specifies a UDF for droplet splashing behavior.
+
+======================================================   ==========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.body_force = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.collision = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.dpm_time_step_size = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.erosion_accretion = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.film_regime = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.flow_interpolation = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.impingement_model = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.max_num_udf_species = 1
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.number_of_scalars = 1
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.output = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.scalar_update = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.source_terms = "name"
+   solver_session.settings.setup.models.discrete_phase.user_defined_functions.splashing_distribution = "name"
+

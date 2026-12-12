@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.diffusivity_reference_pressure, setup.materials.droplet_particle.<name>.diffusivity_reference_pressure, solver_session.settings.setup.materials.droplet_particle.<name>.diffusivity_reference_pressure.option, setup.materials.droplet_particle.<name>.diffusivity_reference_pressure.option, solver_session.settings.setup.materials.droplet_particle.<name>.diffusivity_reference_pressure.value, setup.materials.droplet_particle.<name>.diffusivity_reference_pressure.value, solver_session.settings.setup.materials.combusting_particle.<name>.diffusivity_reference_pressure, setup.materials.combusting_particle.<name>.diffusivity_reference_pressure, solver_session.settings.setup.materials.combusting_particle.<name>.diffusivity_reference_pressure.option, setup.materials.combusting_particle.<name>.diffusivity_reference_pressure.option, solver_session.settings.setup.materials.combusting_particle.<name>.diffusivity_reference_pressure.value, setup.materials.combusting_particle.<name>.diffusivity_reference_pressure.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure, setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.diffusivity_reference_pressure, setup.materials.particle_mixture.<name>.species.material.<name>.diffusivity_reference_pressure, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.diffusivity_reference_pressure.option, setup.materials.particle_mixture.<name>.species.material.<name>.diffusivity_reference_pressure.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.diffusivity_reference_pressure.value, setup.materials.particle_mixture.<name>.species.material.<name>.diffusivity_reference_pressure.value
+
+.. _diffusivity_reference_pressure:
+
+diffusivity_reference_pressure
+==============================
+
+.. _diffusivity_reference_pressure_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`diffusivity_reference_pressure <diffusivity_reference_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`diffusivity_reference_pressure <diffusivity_reference_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`diffusivity_reference_pressure <diffusivity_reference_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`diffusivity_reference_pressure <diffusivity_reference_pressure>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diffusivity_reference_pressure
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <diffusivity_reference_pressure_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].diffusivity_reference_pressure.option = "name"
+   solver_session.settings.setup.materials.droplet_particle["name"].diffusivity_reference_pressure.value = 1.0
+

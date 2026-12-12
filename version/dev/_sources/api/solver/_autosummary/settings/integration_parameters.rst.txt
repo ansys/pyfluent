@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters, setup.models.species.integration_parameters, solver_session.settings.setup.models.species.integration_parameters.method, setup.models.species.integration_parameters.method, solver_session.settings.setup.models.species.integration_parameters.integration_options, setup.models.species.integration_parameters.integration_options, solver_session.settings.setup.models.species.integration_parameters.isat_options, setup.models.species.integration_parameters.isat_options, solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options, setup.models.species.integration_parameters.chemistry_agglomeration_options, solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options, setup.models.species.integration_parameters.relax_to_equilibrium_options, solver_session.settings.setup.models.species.integration_parameters.dynamic_mechanism_reduction_options, setup.models.species.integration_parameters.dynamic_mechanism_reduction_options, solver_session.settings.setup.models.species.integration_parameters.dimension_reduction, setup.models.species.integration_parameters.dimension_reduction, solver_session.settings.setup.models.species.integration_parameters.dimension_reduction_mixture_options, setup.models.species.integration_parameters.dimension_reduction_mixture_options
+
+.. _integration_parameters:
+
+integration_parameters
+======================
+
+.. _integration_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.integration_parameters
+
+.. rubric:: Attributes
+
+================================================================================   ==============================================
+
+Attribute                                                                                                                 Summary
+
+================================================================================   ==============================================
+:ref:`chemistry_agglomeration_options <chemistry_agglomeration_options>`                      Chemistry agglomeration parameters.
+
+:ref:`dimension_reduction <dimension_reduction>`                                              Enable/disable dimension reduction.
+
+:ref:`dimension_reduction_mixture_options <dimension_reduction_mixture_options>`                  Dimension reduction parameters.
+
+:ref:`dynamic_mechanism_reduction_options <dynamic_mechanism_reduction_options>`   Dynamic mechanism reduction parameters option.
+
+:ref:`integration_options <integration_options>`                                                                  ODE parameters.
+
+:ref:`isat_options <isat_options>`                                                                                  ISAT options.
+
+:ref:`method <method_4>`                                                                                  The integration method.
+
+:ref:`relax_to_equilibrium_options <relax_to_equilibrium_options>`                        Relax to equilibrium parameters option.
+
+================================================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.dimension_reduction = True
+   solver_session.settings.setup.models.species.integration_parameters.method = "isat"  # one of: isat, direct-integration
+

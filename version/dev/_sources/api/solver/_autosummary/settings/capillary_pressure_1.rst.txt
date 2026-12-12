@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.option, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.option, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.function_of, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.function_of, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.value, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.value, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.udf, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.udf, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_polynomial, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_polynomial, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_linear, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_linear, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.polynomial, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.polynomial, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.option, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.option, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.function_of, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.function_of, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.value, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.value, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.udf, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.udf, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.piecewise_polynomial, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.piecewise_polynomial, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.piecewise_linear, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.piecewise_linear, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.polynomial, setup.cell_zone_conditions.fluid.<name>.porous_zone.capillary_pressure.polynomial, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.option, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.option, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.function_of, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.function_of, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.value, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.value, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.udf, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.udf, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.piecewise_polynomial, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.piecewise_polynomial, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.piecewise_linear, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.piecewise_linear, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.polynomial, setup.physics.volumes.fluid.<name>.porous_zone.capillary_pressure.polynomial, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.option, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.option, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.function_of, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.function_of, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.value, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.value, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.udf, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.udf, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_polynomial, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_polynomial, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_linear, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.piecewise_linear, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.polynomial, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.capillary_pressure.polynomial
+
+.. _capillary_pressure_1:
+
+capillary_pressure
+==================
+
+.. _capillary_pressure_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`capillary_pressure <capillary_pressure_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`capillary_pressure <capillary_pressure_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`capillary_pressure <capillary_pressure_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`capillary_pressure <capillary_pressure_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.capillary_pressure_1
+
+.. rubric:: Attributes
+
+====================================================   ================================================
+
+Attribute                                                                                       Summary
+
+====================================================   ================================================
+:ref:`function_of <function_of_2>`                          What variable this object is a function of.
+
+:ref:`option <option_54>`                                                            Polynomial method.
+
+:ref:`piecewise_linear <piecewise_linear_1>`           Ranges and values for piecewise-linear property.
+
+:ref:`piecewise_polynomial <piecewise_polynomial_1>`                     Piecewise polynomial settings.
+
+:ref:`polynomial <polynomial_1>`                                                   Polynomial settings.
+
+:ref:`udf <udf_1>`                                                               User defined function.
+
+:ref:`value <value_26>`                                                Value as constant or expression.
+
+====================================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <capillary_pressure_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.capillary_pressure.function_of = "temperature"  # one of: temperature, pressure, time, mixture-fraction, normal-velocity, relative-velocity, angle, diameter, x-coordinate, y-coordinate, z-coordinate
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.capillary_pressure.option = "constant"  # one of: constant, value, piecewise-linear, piecewise-polynomial, polynomial
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.capillary_pressure.udf = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.capillary_pressure.value = 1.0
+

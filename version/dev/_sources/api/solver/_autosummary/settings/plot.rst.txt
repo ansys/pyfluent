@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.plot, solution.monitor.residual.plot, solver_session.settings.design.sensitivity_analysis.monitors.plot, design.sensitivity_analysis.monitors.plot
+
+.. _plot:
+
+plot
+====
+
+.. _plot_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`plot <plot>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`.\ :ref:`plot <plot>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <plot_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.plot()
+

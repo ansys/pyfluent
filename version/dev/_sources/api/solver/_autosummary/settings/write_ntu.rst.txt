@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.write_ntu, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.write_ntu
+
+.. _write_ntu:
+
+write_ntu
+=========
+
+.. _write_ntu_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`write_ntu <write_ntu>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_ntu
+
+.. rubric:: Arguments
+
+===============================   ============================
+
+Argument                                               Summary
+
+===============================   ============================
+:ref:`file_name <file_name_15>`   Path to the output NTU file.
+
+===============================   ============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].write_ntu(file_name="file-name")
+

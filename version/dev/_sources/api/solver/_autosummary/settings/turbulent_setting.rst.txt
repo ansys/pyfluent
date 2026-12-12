@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting, solution.initialization.hybrid_init_options.turbulent_setting, solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.averaged_turbulent_parameters, solution.initialization.hybrid_init_options.turbulent_setting.averaged_turbulent_parameters, solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.turbulent_intensity, solution.initialization.hybrid_init_options.turbulent_setting.turbulent_intensity, solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.viscosity_ratio, solution.initialization.hybrid_init_options.turbulent_setting.viscosity_ratio
+
+.. _turbulent_setting:
+
+turbulent_setting
+=================
+
+.. _turbulent_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`hybrid_init_options <hybrid_init_options>`.\ :ref:`turbulent_setting <turbulent_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulent_setting
+
+.. rubric:: Attributes
+
+====================================================================   =============================================
+
+Attribute                                                                                                    Summary
+
+====================================================================   =============================================
+:ref:`averaged_turbulent_parameters <averaged_turbulent_parameters>`   Enable/Disable averaged turbulent parameters.
+
+:ref:`turbulent_intensity <turbulent_intensity_1>`                                              Turbulent intensity.
+
+:ref:`viscosity_ratio <viscosity_ratio>`                                                            Viscosity ratio.
+
+====================================================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.averaged_turbulent_parameters = True
+   solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.turbulent_intensity = 1.0
+   solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.viscosity_ratio = 1.0
+

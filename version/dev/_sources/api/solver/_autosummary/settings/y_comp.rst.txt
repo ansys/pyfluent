@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.vector.<name>.vector_opt.y_comp, results.graphics.vector.<name>.vector_opt.y_comp
+
+.. _y_comp:
+
+y_comp
+======
+
+.. _y_comp_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`vector_opt <vector_opt>`.\ :ref:`y_comp <y_comp>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.y_comp
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.vector["name"].vector_opt.y_comp = True
+

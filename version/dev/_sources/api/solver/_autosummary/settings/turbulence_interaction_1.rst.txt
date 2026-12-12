@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan
+
+.. _turbulence_interaction_1:
+
+turbulence_interaction
+======================
+
+.. _turbulence_interaction_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`interphase_interactions <interphase_interactions>`.\ :ref:`turbulence_interaction <turbulence_interaction_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence_interaction_1
+
+.. rubric:: Attributes
+
+==================================================================================   ===========
+
+Attribute                                                                                Summary
+
+==================================================================================   ===========
+:ref:`turbulent_interaction_troshko_hassan <turbulent_interaction_troshko_hassan>`   The object.
+
+==================================================================================   ===========
+

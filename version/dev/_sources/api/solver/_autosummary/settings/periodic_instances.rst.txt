@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances, setup.turbomachinery.periodic_instances, solver_session.settings.results.graphics.periodic_instances, results.graphics.periodic_instances
+
+.. _periodic_instances:
+
+periodic_instances
+==================
+
+.. _periodic_instances_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.periodic_instances
+   :show-inheritance:
+
+.. rubric:: Methods
+
+========================================   ==============================================
+
+Method                                                                            Summary
+
+========================================   ==============================================
+:ref:`clear_repeats <clear_repeats>`                 Clear the periodic instance repeats.
+
+:ref:`detect_surfaces <detect_surfaces>`   Detect the surfaces for the periodic instance.
+
+========================================   ==============================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <periodic_instances_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances.clear_repeats()
+
+   solver_session.settings.setup.turbomachinery.periodic_instances.detect_surfaces(clear_current_instances=True)
+
+   names = solver_session.settings.setup.turbomachinery.periodic_instances.get_object_names()
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.membrane.mem_beta, setup.models.pemfc.membrane.mem_beta
+
+.. _mem_beta:
+
+mem_beta
+========
+
+.. _mem_beta_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`membrane <membrane>`.\ :ref:`mem_beta <mem_beta>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mem_beta
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.membrane.mem_beta = 1.0
+

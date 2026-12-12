@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _minimum_resolved_droplet_diameter:
+
+minimum_resolved_droplet_diameter
+=================================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.minimum_resolved_droplet_diameter
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof_to_dpm_generic(number_of_cells_across_resolved_droplet=1, minimum_resolved_droplet_diameter=1.0, minimum_cell_volume=1.0)
+

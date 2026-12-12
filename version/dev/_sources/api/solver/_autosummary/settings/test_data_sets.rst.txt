@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets
+
+.. _test_data_sets:
+
+test_data_sets
+==============
+
+.. _test_data_sets_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`parameter_estimation_tool <parameter_estimation_tool>`.\ :ref:`thermal_abuse_fitting <thermal_abuse_fitting>`.\ :ref:`test_data_sets <test_data_sets>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.test_data_sets
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.resize(size=1)
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0]
+

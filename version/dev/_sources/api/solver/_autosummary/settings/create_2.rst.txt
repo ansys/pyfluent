@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.optics.beams.create, setup.models.optics.beams.create
+
+.. _create_2:
+
+create
+======
+
+.. _create_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`optics <optics>`.\ :ref:`beams <beams>`.\ :ref:`create <create_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_2
+
+.. rubric:: Arguments
+
+==========================================   ============================================================
+
+Argument                                                                                          Summary
+
+==========================================   ============================================================
+:ref:`ap_face_zone <ap_face_zone>`           The wall face zones to specify the optical aperture surface.
+
+:ref:`beam_length <beam_length>`                                  The length of optical beam propagation.
+
+:ref:`beam_vector <beam_vector>`                           The components of the beam propagation vector.
+
+:ref:`name <name_12>`                                                A unique name for each optical beam.
+
+:ref:`ray_points_count <ray_points_count>`      The number of grid point in each ray of the optical beam.
+
+==========================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.beams.create(name="name", ap_face_zone="name", beam_length=1.0, ray_points_count=1, beam_vector=[1.0])
+

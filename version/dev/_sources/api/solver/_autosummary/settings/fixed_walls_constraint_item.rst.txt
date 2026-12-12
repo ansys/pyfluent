@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>, design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.name, design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.surfaces, design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.location, design.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.location, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>, design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>.name, design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>.surfaces, design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>.surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>.location, design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint.<name>.location, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>, design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.surfaces, design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.location, design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint.<name>.location
+
+.. _fixed_walls_constraint_item:
+
+fixed_walls_constraint_item
+===========================
+
+.. _fixed_walls_constraint_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`fixed_walls_constraint <fixed_walls_constraint>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`fixed_walls_constraint <fixed_walls_constraint>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`fixed_walls_constraint <fixed_walls_constraint>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fixed_walls_constraint_item
+
+.. rubric:: Attributes
+
+============================   ===================
+
+Attribute                                  Summary
+
+============================   ===================
+:ref:`location <location_6>`           The object.
+
+:ref:`name <name_5>`           Name of the object.
+
+:ref:`surfaces <surfaces_1>`              Surface.
+
+============================   ===================
+
+.. rubric:: Methods
+
+===========================   =========================
+
+Method                                          Summary
+
+===========================   =========================
+:ref:`display <display_18>`   Display design condition.
+
+===========================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fixed_walls_constraint_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint["name"].name = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint["name"].surfaces = ["name"]
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint["name"].display()
+

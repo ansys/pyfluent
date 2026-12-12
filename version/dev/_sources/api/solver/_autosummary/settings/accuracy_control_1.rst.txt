@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.accuracy_control, results.graphics.pathline.<name>.accuracy_control, solver_session.settings.results.graphics.pathline.<name>.accuracy_control.option, results.graphics.pathline.<name>.accuracy_control.option, solver_session.settings.results.graphics.pathline.<name>.accuracy_control.step_size, results.graphics.pathline.<name>.accuracy_control.step_size, solver_session.settings.results.graphics.pathline.<name>.accuracy_control.tolerance, results.graphics.pathline.<name>.accuracy_control.tolerance
+
+.. _accuracy_control_1:
+
+accuracy_control
+================
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _accuracy_control_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`accuracy_control <accuracy_control_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.accuracy_control_1
+
+.. rubric:: Attributes
+
+==============================   =========================================================================================================
+
+Attribute                                                                                                                          Summary
+
+==============================   =========================================================================================================
+:ref:`option <option_79>`                                                                                            Control the accuracy.
+
+:ref:`step_size <step_size>`                                  The Step Size sets the length interval used for computing the next position.
+
+:ref:`tolerance <tolerance_4>`   The tolerance value will be taken in to consideration while calculating the pathlines for each time step.
+
+==============================   =========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].accuracy_control.option = "name"
+   solver_session.settings.results.graphics.pathline["name"].accuracy_control.step_size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].accuracy_control.tolerance = 1.0
+

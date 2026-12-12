@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition.crossflow_transition.enabled, setup.models.turbulence.transition.crossflow_transition.enabled
+
+.. _enabled_6:
+
+enabled
+=======
+
+.. _enabled_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition <transition>`.\ :ref:`crossflow_transition <crossflow_transition>`.\ :ref:`enabled <enabled_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_6
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition.crossflow_transition.enabled = True
+

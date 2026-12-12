@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _rotation_angle:
+
+rotation_angle
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotation_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.copy_move_cell_zone(cell_zone_name="name", translate=True, rotation_angle=1.0, offset=[1.0], axis=[1.0])
+

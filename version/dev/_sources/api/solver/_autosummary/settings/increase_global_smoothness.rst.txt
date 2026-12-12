@@ -1,0 +1,37 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness, design.design_tool.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness, solver_session.settings.design.design_tool.morpher.numerics.rbf.constraint_settings.increase_global_smoothness, design.design_tool.morpher.numerics.rbf.constraint_settings.increase_global_smoothness, solver_session.settings.design.design_tool.morpher.numerics.constraint_settings.increase_global_smoothness, design.design_tool.morpher.numerics.constraint_settings.increase_global_smoothness, solver_session.settings.design.parameterize_and_explore.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness, design.parameterize_and_explore.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.constraint_settings.increase_global_smoothness, design.parameterize_and_explore.morpher.numerics.rbf.constraint_settings.increase_global_smoothness, solver_session.settings.design.parameterize_and_explore.morpher.numerics.constraint_settings.increase_global_smoothness, design.parameterize_and_explore.morpher.numerics.constraint_settings.increase_global_smoothness, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness, design.gradient_based.design_tool.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.constraint_settings.increase_global_smoothness, design.gradient_based.design_tool.morpher.numerics.rbf.constraint_settings.increase_global_smoothness, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.constraint_settings.increase_global_smoothness, design.gradient_based.design_tool.morpher.numerics.constraint_settings.increase_global_smoothness
+
+.. _increase_global_smoothness:
+
+increase_global_smoothness
+==========================
+
+.. _increase_global_smoothness_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`polynomials <polynomials>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`rbf <rbf>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`polynomials <polynomials>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`rbf <rbf>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`polynomials <polynomials>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`rbf <rbf>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`constraint_settings <constraint_settings>`.\ :ref:`increase_global_smoothness <increase_global_smoothness>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.increase_global_smoothness
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <increase_global_smoothness_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.morpher.numerics.polynomials.constraint_settings.increase_global_smoothness = True
+

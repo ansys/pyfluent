@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.nps_minimize_po_loss, setup.turbomachinery.models.general_turbo_interface.expert.nps_minimize_po_loss
+
+.. _nps_minimize_po_loss:
+
+nps_minimize_po_loss
+====================
+
+.. _nps_minimize_po_loss_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`.\ :ref:`expert <expert_6>`.\ :ref:`nps_minimize_po_loss <nps_minimize_po_loss>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nps_minimize_po_loss
+
+.. rubric:: Arguments
+
+========================================   ==================================================================================
+
+Argument                                                                                                              Summary
+
+========================================   ==================================================================================
+:ref:`disabled_all <disabled_all_1>`                                                      Disable for all the nps interfaces.
+
+:ref:`enabled_all <enabled_all_1>`                                                         Enable for all the nps interfaces.
+
+:ref:`interface_name <interface_name_3>`      Define the nps interface to enable/disable minimize total pressure loss option.
+
+:ref:`nps_min_po_loss <nps_min_po_loss>`   Enable or disable minimize total pressure loss option for the specified interface.
+
+========================================   ==================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.nps_minimize_po_loss(enabled_all=True, disabled_all=True, interface_name="name", nps_min_po_loss=True)
+

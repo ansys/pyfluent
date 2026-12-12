@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry, setup.models.sofc.electrochemistry, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current, setup.models.sofc.electrochemistry.exchange_current, solver_session.settings.setup.models.sofc.electrochemistry.mole_fraction_ref, setup.models.sofc.electrochemistry.mole_fraction_ref, solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp, setup.models.sofc.electrochemistry.concentration_exp, solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor, setup.models.sofc.electrochemistry.bv_symmetry_factor
+
+.. _electrochemistry:
+
+electrochemistry
+================
+
+.. _electrochemistry_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electrochemistry
+
+.. rubric:: Attributes
+
+==============================================   =============================================
+
+Attribute                                                                              Summary
+
+==============================================   =============================================
+:ref:`bv_symmetry_factor <bv_symmetry_factor>`   The Butler-Volmer symmetriy factors settings.
+
+:ref:`concentration_exp <concentration_exp>`             The concentration exponents settings.
+
+:ref:`exchange_current <exchange_current>`              The exchange current density settings.
+
+:ref:`mole_fraction_ref <mole_fraction_ref>`             The mole fraction reference settings.
+
+==============================================   =============================================
+

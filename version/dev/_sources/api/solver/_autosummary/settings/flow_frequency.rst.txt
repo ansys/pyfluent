@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.report_files.<name>.flow_frequency, solution.monitor.report_files.<name>.flow_frequency, solver_session.settings.solution.monitor.report_plots.<name>.flow_frequency, solution.monitor.report_plots.<name>.flow_frequency
+
+.. _flow_frequency:
+
+flow_frequency
+==============
+
+.. _flow_frequency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_files <report_files>`\ ``["name"]``.\ :ref:`flow_frequency <flow_frequency>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`flow_frequency <flow_frequency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_frequency
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <flow_frequency_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.report_files["name"].flow_frequency = 1.0
+

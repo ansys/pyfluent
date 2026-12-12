@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.view_jobs, solution.run_calculation.remote_compute.view_jobs
+
+.. _view_jobs:
+
+view_jobs
+=========
+
+.. _view_jobs_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`view_jobs <view_jobs>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.view_jobs
+
+.. rubric:: Arguments
+
+======================   =========================
+
+Argument                                   Summary
+
+======================   =========================
+:ref:`status <status>`   Status of Jobs to filter.
+
+======================   =========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # status: one of: all, pending, running, evaluated, failed, aborted, prolog, timeout
+   solver_session.settings.solution.run_calculation.remote_compute.view_jobs(status="all")
+

@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.method, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.method, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.type, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.type, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.interval, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.interval, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.frequency, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.frequency, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.iteration, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.iteration
+
+.. _single_session_coupling:
+
+single_session_coupling
+=======================
+
+.. _single_session_coupling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`.\ :ref:`coupling <coupling>`.\ :ref:`single_session_coupling <single_session_coupling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.single_session_coupling
+
+.. rubric:: Attributes
+
+===============================   ===========================================================================================================
+
+Attribute                                                                                                                             Summary
+
+===============================   ===========================================================================================================
+:ref:`frequency <frequency_15>`                                        The number of fluid time steps per coupling between fluids and solids.
+
+:ref:`interval <interval_4>`                               The time period of exchange in seconds for single session conjugate heat transfer.
+
+:ref:`iteration <iteration>`      The number of iterations per coupling between fluids and solids for single session conjugate heat transfer.
+
+:ref:`method <method_33>`                                                                       The method for fluid and solid zone coupling.
+
+:ref:`type <type_32>`                                                           The exchange type for single session conjugate heat transfer.
+
+===============================   ===========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.frequency = 1
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.interval = 1.0
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.iteration = 1
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.method = "instantaneous-implicit"  # one of: instantaneous-implicit, time-averaged-explicit, implicit, explicit
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.type = "time"  # one of: time, fluid-time-steps
+

@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.enable_gpu, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.enable_gpu, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.term_criterion, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.term_criterion, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.solver, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.solver, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.max_num_cycle, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.max_num_cycle, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.coarsen_by_size, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.coarsen_by_size, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.pre_sweep, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.pre_sweep, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.post_sweep, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.post_sweep, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.smoother, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.smoother
+
+.. _amg_gpgpu_options_item:
+
+amg_gpgpu_options_item
+======================
+
+.. _amg_gpgpu_options_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`amg_gpgpu_options <amg_gpgpu_options>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.amg_gpgpu_options_item
+
+.. rubric:: Attributes
+
+========================================   ==========================================
+
+Attribute                                                                     Summary
+
+========================================   ==========================================
+:ref:`coarsen_by_size <coarsen_by_size>`              GPGPU equation coarsen by size.
+
+:ref:`enable_gpu <enable_gpu>`                               Enable/Disable on GPGPU.
+
+:ref:`max_num_cycle <max_num_cycle>`                        Maximum number of cycles.
+
+:ref:`post_sweep <post_sweep>`             Number of relaxations after interpolation.
+
+:ref:`pre_sweep <pre_sweep>`                         Number of fine grid relaxations.
+
+:ref:`smoother <smoother>`                                                  Smoother.
+
+:ref:`solver <solver_2>`                                       GPGPU equation solver.
+
+:ref:`term_criterion <term_criterion>`                         Termination criterion.
+
+========================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].coarsen_by_size = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].enable_gpu = True
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].max_num_cycle = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].post_sweep = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].pre_sweep = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].smoother = "ILU"  # one of: ILU, GS, JACOBI
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].solver = "fgmres"  # one of: fgmres, pbicgstab, amg
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].term_criterion = 1.0
+

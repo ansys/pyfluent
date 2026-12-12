@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.customized_echem_model_settings, setup.models.battery.customized_echem_model_settings, solver_session.settings.setup.models.battery.customized_echem_model_settings.memory_num_per_cell, setup.models.battery.customized_echem_model_settings.memory_num_per_cell, solver_session.settings.setup.models.battery.customized_echem_model_settings.initial_soc, setup.models.battery.customized_echem_model_settings.initial_soc, solver_session.settings.setup.models.battery.customized_echem_model_settings.reference_capacity, setup.models.battery.customized_echem_model_settings.reference_capacity
+
+.. _customized_echem_model_settings:
+
+customized_echem_model_settings
+===============================
+
+.. _customized_echem_model_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`customized_echem_model_settings <customized_echem_model_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.customized_echem_model_settings
+
+.. rubric:: Attributes
+
+================================================   ========================================================
+
+Attribute                                                                                           Summary
+
+================================================   ========================================================
+:ref:`initial_soc <initial_soc_2>`                                 Initial SOC in user-defined Echem model.
+
+:ref:`memory_num_per_cell <memory_num_per_cell>`   Number of memories per cell in user-defined Echem model.
+
+:ref:`reference_capacity <reference_capacity>`              Reference capacity in user-defined Echem model.
+
+================================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.customized_echem_model_settings.initial_soc = 1.0
+   solver_session.settings.setup.models.battery.customized_echem_model_settings.memory_num_per_cell = 1
+   solver_session.settings.setup.models.battery.customized_echem_model_settings.reference_capacity = 1.0
+

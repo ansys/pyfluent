@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _run_name:
+
+run_name
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.run_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.simulation.run.set_as_current(run_name="name")
+

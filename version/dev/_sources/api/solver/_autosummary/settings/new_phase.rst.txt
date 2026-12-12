@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _new_phase:
+
+new_phase
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.new_phase
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.change_zone_state(zone_name="name", domain="name", new_phase=1)
+

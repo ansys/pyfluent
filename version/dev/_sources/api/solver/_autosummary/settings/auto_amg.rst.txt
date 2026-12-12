@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.options.auto_amg, setup.models.pemfc.options.auto_amg
+
+.. _auto_amg:
+
+auto_amg
+========
+
+.. _auto_amg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`options <options_7>`.\ :ref:`auto_amg <auto_amg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auto_amg
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.options.auto_amg = True
+

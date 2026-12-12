@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.<name>, setup.models.battery.advanced_models.contact_resistance_locations.<name>, solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.<name>.name, setup.models.battery.advanced_models.contact_resistance_locations.<name>.name, solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.<name>.location, setup.models.battery.advanced_models.contact_resistance_locations.<name>.location, solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.<name>.value, setup.models.battery.advanced_models.contact_resistance_locations.<name>.value
+
+.. _contact_resistance_locations_item:
+
+contact_resistance_locations_item
+=================================
+
+.. _contact_resistance_locations_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`contact_resistance_locations <contact_resistance_locations>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.contact_resistance_locations_item
+
+.. rubric:: Attributes
+
+============================   ====================================
+
+Attribute                                                   Summary
+
+============================   ====================================
+:ref:`location <location_2>`   Physics name for contact resistance.
+
+:ref:`name <name_5>`                            Name of the object.
+
+:ref:`value <value_22>`                    Value in for resistance.
+
+============================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations["name"].location = "name"
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations["name"].name = "name"
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations["name"].value = 1.0
+

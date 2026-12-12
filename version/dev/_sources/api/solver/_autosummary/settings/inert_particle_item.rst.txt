@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.inert_particle.<name>, setup.materials.inert_particle.<name>, solver_session.settings.setup.materials.inert_particle.<name>.name, setup.materials.inert_particle.<name>.name, solver_session.settings.setup.materials.inert_particle.<name>.chemical_formula, setup.materials.inert_particle.<name>.chemical_formula, solver_session.settings.setup.materials.inert_particle.<name>.density, setup.materials.inert_particle.<name>.density, solver_session.settings.setup.materials.inert_particle.<name>.viscosity, setup.materials.inert_particle.<name>.viscosity, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat, setup.materials.inert_particle.<name>.specific_heat, solver_session.settings.setup.materials.inert_particle.<name>.thermal_conductivity, setup.materials.inert_particle.<name>.thermal_conductivity, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co, setup.materials.inert_particle.<name>.thermophoretic_co, solver_session.settings.setup.materials.inert_particle.<name>.scattering_factor, setup.materials.inert_particle.<name>.scattering_factor, solver_session.settings.setup.materials.inert_particle.<name>.emissivity, setup.materials.inert_particle.<name>.emissivity, solver_session.settings.setup.materials.inert_particle.<name>.dpm_surften, setup.materials.inert_particle.<name>.dpm_surften, solver_session.settings.setup.materials.inert_particle.<name>.electric_conductivity, setup.materials.inert_particle.<name>.electric_conductivity, solver_session.settings.setup.materials.inert_particle.<name>.dual_electric_conductivity, setup.materials.inert_particle.<name>.dual_electric_conductivity, solver_session.settings.setup.materials.inert_particle.<name>.magnetic_permeability, setup.materials.inert_particle.<name>.magnetic_permeability, solver_session.settings.setup.materials.inert_particle.<name>.charge_density, setup.materials.inert_particle.<name>.charge_density
+
+.. _inert_particle_item:
+
+inert_particle_item
+===================
+
+.. _inert_particle_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inert_particle_item
+
+.. rubric:: Attributes
+
+==============================================================   ==============================================
+
+Attribute                                                                                               Summary
+
+==============================================================   ==============================================
+:ref:`charge_density <charge_density>`                                       Material property: charge-density.
+
+:ref:`chemical_formula <chemical_formula>`                                           Material chemical formula.
+
+:ref:`density <density_6>`                                                          Material property: density.
+
+:ref:`dpm_surften <dpm_surften>`                                                Material property: dpm-surften.
+
+:ref:`dual_electric_conductivity <dual_electric_conductivity>`   Material property: dual-electric-conductivity.
+
+:ref:`electric_conductivity <electric_conductivity>`                  Material property: electric-conductivity.
+
+:ref:`emissivity <emissivity>`                                                   Material property: emissivity.
+
+:ref:`magnetic_permeability <magnetic_permeability>`                  Material property: magnetic-permeability.
+
+:ref:`name <name_16>`                                                                            Material name.
+
+:ref:`scattering_factor <scattering_factor>`                              Material property: scattering-factor.
+
+:ref:`specific_heat <specific_heat_4>`                                        Material property: specific-heat.
+
+:ref:`thermal_conductivity <thermal_conductivity_4>`                   Material property: thermal-conductivity.
+
+:ref:`thermophoretic_co <thermophoretic_co>`                              Material property: thermophoretic-co.
+
+:ref:`viscosity <viscosity_2>`                                                    Material property: viscosity.
+
+==============================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.inert_particle["name"].chemical_formula = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].name = "name"
+

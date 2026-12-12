@@ -1,0 +1,80 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdd_method, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdd_method, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdd_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdd_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdd_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdd_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdf_method, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdf_method, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdf_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdf_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdf_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bdf_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_nsd_method, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_nsd_method, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_nsd_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_nsd_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_nsd_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_nsd_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_aic_method, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_aic_method, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_aic_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_aic_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_aic_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_aic_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_liq_coeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_liq_coeff, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bbf_ne, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bbf_ne, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bbf_chf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group.mt_boiling_params.mt_boiling_bbf_chf
+
+.. _mt_boiling_params:
+
+mt_boiling_params
+=================
+
+.. _mt_boiling_params_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_boiling_group <mt_boiling_group>`.\ :ref:`mt_boiling_params <mt_boiling_params>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_boiling_params
+
+.. rubric:: Attributes
+
+========================================================   ====================================================
+
+Attribute                                                                                               Summary
+
+========================================================   ====================================================
+:ref:`mt_boiling_aic_constant <mt_boiling_aic_constant>`                   Constant area influence coefficient.
+
+:ref:`mt_boiling_aic_method <mt_boiling_aic_method>`                         Area influence coefficient method.
+
+:ref:`mt_boiling_aic_udf <mt_boiling_aic_udf>`                              UDF for area influence coefficient.
+
+:ref:`mt_boiling_bbf_chf <mt_boiling_bbf_chf>`                         Blending function for CHF boiling model.
+
+:ref:`mt_boiling_bbf_ne <mt_boiling_bbf_ne>`               Blending function for non-equilibrium boiling model.
+
+:ref:`mt_boiling_bdd_constant <mt_boiling_bdd_constant>`                    Constant bubble departure diameter.
+
+:ref:`mt_boiling_bdd_method <mt_boiling_bdd_method>`                          Bubble departure diameter method.
+
+:ref:`mt_boiling_bdd_udf <mt_boiling_bdd_udf>`                               UDF for bubble departure diameter.
+
+:ref:`mt_boiling_bdf_constant <mt_boiling_bdf_constant>`                   Constant bubble departure frequency.
+
+:ref:`mt_boiling_bdf_method <mt_boiling_bdf_method>`                         Bubble departure frequency method.
+
+:ref:`mt_boiling_bdf_udf <mt_boiling_bdf_udf>`                              UDF for bubble departure frequency.
+
+:ref:`mt_boiling_liq_coeff <mt_boiling_liq_coeff>`                  Liquid-interface mass transfer coefficient.
+
+:ref:`mt_boiling_nsd_constant <mt_boiling_nsd_constant>`                      Constant nucleation site density.
+
+:ref:`mt_boiling_nsd_method <mt_boiling_nsd_method>`                            Nucleation site density method.
+
+:ref:`mt_boiling_nsd_udf <mt_boiling_nsd_udf>`                                 UDF for nucleation site density.
+
+========================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_aic_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_aic_method = "delvalle-kenning"  # one of: delvalle-kenning, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_aic_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_bdd_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_bdd_method = "tolubinski-kostanchuk"  # one of: tolubinski-kostanchuk, unal, kocamustafaogullari-ishii-bdd, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_bdd_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_bdf_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_bdf_method = "cole"  # one of: cole, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_bdf_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_liq_coeff = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_nsd_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_nsd_method = "lemmert-chawla"  # one of: lemmert-chawla, kocamustafaogullari-ishii-nsd, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_boiling_group.mt_boiling_params.mt_boiling_nsd_udf = "name"
+

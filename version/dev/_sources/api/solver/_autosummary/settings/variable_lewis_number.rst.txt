@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, setup.materials.droplet_particle.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, setup.materials.particle_mixture.<name>.species.material.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, solver_session.settings.setup.materials.particle_mixture.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number, setup.materials.particle_mixture.<name>.vaporization_model.convection_diffusion_controlled.variable_lewis_number
+
+.. _variable_lewis_number:
+
+variable_lewis_number
+=====================
+
+.. _variable_lewis_number_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`variable_lewis_number <variable_lewis_number>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`variable_lewis_number <variable_lewis_number>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`variable_lewis_number <variable_lewis_number>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`variable_lewis_number <variable_lewis_number>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.variable_lewis_number
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <variable_lewis_number_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].vaporization_model.convection_diffusion_controlled.variable_lewis_number = True
+

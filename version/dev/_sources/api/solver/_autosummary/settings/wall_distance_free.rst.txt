@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.geko.wall_distance_free, setup.models.turbulence.geko.wall_distance_free
+
+.. _wall_distance_free:
+
+wall_distance_free
+==================
+
+.. _wall_distance_free_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`geko <geko>`.\ :ref:`wall_distance_free <wall_distance_free>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_distance_free
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.geko.wall_distance_free = True
+

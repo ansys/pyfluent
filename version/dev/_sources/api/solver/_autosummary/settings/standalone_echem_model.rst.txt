@@ -1,0 +1,140 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model, setup.models.battery.tool_kits.standalone_echem_model, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.enabled, setup.models.battery.tool_kits.standalone_echem_model.enabled, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.life_model_enabled, setup.models.battery.tool_kits.standalone_echem_model.life_model_enabled, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.report_time_step, setup.models.battery.tool_kits.standalone_echem_model.report_time_step, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_run_num_cycles, setup.models.battery.tool_kits.standalone_echem_model.total_run_num_cycles, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_run_time, setup.models.battery.tool_kits.standalone_echem_model.total_run_time, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ref_temp, setup.models.battery.tool_kits.standalone_echem_model.ref_temp, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.load_type, setup.models.battery.tool_kits.standalone_echem_model.load_type, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.external_p, setup.models.battery.tool_kits.standalone_echem_model.external_p, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_deformation, setup.models.battery.tool_kits.standalone_echem_model.total_deformation, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.external_stiff, setup.models.battery.tool_kits.standalone_echem_model.external_stiff, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ce_ec, setup.models.battery.tool_kits.standalone_echem_model.ce_ec, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.diff_ec, setup.models.battery.tool_kits.standalone_echem_model.diff_ec, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.rho_sei, setup.models.battery.tool_kits.standalone_echem_model.rho_sei, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.m_sei, setup.models.battery.tool_kits.standalone_echem_model.m_sei, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.kappa_sei, setup.models.battery.tool_kits.standalone_echem_model.kappa_sei, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.k0_sei, setup.models.battery.tool_kits.standalone_echem_model.k0_sei, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ac_sei, setup.models.battery.tool_kits.standalone_echem_model.ac_sei, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.u_sei, setup.models.battery.tool_kits.standalone_echem_model.u_sei, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.lithium_plating_enabled, setup.models.battery.tool_kits.standalone_echem_model.lithium_plating_enabled, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.rho_li, setup.models.battery.tool_kits.standalone_echem_model.rho_li, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.m_li, setup.models.battery.tool_kits.standalone_echem_model.m_li, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.i0_lpl, setup.models.battery.tool_kits.standalone_echem_model.i0_lpl, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ac_lpl, setup.models.battery.tool_kits.standalone_echem_model.ac_lpl, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.u_lpl, setup.models.battery.tool_kits.standalone_echem_model.u_lpl, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.beta, setup.models.battery.tool_kits.standalone_echem_model.beta, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.multiplier, setup.models.battery.tool_kits.standalone_echem_model.multiplier, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.save_interval, setup.models.battery.tool_kits.standalone_echem_model.save_interval, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.restart_enabled, setup.models.battery.tool_kits.standalone_echem_model.restart_enabled, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.restart_file_name, setup.models.battery.tool_kits.standalone_echem_model.restart_file_name, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.restart_profile, setup.models.battery.tool_kits.standalone_echem_model.restart_profile
+
+.. _standalone_echem_model:
+
+standalone_echem_model
+======================
+
+.. _standalone_echem_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`standalone_echem_model <standalone_echem_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.standalone_echem_model
+
+.. rubric:: Attributes
+
+========================================================   =====================================================================================
+
+Attribute                                                                                                                                Summary
+
+========================================================   =====================================================================================
+:ref:`ac_lpl <ac_lpl>`                                     Transfer coefficient at cathode of Li plating reaction in the standalone echem model.
+
+:ref:`ac_sei <ac_sei>`                                            Transfer coefficient at cathode of SEI reaction in the standalone echem model.
+
+:ref:`beta <beta>`                                                          Fraction of deposited Li+ forming SEI in the standalone echem model.
+
+:ref:`ce_ec <ce_ec>`                                                             Ethylene Carbonate concentration in the standalone echem model.
+
+:ref:`diff_ec <diff_ec>`                                                           Ethylene carbonate diffusivity in the standalone echem model.
+
+:ref:`enabled <enabled_42>`                                                                                       Enable standalone echem model.
+
+:ref:`external_p <external_p>`                                                                  External pressure in the standalone echem model.
+
+:ref:`external_stiff <external_stiff>`                                                         External stiffness in the standalone echem model.
+
+:ref:`i0_lpl <i0_lpl>`                                           Reference current density of Li plating reaction in the standalone echem model.
+
+:ref:`k0_sei <k0_sei>`                                                    Reference rate constant of SEI reaction in the standalone echem model.
+
+:ref:`kappa_sei <kappa_sei>`                                                                     SEI conductivity in the standalone echem model.
+
+:ref:`life_model_enabled <life_model_enabled>`                                                          Enable physics-based battery life model.
+
+:ref:`lithium_plating_enabled <lithium_plating_enabled>`                                   Enable lithium plating in the standalone echem model.
+
+:ref:`load_type <load_type>`                                                                 Mechanical load type in the standalone echem model.
+
+:ref:`m_li <m_li>`                                                                       Lithium molecular weight in the standalone echem model.
+
+:ref:`m_sei <m_sei_1>`                                                                       SEI molecular weight in the standalone echem model.
+
+:ref:`multiplier <multiplier>`                                                      Aging effects multiplier used in the standalone echem model.
+
+:ref:`ref_temp <ref_temp_1>`                                                           Reference temperature used in the standalone echem model.
+
+:ref:`report_time_step <report_time_step>`                                                       Report time step in the standalone echem model.
+
+:ref:`restart_enabled <restart_enabled>`                                                Restart from aged battery in the standalone echem model.
+
+:ref:`restart_file_name <restart_file_name>`                                      Profile file name (\*.prof,csv) in the standalone echem model.
+
+:ref:`restart_profile <restart_profile>`                                                    Aging effects profile in the standalone echem model.
+
+:ref:`rho_li <rho_li>`                                                                            Lithium density in the standalone echem model.
+
+:ref:`rho_sei <rho_sei>`                                                                              SEI density in the standalone echem model.
+
+:ref:`save_interval <save_interval>`                                    Save aging effects profile every N cycles in the standalone echem model.
+
+:ref:`total_deformation <total_deformation>`                                                Total deformation (%) in the standalone echem model.
+
+:ref:`total_run_num_cycles <total_run_num_cycles>`                                     Total run number of cycles in the standalone echem model.
+
+:ref:`total_run_time <total_run_time>`                                                             Total run time in the standalone echem model.
+
+:ref:`u_lpl <u_lpl>`                                                 Equilibrium potential of Li plating reaction in the standalone echem model.
+
+:ref:`u_sei <u_sei>`                                                        Equilibrium potential of SEI reaction in the standalone echem model.
+
+========================================================   =====================================================================================
+
+.. rubric:: Methods
+
+==================================================   =======================================
+
+Method                                                                               Summary
+
+==================================================   =======================================
+:ref:`run_echem_standalone <run_echem_standalone>`   Execute standalone echem model command.
+
+==================================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ac_lpl = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ac_sei = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.beta = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ce_ec = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.diff_ec = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.enabled = True
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.external_p = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.external_stiff = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.i0_lpl = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.k0_sei = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.kappa_sei = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.life_model_enabled = True
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.lithium_plating_enabled = True
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.load_type = "external pressure"  # one of: external pressure, total deformation, external stiffness
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.m_li = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.m_sei = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.multiplier = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.ref_temp = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.report_time_step = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.restart_enabled = True
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.restart_file_name = "file-name"
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.restart_profile = "name"
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.rho_li = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.rho_sei = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.save_interval = 1
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_deformation = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_run_num_cycles = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_run_time = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.u_lpl = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.u_sei = 1.0
+
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.run_echem_standalone()
+

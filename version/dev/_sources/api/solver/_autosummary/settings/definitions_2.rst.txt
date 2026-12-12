@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions, design.design_tool.design_conditions.definitions, solver_session.settings.design.design_tool.design_conditions.definitions.fixed_walls_constraint, design.design_tool.design_conditions.definitions.fixed_walls_constraint, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane, design.design_tool.design_conditions.definitions.bounded_by_plane, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces, design.design_tool.design_conditions.definitions.bounded_by_surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile, design.design_tool.design_conditions.definitions.prescribed_profile, solver_session.settings.design.design_tool.design_conditions.definitions.rotation, design.design_tool.design_conditions.definitions.rotation, solver_session.settings.design.design_tool.design_conditions.definitions.translation, design.design_tool.design_conditions.definitions.translation, solver_session.settings.design.design_tool.design_conditions.definitions.scaling, design.design_tool.design_conditions.definitions.scaling, solver_session.settings.design.design_tool.design_conditions.definitions.rigid_body, design.design_tool.design_conditions.definitions.rigid_body, solver_session.settings.design.design_tool.design_conditions.definitions.compound, design.design_tool.design_conditions.definitions.compound, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions, design.parameterize_and_explore.design_conditions.definitions, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint, design.parameterize_and_explore.design_conditions.definitions.fixed_walls_constraint, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation, design.parameterize_and_explore.design_conditions.definitions.rotation, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation, design.parameterize_and_explore.design_conditions.definitions.translation, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling, design.parameterize_and_explore.design_conditions.definitions.scaling, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rigid_body, design.parameterize_and_explore.design_conditions.definitions.rigid_body, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.compound, design.parameterize_and_explore.design_conditions.definitions.compound, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions, design.gradient_based.design_tool.design_conditions.definitions, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint, design.gradient_based.design_tool.design_conditions.definitions.fixed_walls_constraint, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation, design.gradient_based.design_tool.design_conditions.definitions.rotation, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation, design.gradient_based.design_tool.design_conditions.definitions.translation, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling, design.gradient_based.design_tool.design_conditions.definitions.scaling, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rigid_body, design.gradient_based.design_tool.design_conditions.definitions.rigid_body, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.compound, design.gradient_based.design_tool.design_conditions.definitions.compound
+
+.. _definitions_2:
+
+definitions
+===========
+
+.. _definitions_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.definitions_2
+
+.. rubric:: Attributes
+
+======================================================   ==========================================
+
+Attribute                                                                                   Summary
+
+======================================================   ==========================================
+:ref:`bounded_by_plane <bounded_by_plane>`                  Bounded by plane constraint definition.
+
+:ref:`bounded_by_surfaces <bounded_by_surfaces>`         Bounded by surfaces constraint definition.
+
+:ref:`compound <compound>`                                           Compound condition definition.
+
+:ref:`fixed_walls_constraint <fixed_walls_constraint>`           Fixed walls constraint definition.
+
+:ref:`prescribed_profile <prescribed_profile>`            Prescribed profile constraint definition.
+
+:ref:`rigid_body <rigid_body>`                                    Rigid body constraint definition.
+
+:ref:`rotation <rotation>`                                          Rotation constraint definition.
+
+:ref:`scaling <scaling_1>`                                           Scaling constraint definition.
+
+:ref:`translation <translation_1>`                               Translation constraint definition.
+
+======================================================   ==========================================
+

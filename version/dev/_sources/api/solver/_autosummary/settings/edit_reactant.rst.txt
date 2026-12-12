@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.reactions.<name>.edit_reactant, setup.models.echemistry.electrolysis.reactions.<name>.edit_reactant
+
+.. _edit_reactant:
+
+edit_reactant
+=============
+
+.. _edit_reactant_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`reactions <reactions_1>`\ ``["name"]``.\ :ref:`edit_reactant <edit_reactant>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.edit_reactant
+
+.. rubric:: Arguments
+
+============================================   =================================================
+
+Argument                                                                                 Summary
+
+============================================   =================================================
+:ref:`index <index_3>`                                      The index of the reactant to modify.
+
+:ref:`phase <phase>`                                         The phase of this reactant species.
+
+:ref:`rate_exponent <rate_exponent>`                        The rate exponent for this reactant.
+
+:ref:`ref_concentration <ref_concentration>`      The reference concentration for this reactant.
+
+:ref:`species <species_4>`                                   The species name for this reactant.
+
+:ref:`stoich_coeff <stoich_coeff>`             The stoichiometric coefficient for this reactant.
+
+============================================   =================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.reactions["name"].edit_reactant(index=1, phase="name", species="name", stoich_coeff=1.0, rate_exponent=1.0, ref_concentration=1.0)
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.data_file_options, file.data_file_options
+
+.. _data_file_options:
+
+data_file_options
+=================
+
+.. _data_file_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`data_file_options <data_file_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.data_file_options
+
+.. rubric:: Arguments
+
+==========================================================================   ==============================================================
+
+Argument                                                                                                                            Summary
+
+==========================================================================   ==============================================================
+:ref:`derived_quantities <derived_quantities>`                                    Derived quantities to be included when writing data file.
+
+:ref:`reset_defined_derived_quantities <reset_defined_derived_quantities>`   Reset the already defined derived quantities in the data file.
+
+==========================================================================   ==============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.data_file_options(reset_defined_derived_quantities=True, derived_quantities=["name"])
+

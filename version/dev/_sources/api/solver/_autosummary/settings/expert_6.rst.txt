@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert, setup.turbomachinery.models.general_turbo_interface.expert, solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.backward_compatibility, setup.turbomachinery.models.general_turbo_interface.expert.backward_compatibility, solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.enhanced_mpm_bands_viability_check, setup.turbomachinery.models.general_turbo_interface.expert.enhanced_mpm_bands_viability_check, solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.mpm_point_cloud_averaging, setup.turbomachinery.models.general_turbo_interface.expert.mpm_point_cloud_averaging
+
+.. _expert_6:
+
+expert
+======
+
+.. _expert_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`.\ :ref:`expert <expert_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_6
+
+.. rubric:: Attributes
+
+==============================================================================   ==============================================================
+
+Attribute                                                                                                                               Summary
+
+==============================================================================   ==============================================================
+:ref:`backward_compatibility <backward_compatibility_1>`                                         List of backward compatbility options for GTI.
+
+:ref:`enhanced_mpm_bands_viability_check <enhanced_mpm_bands_viability_check>`   Enhanced viability check for mixing-plane model band creation.
+
+:ref:`mpm_point_cloud_averaging <mpm_point_cloud_averaging>`                                Point-Cloud averaging method for mixing-interfaces.
+
+==============================================================================   ==============================================================
+
+.. rubric:: Methods
+
+==================================================   =============================================================================
+
+Method                                                                                                                     Summary
+
+==================================================   =============================================================================
+:ref:`flux_scaling <flux_scaling>`                                         Enable or disable flux scaling at the turbo interfaces.
+
+:ref:`nps_minimize_po_loss <nps_minimize_po_loss>`   Enable or disable minimize total pressure loss option for the nps interfaces.
+
+:ref:`print_settings <print_settings>`                Display the current status(on/off) of flux scaling for the turbo interfaces.
+
+==================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.backward_compatibility = "name"
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.enhanced_mpm_bands_viability_check = True
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.mpm_point_cloud_averaging = True
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.flux_scaling(enabled_all=True, disabled_all=True, interface_name="name", scale=True)
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.nps_minimize_po_loss(enabled_all=True, disabled_all=True, interface_name="name", nps_min_po_loss=True)
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.print_settings()
+

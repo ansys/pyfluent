@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_from.point, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_from.point, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.point, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.point, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_from.point, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_from.point, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.point, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.point
+
+.. _point_2:
+
+point
+=====
+
+.. _point_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`first_axis <first_axis>`.\ :ref:`axis_from <axis_from>`.\ :ref:`point <point_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`first_axis <first_axis>`.\ :ref:`axis_to <axis_to>`.\ :ref:`point <point_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`second_axis <second_axis>`.\ :ref:`axis_from <axis_from>`.\ :ref:`point <point_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`second_axis <second_axis>`.\ :ref:`axis_to <axis_to>`.\ :ref:`point <point_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.point_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <point_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.first_axis.axis_from.point = [1.0]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert.wall_temp_alternate_formulation, solution.controls.advanced.expert.wall_temp_alternate_formulation
+
+.. _wall_temp_alternate_formulation:
+
+wall_temp_alternate_formulation
+===============================
+
+.. _wall_temp_alternate_formulation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`.\ :ref:`wall_temp_alternate_formulation <wall_temp_alternate_formulation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_temp_alternate_formulation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.expert.wall_temp_alternate_formulation = True
+

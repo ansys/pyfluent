@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force, setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force.enabled, setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force.enabled, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force.virtual_mass_factor, setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force.virtual_mass_factor
+
+.. _virtual_mass_force:
+
+virtual_mass_force
+==================
+
+.. _virtual_mass_force_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`particle_forces <particle_forces>`.\ :ref:`virtual_mass_force <virtual_mass_force>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.virtual_mass_force
+
+.. rubric:: Attributes
+
+================================================   ========================================================================================
+
+Attribute                                                                                                                           Summary
+
+================================================   ========================================================================================
+:ref:`enabled <enabled_10>`                        Includes virtual mass force (important when particle density is close to fluid density).
+
+:ref:`virtual_mass_factor <virtual_mass_factor>`                                             Sets the virtual mass force model coefficient.
+
+================================================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force.enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force.virtual_mass_factor = 1.0
+

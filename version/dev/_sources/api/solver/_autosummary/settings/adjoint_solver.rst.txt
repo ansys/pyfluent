@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.methods.<name>.adjoint_solver, design.sensitivity_analysis.methods.<name>.adjoint_solver, solver_session.settings.design.sensitivity_analysis.methods.<name>.adjoint_equations.<name>.adjoint_solver, design.sensitivity_analysis.methods.<name>.adjoint_equations.<name>.adjoint_solver
+
+.. _adjoint_solver:
+
+adjoint_solver
+==============
+
+.. _adjoint_solver_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`methods <methods_4>`\ ``["name"]``.\ :ref:`adjoint_solver <adjoint_solver>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`methods <methods_4>`\ ``["name"]``.\ :ref:`adjoint_equations <adjoint_equations>`\ ``["name"]``.\ :ref:`adjoint_solver <adjoint_solver>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adjoint_solver
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <adjoint_solver_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.methods["name"].adjoint_solver = "name"
+

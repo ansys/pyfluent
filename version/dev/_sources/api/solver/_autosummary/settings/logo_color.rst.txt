@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.logo_color, results.graphics.windows.logo_color
+
+.. _logo_color:
+
+logo_color
+==========
+
+.. _logo_color_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`logo_color <logo_color>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.logo_color
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.logo_color = "white"  # one of: white, black
+

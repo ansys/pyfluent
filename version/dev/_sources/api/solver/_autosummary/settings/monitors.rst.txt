@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.monitors, design.sensitivity_analysis.monitors, solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations, design.sensitivity_analysis.monitors.adjoint_equations, solver_session.settings.design.sensitivity_analysis.monitors.options, design.sensitivity_analysis.monitors.options, solver_session.settings.design.sensitivity_analysis.monitors.curves, design.sensitivity_analysis.monitors.curves
+
+.. _monitors:
+
+monitors
+========
+
+.. _monitors_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.monitors
+
+.. rubric:: Attributes
+
+==============================================   ================================================================
+
+Attribute                                                                                                 Summary
+
+==============================================   ================================================================
+:ref:`adjoint_equations <adjoint_equations_1>`    Monitors the solution of adjoint equations during optimization.
+
+:ref:`curves <curves>`                                                                     Parameters for curves.
+
+:ref:`options <options_24>`                      Sets options for monitoring adjoint-based optimization progress.
+
+==============================================   ================================================================
+
+.. rubric:: Methods
+
+==================   ===============
+
+Method                       Summary
+
+==================   ===============
+:ref:`plot <plot>`   Plot residuals.
+
+==================   ===============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.monitors.plot()
+

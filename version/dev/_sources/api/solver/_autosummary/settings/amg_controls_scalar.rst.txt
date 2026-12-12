@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar, solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.fixed_cycle_parameters, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.fixed_cycle_parameters, solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters, solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.global_dt_smoother_type, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.global_dt_smoother_type, solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.smoother_type, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.smoother_type
+
+.. _amg_controls_scalar:
+
+amg_controls_scalar
+===================
+
+.. _amg_controls_scalar_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`amg_controls_scalar <amg_controls_scalar>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.amg_controls_scalar
+
+.. rubric:: Attributes
+
+========================================================   =================================================
+
+Attribute                                                                                            Summary
+
+========================================================   =================================================
+:ref:`coarsening_parameters <coarsening_parameters>`        Coarsening parameters for the scalar AMG solver.
+
+:ref:`fixed_cycle_parameters <fixed_cycle_parameters>`     Fixed cycle parameters for the scalar AMG solver.
+
+:ref:`global_dt_smoother_type <global_dt_smoother_type>`                          Smoother type (global dt).
+
+:ref:`smoother_type <smoother_type>`                                                          Smoother type.
+
+========================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.global_dt_smoother_type = "Gauss-Seidel"  # one of: Gauss-Seidel, ILU
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.smoother_type = "Gauss-Seidel"  # one of: Gauss-Seidel, ILU
+

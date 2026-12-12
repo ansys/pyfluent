@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model.create_ejecta_injections, setup.models.battery.advanced_models.particle_ejecta_model.create_ejecta_injections
+
+.. _create_ejecta_injections:
+
+create_ejecta_injections
+========================
+
+.. _create_ejecta_injections_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`particle_ejecta_model <particle_ejecta_model>`.\ :ref:`create_ejecta_injections <create_ejecta_injections>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_ejecta_injections
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model.create_ejecta_injections()
+

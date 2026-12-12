@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.optics.enable, setup.models.optics.enable
+
+.. _enable_14:
+
+enable
+======
+
+.. _enable_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`optics <optics>`.\ :ref:`enable <enable_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_14
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.enable = True
+

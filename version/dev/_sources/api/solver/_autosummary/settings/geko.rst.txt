@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.geko, setup.models.turbulence.geko, solver_session.settings.setup.models.turbulence.geko.wall_distance_free, setup.models.turbulence.geko.wall_distance_free, solver_session.settings.setup.models.turbulence.geko.version, setup.models.turbulence.geko.version, solver_session.settings.setup.models.turbulence.geko.csep, setup.models.turbulence.geko.csep, solver_session.settings.setup.models.turbulence.geko.cnw, setup.models.turbulence.geko.cnw, solver_session.settings.setup.models.turbulence.geko.cmix, setup.models.turbulence.geko.cmix, solver_session.settings.setup.models.turbulence.geko.cjet, setup.models.turbulence.geko.cjet, solver_session.settings.setup.models.turbulence.geko.blending_function, setup.models.turbulence.geko.blending_function, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants, setup.models.turbulence.geko.auxiliary_constants
+
+.. _geko:
+
+geko
+====
+
+.. _geko_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`geko <geko>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geko
+
+.. rubric:: Attributes
+
+================================================   ========================================================
+
+Attribute                                                                                           Summary
+
+================================================   ========================================================
+:ref:`auxiliary_constants <auxiliary_constants>`                      Auxiliary GEKO model constants group.
+
+:ref:`blending_function <blending_function>`                              The GEKO model blending function.
+
+:ref:`cjet <cjet>`                                                         The GEKO model coefficient CJET.
+
+:ref:`cmix <cmix>`                                                         The GEKO model coefficient CMIX.
+
+:ref:`cnw <cnw>`                                                            The GEKO model coefficient CNW.
+
+:ref:`csep <csep>`                                                         The GEKO model coefficient CSEP.
+
+:ref:`version <version>`                                         The version of the GEKO model formulation.
+
+:ref:`wall_distance_free <wall_distance_free>`     Enable/disable wall-distance-free version of GEKO model.
+
+================================================   ========================================================
+
+.. rubric:: Methods
+
+====================================   ============================
+
+Method                                                      Summary
+
+====================================   ============================
+:ref:`geko_defaults <geko_defaults>`   Set GEKO options to default.
+
+====================================   ============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.geko.cjet = 1.0
+   solver_session.settings.setup.models.turbulence.geko.version = "2015"  # one of: 2015, 2024
+   solver_session.settings.setup.models.turbulence.geko.wall_distance_free = True
+
+   solver_session.settings.setup.models.turbulence.geko.geko_defaults()
+

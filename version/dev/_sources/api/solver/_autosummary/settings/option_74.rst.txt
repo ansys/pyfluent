@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.coloring_options.option, results.graphics.mesh.<name>.coloring_options.option
+
+.. _option_74:
+
+option
+======
+
+.. _option_74_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`coloring_options <coloring_options>`.\ :ref:`option <option_74>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_74
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].coloring_options.option = "type"  # one of: type, id, normal, partition, uniform
+

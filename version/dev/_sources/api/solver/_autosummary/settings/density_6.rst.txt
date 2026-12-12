@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.inert_particle.<name>.density, setup.materials.inert_particle.<name>.density, solver_session.settings.setup.materials.inert_particle.<name>.density.option, setup.materials.inert_particle.<name>.density.option, solver_session.settings.setup.materials.inert_particle.<name>.density.value, setup.materials.inert_particle.<name>.density.value, solver_session.settings.setup.materials.inert_particle.<name>.density.piecewise_linear, setup.materials.inert_particle.<name>.density.piecewise_linear, solver_session.settings.setup.materials.inert_particle.<name>.density.piecewise_polynomial, setup.materials.inert_particle.<name>.density.piecewise_polynomial, solver_session.settings.setup.materials.inert_particle.<name>.density.polynomial, setup.materials.inert_particle.<name>.density.polynomial, solver_session.settings.setup.materials.inert_particle.<name>.density.compressible_liquid, setup.materials.inert_particle.<name>.density.compressible_liquid, solver_session.settings.setup.materials.inert_particle.<name>.density.user_defined_function, setup.materials.inert_particle.<name>.density.user_defined_function, solver_session.settings.setup.materials.droplet_particle.<name>.density, setup.materials.droplet_particle.<name>.density, solver_session.settings.setup.materials.droplet_particle.<name>.density.option, setup.materials.droplet_particle.<name>.density.option, solver_session.settings.setup.materials.droplet_particle.<name>.density.value, setup.materials.droplet_particle.<name>.density.value, solver_session.settings.setup.materials.droplet_particle.<name>.density.piecewise_linear, setup.materials.droplet_particle.<name>.density.piecewise_linear, solver_session.settings.setup.materials.droplet_particle.<name>.density.piecewise_polynomial, setup.materials.droplet_particle.<name>.density.piecewise_polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.density.polynomial, setup.materials.droplet_particle.<name>.density.polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.density.compressible_liquid, setup.materials.droplet_particle.<name>.density.compressible_liquid, solver_session.settings.setup.materials.droplet_particle.<name>.density.user_defined_function, setup.materials.droplet_particle.<name>.density.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.piecewise_linear, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.piecewise_polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.compressible_liquid, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.compressible_liquid, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.user_defined_function, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density, setup.materials.particle_mixture.<name>.species.material.<name>.density, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.option, setup.materials.particle_mixture.<name>.species.material.<name>.density.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.value, setup.materials.particle_mixture.<name>.species.material.<name>.density.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.piecewise_linear, setup.materials.particle_mixture.<name>.species.material.<name>.density.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.piecewise_polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.density.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.density.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.compressible_liquid, setup.materials.particle_mixture.<name>.species.material.<name>.density.compressible_liquid, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.density.user_defined_function, setup.materials.particle_mixture.<name>.species.material.<name>.density.user_defined_function
+
+.. _density_6:
+
+density
+=======
+
+.. _density_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``.\ :ref:`density <density_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`density <density_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`density <density_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`density <density_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.density_6
+
+.. rubric:: Attributes
+
+======================================================   ============================================
+
+Attribute                                                                                     Summary
+
+======================================================   ============================================
+:ref:`compressible_liquid <compressible_liquid>`         Compressible liquid density method settings.
+
+:ref:`option <option_47>`                                                   Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                        Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`        Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                    Property polynomial coefficients.
+
+:ref:`user_defined_function <user_defined_function_1>`                User-defined property function.
+
+:ref:`value <value_25>`                                        Constant or expression property value.
+
+======================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <density_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.inert_particle["name"].density.option = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].density.user_defined_function = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].density.value = 1.0
+

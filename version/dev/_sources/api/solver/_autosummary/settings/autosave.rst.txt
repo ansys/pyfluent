@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave, design.sensitivity_analysis.calculation.calculation_activities.autosave, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave.file_name, design.sensitivity_analysis.calculation.calculation_activities.autosave.file_name, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave.frequency, design.sensitivity_analysis.calculation.calculation_activities.autosave.frequency, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave.max_files, design.sensitivity_analysis.calculation.calculation_activities.autosave.max_files
+
+.. _autosave:
+
+autosave
+========
+
+.. _autosave_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`calculation <calculation>`.\ :ref:`calculation_activities <calculation_activities>`.\ :ref:`autosave <autosave>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.autosave
+
+.. rubric:: Attributes
+
+===============================   ======================================
+
+Attribute                                                        Summary
+
+===============================   ======================================
+:ref:`file_name <file_name_50>`   File name prefix for auto-saved files.
+
+:ref:`frequency <frequency_11>`    Autosave adjoint iteration frequency.
+
+:ref:`max_files <max_files_1>`         Maximum number of files retained.
+
+===============================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave.file_name = "name"
+   solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave.frequency = 1
+   solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.autosave.max_files = 1
+

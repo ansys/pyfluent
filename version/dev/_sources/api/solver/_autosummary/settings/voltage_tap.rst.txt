@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electric_field.voltage_tap, setup.models.sofc.electric_field.voltage_tap
+
+.. _voltage_tap:
+
+voltage_tap
+===========
+
+.. _voltage_tap_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`voltage_tap <voltage_tap>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.voltage_tap
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electric_field.voltage_tap = ["name"]
+

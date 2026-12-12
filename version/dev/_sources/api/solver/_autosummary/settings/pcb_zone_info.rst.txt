@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.ecad_name, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.ecad_name, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.choice, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.choice, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.rows, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.rows, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.columns, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.columns, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.ref_frame, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.ref_frame, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.pwr_names, setup.cell_zone_conditions.solid.<name>.phase.<name>.internal.pcb_zone_info.pwr_names, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.ecad_name, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.ecad_name, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.choice, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.choice, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.rows, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.rows, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.columns, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.columns, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.ref_frame, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.ref_frame, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.pwr_names, setup.cell_zone_conditions.solid.<name>.internal.pcb_zone_info.pwr_names, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.ecad_name, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.ecad_name, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.choice, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.choice, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.rows, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.rows, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.columns, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.columns, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.ref_frame, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.ref_frame, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.pwr_names, setup.physics.volumes.fluid.<name>.netm_solid_region.internal.pcb_zone_info.pwr_names, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info, setup.physics.volumes.solid.<name>.internal.pcb_zone_info, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info.ecad_name, setup.physics.volumes.solid.<name>.internal.pcb_zone_info.ecad_name, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info.choice, setup.physics.volumes.solid.<name>.internal.pcb_zone_info.choice, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info.rows, setup.physics.volumes.solid.<name>.internal.pcb_zone_info.rows, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info.columns, setup.physics.volumes.solid.<name>.internal.pcb_zone_info.columns, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info.ref_frame, setup.physics.volumes.solid.<name>.internal.pcb_zone_info.ref_frame, solver_session.settings.setup.physics.volumes.solid.<name>.internal.pcb_zone_info.pwr_names, setup.physics.volumes.solid.<name>.internal.pcb_zone_info.pwr_names, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.ecad_name, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.ecad_name, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.choice, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.choice, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.rows, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.rows, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.columns, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.columns, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.ref_frame, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.ref_frame, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.pwr_names, setup.physics.volumes.solid.<name>.phase.<name>.internal.pcb_zone_info.pwr_names, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.ecad_name, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.ecad_name, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.choice, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.choice, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.rows, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.rows, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.columns, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.columns, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.ref_frame, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.ref_frame, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.pwr_names, setup.physics.volumes.solid.<name>.netm_solid_region.internal.pcb_zone_info.pwr_names
+
+.. _pcb_zone_info:
+
+pcb_zone_info
+=============
+
+.. _pcb_zone_info_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`pcb_zone_info <pcb_zone_info>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`pcb_zone_info <pcb_zone_info>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`internal <internal>`.\ :ref:`pcb_zone_info <pcb_zone_info>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`pcb_zone_info <pcb_zone_info>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`internal <internal>`.\ :ref:`pcb_zone_info <pcb_zone_info>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`internal <internal>`.\ :ref:`pcb_zone_info <pcb_zone_info>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pcb_zone_info
+
+.. rubric:: Attributes
+
+============================   ========================================================================================
+
+Attribute                                                                                                       Summary
+
+============================   ========================================================================================
+:ref:`choice <choice>`                                                    Selects the type or category of the PCB zone.
+
+:ref:`columns <columns>`                                               Specifies the number of columns in the PCB zone.
+
+:ref:`ecad_name <ecad_name>`   Specifies the ECAD (Electronic Computer-Aided Design) name associated with the PCB zone.
+
+:ref:`pwr_names <pwr_names>`               Specifies the names of the Siwave export files associated with the PCB zone.
+
+:ref:`ref_frame <ref_frame>`                    Specifies the reference frame for the PCB zone. The default is :global.
+
+:ref:`rows <rows>`                                                        Specifies the number of rows in the PCB zone.
+
+============================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <pcb_zone_info_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].internal.pcb_zone_info.choice = "name"
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].internal.pcb_zone_info.columns = 1.0
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].internal.pcb_zone_info.ecad_name = "name"
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].internal.pcb_zone_info.pwr_names = ["name"]
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].internal.pcb_zone_info.ref_frame = "name"
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].internal.pcb_zone_info.rows = 1.0
+

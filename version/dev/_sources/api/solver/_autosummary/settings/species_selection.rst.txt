@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.species_selection, solution.initialization.species_selection, solver_session.settings.solution.initialization.species_selection.selected_species, solution.initialization.species_selection.selected_species
+
+.. _species_selection:
+
+species_selection
+=================
+
+.. _species_selection_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`species_selection <species_selection>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_selection
+
+.. rubric:: Attributes
+
+==========================================   ===============================================
+
+Attribute                                                                            Summary
+
+==========================================   ===============================================
+:ref:`selected_species <selected_species>`   List of species selected during initialization.
+
+==========================================   ===============================================
+
+.. rubric:: Methods
+
+========================================================   =========================================================
+
+Method                                                                                                       Summary
+
+========================================================   =========================================================
+:ref:`add_boundary_species <add_boundary_species>`              Add species to the selected list for initialization.
+
+:ref:`remove_boundary_species <remove_boundary_species>`   Remove species from the selected list for initialization.
+
+========================================================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.species_selection.selected_species = ["name"]
+
+   solver_session.settings.solution.initialization.species_selection.add_boundary_species(species_names=["name"])
+
+   solver_session.settings.solution.initialization.species_selection.remove_boundary_species(species_names=["name"])
+

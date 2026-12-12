@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.execute_macro, file.execute_macro
+
+.. _execute_macro:
+
+execute_macro
+=============
+
+.. _execute_macro_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`execute_macro <execute_macro>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.execute_macro
+
+.. rubric:: Arguments
+
+========================================   ==================================
+
+Argument                                                              Summary
+
+========================================   ==================================
+:ref:`macro_file_name <macro_file_name>`   The name of the macro to executes.
+
+========================================   ==================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.execute_macro(macro_file_name="macro.scm")
+

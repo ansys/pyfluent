@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _check_reduction_wt:
+
+check_reduction_wt
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.check_reduction_wt
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.reduce_picked_sample(check_reduction_wt=True, file_name="file-name")
+

@@ -1,0 +1,82 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>, parameter_workspace.parametric_studies.<name>, solver_session.settings.parameter_workspace.parametric_studies.<name>.name, parameter_workspace.parametric_studies.<name>.name, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points, parameter_workspace.parametric_studies.<name>.design_points, solver_session.settings.parameter_workspace.parametric_studies.<name>.current_design_point, parameter_workspace.parametric_studies.<name>.current_design_point, solver_session.settings.parameter_workspace.parametric_studies.<name>.initialize_method, parameter_workspace.parametric_studies.<name>.initialize_method, solver_session.settings.parameter_workspace.parametric_studies.<name>.read_case_before_each_dp_update, parameter_workspace.parametric_studies.<name>.read_case_before_each_dp_update, solver_session.settings.parameter_workspace.parametric_studies.<name>.update_method, parameter_workspace.parametric_studies.<name>.update_method, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings, parameter_workspace.parametric_studies.<name>.concurrent_settings, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities, parameter_workspace.parametric_studies.<name>.optislang_capabilities, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_update_mesh_morphs, parameter_workspace.parametric_studies.<name>.auto_update_mesh_morphs, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_dp_report_generation, parameter_workspace.parametric_studies.<name>.auto_dp_report_generation, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_parametric_report_generation, parameter_workspace.parametric_studies.<name>.auto_parametric_report_generation, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_dp_report_html_export, parameter_workspace.parametric_studies.<name>.auto_dp_report_html_export, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_dp_report_pdf_export, parameter_workspace.parametric_studies.<name>.auto_dp_report_pdf_export, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_dp_report_pptx_export, parameter_workspace.parametric_studies.<name>.auto_dp_report_pptx_export, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_parametric_report_update_dp_data, parameter_workspace.parametric_studies.<name>.auto_parametric_report_update_dp_data, solver_session.settings.parameter_workspace.parametric_studies.<name>.auto_parametric_report_html_export, parameter_workspace.parametric_studies.<name>.auto_parametric_report_html_export
+
+.. _parametric_studies_item:
+
+parametric_studies_item
+=======================
+
+.. _parametric_studies_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parametric_studies_item
+
+.. rubric:: Attributes
+
+====================================================================================   ====================================================
+
+Attribute                                                                                                                           Summary
+
+====================================================================================   ====================================================
+:ref:`auto_dp_report_generation <auto_dp_report_generation>`                                             Auto Generate Design Point Report.
+
+:ref:`auto_dp_report_html_export <auto_dp_report_html_export>`                                        Auto Export Design Point HTML Report.
+
+:ref:`auto_dp_report_pdf_export <auto_dp_report_pdf_export>`                                           Auto Export Design Point PDF Report.
+
+:ref:`auto_dp_report_pptx_export <auto_dp_report_pptx_export>`                                        Auto Export Design Point PPTX Report.
+
+:ref:`auto_parametric_report_generation <auto_parametric_report_generation>`                               Auto Generate Parametric Report.
+
+:ref:`auto_parametric_report_html_export <auto_parametric_report_html_export>`                          Auto Export Parametric HTML Report.
+
+:ref:`auto_parametric_report_update_dp_data <auto_parametric_report_update_dp_data>`                 Auto Parametric Report Update DP Data.
+
+:ref:`auto_update_mesh_morphs <auto_update_mesh_morphs>`                                                           Auto Update Mesh Morphs.
+
+:ref:`concurrent_settings <concurrent_settings>`                                                                       Concurrent Settings.
+
+:ref:`current_design_point <current_design_point>`                                                            Name of Current Design Point.
+
+:ref:`design_points <design_points>`                                                   Manages the design points within the selected study.
+
+:ref:`initialize_method <initialize_method>`                                                                         Initialization Method.
+
+:ref:`name <name_5>`                                                                                                    Name of the object.
+
+:ref:`optislang_capabilities <optislang_capabilities>`                                                              OptiSLang Capabilities.
+
+:ref:`read_case_before_each_dp_update <read_case_before_each_dp_update>`                                   Read Case Before Each DP Update.
+
+:ref:`update_method <update_method>`                                                                                         Update method.
+
+====================================================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_dp_report_generation = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_dp_report_html_export = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_dp_report_pdf_export = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_dp_report_pptx_export = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_parametric_report_generation = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_parametric_report_html_export = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_parametric_report_update_dp_data = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].auto_update_mesh_morphs = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].current_design_point = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].initialize_method = "Case Settings"  # one of: Case Settings, Base Data, Previous Updated
+   solver_session.settings.parameter_workspace.parametric_studies["name"].name = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].read_case_before_each_dp_update = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].update_method = "Sequential"  # one of: Sequential, Concurrent
+

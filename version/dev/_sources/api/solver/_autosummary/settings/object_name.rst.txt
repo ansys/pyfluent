@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _object_name:
+
+object_name
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.object_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.manage_criteria.list_properties(object_name="name")
+

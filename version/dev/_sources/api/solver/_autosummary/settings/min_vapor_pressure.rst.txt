@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.min_vapor_pressure, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.min_vapor_pressure
+
+.. _min_vapor_pressure:
+
+min_vapor_pressure
+==================
+
+.. _min_vapor_pressure_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`heat_mass_transfer <heat_mass_transfer_1>`.\ :ref:`cavitation <cavitation>`.\ :ref:`min_vapor_pressure <min_vapor_pressure>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_vapor_pressure
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.min_vapor_pressure = 1.0
+

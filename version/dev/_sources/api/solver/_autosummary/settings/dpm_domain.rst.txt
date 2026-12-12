@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain, setup.models.discrete_phase.parallel.hybrid.dpm_domain, solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain.enabled, setup.models.discrete_phase.parallel.hybrid.dpm_domain.enabled, solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain.partitioning_method, setup.models.discrete_phase.parallel.hybrid.dpm_domain.partitioning_method
+
+.. _dpm_domain:
+
+dpm_domain
+==========
+
+.. _dpm_domain_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`parallel <parallel_1>`.\ :ref:`hybrid <hybrid>`.\ :ref:`dpm_domain <dpm_domain>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dpm_domain
+
+.. rubric:: Attributes
+
+================================================   ==================================================================================================
+
+Attribute                                                                                                                                     Summary
+
+================================================   ==================================================================================================
+:ref:`enabled <enabled_19>`                        Enables the dedicated DPM domain for hybrid tracking based on a DPM-specific domain decomposition.
+
+:ref:`partitioning_method <partitioning_method>`                                                           Selects how the DPM domain is partitioned.
+
+================================================   ==================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain.enabled = True
+   solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain.partitioning_method = "name"
+

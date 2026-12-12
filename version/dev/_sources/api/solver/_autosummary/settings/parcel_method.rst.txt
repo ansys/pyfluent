@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.parcel_method, setup.models.discrete_phase.injections.<name>.parcel_method, solver_session.settings.setup.models.discrete_phase.injections.<name>.parcel_method.option, setup.models.discrete_phase.injections.<name>.parcel_method.option, solver_session.settings.setup.models.discrete_phase.injections.<name>.parcel_method.const_number_in_parcel, setup.models.discrete_phase.injections.<name>.parcel_method.const_number_in_parcel, solver_session.settings.setup.models.discrete_phase.injections.<name>.parcel_method.const_parcel_mass, setup.models.discrete_phase.injections.<name>.parcel_method.const_parcel_mass, solver_session.settings.setup.models.discrete_phase.injections.<name>.parcel_method.const_parcel_diameter, setup.models.discrete_phase.injections.<name>.parcel_method.const_parcel_diameter
+
+.. _parcel_method:
+
+parcel_method
+=============
+
+.. _parcel_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`parcel_method <parcel_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parcel_method
+
+.. rubric:: Attributes
+
+======================================================   ========================================
+
+Attribute                                                                                 Summary
+
+======================================================   ========================================
+:ref:`const_number_in_parcel <const_number_in_parcel>`   The number of particles in each parcel:.
+
+:ref:`const_parcel_diameter <const_parcel_diameter>`                        The parcel diameter:.
+
+:ref:`const_parcel_mass <const_parcel_mass>`                                    The parcel mass:.
+
+:ref:`option <option_41>`                                                     The parcel method:.
+
+======================================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].parcel_method.const_number_in_parcel = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].parcel_method.const_parcel_diameter = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].parcel_method.const_parcel_mass = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].parcel_method.option = "name"
+

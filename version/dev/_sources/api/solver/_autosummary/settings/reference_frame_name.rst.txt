@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _reference_frame_name:
+
+reference_frame_name
+====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reference_frame_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.link_profile_to_reference_frame(profile_name="name", reference_frame_name="name")
+

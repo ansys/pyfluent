@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_tpc_evap_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_tpc_evap_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_tpc_cond_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_tpc_cond_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_from_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_from_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_to_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_to_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_wall_scaling_factor, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_wall_scaling_factor, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_ihf_from_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_ihf_from_freq, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_ihf_to_freq, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_ihf_to_freq
+
+.. _mt_evap_cond_model_coeff:
+
+mt_evap_cond_model_coeff
+========================
+
+.. _mt_evap_cond_model_coeff_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`.\ :ref:`mt_evap_cond_model_coeff <mt_evap_cond_model_coeff>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_evap_cond_model_coeff
+
+.. rubric:: Attributes
+
+================================================================================   ==============================
+
+Attribute                                                                                                 Summary
+
+================================================================================   ==============================
+:ref:`mt_evap_cond_hk_from_freq <mt_evap_cond_hk_from_freq>`                                 Hk from phase coeff.
+
+:ref:`mt_evap_cond_hk_to_freq <mt_evap_cond_hk_to_freq>`                                       Hk to phase coeff.
+
+:ref:`mt_evap_cond_hk_wall_scaling_factor <mt_evap_cond_hk_wall_scaling_factor>`          Hk wall scaling factor.
+
+:ref:`mt_evap_cond_ihf_from_freq <mt_evap_cond_ihf_from_freq>`                     Ihf from phase scaling factor.
+
+:ref:`mt_evap_cond_ihf_to_freq <mt_evap_cond_ihf_to_freq>`                           Ihf to phase scaling factor.
+
+:ref:`mt_evap_cond_lee_cond_freq <mt_evap_cond_lee_cond_freq>`                                        Phase freq.
+
+:ref:`mt_evap_cond_lee_cond_freq_constant <mt_evap_cond_lee_cond_freq_constant>`          Constant to phase freq.
+
+:ref:`mt_evap_cond_lee_cond_freq_udf <mt_evap_cond_lee_cond_freq_udf>`                         Udf to phase freq.
+
+:ref:`mt_evap_cond_lee_evap_freq <mt_evap_cond_lee_evap_freq>`                                   From phase freq.
+
+:ref:`mt_evap_cond_lee_evap_freq_constant <mt_evap_cond_lee_evap_freq_constant>`        Constant from phase freq.
+
+:ref:`mt_evap_cond_lee_evap_freq_udf <mt_evap_cond_lee_evap_freq_udf>`                       Udf from phase freq.
+
+:ref:`mt_evap_cond_tpc_cond_freq <mt_evap_cond_tpc_cond_freq>`                       TPC to phase scaling factor.
+
+:ref:`mt_evap_cond_tpc_evap_freq <mt_evap_cond_tpc_evap_freq>`                     TPC from phase scaling factor.
+
+================================================================================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_from_freq = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_to_freq = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_hk_wall_scaling_factor = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_ihf_from_freq = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_ihf_to_freq = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_cond_freq_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_lee_evap_freq_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_tpc_cond_freq = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model_coeff.mt_evap_cond_tpc_evap_freq = 1.0
+

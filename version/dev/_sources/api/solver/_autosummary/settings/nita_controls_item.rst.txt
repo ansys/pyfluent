@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.nita_controls.<name>, solution.controls.advanced.nita_controls.<name>, solver_session.settings.solution.controls.advanced.nita_controls.<name>.max_corrections, solution.controls.advanced.nita_controls.<name>.max_corrections, solver_session.settings.solution.controls.advanced.nita_controls.<name>.correction_tolerance, solution.controls.advanced.nita_controls.<name>.correction_tolerance, solver_session.settings.solution.controls.advanced.nita_controls.<name>.residual_tolerance, solution.controls.advanced.nita_controls.<name>.residual_tolerance
+
+.. _nita_controls_item:
+
+nita_controls_item
+==================
+
+.. _nita_controls_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`nita_controls <nita_controls>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nita_controls_item
+
+.. rubric:: Attributes
+
+==================================================   =====================
+
+Attribute                                                          Summary
+
+==================================================   =====================
+:ref:`correction_tolerance <correction_tolerance>`   Correction Tolerance.
+
+:ref:`max_corrections <max_corrections>`                  Max Corrections.
+
+:ref:`residual_tolerance <residual_tolerance>`         Residual Tolerance.
+
+==================================================   =====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.nita_controls["name"].correction_tolerance = 1.0
+   solver_session.settings.solution.controls.advanced.nita_controls["name"].max_corrections = 1
+   solver_session.settings.solution.controls.advanced.nita_controls["name"].residual_tolerance = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.rigid_body_properties.cg_velocity, setup.dynamic_mesh.dynamic_zones.<name>.motion.rigid_body_properties.cg_velocity
+
+.. _cg_velocity:
+
+cg_velocity
+===========
+
+.. _cg_velocity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`rigid_body_properties <rigid_body_properties>`.\ :ref:`cg_velocity <cg_velocity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cg_velocity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.rigid_body_properties.cg_velocity = [1.0]
+

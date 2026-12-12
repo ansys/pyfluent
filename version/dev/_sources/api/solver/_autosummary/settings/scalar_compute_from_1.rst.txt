@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.orient_profile.field_entries.<index>.scalar_compute_from, setup.profiles.orient_profile.field_entries.<index>.scalar_compute_from
+
+.. _scalar_compute_from_1:
+
+scalar_compute_from
+===================
+
+.. _scalar_compute_from_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`orient_profile <orient_profile>`.\ :ref:`field_entries <field_entries_1>`\ ``[0]``.\ :ref:`scalar_compute_from <scalar_compute_from_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scalar_compute_from_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.orient_profile.field_entries[0].scalar_compute_from = "name"
+

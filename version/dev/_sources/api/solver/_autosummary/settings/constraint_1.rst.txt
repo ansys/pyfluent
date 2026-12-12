@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.enabled, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.enabled, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.reference_angle, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.reference_angle, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.angle_minimum, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.angle_minimum, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.angle_maximum, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint.angle_maximum
+
+.. _constraint_1:
+
+constraint
+==========
+
+.. _constraint_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`one_dof_rotation <one_dof_rotation>`.\ :ref:`constraint <constraint_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.constraint_1
+
+.. rubric:: Attributes
+
+========================================   ========================
+
+Attribute                                                   Summary
+
+========================================   ========================
+:ref:`angle_maximum <angle_maximum>`         'angle_maximum' child.
+
+:ref:`angle_minimum <angle_minimum>`         'angle_minimum' child.
+
+:ref:`enabled <enabled_64>`                        'enabled' child.
+
+:ref:`reference_angle <reference_angle>`   'reference_angle' child.
+
+========================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.constraint.angle_maximum = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.constraint.angle_minimum = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.constraint.enabled = True
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.constraint.reference_angle = 1.0
+

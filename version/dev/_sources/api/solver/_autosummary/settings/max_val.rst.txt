@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _max_val:
+
+max_val
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_val
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.set_maximum(sample_var="name", max_val=1.0)
+

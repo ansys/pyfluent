@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ntgk_model_settings.u_table.print_table, setup.models.battery.ntgk_model_settings.u_table.print_table, solver_session.settings.setup.models.battery.ntgk_model_settings.y_table.print_table, setup.models.battery.ntgk_model_settings.y_table.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_rs.print_table, setup.models.battery.ecm_model_settings.table_rs.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_r1.print_table, setup.models.battery.ecm_model_settings.table_r1.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_c1.print_table, setup.models.battery.ecm_model_settings.table_c1.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_r2.print_table, setup.models.battery.ecm_model_settings.table_r2.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_c2.print_table, setup.models.battery.ecm_model_settings.table_c2.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_r3.print_table, setup.models.battery.ecm_model_settings.table_r3.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_c3.print_table, setup.models.battery.ecm_model_settings.table_c3.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc.print_table, setup.models.battery.ecm_model_settings.table_voc.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_rs_c.print_table, setup.models.battery.ecm_model_settings.table_rs_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_r1_c.print_table, setup.models.battery.ecm_model_settings.table_r1_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_c1_c.print_table, setup.models.battery.ecm_model_settings.table_c1_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_r2_c.print_table, setup.models.battery.ecm_model_settings.table_r2_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_c2_c.print_table, setup.models.battery.ecm_model_settings.table_c2_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_r3_c.print_table, setup.models.battery.ecm_model_settings.table_r3_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_c3_c.print_table, setup.models.battery.ecm_model_settings.table_c3_c.print_table, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.print_table, setup.models.battery.ecm_model_settings.table_voc_c.print_table, solver_session.settings.setup.models.battery.solution_option.option_settings.heat_correct_table.print_table, setup.models.battery.solution_option.option_settings.heat_correct_table.print_table, solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat.table_discharge.print_table, setup.models.battery.solution_option.option_settings.entropic_heat.table_discharge.print_table, solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat.table_charge.print_table, setup.models.battery.solution_option.option_settings.entropic_heat.table_charge.print_table, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.print_table, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.print_table, solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model.capacity_fade_table.print_table, setup.models.battery.advanced_models.capacity_fade_model.capacity_fade_table.print_table, solver_session.settings.setup.models.battery.advanced_models.life_model.cycle_life_table.print_table, setup.models.battery.advanced_models.life_model.cycle_life_table.print_table
+
+.. _print_table_2:
+
+print_table
+===========
+
+.. _print_table_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`u_table <u_table>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`y_table <y_table>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_rs <table_rs>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_r1 <table_r1>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_c1 <table_c1>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_r2 <table_r2>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_c2 <table_c2>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_r3 <table_r3>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_c3 <table_c3>`.\ :ref:`print_table <print_table_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_voc <table_voc>`.\ :ref:`print_table <print_table_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_table_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <print_table_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.u_table.print_table()
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.ungroup_surfaces, results.surfaces.ungroup_surfaces
+
+.. _ungroup_surfaces:
+
+ungroup_surfaces
+================
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _ungroup_surfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`ungroup_surfaces <ungroup_surfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ungroup_surfaces
+
+.. rubric:: Arguments
+
+==========================   =======================
+
+Argument                                     Summary
+
+==========================   =======================
+:ref:`surface <surface_5>`   The surface to ungroup.
+
+==========================   =======================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.ungroup_surfaces(surface="name")
+

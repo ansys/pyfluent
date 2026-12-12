@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.project_face_zones, mesh.modify_zones.project_face_zones
+
+.. _project_face_zones:
+
+project_face_zones
+==================
+
+.. _project_face_zones_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`project_face_zones <project_face_zones>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.project_face_zones
+
+.. rubric:: Arguments
+
+================================   ===============================================
+
+Argument                                                                   Summary
+
+================================   ===============================================
+:ref:`face_zones <face_zones_1>`   Names or IDs of the face zones to be projected.
+
+:ref:`geom_name <geom_name>`                                 Name of the geometry.
+
+================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.project_face_zones(face_zones=["name"], geom_name="name")
+

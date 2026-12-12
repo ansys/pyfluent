@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.ecm_curve_fitting, setup.models.battery.tool_kits.parameter_estimation_tool.ecm_curve_fitting
+
+.. _ecm_curve_fitting:
+
+ecm_curve_fitting
+=================
+
+.. _ecm_curve_fitting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`parameter_estimation_tool <parameter_estimation_tool>`.\ :ref:`ecm_curve_fitting <ecm_curve_fitting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ecm_curve_fitting
+
+.. rubric:: Arguments
+
+================================================================   ======================================================================
+
+Argument                                                                                                                          Summary
+
+================================================================   ======================================================================
+:ref:`capacity <capacity_1>`                                                        Battery capacity used in ECM model parameter fitting.
+
+:ref:`capacity_fade_enabled <capacity_fade_enabled_1>`                  Include capacity fade effect used in ECM model parameter fitting.
+
+:ref:`circuit_model <circuit_model>`                                                   Circuit model used in ECM model parameter fitting.
+
+:ref:`discharge_filename <discharge_filename>`                        File name for discharing curve used in ECM model parameter fitting.
+
+:ref:`file_name <file_name_21>`                                                           File names used in ECM model parameter fitting.
+
+:ref:`fitting_method <fitting_method>`                                                Fitting method used in ECM model parameter fitting.
+
+:ref:`number_discharge_file <number_discharge_file>`               Number of total discharging files used in ECM model parameter fitting.
+
+:ref:`read_discharge_file_enabled <read_discharge_file_enabled>`           Import discharging curves used in ECM model parameter fitting.
+
+:ref:`rs_fix <rs_fix>`                                                                        Fix-Rs used in ECM model parameter fitting.
+
+================================================================   ======================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # circuit_model: one of: 4p-parameter, 6p-parameter
+   # fitting_method: one of: jh-method, lm-method
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.ecm_curve_fitting(file_name=["file-name"], capacity=1.0, circuit_model="4p-parameter", fitting_method="jh-method", rs_fix=[1.0], capacity_fade_enabled=True, read_discharge_file_enabled=True, number_discharge_file=1, discharge_filename=["file-name"])
+

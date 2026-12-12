@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings.mesh_quality.criteria.print_current_status, design.optimizer.settings.mesh_quality.criteria.print_current_status, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.criteria.print_current_status, design.gradient_based.optimizer.settings.mesh_quality.criteria.print_current_status
+
+.. _print_current_status:
+
+print_current_status
+====================
+
+.. _print_current_status_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`criteria <criteria>`.\ :ref:`print_current_status <print_current_status>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`criteria <criteria>`.\ :ref:`print_current_status <print_current_status>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_current_status
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <print_current_status_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.settings.mesh_quality.criteria.print_current_status()
+

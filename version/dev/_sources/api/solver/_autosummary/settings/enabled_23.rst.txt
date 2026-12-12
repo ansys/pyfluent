@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.enabled, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.enabled
+
+.. _enabled_23:
+
+enabled
+=======
+
+.. _enabled_23_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`.\ :ref:`turbulent_dispersion <turbulent_dispersion>`.\ :ref:`enabled <enabled_23>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_23
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.enabled = True
+

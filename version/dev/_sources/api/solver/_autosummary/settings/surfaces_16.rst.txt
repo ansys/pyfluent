@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.by_surface.surfaces, results.graphics.colors.by_surface.surfaces
+
+.. _surfaces_16:
+
+surfaces
+========
+
+.. _surfaces_16_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`by_surface <by_surface>`.\ :ref:`surfaces <surfaces_16>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_16
+
+.. rubric:: Arguments
+
+======================================   ===============================================
+
+Argument                                                                         Summary
+
+======================================   ===============================================
+:ref:`color <color_15>`                                    The color for the surface(s).
+
+:ref:`material <material_12>`                           The material for the surface(s).
+
+:ref:`surface_names <surface_names_1>`   The list of surfaces to set color and material.
+
+======================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.by_surface.surfaces(surface_names=["name"], color="name", material="name")
+

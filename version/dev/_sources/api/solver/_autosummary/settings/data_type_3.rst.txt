@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.data_type, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.data_type
+
+.. _data_type_3:
+
+data_type
+=========
+
+.. _data_type_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`one_equation <one_equation>`.\ :ref:`data_type <data_type_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.data_type_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.data_type = "arrhenius"  # one of: arrhenius, table-data, udf
+

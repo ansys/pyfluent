@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.group_surface.<name>.display, results.surfaces.group_surface.<name>.display
+
+.. _display_13:
+
+display
+=======
+
+.. _display_13_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`group_surface <group_surface>`\ ``["name"]``.\ :ref:`display <display_13>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_13
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.group_surface["name"].display()
+

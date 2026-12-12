@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.export_designs, parameter_workspace.parametric_studies.<name>.optislang_capabilities.export_designs
+
+.. _export_designs:
+
+export_designs
+==============
+
+.. _export_designs_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`export_designs <export_designs>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_designs
+
+.. rubric:: Arguments
+
+============================   =========================
+
+Argument                                         Summary
+
+============================   =========================
+:ref:`filepath <filepath_3>`   Export Path to save JSON.
+
+============================   =========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.export_designs(filepath="name")
+

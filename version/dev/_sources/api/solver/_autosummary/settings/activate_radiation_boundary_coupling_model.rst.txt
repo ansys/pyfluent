@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.activate_radiation_boundary_coupling_model, setup.models.system_coupling.radiation_boundary_coupling.activate_radiation_boundary_coupling_model
+
+.. _activate_radiation_boundary_coupling_model:
+
+activate_radiation_boundary_coupling_model
+==========================================
+
+.. _activate_radiation_boundary_coupling_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`radiation_boundary_coupling <radiation_boundary_coupling>`.\ :ref:`activate_radiation_boundary_coupling_model <activate_radiation_boundary_coupling_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.activate_radiation_boundary_coupling_model
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.activate_radiation_boundary_coupling_model = True
+

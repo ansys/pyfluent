@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.force.<name>.walls, design.observables.definitions.force.<name>.walls, solver_session.settings.design.observables.definitions.moment_of_force.<name>.walls, design.observables.definitions.moment_of_force.<name>.walls, solver_session.settings.design.gradient_based.observables.definitions.force.<name>.walls, design.gradient_based.observables.definitions.force.<name>.walls, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.walls, design.gradient_based.observables.definitions.moment_of_force.<name>.walls
+
+.. _walls:
+
+walls
+=====
+
+.. _walls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`force <force_1>`\ ``["name"]``.\ :ref:`walls <walls>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`\ ``["name"]``.\ :ref:`walls <walls>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`force <force_1>`\ ``["name"]``.\ :ref:`walls <walls>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`\ ``["name"]``.\ :ref:`walls <walls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.walls
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <walls_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.force["name"].walls = ["name"]
+

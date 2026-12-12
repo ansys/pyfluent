@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.axes.x.minor_gridlines.divisions, results.graphics.pathline.<name>.axes.x.minor_gridlines.divisions, solver_session.settings.results.graphics.pathline.<name>.axes.y.minor_gridlines.divisions, results.graphics.pathline.<name>.axes.y.minor_gridlines.divisions, solver_session.settings.results.graphics.particle_track.<name>.axes.x.minor_gridlines.divisions, results.graphics.particle_track.<name>.axes.x.minor_gridlines.divisions, solver_session.settings.results.graphics.particle_track.<name>.axes.y.minor_gridlines.divisions, results.graphics.particle_track.<name>.axes.y.minor_gridlines.divisions, solver_session.settings.results.plot.xy_plot.<name>.axes.x.minor_gridlines.divisions, results.plot.xy_plot.<name>.axes.x.minor_gridlines.divisions, solver_session.settings.results.plot.xy_plot.<name>.axes.y.minor_gridlines.divisions, results.plot.xy_plot.<name>.axes.y.minor_gridlines.divisions
+
+.. _divisions_2:
+
+divisions
+=========
+
+.. _divisions_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`.\ :ref:`minor_gridlines <minor_gridlines_1>`.\ :ref:`divisions <divisions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`y <y_9>`.\ :ref:`minor_gridlines <minor_gridlines_1>`.\ :ref:`divisions <divisions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`.\ :ref:`minor_gridlines <minor_gridlines_1>`.\ :ref:`divisions <divisions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`y <y_9>`.\ :ref:`minor_gridlines <minor_gridlines_1>`.\ :ref:`divisions <divisions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`.\ :ref:`minor_gridlines <minor_gridlines_1>`.\ :ref:`divisions <divisions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`y <y_9>`.\ :ref:`minor_gridlines <minor_gridlines_1>`.\ :ref:`divisions <divisions_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.divisions_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <divisions_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].axes.x.minor_gridlines.divisions = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction.volume_displacement.enabled, setup.models.discrete_phase.injections.<name>.interaction.volume_displacement.enabled
+
+.. _enabled_20:
+
+enabled
+=======
+
+.. _enabled_20_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`interaction <interaction_1>`.\ :ref:`volume_displacement <volume_displacement_1>`.\ :ref:`enabled <enabled_20>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_20
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].interaction.volume_displacement.enabled = True
+

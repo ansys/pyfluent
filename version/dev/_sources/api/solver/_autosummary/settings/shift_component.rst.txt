@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.periodic.<name>.periodic.shift_component, setup.physics.boundaries.periodic.<name>.periodic.shift_component, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.shift_component, setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.shift_component, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.shift_component, setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.shift_component, solver_session.settings.setup.boundary_conditions.periodic.<name>.periodic.shift_component, setup.boundary_conditions.periodic.<name>.periodic.shift_component
+
+.. _shift_component:
+
+shift_component
+===============
+
+.. _shift_component_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`shift_component <shift_component>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`phase <phase_19>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`shift_component <shift_component>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`phase <phase_43>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`shift_component <shift_component>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`shift_component <shift_component>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.shift_component
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <shift_component_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.shift_component.list_properties(object_at=1)
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.shift_component.resize(size=1)
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.shift_component[0]
+

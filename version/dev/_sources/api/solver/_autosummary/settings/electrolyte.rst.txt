@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.electrolyte, setup.models.echemistry.electrolysis.electrolyte, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone, setup.models.echemistry.electrolysis.electrolyte.mem_zone, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.species_permeation, setup.models.echemistry.electrolysis.electrolyte.species_permeation, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.current_leakage, setup.models.echemistry.electrolysis.electrolyte.current_leakage, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_anode_interface, setup.models.echemistry.electrolysis.electrolyte.mem_anode_interface, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_anode_interface_locations, setup.models.echemistry.electrolysis.electrolyte.mem_anode_interface_locations, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cathode_interface, setup.models.echemistry.electrolysis.electrolyte.mem_cathode_interface, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cathode_interface_locations, setup.models.echemistry.electrolysis.electrolyte.mem_cathode_interface_locations, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_thickness, setup.models.echemistry.electrolysis.electrolyte.mem_thickness, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cond, setup.models.echemistry.electrolysis.electrolyte.mem_cond
+
+.. _electrolyte:
+
+electrolyte
+===========
+
+.. _electrolyte_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`electrolyte <electrolyte>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electrolyte
+
+.. rubric:: Attributes
+
+========================================================================   ==============================
+
+Attribute                                                                                         Summary
+
+========================================================================   ==============================
+:ref:`current_leakage <current_leakage>`                                          Enable current leakage.
+
+:ref:`mem_anode_interface <mem_anode_interface>`                             Electrolyte Anode Interface.
+
+:ref:`mem_anode_interface_locations <mem_anode_interface_locations>`                   The physics names.
+
+:ref:`mem_cathode_interface <mem_cathode_interface>`                       Electrolyte Cathode Interface.
+
+:ref:`mem_cathode_interface_locations <mem_cathode_interface_locations>`               The physics names.
+
+:ref:`mem_cond <mem_cond>`                                                         Membrane conductivity.
+
+:ref:`mem_thickness <mem_thickness>`                                                  Membrane thickness.
+
+:ref:`mem_zone <mem_zone>`                                                     Up electrolyte cell zones.
+
+:ref:`species_permeation <species_permeation>`                                     Up species permeation.
+
+========================================================================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.current_leakage = True
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_anode_interface = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_anode_interface_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cathode_interface = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cathode_interface_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_thickness = 1.0
+

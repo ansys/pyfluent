@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.swirl_velocity_specification.fan_hub_radius, setup.physics.boundaries.fan.<name>.swirl_velocity_specification.fan_hub_radius, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.fan_hub_radius, setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.fan_hub_radius, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.fan_hub_radius, setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.fan_hub_radius, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.fan_hub_radius, setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.fan_hub_radius, solver_session.settings.setup.boundary_conditions.fan.<name>.swirl_velocity_specification.fan_hub_radius, setup.boundary_conditions.fan.<name>.swirl_velocity_specification.fan_hub_radius
+
+.. _fan_hub_radius:
+
+fan_hub_radius
+==============
+
+.. _fan_hub_radius_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_hub_radius <fan_hub_radius>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_hub_radius <fan_hub_radius>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_hub_radius <fan_hub_radius>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_hub_radius <fan_hub_radius>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`fan_hub_radius <fan_hub_radius>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fan_hub_radius
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fan_hub_radius_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].swirl_velocity_specification.fan_hub_radius = 1.0
+

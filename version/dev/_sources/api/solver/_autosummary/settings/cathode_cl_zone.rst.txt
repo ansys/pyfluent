@@ -1,0 +1,88 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_zone_list, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_zone_list, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_locations, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_locations, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_update, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_update, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_material, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_material, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_porosity, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_porosity, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_x, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_x, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_y, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_y, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_z, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_z, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_svratio, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_svratio, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_thickness, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_thickness, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_conductivity, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_conductivity, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_cp_function, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_cp_function, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_cp_udf, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_cp_udf, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_angle, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_angle, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_a, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_a, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_b, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_b, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_c, setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_c
+
+.. _cathode_cl_zone:
+
+cathode_cl_zone
+===============
+
+.. _cathode_cl_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`cathode <cathode>`.\ :ref:`cathode_cl_zone <cathode_cl_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_cl_zone
+
+.. rubric:: Attributes
+
+========================================================   ================================================================
+
+Attribute                                                                                                           Summary
+
+========================================================   ================================================================
+:ref:`cathode_cl_a <cathode_cl_a>`                                  Cathode catalyst layer Leverett function coefficient a.
+
+:ref:`cathode_cl_angle <cathode_cl_angle>`                                            Cathode catalyst layer contact angle.
+
+:ref:`cathode_cl_b <cathode_cl_b>`                                  Cathode catalyst layer Leverett function coefficient b.
+
+:ref:`cathode_cl_c <cathode_cl_c>`                                  Cathode catalyst layer Leverett function coefficient c.
+
+:ref:`cathode_cl_conductivity <cathode_cl_conductivity>`                               Cathode catalyst layer conductivity.
+
+:ref:`cathode_cl_cp_function <cathode_cl_cp_function>`                  Cathode catalyst layer capillary pressure function.
+
+:ref:`cathode_cl_cp_udf <cathode_cl_cp_udf>`               Cathode catalyst layer capillary pressure user-defined function.
+
+:ref:`cathode_cl_kr_x <cathode_cl_kr_x>`                                   Cathode catalyst layer permeability x direction.
+
+:ref:`cathode_cl_kr_y <cathode_cl_kr_y>`                                   Cathode catalyst layer permeability y direction.
+
+:ref:`cathode_cl_kr_z <cathode_cl_kr_z>`                                   Cathode catalyst layer permeability z direction.
+
+:ref:`cathode_cl_locations <cathode_cl_locations>`                                                       The physics names.
+
+:ref:`cathode_cl_material <cathode_cl_material>`                                           Cathode catalyst layer material.
+
+:ref:`cathode_cl_porosity <cathode_cl_porosity>`                                           Cathode catalyst layer porosity.
+
+:ref:`cathode_cl_svratio <cathode_cl_svratio>`                                 Cathode catalyst layer surface volume ratio.
+
+:ref:`cathode_cl_thickness <cathode_cl_thickness>`                                        Cathode catalyst layer thickness.
+
+:ref:`cathode_cl_update <cathode_cl_update>`                                             Use Collective Boundary Condition.
+
+:ref:`cathode_cl_zone_list <cathode_cl_zone_list>`                                       Cathode catalyst layer cell zones.
+
+========================================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_a = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_angle = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_b = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_c = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_conductivity = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_cp_function = "leverett-function"  # one of: leverett-function, user-defined
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_cp_udf = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_x = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_y = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_kr_z = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_material = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_porosity = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_svratio = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_thickness = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_update = True
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_cl_zone.cathode_cl_zone_list = ["name"]
+

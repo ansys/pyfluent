@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.enabled, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.enabled
+
+.. _enabled_24:
+
+enabled
+=======
+
+.. _enabled_24_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`.\ :ref:`droplet_breakup <droplet_breakup>`.\ :ref:`enabled <enabled_24>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_24
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.enabled = True
+

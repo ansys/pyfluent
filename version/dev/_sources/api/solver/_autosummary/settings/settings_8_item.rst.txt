@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings.<index>, results.graphics.volumes.<name>.clip_sphere_options.settings.<index>, solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.active, results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.active, solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.x_center, results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.x_center, solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.y_center, results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.y_center, solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.z_center, results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.z_center, solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.radius, results.graphics.volumes.<name>.clip_sphere_options.settings.<index>.radius
+
+.. _settings_8_item:
+
+settings_item
+=============
+
+.. _settings_8_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`volumes <volumes_4>`\ ``["name"]``.\ :ref:`clip_sphere_options <clip_sphere_options>`.\ :ref:`settings <settings_8>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_8_item
+
+.. rubric:: Attributes
+
+============================   =========================================================
+
+Attribute                                                                        Summary
+
+============================   =========================================================
+:ref:`active <active_3>`       Provide whether to enable or disable this row of options.
+
+:ref:`radius <radius_6>`                                 Provide radius for clip sphere.
+
+:ref:`x_center <x_center_1>`                Provide x-coordinate for clip sphere center.
+
+:ref:`y_center <y_center_1>`                Provide y-coordinate for clip sphere center.
+
+:ref:`z_center <z_center_1>`              Provide z coordinate for clip sphere's center.
+
+============================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings[0].active = True
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings[0].radius = 1.0
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings[0].x_center = 1.0
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings[0].y_center = 1.0
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings[0].z_center = 1.0
+

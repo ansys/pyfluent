@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.value, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.value
+
+.. _youngs_modulus_2:
+
+youngs_modulus_2
+================
+
+.. _youngs_modulus_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`youngs_modulus_2 <youngs_modulus_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.youngs_modulus_2
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_51>`            Orthotropic structure option.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.option = "name"
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.value = 1.0
+

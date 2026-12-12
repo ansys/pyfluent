@@ -1,0 +1,92 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>, setup.cell_zone_conditions.fluid.<name>, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.name, setup.cell_zone_conditions.fluid.<name>.name, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase, setup.cell_zone_conditions.fluid.<name>.phase, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.adjacent_zone, setup.cell_zone_conditions.fluid.<name>.adjacent_zone, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.shadow_zone, setup.cell_zone_conditions.fluid.<name>.shadow_zone, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general, setup.cell_zone_conditions.fluid.<name>.general, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.conical, setup.cell_zone_conditions.fluid.<name>.conical, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reference_frame, setup.cell_zone_conditions.fluid.<name>.reference_frame, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.mesh_motion, setup.cell_zone_conditions.fluid.<name>.mesh_motion, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.zonal_models, setup.cell_zone_conditions.fluid.<name>.zonal_models, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone, setup.cell_zone_conditions.fluid.<name>.porous_zone, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.fan_zone, setup.cell_zone_conditions.fluid.<name>.fan_zone, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les, setup.cell_zone_conditions.fluid.<name>.embedded_les, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reaction, setup.cell_zone_conditions.fluid.<name>.reaction, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.sources, setup.cell_zone_conditions.fluid.<name>.sources, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.fixed_values, setup.cell_zone_conditions.fluid.<name>.fixed_values, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.multiphase, setup.cell_zone_conditions.fluid.<name>.multiphase, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.disabled, setup.cell_zone_conditions.fluid.<name>.disabled
+
+.. _fluid_1_item:
+
+fluid_item
+==========
+
+.. _fluid_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fluid_1_item
+
+.. rubric:: Attributes
+
+==========================================   =============================================================
+
+Attribute                                                                                          Summary
+
+==========================================   =============================================================
+:ref:`adjacent_zone <adjacent_zone>`                   Displays the adjacent cell zone for this face zone.
+
+:ref:`conical <conical>`                                                             Conical porous zone?.
+
+:ref:`disabled <disabled>`                          Allows to change disabled model variables or settings.
+
+:ref:`embedded_les <embedded_les>`              Allows to change embedded-les model variables or settings.
+
+:ref:`fan_zone <fan_zone>`                          Allows to change fan-zone model variables or settings.
+
+:ref:`fixed_values <fixed_values>`              Allows to change fixed-values model variables or settings.
+
+:ref:`general <general_2>`                           Allows to change general model variables or settings.
+
+:ref:`mesh_motion <mesh_motion>`                 Allows to change mesh-motion model variables or settings.
+
+:ref:`multiphase <multiphase_2>`                  Allows to change multiphase model variables or settings.
+
+:ref:`name <name_5>`                                                                   Name of the object.
+
+:ref:`phase <phase_2>`                       Provides an object description for phase-specific conditions.
+
+:ref:`porous_zone <porous_zone>`                 Allows to change porous-zone model variables or settings.
+
+:ref:`reaction <reaction>`                          Allows to change reaction model variables or settings.
+
+:ref:`reference_frame <reference_frame_2>`                         Reference frame settings for this zone.
+
+:ref:`shadow_zone <shadow_zone_1>`                    Displays the coupled shadow zone for this wall zone.
+
+:ref:`sources <sources_1>`                                                Source terms for this cell zone.
+
+:ref:`zonal_models <zonal_models>`                                              Zonal flow model settings.
+
+==========================================   =============================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].adjacent_zone = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].conical = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].name = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].create_surface()
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].display()
+

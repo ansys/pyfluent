@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.multiphase, mesh.adapt.predefined_criteria.multiphase
+
+.. _multiphase:
+
+multiphase
+==========
+
+.. _multiphase_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`multiphase <multiphase>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiphase
+
+.. rubric:: Methods
+
+================================================   =========================================================================================================
+
+Method                                                                                                                                               Summary
+
+================================================   =========================================================================================================
+:ref:`vof <vof>`                                             Define cell registers and adaption settings suitable for a standard Volume of Fluid simulation.
+
+:ref:`vof_to_dpm_advanced <vof_to_dpm_advanced>`   Define cell registers, expressions, and adaption settings suitable for an advanced VOF-to-DPM simulation.
+
+:ref:`vof_to_dpm_generic <vof_to_dpm_generic>`       Define cell registers, expressions, and adaption settings suitable for a generic VOF-to-DPM simulation.
+
+================================================   =========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof(minimum_cell_length_scale=1.0)
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof_to_dpm_advanced(bulk_secondary_phase_edge_length=1.0, interface_refinement_edge_length=1.0, secondary_phase_refinement_volume=1.0, vof_interface_refinement_volume=1.0, secondary_phase_coarsening_volume=1.0)
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof_to_dpm_generic(number_of_cells_across_resolved_droplet=1, minimum_resolved_droplet_diameter=1.0, minimum_cell_volume=1.0)
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase = "name"
+

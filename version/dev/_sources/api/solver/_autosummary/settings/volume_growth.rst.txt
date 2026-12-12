@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option.volume_distance.volume_growth, solution.cell_registers.<name>.type.boundary.distance_option.volume_distance.volume_growth
+
+.. _volume_growth:
+
+volume_growth
+=============
+
+.. _volume_growth_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`boundary <boundary_4>`.\ :ref:`distance_option <distance_option>`.\ :ref:`volume_distance <volume_distance>`.\ :ref:`volume_growth <volume_growth>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_growth
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.boundary.distance_option.volume_distance.volume_growth = 1.0
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.turbo_interface.<name>.turbo_choice, setup.mesh_interfaces.turbo_interface.<name>.turbo_choice, solver_session.settings.setup.turbomachinery.turbo_interfaces.<name>.turbo_choice, setup.turbomachinery.turbo_interfaces.<name>.turbo_choice
+
+.. _turbo_choice_1:
+
+turbo_choice
+============
+
+.. _turbo_choice_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`turbo_interface <turbo_interface>`\ ``["name"]``.\ :ref:`turbo_choice <turbo_choice_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_interfaces <turbo_interfaces>`\ ``["name"]``.\ :ref:`turbo_choice <turbo_choice_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbo_choice_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <turbo_choice_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.turbo_interface["name"].turbo_choice = "Pitch-Scale"  # one of: Pitch-Scale, No-Pitch-Scale, Mixing-Plane, Standard-Interface
+

@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>, solution.calculation_activity.automatic_exports.mapdl.<name>, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.name, solution.calculation_activity.automatic_exports.mapdl.<name>.name, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.analysis, solution.calculation_activity.automatic_exports.mapdl.<name>.analysis, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.structural_loads, solution.calculation_activity.automatic_exports.mapdl.<name>.structural_loads, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.thermal_loads, solution.calculation_activity.automatic_exports.mapdl.<name>.thermal_loads, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.surfaces, solution.calculation_activity.automatic_exports.mapdl.<name>.surfaces, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.frequency_of, solution.calculation_activity.automatic_exports.mapdl.<name>.frequency_of, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.frequency, solution.calculation_activity.automatic_exports.mapdl.<name>.frequency, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.flow_frequency, solution.calculation_activity.automatic_exports.mapdl.<name>.flow_frequency, solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.file_name, solution.calculation_activity.automatic_exports.mapdl.<name>.file_name
+
+.. _mapdl_item:
+
+mapdl_item
+==========
+
+.. _mapdl_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`mapdl <mapdl>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mapdl_item
+
+.. rubric:: Attributes
+
+==========================================   =========================================
+
+Attribute                                                                      Summary
+
+==========================================   =========================================
+:ref:`analysis <analysis>`                    The Analysis type (Structural, Thermal).
+
+:ref:`file_name <file_name_29>`                               The file name to export.
+
+:ref:`flow_frequency <flow_frequency_1>`                             Export Frequency.
+
+:ref:`frequency <frequency_9>`                                       Export Frequency.
+
+:ref:`frequency_of <frequency_of_3>`         Export data every (Time Step, Flow Time).
+
+:ref:`name <name_5>`                                               Name of the object.
+
+:ref:`structural_loads <structural_loads>`        The structural loads type to export.
+
+:ref:`surfaces <surfaces_1>`                                                  Surface.
+
+:ref:`thermal_loads <thermal_loads>`                 The thermal loads type to export.
+
+==========================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].analysis = "Structural"  # one of: Structural, Thermal
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].file_name = "file-name"
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].flow_frequency = 1.0
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].frequency = 1
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].frequency_of = "Time Step"  # one of: Time Step, Flow Time
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].name = "name"
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].structural_loads = ["force"]  # one of: force, pressure, temperature
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].surfaces = ["name"]
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].thermal_loads = ["temperature"]  # one of: temperature, heat-flux, heat-transfer-coef
+

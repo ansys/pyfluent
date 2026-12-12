@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _rmse_1:
+
+rmse
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rmse_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling_options.add_datasets(zone_names=["name"], location="name", domain="name", quantities=["name"], min=True, max=True, mean=True, rmse=True, moving_average=True, average_over=1)
+

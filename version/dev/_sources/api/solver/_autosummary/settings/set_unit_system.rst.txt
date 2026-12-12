@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.units_settings.set_unit_system, setup.general.units_settings.set_unit_system
+
+.. _set_unit_system:
+
+set_unit_system
+===============
+
+.. _set_unit_system_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`units_settings <units_settings>`.\ :ref:`set_unit_system <set_unit_system>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_unit_system
+
+.. rubric:: Arguments
+
+======================   ================
+
+Argument                          Summary
+
+======================   ================
+:ref:`system <system>`   The unit system.
+
+======================   ================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # system: one of: british, cgs, default, si
+   solver_session.settings.setup.general.units_settings.set_unit_system(system="british")
+

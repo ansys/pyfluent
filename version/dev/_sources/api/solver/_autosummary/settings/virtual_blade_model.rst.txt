@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model, setup.models.virtual_blade_model, solver_session.settings.setup.models.virtual_blade_model.enabled, setup.models.virtual_blade_model.enabled, solver_session.settings.setup.models.virtual_blade_model.mode, setup.models.virtual_blade_model.mode, solver_session.settings.setup.models.virtual_blade_model.rotor, setup.models.virtual_blade_model.rotor
+
+.. _virtual_blade_model:
+
+virtual_blade_model
+===================
+
+.. _virtual_blade_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.virtual_blade_model
+
+.. rubric:: Attributes
+
+===========================   =========================
+
+Attribute                                       Summary
+
+===========================   =========================
+:ref:`enabled <enabled_27>`   Enable/disable vbm model.
+
+:ref:`mode <mode>`                         VBM mode:  .
+
+:ref:`rotor <rotor>`                       Main object.
+
+===========================   =========================
+
+.. rubric:: Methods
+
+====================   ===========================
+
+Method                                     Summary
+
+====================   ===========================
+:ref:`apply <apply>`   Read and apply VBM setting.
+
+====================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.enabled = True
+   solver_session.settings.setup.models.virtual_blade_model.mode = "edm"  # one of: edm, fdm
+
+   solver_session.settings.setup.models.virtual_blade_model.apply()
+

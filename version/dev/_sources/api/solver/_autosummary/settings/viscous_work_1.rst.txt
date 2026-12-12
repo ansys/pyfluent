@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.viscous_work, setup.models.turbulence.options.viscous_work
+
+.. _viscous_work_1:
+
+viscous_work
+============
+
+.. _viscous_work_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`viscous_work <viscous_work_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.viscous_work_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.viscous_work = True
+

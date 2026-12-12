@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.interface.<name>.phase.<name>, setup.boundary_conditions.interface.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.interface.<name>.phase.<name>.interface, setup.boundary_conditions.interface.<name>.phase.<name>.interface, solver_session.settings.setup.boundary_conditions.interface.<name>.phase.<name>.geometry, setup.boundary_conditions.interface.<name>.phase.<name>.geometry
+
+.. _phase_35_item:
+
+phase_item
+==========
+
+.. _phase_35_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interface <interface_2>`\ ``["name"]``.\ :ref:`phase <phase_35>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_35_item
+
+.. rubric:: Attributes
+
+==============================   =======================================================
+
+Attribute                                                                        Summary
+
+==============================   =======================================================
+:ref:`geometry <geometry_8>`      Allows to change geometry model variables or settings.
+
+:ref:`interface <interface_1>`   Allows to change interface model variables or settings.
+
+==============================   =======================================================
+

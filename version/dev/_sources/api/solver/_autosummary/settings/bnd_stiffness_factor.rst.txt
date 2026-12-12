@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.smoothing.spring_settings.bnd_stiffness_factor, setup.dynamic_mesh.methods.smoothing.spring_settings.bnd_stiffness_factor
+
+.. _bnd_stiffness_factor:
+
+bnd_stiffness_factor
+====================
+
+.. _bnd_stiffness_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`smoothing <smoothing_1>`.\ :ref:`spring_settings <spring_settings>`.\ :ref:`bnd_stiffness_factor <bnd_stiffness_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bnd_stiffness_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.spring_settings.bnd_stiffness_factor = 1.0
+

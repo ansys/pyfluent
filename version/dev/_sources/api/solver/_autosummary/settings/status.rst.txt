@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _status:
+
+status
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.status
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # status: one of: all, pending, running, evaluated, failed, aborted, prolog, timeout
+   solver_session.settings.solution.run_calculation.remote_compute.view_jobs(status="all")
+

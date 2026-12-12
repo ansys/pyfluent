@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.option, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.option, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.value, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.value
+
+.. _thermal_expansion_0:
+
+thermal_expansion_0
+===================
+
+.. _thermal_expansion_0_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_thermal_expansion <struct_thermal_expansion>`.\ :ref:`orthotropic_structure_te <orthotropic_structure_te>`.\ :ref:`thermal_expansion_0 <thermal_expansion_0>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_expansion_0
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_51>`            Orthotropic structure option.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.option = "name"
+   solver_session.settings.setup.materials.solid["name"].struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.value = 1.0
+

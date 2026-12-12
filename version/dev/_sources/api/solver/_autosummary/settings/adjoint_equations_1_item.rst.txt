@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations.<name>, design.sensitivity_analysis.monitors.adjoint_equations.<name>, solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations.<name>.check_convergence, design.sensitivity_analysis.monitors.adjoint_equations.<name>.check_convergence, solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations.<name>.absolute_criteria, design.sensitivity_analysis.monitors.adjoint_equations.<name>.absolute_criteria
+
+.. _adjoint_equations_1_item:
+
+adjoint_equations_item
+======================
+
+.. _adjoint_equations_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`.\ :ref:`adjoint_equations <adjoint_equations_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adjoint_equations_1_item
+
+.. rubric:: Attributes
+
+============================================   =============================================
+
+Attribute                                                                            Summary
+
+============================================   =============================================
+:ref:`absolute_criteria <absolute_criteria>`   Convergence criteria for residuals which are.
+
+:ref:`check_convergence <check_convergence>`            Which currently-monitored residuals.
+
+============================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations["name"].absolute_criteria = 1.0
+   solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations["name"].check_convergence = True
+

@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ntgk_model_settings.u_table.row_value, setup.models.battery.ntgk_model_settings.u_table.row_value, solver_session.settings.setup.models.battery.ntgk_model_settings.y_table.row_value, setup.models.battery.ntgk_model_settings.y_table.row_value, solver_session.settings.setup.models.battery.ntgk_model_settings.internal_resistance_table.<index>.row_value, setup.models.battery.ntgk_model_settings.internal_resistance_table.<index>.row_value, solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.<index>.row_value, setup.models.battery.ntgk_model_settings.limit_current_table.<index>.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_rs.row_value, setup.models.battery.ecm_model_settings.table_rs.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_r1.row_value, setup.models.battery.ecm_model_settings.table_r1.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_c1.row_value, setup.models.battery.ecm_model_settings.table_c1.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_r2.row_value, setup.models.battery.ecm_model_settings.table_r2.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_c2.row_value, setup.models.battery.ecm_model_settings.table_c2.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_r3.row_value, setup.models.battery.ecm_model_settings.table_r3.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_c3.row_value, setup.models.battery.ecm_model_settings.table_c3.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc.row_value, setup.models.battery.ecm_model_settings.table_voc.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_rs_c.row_value, setup.models.battery.ecm_model_settings.table_rs_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_r1_c.row_value, setup.models.battery.ecm_model_settings.table_r1_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_c1_c.row_value, setup.models.battery.ecm_model_settings.table_c1_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_r2_c.row_value, setup.models.battery.ecm_model_settings.table_r2_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_c2_c.row_value, setup.models.battery.ecm_model_settings.table_c2_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_r3_c.row_value, setup.models.battery.ecm_model_settings.table_r3_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_c3_c.row_value, setup.models.battery.ecm_model_settings.table_c3_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.row_value, setup.models.battery.ecm_model_settings.table_voc_c.row_value, solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.<index>.row_value, setup.models.battery.eload_condition.eload_settings.fast_charging_table.<index>.row_value, solver_session.settings.setup.models.battery.solution_option.option_settings.heat_correct_table.row_value, setup.models.battery.solution_option.option_settings.heat_correct_table.row_value, solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat.table_discharge.row_value, setup.models.battery.solution_option.option_settings.entropic_heat.table_discharge.row_value, solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat.table_charge.row_value, setup.models.battery.solution_option.option_settings.entropic_heat.table_charge.row_value, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_value, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_value, solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model.capacity_fade_table.row_value, setup.models.battery.advanced_models.capacity_fade_model.capacity_fade_table.row_value, solver_session.settings.setup.models.battery.advanced_models.life_model.cycle_life_table.row_value, setup.models.battery.advanced_models.life_model.cycle_life_table.row_value
+
+.. _row_value_1:
+
+row_value
+=========
+
+.. _row_value_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`u_table <u_table>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`y_table <y_table>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`internal_resistance_table <internal_resistance_table>`\ ``[0]``.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`limit_current_table <limit_current_table>`\ ``[0]``.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_rs <table_rs>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_r1 <table_r1>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_c1 <table_c1>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_r2 <table_r2>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_c2 <table_c2>`.\ :ref:`row_value <row_value_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_r3 <table_r3>`.\ :ref:`row_value <row_value_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.row_value_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <row_value_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.u_table.row_value = [1.0]
+

@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.material, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.material, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.participates_in_radiation, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.participates_in_radiation, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.glass, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.glass, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.laminar, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.laminar, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.vapor_phase_realgas, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.vapor_phase_realgas, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.contact_property, setup.cell_zone_conditions.fluid.<name>.phase.<name>.general.contact_property, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general, setup.cell_zone_conditions.fluid.<name>.general, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.material, setup.cell_zone_conditions.fluid.<name>.general.material, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.participates_in_radiation, setup.cell_zone_conditions.fluid.<name>.general.participates_in_radiation, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.glass, setup.cell_zone_conditions.fluid.<name>.general.glass, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.laminar, setup.cell_zone_conditions.fluid.<name>.general.laminar, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.vapor_phase_realgas, setup.cell_zone_conditions.fluid.<name>.general.vapor_phase_realgas, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.general.contact_property, setup.cell_zone_conditions.fluid.<name>.general.contact_property, solver_session.settings.setup.physics.volumes.fluid.<name>.general, setup.physics.volumes.fluid.<name>.general, solver_session.settings.setup.physics.volumes.fluid.<name>.general.material, setup.physics.volumes.fluid.<name>.general.material, solver_session.settings.setup.physics.volumes.fluid.<name>.general.participates_in_radiation, setup.physics.volumes.fluid.<name>.general.participates_in_radiation, solver_session.settings.setup.physics.volumes.fluid.<name>.general.glass, setup.physics.volumes.fluid.<name>.general.glass, solver_session.settings.setup.physics.volumes.fluid.<name>.general.laminar, setup.physics.volumes.fluid.<name>.general.laminar, solver_session.settings.setup.physics.volumes.fluid.<name>.general.vapor_phase_realgas, setup.physics.volumes.fluid.<name>.general.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.fluid.<name>.general.contact_property, setup.physics.volumes.fluid.<name>.general.contact_property, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general, setup.physics.volumes.fluid.<name>.phase.<name>.general, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.material, setup.physics.volumes.fluid.<name>.phase.<name>.general.material, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.participates_in_radiation, setup.physics.volumes.fluid.<name>.phase.<name>.general.participates_in_radiation, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.glass, setup.physics.volumes.fluid.<name>.phase.<name>.general.glass, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.laminar, setup.physics.volumes.fluid.<name>.phase.<name>.general.laminar, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.vapor_phase_realgas, setup.physics.volumes.fluid.<name>.phase.<name>.general.vapor_phase_realgas, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.general.contact_property, setup.physics.volumes.fluid.<name>.phase.<name>.general.contact_property
+
+.. _general_2:
+
+general
+=======
+
+.. _general_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`general <general_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`general <general_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`general <general_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`general <general_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.general_2
+
+.. rubric:: Attributes
+
+============================================================   ==========================
+
+Attribute                                                                         Summary
+
+============================================================   ==========================
+:ref:`contact_property <contact_property>`                      Contact Property Thread?.
+
+:ref:`glass <glass>`                                                         Glass zone?.
+
+:ref:`laminar <laminar>`                                                   Laminar zone?.
+
+:ref:`material <material_6>`                                               Material Name.
+
+:ref:`participates_in_radiation <participates_in_radiation>`   Participates in radiation.
+
+:ref:`vapor_phase_realgas <vapor_phase_realgas>`                    Zone real-gas state:.
+
+============================================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <general_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.contact_property = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.glass = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.laminar = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.material = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.participates_in_radiation = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].general.vapor_phase_realgas = "global-setting"  # one of: global-setting, liquid, vapor
+

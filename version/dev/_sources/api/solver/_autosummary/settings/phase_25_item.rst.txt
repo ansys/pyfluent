@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.phase.<name>, setup.physics.boundaries.rans_les_interface.<name>.phase.<name>, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.turbulence, setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.turbulence, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.geometry, setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.geometry
+
+.. _phase_25_item:
+
+phase_item
+==========
+
+.. _phase_25_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`rans_les_interface <rans_les_interface>`\ ``["name"]``.\ :ref:`phase <phase_25>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_25_item
+
+.. rubric:: Attributes
+
+================================   ========================================================
+
+Attribute                                                                           Summary
+
+================================   ========================================================
+:ref:`geometry <geometry_8>`         Allows to change geometry model variables or settings.
+
+:ref:`turbulence <turbulence_6>`   Allows to change turbulence model variables or settings.
+
+================================   ========================================================
+

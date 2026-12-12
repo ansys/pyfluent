@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.times, setup.models.discrete_phase.injections.<name>.initial_values.times, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.times.start_time, setup.models.discrete_phase.injections.<name>.initial_values.times.start_time, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.times.stop_time, setup.models.discrete_phase.injections.<name>.initial_values.times.stop_time
+
+.. _times:
+
+times
+=====
+
+.. _times_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`times <times>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.times
+
+.. rubric:: Attributes
+
+==============================   ===========
+
+Attribute                            Summary
+
+==============================   ===========
+:ref:`start_time <start_time>`   Start Time.
+
+:ref:`stop_time <stop_time>`      Stop Time.
+
+==============================   ===========
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.times.start_time = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.times.stop_time = 1.0
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.project.save_as, file.project.save_as
+
+.. _save_as_1:
+
+save_as
+=======
+
+.. _save_as_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`project <project>`.\ :ref:`save_as <save_as_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.save_as_1
+
+.. rubric:: Arguments
+
+==============================================   =================================
+
+Argument                                                                   Summary
+
+==============================================   =================================
+:ref:`project_file_name <project_file_name_5>`   The path of the new project file.
+
+==============================================   =================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.save_as(project_file_name="file-name")
+

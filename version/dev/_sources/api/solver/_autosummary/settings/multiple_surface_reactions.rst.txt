@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.multiple_surface_reactions, setup.materials.combusting_particle.<name>.combustion_model.multiple_surface_reactions, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.multiple_surface_reactions.composition_dependent_specific_heat, setup.materials.combusting_particle.<name>.combustion_model.multiple_surface_reactions.composition_dependent_specific_heat, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.multiple_surface_reactions.composition_dependent_density, setup.materials.combusting_particle.<name>.combustion_model.multiple_surface_reactions.composition_dependent_density
+
+.. _multiple_surface_reactions:
+
+multiple_surface_reactions
+==========================
+
+.. _multiple_surface_reactions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustion_model <combustion_model>`.\ :ref:`multiple_surface_reactions <multiple_surface_reactions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiple_surface_reactions
+
+.. rubric:: Attributes
+
+================================================================================   =============================================================
+
+Attribute                                                                                                                                Summary
+
+================================================================================   =============================================================
+:ref:`composition_dependent_density <composition_dependent_density>`                     Specifies whether to use composition dependent density.
+
+:ref:`composition_dependent_specific_heat <composition_dependent_specific_heat>`   Specifies whether to use composition dependent specific heat.
+
+================================================================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.multiple_surface_reactions.composition_dependent_density = True
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.multiple_surface_reactions.composition_dependent_specific_heat = True
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime, setup.models.turbulence.k_omega.coefficients.k_omega_regime, solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime.beta_i, setup.models.turbulence.k_omega.coefficients.k_omega_regime.beta_i, solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime.tke_prandtl_number, setup.models.turbulence.k_omega.coefficients.k_omega_regime.tke_prandtl_number, solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime.sdr_prandtl_number, setup.models.turbulence.k_omega.coefficients.k_omega_regime.sdr_prandtl_number
+
+.. _k_omega_regime:
+
+k_omega_regime
+==============
+
+.. _k_omega_regime_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`k_omega_regime <k_omega_regime>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.k_omega_regime
+
+.. rubric:: Attributes
+
+================================================   =============================
+
+Attribute                                                                Summary
+
+================================================   =============================
+:ref:`beta_i <beta_i>`                             The model coefficient Beta_i.
+
+:ref:`sdr_prandtl_number <sdr_prandtl_number_1>`         The SDR Prandtl number.
+
+:ref:`tke_prandtl_number <tke_prandtl_number_1>`         The TKE Prandtl number.
+
+================================================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime.beta_i = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime.sdr_prandtl_number = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime.tke_prandtl_number = 1.0
+

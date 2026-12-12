@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.apply_trained_model, design.optimizer.turbulence_model_design_tool.model.offline_training.apply_trained_model, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.apply_trained_model, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.apply_trained_model
+
+.. _apply_trained_model:
+
+apply_trained_model
+===================
+
+.. _apply_trained_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`.\ :ref:`apply_trained_model <apply_trained_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`.\ :ref:`apply_trained_model <apply_trained_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.apply_trained_model
+
+.. rubric:: Arguments
+
+========================================================   ========================================================================================
+
+Argument                                                                                                                                    Summary
+
+========================================================   ========================================================================================
+:ref:`update_design_variables <update_design_variables>`   Update design variables using the neural network model after applying the trained model.
+
+========================================================   ========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <apply_trained_model_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.apply_trained_model(update_design_variables=True)
+

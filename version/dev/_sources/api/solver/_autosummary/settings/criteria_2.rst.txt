@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _criteria_2:
+
+criteria
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.criteria_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # criteria: one of: MIN, MAX
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.criteria.add_objective(name="name", expression="name", criteria="MIN")
+

@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls, solution.controls.contact_solution_controls, solver_session.settings.solution.controls.contact_solution_controls.solution_stabilization, solution.controls.contact_solution_controls.solution_stabilization, solver_session.settings.solution.controls.contact_solution_controls.verbosity, solution.controls.contact_solution_controls.verbosity, solver_session.settings.solution.controls.contact_solution_controls.parameters, solution.controls.contact_solution_controls.parameters, solver_session.settings.solution.controls.contact_solution_controls.spatial, solution.controls.contact_solution_controls.spatial, solver_session.settings.solution.controls.contact_solution_controls.transient, solution.controls.contact_solution_controls.transient, solver_session.settings.solution.controls.contact_solution_controls.amg, solution.controls.contact_solution_controls.amg, solver_session.settings.solution.controls.contact_solution_controls.models, solution.controls.contact_solution_controls.models, solver_session.settings.solution.controls.contact_solution_controls.methods, solution.controls.contact_solution_controls.methods, solver_session.settings.solution.controls.contact_solution_controls.miscellaneous, solution.controls.contact_solution_controls.miscellaneous
+
+.. _contact_solution_controls:
+
+contact_solution_controls
+=========================
+
+.. _contact_solution_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.contact_solution_controls
+
+.. rubric:: Attributes
+
+========================================================   =======================================================================================
+
+Attribute                                                                                                                                  Summary
+
+========================================================   =======================================================================================
+:ref:`amg <amg>`                                                                                                         Flexible numerics object.
+
+:ref:`methods <methods_3>`                                                                                               Flexible numerics object.
+
+:ref:`miscellaneous <miscellaneous>`                                                                                      Flexible numeris object.
+
+:ref:`models <models_2>`                                                                                                 Flexible numerics object.
+
+:ref:`parameters <parameters_8>`                                                                     Flexible numerics controls parameters object.
+
+:ref:`solution_stabilization <solution_stabilization_3>`   Automatic solver settings adjustment for solution stabilization during contact process.
+
+:ref:`spatial <spatial>`                                                                                                 Flexible numerics object.
+
+:ref:`transient <transient>`                                                                                             Flexible numerics object.
+
+:ref:`verbosity <verbosity_19>`                                                                     Verbosity level for contact solution controls.
+
+========================================================   =======================================================================================
+
+.. rubric:: Methods
+
+========================================================   ==============================================
+
+Method                                                                                            Summary
+
+========================================================   ==============================================
+:ref:`set_settings_to_default <set_settings_to_default>`   Set contact solution stabilization to default.
+
+========================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.solution_stabilization = True
+   solver_session.settings.solution.controls.contact_solution_controls.verbosity = 1
+
+   solver_session.settings.solution.controls.contact_solution_controls.set_settings_to_default()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_quality, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_quality
+
+.. _inlet_quality:
+
+inlet_quality
+=============
+
+.. _inlet_quality_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`inlet_conditions <inlet_conditions>`.\ :ref:`inlet_quality <inlet_quality>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inlet_quality
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.inlet_conditions.inlet_quality = 1.0
+

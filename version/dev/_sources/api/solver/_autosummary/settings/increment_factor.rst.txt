@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.increment_factor, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.increment_factor
+
+.. _increment_factor:
+
+increment_factor
+================
+
+.. _increment_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`transient_setup <transient_setup>`.\ :ref:`increment_factor <increment_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.increment_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup.increment_factor = 1.0
+

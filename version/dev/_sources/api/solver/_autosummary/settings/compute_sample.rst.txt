@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.compute_sample, results.report.discrete_phase.histogram.compute_sample
+
+.. _compute_sample:
+
+compute_sample
+==============
+
+.. _compute_sample_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`compute_sample <compute_sample>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_sample
+
+.. rubric:: Arguments
+
+============================   ========================================================
+
+Argument                                                                        Summary
+
+============================   ========================================================
+:ref:`sample <sample_3>`              Pick a sample to calculate a variable range from.
+
+:ref:`variable <variable_2>`   From the sample, pick a variable to calculate its range.
+
+============================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.compute_sample(sample="name", variable="name")
+

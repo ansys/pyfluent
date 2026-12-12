@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.kinetics_diffusion_limited.activation_energy, setup.materials.combusting_particle.<name>.combustion_model.kinetics_diffusion_limited.activation_energy, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.intrinsic_model.activation_energy, setup.materials.combusting_particle.<name>.combustion_model.intrinsic_model.activation_energy
+
+.. _activation_energy_4:
+
+activation_energy
+=================
+
+.. _activation_energy_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustion_model <combustion_model>`.\ :ref:`kinetics_diffusion_limited <kinetics_diffusion_limited>`.\ :ref:`activation_energy <activation_energy_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustion_model <combustion_model>`.\ :ref:`intrinsic_model <intrinsic_model>`.\ :ref:`activation_energy <activation_energy_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.activation_energy_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <activation_energy_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.kinetics_diffusion_limited.activation_energy = 1.0
+

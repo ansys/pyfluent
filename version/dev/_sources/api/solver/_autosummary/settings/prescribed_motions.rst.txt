@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions, design.design_tool.morpher.numerics.polynomials.prescribed_motions, solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions.max_iterations, design.design_tool.morpher.numerics.polynomials.prescribed_motions.max_iterations, solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation, design.design_tool.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation, solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions.preconditioning, design.design_tool.morpher.numerics.polynomials.prescribed_motions.preconditioning, solver_session.settings.design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions, design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions, solver_session.settings.design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions.max_iterations, design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions.max_iterations, solver_session.settings.design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation, design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation, solver_session.settings.design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions.preconditioning, design.parameterize_and_explore.morpher.numerics.polynomials.prescribed_motions.preconditioning, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions, design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions.max_iterations, design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions.max_iterations, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation, design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions.preconditioning, design.gradient_based.design_tool.morpher.numerics.polynomials.prescribed_motions.preconditioning
+
+.. _prescribed_motions:
+
+prescribed_motions
+==================
+
+.. _prescribed_motions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`polynomials <polynomials>`.\ :ref:`prescribed_motions <prescribed_motions>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`polynomials <polynomials>`.\ :ref:`prescribed_motions <prescribed_motions>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`polynomials <polynomials>`.\ :ref:`prescribed_motions <prescribed_motions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.prescribed_motions
+
+.. rubric:: Attributes
+
+====================================================   ========================================
+
+Attribute                                                                               Summary
+
+====================================================   ========================================
+:ref:`constraint_relaxation <constraint_relaxation>`   Prescribed motion constraint relaxation.
+
+:ref:`max_iterations <max_iterations_1>`                  Prescribed motion maximum iterations.
+
+:ref:`preconditioning <preconditioning>`                     Prescribed motion preconditioning.
+
+====================================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <prescribed_motions_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions.constraint_relaxation = 1.0
+   solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions.max_iterations = 1
+   solver_session.settings.design.design_tool.morpher.numerics.polynomials.prescribed_motions.preconditioning = 1.0
+

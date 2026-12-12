@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.spatial, solution.controls.contact_solution_controls.spatial, solver_session.settings.solution.controls.contact_solution_controls.spatial.first_to_second_order_blending, solution.controls.contact_solution_controls.spatial.first_to_second_order_blending, solver_session.settings.solution.controls.contact_solution_controls.spatial.first_to_second_order_blending_list, solution.controls.contact_solution_controls.spatial.first_to_second_order_blending_list, solver_session.settings.solution.controls.contact_solution_controls.spatial.scheme, solution.controls.contact_solution_controls.spatial.scheme, solver_session.settings.solution.controls.contact_solution_controls.spatial.flow_skew_diffusion_exclude, solution.controls.contact_solution_controls.spatial.flow_skew_diffusion_exclude, solver_session.settings.solution.controls.contact_solution_controls.spatial.scalars_skew_diffusion_exclude, solution.controls.contact_solution_controls.spatial.scalars_skew_diffusion_exclude, solver_session.settings.solution.controls.contact_solution_controls.spatial.rhie_chow_flux_specify, solution.controls.contact_solution_controls.spatial.rhie_chow_flux_specify, solver_session.settings.solution.controls.contact_solution_controls.spatial.rhie_chow_method, solution.controls.contact_solution_controls.spatial.rhie_chow_method
+
+.. _spatial:
+
+spatial
+=======
+
+.. _spatial_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`spatial <spatial>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.spatial
+
+.. rubric:: Attributes
+
+================================================================================   ================================================================
+
+Attribute                                                                                                                                   Summary
+
+================================================================================   ================================================================
+:ref:`first_to_second_order_blending <first_to_second_order_blending_1>`                    Factor to control first order to second order blending.
+
+:ref:`first_to_second_order_blending_list <first_to_second_order_blending_list>`   List set factor to control first order to second order blending.
+
+:ref:`flow_skew_diffusion_exclude <flow_skew_diffusion_exclude>`                   Exclude skew diffusion discretization contribution for momentum.
+
+:ref:`rhie_chow_flux_specify <rhie_chow_flux_specify>`                                        Allow specification of the the rhie-chow flux method.
+
+:ref:`rhie_chow_method <rhie_chow_method>`                                                                               The rhie-chow flux method.
+
+:ref:`scalars_skew_diffusion_exclude <scalars_skew_diffusion_exclude>`              Exclude skew diffusion discretization contribution for scalars.
+
+:ref:`scheme <scheme>`                                                                                Advection scheme for contact event stability.
+
+================================================================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.first_to_second_order_blending = 1.0
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.first_to_second_order_blending_list = [1.0]
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.flow_skew_diffusion_exclude = True
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.rhie_chow_flux_specify = True
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.rhie_chow_method = 1
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.scalars_skew_diffusion_exclude = True
+   solver_session.settings.solution.controls.contact_solution_controls.spatial.scheme = 1
+

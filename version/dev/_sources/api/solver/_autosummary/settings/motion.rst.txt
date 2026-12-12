@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion, setup.dynamic_mesh.dynamic_zones.<name>.motion, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.motion_def, setup.dynamic_mesh.dynamic_zones.<name>.motion.motion_def, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof, setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.exclude_motion_bc, setup.dynamic_mesh.dynamic_zones.<name>.motion.exclude_motion_bc, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion, setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.rigid_body_properties, setup.dynamic_mesh.dynamic_zones.<name>.motion.rigid_body_properties, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props, setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props
+
+.. _motion:
+
+motion
+======
+
+.. _motion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.motion
+
+.. rubric:: Attributes
+
+====================================================   ===========================================
+
+Attribute                                                                                  Summary
+
+====================================================   ===========================================
+:ref:`exclude_motion_bc <exclude_motion_bc>`           Exclude mesh motion in boundary conditions.
+
+:ref:`in_cylinder_props <in_cylinder_props>`                            'in_cylinder_props' child.
+
+:ref:`motion_def <motion_def>`                                                 'motion_def' child.
+
+:ref:`relative_motion <relative_motion>`                                  'relative_motion' child.
+
+:ref:`rigid_body_properties <rigid_body_properties>`                'rigid_body_properties' child.
+
+:ref:`six_dof <six_dof_1>`                                                        'six_dof' child.
+
+====================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.exclude_motion_bc = True
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.motion_def = "name"
+

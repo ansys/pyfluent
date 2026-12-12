@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.des, setup.models.turbulence.des, solver_session.settings.setup.models.turbulence.des.all_len_modified, setup.models.turbulence.des.all_len_modified, solver_session.settings.setup.models.turbulence.des.des_limiter, setup.models.turbulence.des.des_limiter
+
+.. _des:
+
+des
+===
+
+.. _des_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`des <des>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.des
+
+.. rubric:: Attributes
+
+==========================================   =========================================================================
+
+Attribute                                                                                                      Summary
+
+==========================================   =========================================================================
+:ref:`all_len_modified <all_len_modified>`   Modify all length scales in nut equation? (if no, destruction term only).
+
+:ref:`des_limiter <des_limiter>`                                                                   DES limiter option.
+
+==========================================   =========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.des.all_len_modified = True
+   solver_session.settings.setup.models.turbulence.des.des_limiter = "f_sst=0"  # one of: f_sst=0, f_sa=1, f_sa=fd, f_ddes=1, f_ddes=fd, f_sst=f1, f_sst=f2, ddes, iddes
+

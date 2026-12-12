@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.expert.diagnosis.residual_minimization_memory_suggestions, design.utilities.expert.diagnosis.residual_minimization_memory_suggestions, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.residual_minimization_memory_suggestions, design.gradient_based.utilities.expert.diagnosis.residual_minimization_memory_suggestions
+
+.. _residual_minimization_memory_suggestions:
+
+residual_minimization_memory_suggestions
+========================================
+
+.. _residual_minimization_memory_suggestions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`residual_minimization_memory_suggestions <residual_minimization_memory_suggestions>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`residual_minimization_memory_suggestions <residual_minimization_memory_suggestions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.residual_minimization_memory_suggestions
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <residual_minimization_memory_suggestions_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.expert.diagnosis.residual_minimization_memory_suggestions = True
+

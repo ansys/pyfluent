@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.plane_surface.<name>.p2, results.surfaces.plane_surface.<name>.p2
+
+.. _p2:
+
+p2
+==
+
+.. _p2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`plane_surface <plane_surface>`\ ``["name"]``.\ :ref:`p2 <p2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.p2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.plane_surface["name"].p2 = [1.0]
+

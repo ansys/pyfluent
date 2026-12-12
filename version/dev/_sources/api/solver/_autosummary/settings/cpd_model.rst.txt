@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.initial_fraction_of_bridges_in_coal_lattice, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.initial_fraction_of_bridges_in_coal_lattice, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.initial_fraction_of_char_bridges, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.initial_fraction_of_char_bridges, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.lattice_coordination_number, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.lattice_coordination_number, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.cluster_molecular_weight, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.cluster_molecular_weight, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.side_chain_molecular_weight, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.side_chain_molecular_weight
+
+.. _cpd_model:
+
+cpd_model
+=========
+
+.. _cpd_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`devolatilization_model <devolatilization_model>`.\ :ref:`cpd_model <cpd_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cpd_model
+
+.. rubric:: Attributes
+
+================================================================================================   ============================================
+
+Attribute                                                                                                                               Summary
+
+================================================================================================   ============================================
+:ref:`cluster_molecular_weight <cluster_molecular_weight>`                                                            Cluster molecular weight.
+
+:ref:`initial_fraction_of_bridges_in_coal_lattice <initial_fraction_of_bridges_in_coal_lattice>`   Initial fraction of bridges in coal lattice.
+
+:ref:`initial_fraction_of_char_bridges <initial_fraction_of_char_bridges>`                                    Initial fraction of char bridges.
+
+:ref:`lattice_coordination_number <lattice_coordination_number>`                                         Lattice coordination number (sigma+1).
+
+:ref:`side_chain_molecular_weight <side_chain_molecular_weight>`                                                   Side chain molecular weight.
+
+================================================================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.cpd_model.cluster_molecular_weight = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.cpd_model.initial_fraction_of_bridges_in_coal_lattice = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.cpd_model.initial_fraction_of_char_bridges = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.cpd_model.lattice_coordination_number = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.cpd_model.side_chain_molecular_weight = 1.0
+

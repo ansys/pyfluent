@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _base_mat_name:
+
+base_mat_name
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.base_mat_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material.new(name="name", base_mat_name="name")
+

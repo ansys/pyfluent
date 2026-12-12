@@ -1,0 +1,74 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions, setup.general.operating_conditions, solver_session.settings.setup.general.operating_conditions.gravity, setup.general.operating_conditions.gravity, solver_session.settings.setup.general.operating_conditions.real_gas_state, setup.general.operating_conditions.real_gas_state, solver_session.settings.setup.general.operating_conditions.floating_operating_pressure, setup.general.operating_conditions.floating_operating_pressure, solver_session.settings.setup.general.operating_conditions.operating_pressure, setup.general.operating_conditions.operating_pressure, solver_session.settings.setup.general.operating_conditions.reference_pressure_location, setup.general.operating_conditions.reference_pressure_location, solver_session.settings.setup.general.operating_conditions.reference_pressure_method, setup.general.operating_conditions.reference_pressure_method, solver_session.settings.setup.general.operating_conditions.operating_density, setup.general.operating_conditions.operating_density, solver_session.settings.setup.general.operating_conditions.operating_temperature, setup.general.operating_conditions.operating_temperature, solver_session.settings.setup.general.operating_conditions.inlet_temperature_for_operating_density, setup.general.operating_conditions.inlet_temperature_for_operating_density
+
+.. _operating_conditions:
+
+operating_conditions
+====================
+
+.. _operating_conditions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.operating_conditions
+
+.. rubric:: Attributes
+
+========================================================================================   ==========================================================================
+
+Attribute                                                                                                                                                     Summary
+
+========================================================================================   ==========================================================================
+:ref:`floating_operating_pressure <floating_operating_pressure>`                                Enable/disable floating operating pressure for transient simulations.
+
+:ref:`gravity <gravity>`                                                                                                       The gravitational acceleration vector.
+
+:ref:`inlet_temperature_for_operating_density <inlet_temperature_for_operating_density>`   Enable/disable non-zero operating density computed from inlet temperature.
+
+:ref:`operating_density <operating_density>`                                                                     Enable/disable use of a specified operating density.
+
+:ref:`operating_pressure <operating_pressure>`                                                                                                The operating pressure.
+
+:ref:`operating_temperature <operating_temperature>`                                                                        The operating temperature for Boussinesq.
+
+:ref:`real_gas_state <real_gas_state>`                                                                                  State for real gas EOS subcritical condition.
+
+:ref:`reference_pressure_location <reference_pressure_location>`                                                                   Coordinates of reference pressure.
+
+:ref:`reference_pressure_method <reference_pressure_method>`                                                                        Choosing reference pressure type.
+
+========================================================================================   ==========================================================================
+
+.. rubric:: Methods
+
+==============================================================   ======================================================
+
+Method                                                                                                          Summary
+
+==============================================================   ======================================================
+:ref:`used_ref_pressure_location <used_ref_pressure_location>`   See the actual coordinates of reference pressure used.
+
+==============================================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.floating_operating_pressure = True
+   solver_session.settings.setup.general.operating_conditions.operating_pressure = 1.0
+   solver_session.settings.setup.general.operating_conditions.operating_temperature = 1.0
+   solver_session.settings.setup.general.operating_conditions.real_gas_state = "vapor"  # one of: vapor, liquid
+   solver_session.settings.setup.general.operating_conditions.reference_pressure_location = [1.0]
+   solver_session.settings.setup.general.operating_conditions.reference_pressure_method = "Connected fluid zones only"  # one of: Connected fluid zones only, Connected and disconnected fluid zones
+
+   solver_session.settings.setup.general.operating_conditions.used_ref_pressure_location()
+

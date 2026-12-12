@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.mapped_interface_options.solution_controls, setup.mesh_interfaces.mapped_interface_options.solution_controls
+
+.. _solution_controls:
+
+solution_controls
+=================
+
+.. _solution_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`mapped_interface_options <mapped_interface_options>`.\ :ref:`solution_controls <solution_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_controls
+
+.. rubric:: Arguments
+
+==========================================================   ========================
+
+Argument                                                                      Summary
+
+==========================================================   ========================
+:ref:`mapping_frequency <mapping_frequency>`                       Mapping Frequency.
+
+:ref:`under_relaxation_factor <under_relaxation_factor_1>`   Under-Relaxation Factor.
+
+==========================================================   ========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.mapped_interface_options.solution_controls(mapping_frequency=1, under_relaxation_factor=1.0)
+

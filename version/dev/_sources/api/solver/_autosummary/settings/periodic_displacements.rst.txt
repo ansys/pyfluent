@@ -1,0 +1,124 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements, setup.dynamic_mesh.options.periodic_displacements, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.enabled, setup.dynamic_mesh.options.periodic_displacements.enabled, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.fast_mesh_smoothing, setup.dynamic_mesh.options.periodic_displacements.fast_mesh_smoothing, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties
+
+.. _periodic_displacements:
+
+periodic_displacements
+======================
+
+.. _periodic_displacements_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.periodic_displacements
+
+.. rubric:: Attributes
+
+==========================================================   ==============================================================
+
+Attribute                                                                                                           Summary
+
+==========================================================   ==============================================================
+:ref:`enabled <enabled_64>`                                                                                'enabled' child.
+
+:ref:`fast_mesh_smoothing <fast_mesh_smoothing>`             Enable/disable Fast Mesh Smoothing for periodic displacements.
+
+:ref:`perdisp_group_properties <perdisp_group_properties>`                                'perdisp_group_properties' child.
+
+:ref:`perdisp_properties <perdisp_properties>`                                                  'perdisp_properties' child.
+
+==========================================================   ==============================================================
+
+.. rubric:: Methods
+
+======================================================================   ==================================================================================================
+
+Method                                                                                                                                                              Summary
+
+======================================================================   ==================================================================================================
+:ref:`copy_displacement <copy_displacement>`                                                                                 Copy an existing periodic displacement object.
+
+:ref:`create_displacement <create_displacement>`                                                                                 Create a new periodic displacement object.
+
+:ref:`create_group <create_group>`                                                                                                Create a new periodic displacement group.
+
+:ref:`delete_all_displacements <delete_all_displacements>`                                                                        Delete all periodic displacement objects.
+
+:ref:`delete_all_groups <delete_all_groups>`                                                                                       Delete all periodic displacement groups.
+
+:ref:`delete_displacement <delete_displacement>`                                                                                     Delete a periodic displacement object.
+
+:ref:`delete_group <delete_group>`                                                                                                    Delete a periodic displacement group.
+
+:ref:`edit_displacement <edit_displacement>`                                                                                 Edit an existing periodic displacement object.
+
+:ref:`edit_group <edit_group>`                                                                                                          Edit a periodic displacement group.
+
+:ref:`list_displacements <list_displacements>`                                                                                      List all periodic displacement objects.
+
+:ref:`list_groups <list_groups>`                                                                                                     List all periodic displacement groups.
+
+:ref:`newmark_integration_parameters <newmark_integration_parameters>`                                                                  Set Newmark Integration Parameters.
+
+:ref:`set_active_displacement <set_active_displacement>`                                                                   Set the active periodic displacement in a group.
+
+:ref:`set_fast_mesh_smoothing <set_fast_mesh_smoothing>`                 Enable/disable fast mesh smoothing for periodic displacements (only available in Prescribed mode).
+
+:ref:`set_forced_motion <set_forced_motion>`                                             Include forcing in EOM for periodic displacements (only available in Solved mode).
+
+:ref:`set_motion_type <set_motion_type>`                                                                                            Set motion type (Prescribed or Solved).
+
+:ref:`set_pluck_test <set_pluck_test>`                                                  EOM set as a pluck-test for periodic displacements (only available in Solved mode).
+
+======================================================================   ==================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.enabled = True
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.fast_mesh_smoothing = True
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.copy_displacement(source_displacement="name", new_name="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.create_displacement(displacement_name="name", autofill=True, mode_shape_profile="name", real=True, mode_shape_profile_cmplx="name", x_displacement_use_profile=True, x_displacement_use_udf=True, x_displacement_type="name", x_displacement_profile="name", x_displacement_field="name", x_displacement=1.0, y_displacement_use_profile=True, y_displacement_use_udf=True, y_displacement_type="name", y_displacement_profile="name", y_displacement_field="name", y_displacement=1.0, z_displacement_use_profile=True, z_displacement_use_udf=True, z_displacement_type="name", z_displacement_profile="name", z_displacement_field="name", z_displacement=1.0, x_imaginary_displacement_use_profile=True, x_imaginary_displacement_use_udf=True, x_imaginary_displacement_type="name", x_imaginary_displacement_profile="name", x_imaginary_displacement_field="name", x_imaginary_displacement=1.0, y_imaginary_displacement_use_profile=True, y_imaginary_displacement_use_udf=True, y_imaginary_displacement_type="name", y_imaginary_displacement_profile="name", y_imaginary_displacement_field="name", y_imaginary_displacement=1.0, z_imaginary_displacement_use_profile=True, z_imaginary_displacement_use_udf=True, z_imaginary_displacement_type="name", z_imaginary_displacement_profile="name", z_imaginary_displacement_field="name", z_imaginary_displacement=1.0, frequency_use_profile=True, frequency_use_udf=True, frequency_type="name", frequency_profile="name", frequency_field="name", frequency=1.0, normalized=True, amplitude_use_profile=True, amplitude_use_udf=True, amplitude_type="name", amplitude_profile="name", amplitude_field="name", amplitude=1.0, method=1, nodal_diameter=1, forward=True, passage_number_use_profile=True, passage_number_use_udf=True, passage_number_type="name", passage_number_profile="name", passage_number_field="name", passage_number=1.0, aerodamping=True, structural_damping_ratio=1.0)
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.create_group(group_name="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.delete_all_displacements()
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.delete_all_groups()
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.delete_displacement(displacement_name="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.delete_group(group_name="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.edit_displacement(displacement_name="name", autofill=True, mode_shape_profile="name", real=True, mode_shape_profile_cmplx="name", x_displacement_use_profile=True, x_displacement_use_udf=True, x_displacement_type="name", x_displacement_profile="name", x_displacement_field="name", x_displacement=1.0, y_displacement_use_profile=True, y_displacement_use_udf=True, y_displacement_type="name", y_displacement_profile="name", y_displacement_field="name", y_displacement=1.0, z_displacement_use_profile=True, z_displacement_use_udf=True, z_displacement_type="name", z_displacement_profile="name", z_displacement_field="name", z_displacement=1.0, x_imaginary_displacement_use_profile=True, x_imaginary_displacement_use_udf=True, x_imaginary_displacement_type="name", x_imaginary_displacement_profile="name", x_imaginary_displacement_field="name", x_imaginary_displacement=1.0, y_imaginary_displacement_use_profile=True, y_imaginary_displacement_use_udf=True, y_imaginary_displacement_type="name", y_imaginary_displacement_profile="name", y_imaginary_displacement_field="name", y_imaginary_displacement=1.0, z_imaginary_displacement_use_profile=True, z_imaginary_displacement_use_udf=True, z_imaginary_displacement_type="name", z_imaginary_displacement_profile="name", z_imaginary_displacement_field="name", z_imaginary_displacement=1.0, frequency_use_profile=True, frequency_use_udf=True, frequency_type="name", frequency_profile="name", frequency_field="name", frequency=1.0, normalized=True, amplitude_use_profile=True, amplitude_use_udf=True, amplitude_type="name", amplitude_profile="name", amplitude_field="name", amplitude=1.0, method=1, nodal_diameter=1, forward=True, passage_number_use_profile=True, passage_number_use_udf=True, passage_number_type="name", passage_number_profile="name", passage_number_field="name", passage_number=1.0, aerodamping=True, structural_damping_ratio=1.0)
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.edit_group(group_name="name", new_name="name", active_displacement="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.list_displacements()
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.list_groups()
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.newmark_integration_parameters(gamma=1.0, beta=1.0)
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_active_displacement(group_name="name", displacement_name="name")
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_fast_mesh_smoothing(enable=True)
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_forced_motion(enable=True)
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_motion_type(motion_type=1)
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_pluck_test(enable=True)
+

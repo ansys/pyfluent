@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_zone, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_zone, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_spec, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_spec, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_mom_scheme, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_mom_scheme, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_wale, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_wale, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_smag, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_smag, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les, setup.cell_zone_conditions.fluid.<name>.embedded_les, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.les_zone, setup.cell_zone_conditions.fluid.<name>.embedded_les.les_zone, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.laminar_mut_zero, setup.cell_zone_conditions.fluid.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_spec, setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_spec, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_mom_scheme, setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_mom_scheme, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_c_wale, setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_c_wale, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_c_smag, setup.cell_zone_conditions.fluid.<name>.embedded_les.les_embedded_c_smag, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les, setup.physics.volumes.fluid.<name>.embedded_les, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.les_zone, setup.physics.volumes.fluid.<name>.embedded_les.les_zone, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.laminar_mut_zero, setup.physics.volumes.fluid.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_spec, setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_spec, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_mom_scheme, setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_mom_scheme, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_c_wale, setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_c_wale, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_c_smag, setup.physics.volumes.fluid.<name>.embedded_les.les_embedded_c_smag, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_zone, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_zone, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_spec, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_spec, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_mom_scheme, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_mom_scheme, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_wale, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_wale, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_smag, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.les_embedded_c_smag
+
+.. _embedded_les:
+
+embedded_les
+============
+
+.. _embedded_les_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.embedded_les
+
+.. rubric:: Attributes
+
+========================================================   =================================================
+
+Attribute                                                                                            Summary
+
+========================================================   =================================================
+:ref:`laminar_mut_zero <laminar_mut_zero>`                 Turbulent Viscosity to zero within laminar zone?.
+
+:ref:`les_embedded_c_smag <les_embedded_c_smag>`                                                         Cs.
+
+:ref:`les_embedded_c_wale <les_embedded_c_wale>`                                                      Cwale.
+
+:ref:`les_embedded_mom_scheme <les_embedded_mom_scheme>`                    Momentum Spatial Discretization.
+
+:ref:`les_embedded_spec <les_embedded_spec>`                                   Embedded Subgrid-Scale Model.
+
+:ref:`les_zone <les_zone>`                                                                        LES zone?.
+
+========================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <embedded_les_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.laminar_mut_zero = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.les_embedded_c_smag = 1.0
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.les_embedded_c_wale = 1.0
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.les_embedded_mom_scheme = "Bounded Central Differencing"  # one of: Bounded Central Differencing, Central Differencing
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.les_embedded_spec = "Smagorinsky-Lilly"  # one of: Smagorinsky-Lilly, WALE, Dynamic Smagorinsky, WMLES, WMLES S-Omega
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.les_zone = True
+

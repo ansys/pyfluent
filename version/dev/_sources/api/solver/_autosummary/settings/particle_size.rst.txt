@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size, setup.models.discrete_phase.injections.<name>.initial_values.particle_size, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.option, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.option, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.diameter, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.diameter, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.diameter_2, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.diameter_2, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size
+
+.. _particle_size:
+
+particle_size
+=============
+
+.. _particle_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`particle_size <particle_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_size
+
+.. rubric:: Attributes
+
+======================================   ==================================================
+
+Attribute                                                                           Summary
+
+======================================   ==================================================
+:ref:`diameter <diameter_1>`                                                      Diameter.
+
+:ref:`diameter_2 <diameter_2>`                                               Last Diameter.
+
+:ref:`option <option_35>`                                The diameter distribution option:.
+
+:ref:`rosin_rammler <rosin_rammler>`     Rosin-Rammler particle size distribution settings.
+
+:ref:`tabulated_size <tabulated_size>`       Tabulated particle size distribution settings.
+
+======================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.diameter = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.diameter_2 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.option = "name"
+

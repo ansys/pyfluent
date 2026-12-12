@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.binary_diffusivity.film_averaged, setup.materials.droplet_particle.<name>.binary_diffusivity.film_averaged, solver_session.settings.setup.materials.droplet_particle.<name>.binary_diffusivity.film_averaged.averaging_coefficient, setup.materials.droplet_particle.<name>.binary_diffusivity.film_averaged.averaging_coefficient, solver_session.settings.setup.materials.droplet_particle.<name>.binary_diffusivity.film_averaged.binary_diffusivity, setup.materials.droplet_particle.<name>.binary_diffusivity.film_averaged.binary_diffusivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity.film_averaged, setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity.film_averaged, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity.film_averaged.averaging_coefficient, setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity.film_averaged.averaging_coefficient, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity.film_averaged.binary_diffusivity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity.film_averaged.binary_diffusivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.binary_diffusivity.film_averaged, setup.materials.particle_mixture.<name>.species.material.<name>.binary_diffusivity.film_averaged, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.binary_diffusivity.film_averaged.averaging_coefficient, setup.materials.particle_mixture.<name>.species.material.<name>.binary_diffusivity.film_averaged.averaging_coefficient, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.binary_diffusivity.film_averaged.binary_diffusivity, setup.materials.particle_mixture.<name>.species.material.<name>.binary_diffusivity.film_averaged.binary_diffusivity
+
+.. _film_averaged:
+
+film_averaged
+=============
+
+.. _film_averaged_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`binary_diffusivity <binary_diffusivity>`.\ :ref:`film_averaged <film_averaged>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`binary_diffusivity <binary_diffusivity>`.\ :ref:`film_averaged <film_averaged>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`binary_diffusivity <binary_diffusivity>`.\ :ref:`film_averaged <film_averaged>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.film_averaged
+
+.. rubric:: Attributes
+
+====================================================   ==========================
+
+Attribute                                                                 Summary
+
+====================================================   ==========================
+:ref:`averaging_coefficient <averaging_coefficient>`       Averaging coefficient.
+
+:ref:`binary_diffusivity <binary_diffusivity_1>`       Binary diffusivity method.
+
+====================================================   ==========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <film_averaged_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].binary_diffusivity.film_averaged.averaging_coefficient = 1.0
+

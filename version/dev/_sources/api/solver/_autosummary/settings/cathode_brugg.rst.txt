@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.p2d_model_settings.cathode_brugg, setup.models.battery.p2d_model_settings.cathode_brugg
+
+.. _cathode_brugg:
+
+cathode_brugg
+=============
+
+.. _cathode_brugg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_brugg <cathode_brugg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_brugg
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.p2d_model_settings.cathode_brugg = 1.0
+

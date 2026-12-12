@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _profile_points:
+
+profile_points
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profile_points
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.fan_model(fan_zone_id=["name"], update_interval=1, profile_points=1, program_name="name")
+

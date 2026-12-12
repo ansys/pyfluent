@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central.shield_bl_distance, solution.methods.spatial_discretization_parameters.low_diffusion_central.shield_bl_distance
+
+.. _shield_bl_distance:
+
+shield_bl_distance
+==================
+
+.. _shield_bl_distance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`spatial_discretization_parameters <spatial_discretization_parameters>`.\ :ref:`low_diffusion_central <low_diffusion_central>`.\ :ref:`shield_bl_distance <shield_bl_distance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.shield_bl_distance
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central.shield_bl_distance = 1.0
+

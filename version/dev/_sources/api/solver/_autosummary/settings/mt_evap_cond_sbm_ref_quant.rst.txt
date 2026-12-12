@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_temp, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_temp, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_temp_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_temp_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ystar_far, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ystar_far
+
+.. _mt_evap_cond_sbm_ref_quant:
+
+mt_evap_cond_sbm_ref_quant
+==========================
+
+.. _mt_evap_cond_sbm_ref_quant_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`.\ :ref:`boil_adv_settings <boil_adv_settings>`.\ :ref:`mt_evap_cond_sbm_ref_quant <mt_evap_cond_sbm_ref_quant>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_evap_cond_sbm_ref_quant
+
+.. rubric:: Attributes
+
+==========================================   ======================================================
+
+Attribute                                                                                   Summary
+
+==========================================   ======================================================
+:ref:`ref_temp <ref_temp>`                             Reference temperature away from heated wall.
+
+:ref:`ref_temp_udf <ref_temp_udf>`                                       Reference temperature udf.
+
+:ref:`ref_vel <ref_vel>`                                  Reference velocity away from heated wall.
+
+:ref:`ref_vel_constant <ref_vel_constant>`                             Reference velocity constant.
+
+:ref:`ref_vel_udf <ref_vel_udf>`                                            Reference velocity UDF.
+
+:ref:`ystar_far <ystar_far>`                 Ystar used for reference temperature ystar dependence.
+
+==========================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_temp = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_temp_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ref_vel_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant.ystar_far = 1.0
+

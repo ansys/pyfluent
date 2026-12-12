@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.soot_process_parameters, setup.models.species.soot.soot_process_parameters, solver_session.settings.setup.models.species.soot.soot_process_parameters.soot_mean_dens, setup.models.species.soot.soot_process_parameters.soot_mean_dens, solver_session.settings.setup.models.species.soot.soot_process_parameters.soot_incp_mass, setup.models.species.soot.soot_process_parameters.soot_incp_mass, solver_session.settings.setup.models.species.soot.soot_process_parameters.prec_from, setup.models.species.soot.soot_process_parameters.prec_from
+
+.. _soot_process_parameters:
+
+soot_process_parameters
+=======================
+
+.. _soot_process_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`soot_process_parameters <soot_process_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.soot_process_parameters
+
+.. rubric:: Attributes
+
+======================================   ===============================================================================
+
+Attribute                                                                                                        Summary
+
+======================================   ===============================================================================
+:ref:`prec_from <prec_from>`             Source for precursor: user correlation, species list, or user-defined function.
+
+:ref:`soot_incp_mass <soot_incp_mass>`                           Mass of incipient soot particle for Moss-Brookes model.
+
+:ref:`soot_mean_dens <soot_mean_dens>`                                 Mean density of soot particle for two-step model.
+
+======================================   ===============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.soot_process_parameters.prec_from = "name"
+   solver_session.settings.setup.models.species.soot.soot_process_parameters.soot_incp_mass = 1.0
+   solver_session.settings.setup.models.species.soot.soot_process_parameters.soot_mean_dens = 1.0
+

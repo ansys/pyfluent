@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling_options.add_datasets, solution.run_calculation.data_sampling_options.add_datasets
+
+.. _add_datasets:
+
+add_datasets
+============
+
+.. _add_datasets_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling_options <data_sampling_options>`.\ :ref:`add_datasets <add_datasets>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_datasets
+
+.. rubric:: Arguments
+
+========================================   =======================================================================================================================================
+
+Argument                                                                                                                                                                   Summary
+
+========================================   =======================================================================================================================================
+:ref:`average_over <average_over_2>`       The number of iterations (steady simulations) or time steps (transient simulations) that will be used for computing the moving average.
+
+:ref:`domain <domain_2>`                                                                                                                                               The domain.
+
+:ref:`location <location_4>`                                                                                                                                           The object.
+
+:ref:`max <max_3>`                                                                   Specifies whether to specify the maximum value of the selected quantity(s) will be collected.
+
+:ref:`mean <mean_1>`                                                    Specifies whether to specify the average value of the selected quantity(s) will be computed and collected.
+
+:ref:`min <min_3>`                                                                   Specifies whether to specify the minimum value of the selected quantity(s) will be collected.
+
+:ref:`moving_average <moving_average_1>`                                                        Specifies whether to specify an interval for averaging of the computed statistics.
+
+:ref:`quantities <quantities_2>`                                                                                                                           One or more quantities.
+
+:ref:`rmse <rmse_1>`                                      Specifies whether to specify that the root mean square error of the selected quantity(s) will be computed and collected.
+
+:ref:`zone_names <zone_names_6>`                                                                                                                           One or more zone names.
+
+========================================   =======================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling_options.add_datasets(zone_names=["name"], location="name", domain="name", quantities=["name"], min=True, max=True, mean=True, rmse=True, moving_average=True, average_over=1)
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_options, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_options, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt
+
+.. _mt_species_group:
+
+mt_species_group
+================
+
+.. _mt_species_group_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_species_group <mt_species_group>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_species_group
+
+.. rubric:: Attributes
+
+================================================================   =============================================
+
+Attribute                                                                                                Summary
+
+================================================================   =============================================
+:ref:`mt_species_int_phase_mt <mt_species_int_phase_mt>`                         Interphase mass transfer class.
+
+:ref:`mt_species_model_options <mt_species_model_options>`                  Species mass transfer model options.
+
+:ref:`mt_species_model_parameters <mt_species_model_parameters>`   Species mass transfer model parameters group.
+
+================================================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_options = "Raoult's Law"  # one of: Raoult's Law, Henry's Law, Equilibrium Ratio
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.options.residual_values, solution.monitor.residual.options.residual_values, solver_session.settings.solution.monitor.residual.options.residual_values.scale_residuals, solution.monitor.residual.options.residual_values.scale_residuals, solver_session.settings.solution.monitor.residual.options.residual_values.compute_local_scale, solution.monitor.residual.options.residual_values.compute_local_scale, solver_session.settings.solution.monitor.residual.options.residual_values.reporting_option, solution.monitor.residual.options.residual_values.reporting_option
+
+.. _residual_values:
+
+residual_values
+===============
+
+.. _residual_values_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`options <options_13>`.\ :ref:`residual_values <residual_values>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.residual_values
+
+.. rubric:: Attributes
+
+================================================   ============================================================================================================
+
+Attribute                                                                                                                                               Summary
+
+================================================   ============================================================================================================
+:ref:`compute_local_scale <compute_local_scale>`   Specifies whether to compute and store both the residuals locally and globally scaled subsequent iterations.
+
+:ref:`reporting_option <reporting_option>`                                                                                 Reporting option as local or global.
+
+:ref:`scale_residuals <scale_residuals>`                                                                              Specifies whether to scale the residuals.
+
+================================================   ============================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.options.residual_values.compute_local_scale = True
+   solver_session.settings.solution.monitor.residual.options.residual_values.reporting_option = "local"  # one of: local, global
+   solver_session.settings.solution.monitor.residual.options.residual_values.scale_residuals = True
+

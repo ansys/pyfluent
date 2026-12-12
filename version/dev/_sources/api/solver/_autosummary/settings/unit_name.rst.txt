@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.units_settings.units.<name>.unit_name, setup.general.units_settings.units.<name>.unit_name
+
+.. _unit_name:
+
+unit_name
+=========
+
+.. _unit_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`units_settings <units_settings>`.\ :ref:`units <units>`\ ``["name"]``.\ :ref:`unit_name <unit_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unit_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.units_settings.units["name"].unit_name = "name"
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.hybrid_models.coupled_level_set, setup.models.multiphase.hybrid_models.coupled_level_set, solver_session.settings.setup.models.multiphase.hybrid_models.coupled_level_set.level_set, setup.models.multiphase.hybrid_models.coupled_level_set.level_set, solver_session.settings.setup.models.multiphase.hybrid_models.coupled_level_set.weighting, setup.models.multiphase.hybrid_models.coupled_level_set.weighting
+
+.. _coupled_level_set:
+
+coupled_level_set
+=================
+
+.. _coupled_level_set_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`hybrid_models <hybrid_models>`.\ :ref:`coupled_level_set <coupled_level_set>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coupled_level_set
+
+.. rubric:: Attributes
+
+============================   =================
+
+Attribute                                Summary
+
+============================   =================
+:ref:`level_set <level_set>`   Level set method.
+
+:ref:`weighting <weighting>`          Weighting.
+
+============================   =================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.hybrid_models.coupled_level_set.level_set = True
+   solver_session.settings.setup.models.multiphase.hybrid_models.coupled_level_set.weighting = "none"  # one of: none, density-correction, heaviside-correction
+

@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot, results.plot.xy_plot
+
+.. _xy_plot:
+
+xy_plot
+=======
+
+.. _xy_plot_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.xy_plot
+   :show-inheritance:
+
+.. rubric:: Methods
+
+========================================   =========================================
+
+Method                                                                       Summary
+
+========================================   =========================================
+:ref:`add_to_graphics <add_to_graphics>`   Add graphics object to existing graphics.
+
+:ref:`clear_history <clear_history>`                           Clear object history.
+
+:ref:`display <display_15>`                                 Display graphics object.
+
+========================================   =========================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot.add_to_graphics(object_name="name")
+
+   solver_session.settings.results.plot.xy_plot.clear_history(object_name="name")
+
+   solver_session.settings.results.plot.xy_plot.display(object_name="name")
+
+   names = solver_session.settings.results.plot.xy_plot.get_object_names()
+   solver_session.settings.results.plot.xy_plot["name"]
+

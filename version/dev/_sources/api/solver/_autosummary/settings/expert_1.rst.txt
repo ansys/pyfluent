@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters.dynamic_mechanism_reduction_options.expert, setup.models.species.integration_parameters.dynamic_mechanism_reduction_options.expert
+
+.. _expert_1:
+
+expert
+======
+
+.. _expert_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`.\ :ref:`dynamic_mechanism_reduction_options <dynamic_mechanism_reduction_options>`.\ :ref:`expert <expert_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.dynamic_mechanism_reduction_options.expert = True
+

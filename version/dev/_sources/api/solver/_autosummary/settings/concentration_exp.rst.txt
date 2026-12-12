@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp, setup.models.sofc.electrochemistry.concentration_exp, solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp.exponent_h2, setup.models.sofc.electrochemistry.concentration_exp.exponent_h2, solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp.exponent_o2, setup.models.sofc.electrochemistry.concentration_exp.exponent_o2, solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp.exponent_h2o, setup.models.sofc.electrochemistry.concentration_exp.exponent_h2o
+
+.. _concentration_exp:
+
+concentration_exp
+=================
+
+.. _concentration_exp_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`.\ :ref:`concentration_exp <concentration_exp>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.concentration_exp
+
+.. rubric:: Attributes
+
+==================================   ===========================
+
+Attribute                                                Summary
+
+==================================   ===========================
+:ref:`exponent_h2 <exponent_h2>`      H2 concentration exponent.
+
+:ref:`exponent_h2o <exponent_h2o>`   H2O concentration exponent.
+
+:ref:`exponent_o2 <exponent_o2>`      O2 concentration exponent.
+
+==================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp.exponent_h2 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp.exponent_h2o = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.concentration_exp.exponent_o2 = 1.0
+

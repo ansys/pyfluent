@@ -1,0 +1,82 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined, setup.user_defined, solver_session.settings.setup.user_defined.auto_compile_compiled_functions, setup.user_defined.auto_compile_compiled_functions, solver_session.settings.setup.user_defined.function_hooks, setup.user_defined.function_hooks, solver_session.settings.setup.user_defined.memory, setup.user_defined.memory, solver_session.settings.setup.user_defined.scalars, setup.user_defined.scalars, solver_session.settings.setup.user_defined.udf_functions, setup.user_defined.udf_functions
+
+.. _user_defined_1:
+
+user_defined
+============
+
+.. _user_defined_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_1
+
+.. rubric:: Attributes
+
+========================================================================   ===============================================================================================================================
+
+Attribute                                                                                                                                                                                          Summary
+
+========================================================================   ===============================================================================================================================
+:ref:`auto_compile_compiled_functions <auto_compile_compiled_functions>`   For this Fluent session, specify whether to allow auto-compilation of compiled UDF when a case file (or settings file) is read.
+
+:ref:`function_hooks <function_hooks>`                                                                                                                                     Hook up user-defined functions.
+
+:ref:`memory <memory>`                                                                                                                                                       Allocate user-defined memory.
+
+:ref:`scalars <scalars>`                                                                                                                                                      Define user-defined scalars.
+
+:ref:`udf_functions <udf_functions>`                                                                                                                           Configure user-defined function operations.
+
+========================================================================   ===============================================================================================================================
+
+.. rubric:: Methods
+
+==========================================================   ========================================
+
+Method                                                                                        Summary
+
+==========================================================   ========================================
+:ref:`customized_addon_library <customized_addon_library>`          Compile customized addon module?.
+
+:ref:`enable_udf_on_gpu <enable_udf_on_gpu>`                        Compile UDFs with OpenCL support.
+
+:ref:`execute_on_demand <execute_on_demand>`                                  Execute UDFs on demand.
+
+:ref:`fan_model <fan_model>`                                        Configure user-defined fan model.
+
+:ref:`interpreted_functions <interpreted_functions>`         Load interpreted user-defined functions.
+
+:ref:`oned_coupling <oned_coupling>`                                                 Load 1D library.
+
+==========================================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.auto_compile_compiled_functions = True
+
+   solver_session.settings.setup.user_defined.customized_addon_library(customize_addon=True, addon_udf_file="file-name")
+
+   solver_session.settings.setup.user_defined.enable_udf_on_gpu()
+
+   solver_session.settings.setup.user_defined.execute_on_demand(lib_name="name")
+
+   solver_session.settings.setup.user_defined.fan_model(fan_zone_id=["name"], update_interval=1, profile_points=1, program_name="name")
+
+   solver_session.settings.setup.user_defined.interpreted_functions(file_name="file-name", cpp_cmd_name="name", stack_size=1, listing=True, use_contributed_cpp=True)
+
+   # code_name: one of: none, GTpower, WAVE
+   solver_session.settings.setup.user_defined.oned_coupling(code_name="none", input_file_name="file-name")
+

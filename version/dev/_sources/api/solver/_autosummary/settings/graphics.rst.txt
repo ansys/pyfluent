@@ -1,0 +1,92 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content.graphics, setup.turbomachinery.spectral_content.graphics, solver_session.settings.setup.turbomachinery.spectral_content.graphics.exists, setup.turbomachinery.spectral_content.graphics.exists, solver_session.settings.setup.turbomachinery.spectral_content.graphics.copy_from_pl, setup.turbomachinery.spectral_content.graphics.copy_from_pl, solver_session.settings.setup.turbomachinery.spectral_content.graphics.blade_flutter, setup.turbomachinery.spectral_content.graphics.blade_flutter, solver_session.settings.setup.turbomachinery.spectral_content.graphics.include_modal_influence_coefficients, setup.turbomachinery.spectral_content.graphics.include_modal_influence_coefficients, solver_session.settings.setup.turbomachinery.spectral_content.graphics.init_a0_from_solution, setup.turbomachinery.spectral_content.graphics.init_a0_from_solution, solver_session.settings.setup.turbomachinery.spectral_content.graphics.relaxation, setup.turbomachinery.spectral_content.graphics.relaxation, solver_session.settings.setup.turbomachinery.spectral_content.graphics.initialization_cycles, setup.turbomachinery.spectral_content.graphics.initialization_cycles, solver_session.settings.setup.turbomachinery.spectral_content.graphics.number_of_harmonics, setup.turbomachinery.spectral_content.graphics.number_of_harmonics, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_selection_algorithm, setup.turbomachinery.spectral_content.graphics.frequency_selection_algorithm, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup, setup.turbomachinery.spectral_content.graphics.frequency_setup
+
+.. _graphics:
+
+graphics
+========
+
+.. _graphics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`.\ :ref:`graphics <graphics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.graphics
+
+.. rubric:: Attributes
+
+==================================================================================   =============================================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                                  Summary
+
+==================================================================================   =============================================================================================================================================================================================================================================
+:ref:`blade_flutter <blade_flutter>`                                                 Enable blade flutter mode for the graphics spectral content. When enabled, a blade-flutter disturbance is automatically added for every turbo row that has valid periodic displacement data; disabling removes those auto-added disturbances.
+
+:ref:`copy_from_pl <copy_from_pl>`                                                                                                                                                                                                               Copy spectral content from the phaselag spectral description as a starting point.
+
+:ref:`exists <exists>`                                                                                                                                                                                                                                              Whether post-processing spectral content is currently defined.
+
+:ref:`frequency_selection_algorithm <frequency_selection_algorithm>`                                                                                                                                                       Multi-row frequency selection algorithm (1=nearest neighbours, 2=extended neighbours, 3=user-selected).
+
+:ref:`frequency_setup <frequency_setup>`                                                                                                                                             Row-based frequency configuration for graphics spectral content. Select a row to view and configure its inter-row disturbances and harmonics.
+
+:ref:`include_modal_influence_coefficients <include_modal_influence_coefficients>`                                                                                                                                                                       Include modal influence coefficients in the spectral content computation.
+
+:ref:`init_a0_from_solution <init_a0_from_solution>`                                                                                                                                                                                                          Initialize the zeroth Fourier coefficient from the current solution.
+
+:ref:`initialization_cycles <initialization_cycles>`                                                                                                                                                                                                          Number of initialization cycles for Fourier coefficient computation.
+
+:ref:`number_of_harmonics <number_of_harmonics>`                                                                                                                                                                                                                Default number of Fourier harmonics of each fundamental frequency.
+
+:ref:`relaxation <relaxation>`                                                                                                                                                                                                                                                             Fourier coefficients relaxation factor.
+
+==================================================================================   =============================================================================================================================================================================================================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================================================================================================================================
+
+Method                                                                                                                                                                                                                                                              Summary
+
+======================================   ==================================================================================================================================================================================================================================
+:ref:`create <create_17>`                                                                                           Create graphics (post-processing) spectral content. Automatically sets up frequency data from the turbomachine description without interactive prompts.
+
+:ref:`delete <delete_9>`                                                                                                                                                                                    Delete the current graphics (post-processing) spectral content.
+
+:ref:`extra_settings <extra_settings>`   Apply extra settings for graphics spectral content (relaxation, initialization cycles, harmonics, frequency selection algorithm). Equivalent to ti-define-extra-settings. Recreates spectral content if critical settings changed.
+
+:ref:`list_details <list_details_1>`                                                                                                                                                               Display the current graphics (post-processing) spectral content details.
+
+======================================   ==================================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.blade_flutter = True
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.copy_from_pl = True
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.exists = True
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_selection_algorithm = "nearest-neighbours"  # one of: nearest-neighbours, extended-neighbours, user-selected
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.include_modal_influence_coefficients = True
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.init_a0_from_solution = True
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.initialization_cycles = 1
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.number_of_harmonics = 1
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.relaxation = 1.0
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.create()
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.delete()
+
+   # frequency_selection_algorithm: one of: nearest-neighbours, extended-neighbours, user-selected
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.extra_settings(relaxation=1.0, initialization_cycles=1, use_default_harmonics=True, number_of_harmonics=1, frequency_selection_algorithm="nearest-neighbours", recreate=True)
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.list_details()
+

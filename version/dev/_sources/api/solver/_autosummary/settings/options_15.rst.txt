@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.options, solution.run_calculation.options, solver_session.settings.solution.run_calculation.options.extrapolate_variables, solution.run_calculation.options.extrapolate_variables, solver_session.settings.solution.run_calculation.options.extrapolate_eqn_vars, solution.run_calculation.options.extrapolate_eqn_vars, solver_session.settings.solution.run_calculation.options.solid_time_step_size, solution.run_calculation.options.solid_time_step_size
+
+.. _options_15:
+
+options
+=======
+
+.. _options_15_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`options <options_15>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_15
+
+.. rubric:: Attributes
+
+====================================================   ===============================
+
+Attribute                                                                      Summary
+
+====================================================   ===============================
+:ref:`extrapolate_eqn_vars <extrapolate_eqn_vars>`           The extrapolation object.
+
+:ref:`extrapolate_variables <extrapolate_variables>`         The extrapolation object.
+
+:ref:`solid_time_step_size <solid_time_step_size>`     Time step size settings object.
+
+====================================================   ===============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.options.extrapolate_variables = True
+

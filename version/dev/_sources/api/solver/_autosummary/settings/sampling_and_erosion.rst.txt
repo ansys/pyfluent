@@ -1,0 +1,78 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.sampling_and_erosion, results.report.discrete_phase.sampling_and_erosion, solver_session.settings.results.report.discrete_phase.sampling_and_erosion.output_udf, results.report.discrete_phase.sampling_and_erosion.output_udf, solver_session.settings.results.report.discrete_phase.sampling_and_erosion.sort_sample_files, results.report.discrete_phase.sampling_and_erosion.sort_sample_files, solver_session.settings.results.report.discrete_phase.sampling_and_erosion.erosion_accretion_rate_accumulation_enabled, results.report.discrete_phase.sampling_and_erosion.erosion_accretion_rate_accumulation_enabled, solver_session.settings.results.report.discrete_phase.sampling_and_erosion.number_of_passes_done, results.report.discrete_phase.sampling_and_erosion.number_of_passes_done
+
+.. _sampling_and_erosion:
+
+sampling_and_erosion
+====================
+
+.. _sampling_and_erosion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`sampling_and_erosion <sampling_and_erosion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sampling_and_erosion
+
+.. rubric:: Attributes
+
+==================================================================================================   =========================================================================================================
+
+Attribute                                                                                                                                                                                              Summary
+
+==================================================================================================   =========================================================================================================
+:ref:`erosion_accretion_rate_accumulation_enabled <erosion_accretion_rate_accumulation_enabled_1>`                           Enable accumulation of erosion and accretion rates over multiple tracking passes.
+
+:ref:`number_of_passes_done <number_of_passes_done>`                                                 The number of times steady particle tracking has been repeated to accumulate erosion and accretion rates.
+
+:ref:`output_udf <output_udf>`                                                                                                                                                    The DPM sampling output UDF.
+
+:ref:`sort_sample_files <sort_sample_files>`                                                                                                                        Enable writing of sorted DPM sample files.
+
+==================================================================================================   =========================================================================================================
+
+.. rubric:: Methods
+
+========================================================================   ======================================================================================================================================
+
+Method                                                                                                                                                                                                    Summary
+
+========================================================================   ======================================================================================================================================
+:ref:`compute_erosion_accretion_rates <compute_erosion_accretion_rates>`   Compute erosion and accretion rates for selected injections; updates the rates or ADDs to them depending on the corresponding setting.
+
+:ref:`compute_samples <compute_samples>`                                                                                      Compute particle trajectories to record sampling data at planes and boundary zones.
+
+:ref:`reset_erosion_accretion_rates <reset_erosion_accretion_rates>`                                                                                                  Initialize Erosion/Accretion rates to zero.
+
+:ref:`start_file_write <start_file_write>`                                                           Enable recording particle sampling data at planes and boundary zones when the simulation progresses in time.
+
+:ref:`stop_file_write <stop_file_write>`                                                                      Stop recording particle sampling data at planes and boundary zones, finalise the output data files.
+
+========================================================================   ======================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.erosion_accretion_rate_accumulation_enabled = True
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.number_of_passes_done = 1
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.output_udf = "name"
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.sort_sample_files = True
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.compute_erosion_accretion_rates(injections=["name"])
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.compute_samples(injections=["name"], boundaries=["name"], lines=["name"], planes=["name"], op_udf="name", append_sample=True, accumulate_rates=True, sort_sample=True)
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.reset_erosion_accretion_rates()
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.start_file_write(injections=["name"], boundaries=["name"], lines=["name"], planes=["name"], op_udf="name", append_sample=True, accumulate_rates=True, sort_sample=True)
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.stop_file_write()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.previous_values_to_consider, solution.monitor.convergence_conditions.convergence_reports.<name>.previous_values_to_consider
+
+.. _previous_values_to_consider:
+
+previous_values_to_consider
+===========================
+
+.. _previous_values_to_consider_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`convergence_conditions <convergence_conditions>`.\ :ref:`convergence_reports <convergence_reports>`\ ``["name"]``.\ :ref:`previous_values_to_consider <previous_values_to_consider>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.previous_values_to_consider
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].previous_values_to_consider = 1
+

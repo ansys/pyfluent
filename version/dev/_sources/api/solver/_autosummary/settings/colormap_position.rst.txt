@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.scene.<name>.graphics_objects.<name>.colormap_position, results.scene.<name>.graphics_objects.<name>.colormap_position
+
+.. _colormap_position:
+
+colormap_position
+=================
+
+.. _colormap_position_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`scene <scene>`\ ``["name"]``.\ :ref:`graphics_objects <graphics_objects>`\ ``["name"]``.\ :ref:`colormap_position <colormap_position>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.colormap_position
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.scene["name"].graphics_objects["name"].colormap_position = 1
+

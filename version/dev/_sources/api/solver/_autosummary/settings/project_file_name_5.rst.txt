@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _project_file_name_5:
+
+project_file_name
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.project_file_name_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.save_as(project_file_name="file-name")
+

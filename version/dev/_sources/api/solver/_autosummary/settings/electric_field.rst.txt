@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electric_field, setup.models.sofc.electric_field, solver_session.settings.setup.models.sofc.electric_field.voltage_tap, setup.models.sofc.electric_field.voltage_tap, solver_session.settings.setup.models.sofc.electric_field.voltage_tap_locations, setup.models.sofc.electric_field.voltage_tap_locations, solver_session.settings.setup.models.sofc.electric_field.current_tap, setup.models.sofc.electric_field.current_tap, solver_session.settings.setup.models.sofc.electric_field.current_tap_locations, setup.models.sofc.electric_field.current_tap_locations, solver_session.settings.setup.models.sofc.electric_field.conductive_regions, setup.models.sofc.electric_field.conductive_regions, solver_session.settings.setup.models.sofc.electric_field.contact_resistance_regions, setup.models.sofc.electric_field.contact_resistance_regions
+
+.. _electric_field:
+
+electric_field
+==============
+
+.. _electric_field_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electric_field
+
+.. rubric:: Attributes
+
+==============================================================   ==========================================
+
+Attribute                                                                                           Summary
+
+==============================================================   ==========================================
+:ref:`conductive_regions <conductive_regions>`                   Setup conducting zones and conductivities.
+
+:ref:`contact_resistance_regions <contact_resistance_regions>`       Setup contact surfaces and resistance.
+
+:ref:`current_tap <current_tap>`                                                      Current tap surfaces.
+
+:ref:`current_tap_locations <current_tap_locations>`                                     The physics names.
+
+:ref:`voltage_tap <voltage_tap>`                                                       Voltage tap surface.
+
+:ref:`voltage_tap_locations <voltage_tap_locations>`                                     The physics names.
+
+==============================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electric_field.current_tap = ["name"]
+   solver_session.settings.setup.models.sofc.electric_field.current_tap_locations = ["name"]
+   solver_session.settings.setup.models.sofc.electric_field.voltage_tap = ["name"]
+   solver_session.settings.setup.models.sofc.electric_field.voltage_tap_locations = ["name"]
+

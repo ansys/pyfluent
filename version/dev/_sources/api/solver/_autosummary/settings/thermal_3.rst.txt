@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal, setup.physics.boundaries.mass_flow_inlet.<name>.thermal, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal, setup.boundary_conditions.mass_flow_inlet.<name>.thermal, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature
+
+.. _thermal_3:
+
+thermal
+=======
+
+.. _thermal_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_3
+
+.. rubric:: Attributes
+
+==============================================   ============
+
+Attribute                                             Summary
+
+==============================================   ============
+:ref:`total_temperature <total_temperature_1>`   Temperature.
+
+==============================================   ============
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.sei0, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.sei0
+
+.. _sei0:
+
+sei0
+====
+
+.. _sei0_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`four_equation <four_equation>`.\ :ref:`sei0 <sei0>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sei0
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.sei0 = 1.0
+

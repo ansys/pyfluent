@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _multiple_shadow_nodes_option:
+
+multiple_shadow_nodes_option
+============================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiple_shadow_nodes_option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # boundary_layer_option: one of: always-preserve, never-preserve, cancel
+   solver_session.settings.mesh.polyhedra.convert_domain(structured_mesh_option=True, face_hierarchy_option=True, reinitialize_option=True, boundary_layer_option="always-preserve", dynamic_mesh_option=True, heat_exchanger_option=True, multiple_shadow_nodes_option=True, inconsistent_periodic_option=True)
+

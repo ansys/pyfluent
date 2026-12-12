@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.create_zone, setup.dynamic_mesh.options.contact_detection.flow_control.create_zone
+
+.. _create_zone:
+
+create_zone
+===========
+
+.. _create_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`contact_detection <contact_detection>`.\ :ref:`flow_control <flow_control>`.\ :ref:`create_zone <create_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_zone
+
+.. rubric:: Arguments
+
+============================   ==========
+
+Argument                          Summary
+
+============================   ==========
+:ref:`new_name <new_name_2>`   Zone name.
+
+:ref:`zone <zone_2>`                Zone.
+
+============================   ==========
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.create_zone(zone="name", new_name="name")
+

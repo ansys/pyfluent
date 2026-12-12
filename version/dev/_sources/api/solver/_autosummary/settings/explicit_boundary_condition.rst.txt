@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking.explicit_boundary_condition, setup.gap_model.gap_regions.<name>.flow_blocking.explicit_boundary_condition
+
+.. _explicit_boundary_condition:
+
+explicit_boundary_condition
+===========================
+
+.. _explicit_boundary_condition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_blocking <flow_blocking>`.\ :ref:`explicit_boundary_condition <explicit_boundary_condition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.explicit_boundary_condition
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_blocking.explicit_boundary_condition = True
+

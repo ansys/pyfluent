@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling, solution.run_calculation.data_sampling, solver_session.settings.solution.run_calculation.data_sampling.enabled, solution.run_calculation.data_sampling.enabled, solver_session.settings.solution.run_calculation.data_sampling.sampling_interval, solution.run_calculation.data_sampling.sampling_interval, solver_session.settings.solution.run_calculation.data_sampling.time_sampled, solution.run_calculation.data_sampling.time_sampled, solver_session.settings.solution.run_calculation.data_sampling.flow_shear_stresses, solution.run_calculation.data_sampling.flow_shear_stresses, solver_session.settings.solution.run_calculation.data_sampling.flow_heat_fluxes, solution.run_calculation.data_sampling.flow_heat_fluxes, solver_session.settings.solution.run_calculation.data_sampling.wall_statistics, solution.run_calculation.data_sampling.wall_statistics, solver_session.settings.solution.run_calculation.data_sampling.force_statistics, solution.run_calculation.data_sampling.force_statistics, solver_session.settings.solution.run_calculation.data_sampling.dpm_variables, solution.run_calculation.data_sampling.dpm_variables, solver_session.settings.solution.run_calculation.data_sampling.species_list, solution.run_calculation.data_sampling.species_list, solver_session.settings.solution.run_calculation.data_sampling.statistics_mixture_fraction, solution.run_calculation.data_sampling.statistics_mixture_fraction, solver_session.settings.solution.run_calculation.data_sampling.statistics_reaction_progress, solution.run_calculation.data_sampling.statistics_reaction_progress, solver_session.settings.solution.run_calculation.data_sampling.enable_custom_field_functions, solution.run_calculation.data_sampling.enable_custom_field_functions, solver_session.settings.solution.run_calculation.data_sampling.custom_field_functions, solution.run_calculation.data_sampling.custom_field_functions
+
+.. _data_sampling:
+
+data_sampling
+=============
+
+.. _data_sampling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling <data_sampling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.data_sampling
+
+.. rubric:: Attributes
+
+====================================================================   ===========================================================================================================
+
+Attribute                                                                                                                                                                  Summary
+
+====================================================================   ===========================================================================================================
+:ref:`custom_field_functions <custom_field_functions>`                                                                            Calculate statistics for custom field functions.
+
+:ref:`dpm_variables <dpm_variables>`                                                                                    Specifies whether to include statistics for DPM variables.
+
+:ref:`enable_custom_field_functions <enable_custom_field_functions>`                                           Specifies whether to include statistics for Custom Field Functions.
+
+:ref:`enabled <enabled_77>`                                                                                                            Specifies whether to include data sampling.
+
+:ref:`flow_heat_fluxes <flow_heat_fluxes>`                                                                           Specifies whether to include statistics for flow heat fluxes.
+
+:ref:`flow_shear_stresses <flow_shear_stresses>`                                                                  Specifies whether to include statistics for flow shear stresses.
+
+:ref:`force_statistics <force_statistics>`                                                                                          Specifies whether to include force statistics.
+
+:ref:`sampling_interval <sampling_interval>`                                                                                                                The sampling interval.
+
+:ref:`species_list <species_list>`                                                                                            Specifies whether to include statistics for species.
+
+:ref:`statistics_mixture_fraction <statistics_mixture_fraction>`                                                     Specifies whether to include statistics for mixture fraction.
+
+:ref:`statistics_reaction_progress <statistics_reaction_progress>`                                                  Specifies whether to include statistics for reaction progress.
+
+:ref:`time_sampled <time_sampled>`                                     Display the amount of simulated time/iterations covered by the data sampled for unsteady/steady statistics.
+
+:ref:`wall_statistics <wall_statistics>`                                                                                             Specifies whether to include wall statistics.
+
+====================================================================   ===========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling.custom_field_functions = ["name"]
+   solver_session.settings.solution.run_calculation.data_sampling.dpm_variables = True
+   solver_session.settings.solution.run_calculation.data_sampling.enable_custom_field_functions = True
+   solver_session.settings.solution.run_calculation.data_sampling.enabled = True
+   solver_session.settings.solution.run_calculation.data_sampling.flow_heat_fluxes = True
+   solver_session.settings.solution.run_calculation.data_sampling.flow_shear_stresses = True
+   solver_session.settings.solution.run_calculation.data_sampling.force_statistics = True
+   solver_session.settings.solution.run_calculation.data_sampling.sampling_interval = 1
+   solver_session.settings.solution.run_calculation.data_sampling.species_list = ["name"]
+   solver_session.settings.solution.run_calculation.data_sampling.statistics_mixture_fraction = True
+   solver_session.settings.solution.run_calculation.data_sampling.statistics_reaction_progress = True
+   solver_session.settings.solution.run_calculation.data_sampling.time_sampled = 1.0
+   solver_session.settings.solution.run_calculation.data_sampling.wall_statistics = True
+

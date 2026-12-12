@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.function_hooks.relax_to_equilibrium, setup.user_defined.function_hooks.relax_to_equilibrium
+
+.. _relax_to_equilibrium:
+
+relax_to_equilibrium
+====================
+
+.. _relax_to_equilibrium_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`function_hooks <function_hooks>`.\ :ref:`relax_to_equilibrium <relax_to_equilibrium>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relax_to_equilibrium
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.function_hooks.relax_to_equilibrium = "name"
+

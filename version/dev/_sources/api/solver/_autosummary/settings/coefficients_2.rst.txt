@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients, setup.models.turbulence.spalart_allmaras.coefficients, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cb1, setup.models.turbulence.spalart_allmaras.coefficients.cb1, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cb2, setup.models.turbulence.spalart_allmaras.coefficients.cb2, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cv1, setup.models.turbulence.spalart_allmaras.coefficients.cv1, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cw2, setup.models.turbulence.spalart_allmaras.coefficients.cw2, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cw3, setup.models.turbulence.spalart_allmaras.coefficients.cw3, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.kappa, setup.models.turbulence.spalart_allmaras.coefficients.kappa, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cprod, setup.models.turbulence.spalart_allmaras.coefficients.cprod, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.prandtl_number, setup.models.turbulence.spalart_allmaras.coefficients.prandtl_number
+
+.. _coefficients_2:
+
+coefficients
+============
+
+.. _coefficients_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`spalart_allmaras <spalart_allmaras>`.\ :ref:`coefficients <coefficients_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coefficients_2
+
+.. rubric:: Attributes
+
+======================================   =================================
+
+Attribute                                                          Summary
+
+======================================   =================================
+:ref:`cb1 <cb1>`                                The model coefficient Cb1.
+
+:ref:`cb2 <cb2>`                                The model coefficient Cb2.
+
+:ref:`cprod <cprod>`                     The production coefficient Cprod.
+
+:ref:`cv1 <cv1>`                                The model coefficient Cv1.
+
+:ref:`cw2 <cw2>`                                The model coefficient Cw2.
+
+:ref:`cw3 <cw3>`                                The model coefficient Cw3.
+
+:ref:`kappa <kappa>`                        The von Karman constant Kappa.
+
+:ref:`prandtl_number <prandtl_number>`       The turbulent Prandtl number.
+
+======================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cb1 = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cb2 = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cprod = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cv1 = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cw2 = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cw3 = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.kappa = 1.0
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.prandtl_number = 1.0
+

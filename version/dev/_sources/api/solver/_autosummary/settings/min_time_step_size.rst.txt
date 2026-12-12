@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.parameters.adaptive_time_stepping.min_time_step_size, solution.run_calculation.parameters.adaptive_time_stepping.min_time_step_size
+
+.. _min_time_step_size:
+
+min_time_step_size
+==================
+
+.. _min_time_step_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`parameters <parameters_9>`.\ :ref:`adaptive_time_stepping <adaptive_time_stepping_1>`.\ :ref:`min_time_step_size <min_time_step_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_time_step_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.parameters.adaptive_time_stepping.min_time_step_size = 1.0
+

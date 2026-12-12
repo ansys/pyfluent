@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.transient_post_processing.timestep_selector.custom.timestep_list, transient_post_processing.timestep_selector.custom.timestep_list
+
+.. _timestep_list:
+
+timestep_list
+=============
+
+.. _timestep_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`transient_post_processing <transient_post_processing>`.\ :ref:`timestep_selector <timestep_selector>`.\ :ref:`custom <custom_1>`.\ :ref:`timestep_list <timestep_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.timestep_list
+
+.. rubric:: Arguments
+
+============================   ====================
+
+Argument                                    Summary
+
+============================   ====================
+:ref:`timesteps <timesteps>`   A list of timesteps.
+
+============================   ====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.timestep_selector.custom.timestep_list(timesteps=[1])
+

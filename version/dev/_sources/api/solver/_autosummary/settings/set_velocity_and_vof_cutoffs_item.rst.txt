@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs.<name>, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs.<name>, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs.<name>.max_vel_mag, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs.<name>.max_vel_mag, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs.<name>.vol_frac_cutoff, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs.<name>.vol_frac_cutoff
+
+.. _set_velocity_and_vof_cutoffs_item:
+
+set_velocity_and_vof_cutoffs_item
+=================================
+
+.. _set_velocity_and_vof_cutoffs_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`solution_stabilization <solution_stabilization_2>`.\ :ref:`velocity_limiting_treatment <velocity_limiting_treatment>`.\ :ref:`set_velocity_and_vof_cutoffs <set_velocity_and_vof_cutoffs>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_velocity_and_vof_cutoffs_item
+
+.. rubric:: Attributes
+
+========================================   ===========================
+
+Attribute                                                      Summary
+
+========================================   ===========================
+:ref:`max_vel_mag <max_vel_mag>`           Maximum velocity magnitude.
+
+:ref:`vol_frac_cutoff <vol_frac_cutoff>`      Volume fraction cut-off.
+
+========================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs["name"].max_vel_mag = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs["name"].vol_frac_cutoff = 1.0
+

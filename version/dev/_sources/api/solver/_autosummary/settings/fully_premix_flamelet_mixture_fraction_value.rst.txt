@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet_mixture_fraction_value, setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet_mixture_fraction_value
+
+.. _fully_premix_flamelet_mixture_fraction_value:
+
+fully_premix_flamelet_mixture_fraction_value
+============================================
+
+.. _fully_premix_flamelet_mixture_fraction_value_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`flamelet <flamelet>`.\ :ref:`parameters <parameters_2>`.\ :ref:`fully_premix_flamelet_mixture_fraction_value <fully_premix_flamelet_mixture_fraction_value>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fully_premix_flamelet_mixture_fraction_value
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet_mixture_fraction_value = 1.0
+

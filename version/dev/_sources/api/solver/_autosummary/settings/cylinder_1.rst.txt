@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.cylinder, solution.cell_registers.<name>.type.cylinder, solver_session.settings.solution.cell_registers.<name>.type.cylinder.axis_begin, solution.cell_registers.<name>.type.cylinder.axis_begin, solver_session.settings.solution.cell_registers.<name>.type.cylinder.axis_end, solution.cell_registers.<name>.type.cylinder.axis_end, solver_session.settings.solution.cell_registers.<name>.type.cylinder.radius, solution.cell_registers.<name>.type.cylinder.radius, solver_session.settings.solution.cell_registers.<name>.type.cylinder.inside, solution.cell_registers.<name>.type.cylinder.inside
+
+.. _cylinder_1:
+
+cylinder
+========
+
+.. _cylinder_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`cylinder <cylinder_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cylinder_1
+
+.. rubric:: Attributes
+
+==============================   ======================================================================
+
+Attribute                                                                                       Summary
+
+==============================   ======================================================================
+:ref:`axis_begin <axis_begin>`                           The minimum coordinates for the cylinder axis.
+
+:ref:`axis_end <axis_end>`                               The maximum coordinates for the cylinder axis.
+
+:ref:`inside <inside>`           Specifies whether this register marks cells inside the defined region.
+
+:ref:`radius <radius_4>`                                                                    The radius.
+
+==============================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.cylinder.axis_begin = [1.0]
+   solver_session.settings.solution.cell_registers["name"].type.cylinder.axis_end = [1.0]
+   solver_session.settings.solution.cell_registers["name"].type.cylinder.inside = True
+   solver_session.settings.solution.cell_registers["name"].type.cylinder.radius = 1.0
+

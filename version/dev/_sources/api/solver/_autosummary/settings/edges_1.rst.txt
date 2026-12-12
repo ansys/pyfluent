@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.options.edges, results.graphics.mesh.<name>.options.edges
+
+.. _edges_1:
+
+edges
+=====
+
+.. _edges_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`options <options_16>`.\ :ref:`edges <edges_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.edges_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].options.edges = True
+

@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _object_name_5:
+
+object_name
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.object_name_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # write_format: one of: video, picture-files
+   solver_session.settings.results.graphics.pulse.write(object_name="name", write_format="video", file_name="name")
+

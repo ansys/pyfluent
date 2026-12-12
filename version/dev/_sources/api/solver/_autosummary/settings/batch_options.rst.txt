@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.batch_options, file.batch_options, solver_session.settings.file.batch_options.confirm_overwrite, file.batch_options.confirm_overwrite, solver_session.settings.file.batch_options.exit_on_error, file.batch_options.exit_on_error, solver_session.settings.file.batch_options.hide_answer, file.batch_options.hide_answer, solver_session.settings.file.batch_options.redisplay_question, file.batch_options.redisplay_question
+
+.. _batch_options:
+
+batch_options
+=============
+
+.. _batch_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`batch_options <batch_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.batch_options
+
+.. rubric:: Attributes
+
+==============================================   ===========================================================================
+
+Attribute                                                                                                            Summary
+
+==============================================   ===========================================================================
+:ref:`confirm_overwrite <confirm_overwrite>`              Specifies whether to confirm attempts to overwrite existing files.
+
+:ref:`exit_on_error <exit_on_error>`                                        Specifies whether to exit the when error occurs.
+
+:ref:`hide_answer <hide_answer>`                          Specifies whether to hide questions in the command line interface.
+
+:ref:`redisplay_question <redisplay_question>`   Specifies whether to redisplay the questions in the command line interface.
+
+==============================================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.batch_options.confirm_overwrite = True
+   solver_session.settings.file.batch_options.exit_on_error = True
+   solver_session.settings.file.batch_options.hide_answer = True
+   solver_session.settings.file.batch_options.redisplay_question = True
+

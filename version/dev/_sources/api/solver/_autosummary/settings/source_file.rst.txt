@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.customized_udf.source_file, setup.models.sofc.customized_udf.source_file, solver_session.settings.setup.models.pemfc.customized_udf.source_file, setup.models.pemfc.customized_udf.source_file
+
+.. _source_file:
+
+source_file
+===========
+
+.. _source_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`customized_udf <customized_udf>`.\ :ref:`source_file <source_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`customized_udf <customized_udf_1>`.\ :ref:`source_file <source_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.source_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <source_file_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.customized_udf.source_file = "file-name"
+

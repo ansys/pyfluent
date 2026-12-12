@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _header_files_1:
+
+header_files
+============
+
+.. deprecated:: Ansys Fluent 2027 R1
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.header_files_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.udf_functions.compile(library_name="name", source_files=["file-name"], header_files=["file-name"], use_built_in_compiler=True)
+

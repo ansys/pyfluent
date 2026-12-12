@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _delete_all_intf:
+
+delete_all_intf
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_all_intf
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.turbo_interface_delete(delete_all_intf=True, name=["name"])
+

@@ -1,0 +1,97 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.enabled, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.option, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.option, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.y0, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.y0, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.number_of_child_droplets, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.number_of_child_droplets, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.b1, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.b1, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.b0, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.b0, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.cl, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.cl, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.ctau, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.ctau, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.crt, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.crt, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.critical_weber_number, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.critical_weber_number, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.core_b1, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.core_b1, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.xi, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.xi, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.target_number_in_parcel, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.target_number_in_parcel, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.c0, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.c0, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.column_drag_coeff, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.column_drag_coeff, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.ligament_factor, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.ligament_factor, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.jet_diameter, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.jet_diameter, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.k1, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.k1, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.k2, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.k2, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.tb, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup.tb
+
+.. _droplet_breakup:
+
+droplet_breakup
+===============
+
+.. _droplet_breakup_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`.\ :ref:`droplet_breakup <droplet_breakup>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.droplet_breakup
+
+.. rubric:: Attributes
+
+==========================================================   =================================================================================
+
+Attribute                                                                                                                              Summary
+
+==========================================================   =================================================================================
+:ref:`b0 <b0>`                                                                                                                            B0:.
+
+:ref:`b1 <b1>`                                                                                                                            B1:.
+
+:ref:`c0 <c0>`                                                                                                                            C0:.
+
+:ref:`cl <cl>`                                                                                                                            Cl:.
+
+:ref:`column_drag_coeff <column_drag_coeff>`                                                                  The column breakup coefficient:.
+
+:ref:`core_b1 <core_b1>`                                                                                                             Core B1:.
+
+:ref:`critical_weber_number <critical_weber_number>`                                                               The critical Weber number:.
+
+:ref:`crt <crt>`                                                                                                                         Crt:.
+
+:ref:`ctau <ctau>`                                                                                                                      Ctau:.
+
+:ref:`enabled <enabled_24>`                                  Specifies whether secondary breakup should be modelled for this injection or not.
+
+:ref:`jet_diameter <jet_diameter>`                                                                                  The initial jet diameter:.
+
+:ref:`k1 <k1>`                                                                                                                            K1:.
+
+:ref:`k2 <k2>`                                                                                                                            K2:.
+
+:ref:`ligament_factor <ligament_factor>`                                                                                 The ligament factor:.
+
+:ref:`number_of_child_droplets <number_of_child_droplets>`                                        The number of child droplets after breakup:.
+
+:ref:`option <option_40>`                                                                                            A droplet breakup model:.
+
+:ref:`target_number_in_parcel <target_number_in_parcel>`                                                         The target number in parcel:.
+
+:ref:`tb <tb>`                                                                                                                            Tb:.
+
+:ref:`xi <xi>`                                                                                                                            Xi:.
+
+:ref:`y0 <y0>`                                                                                            The initial droplet deformation y0:.
+
+==========================================================   =================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.b0 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.b1 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.c0 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.cl = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.column_drag_coeff = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.core_b1 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.critical_weber_number = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.crt = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.ctau = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.enabled = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.jet_diameter = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.k1 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.k2 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.ligament_factor = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.number_of_child_droplets = 1
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.option = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.target_number_in_parcel = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.tb = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.xi = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.droplet_breakup.y0 = 1.0
+

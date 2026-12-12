@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.vector_settings.vector_length.option, results.graphics.particle_track.<name>.vector_settings.vector_length.option
+
+.. _option_82:
+
+option
+======
+
+.. _option_82_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`vector_settings <vector_settings>`.\ :ref:`vector_length <vector_length>`.\ :ref:`option <option_82>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_82
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].vector_settings.vector_length.option = "name"
+

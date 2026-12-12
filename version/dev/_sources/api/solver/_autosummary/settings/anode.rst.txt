@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.anode, setup.models.echemistry.electrolysis.anode, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone, setup.models.echemistry.electrolysis.anode.anode_cc_zone, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_fc_zone, setup.models.echemistry.electrolysis.anode.anode_fc_zone, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_pl_zone, setup.models.echemistry.electrolysis.anode.anode_pl_zone, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cl_zone, setup.models.echemistry.electrolysis.anode.anode_cl_zone
+
+.. _anode:
+
+anode
+=====
+
+.. _anode_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`anode <anode>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode
+
+.. rubric:: Attributes
+
+====================================   ===========================
+
+Attribute                                                  Summary
+
+====================================   ===========================
+:ref:`anode_cc_zone <anode_cc_zone>`   Up anode current collector.
+
+:ref:`anode_cl_zone <anode_cl_zone>`      Up anode catalyst layer.
+
+:ref:`anode_fc_zone <anode_fc_zone>`        Up anode flow channel.
+
+:ref:`anode_pl_zone <anode_pl_zone>`        Up anode porous layer.
+
+====================================   ===========================
+

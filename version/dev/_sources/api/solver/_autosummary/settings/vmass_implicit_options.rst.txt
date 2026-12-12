@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.forces.vmass_implicit_options, setup.models.multiphase.phase_interaction.forces.vmass_implicit_options
+
+.. _vmass_implicit_options:
+
+vmass_implicit_options
+======================
+
+.. _vmass_implicit_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`vmass_implicit_options <vmass_implicit_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vmass_implicit_options
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.vmass_implicit_options = "Default"  # one of: Default, Option 2, Option 3
+

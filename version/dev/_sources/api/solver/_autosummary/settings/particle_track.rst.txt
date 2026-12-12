@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track, results.graphics.particle_track
+
+.. _particle_track:
+
+particle_track
+==============
+
+.. _particle_track_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_track
+   :show-inheritance:
+
+.. rubric:: Methods
+
+========================================   =========================================
+
+Method                                                                       Summary
+
+========================================   =========================================
+:ref:`add_to_graphics <add_to_graphics>`   Add graphics object to existing graphics.
+
+:ref:`clear_history <clear_history>`                           Clear object history.
+
+:ref:`display <display_10>`                                 Display graphics object.
+
+========================================   =========================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track.add_to_graphics(object_name="name")
+
+   solver_session.settings.results.graphics.particle_track.clear_history(object_name="name")
+
+   solver_session.settings.results.graphics.particle_track.display(object_name="name")
+
+   names = solver_session.settings.results.graphics.particle_track.get_object_names()
+   solver_session.settings.results.graphics.particle_track["name"]
+

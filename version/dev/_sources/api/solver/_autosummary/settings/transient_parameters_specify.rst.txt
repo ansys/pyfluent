@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.transient.transient_parameters_specify, solution.controls.contact_solution_controls.transient.transient_parameters_specify
+
+.. _transient_parameters_specify:
+
+transient_parameters_specify
+============================
+
+.. _transient_parameters_specify_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`transient <transient>`.\ :ref:`transient_parameters_specify <transient_parameters_specify>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transient_parameters_specify
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.transient.transient_parameters_specify = True
+

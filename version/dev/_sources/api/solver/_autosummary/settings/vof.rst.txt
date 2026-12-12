@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof, mesh.adapt.predefined_criteria.multiphase.vof
+
+.. _vof:
+
+vof
+===
+
+.. _vof_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`multiphase <multiphase>`.\ :ref:`vof <vof>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vof
+
+.. rubric:: Arguments
+
+============================================================   ===================================
+
+Argument                                                                                   Summary
+
+============================================================   ===================================
+:ref:`minimum_cell_length_scale <minimum_cell_length_scale>`   The minimum mesh cell length scale.
+
+============================================================   ===================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof(minimum_cell_length_scale=1.0)
+

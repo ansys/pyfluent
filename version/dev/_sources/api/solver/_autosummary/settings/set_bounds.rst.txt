@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.set_bounds, parameter_workspace.parametric_studies.<name>.optislang_capabilities.set_bounds
+
+.. _set_bounds:
+
+set_bounds
+==========
+
+.. _set_bounds_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`set_bounds <set_bounds>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_bounds
+
+.. rubric:: Arguments
+
+==================================   ===============
+
+Argument                                     Summary
+
+==================================   ===============
+:ref:`lower_bound <lower_bound_1>`      Lower Bound.
+
+:ref:`name <name_57>`                Parameter Name.
+
+:ref:`upper_bound <upper_bound_1>`      Upper Bound.
+
+==================================   ===============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.set_bounds(name="name", lower_bound=1.0, upper_bound=1.0)
+

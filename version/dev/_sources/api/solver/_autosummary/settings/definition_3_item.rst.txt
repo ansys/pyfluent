@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definition.<name>, design.observables.definition.<name>, solver_session.settings.design.gradient_based.observables.definition.<name>, design.gradient_based.observables.definition.<name>
+
+.. _definition_3_item:
+
+definition_item
+===============
+
+.. _definition_3_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definition <definition_3>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definition <definition_3>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.definition_3_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <definition_3_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definition["name"] = "name"
+

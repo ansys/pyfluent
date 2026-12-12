@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.interior.<name>.phase.<name>, setup.boundary_conditions.interior.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.interior.<name>.phase.<name>.interior, setup.boundary_conditions.interior.<name>.phase.<name>.interior
+
+.. _phase_36_item:
+
+phase_item
+==========
+
+.. _phase_36_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interior <interior_2>`\ ``["name"]``.\ :ref:`phase <phase_36>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_36_item
+
+.. rubric:: Attributes
+
+============================   ======================================================
+
+Attribute                                                                     Summary
+
+============================   ======================================================
+:ref:`interior <interior_1>`   Allows to change interior model variables or settings.
+
+============================   ======================================================
+

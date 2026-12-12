@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.database.list_properties, setup.materials.database.list_properties
+
+.. _list_properties_4:
+
+list_properties
+===============
+
+.. _list_properties_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`database <database>`.\ :ref:`list_properties <list_properties_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_properties_4
+
+.. rubric:: Arguments
+
+=====================   ===============================================
+
+Argument                                                        Summary
+
+=====================   ===============================================
+:ref:`name <name_14>`   Material name to list properties from database.
+
+=====================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.database.list_properties(name="name")
+

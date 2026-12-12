@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction
+
+.. _flow_directions:
+
+flow_directions
+===============
+
+.. _flow_directions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`.\ :ref:`flow_directions <flow_directions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_directions
+
+.. rubric:: Attributes
+
+========================================================================   ===================================================
+
+Attribute                                                                                                              Summary
+
+========================================================================   ===================================================
+:ref:`auxiliary_fluid_inlet_direction <auxiliary_fluid_inlet_direction>`   The direction vector of auxiliary fluid inlet flow.
+
+:ref:`pass_to_pass_direction <pass_to_pass_direction>`                             The direction vector for pass-to-pass flow.
+
+========================================================================   ===================================================
+

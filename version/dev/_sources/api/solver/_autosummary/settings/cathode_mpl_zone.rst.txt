@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone, setup.models.pemfc.cathode.cathode_mpl_zone, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_zone_list, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_zone_list, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_locations, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_locations, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_update, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_update, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_material, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_material, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_porosity, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_porosity, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_permeability, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_permeability, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_angle, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_angle, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_angle_hi, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_angle_hi, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_fraction, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_fraction, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_brugg_coeff, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_brugg_coeff, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_a, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_a, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_b, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_b, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_c, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_c, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_condensation, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_condensation, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_evaporation, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_evaporation, solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_poresize, setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_poresize
+
+.. _cathode_mpl_zone:
+
+cathode_mpl_zone
+================
+
+.. _cathode_mpl_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`cathode <cathode_1>`.\ :ref:`cathode_mpl_zone <cathode_mpl_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_mpl_zone
+
+.. rubric:: Attributes
+
+==========================================================   ======================================
+
+Attribute                                                                                   Summary
+
+==========================================================   ======================================
+:ref:`cathode_mpl_a <cathode_mpl_a>`                                          MPL Js Coefficient_a.
+
+:ref:`cathode_mpl_angle <cathode_mpl_angle>`                   H-phobic Contact Angle (>90 degree).
+
+:ref:`cathode_mpl_angle_hi <cathode_mpl_angle_hi>`             H-philic Contact Angle (<90 degree).
+
+:ref:`cathode_mpl_b <cathode_mpl_b>`                                          MPL Js Coefficient_b.
+
+:ref:`cathode_mpl_brugg_coeff <cathode_mpl_brugg_coeff>`                     Bruggeman Coefficient.
+
+:ref:`cathode_mpl_c <cathode_mpl_c>`                                          MPL Js Coefficient_c.
+
+:ref:`cathode_mpl_condensation <cathode_mpl_condensation>`      Condensation Rate Constant for MPL.
+
+:ref:`cathode_mpl_evaporation <cathode_mpl_evaporation>`         Evaporation Rate Constant for MPL.
+
+:ref:`cathode_mpl_fraction <cathode_mpl_fraction>`                          H-philic Pore Fraction.
+
+:ref:`cathode_mpl_locations <cathode_mpl_locations>`                             The physics names.
+
+:ref:`cathode_mpl_material <cathode_mpl_material>`             Cathode micro porous layer material.
+
+:ref:`cathode_mpl_permeability <cathode_mpl_permeability>`              Absolute Permeability (m2).
+
+:ref:`cathode_mpl_poresize <cathode_mpl_poresize>`                           Pore Size [m] for MPL.
+
+:ref:`cathode_mpl_porosity <cathode_mpl_porosity>`                                        Porosity.
+
+:ref:`cathode_mpl_update <cathode_mpl_update>`                   Use Collective Boundary Condition.
+
+:ref:`cathode_mpl_zone_list <cathode_mpl_zone_list>`         Cathode micro porous layer cell zones.
+
+==========================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_a = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_angle = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_angle_hi = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_b = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_brugg_coeff = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_c = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_condensation = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_evaporation = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_fraction = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_locations = ["name"]
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_material = "name"
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_permeability = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_poresize = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_porosity = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_update = True
+   solver_session.settings.setup.models.pemfc.cathode.cathode_mpl_zone.cathode_mpl_zone_list = ["name"]
+

@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.reference_temperature, setup.materials.fluid.<name>.reference_temperature, solver_session.settings.setup.materials.fluid.<name>.reference_temperature.option, setup.materials.fluid.<name>.reference_temperature.option, solver_session.settings.setup.materials.fluid.<name>.reference_temperature.value, setup.materials.fluid.<name>.reference_temperature.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.reference_temperature, setup.materials.mixture.<name>.species.volumetric_species.<name>.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.reference_temperature.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.reference_temperature.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.reference_temperature.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.reference_temperature.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.reference_temperature, setup.materials.mixture.<name>.species.material.<name>.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.reference_temperature.option, setup.materials.mixture.<name>.species.material.<name>.reference_temperature.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.reference_temperature.value, setup.materials.mixture.<name>.species.material.<name>.reference_temperature.value, solver_session.settings.setup.materials.droplet_particle.<name>.reference_temperature, setup.materials.droplet_particle.<name>.reference_temperature, solver_session.settings.setup.materials.droplet_particle.<name>.reference_temperature.option, setup.materials.droplet_particle.<name>.reference_temperature.option, solver_session.settings.setup.materials.droplet_particle.<name>.reference_temperature.value, setup.materials.droplet_particle.<name>.reference_temperature.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature, setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.reference_temperature, setup.materials.particle_mixture.<name>.species.material.<name>.reference_temperature, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.reference_temperature.option, setup.materials.particle_mixture.<name>.species.material.<name>.reference_temperature.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.reference_temperature.value, setup.materials.particle_mixture.<name>.species.material.<name>.reference_temperature.value
+
+.. _reference_temperature:
+
+reference_temperature
+=====================
+
+.. _reference_temperature_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`reference_temperature <reference_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`reference_temperature <reference_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`reference_temperature <reference_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`reference_temperature <reference_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`reference_temperature <reference_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`reference_temperature <reference_temperature>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reference_temperature
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <reference_temperature_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].reference_temperature.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].reference_temperature.value = 1.0
+

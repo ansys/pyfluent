@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement, design.design_tool.design_conditions.definitions.translation.<name>.displacement, solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement.x, design.design_tool.design_conditions.definitions.translation.<name>.displacement.x, solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement.y, design.design_tool.design_conditions.definitions.translation.<name>.displacement.y, solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement.z, design.design_tool.design_conditions.definitions.translation.<name>.displacement.z, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.y, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.y, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.z, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.z, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.y, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.y, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.z, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.z
+
+.. _displacement:
+
+displacement
+============
+
+.. _displacement_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`translation <translation_1>`\ ``["name"]``.\ :ref:`displacement <displacement>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`translation <translation_1>`\ ``["name"]``.\ :ref:`displacement <displacement>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`translation <translation_1>`\ ``["name"]``.\ :ref:`displacement <displacement>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.displacement
+
+.. rubric:: Attributes
+
+===============   ==========================
+
+Attribute                            Summary
+
+===============   ==========================
+:ref:`x <x_12>`   Prescribed X displacement.
+
+:ref:`y <y_12>`   Prescribed Y displacement.
+
+:ref:`z <z_11>`   Prescribed Z displacement.
+
+===============   ==========================
+

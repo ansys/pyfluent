@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.bl_deform, setup.dynamic_mesh.dynamic_zones.<name>.meshing.bl_deform
+
+.. _bl_deform:
+
+bl_deform
+=========
+
+.. _bl_deform_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`bl_deform <bl_deform>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bl_deform
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.bl_deform = True
+

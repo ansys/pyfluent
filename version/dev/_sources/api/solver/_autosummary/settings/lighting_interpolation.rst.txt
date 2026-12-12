@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.lighting.lighting_interpolation, results.graphics.lighting.lighting_interpolation
+
+.. _lighting_interpolation:
+
+lighting_interpolation
+======================
+
+.. _lighting_interpolation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lighting <lighting>`.\ :ref:`lighting_interpolation <lighting_interpolation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lighting_interpolation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.lighting.lighting_interpolation = "Automatic"  # one of: Automatic, Flat, Gouraud, Phong
+

@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_epsilon.coefficients, setup.models.turbulence.k_epsilon.coefficients, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.cmu, setup.models.turbulence.k_epsilon.coefficients.cmu, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.c1_epsilon, setup.models.turbulence.k_epsilon.coefficients.c1_epsilon, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.c2_epsilon, setup.models.turbulence.k_epsilon.coefficients.c2_epsilon, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tdr_prandtl_number, setup.models.turbulence.k_epsilon.coefficients.tdr_prandtl_number
+
+.. _coefficients_5:
+
+coefficients
+============
+
+.. _coefficients_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_epsilon <k_epsilon>`.\ :ref:`coefficients <coefficients_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coefficients_5
+
+.. rubric:: Attributes
+
+==============================================   =================================
+
+Attribute                                                                  Summary
+
+==============================================   =================================
+:ref:`c1_epsilon <c1_epsilon>`                   The model coefficient C1-Epsilon.
+
+:ref:`c2_epsilon <c2_epsilon>`                   The model coefficient C2-Epsilon.
+
+:ref:`cmu <cmu>`                                        The model coefficient Cmu.
+
+:ref:`tdr_prandtl_number <tdr_prandtl_number>`             The TDR Prandtl number.
+
+:ref:`tke_prandtl_number <tke_prandtl_number>`             The TKE Prandtl number.
+
+==============================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.c1_epsilon = 1.0
+   solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.c2_epsilon = 1.0
+   solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.cmu = 1.0
+

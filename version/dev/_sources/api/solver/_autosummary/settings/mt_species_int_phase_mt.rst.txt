@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_phase_mt_options, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_phase_mt_options, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_sherwood_number, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_sherwood_number, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_sherwood_number, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_sherwood_number, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall_udf
+
+.. _mt_species_int_phase_mt:
+
+mt_species_int_phase_mt
+=======================
+
+.. _mt_species_int_phase_mt_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_species_group <mt_species_group>`.\ :ref:`mt_species_int_phase_mt <mt_species_int_phase_mt>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_species_int_phase_mt
+
+.. rubric:: Attributes
+
+============================================================================================   =====================================================
+
+Attribute                                                                                                                                    Summary
+
+============================================================================================   =====================================================
+:ref:`mt_species_int_ph_from_ph <mt_species_int_ph_from_ph>`                                                   From phase mass transfer coefficient.
+
+:ref:`mt_species_int_ph_from_ph_constant <mt_species_int_ph_from_ph_constant>`                        From phase mass transfer constant coefficient.
+
+:ref:`mt_species_int_ph_from_ph_sherwood_number <mt_species_int_ph_from_ph_sherwood_number>`   From phase mass transfer sherwood-number coefficient.
+
+:ref:`mt_species_int_ph_from_ph_udf <mt_species_int_ph_from_ph_udf>`                              From phase mass transfer user-defined coefficient.
+
+:ref:`mt_species_int_ph_overall <mt_species_int_ph_overall>`                                                      Overall mass transfer coefficient.
+
+:ref:`mt_species_int_ph_overall_constant <mt_species_int_ph_overall_constant>`                        From phase mass transfer constant coefficient.
+
+:ref:`mt_species_int_ph_overall_udf <mt_species_int_ph_overall_udf>`                              From phase mass transfer user-defined coefficient.
+
+:ref:`mt_species_int_ph_to_ph <mt_species_int_ph_to_ph>`                                                            Phase mass transfer coefficient.
+
+:ref:`mt_species_int_ph_to_ph_constant <mt_species_int_ph_to_ph_constant>`                                 Phase mass transfer constant coefficient.
+
+:ref:`mt_species_int_ph_to_ph_sherwood_number <mt_species_int_ph_to_ph_sherwood_number>`            Phase mass transfer sherwood-number coefficient.
+
+:ref:`mt_species_int_ph_to_ph_udf <mt_species_int_ph_to_ph_udf>`                                       Phase mass transfer user-defined coefficient.
+
+:ref:`mt_species_int_phase_mt_options <mt_species_int_phase_mt_options>`                                            Interphase Mass Transfer models.
+
+============================================================================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph = "ranz-marshall"  # one of: ranz-marshall, hughmark, constant, sherwood-number, zero-resistance, higbie, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_sherwood_number = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_from_ph_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_overall_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph = "ranz-marshall"  # one of: ranz-marshall, hughmark, constant, sherwood-number, zero-resistance, higbie, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_sherwood_number = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_ph_to_ph_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_int_phase_mt.mt_species_int_phase_mt_options = "Per Phase"  # one of: Per Phase, Overall
+

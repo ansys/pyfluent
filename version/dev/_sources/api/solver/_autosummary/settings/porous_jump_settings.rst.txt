@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings, setup.physics.interfaces.<name>.porous_jump_settings, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.discrete_phase, setup.physics.interfaces.<name>.porous_jump_settings.discrete_phase, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.geometry, setup.physics.interfaces.<name>.porous_jump_settings.geometry
+
+.. _porous_jump_settings:
+
+porous_jump_settings
+====================
+
+.. _porous_jump_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`porous_jump_settings <porous_jump_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.porous_jump_settings
+
+.. rubric:: Attributes
+
+========================================   =========================================================
+
+Attribute                                                                                    Summary
+
+========================================   =========================================================
+:ref:`discrete_phase <discrete_phase_3>`                                    Discrete Phase settings.
+
+:ref:`geometry <geometry_8>`                  Allows to change geometry model variables or settings.
+
+:ref:`porous_jump <porous_jump_1>`         Allows to change porous-jump model variables or settings.
+
+========================================   =========================================================
+

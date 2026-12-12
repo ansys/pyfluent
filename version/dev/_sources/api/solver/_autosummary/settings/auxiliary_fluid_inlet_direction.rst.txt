@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.x, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.x, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.y, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.y, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.z, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.z
+
+.. _auxiliary_fluid_inlet_direction:
+
+auxiliary_fluid_inlet_direction
+===============================
+
+.. _auxiliary_fluid_inlet_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`.\ :ref:`flow_directions <flow_directions>`.\ :ref:`auxiliary_fluid_inlet_direction <auxiliary_fluid_inlet_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auxiliary_fluid_inlet_direction
+
+.. rubric:: Attributes
+
+============   ==========================================================
+
+Attribute                                                         Summary
+
+============   ==========================================================
+:ref:`x <x>`   X component of the auxiliary fluid inlet direction vector.
+
+:ref:`y <y>`   Y component of the auxiliary fluid inlet direction vector.
+
+:ref:`z <z>`   Z component of the auxiliary fluid inlet direction vector.
+
+============   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.auxiliary_fluid_inlet_direction.x = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.auxiliary_fluid_inlet_direction.y = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.auxiliary_fluid_inlet_direction.z = 1.0
+

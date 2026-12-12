@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.localized_turb_init, solution.initialization.localized_turb_init, solver_session.settings.solution.initialization.localized_turb_init.enabled, solution.initialization.localized_turb_init.enabled, solver_session.settings.solution.initialization.localized_turb_init.turbulent_intensity, solution.initialization.localized_turb_init.turbulent_intensity, solver_session.settings.solution.initialization.localized_turb_init.turbulent_viscosity_ratio, solution.initialization.localized_turb_init.turbulent_viscosity_ratio
+
+.. _localized_turb_init:
+
+localized_turb_init
+===================
+
+.. _localized_turb_init_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`localized_turb_init <localized_turb_init>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.localized_turb_init
+
+.. rubric:: Attributes
+
+==============================================================   ====================================================================
+
+Attribute                                                                                                                     Summary
+
+==============================================================   ====================================================================
+:ref:`enabled <enabled_72>`                                      Enable/disable localized initialization of turbulent flow variables.
+
+:ref:`turbulent_intensity <turbulent_intensity_1>`                                                               Turbulent intensity.
+
+:ref:`turbulent_viscosity_ratio <turbulent_viscosity_ratio_1>`                                             Turbulent viscosity ratio.
+
+==============================================================   ====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.localized_turb_init.enabled = True
+   solver_session.settings.solution.initialization.localized_turb_init.turbulent_intensity = 1.0
+   solver_session.settings.solution.initialization.localized_turb_init.turbulent_viscosity_ratio = 1.0
+

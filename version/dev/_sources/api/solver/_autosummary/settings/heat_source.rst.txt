@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.option, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.option, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.value, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.value, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.profile_name, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.profile_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.field_name, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.field_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.udf, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.heat_source.udf, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.option, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.option, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.value, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.value, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.profile_name, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.profile_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.field_name, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.field_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.udf, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.udf, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.option, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.option, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.value, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.value, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.profile_name, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.profile_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.field_name, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.field_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.udf, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.heat_source.udf, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.option, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.option, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.value, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.value, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.profile_name, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.profile_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.field_name, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.field_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.udf, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.heat_source.udf
+
+.. _heat_source:
+
+heat_source
+===========
+
+.. _heat_source_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`heat_source <heat_source>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`phase <phase_26>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`heat_source <heat_source>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`phase <phase_50>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`heat_source <heat_source>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`heat_source <heat_source>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.heat_source
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <heat_source_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.heat_source.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.heat_source.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.heat_source.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.heat_source.udf = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.heat_source.value = 1.0
+

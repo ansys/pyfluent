@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.view_sync, results.graphics.views.view_sync, solver_session.settings.results.graphics.views.view_sync.add, results.graphics.views.view_sync.add, solver_session.settings.results.graphics.views.view_sync.remove, results.graphics.views.view_sync.remove
+
+.. _view_sync:
+
+view_sync
+=========
+
+.. _view_sync_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`view_sync <view_sync>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.view_sync
+
+.. rubric:: Attributes
+
+======================   =========================================================
+
+Attribute                                                                  Summary
+
+======================   =========================================================
+:ref:`add <add_9>`       Add a list of graphics windows (IDs) for synchronization.
+
+:ref:`remove <remove>`          Remove list of windows (IDs) from synchronization.
+
+======================   =========================================================
+
+.. rubric:: Methods
+
+========================   =========================================================
+
+Method                                                                       Summary
+
+========================   =========================================================
+:ref:`add_all <add_all>`         Add all graphics windows (IDs) for synchronization.
+
+:ref:`list <list_5>`       Print the IDs of the open, synchronized graphics windows.
+
+:ref:`start <start_3>`                       Start the view synchronization process.
+
+:ref:`stop <stop_3>`                              Stop view synchronization process.
+
+========================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.view_sync.add = ["name"]
+   solver_session.settings.results.graphics.views.view_sync.remove = ["name"]
+
+   solver_session.settings.results.graphics.views.view_sync.add_all()
+
+   solver_session.settings.results.graphics.views.view_sync.list()
+
+   solver_session.settings.results.graphics.views.view_sync.start(primary_window_id="name")
+
+   solver_session.settings.results.graphics.views.view_sync.stop()
+

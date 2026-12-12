@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.p2d_model_settings.cathode_i0, setup.models.battery.p2d_model_settings.cathode_i0
+
+.. _cathode_i0_1:
+
+cathode_i0
+==========
+
+.. _cathode_i0_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_i0 <cathode_i0_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_i0_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.p2d_model_settings.cathode_i0 = 1.0
+

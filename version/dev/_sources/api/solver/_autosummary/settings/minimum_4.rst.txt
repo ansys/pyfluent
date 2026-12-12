@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_surface.<name>.range.minimum, results.surfaces.iso_surface.<name>.range.minimum
+
+.. _minimum_4:
+
+minimum
+=======
+
+.. _minimum_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`range <range_3>`.\ :ref:`minimum <minimum_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.minimum_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_surface["name"].range.minimum = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.transient_controls.method, solution.run_calculation.transient_controls.method
+
+.. _method_18:
+
+method
+======
+
+.. _method_18_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`transient_controls <transient_controls>`.\ :ref:`method <method_18>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method_18
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.transient_controls.method = "CFL-Based"  # one of: CFL-Based, Error-Based, Multiphase-Specific, User-Specified, Period-Based, Frequency-Based
+

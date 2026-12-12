@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrolyte_porous.cathode_interface, setup.models.sofc.electrolyte_porous.cathode_interface
+
+.. _cathode_interface:
+
+cathode_interface
+=================
+
+.. _cathode_interface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`cathode_interface <cathode_interface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_interface
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrolyte_porous.cathode_interface = ["name"]
+

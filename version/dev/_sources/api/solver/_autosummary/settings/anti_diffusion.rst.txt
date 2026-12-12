@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.vof_parameters.interface_modeling_options.anti_diffusion, setup.models.multiphase.vof_parameters.interface_modeling_options.anti_diffusion
+
+.. _anti_diffusion:
+
+anti_diffusion
+==============
+
+.. _anti_diffusion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`vof_parameters <vof_parameters>`.\ :ref:`interface_modeling_options <interface_modeling_options>`.\ :ref:`anti_diffusion <anti_diffusion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anti_diffusion
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.vof_parameters.interface_modeling_options.anti_diffusion = True
+

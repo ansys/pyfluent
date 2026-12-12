@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.create, setup.models.battery.advanced_models.contact_resistance_locations.create
+
+.. _create_3:
+
+create
+======
+
+.. _create_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`contact_resistance_locations <contact_resistance_locations>`.\ :ref:`create <create_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_3
+
+.. rubric:: Arguments
+
+=======================   ===============================================================
+
+Argument                                                                          Summary
+
+=======================   ===============================================================
+:ref:`name <name_13>`     Physics region for which you want to create contact resistance.
+
+:ref:`value <value_22>`                                          Value in for resistance.
+
+=======================   ===============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.create(name="name", value=1.0)
+

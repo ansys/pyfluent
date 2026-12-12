@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.speed_of_sound, setup.materials.fluid.<name>.speed_of_sound, solver_session.settings.setup.materials.fluid.<name>.speed_of_sound.option, setup.materials.fluid.<name>.speed_of_sound.option, solver_session.settings.setup.materials.fluid.<name>.speed_of_sound.value, setup.materials.fluid.<name>.speed_of_sound.value, solver_session.settings.setup.materials.fluid.<name>.speed_of_sound.piecewise_linear, setup.materials.fluid.<name>.speed_of_sound.piecewise_linear, solver_session.settings.setup.materials.fluid.<name>.speed_of_sound.piecewise_polynomial, setup.materials.fluid.<name>.speed_of_sound.piecewise_polynomial, solver_session.settings.setup.materials.fluid.<name>.speed_of_sound.polynomial, setup.materials.fluid.<name>.speed_of_sound.polynomial, solver_session.settings.setup.materials.fluid.<name>.speed_of_sound.user_defined_function, setup.materials.fluid.<name>.speed_of_sound.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.piecewise_linear, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.piecewise_polynomial, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.polynomial, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.polynomial, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.user_defined_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.speed_of_sound.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.option, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.value, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.piecewise_linear, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.piecewise_polynomial, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.polynomial, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.polynomial, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.user_defined_function, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound, setup.materials.mixture.<name>.speed_of_sound, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound.option, setup.materials.mixture.<name>.speed_of_sound.option, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound.value, setup.materials.mixture.<name>.speed_of_sound.value, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound.piecewise_linear, setup.materials.mixture.<name>.speed_of_sound.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound.piecewise_polynomial, setup.materials.mixture.<name>.speed_of_sound.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound.polynomial, setup.materials.mixture.<name>.speed_of_sound.polynomial, solver_session.settings.setup.materials.mixture.<name>.speed_of_sound.user_defined_function, setup.materials.mixture.<name>.speed_of_sound.user_defined_function
+
+.. _speed_of_sound:
+
+speed_of_sound
+==============
+
+.. _speed_of_sound_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`speed_of_sound <speed_of_sound>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`speed_of_sound <speed_of_sound>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`speed_of_sound <speed_of_sound>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`speed_of_sound <speed_of_sound>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.speed_of_sound
+
+.. rubric:: Attributes
+
+======================================================   ===========================================
+
+Attribute                                                                                    Summary
+
+======================================================   ===========================================
+:ref:`option <option_47>`                                                  Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                       Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`       Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                   Property polynomial coefficients.
+
+:ref:`user_defined_function <user_defined_function_1>`               User-defined property function.
+
+:ref:`value <value_25>`                                       Constant or expression property value.
+
+======================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <speed_of_sound_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].speed_of_sound.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].speed_of_sound.user_defined_function = "name"
+   solver_session.settings.setup.materials.fluid["name"].speed_of_sound.value = 1.0
+

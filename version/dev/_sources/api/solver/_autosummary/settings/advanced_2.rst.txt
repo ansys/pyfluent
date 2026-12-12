@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced, setup.models.pemfc.advanced, solver_session.settings.setup.models.pemfc.advanced.contact_resis, setup.models.pemfc.advanced.contact_resis, solver_session.settings.setup.models.pemfc.advanced.coolant_channel, setup.models.pemfc.advanced.coolant_channel, solver_session.settings.setup.models.pemfc.advanced.stack_management, setup.models.pemfc.advanced.stack_management, solver_session.settings.setup.models.pemfc.advanced.degradation, setup.models.pemfc.advanced.degradation, solver_session.settings.setup.models.pemfc.advanced.predefined_workflow, setup.models.pemfc.advanced.predefined_workflow
+
+.. _advanced_2:
+
+advanced
+========
+
+.. _advanced_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advanced_2
+
+.. rubric:: Attributes
+
+================================================   ===========================
+
+Attribute                                                              Summary
+
+================================================   ===========================
+:ref:`contact_resis <contact_resis_1>`             Contact Resistance Regions.
+
+:ref:`coolant_channel <coolant_channel>`                   Up coolant channel.
+
+:ref:`degradation <degradation>`                   Degradation model settings.
+
+:ref:`predefined_workflow <predefined_workflow>`      Use predefined workflow.
+
+:ref:`stack_management <stack_management>`                   Stack management.
+
+================================================   ===========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.stack_management = "name"
+

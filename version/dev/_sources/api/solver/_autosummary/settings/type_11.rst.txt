@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.periodicity.type, setup.physics.interfaces.<name>.periodicity.type
+
+.. _type_11:
+
+type
+====
+
+.. _type_11_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`periodicity <periodicity>`.\ :ref:`type <type_11>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.type_11
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].periodicity.type = "none"  # one of: none, translational, rotational
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters.integration_options, setup.models.species.integration_parameters.integration_options, solver_session.settings.setup.models.species.integration_parameters.integration_options.absolute_ode_tolerance, setup.models.species.integration_parameters.integration_options.absolute_ode_tolerance, solver_session.settings.setup.models.species.integration_parameters.integration_options.relative_ode_tolerance, setup.models.species.integration_parameters.integration_options.relative_ode_tolerance
+
+.. _integration_options:
+
+integration_options
+===================
+
+.. _integration_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`.\ :ref:`integration_options <integration_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.integration_options
+
+.. rubric:: Attributes
+
+======================================================   =================================
+
+Attribute                                                                          Summary
+
+======================================================   =================================
+:ref:`absolute_ode_tolerance <absolute_ode_tolerance>`   The ODE Absolute error tolerance.
+
+:ref:`relative_ode_tolerance <relative_ode_tolerance>`   The ODE Relative error tolerance.
+
+======================================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.integration_options.absolute_ode_tolerance = 1.0
+   solver_session.settings.setup.models.species.integration_parameters.integration_options.relative_ode_tolerance = 1.0
+

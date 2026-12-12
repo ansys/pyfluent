@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.turb_chem_interaction_options.transport_time_scale_factor, setup.models.species.turb_chem_interaction_options.transport_time_scale_factor
+
+.. _transport_time_scale_factor:
+
+transport_time_scale_factor
+===========================
+
+.. _transport_time_scale_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`turb_chem_interaction_options <turb_chem_interaction_options>`.\ :ref:`transport_time_scale_factor <transport_time_scale_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transport_time_scale_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.turb_chem_interaction_options.transport_time_scale_factor = 1.0
+

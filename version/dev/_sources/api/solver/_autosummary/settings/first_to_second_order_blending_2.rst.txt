@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.solution_steering.first_to_second_order_blending, solution.run_calculation.solution_steering.first_to_second_order_blending
+
+.. _first_to_second_order_blending_2:
+
+first_to_second_order_blending
+==============================
+
+.. _first_to_second_order_blending_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`solution_steering <solution_steering>`.\ :ref:`first_to_second_order_blending <first_to_second_order_blending_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.first_to_second_order_blending_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.solution_steering.first_to_second_order_blending = 1.0
+

@@ -1,0 +1,120 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer, setup.models.discrete_phase.injections.<name>.initial_values.atomizer, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.x_center, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.x_center, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.y_center, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.y_center, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.z_center, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.z_center, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.x_virtual_origin, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.x_virtual_origin, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.y_virtual_origin, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.y_virtual_origin, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.z_virtual_origin, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.z_virtual_origin, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.x_fan_normal_vector, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.x_fan_normal_vector, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.y_fan_normal_vector, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.y_fan_normal_vector, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.z_fan_normal_vector, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.z_fan_normal_vector, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.vapor_pressure, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.vapor_pressure, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.inner_diameter, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.inner_diameter, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.outer_diameter, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.outer_diameter, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.spray_half_angle, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.spray_half_angle, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.orifice_length, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.orifice_length, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.radius_of_curvature, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.radius_of_curvature, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.constant_a, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.constant_a, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.upstream_pressure, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.upstream_pressure, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.relative_velocity, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.relative_velocity, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.mixture_quality, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.mixture_quality, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.saturation_temperature, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.saturation_temperature, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.orifice_width, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.orifice_width, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.sheet_constant, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.sheet_constant, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.ligament_constant, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.ligament_constant, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.dispersion_constant, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.dispersion_constant, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.maximum_half_angle, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.maximum_half_angle, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.flaf_fan_sheet_constant, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.flaf_fan_sheet_constant, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.atomizer_dispersion_angle, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.atomizer_dispersion_angle
+
+.. _atomizer:
+
+atomizer
+========
+
+.. _atomizer_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`atomizer <atomizer>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.atomizer
+
+.. rubric:: Attributes
+
+============================================================   =================================================
+
+Attribute                                                                                                Summary
+
+============================================================   =================================================
+:ref:`atomizer_dispersion_angle <atomizer_dispersion_angle>`                          Atomizer Dispersion Angle.
+
+:ref:`constant_a <constant_a>`                                                                       Constant A.
+
+:ref:`direction <direction_2>`                                 Lagrangian atomizer injection direction settings.
+
+:ref:`dispersion_constant <dispersion_constant>`                                            Dispersion Constant.
+
+:ref:`flaf_fan_sheet_constant <flaf_fan_sheet_constant>`                                Flat Fan Sheet Constant.
+
+:ref:`inner_diameter <inner_diameter>`                                                  Injector Inner Diameter.
+
+:ref:`ligament_constant <ligament_constant>`                                                  Ligament Constant.
+
+:ref:`maximum_half_angle <maximum_half_angle>`                                               Maximum Half Angle.
+
+:ref:`mixture_quality <mixture_quality>`                                                        Mixture Quality.
+
+:ref:`orifice_length <orifice_length>`                                                           Orifice Length.
+
+:ref:`orifice_width <orifice_width>`                                                              Orifice Width.
+
+:ref:`outer_diameter <outer_diameter>`                                                  Injector Outer Diameter.
+
+:ref:`radius_of_curvature <radius_of_curvature>`                                     Corner Radius of Curvature.
+
+:ref:`relative_velocity <relative_velocity>`                                                  Relative Velocity.
+
+:ref:`saturation_temperature <saturation_temperature>`                                          Saturation Temp.
+
+:ref:`sheet_constant <sheet_constant>`                                                           Sheet Constant.
+
+:ref:`spray_half_angle <spray_half_angle>`                                                     Spray Half Angle.
+
+:ref:`upstream_pressure <upstream_pressure>`                                                  Upstream Pressure.
+
+:ref:`vapor_pressure <vapor_pressure>`                                                           Vapor Pressure.
+
+:ref:`x_center <x_center>`                                                                             X-Center.
+
+:ref:`x_fan_normal_vector <x_fan_normal_vector>`                                            X-Fan Normal Vector.
+
+:ref:`x_virtual_origin <x_virtual_origin>`                                                     X-Virtual Origin.
+
+:ref:`y_center <y_center>`                                                                             Y-Center.
+
+:ref:`y_fan_normal_vector <y_fan_normal_vector>`                                            Y-Fan Normal Vector.
+
+:ref:`y_virtual_origin <y_virtual_origin>`                                                     Y-Virtual Origin.
+
+:ref:`z_center <z_center>`                                                                             Z-Center.
+
+:ref:`z_fan_normal_vector <z_fan_normal_vector>`                                            Z-Fan Normal Vector.
+
+:ref:`z_virtual_origin <z_virtual_origin>`                                                     Z-Virtual Origin.
+
+============================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.atomizer_dispersion_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.constant_a = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.dispersion_constant = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.flaf_fan_sheet_constant = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.inner_diameter = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.ligament_constant = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.maximum_half_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.mixture_quality = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.orifice_length = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.orifice_width = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.outer_diameter = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.radius_of_curvature = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.relative_velocity = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.saturation_temperature = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.sheet_constant = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.spray_half_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.upstream_pressure = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.vapor_pressure = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.x_center = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.x_fan_normal_vector = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.x_virtual_origin = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.y_center = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.y_fan_normal_vector = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.y_virtual_origin = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.z_center = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.z_fan_normal_vector = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.z_virtual_origin = 1.0
+

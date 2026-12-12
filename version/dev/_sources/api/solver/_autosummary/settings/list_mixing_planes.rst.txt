@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface.mixing_plane_model.list_mixing_planes, setup.turbomachinery.models.general_turbo_interface.mixing_plane_model.list_mixing_planes
+
+.. _list_mixing_planes:
+
+list_mixing_planes
+==================
+
+.. _list_mixing_planes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`.\ :ref:`mixing_plane_model <mixing_plane_model>`.\ :ref:`list_mixing_planes <list_mixing_planes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_mixing_planes
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.mixing_plane_model.list_mixing_planes()
+

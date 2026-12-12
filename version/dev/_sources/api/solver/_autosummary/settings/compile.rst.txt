@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.udf_functions.compile, setup.user_defined.udf_functions.compile
+
+.. _compile:
+
+compile
+=======
+
+.. _compile_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`udf_functions <udf_functions>`.\ :ref:`compile <compile>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compile
+
+.. rubric:: Arguments
+
+======================================================   ================================================
+
+Argument                                                                                          Summary
+
+======================================================   ================================================
+:ref:`header_files <header_files_1>`                                                    The header files.
+
+:ref:`library_name <library_name_1>`                                                   The UDF libraries.
+
+:ref:`source_files <source_files_1>`                                                    The source files.
+
+:ref:`use_built_in_compiler <use_built_in_compiler_1>`   Enable/disable the use of the built-in compiler.
+
+======================================================   ================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.udf_functions.compile(library_name="name", source_files=["file-name"], header_files=["file-name"], use_built_in_compiler=True)
+

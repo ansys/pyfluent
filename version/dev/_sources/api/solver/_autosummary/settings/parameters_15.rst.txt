@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters, parameter_workspace.parameters, solver_session.settings.parameter_workspace.parameters.enable_in_tui, parameter_workspace.parameters.enable_in_tui, solver_session.settings.parameter_workspace.parameters.input_parameters, parameter_workspace.parameters.input_parameters, solver_session.settings.parameter_workspace.parameters.output_parameters, parameter_workspace.parameters.output_parameters
+
+.. _parameters_15:
+
+parameters
+==========
+
+.. _parameters_15_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_15
+
+.. rubric:: Attributes
+
+============================================   =====================================================
+
+Attribute                                                                                    Summary
+
+============================================   =====================================================
+:ref:`enable_in_tui <enable_in_tui>`           Enable/disable parameters in the text user interface.
+
+:ref:`input_parameters <input_parameters_1>`                            The input-parameters object.
+
+:ref:`output_parameters <output_parameters>`                           The output-parameters object.
+
+============================================   =====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.enable_in_tui = True
+

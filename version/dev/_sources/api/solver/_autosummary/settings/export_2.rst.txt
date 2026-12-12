@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change.export, design.design_tool.design_change.export, solver_session.settings.design.parameterize_and_explore.design_change.export, design.parameterize_and_explore.design_change.export, solver_session.settings.design.gradient_based.design_tool.design_change.export, design.gradient_based.design_tool.design_change.export
+
+.. _export_2:
+
+export
+======
+
+.. _export_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_2
+
+.. rubric:: Methods
+
+====================================================   ========================================================
+
+Method                                                                                                  Summary
+
+====================================================   ========================================================
+:ref:`cad <cad>`                                       Export specified surfaces from 3D cases as an .stl file.
+
+:ref:`expected_changes <expected_changes>`                                      Write expected changes to file.
+
+:ref:`optimal_displacements <optimal_displacements>`                 Export the computed optimal displacements.
+
+:ref:`stl_surfaces <stl_surfaces>`                     Export specified surfaces from 3D cases as an .stl file.
+
+====================================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <export_2_access>` listed above.
+
+.. code-block:: python
+
+   # units: one of: mm, cm, m, in, ft
+   solver_session.settings.design.design_tool.design_change.export.cad(base_cad="file-name", base_stl="file-name", new_stl="file-name", new_cad="file-name", cad_feature_tolerance=1.0, units="mm", detach_bodies=True, remove_inputs=True, new_body_suffix="name")
+
+   solver_session.settings.design.design_tool.design_change.export.expected_changes(file_name="file-name", append_data=True)
+
+   solver_session.settings.design.design_tool.design_change.export.optimal_displacements(file_name="file-name")
+
+   solver_session.settings.design.design_tool.design_change.export.stl_surfaces(surfaces=["name"], file_name="file-name", merge_surfaces=True)
+
+   solver_session.settings.design.design_tool.design_change.export = "name"
+

@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry, setup.dynamic_mesh.dynamic_zones.<name>.geometry, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.definition, setup.dynamic_mesh.dynamic_zones.<name>.geometry.definition, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def, setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.cylinder_def, setup.dynamic_mesh.dynamic_zones.<name>.geometry.cylinder_def, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def, setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.geom_udf, setup.dynamic_mesh.dynamic_zones.<name>.geometry.geom_udf, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.feature_detection, setup.dynamic_mesh.dynamic_zones.<name>.geometry.feature_detection
+
+.. _geometry_11:
+
+geometry
+========
+
+.. _geometry_11_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometry_11
+
+.. rubric:: Attributes
+
+============================================   ==========================
+
+Attribute                                                         Summary
+
+============================================   ==========================
+:ref:`cylinder_def <cylinder_def>`                  'cylinder_def' child.
+
+:ref:`definition <definition_1>`                      'definition' child.
+
+:ref:`feature_detection <feature_detection>`   'feature_detection' child.
+
+:ref:`geom_udf <geom_udf>`                              'geom_udf' child.
+
+:ref:`plane_def <plane_def>`                           'plane_def' child.
+
+:ref:`surf_rev_def <surf_rev_def>`                  'surf_rev_def' child.
+
+============================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.definition = "faceted"  # one of: faceted, plane, cylinder, user-defined, surface-of-revolution, unspecified
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.geom_udf = "name"
+

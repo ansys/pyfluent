@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.contact_detection.face_zones, setup.dynamic_mesh.options.contact_detection.face_zones, solver_session.settings.solution.report_definitions.mesh.<name>.face_zones, solution.report_definitions.mesh.<name>.face_zones
+
+.. _face_zones_2:
+
+face_zones
+==========
+
+.. _face_zones_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`contact_detection <contact_detection>`.\ :ref:`face_zones <face_zones_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`mesh <mesh_1>`\ ``["name"]``.\ :ref:`face_zones <face_zones_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.face_zones_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <face_zones_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.face_zones = ["name"]
+

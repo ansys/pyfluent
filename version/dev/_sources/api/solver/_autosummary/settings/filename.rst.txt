@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _filename:
+
+filename
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.filename
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models.read_from_file(filename="file-name")
+

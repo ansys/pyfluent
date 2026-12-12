@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model, setup.models.species.partially_premixed_model_options.premix.flame_speed_model, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.flame_speed, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.flame_speed, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_length_scale_constant, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_length_scale_constant, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_flame_speed_constant, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_flame_speed_constant, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.stretch_factor_coeff, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.stretch_factor_coeff, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.wall_damping_coeff, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.wall_damping_coeff, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_schmidt_number, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_schmidt_number, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_length_scale_constant_rans, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_length_scale_constant_rans, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_flame_speed_constant_rans, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_flame_speed_constant_rans, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.ewald_corrector, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.ewald_corrector, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.blint_modifier, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.blint_modifier, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_b1_coefficient, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_b1_coefficient, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_b3_coefficient, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_b3_coefficient, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_cs_coefficient, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_cs_coefficient, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.ewald_exponent_q, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.ewald_exponent_q
+
+.. _flame_speed_model:
+
+flame_speed_model
+=================
+
+.. _flame_speed_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`premix <premix>`.\ :ref:`flame_speed_model <flame_speed_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flame_speed_model
+
+.. rubric:: Attributes
+
+==================================================================================   =======================================
+
+Attribute                                                                                                            Summary
+
+==================================================================================   =======================================
+:ref:`blint_modifier <blint_modifier>`                                                        Enable/disable Blint Modifier.
+
+:ref:`ewald_corrector <ewald_corrector>`                                                     Enable/disable Ewald Corrector.
+
+:ref:`ewald_exponent_q <ewald_exponent_q>`                                                                 Ewald Exponent q.
+
+:ref:`flame_speed <flame_speed>`                                                                          Flame Speed Model.
+
+:ref:`peters_b1_coefficient <peters_b1_coefficient>`                                                  Peters B1 Coefficient.
+
+:ref:`peters_b3_coefficient <peters_b3_coefficient>`                                                  Peters B3 Coefficient.
+
+:ref:`peters_cs_coefficient <peters_cs_coefficient>`                                                  Peters Cs Coefficient.
+
+:ref:`stretch_factor_coeff <stretch_factor_coeff>`                                               Stretch Factor Coefficient.
+
+:ref:`turbulent_flame_speed_constant <turbulent_flame_speed_constant>`                       Turbulent Flame Speed Constant.
+
+:ref:`turbulent_flame_speed_constant_rans <turbulent_flame_speed_constant_rans>`      Turbulent Flame Speed Constant (RANS).
+
+:ref:`turbulent_length_scale_constant <turbulent_length_scale_constant>`                    Turbulent Length Scale Constant.
+
+:ref:`turbulent_length_scale_constant_rans <turbulent_length_scale_constant_rans>`   Turbulent Length Scale Constant (RANS).
+
+:ref:`turbulent_schmidt_number <turbulent_schmidt_number_1>`                                       Turbulent Schmidt Number.
+
+:ref:`wall_damping_coeff <wall_damping_coeff>`                                                     Wall Damping Coefficient.
+
+==================================================================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.blint_modifier = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.ewald_corrector = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.ewald_exponent_q = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.flame_speed = "peters"  # one of: peters, zimont
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_b1_coefficient = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_b3_coefficient = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.peters_cs_coefficient = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.stretch_factor_coeff = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_flame_speed_constant = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_flame_speed_constant_rans = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_length_scale_constant = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_length_scale_constant_rans = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.turbulent_schmidt_number = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.wall_damping_coeff = 1.0
+

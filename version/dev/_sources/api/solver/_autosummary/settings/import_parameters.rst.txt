@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.impedance_data_fitting.import_parameters, setup.general.impedance_data_fitting.import_parameters
+
+.. _import_parameters:
+
+import_parameters
+=================
+
+.. _import_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`impedance_data_fitting <impedance_data_fitting>`.\ :ref:`import_parameters <import_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_parameters
+
+.. rubric:: Arguments
+
+==============================   =============================================================
+
+Argument                                                                               Summary
+
+==============================   =============================================================
+:ref:`model_file <model_file>`                         The impedance parameter file to import.
+
+:ref:`zone_name <zone_name_5>`   The boundary zone ID or name to apply imported parameters to.
+
+==============================   =============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.import_parameters(model_file="file-name", zone_name="name")
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.auto_options.delete_local_tolerance, setup.mesh_interfaces.auto_options.delete_local_tolerance
+
+.. _delete_local_tolerance:
+
+delete_local_tolerance
+======================
+
+.. _delete_local_tolerance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`auto_options <auto_options>`.\ :ref:`delete_local_tolerance <delete_local_tolerance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_local_tolerance
+
+.. rubric:: Arguments
+
+================================   ===============================================
+
+Argument                                                                   Summary
+
+================================   ===============================================
+:ref:`delete_all <delete_all_1>`   Enable delete all or selected local tolerances.
+
+:ref:`zones <zones_5>`                         Zones for deleting local tolerance.
+
+================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.delete_local_tolerance(delete_all=True, zones=["name"])
+

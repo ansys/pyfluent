@@ -1,0 +1,113 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set, parallel.partition.set, solver_session.settings.parallel.partition.set.across_zone_boundaries, parallel.partition.set.across_zone_boundaries, solver_session.settings.parallel.partition.set.cell_function, parallel.partition.set.cell_function, solver_session.settings.parallel.partition.set.load_distribution, parallel.partition.set.load_distribution, solver_session.settings.parallel.partition.set.merge, parallel.partition.set.merge, solver_session.settings.parallel.partition.set.partition_origin_vector, parallel.partition.set.partition_origin_vector, solver_session.settings.parallel.partition.set.pre_test, parallel.partition.set.pre_test, solver_session.settings.parallel.partition.set.smooth, parallel.partition.set.smooth, solver_session.settings.parallel.partition.set.print_verbosity, parallel.partition.set.print_verbosity, solver_session.settings.parallel.partition.set.origin, parallel.partition.set.origin, solver_session.settings.parallel.partition.set.laplace_smoothing, parallel.partition.set.laplace_smoothing, solver_session.settings.parallel.partition.set.nfaces_as_weights, parallel.partition.set.nfaces_as_weights, solver_session.settings.parallel.partition.set.face_area_as_weights, parallel.partition.set.face_area_as_weights, solver_session.settings.parallel.partition.set.layering, parallel.partition.set.layering, solver_session.settings.parallel.partition.set.solid_thread_weight, parallel.partition.set.solid_thread_weight, solver_session.settings.parallel.partition.set.stretched_mesh_enhancement, parallel.partition.set.stretched_mesh_enhancement, solver_session.settings.parallel.partition.set.particle_weight, parallel.partition.set.particle_weight, solver_session.settings.parallel.partition.set.dsmc_particle_weight, parallel.partition.set.dsmc_particle_weight, solver_session.settings.parallel.partition.set.vof_free_surface_weight, parallel.partition.set.vof_free_surface_weight, solver_session.settings.parallel.partition.set.isat_weight, parallel.partition.set.isat_weight, solver_session.settings.parallel.partition.set.stiff_chemistry_weight, parallel.partition.set.stiff_chemistry_weight, solver_session.settings.parallel.partition.set.fluid_solid_rebalance_after_read_case, parallel.partition.set.fluid_solid_rebalance_after_read_case, solver_session.settings.parallel.partition.set.model_weighted_partition, parallel.partition.set.model_weighted_partition, solver_session.settings.parallel.partition.set.dpm_load_balancing, parallel.partition.set.dpm_load_balancing
+
+.. _set_3:
+
+set
+===
+
+.. _set_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_3
+
+.. rubric:: Attributes
+
+====================================================================================   ==========================================================================================
+
+Attribute                                                                                                                                                                 Summary
+
+====================================================================================   ==========================================================================================
+:ref:`across_zone_boundaries <across_zone_boundaries>`                                                                               Enable partitioning across zone boundaries?.
+
+:ref:`cell_function <cell_function_2>`                                                                                                                             Cell function.
+
+:ref:`dpm_load_balancing <dpm_load_balancing>`                                                                                           Enable automatic load balancing for DPM.
+
+:ref:`dsmc_particle_weight <dsmc_particle_weight>`                                                                                                   DSMC particle number weight.
+
+:ref:`face_area_as_weights <face_area_as_weights>`                                                                                           Use face area as connection weights.
+
+:ref:`fluid_solid_rebalance_after_read_case <fluid_solid_rebalance_after_read_case>`   Use optimal repartitioning after reading case file with significant solid and fluid zones.
+
+:ref:`isat_weight <isat_weight>`                                                                                                                                     ISAT weight.
+
+:ref:`laplace_smoothing <laplace_smoothing>`                                                                             Laplace smoothing options for mesh with stretched cells.
+
+:ref:`layering <layering_1>`                                                                                                                       Use layering for partitioning.
+
+:ref:`load_distribution <load_distribution>`                                                                                                               Partition load vector.
+
+:ref:`merge <merge>`                                                                                                                              Partition merging optimization.
+
+:ref:`model_weighted_partition <model_weighted_partition>`                                                                                              Model weighted partition.
+
+:ref:`nfaces_as_weights <nfaces_as_weights>`                                                                                                      Use number of faces as weights.
+
+:ref:`origin <origin_14>`                                                                                                                         Partition merging optimization.
+
+:ref:`particle_weight <particle_weight>`                                                                                                                     DPM particle weight.
+
+:ref:`partition_origin_vector <partition_origin_vector>`                                                                                             The partition origin vector.
+
+:ref:`pre_test <pre_test_1>`                                                                                                                  Partition pre-testing optimization.
+
+:ref:`print_verbosity <print_verbosity>`                                                                                                               Partition print verbosity.
+
+:ref:`smooth <smooth_1>`                                                                                                                        Partition smoothing optimization.
+
+:ref:`solid_thread_weight <solid_thread_weight>`                                                                                                        Use solid thread weights.
+
+:ref:`stiff_chemistry_weight <stiff_chemistry_weight>`                                                                                                    Stiff Chemistry weight.
+
+:ref:`stretched_mesh_enhancement <stretched_mesh_enhancement>`                                                                         Enhancement for mesh with stretched cells.
+
+:ref:`vof_free_surface_weight <vof_free_surface_weight>`                                                                                                 VOF free surface weight.
+
+====================================================================================   ==========================================================================================
+
+.. rubric:: Methods
+
+====================================   =========================================
+
+Method                                                                   Summary
+
+====================================   =========================================
+:ref:`across_zones <across_zones_1>`   Enable partitioning by zone or by domain.
+
+:ref:`all_off <all_off>`                               Disable all optimization.
+
+:ref:`all_on <all_on>`                                  Enable all optimization.
+
+====================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.across_zone_boundaries = True
+   solver_session.settings.parallel.partition.set.cell_function = "name"
+   solver_session.settings.parallel.partition.set.face_area_as_weights = True
+   solver_session.settings.parallel.partition.set.fluid_solid_rebalance_after_read_case = True
+   solver_session.settings.parallel.partition.set.load_distribution = [1.0]
+   solver_session.settings.parallel.partition.set.model_weighted_partition = True
+   solver_session.settings.parallel.partition.set.origin = [1.0]
+   solver_session.settings.parallel.partition.set.pre_test = True
+   solver_session.settings.parallel.partition.set.print_verbosity = 1
+
+   solver_session.settings.parallel.partition.set.across_zones(across_zone_boundaries=True)
+
+   solver_session.settings.parallel.partition.set.all_off()
+
+   solver_session.settings.parallel.partition.set.all_on()
+

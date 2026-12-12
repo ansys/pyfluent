@@ -1,0 +1,2460 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings, solver_session.settings.file, solver_session.settings.mesh, solver_session.settings.server, solver_session.settings.setup, solver_session.settings.solution, solver_session.settings.results, solver_session.settings.design, solver_session.settings.parameter_workspace, solver_session.settings.parallel, solver_session.settings.transient_post_processing
+
+.. _ref_root:
+
+Settings APIs
+=============
+
+.. rubric:: Settings
+
+Click the arrow beside a name to expand it. Names shown as bullets have no sub-settings.
+
+.. container:: settings-tree
+
+   .. dropdown:: design — Access Design and Optimization tools.
+
+      :ref:`Open design <design>`
+
+      .. dropdown:: design\_tool — Gradient-based design tool object.
+
+         :ref:`Open design_tool <design_tool>`
+
+         .. dropdown:: design\_change — Design change object.
+
+            :ref:`Open design_change <design_change>`
+
+            * :ref:`export <export_2>` — Design tool export object.
+            * :ref:`history <history>` — Design tool history object.
+            * :ref:`parameters <parameters_12>` — Design change parameter.
+            * :ref:`preview <preview_1>` — Design tool export object.
+            * :ref:`results <results_1>` — Design results information.
+
+         .. dropdown:: design\_conditions — Design conditions object.
+
+            :ref:`Open design_conditions <design_conditions>`
+
+            * :ref:`definition <definition_5>` — Old design condition definitions. This has been migrated to definitions with an "s" where the various design condition types are contained in different dictionaries.
+            * :ref:`definitions <definitions_2>` — Design condition definitions.
+            * :ref:`options <options_27>` — Design conditions options object.
+            * :ref:`selection <selection_1>` — Selected design conditions.
+
+         .. dropdown:: morpher — Design tool morphing object.
+
+            :ref:`Open morpher <morpher>`
+
+            * :ref:`constraint_method <constraint_method>` — With the enhanced constraint method, the specified morphing method will drive the free-form deformation based on the design objective and the region condition.
+            * :ref:`method <method_26>` — Mesh morphing method to smooth the surface sensitivity field and to provide smooth distortions not only of the boundary mesh.
+            * :ref:`numerics <numerics_1>` — Design tool numerics object.
+
+         .. dropdown:: objectives — Objectives used in the design change tool.
+
+            :ref:`Open objectives <objectives>`
+
+            * :ref:`definitions <definitions_1>` — Objectives used in design change tool.
+            * :ref:`freeform_scaling_scheme <freeform_scaling_scheme>` — Controls how the overall scaling factor for the design change magnitude is interpreted.
+            * :ref:`include_current_data <include_current_data>` — Include current objective data.
+            * :ref:`manage_data <manage_data>` — Manage sensitivitity data.
+
+         .. dropdown:: region — Design tool region object.
+
+            :ref:`Open region <region>`
+
+            * :ref:`auto_display <auto_display>` — Auto-display bounding region.
+            * :ref:`cartesian <cartesian>` — Design tool cartesian region object.
+            * :ref:`cylindrical <cylindrical>` — Design tool cartesian region object.
+            * :ref:`modifiable_location <modifiable_location>` — Modifiable design zones.
+            * :ref:`modifiable_zones <modifiable_zones>` — Modifiable design zones.
+            * :ref:`region_type <region_type>` — Design region type.
+            * :ref:`show_bounding_region <show_bounding_region>` — Show bounding region.
+
+      * :ref:`enabled <enabled_84>` — Toggle to enable adjoint module.
+
+      .. dropdown:: geometry — Geometry object.
+
+         :ref:`Open geometry <geometry_14>`
+
+         * :ref:`enabled <enabled_84>` — Toggle to enable adjoint module.
+
+      .. dropdown:: gradient\_based — Gradient-based design object.
+
+         :ref:`Open gradient_based <gradient_based>`
+
+         .. dropdown:: design\_tool — Gradient-based design tool object.
+
+            :ref:`Open design_tool <design_tool>`
+
+            * :ref:`design_change <design_change>` — Design change object.
+            * :ref:`design_conditions <design_conditions>` — Design conditions object.
+            * :ref:`morpher <morpher>` — Design tool morphing object.
+            * :ref:`objectives <objectives>` — Objectives used in the design change tool.
+            * :ref:`region <region>` — Design tool region object.
+
+         * :ref:`enabled <enabled_84>` — Toggle to enable adjoint module.
+
+         .. dropdown:: observables — Adjoint observables object.
+
+            :ref:`Open observables <observables>`
+
+            * :ref:`definition <definition_3>` — Old observables definitions. This has been migrated to definitions with an "s" where the various observable types are contained in different dictionaries.
+            * :ref:`definitions <definitions>` — Adjoint observables definition object.
+            * :ref:`named_expressions <named_expressions>` — Accesses the interface for creating and managing named expressions.
+            * :ref:`selection <selection>` — Observable selection object.
+
+         .. dropdown:: optimizer — Gradient-based optimizer object.
+
+            :ref:`Open optimizer <optimizer>`
+
+            * :ref:`calculation <calculation_1>` — Optimizer calculation commands.
+            * :ref:`calculation_activities <calculation_activities_1>` — Calculation activities object.
+            * :ref:`objectives <objectives_1>` — Optimizer objectives.
+            * :ref:`settings <settings_9>` — Optimizer settings.
+            * :ref:`turbulence_model_design_tool <turbulence_model_design_tool>` — Turbulence model design tool settings.
+
+         .. dropdown:: utilities — Adjoint utilities object.
+
+            :ref:`Open utilities <utilities>`
+
+            * :ref:`expert <expert_14>` — Expert utilities object.
+            * :ref:`interpolate <interpolate_2>` — Interpolation utilities object.
+
+      .. dropdown:: observables — Adjoint observables object.
+
+         :ref:`Open observables <observables>`
+
+         * :ref:`definition <definition_3>` — Old observables definitions. This has been migrated to definitions with an "s" where the various observable types are contained in different dictionaries.
+
+         .. dropdown:: definitions — Adjoint observables definition object.
+
+            :ref:`Open definitions <definitions>`
+
+            * :ref:`arithmetic_average <arithmetic_average>` — Arithmetic average observable definitions.
+            * :ref:`fixed_value <fixed_value>` — Fixed value observable definitions.
+            * :ref:`force <force_1>` — Force observable definitions.
+            * :ref:`linear_combination <linear_combination>` — Linear combination observable definitions.
+            * :ref:`mean_variance <mean_variance>` — Mean-variance observable definitions.
+            * :ref:`moment_of_force <moment_of_force>` — Moment of force observable definitions.
+            * :ref:`pressure_drop <pressure_drop_1>` — Pressure drop observable definitions.
+            * :ref:`product <product>` — Product observable definitions.
+            * :ref:`quadratic_penalty <quadratic_penalty>` — Quadratic penalty observable definitions.
+            * :ref:`ratio <ratio_2>` — Ratio observable definitions.
+            * :ref:`surface_integral <surface_integral>` — Surface integral observable definitions.
+            * :ref:`swirl <swirl>` — Swirl observable definitions.
+            * :ref:`unary_operation <unary_operation>` — Unary operation observable definitions.
+            * :ref:`volume_integral <volume_integral_1>` — Volume integral observable definitions.
+
+         * :ref:`named_expressions <named_expressions>` — Accesses the interface for creating and managing named expressions.
+
+         .. dropdown:: selection — Observable selection object.
+
+            :ref:`Open selection <selection>`
+
+            * :ref:`adjoint_observable <adjoint_observable>` — The observable used for adjoint evaluation.
+
+      .. dropdown:: optimizer — Gradient-based optimizer object.
+
+         :ref:`Open optimizer <optimizer>`
+
+         * :ref:`calculation <calculation_1>` — Optimizer calculation commands.
+
+         .. dropdown:: calculation\_activities — Calculation activities object.
+
+            :ref:`Open calculation_activities <calculation_activities_1>`
+
+            * :ref:`autosave <autosave_1>` — Optimizer reporting object.
+            * :ref:`execute_commands <execute_commands_2>` — Execute commands during optimization.
+            * :ref:`monitor <monitor_4>` — Calculation activities monitor object.
+
+         .. dropdown:: objectives — Optimizer objectives.
+
+            :ref:`Open objectives <objectives_1>`
+
+            * :ref:`definitions <definitions_3>` — Objectives with various parameters and conditions.
+            * :ref:`objectives <objectives_2>` — Objectives with various parameters and conditions.
+            * :ref:`observables <observables_1>` — Optimizer observables.
+            * :ref:`operating_conditions <operating_conditions_1>` — Operating conditions for multiobjective optimization.
+
+         .. dropdown:: settings — Optimizer settings.
+
+            :ref:`Open settings <settings_9>`
+
+            * :ref:`adjoint_iterations <adjoint_iterations_2>` — Number of adjoint iterations.
+            * :ref:`convergence_criteria <convergence_criteria>` — Convergence criteria for optimization problem.
+            * :ref:`current_design_iteration <current_design_iteration>` — Current design iteration.
+            * :ref:`design_iterations <design_iterations>` — Number of design iterations.
+            * :ref:`flow_iterations <flow_iterations_1>` — Number of flow iterations.
+            * :ref:`mesh_quality <mesh_quality>` — Mesh quality settings.
+            * :ref:`method <method_30>` — Optimizer search length method.
+            * :ref:`optimizer_type <optimizer_type>` — Optimizer type.
+
+         .. dropdown:: turbulence\_model\_design\_tool — Turbulence model design tool settings.
+
+            :ref:`Open turbulence_model_design_tool <turbulence_model_design_tool>`
+
+            * :ref:`design_region <design_region>` — Design zones for turbulence model optimization.
+            * :ref:`design_variables <design_variables>` — Turbulence model design variables settings.
+            * :ref:`model <model_10>` — Model management object.
+
+      .. dropdown:: parameterize\_and\_explore — Parameterize and explore object.
+
+         :ref:`Open parameterize_and_explore <parameterize_and_explore>`
+
+         .. dropdown:: design\_change — Design change object.
+
+            :ref:`Open design_change <design_change>`
+
+            * :ref:`export <export_2>` — Design tool export object.
+            * :ref:`history <history>` — Design tool history object.
+            * :ref:`parameters <parameters_12>` — Design change parameter.
+            * :ref:`preview <preview_1>` — Design tool export object.
+            * :ref:`results <results_1>` — Design results information.
+
+         .. dropdown:: design\_conditions — Design conditions object.
+
+            :ref:`Open design_conditions <design_conditions>`
+
+            * :ref:`definition <definition_5>` — Old design condition definitions. This has been migrated to definitions with an "s" where the various design condition types are contained in different dictionaries.
+            * :ref:`definitions <definitions_2>` — Design condition definitions.
+            * :ref:`options <options_27>` — Design conditions options object.
+            * :ref:`selection <selection_1>` — Selected design conditions.
+
+         .. dropdown:: morpher — Design tool morphing object.
+
+            :ref:`Open morpher <morpher>`
+
+            * :ref:`constraint_method <constraint_method>` — With the enhanced constraint method, the specified morphing method will drive the free-form deformation based on the design objective and the region condition.
+            * :ref:`method <method_26>` — Mesh morphing method to smooth the surface sensitivity field and to provide smooth distortions not only of the boundary mesh.
+            * :ref:`numerics <numerics_1>` — Design tool numerics object.
+
+         .. dropdown:: objectives — Objectives used in the design change tool.
+
+            :ref:`Open objectives <objectives>`
+
+            * :ref:`definitions <definitions_1>` — Objectives used in design change tool.
+            * :ref:`freeform_scaling_scheme <freeform_scaling_scheme>` — Controls how the overall scaling factor for the design change magnitude is interpreted.
+            * :ref:`include_current_data <include_current_data>` — Include current objective data.
+            * :ref:`manage_data <manage_data>` — Manage sensitivitity data.
+
+         .. dropdown:: region — Design tool region object.
+
+            :ref:`Open region <region>`
+
+            * :ref:`auto_display <auto_display>` — Auto-display bounding region.
+            * :ref:`cartesian <cartesian>` — Design tool cartesian region object.
+            * :ref:`cylindrical <cylindrical>` — Design tool cartesian region object.
+            * :ref:`modifiable_location <modifiable_location>` — Modifiable design zones.
+            * :ref:`modifiable_zones <modifiable_zones>` — Modifiable design zones.
+            * :ref:`region_type <region_type>` — Design region type.
+            * :ref:`show_bounding_region <show_bounding_region>` — Show bounding region.
+
+      .. dropdown:: sensitivity\_analysis — Sensitivity analysis object.
+
+         :ref:`Open sensitivity_analysis <sensitivity_analysis>`
+
+         .. dropdown:: automation — Run sensitivity-analysis reports and result graphics.
+
+            :ref:`Open automation <automation>`
+
+            * :ref:`file_output <file_output>` — Options for writing sensitivity analysis report output to file.
+            * :ref:`observable <observable_2>` — Observable used when running sensitivity analysis.
+            * :ref:`options <options_26>` — Sensitivity analysis report options.
+            * :ref:`solvers <solvers>` — Required solvers before running analysis.
+
+         .. dropdown:: calculation — The adjoint calculation object.
+
+            :ref:`Open calculation <calculation>`
+
+            * :ref:`calculation_activities <calculation_activities>` — The calculation activities object.
+            * :ref:`initialize_stabilization <initialize_stabilization>` — The stabilization initialization object.
+            * :ref:`iteration_count <iteration_count>` — Number of adjoint iterations.
+
+         .. dropdown:: controls — The adjoint controls object.
+
+            :ref:`Open controls <controls_2>`
+
+            * :ref:`advancement_controls <advancement_controls>` — The adjoint controls object.
+            * :ref:`stabilization <stabilization_2>` — The adjoint stabilization controls object.
+
+         * :ref:`methods <methods_4>` — The adjoint solution methods object.
+
+         .. dropdown:: monitors — The residual monitors object.
+
+            :ref:`Open monitors <monitors>`
+
+            * :ref:`adjoint_equations <adjoint_equations_1>` — Monitors the solution of adjoint equations during optimization.
+            * :ref:`curves <curves>` — Parameters for curves.
+            * :ref:`options <options_24>` — Sets options for monitoring adjoint-based optimization progress.
+
+         .. dropdown:: postprocessing — Adjoint postprocessing object.
+
+            :ref:`Open postprocessing <postprocessing>`
+
+            * :ref:`options <options_25>` — The postprocessing options object.
+            * :ref:`reporting <reporting>` — Adjoint reporting object.
+
+      .. dropdown:: utilities — Adjoint utilities object.
+
+         :ref:`Open utilities <utilities>`
+
+         .. dropdown:: expert — Expert utilities object.
+
+            :ref:`Open expert <expert_14>`
+
+            * :ref:`diagnosis <diagnosis>` — Diagnosis utilities object.
+            * :ref:`match_fluent_flux_type <match_fluent_flux_type>` — Match the flux type between flow solver and adjoint solver.
+
+         * :ref:`interpolate <interpolate_2>` — Interpolation utilities object.
+
+   .. dropdown:: file — Import and export several kinds of files. Files that are read include mesh, case, data, profile, Scheme, and journal files. Files that are written include case, data, profile, journal, and transcript files.
+
+      :ref:`Open file <file>`
+
+      * :ref:`async_optimize <async_optimize>` — Specifies whether to optimize file IO using scratch disks and asynchronous operations.
+      * :ref:`auto_merge_zones <auto_merge_zones>` — Specifies whether to merge cell/face zones automatically during case reading.
+
+      .. dropdown:: batch\_options — The batch options.
+
+         :ref:`Open batch_options <batch_options>`
+
+         * :ref:`confirm_overwrite <confirm_overwrite>` — Specifies whether to confirm attempts to overwrite existing files.
+         * :ref:`exit_on_error <exit_on_error>` — Specifies whether to exit the when error occurs.
+         * :ref:`hide_answer <hide_answer>` — Specifies whether to hide questions in the command line interface.
+         * :ref:`redisplay_question <redisplay_question>` — Specifies whether to redisplay the questions in the command line interface.
+
+      * :ref:`binary_legacy_files <binary_legacy_files>` — Specifies whether to write binary or text format case and data files.
+      * :ref:`cff_files <cff_files>` — Specifies whether to write ANSYS common fluids format (CFF) files or legacy case and data files.
+
+      .. dropdown:: cffio\_options — CFF I/O options.
+
+         :ref:`Open cffio_options <cffio_options>`
+
+         * :ref:`compression_level <compression_level>` — 0 => no compression, 1 => best compression speed; least compression, 9 => best compression ratio, slowetst speed.
+         * :ref:`io_mode <io_mode>` — CFF I/O mode.
+         * :ref:`single_precision_data <single_precision_data>` — Specifies whether the double-precision solver saves single-precision data when writing CFF data files.
+
+      * :ref:`convert_hanging_nodes_during_read <convert_hanging_nodes_during_read>` — Specifies whether meshes with hanging-nodes will be converted to polyhedra while reading.
+
+      .. dropdown:: export — Export files.
+
+         :ref:`Open export <export>`
+
+         .. dropdown:: sc\_def\_file\_settings — File object.
+
+            :ref:`Open sc_def_file_settings <sc_def_file_settings>`
+
+            * :ref:`enable_auto_creation_of_scp_file <enable_auto_creation_of_scp_file>` — Enable/disable automatic creation of scp file during case write.
+
+         .. dropdown:: settings — The export settings object.
+
+            :ref:`Open settings <settings>`
+
+            * :ref:`cgns_default_cellsize_changes <cgns_default_cellsize_changes>` — Enable/disable default CGNS cellsize correction.
+            * :ref:`cgns_enhance_poly_export_performance <cgns_enhance_poly_export_performance>` — Disable NGON_n performance improvements if experiencing issues with exporting polyhedral elements to cgns.
+            * :ref:`cgns_export_filetype <cgns_export_filetype>` — HDF5 or ADF as file format for CGNS.
+            * :ref:`cgns_familyname <cgns_familyname>` — Specifies that boundary conditions are FamilySpecified in CGSN ZoneBC_t.
+            * :ref:`cgns_merge_ngons_to_single_ngon <cgns_merge_ngons_to_single_ngon>` — Merges multiple CGNS NGON_n s to single NGON_n.
+            * :ref:`cgns_mesh_type <cgns_mesh_type>` — Specifies whether the mesh is mixed (default), its native format, or polyhedral.
+            * :ref:`cgns_polyhedral_cpu_threads <cgns_polyhedral_cpu_threads>` — CPU threads for CGNS Poly export.
+            * :ref:`cgns_separate_cellzones <cgns_separate_cellzones>` — Exports separate CGNS zone_t for individual cell zone.
+
+      .. dropdown:: import\_ — Import files.
+
+         :ref:`Open import_ <import_>`
+
+         * :ref:`create_zones_from_ccl <create_zones_from_ccl>` — Specifies whether to create zones from the physics data objects.
+
+      * :ref:`interpolate <interpolate>` — The interpolate object.
+      * :ref:`parametric_project <parametric_project>` — Parametric Project Management Commands.
+
+      .. dropdown:: project — Standalone Fluent Project management commands.
+
+         :ref:`Open project <project>`
+
+         .. dropdown:: simulation — Manage simulations within the current Fluent project.
+
+            :ref:`Open simulation <simulation>`
+
+            * :ref:`run <run>` — Manage runs within the current simulation.
+
+      * :ref:`single_precision_coordinates <single_precision_coordinates>` — Specifies whether to write nodal coordinates in single precision.
+
+      .. dropdown:: table\_file\_manager — The table file manager object.
+
+         :ref:`Open table_file_manager <table_file_manager>`
+
+         * :ref:`rgp_saturation_properties <rgp_saturation_properties>` — RGP Material Saturation Properties Interface - Read and manage RGP material names for saturation property computation.
+
+      * :ref:`write_pdat <write_pdat>` — Specifies whether to attempt to save pdat files.
+
+   .. dropdown:: mesh — Provides access to mesh operations such as generation, transformation, repair, import/export and more.
+
+      :ref:`Open mesh <mesh>`
+
+      .. dropdown:: adapt — The adaption object.
+
+         :ref:`Open adapt <adapt>`
+
+         * :ref:`coarsening_criteria <coarsening_criteria>` — Expression for coarsening criterion.
+         * :ref:`free_hierarchy <free_hierarchy>` — Delete the adaption hierarchy.
+
+         .. dropdown:: geometry — The adaption geometry object.
+
+            :ref:`Open geometry <geometry_2>`
+
+            * :ref:`manage <manage>` — The adaption geometry management object.
+            * :ref:`reconstruct_geometry <reconstruct_geometry>` — Enable/Disable geometry based adaption.
+
+         * :ref:`manage_criteria <manage_criteria>` — The adaption criteria management object.
+         * :ref:`manual_coarsening_criteria <manual_coarsening_criteria>` — Expression for manual coarsening criterion.
+         * :ref:`manual_refinement_criteria <manual_refinement_criteria>` — Expression for manual refinement criterion.
+
+         .. dropdown:: multi\_layer\_refinement — The multiple boundary layer refinement object.
+
+            :ref:`Open multi_layer_refinement <multi_layer_refinement>`
+
+            * :ref:`boundary_list <boundary_list_1>` — 'boundary_list' child.
+            * :ref:`layer_count <layer_count_1>` — Layer Count.
+            * :ref:`type <type_2>` — 'type' child.
+
+         .. dropdown:: predefined\_criteria — The predefined criteria object.
+
+            :ref:`Open predefined_criteria <predefined_criteria>`
+
+            * :ref:`aerodynamics <aerodynamics>` — The aerodynamics predefined criteria object.
+            * :ref:`boundary_layer <boundary_layer>` — The boundary-layer predefined criteria object.
+            * :ref:`combustion <combustion>` — The combustion predefined criteria object.
+            * :ref:`multiphase <multiphase>` — The multiphase predefined criteria object.
+
+         * :ref:`profile <profile>` — The adaption profile object.
+         * :ref:`refinement_criteria <refinement_criteria>` — Expression for refinement criterion.
+
+         .. dropdown:: set — The adaption set object.
+
+            :ref:`Open set <set>`
+
+            * :ref:`adaption_method <adaption_method>` — The adaption method.
+            * :ref:`additional_refinement_layers <additional_refinement_layers>` — The number of additional cell layers for refinement.
+            * :ref:`cell_zones <cell_zones_3>` — Cell zones to be used for marking adaption. An empty list implies that all zones are considered for adaption.
+            * :ref:`dynamic_adaption_frequency <dynamic_adaption_frequency>` — Frequency for dynamic adaption.
+            * :ref:`encapsulate_children <encapsulate_children>` — Encapsulate all children of parent cells on the same partition.
+            * :ref:`maximum_cell_count <maximum_cell_count>` — Limit on the maximum number of cells during adaption.
+            * :ref:`maximum_refinement_level <maximum_refinement_level>` — Maximum level of refinement in the mesh.
+            * :ref:`minimum_cell_quality <minimum_cell_quality>` — Limit on the minimum cell orthogonal quality during adaption.
+            * :ref:`minimum_edge_length <minimum_edge_length>` — Limit on the minimum effective edge-length of cells in the mesh.
+            * :ref:`overset_adapt_dead_cells <overset_adapt_dead_cells>` — Enables adaption of dead cells in overset meshes.
+            * :ref:`prismatic_adaption <prismatic_adaption>` — Enable/Disable anisotropic adaption for prismatic cells.
+            * :ref:`prismatic_boundary_zones <prismatic_boundary_zones>` — The boundary zones to specify directions for prismatic refinement.
+            * :ref:`prismatic_split_ratio <prismatic_split_ratio>` — The split ratio for anisotropic refinement of prismatic cells.
+            * :ref:`verbosity <verbosity>` — The adaption verbosity.
+
+      .. dropdown:: anisotropic\_adaption — The anisotropic adaption object.
+
+         :ref:`Open anisotropic_adaption <anisotropic_adaption>`
+
+         * :ref:`fixed_zones <fixed_zones>` — The boundary zones to remain fixed during anisotropic adaption.
+
+         .. dropdown:: indicator — The indicator type and variable(s) for anisotropic adaption.
+
+            :ref:`Open indicator <indicator>`
+
+            * :ref:`indicator_type <indicator_type>` — Specifies the type of indicator used to guide anisotropic adaption.
+            * :ref:`multi_scalar_fn <multi_scalar_fn>` — Sets multiple scalar functions for combined anisotropic adaption indicator.
+            * :ref:`single_scalar_fn <single_scalar_fn>` — The scalar function as the for anisotropic adaption indicator.
+
+         * :ref:`iterations <iterations>` — The number of adaption iterations.
+         * :ref:`maximum_anisotropic_ratio <maximum_anisotropic_ratio>` — The maximum anisotropic ratio for adapted cells.
+         * :ref:`minimum_cell_quality <minimum_cell_quality_1>` — The minimum orthogonal quality bound for adapted cells.
+         * :ref:`minimum_edge_length <minimum_edge_length_1>` — The target minimum length scale.
+
+         .. dropdown:: operations — The anisotropic adaption operations object.
+
+            :ref:`Open operations <operations>`
+
+            * :ref:`coarsen <coarsen>` — Enable coarsen operations.
+            * :ref:`move <move>` — Enable move operations.
+            * :ref:`refine <refine>` — Enable refine operations.
+            * :ref:`swap <swap>` — Enable swap operations.
+
+         .. dropdown:: target — The target type and value for anisotropic adaption.
+
+            :ref:`Open target <target>`
+
+            * :ref:`factor_of_cells <factor_of_cells>` — Sets the refinement factor relative to the current number of cells.
+            * :ref:`number_of_cells <number_of_cells>` — The target number of cells for anisotropic adaption.
+            * :ref:`target_type <target_type>` — Sets the target adoption strategy for anisotropic adaption.
+
+      * :ref:`check_before_solve <check_before_solve>` — Specifies whether to perform various mesh consistency checks before solve.
+      * :ref:`check_verbosity <check_verbosity>` — Verbosity output of mesh check and mesh quality. Higher verbosity corresponds to more detailed information.
+      * :ref:`enhanced_orthogonal_quality <enhanced_orthogonal_quality>` — Enable enhanced orthogonal quality method.
+      * :ref:`geometry <geometry_1>` — The mesh geometry management object.
+      * :ref:`matching_tolerance <matching_tolerance>` — The normalized tolerance used for finding coincident nodes.
+      * :ref:`modify_zones <modify_zones>` — The modify zones object.
+
+      .. dropdown:: polyhedra — The polyhedra object.
+
+         :ref:`Open polyhedra <polyhedra>`
+
+         .. dropdown:: options — Options object.
+
+            :ref:`Open options <options>`
+
+            * :ref:`migrate_and_reorder <migrate_and_reorder>` — Specifies whether to perform migration and reordering at the end of the polyhedra conversion.
+            * :ref:`preserve_boundary_layer <preserve_boundary_layer>` — 0 = Decide at runtime.
+            * :ref:`preserve_interior_zones <preserve_interior_zones>` — Name pattern of interior zones to be preserved during polyhedra conversion.
+
+      * :ref:`reorder <reorder>` — The reorder domain object.
+
+      .. dropdown:: repair\_improve — The repair and improve quality object.
+
+         :ref:`Open repair_improve <repair_improve>`
+
+         * :ref:`allow_repair_at_boundaries <allow_repair_at_boundaries>` — Enable/disable adjustment of boundary nodes during mesh repair.
+         * :ref:`include_local_polyhedra_conversion_in_repair <include_local_polyhedra_conversion_in_repair>` — Enable/disable local conversion to polyhedra during mesh repair.
+
+      * :ref:`show_periodic_shadow_zones <show_periodic_shadow_zones>` — Option to show periodic shadow zones in user interface.
+      * :ref:`surface_mesh <surface_mesh>` — The surface mesh object.
+      * :ref:`wall_distance_method <wall_distance_method>` — Wall distance method.
+
+   .. dropdown:: parallel — Provides access to parallel processing configuration, load balancing, network management, and multidomain simulation controls.
+
+      :ref:`Open parallel <parallel>`
+
+      * :ref:`check_verbosity <check_verbosity_1>` — Verbosity output of parallel check. Higher verbosity corresponds to more detailed information.
+
+      .. dropdown:: load\_balance — Access the parallel load balancing settings.
+
+         :ref:`Open load_balance <load_balance>`
+
+         .. dropdown:: dynamic\_mesh — Use load balancing for dynamic mesh?.
+
+            :ref:`Open dynamic_mesh <dynamic_mesh_1>`
+
+            * :ref:`auto <auto_1>` — Enable automatic load balancing for dynamic mesh.
+            * :ref:`interval <interval_3>` — Sets the interval for checking load balance in dynamic mesh simulations.
+            * :ref:`threshold <threshold_7>` — Sets the load imbalance threshold for dynamic mesh simulations.
+            * :ref:`use <use_6>` — Enables or disables load balancing for dynamic mesh simulations.
+
+         .. dropdown:: mesh\_adaption — Use load balancing for mesh adaption?.
+
+            :ref:`Open mesh_adaption <mesh_adaption>`
+
+            * :ref:`threshold <threshold_8>` — Sets the load imbalance threshold for mesh adaption simulations.
+            * :ref:`use <use_7>` — Enables or disables load balancing for mesh adaption simulations.
+
+         .. dropdown:: physical\_models — Use physical-models load balancing?.
+
+            :ref:`Open physical_models <physical_models_2>`
+
+            * :ref:`interval <interval_2>` — Sets the interval for checking load balance in physical models.
+            * :ref:`threshold <threshold_6>` — Sets the load imbalance threshold for physical models.
+            * :ref:`use_multi_physics <use_multi_physics>` — Enables or disables physical-models load balancing.
+
+      .. dropdown:: multidomain — The multidomain architecture object.
+
+         :ref:`Open multidomain <multidomain>`
+
+         .. dropdown:: conjugate\_heat\_transfer — The conjugate heat transfer object.
+
+            :ref:`Open conjugate_heat_transfer <conjugate_heat_transfer>`
+
+            * :ref:`enabled <enabled_88>` — Enable/disable loosely coupled conjugate heat transfer.
+            * :ref:`set <set_5>` — The set object.
+
+         * :ref:`solve <solve_1>` — The multidomain solve object.
+
+      .. dropdown:: network — The network configuration object.
+
+         :ref:`Open network <network_2>`
+
+         * :ref:`shell_script_path <shell_script_path>` — The Fluent shell script path.
+
+      .. dropdown:: partition — The partition domain object.
+
+         :ref:`Open partition <partition_3>`
+
+         .. dropdown:: auto — The object.
+
+            :ref:`Open auto <auto>`
+
+            * :ref:`across_zones <across_zones>` — Enable auto partitioning by zone or by domain.
+            * :ref:`case_file <case_file_1>` — Enable the use-case-file method for auto partitioning.
+            * :ref:`load_vector <load_vector>` — Auto the partition load vector.
+            * :ref:`method <method_32>` — Sets partition method for auto partitioning.
+            * :ref:`pre_test <pre_test>` — Auto partition pre-testing optimization.
+
+         .. dropdown:: set — The object.
+
+            :ref:`Open set <set_3>`
+
+            * :ref:`across_zone_boundaries <across_zone_boundaries>` — Enable partitioning across zone boundaries?.
+            * :ref:`cell_function <cell_function_2>` — Cell function.
+            * :ref:`dpm_load_balancing <dpm_load_balancing>` — Enable automatic load balancing for DPM.
+            * :ref:`dsmc_particle_weight <dsmc_particle_weight>` — DSMC particle number weight.
+            * :ref:`face_area_as_weights <face_area_as_weights>` — Use face area as connection weights.
+            * :ref:`fluid_solid_rebalance_after_read_case <fluid_solid_rebalance_after_read_case>` — Use optimal repartitioning after reading case file with significant solid and fluid zones.
+            * :ref:`isat_weight <isat_weight>` — ISAT weight.
+            * :ref:`laplace_smoothing <laplace_smoothing>` — Laplace smoothing options for mesh with stretched cells.
+            * :ref:`layering <layering_1>` — Use layering for partitioning.
+            * :ref:`load_distribution <load_distribution>` — Partition load vector.
+            * :ref:`merge <merge>` — Partition merging optimization.
+            * :ref:`model_weighted_partition <model_weighted_partition>` — Model weighted partition.
+            * :ref:`nfaces_as_weights <nfaces_as_weights>` — Use number of faces as weights.
+            * :ref:`origin <origin_14>` — Partition merging optimization.
+            * :ref:`particle_weight <particle_weight>` — DPM particle weight.
+            * :ref:`partition_origin_vector <partition_origin_vector>` — The partition origin vector.
+            * :ref:`pre_test <pre_test_1>` — Partition pre-testing optimization.
+            * :ref:`print_verbosity <print_verbosity>` — Partition print verbosity.
+            * :ref:`smooth <smooth_1>` — Partition smoothing optimization.
+            * :ref:`solid_thread_weight <solid_thread_weight>` — Use solid thread weights.
+            * :ref:`stiff_chemistry_weight <stiff_chemistry_weight>` — Stiff Chemistry weight.
+            * :ref:`stretched_mesh_enhancement <stretched_mesh_enhancement>` — Enhancement for mesh with stretched cells.
+            * :ref:`vof_free_surface_weight <vof_free_surface_weight>` — VOF free surface weight.
+
+      .. dropdown:: set — The parallel set object.
+
+         :ref:`Open set <set_2>`
+
+         * :ref:`fast_io <fast_io>` — Use fast I/O option.
+         * :ref:`partition_mask <partition_mask>` — Partition mask.
+         * :ref:`time_out <time_out>` — Spawn timeout seconds.
+         * :ref:`verbosity <verbosity_24>` — The parallel verbosity.
+
+      .. dropdown:: thread\_number\_control — Thread number control.
+
+         :ref:`Open thread_number_control <thread_number_control>`
+
+         * :ref:`fixed_thread_number <fixed_thread_number>` — Fixed thread number on each machine.
+         * :ref:`thread_number_method <thread_number_method>` — Thread number method. 0 - same as number of node processes on each machine, 1 - maximum physical cores on each machine, 2 - fixed number on each machine.
+
+      * :ref:`timer <timer>` — Access the parallel timer settings.
+
+   .. dropdown:: parameter\_workspace — Provides access to parameter management and parametric study tools.
+
+      :ref:`Open parameter_workspace <parameter_workspace>`
+
+      * :ref:`current_parametric_study <current_parametric_study>` — Name of Current Parametric Study.
+
+      .. dropdown:: parameters — Provides access to define, manage, and monitor input/output parameters in the simulation.
+
+         :ref:`Open parameters <parameters_15>`
+
+         * :ref:`enable_in_tui <enable_in_tui>` — Enable/disable parameters in the text user interface.
+
+         .. dropdown:: input\_parameters — The input-parameters object.
+
+            :ref:`Open input_parameters <input_parameters_1>`
+
+            * :ref:`expression <expression_8>` — Accesses input parameters defined using named expressions.
+            * :ref:`scheme_proc <scheme_proc>` — Use input parameter in scheme-procedure.
+            * :ref:`udf_side <udf_side>` — Use input parameter in solver-udf.
+
+         .. dropdown:: output\_parameters — The output-parameters object.
+
+            :ref:`Open output_parameters <output_parameters>`
+
+            * :ref:`named_expressions <named_expressions_1>` — Named Expression parameters object.
+            * :ref:`report_definitions <report_definitions_1>` — Accesses output parameters based on report definitions.
+
+      * :ref:`parametric_studies <parametric_studies>` — Accesses tools for creating, managing, and analyzing parametric studies and design points.
+
+   .. dropdown:: results — Access all post-processing tools and reporting features for analyzing simulation results.
+
+      :ref:`Open results <results>`
+
+      .. dropdown:: animations — View and manage animation objects in the simulation.
+
+         :ref:`Open animations <animations>`
+
+         .. dropdown:: playback — Control the playback settings of animation sequences.
+
+            :ref:`Open playback <playback>`
+
+            * :ref:`current_animation <current_animation>` — Animation sequence to play.
+            * :ref:`set_custom_frames <set_custom_frames>` — Custom frames start, end, skip frames for video export.
+            * :ref:`video <video_1>` — Generate video output from the animation playback.
+
+         .. dropdown:: scene\_animation — Keyframe animation option object.
+
+            :ref:`Open scene_animation <scene_animation>`
+
+            * :ref:`set_custom_frames <set_custom_frames_1>` — Custom frames start, end, skip frames for video export.
+
+      * :ref:`annotation <annotation>` — Add, Edit, Remove annotations in case file.
+
+      .. dropdown:: ansys\_sound\_analysis — Configure and perform sound analysis by specifying input data, frequency response filters, receivers, and output options. Use this section to set up and manage all aspects of your sound analysis workflow.
+
+         :ref:`Open ansys_sound_analysis <ansys_sound_analysis>`
+
+         * :ref:`input_data_type <input_data_type>` — The type of input data to use for analysis. Select "pressure" for time-domain pressure signals, or "spectrum" for frequency-domain spectral data.
+         * :ref:`load_frf_files <load_frf_files>` — One or more Frequency Response Function (FRF) files to filter the input data during analysis.
+         * :ref:`load_input_files <load_input_files>` — One or more input files containing the time-domain or frequency-domain data to be used for sound analysis.
+         * :ref:`receiver <receiver_1>` — Manage the list of receivers for sound analysis. Each receiver pairs an input file with a Frequency Response Function (FRF) file.
+         * :ref:`sound_duration <sound_duration>` — The duration in seconds for the output sound data.
+         * :ref:`use_transfer_fn <use_transfer_fn>` — Enable this option to apply Frequency Response Filters (FRFs) to your input data during analysis.
+
+      * :ref:`custom_field_functions <custom_field_functions_1>` — Provides access to creating custom field function.
+      * :ref:`custom_vectors <custom_vectors>` — Create and manage user-defined vector fields for post-processing.
+
+      .. dropdown:: graphics — Controls the graphics display of the simulation results.
+
+         :ref:`Open graphics <graphics_1>`
+
+         .. dropdown:: colors — Settings related to colors and materials for surfaces and mesh.
+
+            :ref:`Open colors <colors>`
+
+            * :ref:`automatic_skip <automatic_skip>` — Determine whether to skip labels in the colopmap scale automatically.
+            * :ref:`axis_faces <axis_faces>` — The color of axisymmetric faces.
+            * :ref:`background <background_1>` — The background (window) color.
+            * :ref:`by_surface <by_surface>` — The surface to specify colors and/or materials.
+            * :ref:`by_type <by_type>` — The zone type to specify colors and/or materials.
+            * :ref:`color_by <color_by>` — The type to color the mesh.
+            * :ref:`color_by_type <color_by_type>` — Determine whether to color meshes by type or by surface (ID).
+            * :ref:`colormap <colormap>` — A colormap from the defined ones.
+            * :ref:`far_field_faces <far_field_faces>` — The color of far field faces.
+            * :ref:`foreground <foreground>` — The foreground (text and window frame) color.
+            * :ref:`free_surface_faces <free_surface_faces>` — The color of free-surface faces.
+            * :ref:`graphics_color_theme <graphics_color_theme>` — The graphics color theme.
+            * :ref:`inlet_faces <inlet_faces>` — The color of inlet faces.
+            * :ref:`interface_faces <interface_faces>` — The color of mesh interfaces.
+            * :ref:`interior_faces <interior_faces>` — The color of interior faces.
+            * :ref:`internal_faces <internal_faces>` — The color of internal interface faces.
+            * :ref:`mesh_display_configuration <mesh_display_configuration>` — The graphics color theme.
+            * :ref:`outlet_faces <outlet_faces>` — The color of outlet faces.
+            * :ref:`overlays <overlays>` — Turn on/off overlays.
+            * :ref:`overset_faces <overset_faces>` — The color of overset faces.
+            * :ref:`periodic_faces <periodic_faces>` — The color of periodic faces.
+            * :ref:`rans_les_interface_faces <rans_les_interface_faces>` — The color of RANS/LES interface faces.
+            * :ref:`render_mesh <render_mesh>` — Turn on/off rendering of mesh.
+            * :ref:`skip_label <skip_label>` — The number of labels to be skipped in the colopmap scale.
+            * :ref:`surface <surface_8>` — The color of surfaces.
+            * :ref:`symmetry_faces <symmetry_faces>` — The color of symmetric faces.
+            * :ref:`titles <titles>` — Settings related to titles.
+            * :ref:`traction_faces <traction_faces>` — The color of traction faces.
+            * :ref:`wall_faces <wall_faces>` — The color of wall faces.
+
+         * :ref:`contour <contour>` — A contour object is a named graphical entity used to visualize scalar field data such as temperature, pressure, or velocity magnitude across surfaces or volumes. It maps numerical values to color gradients, helping users analyze flow behavior, gradients, and other physical phenomena.
+         * :ref:`display <display_14>` — Show selected graphics objects in the active window.
+         * :ref:`lic <lic>` — A LIC object is a named graphics entity that visualizes flow direction and structure using Line Integral Convolution (LIC). LIC provides a dense, texture-based representation of a vector field (typically velocity) on a surface, producing a smooth and intuitive image of flow patterns especially useful in complex or turbulent regions.
+
+         .. dropdown:: lighting — Configure global and individual light settings for 3D graphics rendering.
+
+            :ref:`Open lighting <lighting>`
+
+            * :ref:`ambient_color <ambient_color>` — The ambient light color for the scene.
+            * :ref:`headlight_setting <headlight_setting>` — Enable or disable headlight-style illumination for consistent front lighting.
+            * :ref:`lighting_interpolation <lighting_interpolation>` — Lighting interpolation method.
+            * :ref:`lights <lights>` — Access and manage directional light sources used in the 3D viewer.
+            * :ref:`lights_on <lights_on>` — Turn all active lighting on/off.
+
+         * :ref:`material <material_9>` — Add, Edit, Remove materials in case file.
+         * :ref:`mesh <mesh_2>` — A mesh object is a named graphical entity in used to represent surface or volume meshes for visualization purposes. These objects allow users to control how mesh data is displayed, manipulated, or referenced in post-processing and visualization workflows.
+         * :ref:`olic <olic>` — An OLIC object is a specialized visualization tool based on Oriented Line Integral Convolution. It enhances the standard LIC (Line Integral Convolution) by adding directional cues to the vector field, allowing users to interpret both direction and flow orientation rather than just structure.
+         * :ref:`particle_track <particle_track>` — A particle tracks object is a named graphical visualization that displays the trajectory of discrete particles (or droplets, bubbles, etc.) tracked through the flow domain using the Discrete Phase Model (DPM). These tracks are computed based on forces such as drag, gravity, and other interactions with the continuous phase.
+         * :ref:`pathline <pathline>` — A pathlines object is a named graphical entity used to visualize the paths that fluid particles follow over time within a flow field. Unlike streamlines (which are instantaneous), pathlines are time-dependent and show the historical trajectory of particles.
+         * :ref:`periodic_instances <periodic_instances>` — Periodic instance objects are used to specify periodic repetition of surfaces.
+
+         .. dropdown:: picture — The hardcopy/save-picture options object.
+
+            :ref:`Open picture <picture>`
+
+            * :ref:`color_mode <color_mode>` — The color mode for hardcopy and preview images.
+            * :ref:`dpi <dpi>` — The resolution in dots per inch (DPI) for hardcopy images.
+            * :ref:`driver_options <driver_options>` — Configure export drivers and related image capture options.
+            * :ref:`export_all_windows <export_all_windows>` — Enable to export all graphics windows when capturing an image.
+            * :ref:`invert_background <invert_background>` — Enable to invert the graphics window background during image export.
+            * :ref:`invert_normals_for_avz <invert_normals_for_avz>` — In some cases, images exported to AVZ appear dark and do not match the true colors seen in the graphics window display. Enable :invert-normals-for-avz, if you experience this issue.
+            * :ref:`jpeg_hardcopy_quality <jpeg_hardcopy_quality>` — 0  : Saves lowest quality jpeg image, but with the least file size.
+            * :ref:`landscape <landscape>` — Enable to use landscape orientation for hardcopy images. If disabled, portrait orientation will be used.
+            * :ref:`raytracer_image <raytracer_image>` — Enable advanced raytracing for hardcopy and preview.
+            * :ref:`standard_resolution <standard_resolution>` — From pre-defined resolution list.
+            * :ref:`use_window_resolution <use_window_resolution>` — Use the currently active window resolution for hardcopy (ignores the x-resolution and y-resolution in this case).
+            * :ref:`x_resolution <x_resolution>` — The horizontal resolution in pixels for exported images.
+            * :ref:`y_resolution <y_resolution>` — The vertical resolution in pixels for exported images.
+
+         .. dropdown:: pulse — Save pathline/particle tracks pulse object.
+
+            :ref:`Open pulse <pulse>`
+
+            * :ref:`pulse_mode <pulse_mode>` — Pulse mode.
+
+         .. dropdown:: raytracing\_options — Configure lighting and visual effects for raytraced rendering.
+
+            :ref:`Open raytracing_options <raytracing_options>`
+
+            * :ref:`background <background_3>` — Ability to adjust various settings and effects for the realistic raytracing environment background.
+            * :ref:`rendering <rendering>` — Ability to adjust raytracer rendering options.
+
+         * :ref:`vector <vector_1>` — A vector object is a named graphics entity used to display vector fields such as velocity, force, or any directional quantity on specified surfaces. It visualizes both magnitude and direction using arrows or glyphs.
+
+         .. dropdown:: views — Access controls for managing named camera views and display configurations.
+
+            :ref:`Open views <views>`
+
+            * :ref:`camera <camera>` — Camera settings for adjusting the camera position, target, and other parameters.
+            * :ref:`display_states <display_states>` — Display state options.
+            * :ref:`mirror_planes <mirror_planes>` — The mirror planes options object.
+            * :ref:`mirror_zones <mirror_zones>` — Zones to mirror the domain about.
+            * :ref:`rendering_options <rendering_options>` — Rendering features like antialiasing, shadows, and transparency.
+            * :ref:`view_sync <view_sync>` — Settings related to view synchronization.
+
+         * :ref:`volumes <volumes_4>` — A volume object is a named graphical entity that allows you to visualize scalar or vector fields within the volume of the domain, not just on surfaces. These objects are essential for analyzing internal flow behavior, gradients, and regions that may not be visible in surface-only plots.
+
+         .. dropdown:: windows — Manage all open graphics display windows.
+
+            :ref:`Open windows <windows>`
+
+            * :ref:`axes <axes_3>` — The axes window options object.
+            * :ref:`logo <logo>` — Enable/disable visibility of the logo in graphics window.
+            * :ref:`logo_color <logo_color>` — Logo color to white/black.
+            * :ref:`main <main>` — The main view window options object.
+            * :ref:`ruler <ruler_1>` — Enable/disable ruler visibility.
+            * :ref:`scale <scale_9>` — The color scale window options object.
+            * :ref:`text <text_1>` — The text window options object.
+            * :ref:`video <video>` — The video window options object.
+            * :ref:`xy <xy>` — The X-Y plot window options object.
+
+      .. dropdown:: plot — Provides access to creating new and editing existing plots (XY histograms and so on) of your computational results.
+
+         :ref:`Open plot <plot_5>`
+
+         * :ref:`cumulative_plot <cumulative_plot>` — Cumulative plots.
+
+         .. dropdown:: histogram — Provides access to create new and edit existing histogram plots.
+
+            :ref:`Open histogram <histogram>`
+
+            * :ref:`auto_range <auto_range_5>` — Specifies whether to compute the range automatically.
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`cell_function <cell_function>` — The field to plot histogram.
+            * :ref:`curves <curves_2>` — Parameters for curves.
+            * :ref:`maximum <maximum_9>` — The maximum value of the field variable to be plotted.
+            * :ref:`minimum <minimum_10>` — The minimum value of the field variable to be plotted.
+            * :ref:`num_divisions <num_divisions>` — The number of divisions of the field variable to be plotted.
+            * :ref:`physics <physics_4>` — Physics boundary/volume names.
+            * :ref:`zones <zones_7>` — Zone name list.
+
+         .. dropdown:: interpolated\_data — Display interpolated data.
+
+            :ref:`Open interpolated_data <interpolated_data>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves_2>` — Parameters for curves.
+            * :ref:`x_axis_function <x_axis_function_5>` — X axis function.
+            * :ref:`y_axis_function <y_axis_function_3>` — Y axis function.
+            * :ref:`zone <zone_6>` — The zones.
+
+         .. dropdown:: plot — Plot solution on surfaces.
+
+            :ref:`Open plot <plot_7>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves>` — Parameters for curves.
+
+         .. dropdown:: plot\_from\_file — Plot data from file.
+
+            :ref:`Open plot_from_file <plot_from_file>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves>` — Parameters for curves.
+
+         .. dropdown:: plot\_from\_file\_list — Plot data from multiple files.
+
+            :ref:`Open plot_from_file_list <plot_from_file_list>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves>` — Parameters for curves.
+
+         .. dropdown:: profile\_data — Display profile data.
+
+            :ref:`Open profile_data <profile_data>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves_2>` — Parameters for curves.
+            * :ref:`profile <profile_5>` — Profile from profile list.
+            * :ref:`x_axis_function <x_axis_function_4>` — X axis function.
+            * :ref:`y_axis_function <y_axis_function_3>` — Y axis function.
+
+         .. dropdown:: solution\_plot — Plot the solution data.
+
+            :ref:`Open solution_plot <solution_plot>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves>` — Parameters for curves.
+            * :ref:`field <field_13>` — The field.
+            * :ref:`geometry <geometry_13>` — Geometry or user surface names.
+            * :ref:`node_values <node_values_7>` — Specifies whether to include node values.
+            * :ref:`physics <physics_4>` — Physics boundary/volume names.
+            * :ref:`surfaces <surfaces_17>` — The surface(s).
+            * :ref:`zones <zones_12>` — The cell zone(s).
+
+         * :ref:`xy_plot <xy_plot>` — An XY Plot object is a named entity used to plot scalar or vector quantities on a 2D graph with X and Y axes, typically over position, time, or other variable ranges. It is commonly used for monitoring variable trends across surfaces, lines, or during transient simulations.
+
+      .. dropdown:: report — Provides access to common settings to set up reports for your CFD simulation. Reports can be compiled for fluxes forces projected areas surface and volume integrals among others.
+
+         :ref:`Open report <report_2>`
+
+         .. dropdown:: discrete\_phase — Access and configure reporting options for discrete phase (particle-based) simulations.
+
+            :ref:`Open discrete_phase <discrete_phase_6>`
+
+            * :ref:`exch_details_in_dpm_summ_rep_enabled <exch_details_in_dpm_summ_rep_enabled>` — Specifies whether to print per-zone exchange details in DPM extended summary reports.
+            * :ref:`histogram <histogram_1>` — Configure how particle data is reduced for histogram analysis.
+            * :ref:`injection_diameter_statistics <injection_diameter_statistics>` — Configure and manipulate (e.g., print or reset) particle diameter statistics (dv_10, dv_50, dv_90 etc.) for injections using size distributions.
+            * :ref:`per_injection_zone_summaries_enabled <per_injection_zone_summaries_enabled>` — Specifies whether to enable or disable the per-injection per-zone DPM summary reports.
+            * :ref:`sampling_and_erosion <sampling_and_erosion>` — Configure sampling of particle trajectory data for output.
+            * :ref:`zone_types_to_calc_exchange_data_on <zone_types_to_calc_exchange_data_on>` — Whether, and for which zone types (Lagr. wall film or cell zones [for free-stream particles]).
+
+         .. dropdown:: efficiency — The object.
+
+            :ref:`Open efficiency <efficiency>`
+
+            * :ref:`expression_name <expression_name>` — Name for the new expression.
+            * :ref:`inlets <inlets>` — Inlet surfaces.
+            * :ref:`outlets <outlets>` — Outlet surfaces.
+            * :ref:`process <process>` — Process type.
+            * :ref:`ratio <ratio_1>` — Efficiency ratio.
+            * :ref:`type <type_20>` — Efficiency type.
+            * :ref:`use_in_turbo_report <use_in_turbo_report>` — Use this general method instead of constant Cp-based to compute efficiency with Turbo Report tool.
+
+         * :ref:`flow <flow>` — Print flow rate at boundaries for species, element.
+         * :ref:`fluxes <fluxes>` — Generate reports of mass, momentum, energy, and other flux quantities across selected boundaries.
+         * :ref:`heat_exchanger <heat_exchanger_1>` — The heat exchanger object.
+         * :ref:`modified_setting_options <modified_setting_options>` — Displays and manages user-modified settings compared to default values.
+         * :ref:`phasic_integrals_enabled <phasic_integrals_enabled>` — Compute Integrals at Phase Level instead of Mixture Level.
+
+         .. dropdown:: population\_balance — Access tools to generate reports related to population balance modeling results.
+
+            :ref:`Open population_balance <population_balance_1>`
+
+            * :ref:`number_density <number_density>` — Number density report.
+
+         * :ref:`porosity_weighted_integrals_enabled <porosity_weighted_integrals_enabled>` — Enable porosity weighting for Volume Integral and Mass Integral report calculations.
+
+         .. dropdown:: simulation\_reports — Provides access to simulation reports, allowing to generate, view, export, and manage reports for the simulations.
+
+            :ref:`Open simulation_reports <simulation_reports>`
+
+            * :ref:`database_directory <database_directory>` — Directory where the simulation report database will be stored.
+            * :ref:`install_location <install_location>` — Ansys Dynamic Reporting installation directory.
+            * :ref:`static_directory <static_directory>` — Directory for ADR static assets when running within Simba.
+
+         * :ref:`surface_integrals <surface_integrals>` — Provides access to settings for reporting surface integrals.
+         * :ref:`system <system_1>` — System object.
+         * :ref:`volume_integrals <volume_integrals>` — Provides access to volume integral reporting for cell zones and expressions.
+
+      * :ref:`scene <scene>` — A scene is a container object graphics that organizes and manages the display of multiple graphical elements such as contours, vectors, pathlines, LIC, particle tracks, and mesh into a single visual output. Scenes help you build layered visualizations, control rendering order, and export cohesive views for reports or animations.
+
+      .. dropdown:: surfaces — Provides access to creating multiple zone surfaces and to grouping and ungrouping surfaces.
+
+         :ref:`Open surfaces <surfaces_10>`
+
+         * :ref:`expression_volume <expression_volume>` — Provides access to creating new and editing existing expression-surfaces.
+         * :ref:`group_surface <group_surface>` — Provides access to creating new group and ungroup existing surfaces.
+         * :ref:`imprint_surface <imprint_surface>` — Provides access to creating new and editing existing imprint surfaces. You can import a custom surface representing the region of interest (.stl, .msh, or .cas format) and imprint this surface into the current mesh.
+         * :ref:`iso_clip <iso_clip>` — Provides access to creating new and editing existing clip surfaces. The clipped surface consists of those points on the selected surface where the scalar field values are within the specified range.
+         * :ref:`iso_surface <iso_surface>` — Provides access to creating new and editing existing iso-surfaces. These surfaces can be iso-valued sections of an existing surface or of the entire domain.
+         * :ref:`line_surface <line_surface>` — Provides access to creating new and editing existing line surfaces.
+         * :ref:`partition_surface <partition_surface>` — Provides access to creating new and editing existing partition surfaces.
+         * :ref:`plane_slice <plane_slice>` — Provides access to creating new and editing existing plane slices.
+         * :ref:`plane_surface <plane_surface>` — The attributes of plane surface.
+         * :ref:`point_surface <point_surface>` — Provides access to creating point surfaces (surfaces containing a single data point).
+         * :ref:`quadric_surface <quadric_surface>` — Provides access to creating new and editing existing quadric surfaces. You can display data on a general quadric surface where you can specify the surface by entering the coefficients of the quadric function that defines it. This feature provides you with an explicit method for defining surfaces.
+         * :ref:`rake_surface <rake_surface>` — Provides access to creating new and editing existing rake surfaces.
+         * :ref:`sphere_slice <sphere_slice>` — Provides access to creating new and editing existing sphere slices.
+         * :ref:`surface_cells <surface_cells>` — Extract all cells intersected by a data surface.
+         * :ref:`transform_surface <transform_surface>` — Provides access to creating new and editing existing transform surfaces. You can create a new transform surface by rotating and/or translating an existing surface and/or by specifying a constant normal distance from it.
+         * :ref:`wrapped_body_surface <wrapped_body_surface>` — Provides access to creating new and editing existing expression-surfaces.
+         * :ref:`wrapped_part_surface <wrapped_part_surface>` — Provides access to creating new and editing existing expression-surfaces.
+         * :ref:`wrapped_solid_region_surface <wrapped_solid_region_surface>` — Provides access to creating new and editing existing expression-surfaces.
+         * :ref:`zone_surface <zone_surface>` — Provides access to creating new and editing existing zone surfaces.
+
+   .. dropdown:: server — Group of commands to start and manage web and gRPC servers.
+
+      :ref:`Open server <server>`
+
+      * :ref:`grpc <grpc>` — Start, stop or manage a gRPC server.
+      * :ref:`web_server <web_server>` — REST and WebSocket based web server.
+
+   .. dropdown:: setup — Provides access to all primary setup options including general settings, models, boundary conditions and solver configuration.
+
+      :ref:`Open setup <setup>`
+
+      .. dropdown:: boundary\_conditions — The boundary conditions object.
+
+         :ref:`Open boundary_conditions <boundary_conditions>`
+
+         * :ref:`axis <axis_7>` — Settings for boundary-condition object.
+         * :ref:`degassing <degassing_1>` — Settings for boundary-condition object.
+         * :ref:`exhaust_fan <exhaust_fan_1>` — Settings for boundary-condition object.
+         * :ref:`fan <fan_1>` — Settings for boundary-condition object.
+         * :ref:`geometry <geometry_10>` — Settings for boundary-condition object.
+         * :ref:`inlet_vent <inlet_vent_1>` — Settings for boundary-condition object.
+         * :ref:`intake_fan <intake_fan_1>` — Settings for boundary-condition object.
+         * :ref:`interface <interface_2>` — Settings for boundary-condition object.
+         * :ref:`interior <interior_2>` — Settings for boundary-condition object.
+         * :ref:`mass_flow_inlet <mass_flow_inlet_1>` — Settings for boundary-condition object.
+         * :ref:`mass_flow_outlet <mass_flow_outlet_1>` — Settings for boundary-condition object.
+         * :ref:`network <network_1>` — Settings for boundary-condition object.
+         * :ref:`network_end <network_end_2>` — Settings for boundary-condition object.
+
+         .. dropdown:: non\_reflecting\_bc — The non-reflecting b.c. object.
+
+            :ref:`Open non_reflecting_bc <non_reflecting_bc>`
+
+            * :ref:`general_nrbc <general_nrbc>` — The object.
+            * :ref:`turbo_specific_nrbc <turbo_specific_nrbc>` — The turbo-specific n.r.b.c. object.
+
+         * :ref:`outflow <outflow_1>` — Settings for boundary-condition object.
+         * :ref:`outlet_vent <outlet_vent_1>` — Settings for boundary-condition object.
+         * :ref:`overset <overset_2>` — Settings for boundary-condition object.
+
+         .. dropdown:: perforated\_wall — Perforated wall model.
+
+            :ref:`Open perforated_wall <perforated_wall>`
+
+            * :ref:`model_setup <model_setup>` — Accesses the detailed configuration for the perforated wall model.
+            * :ref:`setup_method <setup_method>` — The method to set up the perforated wall model.
+
+         * :ref:`periodic <periodic_2>` — Settings for boundary-condition object.
+         * :ref:`porous_jump <porous_jump_2>` — Settings for boundary-condition object.
+         * :ref:`pressure_far_field <pressure_far_field_1>` — Settings for boundary-condition object.
+         * :ref:`pressure_inlet <pressure_inlet_1>` — Settings for boundary-condition object.
+         * :ref:`pressure_outlet <pressure_outlet_1>` — Settings for boundary-condition object.
+         * :ref:`radiator <radiator_2>` — Settings for boundary-condition object.
+         * :ref:`rans_les_interface <rans_les_interface_1>` — Settings for boundary-condition object.
+         * :ref:`recirculation_inlet <recirculation_inlet_2>` — Settings for boundary-condition object.
+         * :ref:`recirculation_outlet <recirculation_outlet_2>` — Settings for boundary-condition object.
+
+         .. dropdown:: settings — 'settings' child.
+
+            :ref:`Open settings <settings_1>`
+
+            * :ref:`advanced <advanced_3>` — Control settings while doing BC setup.
+            * :ref:`degassing_verbosity <degassing_verbosity>` — The verbosity level of the total mass flow rate at the degassing boundary. The acceptable values are:.
+            * :ref:`mass_flow <mass_flow>` — Method for setting the mass flow rate.
+            * :ref:`periodic_conditions <periodic_conditions>` — The periodic boundary conditions object.
+            * :ref:`physical_velocity_porous_formulation <physical_velocity_porous_formulation>` — Enables the physical velocity (rather than superficial velocity) porous formulation.
+            * :ref:`pressure_far_field <pressure_far_field_2>` — Presure-far-field boundary-condition options.
+            * :ref:`pressure_outlet <pressure_outlet_2>` — Pressure specification method on pressure-outlet boundaries.
+            * :ref:`target_mass_flow_rate_settings <target_mass_flow_rate_settings>` — The targeted mass flow rate setting object.
+
+         * :ref:`shadow <shadow_1>` — Settings for boundary-condition object.
+         * :ref:`symmetry <symmetry_1>` — Settings for boundary-condition object.
+         * :ref:`velocity_inlet <velocity_inlet_1>` — Settings for boundary-condition object.
+         * :ref:`wall <wall_1>` — Settings for boundary-condition object.
+
+      .. dropdown:: cell\_zone\_conditions — The cell zone conditions object.
+
+         :ref:`Open cell_zone_conditions <cell_zone_conditions>`
+
+         * :ref:`fluid <fluid_1>` — Settings for cell zone condition object.
+         * :ref:`solid <solid_2>` — Settings for cell zone condition object.
+         * :ref:`wrapped_solid <wrapped_solid>` — Wrapped solid with its material region assignments.
+
+      .. dropdown:: dynamic\_mesh — 'dynamic_mesh' child.
+
+         :ref:`Open dynamic_mesh <dynamic_mesh>`
+
+         * :ref:`dynamic_zones <dynamic_zones>` — Dynamic Zones.
+         * :ref:`enabled <enabled_60>` — Enable dynamic mesh.
+
+         .. dropdown:: methods — 'methods' child.
+
+            :ref:`Open methods <methods>`
+
+            * :ref:`layering <layering>` — 'layering' child.
+            * :ref:`remeshing <remeshing>` — 'remeshing' child.
+            * :ref:`smoothing <smoothing_1>` — 'smoothing' child.
+
+         .. dropdown:: options — 'options' child.
+
+            :ref:`Open options <options_8>`
+
+            * :ref:`contact_detection <contact_detection>` — 'contact_detection' child.
+            * :ref:`implicit_update <implicit_update>` — 'implicit_update' child.
+            * :ref:`in_cylinder <in_cylinder>` — 'in_cylinder' child.
+            * :ref:`periodic_displacements <periodic_displacements>` — 'periodic_displacements' child.
+            * :ref:`six_dof <six_dof>` — 'six_dof' child.
+
+      .. dropdown:: gap\_model — Configure the gap model for simulation of narrow passages. The gap model applies special interpolation and flow-blocking or flow-modeling treatments inside identified gap regions.
+
+         :ref:`Open gap_model <gap_model>`
+
+         .. dropdown:: advanced\_options — Advanced and expert controls for the gap model.
+
+            :ref:`Open advanced_options <advanced_options>`
+
+            * :ref:`alternative_marking <alternative_marking>` — Mark gap regions using an alternative marking algorithm.
+            * :ref:`cell_check_distance_factor <cell_check_distance_factor>` — Value of the cell distance factor.
+            * :ref:`check_cfl_condition <check_cfl_condition>` — Check time step size for better convergence.
+            * :ref:`enhanced_data_interpolation <enhanced_data_interpolation>` — Use enhanced data interpolation for updating information in gap regions.
+            * :ref:`expert <expert_5>` — Enable expert options that expose additional low-level controls for the gap model.
+            * :ref:`extend_gap_regions <extend_gap_regions>` — Extend gap regions for better convergence.
+            * :ref:`fill_data_in_gap_regions <fill_data_in_gap_regions>` — Interpolate solution data into the whole gap regions.
+            * :ref:`flow_blocking_stabilization_parameters <flow_blocking_stabilization_parameters>` — Adjust stabilization settings for the sponge layer used for blocked gap regions.
+            * :ref:`include_coupled_walls <include_coupled_walls>` — Allow face zones that are coupled walls to participate in gap region detection.
+            * :ref:`precise_gap_marking <precise_gap_marking>` — Mark cells in gap regions using more accurate search algorithm.
+            * :ref:`reduce_gap_regions <reduce_gap_regions>` — Using a more restrictive algorithm for marking cells in gap regions.
+            * :ref:`render_flow_modeling_gaps <render_flow_modeling_gaps>` — Render solution inside flow modeling gap cells.
+            * :ref:`render_gap_interface <render_gap_interface>` — Enable rendering on the gap interface.
+            * :ref:`solution_stabilization <solution_stabilization_1>` — Solution stabilization level for gap model: none, low, medium, or high.
+            * :ref:`sponge_layer <sponge_layer_1>` — Advanced settings for the gap sponge layer.
+            * :ref:`verbosity <verbosity_15>` — Verbosity level for gap model solver output: 0=silent, 1=basic.
+
+         * :ref:`enable <enable_27>` — Enable the gap model (narrow-gap model) for pressure-based segregated solver cases. The gap model provides special treatment for narrow passages in the mesh that are too thin to resolve accurately with the standard solver.
+         * :ref:`gap_regions <gap_regions>` — Collection of defined gap regions. Each gap region defines a narrow passage for which the solver applies special treatment.
+
+      .. dropdown:: general — Configures general solver settings such as dimensionality, solver type, and time-stepping options.
+
+         :ref:`Open general <general>`
+
+         * :ref:`adjust_solver_defaults_based_on_setup <adjust_solver_defaults_based_on_setup>` — Enable/disable adjustment of solver defaults based on setup.
+
+         .. dropdown:: impedance\_data\_fitting — The impedance data fitting object.
+
+            :ref:`Open impedance_data_fitting <impedance_data_fitting>`
+
+            * :ref:`convergence_tolerance <convergence_tolerance>` — The convergence tolerance for the fitting algorithm.
+            * :ref:`input_data <input_data>` — The type and file path of the experimental input data.
+            * :ref:`iterations <iterations_1>` — The number of iterations for the fitting algorithm.
+            * :ref:`phase_mode <phase_mode>` — The phase unwrapping mode for the fitting algorithm.
+            * :ref:`residue_tolerance <residue_tolerance>` — The residue tolerance for the fitting algorithm.
+            * :ref:`verbosity <verbosity_1>` — Verbosity level [0, 1] for the fitting algorithm.
+
+         .. dropdown:: operating\_conditions — Operating conditions for the simulation.
+
+            :ref:`Open operating_conditions <operating_conditions>`
+
+            * :ref:`floating_operating_pressure <floating_operating_pressure>` — Enable/disable floating operating pressure for transient simulations.
+            * :ref:`gravity <gravity>` — The gravitational acceleration vector.
+            * :ref:`inlet_temperature_for_operating_density <inlet_temperature_for_operating_density>` — Enable/disable non-zero operating density computed from inlet temperature.
+            * :ref:`operating_density <operating_density>` — Enable/disable use of a specified operating density.
+            * :ref:`operating_pressure <operating_pressure>` — The operating pressure.
+            * :ref:`operating_temperature <operating_temperature>` — The operating temperature for Boussinesq.
+            * :ref:`real_gas_state <real_gas_state>` — State for real gas EOS subcritical condition.
+            * :ref:`reference_pressure_location <reference_pressure_location>` — Coordinates of reference pressure.
+            * :ref:`reference_pressure_method <reference_pressure_method>` — Choosing reference pressure type.
+
+         .. dropdown:: solver — The solver type, 2D space, velocity formulation and time model.
+
+            :ref:`Open solver <solver>`
+
+            * :ref:`time <time>` — Solution model formulation type. Steady or Unsteady.
+            * :ref:`two_dim_space <two_dim_space>` — The 2D space type for the solver.
+            * :ref:`type <type_4>` — Solver type.
+            * :ref:`velocity_formulation <velocity_formulation>` — Velocity formulation.
+
+         .. dropdown:: units\_settings — Units options.
+
+            :ref:`Open units_settings <units_settings>`
+
+            * :ref:`units <units>` — Units.
+
+      .. dropdown:: materials — Accesses the material database and configuration tools for defining fluid, solid, and particle materials used in the simulation.
+
+         :ref:`Open materials <materials>`
+
+         * :ref:`combusting_particle <combusting_particle>` — Accesses the list of defined combusting particle materials.
+
+         .. dropdown:: database — Backward-compatibility namespace for legacy database command paths.
+
+            :ref:`Open database <database>`
+
+            * :ref:`database_type <database_type>` — Material database.
+            * :ref:`list_by_type <list_by_type>` — Database material type.
+            * :ref:`user_db_name <user_db_name>` — Entery user-defined database name.
+
+         * :ref:`droplet_particle <droplet_particle>` — Accesses the list of defined droplet particle materials.
+         * :ref:`fluid <fluid>` — Accesses the list of defined fluid materials.
+         * :ref:`inert_particle <inert_particle>` — Accesses the list of defined inert particle materials.
+         * :ref:`mixture <mixture>` — Accesses the list of defined mixture materials.
+         * :ref:`particle_mixture <particle_mixture>` — Accesses the list of defined particle mixture materials.
+         * :ref:`solid <solid>` — Accesses the list of defined solid materials.
+
+      .. dropdown:: mesh\_interfaces — The mesh interfaces object.
+
+         :ref:`Open mesh_interfaces <mesh_interfaces>`
+
+         .. dropdown:: auto\_options — Auto-options object.
+
+            :ref:`Open auto_options <auto_options>`
+
+            * :ref:`keep_empty_interface <keep_empty_interface>` — Keep empty interfaces during one-to-one mesh interface creation.
+            * :ref:`order_interface_lists_by_area <order_interface_lists_by_area>` — Order mesh interface lists by area or area percentage.
+            * :ref:`pairing_between_different_cell_zones_only <pairing_between_different_cell_zones_only>` — Pairing between interface zones from different cell zones only.
+            * :ref:`pairing_between_interface_zones_only <pairing_between_interface_zones_only>` — Pairing between interface zones only.
+            * :ref:`proximity_tolerance <proximity_tolerance>` — Specification of auto pairing tolerance.
+            * :ref:`set_default_name_prefix <set_default_name_prefix>` — Specification of auto pairing default name prefix.
+            * :ref:`set_minimum_area <set_minimum_area>` — The minimum area for mesh interface creation.
+            * :ref:`set_minimum_area_percentage <set_minimum_area_percentage>` — The minimum area percentage for mesh interface creation.
+
+         * :ref:`coupled_interfaces_inherit_bcs <coupled_interfaces_inherit_bcs>` — Copy wall boundary conditions to resulting coupled interfaces.
+         * :ref:`enable_si_with_nodes <enable_si_with_nodes>` — Enable sliding interfaces with nodes.
+         * :ref:`enable_visualization_of_interfaces <enable_visualization_of_interfaces>` — Display facets on mesh interfaces.
+         * :ref:`enforce_continuity_after_bc <enforce_continuity_after_bc>` — Across the interface, enforces continuity over boundary condition.
+         * :ref:`enforce_coupled_wall_between_solids <enforce_coupled_wall_between_solids>` — Create coupled wall interface between solids.
+         * :ref:`interface <interface_3>` — Create mesh interfaces.
+         * :ref:`lean_memory_mode <lean_memory_mode>` — Enable lean memory mode for non-conformal mesh interface creation.
+         * :ref:`mapped_interface_options <mapped_interface_options>` — The mapped-interface-options object.
+         * :ref:`non_conformal_interface_numerics <non_conformal_interface_numerics>` — Setting non-conformal numerics options.
+         * :ref:`turbo_interface <turbo_interface>` — Create turbo interfaces.
+         * :ref:`verbosity <verbosity_9>` — Mesh interface verbosity.
+
+      .. dropdown:: model\_topology — List the topology.
+
+         :ref:`Open model_topology <model_topology>`
+
+         * :ref:`groups <groups>` — Define topology global group.
+         * :ref:`parts <parts>` — Define topology Part.
+
+      .. dropdown:: models — Enables and configures physical models such as turbulence, energy, multiphase, and radiation.
+
+         :ref:`Open models <models>`
+
+         .. dropdown:: ablation — Enable/disable ablation model.
+
+            :ref:`Open ablation <ablation>`
+
+            * :ref:`enabled <enabled_28>` — Enable ablation model.
+
+         .. dropdown:: acoustics — Entering acoustics model object.
+
+            :ref:`Open acoustics <acoustics>`
+
+            * :ref:`export_source_data <export_source_data>` — Entering source data export object.
+            * :ref:`fwh_options <fwh_options>` — Entering object.
+            * :ref:`model <model_3>` — An acoustics model.
+
+         .. dropdown:: battery — Battery model settings.
+
+            :ref:`Open battery <battery>`
+
+            * :ref:`advanced_models <advanced_models>` — Advanced model options.
+            * :ref:`cht_model_settings <cht_model_settings>` — CHT solution method settings.
+            * :ref:`customized_echem_model_settings <customized_echem_model_settings>` — User-defined echem model.
+            * :ref:`echem_model <echem_model>` — E-chemistry model.
+            * :ref:`ecm_model_settings <ecm_model_settings>` — ECM model settings.
+            * :ref:`eload_condition <eload_condition>` — Up electric load conditions.
+            * :ref:`enabled <enabled_30>` — Enable battery model.
+            * :ref:`fmu_model_settings <fmu_model_settings>` — FMU-coupling solution method settings.
+            * :ref:`ntgk_model_settings <ntgk_model_settings>` — NTGK model settings.
+            * :ref:`p2d_model_settings <p2d_model_settings>` — Newman P2D model settings.
+            * :ref:`pybamm_model_settings <pybamm_model_settings>` — PyBaMM echem model settings.
+            * :ref:`solution_method <solution_method_1>` — Solution method.
+            * :ref:`solution_option <solution_option>` — Solution options.
+            * :ref:`tool_kits <tool_kits>` — Battery models tool kits.
+            * :ref:`zone_assignment <zone_assignment_1>` — Battery zone assignment.
+
+         .. dropdown:: discrete\_phase — Configures the Discrete Phase Model (DPM) to track particles, droplets, or bubbles in a Lagrangian framework.
+
+            :ref:`Open discrete_phase <discrete_phase>`
+
+            * :ref:`general_settings <general_settings>` — General configuration options for the discrete phase model.
+            * :ref:`injections <injections>` — Injection named object container.
+            * :ref:`numerics <numerics>` — Configures numerical options for DPM calculations.
+            * :ref:`parallel <parallel_1>` — Configures parallel particle tracking behavior.
+            * :ref:`physical_models <physical_models>` — Enables and configures physical submodels for the discrete phase.
+            * :ref:`tracking <tracking>` — Controls integration of particle trajectories.
+            * :ref:`user_defined_functions <user_defined_functions_1>` — Registers user-defined functions (UDFs) for customizing the particle behavior.
+
+         .. dropdown:: echemistry — The potential/echemistry model settings.
+
+            :ref:`Open echemistry <echemistry>`
+
+            * :ref:`electrochemical_devices_enabled <electrochemical_devices_enabled>` — Enable the echemistry-related model.
+            * :ref:`electrolysis <electrolysis>` — The Electrochemical Devices settings.
+            * :ref:`enabled <enabled_29>` — Enable the electric potential model.
+            * :ref:`joule_heating <joule_heating>` — Include Joule heating in energy equation.
+            * :ref:`li_battery_enabled <li_battery_enabled>` — Enable the detailed lithium-ion battery model.
+            * :ref:`lithium_battery <lithium_battery>` — Up li-ion battery model.
+
+         .. dropdown:: energy — The energy transport model settings.
+
+            :ref:`Open energy <energy>`
+
+            * :ref:`enabled <enabled_1>` — Enable the energy transport model.
+            * :ref:`inlet_diffusion <inlet_diffusion>` — Include diffusion at inlets in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+            * :ref:`kinetic_energy <kinetic_energy>` — Include kinetic energy in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+            * :ref:`pressure_work <pressure_work>` — Include pressure work in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+            * :ref:`two_temperature <two_temperature>` — Define two-temperature model object.
+            * :ref:`viscous_work <viscous_work>` — Include viscous work in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+
+         * :ref:`heat_exchanger <heat_exchanger>` — Manage heat exchangers.
+
+         .. dropdown:: multiphase — Multiphase model.
+
+            :ref:`Open multiphase <multiphase_1>`
+
+            * :ref:`advanced_formulation <advanced_formulation>` — Body force formulation.
+            * :ref:`bubble_number_density <bubble_number_density>` — Bubble number density.
+            * :ref:`hybrid_models <hybrid_models>` — Hybrid models.
+            * :ref:`liquid_surface_tension <liquid_surface_tension>` — Liquid surface tension.
+            * :ref:`model <model>` — Multiphase model.
+            * :ref:`model_options <model_options>` — Multiphase model options.
+            * :ref:`non_condensable_gas <non_condensable_gas>` — Non condensable gas.
+            * :ref:`number_of_eulerian_discrete_phases <number_of_eulerian_discrete_phases>` — Sets the number of phases, calculated with the Discrete Phase model.
+            * :ref:`number_of_phases <number_of_phases>` — Number of phases settings.
+            * :ref:`phase_interaction <phase_interaction>` — Phase interaction.
+            * :ref:`phases <phases>` — Group of phases.
+            * :ref:`vaporization_pressure <vaporization_pressure>` — Vaporization pressure.
+            * :ref:`vof_parameters <vof_parameters>` — VOF Parameters.
+            * :ref:`wet_steam_enabled <wet_steam_enabled>` — Enable/disable the wet steam model.
+            * :ref:`wet_steam_settings <wet_steam_settings>` — Adjust settings for the wet steam model.
+
+         .. dropdown:: optics — The optics model object.
+
+            :ref:`Open optics <optics>`
+
+            * :ref:`beams <beams>` — The optical beams object.
+            * :ref:`enable <enable_14>` — Enable/disable aero-optical model.
+            * :ref:`index_of_refraction <index_of_refraction>` — The model parameters of index of refraction.
+            * :ref:`report <report>` — Write aero-optical reports for optical beams.
+            * :ref:`sampling_iterations <sampling_iterations>` — The sampling iterations of flow quantities.
+            * :ref:`statistics <statistics>` — The statistics object.
+            * :ref:`verbosity <verbosity_4>` — The verbosity of the model messages.
+
+         .. dropdown:: pemfc — PEMFC model settings.
+
+            :ref:`Open pemfc <pemfc>`
+
+            * :ref:`advanced <advanced_2>` — Advanced settings.
+            * :ref:`anode <anode_1>` — Up anode.
+            * :ref:`cathode <cathode_1>` — Up cathode.
+            * :ref:`customized_udf <customized_udf_1>` — Customized UDFs settings.
+            * :ref:`electrical_tab <electrical_tab>` — Up external electrical tabs.
+            * :ref:`enabled <enabled_46>` — Enable-fc-model?.
+            * :ref:`membrane <membrane>` — Up membrane.
+            * :ref:`options <options_7>` — Model options.
+            * :ref:`parameters <parameters_5>` — Model parameters.
+            * :ref:`report <report_1>` — Report settings.
+
+         .. dropdown:: radiation — Model for radiative heat-transfer.
+
+            :ref:`Open radiation <radiation>`
+
+            * :ref:`discrete_ordinates <discrete_ordinates>` — Enable/disable the discrete ordinates radiation model.
+            * :ref:`model <model_4>` — Activate a radiation model.
+            * :ref:`monte_carlo <monte_carlo>` — Enable/disable the Monte Carlo radiation model.
+            * :ref:`multiband <multiband>` — Multi-band information.
+            * :ref:`s2s <s2s>` — Enable/disable the Surface to Surface radiation model.
+            * :ref:`solar_calculator <solar_calculator>` — Settings for solar calculator.
+            * :ref:`solar_load <solar_load>` — Activate a solar load model.
+            * :ref:`solve_frequency <solve_frequency>` — Radiation solve frequency.
+
+         .. dropdown:: sofc — SOFC model settings.
+
+            :ref:`Open sofc <sofc>`
+
+            * :ref:`customized_udf <customized_udf>` — Customized UDFs settings.
+            * :ref:`electric_field <electric_field>` — Electric field model settings.
+            * :ref:`electrochemistry <electrochemistry>` — The electrochemistry settings.
+            * :ref:`electrolyte_porous <electrolyte_porous>` — Electrolyte and porous zones settings.
+            * :ref:`enabled <enabled_44>` — Enable/diable SOFC model.
+            * :ref:`model_parameters <model_parameters>` — The model parameters settings.
+
+         .. dropdown:: species — Species model object.
+
+            :ref:`Open species <species>`
+
+            * :ref:`chemistry_solver <chemistry_solver>` — Chemistry solver.
+            * :ref:`edc_options <edc_options>` — EDC model options.
+            * :ref:`inert_model <inert_model>` — Inert model for non-premixed/partial-premixed combustion.
+            * :ref:`integration_parameters <integration_parameters>` — Species model integration parameters option.
+            * :ref:`model <model_6>` — Species model.
+            * :ref:`nox <nox>` — NOx model object.
+            * :ref:`options <options_2>` — Species model options object.
+            * :ref:`partially_premixed_combustion_parameters <partially_premixed_combustion_parameters>` — Partially Premixed Combustion Parameters.
+            * :ref:`partially_premixed_model_options <partially_premixed_model_options>` — Partially Premixed Model Options.
+            * :ref:`reactions <reactions>` — Reactions.
+            * :ref:`soot <soot>` — Configure soot model settings and parameters.
+            * :ref:`species_transport_expert_options <species_transport_expert_options>` — Species transport expert options.
+            * :ref:`tfm_options <tfm_options>` — TFM model options.
+            * :ref:`turb_chem_interaction_options <turb_chem_interaction_options>` — The options for turbulence-chemistry interaction, which influence how turbulence affects chemical reactions in the simulation.
+            * :ref:`wall_surface_options <wall_surface_options>` — Wall surface reaction options.
+            * :ref:`water_corrosion_pre <water_corrosion_pre>` — Water corrosion preprocessing tool.
+
+         .. dropdown:: structure — Enables and configures structural modeling options for fluid-structure interaction (FSI) simulations.
+
+            :ref:`Open structure <structure>`
+
+            * :ref:`controls <controls>` — The structure controls object.
+            * :ref:`expert <expert_4>` — The structure expert object.
+            * :ref:`model <model_7>` — The structural model to be used in the simulation.
+            * :ref:`options <options_4>` — Configures structural model options for fluid-structure interaction (FSI).
+
+         .. dropdown:: system\_coupling — The system coupling model object.
+
+            :ref:`Open system_coupling <system_coupling>`
+
+            * :ref:`flow_boundary_coupling <flow_boundary_coupling>` — Flow boundary coupling object.
+            * :ref:`htc <htc>` — The heat transfer coeficient object.
+            * :ref:`radiation_boundary_coupling <radiation_boundary_coupling>` — Radiation boundary coupling object.
+            * :ref:`sc_set_output_parameters_names <sc_set_output_parameters_names>` — SC Output Parameters Names.
+            * :ref:`unsteady_statistics <unsteady_statistics>` — The unsteady statistics object.
+            * :ref:`use_face_or_element_based_data_transfer <use_face_or_element_based_data_transfer>` — Enable/disable face based data transfer.
+            * :ref:`user_defined_coupling_variables_via_udm <user_defined_coupling_variables_via_udm>` — Enables configuration of user-defined coupling variables using User-Defined Memory (UDM).
+
+         .. dropdown:: turbulence — Viscous object.
+
+            :ref:`Open turbulence <turbulence>`
+
+            * :ref:`des <des>` — DES options.
+            * :ref:`earsm <earsm>` — The EARSM model options.
+            * :ref:`geko <geko>` — The GEKO options object.
+            * :ref:`hybrid_rans_les <hybrid_rans_les>` — Enable/disable a hybrid RANS-LES model.
+            * :ref:`k_epsilon <k_epsilon>` — K-epsilon model options.
+            * :ref:`k_epsilon_model <k_epsilon_model>` — K-epsilon model.
+            * :ref:`k_omega <k_omega>` — K-omega model options.
+            * :ref:`k_omega_model <k_omega_model>` — K-omega model.
+            * :ref:`les <les>` — LES model options.
+            * :ref:`model <model_2>` — Viscous Model.
+            * :ref:`multiphase_turbulence <multiphase_turbulence>` — Multiphase turbulence model options.
+            * :ref:`near_wall_treatment <near_wall_treatment>` — The near wall treatment object.
+            * :ref:`options <options_1>` — The viscous model options.
+            * :ref:`rans <rans>` — RANS model options.
+            * :ref:`reynolds_stress_model <reynolds_stress_model>` — Reynolds Stress Model Options.
+            * :ref:`rstress <rstress>` — Reynolds Stress Model options.
+            * :ref:`sbes <sbes>` — SBES options.
+            * :ref:`spalart_allmaras <spalart_allmaras>` — Spalart-Allmaras model options.
+            * :ref:`subgrid_scale_model <subgrid_scale_model>` — Subgrid scale model.
+            * :ref:`transition <transition>` — The transition model options.
+            * :ref:`transition_model <transition_model>` — Enable/disable a transition model to account for transitional effects.
+            * :ref:`transition_sst <transition_sst>` — Transition-SST options.
+            * :ref:`turbulence_expert <turbulence_expert>` — Turbulence expert model options.
+            * :ref:`user_defined_functions <user_defined_functions>` — User-defined functions to define the turbulent viscosity and the turbulent Prandtl and Schmidt numbers.
+            * :ref:`user_defined_transition <user_defined_transition>` — User-defined transition correlations.
+
+         .. dropdown:: virtual\_blade\_model — The vbm model object.
+
+            :ref:`Open virtual_blade_model <virtual_blade_model>`
+
+            * :ref:`enabled <enabled_27>` — Enable/disable vbm model.
+            * :ref:`mode <mode>` — VBM mode:  .
+            * :ref:`rotor <rotor>` — Main object.
+
+      * :ref:`named_expressions <named_expressions>` — Accesses the interface for creating and managing named expressions.
+
+      .. dropdown:: physics — UTL physics definitions.
+
+         :ref:`Open physics <physics_1>`
+
+         .. dropdown:: boundaries — Defines physics boundaries for a volume region.
+
+            :ref:`Open boundaries <boundaries>`
+
+            * :ref:`axis <axis_6>` — Thread-type.
+            * :ref:`degassing <degassing>` — Thread-type.
+            * :ref:`exhaust_fan <exhaust_fan>` — Thread-type.
+            * :ref:`fan <fan>` — Thread-type.
+            * :ref:`geometry <geometry_7>` — Thread-type.
+            * :ref:`inlet_vent <inlet_vent>` — Thread-type.
+            * :ref:`intake_fan <intake_fan>` — Thread-type.
+            * :ref:`interface <interface>` — Thread-type.
+            * :ref:`interior <interior>` — Thread-type.
+            * :ref:`mass_flow_inlet <mass_flow_inlet>` — Thread-type.
+            * :ref:`mass_flow_outlet <mass_flow_outlet>` — Thread-type.
+            * :ref:`network <network>` — Thread-type.
+            * :ref:`network_end <network_end>` — Thread-type.
+            * :ref:`outflow <outflow>` — Thread-type.
+            * :ref:`outlet_vent <outlet_vent>` — Thread-type.
+            * :ref:`overset <overset_1>` — Thread-type.
+            * :ref:`periodic <periodic>` — Thread-type.
+            * :ref:`porous_jump <porous_jump>` — Thread-type.
+            * :ref:`pressure_far_field <pressure_far_field>` — Thread-type.
+            * :ref:`pressure_inlet <pressure_inlet>` — Thread-type.
+            * :ref:`pressure_outlet <pressure_outlet>` — Thread-type.
+            * :ref:`radiator <radiator>` — Thread-type.
+            * :ref:`rans_les_interface <rans_les_interface>` — Thread-type.
+            * :ref:`recirculation_inlet <recirculation_inlet>` — Thread-type.
+            * :ref:`recirculation_outlet <recirculation_outlet>` — Thread-type.
+            * :ref:`shadow <shadow>` — Thread-type.
+            * :ref:`symmetry <symmetry>` — Thread-type.
+            * :ref:`velocity_inlet <velocity_inlet>` — Thread-type.
+            * :ref:`wall <wall>` — Thread-type.
+
+         * :ref:`interfaces <interfaces>` — Physics interface definitions.
+
+         .. dropdown:: volumes — Volumes definitions.
+
+            :ref:`Open volumes <volumes>`
+
+            * :ref:`fluid <fluid_2>` — Thread-type.
+            * :ref:`solid <solid_3>` — Thread-type.
+
+      .. dropdown:: profiles — Profile display object.
+
+         :ref:`Open profiles <profiles>`
+
+         * :ref:`circumferential_averaged_profile_enhanced_bands_check <circumferential_averaged_profile_enhanced_bands_check>` — Enhamced viability check for circumferential averaged profile band creation.
+         * :ref:`extrapolation_tolerance_factor <extrapolation_tolerance_factor>` — Extrapolation tolerance factor.
+
+         .. dropdown:: orient\_profile — User-configurable settings for orienting profiles.
+
+            :ref:`Open orient_profile <orient_profile>`
+
+            * :ref:`direction_vector <direction_vector_1>` — Direction vector for orientation.
+            * :ref:`field_entries <field_entries_1>` — List of orient field entries.
+            * :ref:`new_profile_name <new_profile_name_1>` — Base name for the newly oriented profile.
+            * :ref:`number_of_fields <number_of_fields>` — Count of field entries.
+            * :ref:`profile_name <profile_name_3>` — Name of the original profile to orient.
+            * :ref:`rotation_matrix_row1 <rotation_matrix_row1>` — First row of rotation matrix.
+            * :ref:`rotation_matrix_row2 <rotation_matrix_row2>` — Second row of rotation matrix.
+            * :ref:`rotation_matrix_row3 <rotation_matrix_row3>` — Third row of rotation matrix.
+
+         .. dropdown:: replicate\_profile — User-configurable settings for replicating profiles.
+
+            :ref:`Open replicate_profile <replicate_profile>`
+
+            * :ref:`copy_to_360 <copy_to_360>` — Replicate to full 360 degrees.
+            * :ref:`field_entries <field_entries>` — List of field entries for replication.
+            * :ref:`include_sector_tag <include_sector_tag>` — Include sector tag.
+            * :ref:`new_profile_name <new_profile_name>` — Base name for the newly replicated profiles.
+            * :ref:`number_of_copies <number_of_copies>` — Number of copies.
+            * :ref:`number_of_fields <number_of_fields>` — Count of field entries.
+            * :ref:`profile_name <profile_name_2>` — Name of the original profile to replicate.
+            * :ref:`rotation_axis <rotation_axis_1>` — Rotation axis vector.
+            * :ref:`sectors_in_360 <sectors_in_360>` — Total sectors in 360.
+            * :ref:`sectors_in_profile <sectors_in_profile>` — Sectors in profile.
+            * :ref:`use_auto_fill <use_auto_fill>` — Auto fill for profile replicate.
+
+         * :ref:`update_interval <update_interval_2>` — Dynamic profile update interval.
+
+      * :ref:`reference_frames <reference_frames>` — Create local coordinate systems with a given position and orientation, either with or without motion.
+
+      .. dropdown:: reference\_values — Manages reference values used in calculations of coefficients and non-dimensional quantities.
+
+         :ref:`Open reference_values <reference_values>`
+
+         * :ref:`area <area_2>` — Reference area for normalization.
+         * :ref:`density <density_9>` — Reference density for normalization.
+         * :ref:`depth <depth_1>` — Reference depth for volume calculation.
+         * :ref:`enthalpy <enthalpy>` — Reference enthalpy for enthalpy damping and normalization.
+         * :ref:`length <length_4>` — Reference length for normalization.
+         * :ref:`pressure <pressure>` — Reference pressure for normalization.
+         * :ref:`ratio_of_specific_heats <ratio_of_specific_heats>` — Ratio of specific heats.
+         * :ref:`temperature <temperature_5>` — Reference temperature for normalization.
+         * :ref:`velocity <velocity_2>` — Reference velocity for normalization.
+         * :ref:`viscosity <viscosity_3>` — Reference viscosity for normalization.
+         * :ref:`volume <volume_2>` — Reference volume.
+         * :ref:`yplus <yplus>` — Reference yplus for normalization.
+         * :ref:`zone <zone_5>` — Reference zone.
+
+      .. dropdown:: turbomachinery — The turbomachinery models.
+
+         :ref:`Open turbomachinery <turbomachinery>`
+
+         .. dropdown:: models — The turbo-models settings.
+
+            :ref:`Open models <models_1>`
+
+            * :ref:`enabled <enabled_68>` — Enable/disable turbo model object.
+            * :ref:`general_turbo_interface <general_turbo_interface>` — The general turbo interface settings.
+            * :ref:`generalized_forces <generalized_forces>` — Settings for Generalized Forces calculation and objects.
+
+         .. dropdown:: performance — The object.
+
+            :ref:`Open performance <performance>`
+
+            * :ref:`add_efficiency_expression <add_efficiency_expression>` — Enable/disable definition of expression for efficiency.
+            * :ref:`add_mass_flow_at_inlets_expression <add_mass_flow_at_inlets_expression>` — Enable/disable definition of expression for mass flow at inlets.
+            * :ref:`add_mass_flow_at_outlets_expression <add_mass_flow_at_outlets_expression>` — Enable/disable definition of expression for mass flow at outlets.
+            * :ref:`add_total_pressure_ratio_expression <add_total_pressure_ratio_expression>` — Enable/disable definition of expression for total pressure ratio.
+            * :ref:`add_total_temperature_ratio_expression <add_total_temperature_ratio_expression>` — Enable/disable definition of expression for total temperature ratio.
+            * :ref:`efficiency_expression_name <efficiency_expression_name>` — Name of the new expression for efficiency.
+            * :ref:`efficiency_ratio <efficiency_ratio>` — Efficiency ratio.
+            * :ref:`efficiency_type <efficiency_type>` — Efficiency type.
+            * :ref:`inlets <inlets>` — Inlet surfaces.
+            * :ref:`mass_flow_at_inlets_expression_name <mass_flow_at_inlets_expression_name>` — Name of the new expression for mass flow at inlets.
+            * :ref:`mass_flow_at_outlets_expression_name <mass_flow_at_outlets_expression_name>` — Name of the new expression for mass flow at outlets.
+            * :ref:`outlets <outlets>` — Outlet surfaces.
+            * :ref:`process <process>` — Process type.
+            * :ref:`total_pressure_ratio_expression_name <total_pressure_ratio_expression_name>` — Name of the new expression for total pressure ratio.
+            * :ref:`total_temperature_ratio_expression_name <total_temperature_ratio_expression_name>` — Name of the new expression for total temperature ratio.
+
+         * :ref:`periodic_instances <periodic_instances>` — Periodic instance objects are used to specify periodic repetition of surfaces.
+
+         .. dropdown:: spectral\_content — Spectral content management for turbomachinery. Provides creation, configuration, and deletion of graphics (post-processing) and phaselag spectral descriptions for Fourier coefficient-based methods.
+
+            :ref:`Open spectral_content <spectral_content>`
+
+            * :ref:`graphics <graphics>` — Graphics (post-processing) spectral content. Defines the Fourier coefficient data used for spectral post-processing of unsteady turbomachinery flow.
+
+         .. dropdown:: turbo\_description — Turbomachine description defining rows, sectors, and rotational characteristics.
+
+            :ref:`Open turbo_description <turbo_description>`
+
+            * :ref:`number_of_rows <number_of_rows>` — Number of rows (stages) in the turbomachine.
+            * :ref:`rotational_axis <rotational_axis>` — Rotational axis vector of the turbomachine (X, Y, Z components). First axis extracted is set as machine axis, next axes are compared for consistency.
+            * :ref:`rows <rows_1>` — Collection of turbomachine rows. Create rows and configure their properties.
+
+         * :ref:`turbo_interfaces <turbo_interfaces>` — Create turbo interfaces.
+
+      .. dropdown:: user\_defined — User-defined functions.
+
+         :ref:`Open user_defined <user_defined_1>`
+
+         * :ref:`auto_compile_compiled_functions <auto_compile_compiled_functions>` — For this Fluent session, specify whether to allow auto-compilation of compiled UDF when a case file (or settings file) is read.
+
+         .. dropdown:: function\_hooks — Hook up user-defined functions.
+
+            :ref:`Open function_hooks <function_hooks>`
+
+            * :ref:`adjust <adjust>` — Hook up user-defined functions for adjusting.
+            * :ref:`cavitation_mass_rate <cavitation_mass_rate>` — Hook up user-defined functions for Cavitation Mass Rate.
+            * :ref:`chemistry_step <chemistry_step>` — Hook up user-defined functions for chemistry step.
+            * :ref:`cphi_mixing_model <cphi_mixing_model>` — Hook up user-defined functions for Mixing Model Constant (Cphi).
+            * :ref:`do_diffuse_reflectivity <do_diffuse_reflectivity>` — Hook up user-defined functions for Discrete Ordinates Diffuse Reflectivity.
+            * :ref:`do_source <do_source>` — Hook up user-defined functions for Discrete Ordinates Source.
+            * :ref:`do_specular_reflectivity <do_specular_reflectivity>` — Hook up user-defined functions for Discrete Ordinates Specular Reflectivity.
+            * :ref:`dynamic_cd_for_perforated_walls <dynamic_cd_for_perforated_walls>` — Hook up user-defined functions for Dynamic Cd for Perforated Walls.
+            * :ref:`electrochemical_reaction_rate <electrochemical_reaction_rate>` — Hook up user-defined functions for electrochemical reaction rate.
+            * :ref:`emissivity_weighting_factor <emissivity_weighting_factor>` — Hook up user-defined functions for Emissivity Weighting Factor.
+            * :ref:`execute_at_end <execute_at_end>` — Hook up user-defined functions for executing at the end.
+            * :ref:`execute_at_exit <execute_at_exit>` — Hook up user-defined functions for executing at exit.
+            * :ref:`flame_area_density <flame_area_density_1>` — Hook up user-defined functions for Flame Area Density.
+            * :ref:`ignition_source <ignition_source>` — Hook up user-defined functions for Ignition Source.
+            * :ref:`initialization <initialization>` — Hook up user-defined functions for initialization.
+            * :ref:`net_reaction_rate <net_reaction_rate>` — Hook up user-defined functions for net reaction rate.
+            * :ref:`particle_reaction_rate <particle_reaction_rate>` — Hook up user-defined functions for particle reaction.
+            * :ref:`pdf_table <pdf_table>` — Hook up user-defined functions for PDF Table.
+            * :ref:`reacting_channel_solver <reacting_channel_solver>` — Hook up user-defined functions for Reacting Channel Solver.
+            * :ref:`read_case <read_case_1>` — Hook up user-defined functions for reading case.
+            * :ref:`read_data <read_data_2>` — Hook up user-defined functions for reading data.
+            * :ref:`read_legacy_case <read_legacy_case>` — Hook up user-defined functions for reading legacy case.
+            * :ref:`read_legacy_data <read_legacy_data>` — Hook up user-defined functions for reading legacy data.
+            * :ref:`relax_to_equilibrium <relax_to_equilibrium>` — Hook up user-defined functions for relaxing to equilibrium.
+            * :ref:`solar_transmissivity <solar_transmissivity>` — Hook up user-defined functions for Solar Transmissivity.
+            * :ref:`surface_reaction_rate <surface_reaction_rate>` — Hook up user-defined functions for surface reaction rate.
+            * :ref:`thickened_flame <thickened_flame_1>` — Hook up user-defined functions for Thickened Flame Model Parameters.
+            * :ref:`turbulent_premixed_source <turbulent_premixed_source>` — Hook up user-defined functions for turbulent premixed source.
+            * :ref:`vol_reaction_rate <vol_reaction_rate>` — Hook up user-defined functions for volume reaction rate.
+            * :ref:`wall_heat_flux <wall_heat_flux>` — Hook up user-defined functions for wall heat flux.
+            * :ref:`wall_nodal_displacement <wall_nodal_displacement>` — Hook up user-defined functions for wall nodal displacement.
+            * :ref:`wall_nodal_force <wall_nodal_force>` — Hook up user-defined functions for wall nodal force.
+            * :ref:`write_case <write_case_1>` — Hook up user-defined functions for writing case.
+            * :ref:`write_data <write_data_2>` — Hook up user-defined functions for writing data.
+            * :ref:`write_legacy_case <write_legacy_case>` — Hook up user-defined functions for writing legacy case.
+            * :ref:`write_legacy_data <write_legacy_data>` — Hook up user-defined functions for writing legacy data.
+
+         .. dropdown:: memory — Allocate user-defined memory.
+
+            :ref:`Open memory <memory>`
+
+            * :ref:`memory_locations <memory_locations>` — Number of user-defined memory locations.
+            * :ref:`memory_node_locations <memory_node_locations>` — The memory size.
+            * :ref:`udm_zone_ids <udm_zone_ids>` — The zone IDs.
+            * :ref:`zone_based_udm <zone_based_udm>` — Enable/disable zone based memory allocation.
+
+         .. dropdown:: scalars — Define user-defined scalars.
+
+            :ref:`Open scalars <scalars>`
+
+            * :ref:`diffusion_long <diffusion_long>` — The diffusion long name.
+            * :ref:`inlet_diffusion <inlet_diffusion_3>` — Enable/disable inlet diffusion.
+            * :ref:`scalar <scalar>` — User-defined scalar options.
+
+         .. dropdown:: udf\_functions — Configure user-defined function operations.
+
+            :ref:`Open udf_functions <udf_functions>`
+
+            * :ref:`header_files <header_files>` — The header files.
+            * :ref:`library_name <library_name>` — The UDF libraries.
+            * :ref:`source_files <source_files>` — The source files.
+            * :ref:`unload_library_name <unload_library_name>` — Name of the UDF library to unload.
+            * :ref:`use_built_in_compiler <use_built_in_compiler>` — Enable/disable the use of the built-in compiler.
+
+   .. dropdown:: solution — Provides access to settings like solver controls, initialization, monitors, solution methods and others for running the simulation.
+
+      :ref:`Open solution <solution>`
+
+      .. dropdown:: calculation\_activity — Manages additional solution-time activities like animations and mesh quality diagnostics.
+
+         :ref:`Open calculation_activity <calculation_activity>`
+
+         .. dropdown:: auto\_save — Automatic saving of case and data files at specified intervals during a calculation.
+
+            :ref:`Open auto_save <auto_save>`
+
+            * :ref:`append_file_name_with <append_file_name_with>` — The suffix for auto-saved files. The file name can be appended by flow-time, time-step value or by user specified flags in file name.
+            * :ref:`case_frequency <case_frequency>` — The preference for saving case files.
+            * :ref:`data_frequency <data_frequency>` — The iteration or time step increment for saving data files.
+            * :ref:`max_files <max_files>` — The maximum number of data files to save. After the maximum is reached, a file will be deleted for each file saved.
+            * :ref:`retain_most_recent_files <retain_most_recent_files>` — After the maximum (as in max-files) is reached, a file will be deleted for each file saved.
+            * :ref:`root_name <root_name>` — The root name for auto-saved files. The number of iterations or time steps will be appended to this root name.
+            * :ref:`save_data_file_every <save_data_file_every>` — The auto save frequency type to either time-step or crank-angle and set the corresponding frequency.
+
+         .. dropdown:: automatic\_exports — Automatic exports for transient cases.
+
+            :ref:`Open automatic_exports <automatic_exports>`
+
+            * :ref:`ascii <ascii_1>` — ASCII Export.
+            * :ref:`cgns <cgns_1>` — CGNS Export.
+            * :ref:`mapdl <mapdl>` — Mechanical APDL Input Export.
+            * :ref:`nastran <nastran_1>` — NASTRAN Export.
+            * :ref:`tecplot <tecplot_1>` — Tecplot Export.
+            * :ref:`visualize <visualize>` — Visualize (DVS) Export.
+
+         .. dropdown:: case\_modification — The automatic initialization and case modification strategy object.
+
+            :ref:`Open case_modification <case_modification>`
+
+            * :ref:`automatic_case_modification <automatic_case_modification>` — Automatic Case Modification.
+            * :ref:`enable_strategy <enable_strategy>` — Specifies whether automatic initialization and case modification should be enabled.
+
+         * :ref:`execute_commands <execute_commands>` — Execute commands.
+
+         .. dropdown:: poor\_mesh\_numerics — Provides tools to monitor and address numerical issues caused by poor mesh quality.
+
+            :ref:`Open poor_mesh_numerics <poor_mesh_numerics_2>`
+
+            * :ref:`register_based <register_based>` — Up the application of poor mesh numerics to cells in a register.
+
+         * :ref:`solution_animations <solution_animations>` — Controls settings for generating animations during the simulation run.
+
+      * :ref:`cell_registers <cell_registers>` — Provides access to cell registers used to store and operate on subsets of mesh cells.
+
+      .. dropdown:: controls — Solution controls object.
+
+         :ref:`Open controls <controls_1>`
+
+         .. dropdown:: acoustics\_wave\_eqn\_controls — Object.
+
+            :ref:`Open acoustics_wave_eqn_controls <acoustics_wave_eqn_controls>`
+
+            * :ref:`expert <expert_12>` — Object.
+            * :ref:`max_iter_per_timestep_count <max_iter_per_timestep_count>` — Maximum number of iterations per timestep.
+            * :ref:`relative_convergence_criterion <relative_convergence_criterion>` — Convergence tolerance for the timestep iterations.
+
+         .. dropdown:: advanced — Solution method advanced object.
+
+            :ref:`Open advanced <advanced_5>`
+
+            * :ref:`alternative_wall_discretization <alternative_wall_discretization>` — Enable/disable alternative wall discretization.
+            * :ref:`anisotropic_solid_heat_transfer <anisotropic_solid_heat_transfer>` — Anisotropic solid heat transfer object.
+            * :ref:`bcd_weights_freeze <bcd_weights_freeze>` — At each timestep, freeze BCD scheme weights after specified iteration in order to improve timestep convergence.
+            * :ref:`boundary_presto_treatment <boundary_presto_treatment>` — Enable/disable PRESTO! pressure interpolation treatment at flow boundaries.
+            * :ref:`continuity_transient_term_linearization <continuity_transient_term_linearization>` — Continuity transient term linearization.
+            * :ref:`energy_numerical_noise_filter <energy_numerical_noise_filter>` — The energy equation numerical noise filter can be enabled to eliminate non-physical numerical noise in the energy field.
+            * :ref:`energy_reconstruction_gradient_limiting <energy_reconstruction_gradient_limiting>` — Enable/disable limiting of reconstruction gradient for the energy equation.
+            * :ref:`enhanced_skewness_correction <enhanced_skewness_correction>` — Enable/disable the enhanced skewness correction scheme for the pressure-based solver.
+            * :ref:`enthalpy_reference_temperature <enthalpy_reference_temperature>` — Enthalpy reference temperature.
+            * :ref:`expert <expert_13>` — Expert options object.
+            * :ref:`fast_transient_settings <fast_transient_settings>` — The fast transient settings object.
+            * :ref:`multi_grid <multi_grid>` — Multi-grid object.
+            * :ref:`multi_stage <multi_stage>` — Multi-stage settings object.
+            * :ref:`nci_secondary_gradient <nci_secondary_gradient>` — NCI Secondary Gradient Correction object.
+            * :ref:`nita_controls <nita_controls>` — Non-Iterative Solver Controls.
+            * :ref:`non_reflecting_boundary_treatment <non_reflecting_boundary_treatment>` — Non reflecting boundary treatment using minimal pressure reflection approach object.
+            * :ref:`relaxation_method <relaxation_method_1>` — The solver relaxation method.
+            * :ref:`secondary_gradient_limiting <secondary_gradient_limiting>` — The Secondary Gradient Limiting Menu.
+            * :ref:`specified_zero_shear_alternative_treatment <specified_zero_shear_alternative_treatment>` — Enable alternative treatment for turbulent flows using walls with specified zero shear.
+            * :ref:`transient_frame_motion_numerics <transient_frame_motion_numerics>` — Enable time-step independent continuity discretization for transient cases with frame motion.
+            * :ref:`volume_flux_single_phase <volume_flux_single_phase>` — Enable/disable the volume flux formulation for single phase flows. This option is only available for single phase, pressure-based segregated solver cases.
+
+         .. dropdown:: bc\_pressure\_extrapolations — Setting pressure extrapolations schemes on boundaries.
+
+            :ref:`Open bc_pressure_extrapolations <bc_pressure_extrapolations>`
+
+            * :ref:`extrapolate_pressure_on_all_boundaries <extrapolate_pressure_on_all_boundaries>` — Extrapolate pressure on all boundaries.
+            * :ref:`extrapolate_pressure_on_flow_inlets <extrapolate_pressure_on_flow_inlets>` — Extrapolate pressure on flow inlet boundaries.
+            * :ref:`extrapolate_pressure_on_pressure_inlet <extrapolate_pressure_on_pressure_inlet>` — Extrapolate pressure on pressure-inlet boundaries.
+            * :ref:`extrapolate_velocity_on_outflow <extrapolate_velocity_on_outflow>` — Extrapolate velocity/total quantities on outflow boundaries.
+            * :ref:`pressure_outlet_advection_splitting <pressure_outlet_advection_splitting>` — Use advection splitting method for pressure on pressure-outlet boundaries.
+
+         .. dropdown:: contact\_solution\_controls — Solver controls for contact marks method.
+
+            :ref:`Open contact_solution_controls <contact_solution_controls>`
+
+            * :ref:`amg <amg>` — Flexible numerics object.
+            * :ref:`methods <methods_3>` — Flexible numerics object.
+            * :ref:`miscellaneous <miscellaneous>` — Flexible numeris object.
+            * :ref:`models <models_2>` — Flexible numerics object.
+            * :ref:`parameters <parameters_8>` — Flexible numerics controls parameters object.
+            * :ref:`solution_stabilization <solution_stabilization_3>` — Automatic solver settings adjustment for solution stabilization during contact process.
+            * :ref:`spatial <spatial>` — Flexible numerics object.
+            * :ref:`transient <transient>` — Flexible numerics object.
+            * :ref:`verbosity <verbosity_19>` — Verbosity level for contact solution controls.
+
+         * :ref:`courant_number <courant_number>` — The fine mesh Courant number (time step factor).
+         * :ref:`disable_reconstruction <disable_reconstruction>` — Enable/Disable reconstruction. When disabled, accuracy will be first-order.
+
+         .. dropdown:: dsmc — Enable/disable Direct Simulation Monte Carlo (DSMC) model.
+
+            :ref:`Open dsmc <dsmc>`
+
+            * :ref:`advanced <advanced_4>` — Advanced Direct Simulation Monte Carlo (DSMC) settings.
+            * :ref:`collision_pair_selection <collision_pair_selection>` — Direct Simulation Monte Carlo (DSMC) collision pair selection type.
+            * :ref:`collision_scheme <collision_scheme>` — Direct Simulation Monte Carlo (DSMC) collision scheme type.
+            * :ref:`enabled <enabled_71>` — Enable Direct Simulation Monte Carlo (DSMC) model.
+            * :ref:`real_to_simulated_particle_ratio <real_to_simulated_particle_ratio>` — Direct Simulation Monte Carlo (DSMC) real to simulated particle ratio.
+            * :ref:`reference_mean_collision_time <reference_mean_collision_time>` — Reference mean collision time computed from the initial conditions (temperature, pressure, species mass fractions) using the VHS collision model.
+            * :ref:`sampling_begin_iteration <sampling_begin_iteration>` — Direct Simulation Monte Carlo (DSMC) sampling begin iteration.
+            * :ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>` — Target number of particle per subcell for transient adaptive subcell method.
+            * :ref:`time_step <time_step_1>` — Direct Simulation Monte Carlo (DSMC) time step.
+
+         * :ref:`equation_ordering <equation_ordering>` — The equation order for transient simulations.
+         * :ref:`equations <equations>` — Equations to be solved.
+
+         .. dropdown:: gradient\_options — Expert options for gradient reconstruction schemes.
+
+            :ref:`Open gradient_options <gradient_options>`
+
+            * :ref:`green_gauss_node_based <green_gauss_node_based>` — Options for Green-Gauss Node Based gradient scheme.
+            * :ref:`least_squares <least_squares>` — Options for Least Squares Cell Based gradient scheme.
+            * :ref:`pressure_reconstruction_generic <pressure_reconstruction_generic>` — Enable use of the specified spatial gradient scheme for the reconstruction gradient used in second order pressure interpolation.
+
+         .. dropdown:: limits — Solver limits for the values of various solution variables.
+
+            :ref:`Open limits <limits>`
+
+            * :ref:`max_pressure <max_pressure>` — Maximum allowable absolute pressure.
+            * :ref:`max_temperature <max_temperature>` — Maximum allowable temperature.
+            * :ref:`max_turb_visc_ratio <max_turb_visc_ratio>` — Maximum allowable turbulent/laminar viscosity ratio.
+            * :ref:`min_des_epsilon <min_des_epsilon>` — Minimum allowable epsilon.
+            * :ref:`min_des_omega <min_des_omega>` — Minimum allowable omega.
+            * :ref:`min_des_tke <min_des_tke>` — Minimum allowable k.
+            * :ref:`min_epsilon <min_epsilon>` — Minimum allowable epsilon.
+            * :ref:`min_lam_tke <min_lam_tke>` — Minimum allowable kl.
+            * :ref:`min_omega <min_omega>` — Minimum allowable omega.
+            * :ref:`min_pressure <min_pressure>` — Minimum vapor pressure limit for cavitation model.
+            * :ref:`min_temperature <min_temperature_1>` — Minimum allowable temperature.
+            * :ref:`min_tke <min_tke>` — Minimum allowable k.
+            * :ref:`min_vol_frac_for_matrix_sol <min_vol_frac_for_matrix_sol>` — Minimum Vol. Frac. for Matrix Solution.
+            * :ref:`positivity_rate <positivity_rate>` — Positivity Rate Limit.
+
+         .. dropdown:: p\_v\_controls — P-V-Controls.
+
+            :ref:`Open p_v_controls <p_v_controls>`
+
+            * :ref:`explicit_momentum_under_relaxation <explicit_momentum_under_relaxation>` — Explicit momentum under-relaxation.
+            * :ref:`explicit_pressure_under_relaxation <explicit_pressure_under_relaxation>` — Explicit pressure under-relaxation.
+            * :ref:`explicit_volume_fraction_under_relaxation <explicit_volume_fraction_under_relaxation>` — Explicit volume fraction under-relaxation.
+            * :ref:`flow_courant_number <flow_courant_number>` — Flow Courant number.
+            * :ref:`neighbor_correction_itr_count <neighbor_correction_itr_count_1>` — Iterations for neighbor correction.
+            * :ref:`skewness_correction_itr_count <skewness_correction_itr_count_1>` — Iterations for skewness correction.
+            * :ref:`skewness_neighbor_coupling <skewness_neighbor_coupling_2>` — Skewness-Neighbor Coupling?.
+            * :ref:`vof_correction_itr_count <vof_correction_itr_count>` — Iterations for vof correction.
+            * :ref:`volume_fraction_courant_number <volume_fraction_courant_number>` — Volume fraction Courant number.
+
+         .. dropdown:: pseudo\_time\_explicit\_relaxation\_factor — Pseudo time explicit relaxation factor object.
+
+            :ref:`Open pseudo_time_explicit_relaxation_factor <pseudo_time_explicit_relaxation_factor>`
+
+            * :ref:`global_dt_pseudo_relax <global_dt_pseudo_relax>` — Global time step relaxation factor.
+            * :ref:`local_dt_dualts_relax <local_dt_dualts_relax>` — Local time step relaxation factor.
+
+         .. dropdown:: pseudo\_time\_method\_local\_time\_step — Pseudo time method local time step settings object.
+
+            :ref:`Open pseudo_time_method_local_time_step <pseudo_time_method_local_time_step>`
+
+            * :ref:`pseudo_time_courant_number <pseudo_time_courant_number>` — Courant number for the local pseudo time method.
+            * :ref:`pseudo_time_step_method_solid_zone <pseudo_time_step_method_solid_zone>` — Enable/disable pseudo time step method for solid zones.
+            * :ref:`time_step_size_scale_factor <time_step_size_scale_factor>` — Time step size scale factor for solid zones.
+
+         * :ref:`relaxation_factor <relaxation_factor_4>` — Explicit relaxation object.
+
+         .. dropdown:: residual\_smoothing — Residual smoothing factor and number of iterations.
+
+            :ref:`Open residual_smoothing <residual_smoothing>`
+
+            * :ref:`residual_smoothing_factor <residual_smoothing_factor>` — Residual smoothing factor.
+            * :ref:`residual_smoothing_iter_count <residual_smoothing_iter_count>` — Number of implicit iterations.
+
+         * :ref:`species_urf_together <species_urf_together>` — Enable/disable Set all species URFs together.
+         * :ref:`under_relaxation <under_relaxation_2>` — Under Relaxation Menu.
+
+         .. dropdown:: zonal\_pbns\_solution\_controls — Mom and pressure relaxation factors for coupled solver.
+
+            :ref:`Open zonal_pbns_solution_controls <zonal_pbns_solution_controls>`
+
+            * :ref:`amg_controls_scalar <amg_controls_scalar>` — AMG scalar parameters object.
+            * :ref:`auto_time_length_scale <auto_time_length_scale>` — Length Scale .
+            * :ref:`auto_time_length_scale_methods <auto_time_length_scale_methods>` — Length Scale Calculation Method.
+            * :ref:`auto_time_step_size_scale_factor <auto_time_step_size_scale_factor>` — Auto Time Step Size Scaling Factor.
+            * :ref:`cpl_expl_relax_mom <cpl_expl_relax_mom>` — Explicit Mom relaxation for unsteady non-local-pseudo-time method.
+            * :ref:`cpl_expl_relax_pressure <cpl_expl_relax_pressure>` — Explicit Pressure relaxation for unsteady non-local-pseudo-time method.
+            * :ref:`cpl_pseudo_expl_relax_mom <cpl_pseudo_expl_relax_mom>` — Explicit Mom relaxation for steady global pseudo time method.
+            * :ref:`cpl_pseudo_expl_relax_pressure <cpl_pseudo_expl_relax_pressure>` — Explicit Pressure relaxation for steady global pseudo time method.
+            * :ref:`cpl_steady_expl_relax_mom <cpl_steady_expl_relax_mom>` — Explicit Mom relaxation for steady pseudo-time-off method.
+            * :ref:`cpl_steady_expl_relax_pressure <cpl_steady_expl_relax_pressure>` — Explicit Pressure relaxation for steady pseudo-time-off method.
+            * :ref:`dualts_explicit_mom <dualts_explicit_mom>` — Explicit Mom relaxation for local pseudo time method.
+            * :ref:`dualts_explicit_pressure <dualts_explicit_pressure>` — Explicit Pressure relaxation for local pseudo time method.
+            * :ref:`flow_courant_number <flow_courant_number_1>` — Flow Courant number for Coupled Solver.
+            * :ref:`fractstep_skewness_correction_itr <fractstep_skewness_correction_itr>` — Iterations for skewness correction for Fractional Step.
+            * :ref:`global_dt_pseudo_time_step_size <global_dt_pseudo_time_step_size>` — Pseudo time step size.
+            * :ref:`global_dt_time_step_method <global_dt_time_step_method>` — Enable/disable use of automatic time step size calculation.
+            * :ref:`global_dt_verbosity <global_dt_verbosity>` — The verbosity for the pseudo time method with global time stepping.
+            * :ref:`local_dt_verbosity <local_dt_verbosity>` — The verbosity for the pseudo time method with local time stepping.
+            * :ref:`mg_controls <mg_controls>` — Multi-grid controls object.
+            * :ref:`neighbor_correction_itr <neighbor_correction_itr>` — Iterations for neighbor correction for PISO.
+            * :ref:`piso_skewness_correction_itr <piso_skewness_correction_itr>` — Iterations for skewness correction for PISO.
+            * :ref:`pseudo_time_localdt_courant_number <pseudo_time_localdt_courant_number>` — Courant number for the local pseudo time method.
+            * :ref:`simplec_skewness_correction_itr <simplec_skewness_correction_itr>` — Iterations for skewness correction for SIMPLEC.
+            * :ref:`skewness_neighbor_coupling <skewness_neighbor_coupling>` — Skewness-Neighbor Coupling?.
+
+      .. dropdown:: initialization — Solution initialization object.
+
+         :ref:`Open initialization <initialization_1>`
+
+         * :ref:`defaults <defaults>` — Defaults object.
+         * :ref:`enable_profile_memory_flushing <enable_profile_memory_flushing>` — Flush profile memory using zero values during initialization.
+
+         .. dropdown:: fmg — The set full-multigrid for initialization object.
+
+            :ref:`Open fmg <fmg>`
+
+            * :ref:`enable_fmg_verbose <enable_fmg_verbose>` — Enable/disable FMG verbose.
+            * :ref:`fmg_courant_number <fmg_courant_number>` — FMG Courant number.
+            * :ref:`species_reactions <species_reactions>` — Enable species volumetric reactions during FMG initialization.
+            * :ref:`turbulent_viscosity_ratio <turbulent_viscosity_ratio_2>` — Turbulent viscosity ratio used during FMG initialization.
+            * :ref:`viscous_terms <viscous_terms>` — Enable viscous terms during FMG initialization.
+
+         .. dropdown:: hybrid\_init\_options — The settings for hybrid initialization method.
+
+            :ref:`Open hybrid_init_options <hybrid_init_options>`
+
+            * :ref:`general_settings <general_settings_1>` — The general settings object.
+            * :ref:`species_setting <species_setting>` — The species settings object.
+            * :ref:`turbulent_setting <turbulent_setting>` — The turbulent settings object.
+
+         * :ref:`initial_operating_pressure <initial_operating_pressure>` — The initial operating pressure for floating operating pressure method.
+         * :ref:`initialization_type <initialization_type>` — Initialization type.
+
+         .. dropdown:: localized\_turb\_init — Localized initialization of turbulent flow variables for VOF/Mixture multiphase flow models.
+
+            :ref:`Open localized_turb_init <localized_turb_init>`
+
+            * :ref:`enabled <enabled_72>` — Enable/disable localized initialization of turbulent flow variables.
+            * :ref:`turbulent_intensity <turbulent_intensity_1>` — Turbulent intensity.
+            * :ref:`turbulent_viscosity_ratio <turbulent_viscosity_ratio_1>` — Turbulent viscosity ratio.
+
+         .. dropdown:: lpfm — The settings for the LPFM initialization method.
+
+            :ref:`Open lpfm <lpfm>`
+
+            * :ref:`flow_boundary <flow_boundary>` — Fluent velocity-inlet face zone used to read freestream speed for LPFM.
+            * :ref:`full_mesh <full_mesh>` — Determines whether LPFM treats the Fluent mesh as a full-domain mesh or a half-domain mesh.
+            * :ref:`geometry_zones <geometry_zones>` — Fluent wall zone for the vehicle surface sent to LPFM.
+            * :ref:`vmag <vmag_1>` — Velocity magnitude for the selected velocity boundary condition.
+
+         .. dropdown:: open\_channel\_auto\_init — Open channel automatic initialization.
+
+            :ref:`Open open_channel_auto_init <open_channel_auto_init>`
+
+            * :ref:`boundary_zone <boundary_zone>` — Boundary thread id.
+            * :ref:`flat_init <flat_init>` — Enable/disable flat free surface initialization.
+            * :ref:`open_channel_initialization_method <open_channel_initialization_method>` — Open channel initialization method.
+            * :ref:`wavy_surface_init <wavy_surface_init>` — Enable/disable wavy free surface initialization.
+
+         .. dropdown:: patch — Patch object.
+
+            :ref:`Open patch <patch>`
+
+            * :ref:`vof_smooth_options <vof_smooth_options>` — Patch and smoothing options for volume fraction.
+
+         * :ref:`reference_frame <reference_frame_11>` — Reference frame absolute or relative.
+
+         .. dropdown:: species\_selection — Manage species selection for boundary conditions during initialization.
+
+            :ref:`Open species_selection <species_selection>`
+
+            * :ref:`selected_species <selected_species>` — List of species selected during initialization.
+
+      .. dropdown:: methods — The solution methods object.
+
+         :ref:`Open methods <methods_2>`
+
+         * :ref:`accelerated_non_iterative_time_marching <accelerated_non_iterative_time_marching>` — Enable/disable accelerated non-iterative time marching.
+
+         .. dropdown:: axisymmetric — Axisymmetric object.
+
+            :ref:`Open axisymmetric <axisymmetric>`
+
+            * :ref:`alternative_axisymmetric_formulation <alternative_axisymmetric_formulation>` — Enable alternative axisymmetric formulation.
+            * :ref:`axis_stabilization <axis_stabilization>` — Enable numerical stabilization of the axis boundary-condition.
+
+         .. dropdown:: convergence\_acceleration\_for\_stretched\_meshes — Enable convergence acceleration for stretched meshes to improve the convergence of the implicit density based solver on meshes with high cell stretching.
+
+            :ref:`Open convergence_acceleration_for_stretched_meshes <convergence_acceleration_for_stretched_meshes>`
+
+            * :ref:`casm_cutoff_multiplier <casm_cutoff_multiplier_1>` — CASM cut-off multiplier :.
+            * :ref:`convergence_acceleration_type <convergence_acceleration_type_1>` — Type of formulation for convergence acceleration for stretched meshes.
+            * :ref:`enable <enable_28>` — Enable convergence acceleration for stretched meshes to improve the convergence of the implicit density based solver on meshes with high cell stretching.
+
+         .. dropdown:: divergence\_prevention — The divergence prevention object.
+
+            :ref:`Open divergence_prevention <divergence_prevention>`
+
+            * :ref:`enable <enable_29>` — Enable divergence prevention.
+            * :ref:`relaxation_factor <relaxation_factor_2>` — Divergence prevention relaxation factor.
+
+         .. dropdown:: dsmc — Enable/disable Direct Simulation Monte Carlo (DSMC) model.
+
+            :ref:`Open dsmc <dsmc>`
+
+            * :ref:`advanced <advanced_4>` — Advanced Direct Simulation Monte Carlo (DSMC) settings.
+            * :ref:`collision_pair_selection <collision_pair_selection>` — Direct Simulation Monte Carlo (DSMC) collision pair selection type.
+            * :ref:`collision_scheme <collision_scheme>` — Direct Simulation Monte Carlo (DSMC) collision scheme type.
+            * :ref:`enabled <enabled_71>` — Enable Direct Simulation Monte Carlo (DSMC) model.
+            * :ref:`real_to_simulated_particle_ratio <real_to_simulated_particle_ratio>` — Direct Simulation Monte Carlo (DSMC) real to simulated particle ratio.
+            * :ref:`reference_mean_collision_time <reference_mean_collision_time>` — Reference mean collision time computed from the initial conditions (temperature, pressure, species mass fractions) using the VHS collision model.
+            * :ref:`sampling_begin_iteration <sampling_begin_iteration>` — Direct Simulation Monte Carlo (DSMC) sampling begin iteration.
+            * :ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>` — Target number of particle per subcell for transient adaptive subcell method.
+            * :ref:`time_step <time_step_1>` — Direct Simulation Monte Carlo (DSMC) time step.
+
+         .. dropdown:: expert — Expert object.
+
+            :ref:`Open expert <expert_7>`
+
+            * :ref:`alternate_diffusion_for_porous_region_solids <alternate_diffusion_for_porous_region_solids>` — Enable/disable use of alternate diffusion for porous region solids.
+            * :ref:`disable_rhie_chow_flux <disable_rhie_chow_flux>` — Use low order velocity interpolation in flux calculation.
+            * :ref:`first_to_second_order_blending <first_to_second_order_blending>` — 1st-order to higher-order blending factor [min=0.0 - max=1.0].
+            * :ref:`implicit_bodyforce_treatment <implicit_bodyforce_treatment>` — Enable/disable implicit body force treatment.
+            * :ref:`physical_velocity_formulation <physical_velocity_formulation>` — Enable/disable use of physical velocity formulation for porous media.
+            * :ref:`presto_pressure_scheme <presto_pressure_scheme>` — Limit high-order terms for PRESTO! pressure scheme.
+            * :ref:`reaction_source_term_relaxation_factor <reaction_source_term_relaxation_factor>` — Reaction source term relaxation factor.
+            * :ref:`reactions <reactions_4>` — Enable/disable the species reaction sources and set relaxation factor.
+            * :ref:`velocity_formulation <velocity_formulation>` — Velocity formulation.
+
+         * :ref:`frozen_flux <frozen_flux>` — Enable/disable frozen flux formulation for transient flows.
+
+         .. dropdown:: high\_order\_term\_relaxation — High Order Relaxation Menu.
+
+            :ref:`Open high_order_term_relaxation <high_order_term_relaxation>`
+
+            * :ref:`enable <enable_30>` — Enable/Disable High Order Term Relaxation.
+            * :ref:`relaxation_factor <relaxation_factor_3>` — Relaxation factor.
+            * :ref:`select_variables <select_variables>` — Variables for high order term relaxation.
+            * :ref:`type <type_21>` — High order relaxation type.
+
+         .. dropdown:: high\_speed\_numerics — High-speed-numerics object.
+
+            :ref:`Open high_speed_numerics <high_speed_numerics>`
+
+            * :ref:`enable <enable_34>` — Enable/disable high-speed-numerics.
+            * :ref:`expert <expert_9>` — High-Speed-Numerics set.
+            * :ref:`robust_fluxes <robust_fluxes>` — Enable/disable high-speed-numerics robust fluxes.
+            * :ref:`visualize_pressure_discontinuity_sensor <visualize_pressure_discontinuity_sensor>` — Enable/disable pressure-discontinuity-sensor visualization.
+
+         * :ref:`moving_mesh_numerics <moving_mesh_numerics>` — Transient options for sliding, moving, and/or dynamic mesh.
+
+         .. dropdown:: multiphase\_numerics — The multiphase numerics options object.
+
+            :ref:`Open multiphase_numerics <multiphase_numerics>`
+
+            * :ref:`advanced_stability_controls <advanced_stability_controls>` — Stability controls for multiphase flow.
+            * :ref:`boiling_parameters <boiling_parameters>` — Multiphase boiling parameters object.
+            * :ref:`compressible_flow <compressible_flow>` — Multiphase compressible numerics options object.
+            * :ref:`default_controls <default_controls>` — Multiphase default controls object.
+            * :ref:`energy <energy_1>` — Multiphase energy options object.
+            * :ref:`face_pressure_controls <face_pressure_controls>` — The face pressure expert controls object.
+            * :ref:`heat_mass_transfer <heat_mass_transfer_1>` — Multiphase interphase heat and mass transfer numerics options object.
+            * :ref:`interphase_interactions <interphase_interactions>` — The interphase interaction options object.
+            * :ref:`porous_media <porous_media>` — Multiphase miscellaneous porous media numerics object.
+            * :ref:`solution_stabilization <solution_stabilization_2>` — VOF solution stabilization object.
+            * :ref:`species <species_15>` — Multiphase species options object.
+            * :ref:`viscous_flow <viscous_flow>` — Multiphase viscous flow numerics options object.
+
+         .. dropdown:: nb\_gradient\_boundary\_option — Ggnb options.
+
+            :ref:`Open nb_gradient_boundary_option <nb_gradient_boundary_option>`
+
+            * :ref:`nb_gradient <nb_gradient>` — Type of boundary treatment.
+
+         * :ref:`nb_gradient_improved_symmetry_periodic <nb_gradient_improved_symmetry_periodic>` — Enable improved symmetry and periodic boundary formulations for the GGNB scheme.
+         * :ref:`nita <nita>` — Enable/disable Use of Noniterative Time Advancement Scheme.
+
+         .. dropdown:: nita\_expert\_controls — The NITA expert controls object.
+
+            :ref:`Open nita_expert_controls <nita_expert_controls>`
+
+            * :ref:`hybrid_nita_settings <hybrid_nita_settings>` — A hybrid NITA settings option for faster performance and better robustness.
+            * :ref:`skewness_neighbor_coupling <skewness_neighbor_coupling_1>` — Skewness neighbor coupling for NITA.
+            * :ref:`verbosity <verbosity_17>` — NITA verbosity option.
+
+         .. dropdown:: overset — Overset solver options object.
+
+            :ref:`Open overset <overset_3>`
+
+            * :ref:`expert <expert_8>` — Overset expert solver options object.
+            * :ref:`high_order_pressure <high_order_pressure>` — High order pressure extrapolation at overset interface.
+            * :ref:`interpolation_method <interpolation_method>` — The interpolation method for overset interface(s).
+            * :ref:`orphan_cell_treatment <orphan_cell_treatment>` — Enable solver to run with orphans present.
+
+         .. dropdown:: p\_v\_coupling — The pressure velocity coupling scheme.
+
+            :ref:`Open p_v_coupling <p_v_coupling>`
+
+            * :ref:`coupled_form <coupled_form>` — Enables fully coupled solver for pressure and velocity, improving robustness for compressible and transient flows.
+            * :ref:`flow_scheme <flow_scheme>` — Defines the pressure-velocity coupling algorithm, impacting solution stability and convergence speed.
+            * :ref:`flux_auto_select <flux_auto_select>` — Enable/disable auto select.
+            * :ref:`flux_type <flux_type>` — The flux type.
+            * :ref:`neighbor_correction_itr_count <neighbor_correction_itr_count>` — Iterations for neighbor correction.
+            * :ref:`skewness_correction_itr_count <skewness_correction_itr_count>` — Iterations for skewness correction.
+            * :ref:`skewness_neighbor_coupling <skewness_neighbor_coupling>` — Skewness-Neighbor Coupling?.
+            * :ref:`solve_n_phase <solve_n_phase>` — Enable/disable N-Phase volume fraction equations.
+
+         * :ref:`phase_based_vof_discretization <phase_based_vof_discretization>` — Phase-based vof discretization.
+
+         .. dropdown:: poor\_mesh\_numerics — The poor mesh numerics object.
+
+            :ref:`Open poor_mesh_numerics <poor_mesh_numerics>`
+
+            * :ref:`cell_quality_based <cell_quality_based>` — Enable/disable poor mesh numerics on cells with low quality.
+            * :ref:`combined_quality_imbalance_threshold <combined_quality_imbalance_threshold>` — Threshold for combined quality and imbalance-based poor mesh numerics.
+            * :ref:`combined_quality_marking_frequency <combined_quality_marking_frequency>` — Marking frequency for combined quality and imbalance-based poor mesh numerics.
+            * :ref:`enhanced_pmn <enhanced_pmn>` — This option is available with the density-based solver. When enabled, it will apply quality-based poor-mesh-numerics order=1 on any cells with a quality-measure below 0.2. In addition, their CFL number is limited to 1.0.
+            * :ref:`gradient_quality_based <gradient_quality_based>` — Enable/disable poor mesh numerics based on cell gradient quality.
+            * :ref:`gradient_quality_threshold <gradient_quality_threshold>` — Threshold for gradient quality-based poor mesh numerics.
+            * :ref:`quality_threshold <quality_threshold>` — Quality threshold.
+            * :ref:`reset_poor_elements <reset_poor_elements>` — Reset marking of poor cell elements.
+            * :ref:`solution_and_quality_based <solution_and_quality_based>` — Enable/disable poor mesh numerics based on solution and cell quality.
+            * :ref:`solution_based_pmn <solution_based_pmn>` — Solution-based poor mesh numerics marking based on solution imbalance.
+            * :ref:`tangent_skewness_quality_based <tangent_skewness_quality_based>` — Enable/disable poor mesh numerics based on tangent skewness quality.
+            * :ref:`tangent_skewness_threshold <tangent_skewness_threshold_2>` — Threshold for tangent skewness quality-based poor mesh numerics.
+            * :ref:`turbulence_production_term <turbulence_production_term>` — Enable/disable poor mesh numerics for turbulence production term.
+
+         .. dropdown:: poor\_mesh\_robustness — The poor mesh robustness object.
+
+            :ref:`Open poor_mesh_robustness <poor_mesh_robustness>`
+
+            * :ref:`poor_mesh_numerics <poor_mesh_numerics_1>` — The poor mesh numerics object.
+            * :ref:`poor_mesh_removal <poor_mesh_removal>` — The poor mesh removal object.
+
+         .. dropdown:: pseudo\_time\_method — The pseudo time method object.
+
+            :ref:`Open pseudo_time_method <pseudo_time_method>`
+
+            * :ref:`convergence_acceleration_for_stretched_meshes <convergence_acceleration_for_stretched_meshes_1>` — Enable convergence acceleration for stretched meshes to improve the convergence of the implicit pressure based solver on meshes with high cell stretching.
+            * :ref:`formulation <formulation_1>` — The pseudo time step size formulation for the pseudo time method.
+            * :ref:`relaxation_method <relaxation_method>` — Relaxation definition for pseudo time method.
+
+         * :ref:`reduced_rank_extrapolation <reduced_rank_extrapolation>` — Enable/disable Reduced Rank Extrapolation method to accelerate solution time.
+
+         .. dropdown:: reduced\_rank\_extrapolation\_options — Reduced Rank Extrapolation options.
+
+            :ref:`Open reduced_rank_extrapolation_options <reduced_rank_extrapolation_options>`
+
+            * :ref:`skip_iter_count <skip_iter_count>` — Skip every n iterations.
+            * :ref:`subspace_size <subspace_size>` — Subspace size.
+
+         .. dropdown:: second\_order\_time\_options — Options for second-order time formulation.
+
+            :ref:`Open second_order_time_options <second_order_time_options>`
+
+            * :ref:`bounded_formulation <bounded_formulation>` — Bounded second-order formulation options.
+            * :ref:`flexible_bso <flexible_bso>` — Flexible bounded second-order options.
+            * :ref:`variable_time_step_formulation <variable_time_step_formulation>` — Use variable rather than fixed time-step size formulation for transient discretization.
+
+         .. dropdown:: spatial\_discretization — Spatial Discretization Schemes.
+
+            :ref:`Open spatial_discretization <spatial_discretization>`
+
+            * :ref:`discretization_scheme <discretization_scheme>` — Discretization scheme.
+            * :ref:`gradient_scheme <gradient_scheme>` — Gradient scheme.
+
+         .. dropdown:: spatial\_discretization\_parameters — Spatial discretization parameters group.
+
+            :ref:`Open spatial_discretization_parameters <spatial_discretization_parameters>`
+
+            * :ref:`bcd_boundedness <bcd_boundedness>` — The BCD scheme boundedness strength.
+            * :ref:`low_diffusion_central <low_diffusion_central>` — Low Diffusion Central options group.
+
+         * :ref:`species_disc_together <species_disc_together>` — Enable/disable Set all species discretizations together.
+
+         .. dropdown:: stabilization\_tools — Solver stabilization tools for robust convergence on poor quality meshes.
+
+            :ref:`Open stabilization_tools <stabilization_tools>`
+
+            * :ref:`contingency_tools <contingency_tools>` — Contingency tools for reactive robustness adjustments.
+            * :ref:`diagnostics_tools <diagnostics_tools>` — Configure diagnostics tools for monitoring and inspecting simulation health.
+            * :ref:`distorted_mesh_handling <distorted_mesh_handling>` — Enable/disable distorted mesh handling for highly skewed or degenerate cells.
+            * :ref:`enable <enable_42>` — Enable/disable solver stabilization tools for robust convergence.
+            * :ref:`stabilization_mode <stabilization_mode>` — Solver stabilization mode: baseline/low/medium/high.
+
+         * :ref:`transient_formulation <transient_formulation>` — Transient formulation.
+
+         .. dropdown:: turbo\_numerics — Turbomachinery-specific numerics object.
+
+            :ref:`Open turbo_numerics <turbo_numerics>`
+
+            * :ref:`enable <enable_41>` — Activate/deactivate turbomachinery-specific numerics.
+            * :ref:`options <options_10>` — Turbomachinery-specific numerics options object.
+
+         * :ref:`use_limiter_in_time <use_limiter_in_time>` — Use a limiter in the time discretization to reduce local over- or undershoots of the solution.
+
+         .. dropdown:: vof\_numerics — VOF numeric options.
+
+            :ref:`Open vof_numerics <vof_numerics>`
+
+            * :ref:`force_treatment_of_unsteady_rc <force_treatment_of_unsteady_rc>` — Enable/disable use of forced treatment of unsteady terms in Rhie-Chow flux.
+            * :ref:`high_order_rc <high_order_rc>` — Use low order velocity interpolation in flux calculation.
+            * :ref:`high_order_rc_hybrid_treatment <high_order_rc_hybrid_treatment>` — Enable/disable use of hybrid treatment for high order Rhie-Chow flux.
+            * :ref:`new_framework_for_vof_specific_node_based_treatment <new_framework_for_vof_specific_node_based_treatment>` — Enable/disable new framework for vof specific node based treatments.
+            * :ref:`unstructured_var_presto_scheme <unstructured_var_presto_scheme>` — Enable/disable use of unstructured variant of PRESTO pressure scheme.
+
+         .. dropdown:: warped\_face\_gradient\_correction — Warped-face-gradient-correction object.
+
+            :ref:`Open warped_face_gradient_correction <warped_face_gradient_correction>`
+
+            * :ref:`enable <enable_33>` — Enable Warped-Face Gradient Correction.
+            * :ref:`mode <mode_2>` — Gradient Correction Mode.
+            * :ref:`turbulence_options <turbulence_options>` — Options:
+
+      .. dropdown:: monitor — Provides access to common settings to monitor the convergence dynamically during the solution process by checking residuals, statistics, force values, surface integrals, and volume integrals. You can print reports of or display plots of lift, drag and moment coefficients, surface integrations and residuals for the solution variables. For unsteady flows you can also monitor elapsed time.
+
+         :ref:`Open monitor <monitor>`
+
+         .. dropdown:: convergence\_conditions — Available options that allow you to set convergence conditions on the solution based on the values from report definitions. For example, surface, volume, lift, drag, and so on.
+
+            :ref:`Open convergence_conditions <convergence_conditions>`
+
+            * :ref:`check_for <check_for>` — The convergence check to perform physical solution convergence or time-step convergence.
+            * :ref:`condition <condition>` — The condition to be met for the convergence condition.
+            * :ref:`convergence_reports <convergence_reports>` — Available options related to creating convergence reports.
+            * :ref:`frequency <frequency_6>` — The frequency for the convergence condition.
+
+         .. dropdown:: imbalance — Global imbalance monitoring.
+
+            :ref:`Open imbalance <imbalance>`
+
+            * :ref:`equations <equations_2>` — List of equations available for global imbalance monitoring.
+            * :ref:`options <options_14>` — Global imbalance monitor options.
+
+         * :ref:`report_files <report_files>` — Available options related to report files.
+         * :ref:`report_plots <report_plots>` — Available options related to report plots.
+
+         .. dropdown:: residual — Options for controlling residual information that the solver reports.
+
+            :ref:`Open residual <residual>`
+
+            * :ref:`axes <axes>` — Axes-properties.
+            * :ref:`curves <curves>` — Parameters for curves.
+            * :ref:`equations <equations_1>` — The various equations that can be monitored. For example, continuity, x-velocity, y-velocity, z-velocity, energy, k, and omega.
+            * :ref:`options <options_13>` — Options for reporting residuals.
+
+      .. dropdown:: report\_definitions — Provides access to create an object that specifies a certain quantity or set of values to be computed at the end of a solver timestep or iteration. You can then choose to have multiple report definitions printed to the console written to a single file or plotted in the same window.
+
+         :ref:`Open report_definitions <report_definitions>`
+
+         * :ref:`aeromechanics <aeromechanics>` — Create a new or edit an existing report definition.
+         * :ref:`custom <custom>` — Create a new or edit an existing report definition.
+         * :ref:`drag <drag_1>` — The report definition type.
+         * :ref:`expression <expression_7>` — Create a new or edit an existing report definition.
+         * :ref:`flux <flux_1>` — The report definition type.
+         * :ref:`force <force>` — The report definition type.
+         * :ref:`icing <icing_4>` — Create a new or edit an existing report definition.
+         * :ref:`injection <injection_2>` — Create a new or edit an existing report definition.
+         * :ref:`lift <lift_1>` — The report definition type.
+         * :ref:`mesh <mesh_1>` — The report definition type.
+         * :ref:`moment <moment>` — The report definition type.
+         * :ref:`single_valued_expression <single_valued_expression>` — The report definition type.
+         * :ref:`surface <surface_1>` — The report definition type.
+         * :ref:`time <time_1>` — Create a new or edit an existing report definition.
+         * :ref:`user_defined <user_defined_21>` — The report definition type.
+         * :ref:`vbm <vbm>` — The report definition type.
+         * :ref:`volume <volume_3>` — The report definition type.
+
+      .. dropdown:: run\_calculation — Run-calculation object.
+
+         :ref:`Open run_calculation <run_calculation>`
+
+         .. dropdown:: adaptive\_time\_stepping — Adaptive time stepping object.
+
+            :ref:`Open adaptive_time_stepping <adaptive_time_stepping>`
+
+            * :ref:`enabled <enabled_73>` — Enable/disable adaptive time stepping.
+            * :ref:`error_tolerance <error_tolerance_3>` — Truncation Error Tolerance.
+            * :ref:`fixed_time_step_count <fixed_time_step_count>` — Number of Fixed Time Steps.
+            * :ref:`max_step_change_factor <max_step_change_factor>` — Maximum Step Change Factor.
+            * :ref:`max_time_step <max_time_step>` — Maximum Time Step Size.
+            * :ref:`min_step_change_factor <min_step_change_factor>` — Minimum Step Change Factor.
+            * :ref:`min_time_step <min_time_step>` — Minimum Time Step Size.
+            * :ref:`time_end <time_end>` — Total Simulation Time.
+            * :ref:`user_defined_timestep <user_defined_timestep>` — User-defined time-step option.
+
+         .. dropdown:: cfl\_based\_adaptive\_time\_stepping — CFL-based adaptive time stepping object.
+
+            :ref:`Open cfl_based_adaptive_time_stepping <cfl_based_adaptive_time_stepping>`
+
+            * :ref:`desired_cfl <desired_cfl>` — Courant Number.
+            * :ref:`enabled <enabled_74>` — Enable/disable CFL-based adaptive time stepping.
+            * :ref:`initial_time_step <initial_time_step>` — Initial Time Step Size.
+            * :ref:`max_fixed_time_step <max_fixed_time_step>` — Number of Fixed Time Steps.
+            * :ref:`max_step_change_factor <max_step_change_factor>` — Maximum Step Change Factor.
+            * :ref:`max_time_step <max_time_step>` — Maximum Time Step Size.
+            * :ref:`min_step_change_factor <min_step_change_factor>` — Minimum Step Change Factor.
+            * :ref:`min_time_step <min_time_step>` — Minimum Time Step Size.
+            * :ref:`time_end <time_end>` — Total Simulation Time.
+            * :ref:`update_interval_time_step_size <update_interval_time_step_size>` — Time Step Size Update Interval.
+            * :ref:`user_defined_timestep <user_defined_timestep>` — User-defined time-step option.
+
+         * :ref:`compute_resources <compute_resources>` — Compute Resource List.
+
+         .. dropdown:: data\_sampling — Data sampling object.
+
+            :ref:`Open data_sampling <data_sampling>`
+
+            * :ref:`custom_field_functions <custom_field_functions>` — Calculate statistics for custom field functions.
+            * :ref:`dpm_variables <dpm_variables>` — Specifies whether to include statistics for DPM variables.
+            * :ref:`enable_custom_field_functions <enable_custom_field_functions>` — Specifies whether to include statistics for Custom Field Functions.
+            * :ref:`enabled <enabled_77>` — Specifies whether to include data sampling.
+            * :ref:`flow_heat_fluxes <flow_heat_fluxes>` — Specifies whether to include statistics for flow heat fluxes.
+            * :ref:`flow_shear_stresses <flow_shear_stresses>` — Specifies whether to include statistics for flow shear stresses.
+            * :ref:`force_statistics <force_statistics>` — Specifies whether to include force statistics.
+            * :ref:`sampling_interval <sampling_interval>` — The sampling interval.
+            * :ref:`species_list <species_list>` — Specifies whether to include statistics for species.
+            * :ref:`statistics_mixture_fraction <statistics_mixture_fraction>` — Specifies whether to include statistics for mixture fraction.
+            * :ref:`statistics_reaction_progress <statistics_reaction_progress>` — Specifies whether to include statistics for reaction progress.
+            * :ref:`time_sampled <time_sampled>` — Display the amount of simulated time/iterations covered by the data sampled for unsteady/steady statistics.
+            * :ref:`wall_statistics <wall_statistics>` — Specifies whether to include wall statistics.
+
+         .. dropdown:: data\_sampling\_options — Zone-Specific Data sampling options for statistics.
+
+            :ref:`Open data_sampling_options <data_sampling_options>`
+
+            * :ref:`data_sets <data_sets>` — Data sampling datasets object.
+
+         .. dropdown:: dsmc — Enable/disable Direct Simulation Monte Carlo (DSMC) model.
+
+            :ref:`Open dsmc <dsmc>`
+
+            * :ref:`advanced <advanced_4>` — Advanced Direct Simulation Monte Carlo (DSMC) settings.
+            * :ref:`collision_pair_selection <collision_pair_selection>` — Direct Simulation Monte Carlo (DSMC) collision pair selection type.
+            * :ref:`collision_scheme <collision_scheme>` — Direct Simulation Monte Carlo (DSMC) collision scheme type.
+            * :ref:`enabled <enabled_71>` — Enable Direct Simulation Monte Carlo (DSMC) model.
+            * :ref:`real_to_simulated_particle_ratio <real_to_simulated_particle_ratio>` — Direct Simulation Monte Carlo (DSMC) real to simulated particle ratio.
+            * :ref:`reference_mean_collision_time <reference_mean_collision_time>` — Reference mean collision time computed from the initial conditions (temperature, pressure, species mass fractions) using the VHS collision model.
+            * :ref:`sampling_begin_iteration <sampling_begin_iteration>` — Direct Simulation Monte Carlo (DSMC) sampling begin iteration.
+            * :ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>` — Target number of particle per subcell for transient adaptive subcell method.
+            * :ref:`time_step <time_step_1>` — Direct Simulation Monte Carlo (DSMC) time step.
+
+         .. dropdown:: options — Options for time stepping and extrapolation of variables.
+
+            :ref:`Open options <options_15>`
+
+            * :ref:`extrapolate_eqn_vars <extrapolate_eqn_vars>` — The extrapolation object.
+            * :ref:`extrapolate_variables <extrapolate_variables>` — The extrapolation object.
+            * :ref:`solid_time_step_size <solid_time_step_size>` — Time step size settings object.
+
+         .. dropdown:: parameters — Iteration parameters object.
+
+            :ref:`Open parameters <parameters_9>`
+
+            * :ref:`adaptive_time_stepping <adaptive_time_stepping_1>` — Adaptive time stepping parameters object.
+            * :ref:`courant_number <courant_number_1>` — Courant Number.
+            * :ref:`error_tolerance <error_tolerance_2>` — Error Tolerance.
+            * :ref:`fixed_time_step_size <fixed_time_step_size>` — Number of Fixed Time Steps.
+            * :ref:`frequency <frequency_10>` — Fixed periodic type value.
+            * :ref:`global_courant_number <global_courant_number>` — Global Courant Number.
+            * :ref:`incremental_time <incremental_time>` — Incremental Time.
+            * :ref:`initial_time_step_size <initial_time_step_size>` — Initial Time Step Size.
+            * :ref:`iter_count <iter_count_2>` — Number of iterations.
+            * :ref:`max_iter_per_time_step <max_iter_per_time_step>` — Max Iterations/Time Step.
+            * :ref:`period <period>` — Fixed periodic type value.
+            * :ref:`profile_update_interval <profile_update_interval>` — Number of solver iterations after which profile is updated.
+            * :ref:`reporting_interval <reporting_interval>` — Number of solver iterations before returning to scheme.
+            * :ref:`time_step_count <time_step_count_2>` — Inceremtal number of Time steps.
+            * :ref:`time_step_size <time_step_size>` — The physical time step size.
+            * :ref:`time_steps_per_period <time_steps_per_period>` — Number of time steps per period.
+            * :ref:`total_periods <total_periods>` — Total number of periods.
+            * :ref:`total_time <total_time>` — Total Simulation Time.
+            * :ref:`total_time_step_count <total_time_step_count>` — Total number of Time steps.
+            * :ref:`update_interval <update_interval_3>` — Time Step Size Update Interval.
+
+         .. dropdown:: pollutants — Pollutants object.
+
+            :ref:`Open pollutants <pollutants>`
+
+            * :ref:`num_of_post_iter_per_timestep <num_of_post_iter_per_timestep>` — Number of post-processing iterations per time step.
+            * :ref:`postprocess <postprocess>` — Enable/Disable Postprocess pollutant solution?.
+
+         .. dropdown:: pseudo\_time\_settings — The pseudo time method object.
+
+            :ref:`Open pseudo_time_settings <pseudo_time_settings>`
+
+            * :ref:`time_step_method <time_step_method>` — Adjust the settings for the global time step formulation.
+
+         .. dropdown:: remote\_compute — Remote Compute Settings.
+
+            :ref:`Open remote_compute <remote_compute>`
+
+            * :ref:`job_actions <job_actions>` — Remote Job Actions.
+            * :ref:`job_settings <job_settings>` — Remote Job Settings.
+
+         * :ref:`residual_verbosity <residual_verbosity>` — The residual report verbosity.
+
+         .. dropdown:: solution\_steering — Enable solution steering for density-based solver.
+
+            :ref:`Open solution_steering <solution_steering>`
+
+            * :ref:`enable <enable_52>` — Enable solution steering for density-based solver?.
+            * :ref:`first_to_second_order_blending <first_to_second_order_blending_2>` — Solution steering first- to second-order blending [min=0.0 - max=1.0].
+            * :ref:`flow_type <flow_type>` — Solution steering type.
+            * :ref:`use_fmg <use_fmg>` — Enable FMG for solution steering.
+
+         * :ref:`time_step_count <time_step_count_1>` — The time step.
+
+         .. dropdown:: transient\_controls — Transient controls object.
+
+            :ref:`Open transient_controls <transient_controls>`
+
+            * :ref:`cfl_based_time_stepping <cfl_based_time_stepping>` — CFL-based time stepping object.
+            * :ref:`duration_specification_method <duration_specification_method>` — Duration specification method.
+            * :ref:`error_based_time_stepping <error_based_time_stepping>` — Error-based time stepping object.
+            * :ref:`fixed_periodic <fixed_periodic>` — Period- or frequency-based fixed time-stepping parameters.
+            * :ref:`flow_time <flow_time>` — The flow time.
+            * :ref:`max_flow_time <max_flow_time>` — Maximum flow time (-1 no maximum).
+            * :ref:`method <method_18>` — Time advancement method.
+            * :ref:`mp_specific_time_stepping <mp_specific_time_stepping>` — Multiphase-specific adaptive time stepping parameters.
+            * :ref:`predict_next <predict_next>` — Applies a predictor algorithm for computing initial condition at time step n+1.
+            * :ref:`rotating_mesh_flow_predictor <rotating_mesh_flow_predictor>` — Improve prediction of flow field at time step n+1 for rotating mesh.
+            * :ref:`solution_status <solution_status>` — Activate the simulation status panel.
+            * :ref:`specified_time_step <specified_time_step>` — Use specified time step or courant number.
+            * :ref:`time_step_size_for_acoustic_export <time_step_size_for_acoustic_export>` — Number of time step size for acoustic export.
+            * :ref:`type <type_24>` — Time advancement method type.
+            * :ref:`udf_hook <udf_hook>` — User-defined function name.
+
+   .. dropdown:: transient\_post\_processing — Commands associated with transient postprocessing.
+
+      :ref:`Open transient_post_processing <transient_post_processing>`
+
+      .. dropdown:: timestep\_selector — Options and settings related to selecting timesteps for the transient dataset.
+
+         :ref:`Open timestep_selector <timestep_selector>`
+
+         * :ref:`custom <custom_1>` — Settings related to customizing the selected timesteps.
+
+.. rubric:: Methods
+
+======================================================   ======================================
+
+Method                                                                                  Summary
+
+======================================================   ======================================
+:ref:`list <list>`                                               List the names of the objects.
+
+:ref:`list_properties <list_properties>`                  List active properties of the object.
+
+:ref:`switch_to_meshing_mode <switch_to_meshing_mode>`   Switch to meshing mode (Beta feature).
+
+======================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.list(object_path="name")
+
+   solver_session.settings.list_properties(object_path="name")
+
+   solver_session.settings.switch_to_meshing_mode()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.annotation.<name>.font_color, results.annotation.<name>.font_color
+
+.. _font_color:
+
+font_color
+==========
+
+.. _font_color_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`annotation <annotation>`\ ``["name"]``.\ :ref:`font_color <font_color>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.font_color
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.annotation["name"].font_color = "white"  # one of: white, black, red, darkRed, green, darkGreen, blue, darkBlue, cyan, darkCyan, magenta, darkMagenta, yellow, gray, darkGray
+

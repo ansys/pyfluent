@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.gradient_options.green_gauss_node_based, solution.controls.gradient_options.green_gauss_node_based, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.alternative_default_settings, solution.controls.gradient_options.green_gauss_node_based.alternative_default_settings, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.boundary_treatment_location, solution.controls.gradient_options.green_gauss_node_based.boundary_treatment_location, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.least_squares_node_weights, solution.controls.gradient_options.green_gauss_node_based.least_squares_node_weights, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.alternative_weights_at_boundary, solution.controls.gradient_options.green_gauss_node_based.alternative_weights_at_boundary, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.weight_treatment_at_sliding_boundary, solution.controls.gradient_options.green_gauss_node_based.weight_treatment_at_sliding_boundary, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.use_inverse_distance_for_clipped_nodes, solution.controls.gradient_options.green_gauss_node_based.use_inverse_distance_for_clipped_nodes
+
+.. _green_gauss_node_based:
+
+green_gauss_node_based
+======================
+
+.. _green_gauss_node_based_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`gradient_options <gradient_options>`.\ :ref:`green_gauss_node_based <green_gauss_node_based>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.green_gauss_node_based
+
+.. rubric:: Attributes
+
+======================================================================================   ==========================================================================================================
+
+Attribute                                                                                                                                                                                   Summary
+
+======================================================================================   ==========================================================================================================
+:ref:`alternative_default_settings <alternative_default_settings>`                                                                                       Enable alternative GGNB defaults for PBNS.
+
+:ref:`alternative_weights_at_boundary <alternative_weights_at_boundary>`                                                          Enable alternative method for GGNB gradient weights for boundary.
+
+:ref:`boundary_treatment_location <boundary_treatment_location>`                                             Locations where modified boundary treatment with Node Based gradient scheme is active.
+
+:ref:`least_squares_node_weights <least_squares_node_weights>`                                                                                 Enable alternative method for GGNB gradient weights.
+
+:ref:`use_inverse_distance_for_clipped_nodes <use_inverse_distance_for_clipped_nodes>`   Enable use of inverse distance interpolation weighting for nodes with clipped nodal interpolation weights.
+
+:ref:`weight_treatment_at_sliding_boundary <weight_treatment_at_sliding_boundary>`                               Disable node interpolation weights clipping at non-conformal interface boundaries.
+
+======================================================================================   ==========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.alternative_default_settings = True
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.alternative_weights_at_boundary = True
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.boundary_treatment_location = "physical-boundary-cells"  # one of: physical-boundary-cells, physical-boundary-junction-node-cells
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.least_squares_node_weights = True
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.use_inverse_distance_for_clipped_nodes = True
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.weight_treatment_at_sliding_boundary = True
+

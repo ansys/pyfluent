@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.custom_vectors.<name>, results.custom_vectors.<name>, solver_session.settings.results.custom_vectors.<name>.name, results.custom_vectors.<name>.name, solver_session.settings.results.custom_vectors.<name>.x_component, results.custom_vectors.<name>.x_component, solver_session.settings.results.custom_vectors.<name>.y_component, results.custom_vectors.<name>.y_component, solver_session.settings.results.custom_vectors.<name>.z_component, results.custom_vectors.<name>.z_component
+
+.. _custom_vectors_item:
+
+custom_vectors_item
+===================
+
+.. _custom_vectors_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`custom_vectors <custom_vectors>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.custom_vectors_item
+
+.. rubric:: Attributes
+
+================================   =============================
+
+Attribute                                                Summary
+
+================================   =============================
+:ref:`name <name_5>`                         Name of the object.
+
+:ref:`x_component <x_component>`   X Component of custom vector.
+
+:ref:`y_component <y_component>`   Y Component of custom vector.
+
+:ref:`z_component <z_component>`   Z Component of custom vector.
+
+================================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.custom_vectors["name"].name = "name"
+   solver_session.settings.results.custom_vectors["name"].x_component = "name"
+   solver_session.settings.results.custom_vectors["name"].y_component = "name"
+   solver_session.settings.results.custom_vectors["name"].z_component = "name"
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options, solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options, solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.pressure_corr_grad, solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.pressure_corr_grad, solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.face_pressure_calculation_method, solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.face_pressure_calculation_method, solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.exclude_transient_term_in_face_pressure_calc, solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.exclude_transient_term_in_face_pressure_calc
+
+.. _face_pressure_options:
+
+face_pressure_options
+=====================
+
+.. _face_pressure_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`face_pressure_controls <face_pressure_controls>`.\ :ref:`face_pressure_options <face_pressure_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.face_pressure_options
+
+.. rubric:: Attributes
+
+==================================================================================================   =======================================================================
+
+Attribute                                                                                                                                                            Summary
+
+==================================================================================================   =======================================================================
+:ref:`exclude_transient_term_in_face_pressure_calc <exclude_transient_term_in_face_pressure_calc>`               Enable/disale transient terms in face pressure calculation.
+
+:ref:`face_pressure_calculation_method <face_pressure_calculation_method>`                                             Face pressure calculation method for corrector step .
+
+:ref:`pressure_corr_grad <pressure_corr_grad>`                                                       Enable/disable pressure correction gradient limiting in corrector step.
+
+==================================================================================================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.exclude_transient_term_in_face_pressure_calc = True
+   solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.face_pressure_calculation_method = "name"
+   solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.pressure_corr_grad = True
+

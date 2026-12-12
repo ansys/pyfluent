@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.mesh.<name>.frequency, solution.report_definitions.mesh.<name>.frequency, solver_session.settings.solution.report_definitions.surface.<name>.frequency, solution.report_definitions.surface.<name>.frequency, solver_session.settings.solution.report_definitions.volume.<name>.frequency, solution.report_definitions.volume.<name>.frequency, solver_session.settings.solution.report_definitions.force.<name>.frequency, solution.report_definitions.force.<name>.frequency, solver_session.settings.solution.report_definitions.lift.<name>.frequency, solution.report_definitions.lift.<name>.frequency, solver_session.settings.solution.report_definitions.drag.<name>.frequency, solution.report_definitions.drag.<name>.frequency, solver_session.settings.solution.report_definitions.moment.<name>.frequency, solution.report_definitions.moment.<name>.frequency, solver_session.settings.solution.report_definitions.time.<name>.frequency, solution.report_definitions.time.<name>.frequency, solver_session.settings.solution.report_definitions.flux.<name>.frequency, solution.report_definitions.flux.<name>.frequency, solver_session.settings.solution.report_definitions.vbm.<name>.frequency, solution.report_definitions.vbm.<name>.frequency, solver_session.settings.solution.report_definitions.injection.<name>.frequency, solution.report_definitions.injection.<name>.frequency, solver_session.settings.solution.report_definitions.user_defined.<name>.frequency, solution.report_definitions.user_defined.<name>.frequency, solver_session.settings.solution.report_definitions.aeromechanics.<name>.frequency, solution.report_definitions.aeromechanics.<name>.frequency, solver_session.settings.solution.report_definitions.icing.<name>.frequency, solution.report_definitions.icing.<name>.frequency, solver_session.settings.solution.report_definitions.expression.<name>.frequency, solution.report_definitions.expression.<name>.frequency, solver_session.settings.solution.report_definitions.single_valued_expression.<name>.frequency, solution.report_definitions.single_valued_expression.<name>.frequency, solver_session.settings.solution.report_definitions.custom.<name>.frequency, solution.report_definitions.custom.<name>.frequency
+
+.. _frequency_4:
+
+frequency
+=========
+
+.. _frequency_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`mesh <mesh_1>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`force <force>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`lift <lift_1>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`drag <drag_1>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`moment <moment>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`time <time_1>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`vbm <vbm>`\ ``["name"]``.\ :ref:`frequency <frequency_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.frequency_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <frequency_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.mesh["name"].frequency = 1
+

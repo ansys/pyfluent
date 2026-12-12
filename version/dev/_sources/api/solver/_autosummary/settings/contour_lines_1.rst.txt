@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.contour.<name>.options.contour_lines, results.graphics.contour.<name>.options.contour_lines
+
+.. _contour_lines_1:
+
+contour_lines
+=============
+
+.. _contour_lines_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`options <options_17>`.\ :ref:`contour_lines <contour_lines_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.contour_lines_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.contour["name"].options.contour_lines = True
+

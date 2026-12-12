@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.export_boundary_mesh, setup.turbomachinery.models.export_boundary_mesh
+
+.. _export_boundary_mesh:
+
+export_boundary_mesh
+====================
+
+.. _export_boundary_mesh_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`export_boundary_mesh <export_boundary_mesh>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_boundary_mesh
+
+.. rubric:: Arguments
+
+======================================   ============================================
+
+Argument                                                                      Summary
+
+======================================   ============================================
+:ref:`boundary_list <boundary_list_2>`             Boundary zones for exporting mesh.
+
+:ref:`file_name <file_name_26>`                                     Output file name.
+
+:ref:`global_ <global_>`                 Enable/disable output of mesh global number.
+
+======================================   ============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.export_boundary_mesh(file_name="mesh.msh.h5", boundary_list=["name"], global_=True)
+

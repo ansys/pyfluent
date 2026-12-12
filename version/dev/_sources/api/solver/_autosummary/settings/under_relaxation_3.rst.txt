@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.under_relaxation, design.sensitivity_analysis.controls.advancement_controls.under_relaxation
+
+.. _under_relaxation_3:
+
+under_relaxation
+================
+
+.. _under_relaxation_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`advancement_controls <advancement_controls>`.\ :ref:`under_relaxation <under_relaxation_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.under_relaxation_3
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.under_relaxation.get_object_names()
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.under_relaxation["name"]
+

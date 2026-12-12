@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.two_session_coupling.type, parallel.multidomain.conjugate_heat_transfer.set.coupling.two_session_coupling.type
+
+.. _type_33:
+
+type
+====
+
+.. _type_33_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`.\ :ref:`coupling <coupling>`.\ :ref:`two_session_coupling <two_session_coupling>`.\ :ref:`type <type_33>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.type_33
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.two_session_coupling.type = "same-time-step-size-for-fluids-solids-and-couple-at-specified-time-step-size-count"  # one of: same-time-step-size-for-fluids-solids-and-couple-at-specified-time-step-size-count, smaller-time-steps-for-fluid-couple-at-every-solid-time-step
+

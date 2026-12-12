@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.fast_transient_settings, solution.controls.advanced.fast_transient_settings, solver_session.settings.solution.controls.advanced.fast_transient_settings.update_stage_gradients, solution.controls.advanced.fast_transient_settings.update_stage_gradients, solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta, solution.controls.advanced.fast_transient_settings.runge_kutta
+
+.. _fast_transient_settings:
+
+fast_transient_settings
+=======================
+
+.. _fast_transient_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`fast_transient_settings <fast_transient_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fast_transient_settings
+
+.. rubric:: Attributes
+
+======================================================   ==============================================================
+
+Attribute                                                                                                       Summary
+
+======================================================   ==============================================================
+:ref:`runge_kutta <runge_kutta>`                                                      Runge-Kutta schemes setup object.
+
+:ref:`update_stage_gradients <update_stage_gradients>`   Update/freeze reconstruction gradients at each explicit stage.
+
+======================================================   ==============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.fast_transient_settings.update_stage_gradients = True
+

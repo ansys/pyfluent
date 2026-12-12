@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.turbo_interface.create, setup.mesh_interfaces.turbo_interface.create, solver_session.settings.setup.turbomachinery.turbo_interfaces.create, setup.turbomachinery.turbo_interfaces.create
+
+.. _create_10:
+
+create
+======
+
+.. _create_10_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`turbo_interface <turbo_interface>`.\ :ref:`create <create_10>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_interfaces <turbo_interfaces>`.\ :ref:`create <create_10>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_10
+
+.. rubric:: Arguments
+
+==================================================   ============================================================
+
+Argument                                                                                                  Summary
+
+==================================================   ============================================================
+:ref:`adjacent_cell_zone_1 <adjacent_cell_zone_1>`                                          Adjacent cell zone 1.
+
+:ref:`adjacent_cell_zone_2 <adjacent_cell_zone_2>`                                          Adjacent cell zone 2.
+
+:ref:`mesh_interface_name <mesh_interface_name>`                                        The mesh interface names.
+
+:ref:`paired_zones <paired_zones>`                                                             Paired zones list.
+
+:ref:`turbo_choice <turbo_choice>`                                             Your choice of pitch-change types.
+
+:ref:`turbo_non_overlap <turbo_non_overlap>`         Enable non-overlapping walls option for this mesh-interface.
+
+:ref:`zone1 <zone1_1>`                                              First interface defining this mesh-interface.
+
+:ref:`zone2 <zone2_1>`                                             Second interface defining this mesh-interface.
+
+==================================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <create_10_access>` listed above.
+
+.. code-block:: python
+
+   # turbo_choice: one of: Pitch-Scale, No-Pitch-Scale, Mixing-Plane, Standard-Interface
+   solver_session.settings.setup.mesh_interfaces.turbo_interface.create(mesh_interface_name="name", adjacent_cell_zone_1="name", zone1="name", adjacent_cell_zone_2="name", zone2="name", paired_zones=["name"], turbo_choice="Pitch-Scale", turbo_non_overlap=True)
+

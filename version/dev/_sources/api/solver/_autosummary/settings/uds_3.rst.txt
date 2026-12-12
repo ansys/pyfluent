@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.uds, solution.controls.advanced.secondary_gradient_limiting.uds
+
+.. _uds_3:
+
+uds
+===
+
+.. _uds_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`secondary_gradient_limiting <secondary_gradient_limiting>`.\ :ref:`uds <uds_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.uds_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.uds = True
+

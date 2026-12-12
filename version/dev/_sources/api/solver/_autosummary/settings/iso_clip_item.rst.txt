@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_clip.<name>, results.surfaces.iso_clip.<name>, solver_session.settings.results.surfaces.iso_clip.<name>.name, results.surfaces.iso_clip.<name>.name, solver_session.settings.results.surfaces.iso_clip.<name>.field, results.surfaces.iso_clip.<name>.field, solver_session.settings.results.surfaces.iso_clip.<name>.surfaces, results.surfaces.iso_clip.<name>.surfaces, solver_session.settings.results.surfaces.iso_clip.<name>.from_location, results.surfaces.iso_clip.<name>.from_location, solver_session.settings.results.surfaces.iso_clip.<name>.range, results.surfaces.iso_clip.<name>.range
+
+.. _iso_clip_item:
+
+iso_clip_item
+=============
+
+.. _iso_clip_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iso_clip_item
+
+.. rubric:: Attributes
+
+====================================   ================================================================================================
+
+Attribute                                                                                                                       Summary
+
+====================================   ================================================================================================
+:ref:`field <field_2>`                                                                                              The field variable.
+
+:ref:`from_location <from_location>`                                                                              Help  utl locations .
+
+:ref:`name <name_5>`                                                                                                Name of the object.
+
+:ref:`range <range_4>`                 Indicates the minimum and maximum value of the selected field variable in the selected surfaces.
+
+:ref:`surfaces <surfaces_12>`                                                  The surface(s) that will be used to define the iso-clip.
+
+====================================   ================================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_clip["name"].field = "name"
+   solver_session.settings.results.surfaces.iso_clip["name"].name = "name"
+   solver_session.settings.results.surfaces.iso_clip["name"].surfaces = ["name"]
+
+   solver_session.settings.results.surfaces.iso_clip["name"].display()
+

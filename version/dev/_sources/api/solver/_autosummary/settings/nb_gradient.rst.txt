@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.nb_gradient_boundary_option.nb_gradient, solution.methods.nb_gradient_boundary_option.nb_gradient
+
+.. _nb_gradient:
+
+nb_gradient
+===========
+
+.. _nb_gradient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`nb_gradient_boundary_option <nb_gradient_boundary_option>`.\ :ref:`nb_gradient <nb_gradient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nb_gradient
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.nb_gradient_boundary_option.nb_gradient = "modified-boundary-treatment"  # one of: modified-boundary-treatment, extended-boundary-treatment, legacy-boundary-treatment
+

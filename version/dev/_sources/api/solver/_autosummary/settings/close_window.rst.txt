@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.close_window, results.graphics.windows.close_window
+
+.. _close_window:
+
+close_window
+============
+
+.. _close_window_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`close_window <close_window>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.close_window
+
+.. rubric:: Arguments
+
+==============================   ==================================================================
+
+Argument                                                                                    Summary
+
+==============================   ==================================================================
+:ref:`window_id <window_id_3>`   Close a user graphics window using the specified unique window ID.
+
+==============================   ==================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.close_window(window_id=1)
+

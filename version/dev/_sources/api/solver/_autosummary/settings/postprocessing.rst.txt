@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.postprocessing, design.sensitivity_analysis.postprocessing, solver_session.settings.design.sensitivity_analysis.postprocessing.options, design.sensitivity_analysis.postprocessing.options, solver_session.settings.design.sensitivity_analysis.postprocessing.reporting, design.sensitivity_analysis.postprocessing.reporting
+
+.. _postprocessing:
+
+postprocessing
+==============
+
+.. _postprocessing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`postprocessing <postprocessing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.postprocessing
+
+.. rubric:: Attributes
+
+============================   ==================================
+
+Attribute                                                 Summary
+
+============================   ==================================
+:ref:`options <options_25>`    The postprocessing options object.
+
+:ref:`reporting <reporting>`            Adjoint reporting object.
+
+============================   ==================================
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.spring_stiffness, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.spring_stiffness, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.spring_stiffness, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.spring_stiffness
+
+.. _spring_stiffness:
+
+spring_stiffness
+================
+
+.. _spring_stiffness_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`one_dof_translation <one_dof_translation>`.\ :ref:`spring_stiffness <spring_stiffness>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`one_dof_rotation <one_dof_rotation>`.\ :ref:`spring_stiffness <spring_stiffness>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.spring_stiffness
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <spring_stiffness_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_translation.spring_stiffness = 1.0
+

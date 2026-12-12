@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _turbulence_design_variables:
+
+turbulence_design_variables
+===========================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence_design_variables
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.calculation.initialize(turbulence_design_variables=True)
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.replace_zone, mesh.modify_zones.replace_zone
+
+.. _replace_zone:
+
+replace_zone
+============
+
+.. _replace_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`replace_zone <replace_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.replace_zone
+
+.. rubric:: Arguments
+
+==================================   ======================================================
+
+Argument                                                                            Summary
+
+==================================   ======================================================
+:ref:`file_name <file_name_1_18>`                 The case file name to read the zone from.
+
+:ref:`interpolate <interpolate_1>`   Enables interpolation of data during zone replacement.
+
+:ref:`zone_1_name <zone_1_name>`                                             The zone name.
+
+:ref:`zone_2_name <zone_2_name>`        The name of the zone to replace original zone with.
+
+==================================   ======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.replace_zone(file_name="file-name", zone_1_name="name", zone_2_name="name", interpolate=True)
+

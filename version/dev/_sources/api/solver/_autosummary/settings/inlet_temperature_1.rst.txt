@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.heat_exchanger.inlet_temperature, results.report.heat_exchanger.inlet_temperature
+
+.. _inlet_temperature_1:
+
+inlet_temperature
+=================
+
+.. _inlet_temperature_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`heat_exchanger <heat_exchanger_1>`.\ :ref:`inlet_temperature <inlet_temperature_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inlet_temperature_1
+
+.. rubric:: Arguments
+
+========================================   ============================================================
+
+Argument                                                                                        Summary
+
+========================================   ============================================================
+:ref:`append_file <append_file>`                 Specifies whether to append data to the existing file.
+
+:ref:`boundary_zone <boundary_zone_1>`       The boundary zone for which the report is to be generated.
+
+:ref:`file_name <file_name_46>`                                                   File name for output.
+
+:ref:`fluid_zone <fluid_zone>`                  The fluid zone for which the report is to be generated.
+
+:ref:`heat_exchanger <heat_exchanger_2>`    The heat exchanger for which the report is to be generated.
+
+:ref:`report_type <report_type_2>`                                  The type of report to be generated.
+
+:ref:`write_to_file <write_to_file_6>`     Specifies whether the computed data to be written to a file.
+
+========================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.inlet_temperature(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+

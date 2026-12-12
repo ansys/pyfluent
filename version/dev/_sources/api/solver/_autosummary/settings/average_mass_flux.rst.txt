@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.average_mass_flux, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.average_mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.average_mass_flux, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.average_mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.average_mass_flux, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.average_mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.average_mass_flux, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.average_mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.average_mass_flux, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.average_mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.average_mass_flux, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.average_mass_flux
+
+.. _average_mass_flux:
+
+average_mass_flux
+=================
+
+.. _average_mass_flux_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`average_mass_flux <average_mass_flux>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`average_mass_flux <average_mass_flux>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.average_mass_flux
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <average_mass_flux_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.average_mass_flux = 1.0
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.kinetics_diffusion_limited.pre_exponential_factor, setup.materials.combusting_particle.<name>.combustion_model.kinetics_diffusion_limited.pre_exponential_factor, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.intrinsic_model.pre_exponential_factor, setup.materials.combusting_particle.<name>.combustion_model.intrinsic_model.pre_exponential_factor
+
+.. _pre_exponential_factor_1:
+
+pre_exponential_factor
+======================
+
+.. _pre_exponential_factor_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustion_model <combustion_model>`.\ :ref:`kinetics_diffusion_limited <kinetics_diffusion_limited>`.\ :ref:`pre_exponential_factor <pre_exponential_factor_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustion_model <combustion_model>`.\ :ref:`intrinsic_model <intrinsic_model>`.\ :ref:`pre_exponential_factor <pre_exponential_factor_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pre_exponential_factor_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <pre_exponential_factor_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.kinetics_diffusion_limited.pre_exponential_factor = 1.0
+

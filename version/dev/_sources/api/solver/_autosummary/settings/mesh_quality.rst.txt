@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings.mesh_quality, design.optimizer.settings.mesh_quality, solver_session.settings.design.optimizer.settings.mesh_quality.criteria, design.optimizer.settings.mesh_quality.criteria, solver_session.settings.design.optimizer.settings.mesh_quality.post_morph, design.optimizer.settings.mesh_quality.post_morph, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality, design.gradient_based.optimizer.settings.mesh_quality, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.criteria, design.gradient_based.optimizer.settings.mesh_quality.criteria, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.post_morph, design.gradient_based.optimizer.settings.mesh_quality.post_morph
+
+.. _mesh_quality:
+
+mesh_quality
+============
+
+.. _mesh_quality_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mesh_quality
+
+.. rubric:: Attributes
+
+==============================   ======================
+
+Attribute                                       Summary
+
+==============================   ======================
+:ref:`criteria <criteria>`       Mesh quality settings.
+
+:ref:`post_morph <post_morph>`   Mesh quality settings.
+
+==============================   ======================
+

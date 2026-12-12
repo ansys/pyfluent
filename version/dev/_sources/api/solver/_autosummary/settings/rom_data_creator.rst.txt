@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_data_creator, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_data_creator
+
+.. _rom_data_creator:
+
+rom_data_creator
+================
+
+.. _rom_data_creator_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`rom_data_creator <rom_data_creator>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rom_data_creator
+
+.. rubric:: Arguments
+
+============================   =============================
+
+Argument                                             Summary
+
+============================   =============================
+:ref:`rom_type <rom_type_1>`   ROM type in ROM-data creator.
+
+============================   =============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_data_creator(rom_type=1)
+

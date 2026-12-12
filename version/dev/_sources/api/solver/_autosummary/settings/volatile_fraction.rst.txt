@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.volatile_fraction, setup.materials.droplet_particle.<name>.volatile_fraction, solver_session.settings.setup.materials.droplet_particle.<name>.volatile_fraction.option, setup.materials.droplet_particle.<name>.volatile_fraction.option, solver_session.settings.setup.materials.droplet_particle.<name>.volatile_fraction.value, setup.materials.droplet_particle.<name>.volatile_fraction.value, solver_session.settings.setup.materials.combusting_particle.<name>.volatile_fraction, setup.materials.combusting_particle.<name>.volatile_fraction, solver_session.settings.setup.materials.combusting_particle.<name>.volatile_fraction.option, setup.materials.combusting_particle.<name>.volatile_fraction.option, solver_session.settings.setup.materials.combusting_particle.<name>.volatile_fraction.value, setup.materials.combusting_particle.<name>.volatile_fraction.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction, setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.volatile_fraction, setup.materials.particle_mixture.<name>.species.material.<name>.volatile_fraction, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.volatile_fraction.option, setup.materials.particle_mixture.<name>.species.material.<name>.volatile_fraction.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.volatile_fraction.value, setup.materials.particle_mixture.<name>.species.material.<name>.volatile_fraction.value
+
+.. _volatile_fraction:
+
+volatile_fraction
+=================
+
+.. _volatile_fraction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`volatile_fraction <volatile_fraction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`volatile_fraction <volatile_fraction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`volatile_fraction <volatile_fraction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`volatile_fraction <volatile_fraction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volatile_fraction
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <volatile_fraction_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].volatile_fraction.option = "name"
+   solver_session.settings.setup.materials.droplet_particle["name"].volatile_fraction.value = 1.0
+

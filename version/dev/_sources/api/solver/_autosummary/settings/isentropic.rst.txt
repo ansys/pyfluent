@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.efficiency.isentropic, results.report.efficiency.isentropic
+
+.. _isentropic:
+
+isentropic
+==========
+
+.. _isentropic_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`efficiency <efficiency>`.\ :ref:`isentropic <isentropic>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.isentropic
+
+.. rubric:: Arguments
+
+========================================   ==============================================
+
+Argument                                                                          Summary
+
+========================================   ==============================================
+:ref:`add_expression <add_expression>`                   Define the new named expression.
+
+:ref:`compute <compute_13>`                       Enable computation of efficiency value.
+
+:ref:`expression_name <expression_name>`                     Name for the new expression.
+
+:ref:`inlets <inlets_1>`                    List of inlet surfaces to compute efficiency.
+
+:ref:`outlets <outlets_1>`                 List of outlet surfaces to compute efficiency.
+
+:ref:`process <process>`                                                    Process type.
+
+:ref:`ratio <ratio>`                                            Type of efficiency ratio.
+
+========================================   ==============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # process: one of: expansion, compression
+   # ratio: one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.results.report.efficiency.isentropic(inlets=["name"], outlets=["name"], process="expansion", ratio="total-to-total", add_expression=True, expression_name="name", compute=True)
+

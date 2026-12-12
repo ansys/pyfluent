@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.contact_detection, setup.dynamic_mesh.options.contact_detection, solver_session.settings.setup.dynamic_mesh.options.contact_detection.enabled, setup.dynamic_mesh.options.contact_detection.enabled, solver_session.settings.setup.dynamic_mesh.options.contact_detection.face_zones, setup.dynamic_mesh.options.contact_detection.face_zones, solver_session.settings.setup.dynamic_mesh.options.contact_detection.boundaries, setup.dynamic_mesh.options.contact_detection.boundaries, solver_session.settings.setup.dynamic_mesh.options.contact_detection.proximity_threshold, setup.dynamic_mesh.options.contact_detection.proximity_threshold, solver_session.settings.setup.dynamic_mesh.options.contact_detection.contact_udf, setup.dynamic_mesh.options.contact_detection.contact_udf, solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control, setup.dynamic_mesh.options.contact_detection.flow_control, solver_session.settings.setup.dynamic_mesh.options.contact_detection.verbosity, setup.dynamic_mesh.options.contact_detection.verbosity
+
+.. _contact_detection:
+
+contact_detection
+=================
+
+.. _contact_detection_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`contact_detection <contact_detection>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.contact_detection
+
+.. rubric:: Attributes
+
+================================================   ========================================================
+
+Attribute                                                                                           Summary
+
+================================================   ========================================================
+:ref:`boundaries <boundaries_1>`                   The boundary(s) that will be used for contact detection.
+
+:ref:`contact_udf <contact_udf>`                                UDF to be invoked when contact is detected.
+
+:ref:`enabled <enabled_64>`                                                                'enabled' child.
+
+:ref:`face_zones <face_zones_2>`                                                        'face_zones' child.
+
+:ref:`flow_control <flow_control>`                                                    'flow_control' child.
+
+:ref:`proximity_threshold <proximity_threshold>`                  Threshold distance for contact detection.
+
+:ref:`verbosity <verbosity_14>`                                        The verbosity for contact-detection.
+
+================================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.boundaries = ["name"]
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.contact_udf = "name"
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.enabled = True
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.face_zones = ["name"]
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.proximity_threshold = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.verbosity = 1
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings, setup.dynamic_mesh.methods.smoothing.linelast_settings, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.poisson_ratio, setup.dynamic_mesh.methods.smoothing.linelast_settings.poisson_ratio, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.amg_stabilization, setup.dynamic_mesh.methods.smoothing.linelast_settings.amg_stabilization, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.max_iter, setup.dynamic_mesh.methods.smoothing.linelast_settings.max_iter, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.relative_tolerance, setup.dynamic_mesh.methods.smoothing.linelast_settings.relative_tolerance, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.verbosity, setup.dynamic_mesh.methods.smoothing.linelast_settings.verbosity, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.smooth_from_ref, setup.dynamic_mesh.methods.smoothing.linelast_settings.smooth_from_ref
+
+.. _linelast_settings:
+
+linelast_settings
+=================
+
+.. _linelast_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`smoothing <smoothing_1>`.\ :ref:`linelast_settings <linelast_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.linelast_settings
+
+.. rubric:: Attributes
+
+================================================   ============================================================
+
+Attribute                                                                                               Summary
+
+================================================   ============================================================
+:ref:`amg_stabilization <amg_stabilization_1>`           The AMG stabilization method for mesh smoothing (FEM).
+
+:ref:`max_iter <max_iter_3>`                         The maximum number of iterations for mesh smoothing (FEM).
+
+:ref:`poisson_ratio <poisson_ratio>`                The Poisson ratio used by the linearly elastic solid model.
+
+:ref:`relative_tolerance <relative_tolerance_2>`   The relative convergence tolerance for mesh smoothing (FEM).
+
+:ref:`smooth_from_ref <smooth_from_ref>`                              Enable smoothing from reference position.
+
+:ref:`verbosity <verbosity_12>`                              The verbosity for linearly elastic mesh smoothing.
+
+================================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.amg_stabilization = "BCGSTAB"  # one of: BCGSTAB, GMRES, CG
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.max_iter = 1
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.poisson_ratio = 1.0
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.relative_tolerance = 1.0
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.smooth_from_ref = True
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.verbosity = 1
+

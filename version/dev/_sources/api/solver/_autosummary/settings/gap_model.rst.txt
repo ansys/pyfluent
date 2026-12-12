@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model, setup.gap_model, solver_session.settings.setup.gap_model.enable, setup.gap_model.enable, solver_session.settings.setup.gap_model.gap_regions, setup.gap_model.gap_regions, solver_session.settings.setup.gap_model.advanced_options, setup.gap_model.advanced_options
+
+.. _gap_model:
+
+gap_model
+=========
+
+.. _gap_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gap_model
+
+.. rubric:: Attributes
+
+==========================================   ==============================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                           Summary
+
+==========================================   ==============================================================================================================================================================================================================================
+:ref:`advanced_options <advanced_options>`                                                                                                                                                                                  Advanced and expert controls for the gap model.
+
+:ref:`enable <enable_27>`                    Enable the gap model (narrow-gap model) for pressure-based segregated solver cases. The gap model provides special treatment for narrow passages in the mesh that are too thin to resolve accurately with the standard solver.
+
+:ref:`gap_regions <gap_regions>`                                                                                                                Collection of defined gap regions. Each gap region defines a narrow passage for which the solver applies special treatment.
+
+==========================================   ==============================================================================================================================================================================================================================
+
+.. rubric:: Methods
+
+================================================   ========================================================================================================================================================================================================================================
+
+Method                                                                                                                                                                                                                                                                              Summary
+
+================================================   ========================================================================================================================================================================================================================================
+:ref:`create <create_13>`                                                                                                                                                               Create a new gap region. From PyConsole supply gap_region_name, face_zone_ids, threshold, and type.
+
+:ref:`delete <delete_6>`                                                                                                                                                                                                                                Delete a single gap region by name.
+
+:ref:`delete_all <delete_all_2>`                                                                                                                                                                                                                    Delete all of the existing gap objects.
+
+:ref:`edit <edit>`                                 Edit the settings of an existing gap region. From PyConsole, supply gap_region_name and any subset of new_name, face_zone_ids, threshold, type; fields at their sentinel (empty string, empty list, or 0.0) retain their current values.
+
+:ref:`list_gap_cell_zones <list_gap_cell_zones>`                                                                                                                                                        List the cell zones that can be used as excluded cell zones in gap region creation.
+
+:ref:`list_gap_face_zones <list_gap_face_zones>`                                                                                                                                                                              List the face zones that can be used for gap region creation.
+
+:ref:`list_gap_regions <list_gap_regions>`                                                                                                                                                                                               List all defined gap regions and their properties.
+
+:ref:`render_gap_regions <render_gap_regions>`                                                                                                                                                 Recompute gap region marks and update the gap model solution information for postprocessing.
+
+================================================   ========================================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.enable = True
+
+   solver_session.settings.setup.gap_model.create(gap_region_name="name", face_zone_ids=["name"], threshold=1.0, type="name", flow_modeling_method="name", sponge_resistance_type="name", sponge_gap_reynolds_number=1.0, sponge_gap_viscosity=1.0, sponge_local_stabilization="name", rom_flow_control_type="name", decelerated_customize_inputs="name", decelerated_scale_factor=1.0, decelerated_inertial_coefficient=1.0, decelerated_viscous_coefficient=1.0, decelerated_relative_velocity="name", resisted_customize_inputs="name", resisted_pressure_drop_formulation="name", resisted_correction_coefficient=1.0, resisted_gap_length=1.0, resisted_gap_width=1.0, resisted_relative_velocity="name", gap_flow_x_velocity=1.0, gap_flow_y_velocity=1.0, gap_flow_z_velocity=1.0, udf_source="name")
+
+   solver_session.settings.setup.gap_model.delete(gap_region_name="name")
+
+   solver_session.settings.setup.gap_model.delete_all()
+
+   solver_session.settings.setup.gap_model.edit(gap_region_name="name", new_name="name", face_zone_ids=["name"], threshold=1.0, type="name", flow_modeling_method="name", sponge_resistance_type="name", sponge_gap_reynolds_number=1.0, sponge_gap_viscosity=1.0, sponge_local_stabilization="name", rom_flow_control_type="name", decelerated_customize_inputs="name", decelerated_scale_factor=1.0, decelerated_inertial_coefficient=1.0, decelerated_viscous_coefficient=1.0, decelerated_relative_velocity="name", resisted_customize_inputs="name", resisted_pressure_drop_formulation="name", resisted_correction_coefficient=1.0, resisted_gap_length=1.0, resisted_gap_width=1.0, resisted_relative_velocity="name", gap_flow_x_velocity=1.0, gap_flow_y_velocity=1.0, gap_flow_z_velocity=1.0, udf_source="name")
+
+   solver_session.settings.setup.gap_model.list_gap_cell_zones()
+
+   solver_session.settings.setup.gap_model.list_gap_face_zones()
+
+   solver_session.settings.setup.gap_model.list_gap_regions()
+
+   solver_session.settings.setup.gap_model.render_gap_regions()
+

@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling, setup.models.system_coupling, solver_session.settings.setup.models.system_coupling.htc, setup.models.system_coupling.htc, solver_session.settings.setup.models.system_coupling.unsteady_statistics, setup.models.system_coupling.unsteady_statistics, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm, setup.models.system_coupling.user_defined_coupling_variables_via_udm, solver_session.settings.setup.models.system_coupling.use_face_or_element_based_data_transfer, setup.models.system_coupling.use_face_or_element_based_data_transfer, solver_session.settings.setup.models.system_coupling.flow_boundary_coupling, setup.models.system_coupling.flow_boundary_coupling, solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling, setup.models.system_coupling.radiation_boundary_coupling, solver_session.settings.setup.models.system_coupling.sc_set_output_parameters_names, setup.models.system_coupling.sc_set_output_parameters_names
+
+.. _system_coupling:
+
+system_coupling
+===============
+
+.. _system_coupling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.system_coupling
+
+.. rubric:: Attributes
+
+========================================================================================   =========================================================================================
+
+Attribute                                                                                                                                                                    Summary
+
+========================================================================================   =========================================================================================
+:ref:`flow_boundary_coupling <flow_boundary_coupling>`                                                                                                Flow boundary coupling object.
+
+:ref:`htc <htc>`                                                                                                                                The heat transfer coeficient object.
+
+:ref:`radiation_boundary_coupling <radiation_boundary_coupling>`                                                                                 Radiation boundary coupling object.
+
+:ref:`sc_set_output_parameters_names <sc_set_output_parameters_names>`                                                                                   SC Output Parameters Names.
+
+:ref:`unsteady_statistics <unsteady_statistics>`                                                                                                     The unsteady statistics object.
+
+:ref:`use_face_or_element_based_data_transfer <use_face_or_element_based_data_transfer>`                                                    Enable/disable face based data transfer.
+
+:ref:`user_defined_coupling_variables_via_udm <user_defined_coupling_variables_via_udm>`   Enables configuration of user-defined coupling variables using User-Defined Memory (UDM).
+
+========================================================================================   =========================================================================================
+
+.. rubric:: Methods
+
+==========================================   ===================================
+
+Method                                                                   Summary
+
+==========================================   ===================================
+:ref:`connect_parallel <connect_parallel>`    System coupling connection status.
+
+:ref:`init_and_solve <init_and_solve>`       System-coupling-solve-init-command.
+
+:ref:`solve <solve>`                              System-coupling-solve-command.
+
+:ref:`write_scp_file <write_scp_file>`       Write fluent input scp file for sc.
+
+==========================================   ===================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.sc_set_output_parameters_names = ["name"]
+   solver_session.settings.setup.models.system_coupling.unsteady_statistics = "name"
+   solver_session.settings.setup.models.system_coupling.use_face_or_element_based_data_transfer = True
+
+   solver_session.settings.setup.models.system_coupling.connect_parallel(schost="name", scport=1, scname="name")
+
+   solver_session.settings.setup.models.system_coupling.init_and_solve()
+
+   solver_session.settings.setup.models.system_coupling.solve()
+
+   solver_session.settings.setup.models.system_coupling.write_scp_file(file_name="file-name")
+

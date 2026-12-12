@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.display_options.marker_size, solution.cell_registers.<name>.display_options.marker_size
+
+.. _marker_size:
+
+marker_size
+===========
+
+.. _marker_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`display_options <display_options>`.\ :ref:`marker_size <marker_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.marker_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].display_options.marker_size = 1.0
+

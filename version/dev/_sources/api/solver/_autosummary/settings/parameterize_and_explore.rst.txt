@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.parameterize_and_explore, design.parameterize_and_explore, solver_session.settings.design.parameterize_and_explore.objectives, design.parameterize_and_explore.objectives, solver_session.settings.design.parameterize_and_explore.morpher, design.parameterize_and_explore.morpher, solver_session.settings.design.parameterize_and_explore.region, design.parameterize_and_explore.region, solver_session.settings.design.parameterize_and_explore.design_conditions, design.parameterize_and_explore.design_conditions, solver_session.settings.design.parameterize_and_explore.design_change, design.parameterize_and_explore.design_change
+
+.. _parameterize_and_explore:
+
+parameterize_and_explore
+========================
+
+.. _parameterize_and_explore_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameterize_and_explore
+
+.. rubric:: Attributes
+
+============================================   ==========================================
+
+Attribute                                                                         Summary
+
+============================================   ==========================================
+:ref:`design_change <design_change>`                                Design change object.
+
+:ref:`design_conditions <design_conditions>`                    Design conditions object.
+
+:ref:`morpher <morpher>`                                     Design tool morphing object.
+
+:ref:`objectives <objectives>`                 Objectives used in the design change tool.
+
+:ref:`region <region>`                                         Design tool region object.
+
+============================================   ==========================================
+

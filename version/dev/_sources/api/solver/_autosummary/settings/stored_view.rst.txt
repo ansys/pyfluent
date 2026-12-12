@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.stored_view, results.animations.playback.stored_view
+
+.. _stored_view:
+
+stored_view
+===========
+
+.. deprecated:: Ansys Fluent 2026 R1
+
+.. _stored_view_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`stored_view <stored_view>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stored_view
+
+.. rubric:: Arguments
+
+====================   =========================================
+
+Argument                                                 Summary
+
+====================   =========================================
+:ref:`view <view_1>`   Yes: "Stored View", no: "Different View".
+
+====================   =========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.stored_view(view=True)
+

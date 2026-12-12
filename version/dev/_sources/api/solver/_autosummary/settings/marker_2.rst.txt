@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.curves.<name>.marker, results.graphics.pathline.<name>.curves.<name>.marker, solver_session.settings.results.graphics.pathline.<name>.curves.<name>.marker.symbol, results.graphics.pathline.<name>.curves.<name>.marker.symbol, solver_session.settings.results.graphics.pathline.<name>.curves.<name>.marker.size, results.graphics.pathline.<name>.curves.<name>.marker.size, solver_session.settings.results.graphics.pathline.<name>.curves.<name>.marker.color, results.graphics.pathline.<name>.curves.<name>.marker.color, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.marker, results.graphics.particle_track.<name>.curves.<name>.marker, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.marker.symbol, results.graphics.particle_track.<name>.curves.<name>.marker.symbol, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.marker.size, results.graphics.particle_track.<name>.curves.<name>.marker.size, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.marker.color, results.graphics.particle_track.<name>.curves.<name>.marker.color, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.marker, results.plot.xy_plot.<name>.curves.<name>.marker, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.marker.symbol, results.plot.xy_plot.<name>.curves.<name>.marker.symbol, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.marker.size, results.plot.xy_plot.<name>.curves.<name>.marker.size, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.marker.color, results.plot.xy_plot.<name>.curves.<name>.marker.color
+
+.. _marker_2:
+
+marker
+======
+
+.. _marker_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.marker_2
+
+.. rubric:: Attributes
+
+========================   =================================================
+
+Attribute                                                            Summary
+
+========================   =================================================
+:ref:`color <color_9>`               The color for the markers in the curve.
+
+:ref:`size <size_3>`       Define the size of the markers used in the curve.
+
+:ref:`symbol <symbol_1>`                     The marker shape for the curve.
+
+========================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <marker_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].marker.color = "blue"  # one of: blue, brown, classic pink, copper, cyan, dark blue, dark gray, dark green, dark red, flush orange, foreground, grayish blue, green, lavender gray, light blue, light gray, light green, light red, light yellow, lime green, magenta, maroon, monte carlo green, orange, pink, red, salmon, scarlet red, silver, tan, teal, yellow
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].marker.size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].marker.symbol = "name"
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.eload_condition, setup.models.battery.eload_condition, solver_session.settings.setup.models.battery.eload_condition.eload_settings, setup.models.battery.eload_condition.eload_settings, solver_session.settings.setup.models.battery.eload_condition.echem_stop_criterion, setup.models.battery.eload_condition.echem_stop_criterion
+
+.. _eload_condition:
+
+eload_condition
+===============
+
+.. _eload_condition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.eload_condition
+
+.. rubric:: Attributes
+
+==================================================   =================================
+
+Attribute                                                                      Summary
+
+==================================================   =================================
+:ref:`echem_stop_criterion <echem_stop_criterion>`   Echem calculation stop criterion.
+
+:ref:`eload_settings <eload_settings>`                    Up electric load conditions.
+
+==================================================   =================================
+

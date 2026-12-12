@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _new_report_name:
+
+new_report_name
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.new_report_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.rename_simulation_report(report_name="name", new_report_name="name")
+

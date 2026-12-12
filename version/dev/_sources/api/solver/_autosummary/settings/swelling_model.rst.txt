@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model, setup.models.echemistry.lithium_battery.swelling_model, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.swelling_model_enabled, setup.models.echemistry.lithium_battery.swelling_model.swelling_model_enabled, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.customize_strain_enabled, setup.models.echemistry.lithium_battery.swelling_model.customize_strain_enabled, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.swell_coef_anode, setup.models.echemistry.lithium_battery.swelling_model.swell_coef_anode, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.swell_coef_cathode, setup.models.echemistry.lithium_battery.swelling_model.swell_coef_cathode, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.c_ref_anode, setup.models.echemistry.lithium_battery.swelling_model.c_ref_anode, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.c_ref_cathode, setup.models.echemistry.lithium_battery.swelling_model.c_ref_cathode, solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.strain_udf_name, setup.models.echemistry.lithium_battery.swelling_model.strain_udf_name
+
+.. _swelling_model:
+
+swelling_model
+==============
+
+.. _swelling_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`swelling_model <swelling_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.swelling_model
+
+.. rubric:: Attributes
+
+==========================================================   ========================================================
+
+Attribute                                                                                                     Summary
+
+==========================================================   ========================================================
+:ref:`c_ref_anode <c_ref_anode>`                                                 Reference Li concentration in anode.
+
+:ref:`c_ref_cathode <c_ref_cathode>`                                           Reference Li concentration in cathode.
+
+:ref:`customize_strain_enabled <customize_strain_enabled>`   Enable customized swelling strain in the swelling model.
+
+:ref:`strain_udf_name <strain_udf_name>`                                   Swelling strain udf in the swelling model.
+
+:ref:`swell_coef_anode <swell_coef_anode>`                                             Swelling coefficient in anode.
+
+:ref:`swell_coef_cathode <swell_coef_cathode>`                                       Swelling coefficient in cathode.
+
+:ref:`swelling_model_enabled <swelling_model_enabled>`                                        Enable swelling modell.
+
+==========================================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.c_ref_anode = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.c_ref_cathode = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.customize_strain_enabled = True
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.strain_udf_name = "name"
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.swell_coef_anode = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.swell_coef_cathode = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.swelling_model_enabled = True
+

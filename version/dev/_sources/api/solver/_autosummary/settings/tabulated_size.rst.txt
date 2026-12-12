@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.table_name, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.table_name, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.column_with_diameters, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.column_with_diameters, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.column_with_number_fractions, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.column_with_number_fractions, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.accumulated_number_fraction, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.accumulated_number_fraction, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.column_with_mass_fractions, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.column_with_mass_fractions, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.accumulated_mass_fraction, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.accumulated_mass_fraction, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.interpolate_between_classes, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.interpolate_between_classes
+
+.. _tabulated_size:
+
+tabulated_size
+==============
+
+.. _tabulated_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`particle_size <particle_size>`.\ :ref:`tabulated_size <tabulated_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tabulated_size
+
+.. rubric:: Attributes
+
+==================================================================   ================================================================
+
+Attribute                                                                                                                     Summary
+
+==================================================================   ================================================================
+:ref:`accumulated_mass_fraction <accumulated_mass_fraction>`                                          Use accumulated mass fraction?.
+
+:ref:`accumulated_number_fraction <accumulated_number_fraction>`                                    Use accumulated number fraction?.
+
+:ref:`column_with_diameters <column_with_diameters>`                                                   Column to pick diameter from:.
+
+:ref:`column_with_mass_fractions <column_with_mass_fractions>`                                    Column to pick mass fraction from:.
+
+:ref:`column_with_number_fractions <column_with_number_fractions>`                              Column to pick number fraction from:.
+
+:ref:`interpolate_between_classes <interpolate_between_classes>`                      Interpolate between discrete diameter classes?.
+
+:ref:`randomized_sampling <randomized_sampling>`                     Randomized sampling of the tabulated particle size distribution.
+
+:ref:`table_name <table_name_1>`                                                                                     The table name:.
+
+==================================================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.accumulated_mass_fraction = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.accumulated_number_fraction = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.column_with_diameters = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.column_with_mass_fractions = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.column_with_number_fractions = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.interpolate_between_classes = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.table_name = "name"
+

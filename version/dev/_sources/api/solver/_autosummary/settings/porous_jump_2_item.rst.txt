@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.porous_jump.<name>, setup.boundary_conditions.porous_jump.<name>, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.name, setup.boundary_conditions.porous_jump.<name>.name, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase, setup.boundary_conditions.porous_jump.<name>.phase, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.adjacent_zone, setup.boundary_conditions.porous_jump.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.shadow_zone, setup.boundary_conditions.porous_jump.<name>.shadow_zone, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump, setup.boundary_conditions.porous_jump.<name>.porous_jump, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.discrete_phase, setup.boundary_conditions.porous_jump.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.geometry, setup.boundary_conditions.porous_jump.<name>.geometry
+
+.. _porous_jump_2_item:
+
+porous_jump_item
+================
+
+.. _porous_jump_2_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`porous_jump <porous_jump_2>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.porous_jump_2_item
+
+.. rubric:: Attributes
+
+========================================   =============================================================
+
+Attribute                                                                                        Summary
+
+========================================   =============================================================
+:ref:`adjacent_zone <adjacent_zone>`                 Displays the adjacent cell zone for this face zone.
+
+:ref:`discrete_phase <discrete_phase_3>`                                        Discrete Phase settings.
+
+:ref:`geometry <geometry_8>`                      Allows to change geometry model variables or settings.
+
+:ref:`name <name_5>`                                                                 Name of the object.
+
+:ref:`phase <phase_44>`                    Provides an object description for phase-specific conditions.
+
+:ref:`porous_jump <porous_jump_1>`             Allows to change porous-jump model variables or settings.
+
+:ref:`shadow_zone <shadow_zone_1>`                  Displays the coupled shadow zone for this wall zone.
+
+========================================   =============================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.porous_jump["name"].adjacent_zone = "name"
+   solver_session.settings.setup.boundary_conditions.porous_jump["name"].name = "name"
+   solver_session.settings.setup.boundary_conditions.porous_jump["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.boundary_conditions.porous_jump["name"].create_surface()
+
+   solver_session.settings.setup.boundary_conditions.porous_jump["name"].display()
+

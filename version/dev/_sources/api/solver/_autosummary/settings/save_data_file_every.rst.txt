@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.auto_save.save_data_file_every, solution.calculation_activity.auto_save.save_data_file_every, solver_session.settings.solution.calculation_activity.auto_save.save_data_file_every.frequency_type, solution.calculation_activity.auto_save.save_data_file_every.frequency_type, solver_session.settings.solution.calculation_activity.auto_save.save_data_file_every.save_frequency, solution.calculation_activity.auto_save.save_data_file_every.save_frequency
+
+.. _save_data_file_every:
+
+save_data_file_every
+====================
+
+.. _save_data_file_every_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`auto_save <auto_save>`.\ :ref:`save_data_file_every <save_data_file_every>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.save_data_file_every
+
+.. rubric:: Attributes
+
+========================================   ============================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                       Summary
+
+========================================   ============================================================================================================================================================================
+:ref:`frequency_type <frequency_type_1>`   The auto save frequency type. For steady flows you will specify the frequency in iterations, while for unsteady flows you will specify it in either time steps or flow time.
+
+:ref:`save_frequency <save_frequency>`                                                                                                                                           The frequency at which data are saved.
+
+========================================   ============================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.auto_save.save_data_file_every.frequency_type = "time-step"  # one of: time-step, flow-time, crank-angle
+   solver_session.settings.solution.calculation_activity.auto_save.save_data_file_every.save_frequency = 1.0
+

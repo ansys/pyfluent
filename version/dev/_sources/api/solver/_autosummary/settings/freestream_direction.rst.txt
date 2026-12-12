@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.fwh_options.convection.freestream_direction, setup.models.acoustics.fwh_options.convection.freestream_direction
+
+.. _freestream_direction:
+
+freestream_direction
+====================
+
+.. _freestream_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`fwh_options <fwh_options>`.\ :ref:`convection <convection>`.\ :ref:`freestream_direction <freestream_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.freestream_direction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.fwh_options.convection.freestream_direction = [1.0]
+

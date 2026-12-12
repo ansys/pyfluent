@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>, setup.models.multiphase.phase_interaction.forces.drag.<index>, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_method, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_method, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_constant, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_constant, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_grace_const, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_grace_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_udf, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_udf, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_tsd_relax, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_opt_tsd_relax, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_fs, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_fs, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_fs_mf, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_fs_mf, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_fs_mf_tsd_relax, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_fs_mf_tsd_relax, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_bub, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_bub, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_drop, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_hyb_drop, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_mod, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_mod, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_mod_constant, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_mod_constant, solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_mod_udf, setup.models.multiphase.phase_interaction.forces.drag.<index>.drag_mod_udf
+
+.. _drag_item:
+
+drag_item
+=========
+
+.. _drag_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`drag <drag>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.drag_item
+
+.. rubric:: Attributes
+
+==========================================================   =======================================================================
+
+Attribute                                                                                                                    Summary
+
+==========================================================   =======================================================================
+:ref:`drag_hyb_bub <drag_hyb_bub>`                                                                     Bubbly Flow Drag Coefficient.
+
+:ref:`drag_hyb_drop <drag_hyb_drop>`                                                                  Droplet Flow Drag Coefficient.
+
+:ref:`drag_hyb_fs <drag_hyb_fs>`                                                         Free Surface Drag Coefficient (drift-flux).
+
+:ref:`drag_hyb_fs_mf <drag_hyb_fs_mf>`                                                  Free Surface Drag Coefficient (multi-fluid).
+
+:ref:`drag_hyb_fs_mf_tsd_relax <drag_hyb_fs_mf_tsd_relax>`   Relaxation factor for time-scale based free surface drag (multi-fluid).
+
+:ref:`drag_method <drag_method>`                                                                                       Drag options.
+
+:ref:`drag_mod <drag_mod>`                                                                                        Drag modification.
+
+:ref:`drag_mod_constant <drag_mod_constant>`                                                                               Constant.
+
+:ref:`drag_mod_udf <drag_mod_udf>`                                                                                         Prop udf.
+
+:ref:`drag_opt_constant <drag_opt_constant>`                                                                               Constant.
+
+:ref:`drag_opt_grace_const <drag_opt_grace_const>`                                                                         Constant.
+
+:ref:`drag_opt_tsd_relax <drag_opt_tsd_relax>`                                          Relaxation factor for time-scale based drag.
+
+:ref:`drag_opt_udf <drag_opt_udf>`                                                                                         Prop udf.
+
+==========================================================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_hyb_bub = "schiller-naumann"  # one of: schiller-naumann, symmetric, morsi-alexander, ishii-zuber, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_hyb_drop = "schiller-naumann"  # one of: schiller-naumann, symmetric, morsi-alexander, ishii-zuber, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_hyb_fs = "zero-resistance"  # one of: zero-resistance
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_hyb_fs_mf = "viscous-stress-drag"  # one of: viscous-stress-drag, time-scale-drag
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_hyb_fs_mf_tsd_relax = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_method = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_mod = "none"  # one of: none, constant, brucato, wall-drag-enhancement, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_mod_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_mod_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_opt_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_opt_grace_const = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_opt_tsd_relax = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.drag[0].drag_opt_udf = "name"
+

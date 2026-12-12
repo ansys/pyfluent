@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.volumes.<name>.home_options, results.graphics.volumes.<name>.home_options, solver_session.settings.results.graphics.volumes.<name>.home_options.field, results.graphics.volumes.<name>.home_options.field, solver_session.settings.results.graphics.volumes.<name>.home_options.data_source, results.graphics.volumes.<name>.home_options.data_source, solver_session.settings.results.graphics.volumes.<name>.home_options.range_options, results.graphics.volumes.<name>.home_options.range_options, solver_session.settings.results.graphics.volumes.<name>.home_options.color_density, results.graphics.volumes.<name>.home_options.color_density, solver_session.settings.results.graphics.volumes.<name>.home_options.color_map, results.graphics.volumes.<name>.home_options.color_map, solver_session.settings.results.graphics.volumes.<name>.home_options.cell_zones, results.graphics.volumes.<name>.home_options.cell_zones
+
+.. _home_options:
+
+home_options
+============
+
+.. _home_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`volumes <volumes_4>`\ ``["name"]``.\ :ref:`home_options <home_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.home_options
+
+.. rubric:: Attributes
+
+======================================   ============================================================================================
+
+Attribute                                                                                                                     Summary
+
+======================================   ============================================================================================
+:ref:`cell_zones <cell_zones_13>`                                               The cell zone(s) used for volumetric results display.
+
+:ref:`color_density <color_density>`                                      Provide volume to make volume uniformly thinner or thicker.
+
+:ref:`color_map <color_map>`                                                                       Coloring using the colormap panel.
+
+:ref:`data_source <data_source>`                         Provide whether to use node or cell centered data for displaying the volume.
+
+:ref:`field <field_11>`                                                             Field variable used for volume data and coloring.
+
+:ref:`range_options <range_options_3>`   Specifies whether you want the range to be Global, Local to the selected zone(s), or Custom.
+
+======================================   ============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.volumes["name"].home_options.cell_zones = ["name"]
+   solver_session.settings.results.graphics.volumes["name"].home_options.color_density = 1.0
+   solver_session.settings.results.graphics.volumes["name"].home_options.data_source = "cell-center"  # one of: cell-center, node
+   solver_session.settings.results.graphics.volumes["name"].home_options.field = "name"
+

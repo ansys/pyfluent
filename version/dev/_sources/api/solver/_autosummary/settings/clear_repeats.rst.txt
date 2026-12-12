@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.clear_repeats, setup.turbomachinery.periodic_instances.clear_repeats, solver_session.settings.results.graphics.periodic_instances.clear_repeats, results.graphics.periodic_instances.clear_repeats
+
+.. _clear_repeats:
+
+clear_repeats
+=============
+
+.. _clear_repeats_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`.\ :ref:`clear_repeats <clear_repeats>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`.\ :ref:`clear_repeats <clear_repeats>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.clear_repeats
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <clear_repeats_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances.clear_repeats()
+

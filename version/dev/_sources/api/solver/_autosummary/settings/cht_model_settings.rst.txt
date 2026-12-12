@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.cht_model_settings, setup.models.battery.cht_model_settings, solver_session.settings.setup.models.battery.cht_model_settings.same_for_active_enabled, setup.models.battery.cht_model_settings.same_for_active_enabled, solver_session.settings.setup.models.battery.cht_model_settings.energy_source_same_active, setup.models.battery.cht_model_settings.energy_source_same_active, solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active, setup.models.battery.cht_model_settings.energy_source_active, solver_session.settings.setup.models.battery.cht_model_settings.tab_elec_current, setup.models.battery.cht_model_settings.tab_elec_current
+
+.. _cht_model_settings:
+
+cht_model_settings
+==================
+
+.. _cht_model_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`cht_model_settings <cht_model_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cht_model_settings
+
+.. rubric:: Attributes
+
+============================================================   ===============================================================
+
+Attribute                                                                                                              Summary
+
+============================================================   ===============================================================
+:ref:`energy_source_active <energy_source_active>`                                              Energy source for active zone.
+
+:ref:`energy_source_same_active <energy_source_same_active>`                                 Same energy source for all zones.
+
+:ref:`same_for_active_enabled <same_for_active_enabled>`       Use same source settings for all batteries in the CHT-coupling.
+
+:ref:`tab_elec_current <tab_elec_current>`                              Electric current load at terminal in the CHT-coupling.
+
+============================================================   ===============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.cht_model_settings.same_for_active_enabled = True
+

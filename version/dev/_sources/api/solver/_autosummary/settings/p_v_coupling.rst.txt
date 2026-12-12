@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.p_v_coupling, solution.methods.p_v_coupling, solver_session.settings.solution.methods.p_v_coupling.flow_scheme, solution.methods.p_v_coupling.flow_scheme, solver_session.settings.solution.methods.p_v_coupling.skewness_correction_itr_count, solution.methods.p_v_coupling.skewness_correction_itr_count, solver_session.settings.solution.methods.p_v_coupling.neighbor_correction_itr_count, solution.methods.p_v_coupling.neighbor_correction_itr_count, solver_session.settings.solution.methods.p_v_coupling.skewness_neighbor_coupling, solution.methods.p_v_coupling.skewness_neighbor_coupling, solver_session.settings.solution.methods.p_v_coupling.coupled_form, solution.methods.p_v_coupling.coupled_form, solver_session.settings.solution.methods.p_v_coupling.solve_n_phase, solution.methods.p_v_coupling.solve_n_phase, solver_session.settings.solution.methods.p_v_coupling.flux_auto_select, solution.methods.p_v_coupling.flux_auto_select, solver_session.settings.solution.methods.p_v_coupling.flux_type, solution.methods.p_v_coupling.flux_type
+
+.. _p_v_coupling:
+
+p_v_coupling
+============
+
+.. _p_v_coupling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`p_v_coupling <p_v_coupling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.p_v_coupling
+
+.. rubric:: Attributes
+
+====================================================================   ==================================================================================================================
+
+Attribute                                                                                                                                                                         Summary
+
+====================================================================   ==================================================================================================================
+:ref:`coupled_form <coupled_form>`                                     Enables fully coupled solver for pressure and velocity, improving robustness for compressible and transient flows.
+
+:ref:`flow_scheme <flow_scheme>`                                                    Defines the pressure-velocity coupling algorithm, impacting solution stability and convergence speed.
+
+:ref:`flux_auto_select <flux_auto_select>`                                                                                                                    Enable/disable auto select.
+
+:ref:`flux_type <flux_type>`                                                                                                                                               The flux type.
+
+:ref:`neighbor_correction_itr_count <neighbor_correction_itr_count>`                                                                                  Iterations for neighbor correction.
+
+:ref:`skewness_correction_itr_count <skewness_correction_itr_count>`                                                                                  Iterations for skewness correction.
+
+:ref:`skewness_neighbor_coupling <skewness_neighbor_coupling>`                                                                                               Skewness-Neighbor Coupling?.
+
+:ref:`solve_n_phase <solve_n_phase>`                                                                                                    Enable/disable N-Phase volume fraction equations.
+
+====================================================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.p_v_coupling.coupled_form = True
+   solver_session.settings.solution.methods.p_v_coupling.flow_scheme = "name"
+   solver_session.settings.solution.methods.p_v_coupling.flux_auto_select = True
+   solver_session.settings.solution.methods.p_v_coupling.flux_type = "Roe-FDS"  # one of: Roe-FDS, AUSM, Low Diffusion Roe-FDS, Rhie-Chow: momentum based modified
+   solver_session.settings.solution.methods.p_v_coupling.neighbor_correction_itr_count = 1
+   solver_session.settings.solution.methods.p_v_coupling.skewness_correction_itr_count = 1
+   solver_session.settings.solution.methods.p_v_coupling.skewness_neighbor_coupling = True
+   solver_session.settings.solution.methods.p_v_coupling.solve_n_phase = True
+

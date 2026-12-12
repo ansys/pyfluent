@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.edc_options.pasr_options, setup.models.species.edc_options.pasr_options, solver_session.settings.setup.models.species.edc_options.pasr_options.edc_pasr_mixing_model, setup.models.species.edc_options.pasr_options.edc_pasr_mixing_model, solver_session.settings.setup.models.species.edc_options.pasr_options.mixing_constant, setup.models.species.edc_options.pasr_options.mixing_constant, solver_session.settings.setup.models.species.edc_options.pasr_options.fractal_dimension, setup.models.species.edc_options.pasr_options.fractal_dimension
+
+.. _pasr_options:
+
+pasr_options
+============
+
+.. _pasr_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`edc_options <edc_options>`.\ :ref:`pasr_options <pasr_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pasr_options
+
+.. rubric:: Attributes
+
+====================================================   =========================================
+
+Attribute                                                                                Summary
+
+====================================================   =========================================
+:ref:`edc_pasr_mixing_model <edc_pasr_mixing_model>`                      The PaSR mixing model.
+
+:ref:`fractal_dimension <fractal_dimension>`           The fractal dimension [from 3.0 and 5.0].
+
+:ref:`mixing_constant <mixing_constant>`                 The mixing constant [from 0.05 to 1.0].
+
+====================================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.edc_options.pasr_options.edc_pasr_mixing_model = "constant-cmix"  # one of: constant-cmix, dynamic-cmix
+   solver_session.settings.setup.models.species.edc_options.pasr_options.fractal_dimension = 1.0
+   solver_session.settings.setup.models.species.edc_options.pasr_options.mixing_constant = 1.0
+

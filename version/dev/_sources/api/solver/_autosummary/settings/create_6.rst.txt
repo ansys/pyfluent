@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.axis.create, setup.physics.boundaries.axis.create, solver_session.settings.setup.physics.boundaries.degassing.create, setup.physics.boundaries.degassing.create, solver_session.settings.setup.physics.boundaries.exhaust_fan.create, setup.physics.boundaries.exhaust_fan.create, solver_session.settings.setup.physics.boundaries.fan.create, setup.physics.boundaries.fan.create, solver_session.settings.setup.physics.boundaries.geometry.create, setup.physics.boundaries.geometry.create, solver_session.settings.setup.physics.boundaries.inlet_vent.create, setup.physics.boundaries.inlet_vent.create, solver_session.settings.setup.physics.boundaries.intake_fan.create, setup.physics.boundaries.intake_fan.create, solver_session.settings.setup.physics.boundaries.interface.create, setup.physics.boundaries.interface.create, solver_session.settings.setup.physics.boundaries.interior.create, setup.physics.boundaries.interior.create, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.create, setup.physics.boundaries.mass_flow_inlet.create, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.create, setup.physics.boundaries.mass_flow_outlet.create, solver_session.settings.setup.physics.boundaries.network.create, setup.physics.boundaries.network.create, solver_session.settings.setup.physics.boundaries.network_end.create, setup.physics.boundaries.network_end.create, solver_session.settings.setup.physics.boundaries.outflow.create, setup.physics.boundaries.outflow.create, solver_session.settings.setup.physics.boundaries.outlet_vent.create, setup.physics.boundaries.outlet_vent.create, solver_session.settings.setup.physics.boundaries.overset.create, setup.physics.boundaries.overset.create, solver_session.settings.setup.physics.boundaries.periodic.create, setup.physics.boundaries.periodic.create, solver_session.settings.setup.physics.boundaries.porous_jump.create, setup.physics.boundaries.porous_jump.create, solver_session.settings.setup.physics.boundaries.pressure_far_field.create, setup.physics.boundaries.pressure_far_field.create, solver_session.settings.setup.physics.boundaries.pressure_inlet.create, setup.physics.boundaries.pressure_inlet.create, solver_session.settings.setup.physics.boundaries.pressure_outlet.create, setup.physics.boundaries.pressure_outlet.create, solver_session.settings.setup.physics.boundaries.radiator.create, setup.physics.boundaries.radiator.create, solver_session.settings.setup.physics.boundaries.rans_les_interface.create, setup.physics.boundaries.rans_les_interface.create, solver_session.settings.setup.physics.boundaries.recirculation_inlet.create, setup.physics.boundaries.recirculation_inlet.create, solver_session.settings.setup.physics.boundaries.recirculation_outlet.create, setup.physics.boundaries.recirculation_outlet.create, solver_session.settings.setup.physics.boundaries.shadow.create, setup.physics.boundaries.shadow.create, solver_session.settings.setup.physics.boundaries.symmetry.create, setup.physics.boundaries.symmetry.create, solver_session.settings.setup.physics.boundaries.velocity_inlet.create, setup.physics.boundaries.velocity_inlet.create, solver_session.settings.setup.physics.boundaries.wall.create, setup.physics.boundaries.wall.create
+
+.. _create_6:
+
+create
+======
+
+.. _create_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interior <interior>`.\ :ref:`create <create_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`.\ :ref:`create <create_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_6
+
+.. rubric:: Arguments
+
+==============================   =============================================
+
+Argument                                                               Summary
+
+==============================   =============================================
+:ref:`locations <locations_2>`                            Input location name.
+
+:ref:`name <name_24>`                                    Input boundary name .
+
+:ref:`volume <volume>`           Input volume name for which the new boundary.
+
+==============================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <create_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.axis.create(name="name", volume="name", locations=["name"])
+

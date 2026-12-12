@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.create_periodic_interface, mesh.modify_zones.create_periodic_interface
+
+.. _create_periodic_interface:
+
+create_periodic_interface
+=========================
+
+.. _create_periodic_interface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`create_periodic_interface <create_periodic_interface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_periodic_interface
+
+.. rubric:: Arguments
+
+==================================================   ===============================================================
+
+Argument                                                                                                     Summary
+
+==================================================   ===============================================================
+:ref:`angular_offset <angular_offset>`                                                   Rotational periodic offset.
+
+:ref:`auto_compute_offset <auto_compute_offset>`                              Automatically compute periodic offset.
+
+:ref:`create_matching <create_matching>`                                                  Create matching interface.
+
+:ref:`create_periodic <create_periodic>`                                                   Create periodic boundary.
+
+:ref:`creation_method <creation_method>`                                      Method for creating periodic boundary.
+
+:ref:`direction <direction_1>`                                            User specified axis/direction of rotation.
+
+:ref:`interface_name <interface_name>`                                                   Name of periodic interface.
+
+:ref:`origin <origin_5>`                                                          User specified origin of rotation.
+
+:ref:`periodic_zone <periodic_zone>`                                         Id/name of zone to convert to periodic.
+
+:ref:`rotational_periodic <rotational_periodic>`                       Rotational or tranlational periodic boundary.
+
+:ref:`shadow_zone <shadow_zone>`                               Id/name of shadow zone to convert to periodic shadow.
+
+:ref:`translational_offset <translational_offset>`                                        Translation offset vector.
+
+:ref:`update_direction <update_direction>`           Use a new rotational axis/direction instead of the default one.
+
+:ref:`update_origin <update_origin>`                                 Use a new origin instead of the default origin.
+
+==================================================   ===============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # creation_method: one of: auto, conformal, non-conformal
+   solver_session.settings.mesh.modify_zones.create_periodic_interface(creation_method="auto", interface_name="name", periodic_zone="name", shadow_zone="name", rotational_periodic=True, update_origin=True, origin=[1.0], update_direction=True, direction=[1.0], auto_compute_offset=True, angular_offset=1.0, translational_offset=[1.0], create_periodic=True, create_matching=True)
+

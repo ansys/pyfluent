@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.inert_model.inert_stream_composition, setup.models.species.inert_model.inert_stream_composition, solver_session.settings.setup.models.species.inert_model.inert_stream_composition.composition_options, setup.models.species.inert_model.inert_stream_composition.composition_options, solver_session.settings.setup.models.species.inert_model.inert_stream_composition.h_by_c_ratio_value, setup.models.species.inert_model.inert_stream_composition.h_by_c_ratio_value, solver_session.settings.setup.models.species.inert_model.inert_stream_composition.user_defined_comp, setup.models.species.inert_model.inert_stream_composition.user_defined_comp
+
+.. _inert_stream_composition:
+
+inert_stream_composition
+========================
+
+.. _inert_stream_composition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`inert_model <inert_model>`.\ :ref:`inert_stream_composition <inert_stream_composition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inert_stream_composition
+
+.. rubric:: Attributes
+
+================================================   =============================
+
+Attribute                                                                Summary
+
+================================================   =============================
+:ref:`composition_options <composition_options>`               Composition Type.
+
+:ref:`h_by_c_ratio_value <h_by_c_ratio_value>`     H/C Ratio of the Hydrocarbon.
+
+:ref:`user_defined_comp <user_defined_comp>`           User Defined Composition.
+
+================================================   =============================
+
+.. rubric:: Methods
+
+============================   ===========================================
+
+Method                                                             Summary
+
+============================   ===========================================
+:ref:`normalize <normalize>`   Normalize the Inert Species Mass Fractions.
+
+============================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.inert_model.inert_stream_composition.composition_options = "H/C-ratio"  # one of: H/C-ratio, User-specified
+   solver_session.settings.setup.models.species.inert_model.inert_stream_composition.h_by_c_ratio_value = 1.0
+
+   solver_session.settings.setup.models.species.inert_model.inert_stream_composition.normalize()
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme, design.sensitivity_analysis.controls.stabilization.current_scheme, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.method, design.sensitivity_analysis.controls.stabilization.current_scheme.method, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.dissipation, design.sensitivity_analysis.controls.stabilization.current_scheme.dissipation, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization
+
+.. _current_scheme:
+
+current_scheme
+==============
+
+.. _current_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`current_scheme <current_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.current_scheme
+
+.. rubric:: Attributes
+
+====================================================   =====================================================
+
+Attribute                                                                                            Summary
+
+====================================================   =====================================================
+:ref:`dissipation <dissipation>`                       The dissipation method stabilization controls object.
+
+:ref:`method <method_22>`                              None: Solves adjoint equations with no stabilization.
+
+:ref:`residual_minimization <residual_minimization>`              The residual minimization controls object.
+
+====================================================   =====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.method = "name"
+

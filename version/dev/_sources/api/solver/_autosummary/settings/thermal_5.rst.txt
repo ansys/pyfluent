@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.thermal, setup.physics.boundaries.pressure_far_field.<name>.thermal, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.thermal.temperature, setup.physics.boundaries.pressure_far_field.<name>.thermal.temperature, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.thermal.non_equil_boundary, setup.physics.boundaries.pressure_far_field.<name>.thermal.non_equil_boundary, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.thermal.vibrational_electronic_temperature, setup.physics.boundaries.pressure_far_field.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal.temperature, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal.temperature, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal.non_equil_boundary, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal.non_equil_boundary, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal.vibrational_electronic_temperature, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal.temperature, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal.temperature, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal.non_equil_boundary, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal.non_equil_boundary, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal.vibrational_electronic_temperature, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.thermal, setup.boundary_conditions.pressure_far_field.<name>.thermal, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.thermal.temperature, setup.boundary_conditions.pressure_far_field.<name>.thermal.temperature, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.thermal.non_equil_boundary, setup.boundary_conditions.pressure_far_field.<name>.thermal.non_equil_boundary, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.thermal.vibrational_electronic_temperature, setup.boundary_conditions.pressure_far_field.<name>.thermal.vibrational_electronic_temperature
+
+.. _thermal_5:
+
+thermal
+=======
+
+.. _thermal_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_far_field <pressure_far_field>`\ ``["name"]``.\ :ref:`thermal <thermal_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_far_field <pressure_far_field>`\ ``["name"]``.\ :ref:`phase <phase_21>`\ ``["name"]``.\ :ref:`thermal <thermal_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`pressure_far_field <pressure_far_field_1>`\ ``["name"]``.\ :ref:`phase <phase_45>`\ ``["name"]``.\ :ref:`thermal <thermal_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`pressure_far_field <pressure_far_field_1>`\ ``["name"]``.\ :ref:`thermal <thermal_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_5
+
+.. rubric:: Attributes
+
+==============================================================================   =======================================
+
+Attribute                                                                                                        Summary
+
+==============================================================================   =======================================
+:ref:`non_equil_boundary <non_equil_boundary>`                                   Thermodynamic Non-Equilibrium Boundary.
+
+:ref:`temperature <temperature_3>`                                                                          Temperature.
+
+:ref:`vibrational_electronic_temperature <vibrational_electronic_temperature>`       Vibrational-Electronic Temperature.
+
+==============================================================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <thermal_5_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.pressure_far_field["name"].thermal.non_equil_boundary = True
+

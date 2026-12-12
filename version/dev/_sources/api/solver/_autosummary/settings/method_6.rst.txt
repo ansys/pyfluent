@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_ocv.method, setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_ocv.method, solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.anode_ocv.method, setup.models.echemistry.lithium_battery.butler_volmer_rate.anode_ocv.method, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.tplus.method, setup.models.echemistry.lithium_battery.material_property.tplus.method, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.activity_term.method, setup.models.echemistry.lithium_battery.material_property.activity_term.method, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cond.method, setup.models.echemistry.electrolysis.electrolyte.mem_cond.method
+
+.. _method_6:
+
+method
+======
+
+.. _method_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`butler_volmer_rate <butler_volmer_rate>`.\ :ref:`cathode_ocv <cathode_ocv>`.\ :ref:`method <method_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`butler_volmer_rate <butler_volmer_rate>`.\ :ref:`anode_ocv <anode_ocv>`.\ :ref:`method <method_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`material_property <material_property>`.\ :ref:`tplus <tplus>`.\ :ref:`method <method_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`material_property <material_property>`.\ :ref:`activity_term <activity_term>`.\ :ref:`method <method_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`electrolyte <electrolyte>`.\ :ref:`mem_cond <mem_cond>`.\ :ref:`method <method_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method_6
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <method_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_ocv.method = "constant"  # one of: constant, user-defined
+

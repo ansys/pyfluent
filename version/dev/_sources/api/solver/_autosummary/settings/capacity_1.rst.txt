@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _capacity_1:
+
+capacity
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.capacity_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # circuit_model: one of: 4p-parameter, 6p-parameter
+   # fitting_method: one of: jh-method, lm-method
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.ecm_curve_fitting(file_name=["file-name"], capacity=1.0, circuit_model="4p-parameter", fitting_method="jh-method", rs_fix=[1.0], capacity_fade_enabled=True, read_discharge_file_enabled=True, number_discharge_file=1, discharge_filename=["file-name"])
+

@@ -1,0 +1,72 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.enable, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.enable, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_relative_to_thread, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_relative_to_thread, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_omega, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_omega, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_velocity, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_velocity, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_origin, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_origin, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_direction, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_direction, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_zone_motion_function, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.solid_motion_zone_motion_function, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion, setup.cell_zone_conditions.solid.<name>.solid_motion, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.enable, setup.cell_zone_conditions.solid.<name>.solid_motion.enable, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.solid_relative_to_thread, setup.cell_zone_conditions.solid.<name>.solid_motion.solid_relative_to_thread, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.solid_omega, setup.cell_zone_conditions.solid.<name>.solid_motion.solid_omega, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_velocity, setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_velocity, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_axis_origin, setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_axis_origin, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_axis_direction, setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_axis_direction, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_zone_motion_function, setup.cell_zone_conditions.solid.<name>.solid_motion.solid_motion_zone_motion_function, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.enable, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_relative_to_thread, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_relative_to_thread, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_omega, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_omega, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_velocity, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_velocity, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_axis_origin, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_axis_origin, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_axis_direction, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_axis_direction, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_zone_motion_function, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.solid_motion_zone_motion_function, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion, setup.physics.volumes.solid.<name>.solid_motion, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.enable, setup.physics.volumes.solid.<name>.solid_motion.enable, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.solid_relative_to_thread, setup.physics.volumes.solid.<name>.solid_motion.solid_relative_to_thread, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.solid_omega, setup.physics.volumes.solid.<name>.solid_motion.solid_omega, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.solid_motion_velocity, setup.physics.volumes.solid.<name>.solid_motion.solid_motion_velocity, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.solid_motion_axis_origin, setup.physics.volumes.solid.<name>.solid_motion.solid_motion_axis_origin, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.solid_motion_axis_direction, setup.physics.volumes.solid.<name>.solid_motion.solid_motion_axis_direction, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.solid_motion_zone_motion_function, setup.physics.volumes.solid.<name>.solid_motion.solid_motion_zone_motion_function, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.enable, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.enable, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_relative_to_thread, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_relative_to_thread, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_omega, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_omega, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_velocity, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_velocity, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_origin, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_origin, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_direction, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_axis_direction, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_zone_motion_function, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.solid_motion_zone_motion_function, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.enable, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.enable, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_relative_to_thread, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_relative_to_thread, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_omega, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_omega, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_velocity, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_velocity, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_axis_origin, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_axis_origin, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_axis_direction, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_axis_direction, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_zone_motion_function, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.solid_motion_zone_motion_function
+
+.. _solid_motion:
+
+solid_motion
+============
+
+.. _solid_motion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`solid_motion <solid_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`solid_motion <solid_motion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solid_motion
+
+.. rubric:: Attributes
+
+============================================================================   ================================================
+
+Attribute                                                                                                               Summary
+
+============================================================================   ================================================
+:ref:`enable <enable_20>`                                                                          Enable/disable solid motion.
+
+:ref:`solid_motion_axis_direction <solid_motion_axis_direction>`                        Solid motion axis direction components.
+
+:ref:`solid_motion_axis_origin <solid_motion_axis_origin>`                                 Solid motion axis origin components.
+
+:ref:`solid_motion_velocity <solid_motion_velocity>`                                          Solid motion velocity components.
+
+:ref:`solid_motion_zone_motion_function <solid_motion_zone_motion_function>`   Solid Motion User Defined Solid Motion Function.
+
+:ref:`solid_omega <solid_omega>`                                                                     Solid Body Rotation Speed.
+
+:ref:`solid_relative_to_thread <solid_relative_to_thread>`                                               Relative To Cell Zone.
+
+============================================================================   ================================================
+
+.. rubric:: Methods
+
+============================================================   ====================
+
+Method                                                                      Summary
+
+============================================================   ====================
+:ref:`solid_toggle_mrf_mgrid_ui <solid_toggle_mrf_mgrid_ui>`   Copy to Mesh Motion.
+
+============================================================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <solid_motion_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].solid_motion.enable = True
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].solid_motion.solid_motion_zone_motion_function = "name"
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].solid_motion.solid_relative_to_thread = "name"
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].solid_motion.solid_toggle_mrf_mgrid_ui()
+

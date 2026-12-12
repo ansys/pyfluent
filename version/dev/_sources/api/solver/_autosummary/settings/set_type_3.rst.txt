@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.axis.<name>.set_type, setup.physics.boundaries.axis.<name>.set_type, solver_session.settings.setup.physics.boundaries.degassing.<name>.set_type, setup.physics.boundaries.degassing.<name>.set_type, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.set_type, setup.physics.boundaries.exhaust_fan.<name>.set_type, solver_session.settings.setup.physics.boundaries.fan.<name>.set_type, setup.physics.boundaries.fan.<name>.set_type, solver_session.settings.setup.physics.boundaries.geometry.<name>.set_type, setup.physics.boundaries.geometry.<name>.set_type, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.set_type, setup.physics.boundaries.inlet_vent.<name>.set_type, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.set_type, setup.physics.boundaries.intake_fan.<name>.set_type, solver_session.settings.setup.physics.boundaries.interface.<name>.set_type, setup.physics.boundaries.interface.<name>.set_type, solver_session.settings.setup.physics.boundaries.interior.<name>.set_type, setup.physics.boundaries.interior.<name>.set_type, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.set_type, setup.physics.boundaries.mass_flow_inlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.set_type, setup.physics.boundaries.mass_flow_outlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.network.<name>.set_type, setup.physics.boundaries.network.<name>.set_type, solver_session.settings.setup.physics.boundaries.network_end.<name>.set_type, setup.physics.boundaries.network_end.<name>.set_type, solver_session.settings.setup.physics.boundaries.outflow.<name>.set_type, setup.physics.boundaries.outflow.<name>.set_type, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.set_type, setup.physics.boundaries.outlet_vent.<name>.set_type, solver_session.settings.setup.physics.boundaries.overset.<name>.set_type, setup.physics.boundaries.overset.<name>.set_type, solver_session.settings.setup.physics.boundaries.periodic.<name>.set_type, setup.physics.boundaries.periodic.<name>.set_type, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.set_type, setup.physics.boundaries.porous_jump.<name>.set_type, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.set_type, setup.physics.boundaries.pressure_far_field.<name>.set_type, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.set_type, setup.physics.boundaries.pressure_inlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.set_type, setup.physics.boundaries.pressure_outlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.radiator.<name>.set_type, setup.physics.boundaries.radiator.<name>.set_type, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.set_type, setup.physics.boundaries.rans_les_interface.<name>.set_type, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.set_type, setup.physics.boundaries.recirculation_inlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.recirculation_outlet.<name>.set_type, setup.physics.boundaries.recirculation_outlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.shadow.<name>.set_type, setup.physics.boundaries.shadow.<name>.set_type, solver_session.settings.setup.physics.boundaries.symmetry.<name>.set_type, setup.physics.boundaries.symmetry.<name>.set_type, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.set_type, setup.physics.boundaries.velocity_inlet.<name>.set_type, solver_session.settings.setup.physics.boundaries.wall.<name>.set_type, setup.physics.boundaries.wall.<name>.set_type
+
+.. _set_type_3:
+
+set_type
+========
+
+.. _set_type_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interior <interior>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`set_type <set_type_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_type_3
+
+.. rubric:: Arguments
+
+====================   ===============
+
+Argument                       Summary
+
+====================   ===============
+:ref:`type <type_7>`   Input new type.
+
+====================   ===============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <set_type_3_access>` listed above.
+
+.. code-block:: python
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.boundaries.axis["name"].set_type(type="axis")
+

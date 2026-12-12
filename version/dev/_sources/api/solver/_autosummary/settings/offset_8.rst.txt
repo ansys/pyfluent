@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.periodicity.offset, setup.physics.interfaces.<name>.periodicity.offset
+
+.. _offset_8:
+
+offset
+======
+
+.. _offset_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`periodicity <periodicity>`.\ :ref:`offset <offset_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.offset_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].periodicity.offset = [1.0]
+

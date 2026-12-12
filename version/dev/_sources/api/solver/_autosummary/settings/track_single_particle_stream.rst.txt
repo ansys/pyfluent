@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.track_single_particle_stream, results.graphics.particle_track.<name>.track_single_particle_stream, solver_session.settings.results.graphics.particle_track.<name>.track_single_particle_stream.enabled, results.graphics.particle_track.<name>.track_single_particle_stream.enabled, solver_session.settings.results.graphics.particle_track.<name>.track_single_particle_stream.stream_id, results.graphics.particle_track.<name>.track_single_particle_stream.stream_id
+
+.. _track_single_particle_stream:
+
+track_single_particle_stream
+============================
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _track_single_particle_stream_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`track_single_particle_stream <track_single_particle_stream>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.track_single_particle_stream
+
+.. rubric:: Attributes
+
+==============================   ==========================================================
+
+Attribute                                                                           Summary
+
+==============================   ==========================================================
+:ref:`enabled <enabled_82>`      Whether to enable or disable track single particle stream.
+
+:ref:`stream_id <stream_id_1>`                                        Assign the stream id.
+
+==============================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].track_single_particle_stream.enabled = True
+   solver_session.settings.results.graphics.particle_track["name"].track_single_particle_stream.stream_id = 1
+

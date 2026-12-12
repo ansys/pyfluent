@@ -1,0 +1,78 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces, design.design_tool.design_conditions.selection.fix_surfaces, solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.show_morphable_surfaces, design.design_tool.design_conditions.selection.fix_surfaces.show_morphable_surfaces, solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.show_fixed_surfaces, design.design_tool.design_conditions.selection.fix_surfaces.show_fixed_surfaces, solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.method, design.design_tool.design_conditions.selection.fix_surfaces.method, solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.layers, design.design_tool.design_conditions.selection.fix_surfaces.layers, solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.distance, design.design_tool.design_conditions.selection.fix_surfaces.distance, solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.applied_moving_conditions, design.design_tool.design_conditions.selection.fix_surfaces.applied_moving_conditions, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces, design.parameterize_and_explore.design_conditions.selection.fix_surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces.show_morphable_surfaces, design.parameterize_and_explore.design_conditions.selection.fix_surfaces.show_morphable_surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces.show_fixed_surfaces, design.parameterize_and_explore.design_conditions.selection.fix_surfaces.show_fixed_surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces.method, design.parameterize_and_explore.design_conditions.selection.fix_surfaces.method, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces.layers, design.parameterize_and_explore.design_conditions.selection.fix_surfaces.layers, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces.distance, design.parameterize_and_explore.design_conditions.selection.fix_surfaces.distance, solver_session.settings.design.parameterize_and_explore.design_conditions.selection.fix_surfaces.applied_moving_conditions, design.parameterize_and_explore.design_conditions.selection.fix_surfaces.applied_moving_conditions, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.show_morphable_surfaces, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.show_morphable_surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.show_fixed_surfaces, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.show_fixed_surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.method, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.method, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.layers, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.layers, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.distance, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.distance, solver_session.settings.design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.applied_moving_conditions, design.gradient_based.design_tool.design_conditions.selection.fix_surfaces.applied_moving_conditions
+
+.. _fix_surfaces:
+
+fix_surfaces
+============
+
+.. _fix_surfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`selection <selection_1>`.\ :ref:`fix_surfaces <fix_surfaces>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`selection <selection_1>`.\ :ref:`fix_surfaces <fix_surfaces>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`selection <selection_1>`.\ :ref:`fix_surfaces <fix_surfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fix_surfaces
+
+.. rubric:: Attributes
+
+============================================================   ============================================================================================================================================================
+
+Attribute                                                                                                                                                                                                           Summary
+
+============================================================   ============================================================================================================================================================
+:ref:`applied_moving_conditions <applied_moving_conditions>`                                                                                                                                     Applied moving conditions.
+
+:ref:`distance <distance_2>`                                          This value represents the distance that will be used to create a transition region for passive mesh morphing in zones adjacent to the moving surface.
+
+:ref:`layers <layers>`                                         This value represents the number of zones that will be used to create a transition region for passive mesh morphing in zones adjacent to the moving surface.
+
+:ref:`method <method_28>`                                                                                                                      Fix surfaces in the morphing region and away from applied moving conditions.
+
+:ref:`show_fixed_surfaces <show_fixed_surfaces>`                                                                                                                                          Show fixed surfaces in FluidsOne.
+
+:ref:`show_morphable_surfaces <show_morphable_surfaces>`                                                                                                                              Show morphable surfaces in FluidsOne.
+
+============================================================   ============================================================================================================================================================
+
+.. rubric:: Methods
+
+==============================================================   ==============================================
+
+Method                                                                                                  Summary
+
+==============================================================   ==============================================
+:ref:`display_fixed_surfaces <display_fixed_surfaces>`                       Display the disconnected surfaces.
+
+:ref:`display_morphable_surfaces <display_morphable_surfaces>`               Display the disconnected surfaces.
+
+:ref:`update <update_4>`                                         Update the disconnected surfaces and fix them.
+
+==============================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fix_surfaces_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.applied_moving_conditions = ["name"]
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.distance = 1.0
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.layers = 1
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.method = "none"  # one of: none, adjacency, distance
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.show_fixed_surfaces = True
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.show_morphable_surfaces = True
+
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.display_fixed_surfaces()
+
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.display_morphable_surfaces()
+
+   solver_session.settings.design.design_tool.design_conditions.selection.fix_surfaces.update()
+

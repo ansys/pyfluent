@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.fmg.reset_to_defaults, solution.initialization.fmg.reset_to_defaults
+
+.. _reset_to_defaults:
+
+reset_to_defaults
+=================
+
+.. _reset_to_defaults_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`fmg <fmg>`.\ :ref:`reset_to_defaults <reset_to_defaults>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reset_to_defaults
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.fmg.reset_to_defaults()
+

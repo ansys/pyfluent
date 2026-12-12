@@ -1,0 +1,153 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.species.material.<name>, setup.materials.mixture.<name>.species.material.<name>, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.name, setup.materials.mixture.<name>.species.material.<name>.name, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.chemical_formula, setup.materials.mixture.<name>.species.material.<name>.chemical_formula, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.density, setup.materials.mixture.<name>.species.material.<name>.density, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.specific_heat, setup.materials.mixture.<name>.species.material.<name>.specific_heat, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.thermal_conductivity, setup.materials.mixture.<name>.species.material.<name>.thermal_conductivity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.molecular_weight, setup.materials.mixture.<name>.species.material.<name>.molecular_weight, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed, setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_critical_strain, setup.materials.mixture.<name>.species.material.<name>.premix_critical_strain, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_temp, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_temp, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_density, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_density, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_heat_trans_coeff, setup.materials.mixture.<name>.species.material.<name>.premix_heat_trans_coeff, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_heat_of_comb, setup.materials.mixture.<name>.species.material.<name>.premix_heat_of_comb, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_adiabatic_temp, setup.materials.mixture.<name>.species.material.<name>.premix_adiabatic_temp, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.therm_exp_coeff, setup.materials.mixture.<name>.species.material.<name>.therm_exp_coeff, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.characteristic_vibrational_temperature, setup.materials.mixture.<name>.species.material.<name>.characteristic_vibrational_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.variable_hard_sphere_reference_diameter, setup.materials.mixture.<name>.species.material.<name>.variable_hard_sphere_reference_diameter, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity_reference_temperature, setup.materials.mixture.<name>.species.material.<name>.viscosity_reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.variable_hard_sphere_viscosity_temperature_index, setup.materials.mixture.<name>.species.material.<name>.variable_hard_sphere_viscosity_temperature_index, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.rotational_degrees_of_freedom, setup.materials.mixture.<name>.species.material.<name>.rotational_degrees_of_freedom, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.rotational_collision_number, setup.materials.mixture.<name>.species.material.<name>.rotational_collision_number, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number, setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.melting_heat, setup.materials.mixture.<name>.species.material.<name>.melting_heat, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.tsolidus, setup.materials.mixture.<name>.species.material.<name>.tsolidus, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.tliqidus, setup.materials.mixture.<name>.species.material.<name>.tliqidus, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.liquidus_slope, setup.materials.mixture.<name>.species.material.<name>.liquidus_slope, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.partition_coeff, setup.materials.mixture.<name>.species.material.<name>.partition_coeff, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.eutectic_mf, setup.materials.mixture.<name>.species.material.<name>.eutectic_mf, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.solid_diffusion, setup.materials.mixture.<name>.species.material.<name>.solid_diffusion, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.solut_exp_coeff, setup.materials.mixture.<name>.species.material.<name>.solut_exp_coeff, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_coefficient, setup.materials.mixture.<name>.species.material.<name>.scattering_coefficient, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function, setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.refractive_index, setup.materials.mixture.<name>.species.material.<name>.refractive_index, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.formation_entropy, setup.materials.mixture.<name>.species.material.<name>.formation_entropy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy, setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.reference_temperature, setup.materials.mixture.<name>.species.material.<name>.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.thermal_accom_coefficient, setup.materials.mixture.<name>.species.material.<name>.thermal_accom_coefficient, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.velocity_accom_coefficient, setup.materials.mixture.<name>.species.material.<name>.velocity_accom_coefficient, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom, setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.electric_conductivity, setup.materials.mixture.<name>.species.material.<name>.electric_conductivity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.dual_electric_conductivity, setup.materials.mixture.<name>.species.material.<name>.dual_electric_conductivity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lithium_diffusivity, setup.materials.mixture.<name>.species.material.<name>.lithium_diffusivity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability, setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.speed_of_sound, setup.materials.mixture.<name>.species.material.<name>.speed_of_sound, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.critical_temperature, setup.materials.mixture.<name>.species.material.<name>.critical_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.critical_pressure, setup.materials.mixture.<name>.species.material.<name>.critical_pressure, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.critical_volume, setup.materials.mixture.<name>.species.material.<name>.critical_volume, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.acentric_factor, setup.materials.mixture.<name>.species.material.<name>.acentric_factor, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.latent_heat, setup.materials.mixture.<name>.species.material.<name>.latent_heat, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.saturation_pressure, setup.materials.mixture.<name>.species.material.<name>.saturation_pressure, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.vaporization_temperature, setup.materials.mixture.<name>.species.material.<name>.vaporization_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.charge, setup.materials.mixture.<name>.species.material.<name>.charge, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity, setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity
+
+.. _material_4_item:
+
+material_item
+=============
+
+.. _material_4_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_4_item
+
+.. rubric:: Attributes
+
+==========================================================================================================   ====================================================================
+
+Attribute                                                                                                                                                                 Summary
+
+==========================================================================================================   ====================================================================
+:ref:`absorption_coefficient <absorption_coefficient>`                                                                                 Material property: absorption-coefficient.
+
+:ref:`acentric_factor <acentric_factor>`                                                                                                      Material property: acentric-factor.
+
+:ref:`characteristic_vibrational_temperature <characteristic_vibrational_temperature>`                                 Material property: characteristic-vibrational-temperature.
+
+:ref:`charge <charge>`                                                                                                                                 Material property: charge.
+
+:ref:`chemical_formula <chemical_formula>`                                                                                                             Material chemical formula.
+
+:ref:`critical_pressure <critical_pressure>`                                                                                                Material property: critical-pressure.
+
+:ref:`critical_temperature <critical_temperature>`                                                                                       Material property: critical-temperature.
+
+:ref:`critical_volume <critical_volume>`                                                                                                      Material property: critical-volume.
+
+:ref:`degrees_of_freedom <degrees_of_freedom>`                                                                                             Material property: degrees-of-freedom.
+
+:ref:`density <density_3>`                                                                                                                            Material property: density.
+
+:ref:`dual_electric_conductivity <dual_electric_conductivity>`                                                                     Material property: dual-electric-conductivity.
+
+:ref:`electric_conductivity <electric_conductivity>`                                                                                    Material property: electric-conductivity.
+
+:ref:`eutectic_mf <eutectic_mf>`                                                                                                                  Material property: eutectic-mf.
+
+:ref:`formation_enthalpy <formation_enthalpy>`                                                                                             Material property: formation-enthalpy.
+
+:ref:`formation_entropy <formation_entropy>`                                                                                                Material property: formation-entropy.
+
+:ref:`latent_heat <latent_heat>`                                                                                                                  Material property: latent-heat.
+
+:ref:`lennard_jones_energy <lennard_jones_energy>`                                                                                       Material property: lennard-jones-energy.
+
+:ref:`lennard_jones_length <lennard_jones_length>`                                                                                       Material property: lennard-jones-length.
+
+:ref:`liquidus_slope <liquidus_slope>`                                                                                                         Material property: liquidus-slope.
+
+:ref:`lithium_diffusivity <lithium_diffusivity>`                                                                                          Material property: lithium-diffusivity.
+
+:ref:`magnetic_permeability <magnetic_permeability>`                                                                                    Material property: magnetic-permeability.
+
+:ref:`melting_heat <melting_heat>`                                                                                                               Material property: melting-heat.
+
+:ref:`molecular_weight <molecular_weight_4>`                                                                                                 Material property: molecular-weight.
+
+:ref:`name <name_16>`                                                                                                                                              Material name.
+
+:ref:`partition_coeff <partition_coeff>`                                                                                                      Material property: partition-coeff.
+
+:ref:`premix_adiabatic_temp <premix_adiabatic_temp>`                                                                                    Material property: premix-adiabatic-temp.
+
+:ref:`premix_critical_strain <premix_critical_strain>`                                                                                 Material property: premix-critical-strain.
+
+:ref:`premix_heat_of_comb <premix_heat_of_comb>`                                                                                          Material property: premix-heat-of-comb.
+
+:ref:`premix_heat_trans_coeff <premix_heat_trans_coeff>`                                                                              Material property: premix-heat-trans-coeff.
+
+:ref:`premix_laminar_speed <premix_laminar_speed>`                                                                                       Material property: premix-laminar-speed.
+
+:ref:`premix_unburnt_density <premix_unburnt_density>`                                                                                 Material property: premix-unburnt-density.
+
+:ref:`premix_unburnt_fuel_mf <premix_unburnt_fuel_mf>`                                                                                 Material property: premix-unburnt-fuel-mf.
+
+:ref:`premix_unburnt_temp <premix_unburnt_temp>`                                                                                          Material property: premix-unburnt-temp.
+
+:ref:`reference_temperature <reference_temperature>`                                                                                    Material property: reference-temperature.
+
+:ref:`refractive_index <refractive_index>`                                                                                                   Material property: refractive-index.
+
+:ref:`rotational_collision_number <rotational_collision_number>`                                                                  Material property: rotational-collision-number.
+
+:ref:`rotational_degrees_of_freedom <rotational_degrees_of_freedom>`                                                            Material property: rotational-degrees-of-freedom.
+
+:ref:`saturation_pressure <saturation_pressure>`                                                                                          Material property: saturation-pressure.
+
+:ref:`scattering_coefficient <scattering_coefficient>`                                                                                 Material property: scattering-coefficient.
+
+:ref:`scattering_phase_function <scattering_phase_function>`                                                                        Material property: scattering-phase-function.
+
+:ref:`solid_diffusion <solid_diffusion>`                                                                                                      Material property: solid-diffusion.
+
+:ref:`solut_exp_coeff <solut_exp_coeff>`                                                                                                      Material property: solut-exp-coeff.
+
+:ref:`specific_heat <specific_heat_1>`                                                                                                          Material property: specific-heat.
+
+:ref:`speed_of_sound <speed_of_sound>`                                                                                                         Material property: speed-of-sound.
+
+:ref:`therm_exp_coeff <therm_exp_coeff>`                                                                                                      Material property: therm-exp-coeff.
+
+:ref:`thermal_accom_coefficient <thermal_accom_coefficient>`                                                                        Material property: thermal-accom-coefficient.
+
+:ref:`thermal_conductivity <thermal_conductivity_1>`                                                                                     Material property: thermal-conductivity.
+
+:ref:`tliqidus <tliqidus>`                                                                                                                           Material property: tliqidus.
+
+:ref:`tsolidus <tsolidus>`                                                                                                                           Material property: tsolidus.
+
+:ref:`uds_diffusivity <uds_diffusivity>`                                                                                                      Material property: uds-diffusivity.
+
+:ref:`vaporization_temperature <vaporization_temperature>`                                                                           Material property: vaporization-temperature.
+
+:ref:`variable_hard_sphere_reference_diameter <variable_hard_sphere_reference_diameter>`                              Material property: variable-hard-sphere-reference-diameter.
+
+:ref:`variable_hard_sphere_viscosity_temperature_index <variable_hard_sphere_viscosity_temperature_index>`   Material property: variable-hard-sphere-viscosity-temperature-index.
+
+:ref:`velocity_accom_coefficient <velocity_accom_coefficient>`                                                                     Material property: velocity-accom-coefficient.
+
+:ref:`vibrational_collision_number <vibrational_collision_number>`                                                               Material property: vibrational-collision-number.
+
+:ref:`viscosity <viscosity>`                                                                                                                        Material property: viscosity.
+
+:ref:`viscosity_reference_temperature <viscosity_reference_temperature>`                                                      Material property: viscosity-reference-temperature.
+
+==========================================================================================================   ====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].species.material["name"].chemical_formula = "name"
+   solver_session.settings.setup.materials.mixture["name"].species.material["name"].name = "name"
+

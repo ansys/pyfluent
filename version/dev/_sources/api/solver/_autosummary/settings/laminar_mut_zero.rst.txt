@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, setup.cell_zone_conditions.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.embedded_les.laminar_mut_zero, setup.cell_zone_conditions.fluid.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les.laminar_mut_zero, setup.physics.volumes.fluid.<name>.embedded_les.laminar_mut_zero, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero, setup.physics.volumes.fluid.<name>.phase.<name>.embedded_les.laminar_mut_zero
+
+.. _laminar_mut_zero:
+
+laminar_mut_zero
+================
+
+.. _laminar_mut_zero_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`.\ :ref:`laminar_mut_zero <laminar_mut_zero>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`.\ :ref:`laminar_mut_zero <laminar_mut_zero>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`.\ :ref:`laminar_mut_zero <laminar_mut_zero>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`embedded_les <embedded_les>`.\ :ref:`laminar_mut_zero <laminar_mut_zero>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.laminar_mut_zero
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <laminar_mut_zero_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].embedded_les.laminar_mut_zero = True
+

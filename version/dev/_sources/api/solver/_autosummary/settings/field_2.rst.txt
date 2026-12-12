@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_surface.<name>.field, results.surfaces.iso_surface.<name>.field, solver_session.settings.results.surfaces.iso_clip.<name>.field, results.surfaces.iso_clip.<name>.field
+
+.. _field_2:
+
+field
+=====
+
+.. _field_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`field <field_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``.\ :ref:`field <field_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.field_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <field_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_surface["name"].field = "name"
+

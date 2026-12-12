@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.pressure_drop.<name>, design.observables.definitions.pressure_drop.<name>, solver_session.settings.design.observables.definitions.pressure_drop.<name>.name, design.observables.definitions.pressure_drop.<name>.name, solver_session.settings.design.observables.definitions.pressure_drop.<name>.inlets, design.observables.definitions.pressure_drop.<name>.inlets, solver_session.settings.design.observables.definitions.pressure_drop.<name>.outlets, design.observables.definitions.pressure_drop.<name>.outlets, solver_session.settings.design.observables.definitions.pressure_drop.<name>.inlet_location, design.observables.definitions.pressure_drop.<name>.inlet_location, solver_session.settings.design.observables.definitions.pressure_drop.<name>.outlet_location, design.observables.definitions.pressure_drop.<name>.outlet_location, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>, design.gradient_based.observables.definitions.pressure_drop.<name>, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>.name, design.gradient_based.observables.definitions.pressure_drop.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>.inlets, design.gradient_based.observables.definitions.pressure_drop.<name>.inlets, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>.outlets, design.gradient_based.observables.definitions.pressure_drop.<name>.outlets, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>.inlet_location, design.gradient_based.observables.definitions.pressure_drop.<name>.inlet_location, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>.outlet_location, design.gradient_based.observables.definitions.pressure_drop.<name>.outlet_location
+
+.. _pressure_drop_1_item:
+
+pressure_drop_item
+==================
+
+.. _pressure_drop_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`pressure_drop <pressure_drop_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`pressure_drop <pressure_drop_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_drop_1_item
+
+.. rubric:: Attributes
+
+========================================   ===================
+
+Attribute                                              Summary
+
+========================================   ===================
+:ref:`inlet_location <inlet_location>`             The object.
+
+:ref:`inlets <inlets_2>`                      Inlet zone list.
+
+:ref:`name <name_5>`                       Name of the object.
+
+:ref:`outlet_location <outlet_location>`           The object.
+
+:ref:`outlets <outlets_2>`                   Outlet zone list.
+
+========================================   ===================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <pressure_drop_1_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.pressure_drop["name"].inlets = ["name"]
+   solver_session.settings.design.observables.definitions.pressure_drop["name"].name = "name"
+   solver_session.settings.design.observables.definitions.pressure_drop["name"].outlets = ["name"]
+

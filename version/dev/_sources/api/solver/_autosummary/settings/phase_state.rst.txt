@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phases.<name>.phase_state, setup.models.multiphase.phases.<name>.phase_state
+
+.. _phase_state:
+
+phase_state
+===========
+
+.. _phase_state_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phases <phases>`\ ``["name"]``.\ :ref:`phase_state <phase_state>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_state
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phases["name"].phase_state = "Liquid"  # one of: Liquid, Gas
+

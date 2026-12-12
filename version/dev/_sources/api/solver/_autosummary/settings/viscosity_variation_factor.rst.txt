@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.advanced_options.sponge_layer.viscosity_variation_factor, setup.gap_model.advanced_options.sponge_layer.viscosity_variation_factor
+
+.. _viscosity_variation_factor:
+
+viscosity_variation_factor
+==========================
+
+.. _viscosity_variation_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`advanced_options <advanced_options>`.\ :ref:`sponge_layer <sponge_layer_1>`.\ :ref:`viscosity_variation_factor <viscosity_variation_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.viscosity_variation_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.advanced_options.sponge_layer.viscosity_variation_factor = 1.0
+

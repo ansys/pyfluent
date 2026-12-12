@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.all_variables_number_of_bins, results.report.discrete_phase.histogram.reduction.setup_reduction.all_variables_number_of_bins
+
+.. _all_variables_number_of_bins:
+
+all_variables_number_of_bins
+============================
+
+.. _all_variables_number_of_bins_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`.\ :ref:`setup_reduction <setup_reduction>`.\ :ref:`all_variables_number_of_bins <all_variables_number_of_bins>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.all_variables_number_of_bins
+
+.. rubric:: Arguments
+
+================================================   ======================================================================
+
+Argument                                                                                                          Summary
+
+================================================   ======================================================================
+:ref:`all_var_num_of_bins <all_var_num_of_bins>`   The number of bins to be used for ALL variables in the data reduction.
+
+================================================   ======================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.all_variables_number_of_bins(all_var_num_of_bins=1)
+

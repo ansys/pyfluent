@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q, setup.physics.boundaries.network_end.<name>.network_end.q, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q.option, setup.physics.boundaries.network_end.<name>.network_end.q.option, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q.value, setup.physics.boundaries.network_end.<name>.network_end.q.value, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q.profile_name, setup.physics.boundaries.network_end.<name>.network_end.q.profile_name, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q.field_name, setup.physics.boundaries.network_end.<name>.network_end.q.field_name, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q.udf, setup.physics.boundaries.network_end.<name>.network_end.q.udf, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.option, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.option, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.value, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.value, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.profile_name, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.profile_name, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.field_name, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.field_name, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.udf, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q.udf, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.option, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.option, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.value, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.value, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.profile_name, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.profile_name, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.field_name, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.field_name, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.udf, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q.udf, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q, setup.boundary_conditions.network_end.<name>.network_end.q, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q.option, setup.boundary_conditions.network_end.<name>.network_end.q.option, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q.value, setup.boundary_conditions.network_end.<name>.network_end.q.value, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q.profile_name, setup.boundary_conditions.network_end.<name>.network_end.q.profile_name, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q.field_name, setup.boundary_conditions.network_end.<name>.network_end.q.field_name, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q.udf, setup.boundary_conditions.network_end.<name>.network_end.q.udf
+
+.. _q:
+
+q
+=
+
+.. _q_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`network_end <network_end>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`.\ :ref:`q <q>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`network_end <network_end>`\ ``["name"]``.\ :ref:`phase <phase_16>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`.\ :ref:`q <q>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`network_end <network_end_2>`\ ``["name"]``.\ :ref:`phase <phase_40>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`.\ :ref:`q <q>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`network_end <network_end_2>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`.\ :ref:`q <q>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.q
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <q_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.network_end["name"].network_end.q.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.network_end["name"].network_end.q.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.network_end["name"].network_end.q.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.network_end["name"].network_end.q.udf = "name"
+   solver_session.settings.setup.physics.boundaries.network_end["name"].network_end.q.value = 1.0
+

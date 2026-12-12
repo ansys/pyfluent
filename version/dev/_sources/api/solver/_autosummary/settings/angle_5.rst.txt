@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.<name>.angle, setup.turbomachinery.periodic_instances.<name>.angle, solver_session.settings.results.graphics.periodic_instances.<name>.angle, results.graphics.periodic_instances.<name>.angle
+
+.. _angle_5:
+
+angle
+=====
+
+.. _angle_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`angle <angle_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`angle <angle_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.angle_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <angle_5_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].angle = 1.0
+

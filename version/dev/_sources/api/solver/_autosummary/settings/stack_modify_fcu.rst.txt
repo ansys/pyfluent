@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced.stack_management.stack_modify_fcu, setup.models.pemfc.advanced.stack_management.stack_modify_fcu
+
+.. _stack_modify_fcu:
+
+stack_modify_fcu
+================
+
+.. _stack_modify_fcu_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`stack_management <stack_management>`.\ :ref:`stack_modify_fcu <stack_modify_fcu>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stack_modify_fcu
+
+.. rubric:: Arguments
+
+==============================   ============
+
+Argument                              Summary
+
+==============================   ============
+:ref:`cellzones <cellzones_3>`    Cell zones.
+
+:ref:`fcu_name <fcu_name>`       Name of fcu.
+
+==============================   ============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.stack_management.stack_modify_fcu(fcu_name="name", cellzones=["name"])
+

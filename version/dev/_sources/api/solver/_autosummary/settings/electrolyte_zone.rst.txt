@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_zone, setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_zone
+
+.. _electrolyte_zone:
+
+electrolyte_zone
+================
+
+.. _electrolyte_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`zone_assignment <zone_assignment>`.\ :ref:`electrolyte_zone <electrolyte_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electrolyte_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_zone = ["name"]
+

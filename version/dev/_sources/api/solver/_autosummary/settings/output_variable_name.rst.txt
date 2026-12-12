@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.output_variable_name, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.output_variable_name
+
+.. _output_variable_name:
+
+output_variable_name
+====================
+
+.. _output_variable_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`user_defined_coupling_variables_via_udm <user_defined_coupling_variables_via_udm>`\ ``[0]``.\ :ref:`output_variable_name <output_variable_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.output_variable_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].output_variable_name = "name"
+

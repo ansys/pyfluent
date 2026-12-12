@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.turbulence_interaction.tmax_option, setup.models.species.nox.turbulence_interaction.tmax_option
+
+.. _tmax_option:
+
+tmax_option
+===========
+
+.. _tmax_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`turbulence_interaction <turbulence_interaction>`.\ :ref:`tmax_option <tmax_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tmax_option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.tmax_option = "global-tmax"  # one of: global-tmax, local-tmax-factor, specified-tmax, user-defined
+

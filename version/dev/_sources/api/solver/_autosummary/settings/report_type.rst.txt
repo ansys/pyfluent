@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.mesh.<name>.report_type, solution.report_definitions.mesh.<name>.report_type, solver_session.settings.solution.report_definitions.surface.<name>.report_type, solution.report_definitions.surface.<name>.report_type, solver_session.settings.solution.report_definitions.volume.<name>.report_type, solution.report_definitions.volume.<name>.report_type, solver_session.settings.solution.report_definitions.force.<name>.report_type, solution.report_definitions.force.<name>.report_type, solver_session.settings.solution.report_definitions.lift.<name>.report_type, solution.report_definitions.lift.<name>.report_type, solver_session.settings.solution.report_definitions.drag.<name>.report_type, solution.report_definitions.drag.<name>.report_type, solver_session.settings.solution.report_definitions.moment.<name>.report_type, solution.report_definitions.moment.<name>.report_type, solver_session.settings.solution.report_definitions.flux.<name>.report_type, solution.report_definitions.flux.<name>.report_type, solver_session.settings.solution.report_definitions.vbm.<name>.report_type, solution.report_definitions.vbm.<name>.report_type, solver_session.settings.solution.report_definitions.injection.<name>.report_type, solution.report_definitions.injection.<name>.report_type, solver_session.settings.solution.report_definitions.aeromechanics.<name>.report_type, solution.report_definitions.aeromechanics.<name>.report_type, solver_session.settings.solution.report_definitions.icing.<name>.report_type, solution.report_definitions.icing.<name>.report_type
+
+.. _report_type:
+
+report_type
+===========
+
+.. _report_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`mesh <mesh_1>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`force <force>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`lift <lift_1>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`drag <drag_1>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`moment <moment>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`vbm <vbm>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`injection <injection_2>`\ ``["name"]``.\ :ref:`report_type <report_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <report_type_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.mesh["name"].report_type = "expression"  # one of: expression, user-defined, surface-area, surface-areaavg, surface-vectbasedflux, surface-vectflux, surface-vectwtavg, surface-facetavg, surface-facetmax, surface-facetmin, surface-flowrate, surface-integral, surface-massflowrate, surface-massavg, surface-stddev, surface-sum, surface-areawtui, surface-masswtui, surface-vertexavg, surface-vertexmax, surface-vertexmin, surface-volumeflowrate, volume-mass, volume-massavg, volume-massintegral, volume-max, volume-min, volume-zonevol, volume-average, volume-integral, volume-sum, volume-twopisum, flux-massflow, flux-heattransfer, flux-heattransfersensible, flux-radheattransfer, flux-pressurework, flux-viscouswork, flux-filmmassflow, flux-filmheattransfer, flux-electriccurrent, dpm-mass-source, dpm-enthalpy-source, dpm-sensible-enthalpy-source, cell-count, face-count, aerodamping, aerodamping-icm, modal-force, generalized-force, drag, lift, moment, force, injection-injected-mass, injection-domain-mass, injection-in-fluid-mass, injection-in-film-mass, injection-escaped-mass, injection-evaporated-mass, injection-penetration-length, injection-spray-half-angle, vbm-thrust, vbm-power, vbm-torque, vbm-roll-moment, vbm-pitch-moment, vbm-xp-force, vbm-yp-force, icing-mass-of-ice, icing-mass-of-water-impinged, icing-energy-of-conduction, icing-energy-of-ice-formation, icing-energy-of-water-impinged, icing-particles-droplets-collection-eff, icing-particles-crystals-collection-eff
+

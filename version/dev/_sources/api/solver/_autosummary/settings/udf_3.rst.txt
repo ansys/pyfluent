@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.dispx.udf, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.dispx.udf
+
+.. _udf_3:
+
+udf
+===
+
+.. _udf_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_properties <perdisp_properties>`\ ``["name"]``.\ :ref:`dispx <dispx>`.\ :ref:`udf <udf_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.udf_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].dispx.udf = "name"
+

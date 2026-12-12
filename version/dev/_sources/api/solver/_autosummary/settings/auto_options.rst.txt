@@ -1,0 +1,95 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.auto_options, setup.mesh_interfaces.auto_options, solver_session.settings.setup.mesh_interfaces.auto_options.proximity_tolerance, setup.mesh_interfaces.auto_options.proximity_tolerance, solver_session.settings.setup.mesh_interfaces.auto_options.set_default_name_prefix, setup.mesh_interfaces.auto_options.set_default_name_prefix, solver_session.settings.setup.mesh_interfaces.auto_options.order_interface_lists_by_area, setup.mesh_interfaces.auto_options.order_interface_lists_by_area, solver_session.settings.setup.mesh_interfaces.auto_options.set_minimum_area, setup.mesh_interfaces.auto_options.set_minimum_area, solver_session.settings.setup.mesh_interfaces.auto_options.set_minimum_area_percentage, setup.mesh_interfaces.auto_options.set_minimum_area_percentage, solver_session.settings.setup.mesh_interfaces.auto_options.pairing_between_different_cell_zones_only, setup.mesh_interfaces.auto_options.pairing_between_different_cell_zones_only, solver_session.settings.setup.mesh_interfaces.auto_options.pairing_between_interface_zones_only, setup.mesh_interfaces.auto_options.pairing_between_interface_zones_only, solver_session.settings.setup.mesh_interfaces.auto_options.keep_empty_interface, setup.mesh_interfaces.auto_options.keep_empty_interface
+
+.. _auto_options:
+
+auto_options
+============
+
+.. _auto_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`auto_options <auto_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auto_options
+
+.. rubric:: Attributes
+
+============================================================================================   ================================================================
+
+Attribute                                                                                                                                               Summary
+
+============================================================================================   ================================================================
+:ref:`keep_empty_interface <keep_empty_interface>`                                             Keep empty interfaces during one-to-one mesh interface creation.
+
+:ref:`order_interface_lists_by_area <order_interface_lists_by_area>`                                     Order mesh interface lists by area or area percentage.
+
+:ref:`pairing_between_different_cell_zones_only <pairing_between_different_cell_zones_only>`    Pairing between interface zones from different cell zones only.
+
+:ref:`pairing_between_interface_zones_only <pairing_between_interface_zones_only>`                                        Pairing between interface zones only.
+
+:ref:`proximity_tolerance <proximity_tolerance>`                                                                       Specification of auto pairing tolerance.
+
+:ref:`set_default_name_prefix <set_default_name_prefix>`                                                     Specification of auto pairing default name prefix.
+
+:ref:`set_minimum_area <set_minimum_area>`                                                                        The minimum area for mesh interface creation.
+
+:ref:`set_minimum_area_percentage <set_minimum_area_percentage>`                                       The minimum area percentage for mesh interface creation.
+
+============================================================================================   ================================================================
+
+.. rubric:: Methods
+
+==========================================================================   ===================================================================================
+
+Method                                                                                                                                                   Summary
+
+==========================================================================   ===================================================================================
+:ref:`add_local_tolerance <add_local_tolerance>`                                                            Add a one-to-one local tolerance for selected zones.
+
+:ref:`delete_local_tolerance <delete_local_tolerance>`                                                    Delete one-to-one local tolerances for selected zones.
+
+:ref:`list_local_tolerance <list_local_tolerance>`                                                                                        List local tolerances.
+
+:ref:`naming_option <naming_option>`                                         Specify whether or not to include an informative suffix to the mesh interface name.
+
+:ref:`set_exclusion_pairs <set_exclusion_pairs>`                                                                       Set one-to-one interface exclusion pairs.
+
+:ref:`set_one_to_one_pairing_tolerance <set_one_to_one_pairing_tolerance>`                                                  Set one-to-one adjustable tolerance.
+
+==========================================================================   ===================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.keep_empty_interface = True
+   solver_session.settings.setup.mesh_interfaces.auto_options.order_interface_lists_by_area = True
+   solver_session.settings.setup.mesh_interfaces.auto_options.pairing_between_different_cell_zones_only = True
+   solver_session.settings.setup.mesh_interfaces.auto_options.pairing_between_interface_zones_only = True
+   solver_session.settings.setup.mesh_interfaces.auto_options.proximity_tolerance = 1.0
+   solver_session.settings.setup.mesh_interfaces.auto_options.set_default_name_prefix = "name"
+   solver_session.settings.setup.mesh_interfaces.auto_options.set_minimum_area = 1.0
+   solver_session.settings.setup.mesh_interfaces.auto_options.set_minimum_area_percentage = 1.0
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.add_local_tolerance(use_length_factor=True, relative_length_factor=1.0, absolute_tolerance=1.0, zones=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.delete_local_tolerance(delete_all=True, zones=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.list_local_tolerance()
+
+   # option: one of: basic, name-based, ID-based, adjacency-based
+   solver_session.settings.setup.mesh_interfaces.auto_options.naming_option(option="basic", change_all_one_to_one_interfaces_names=True)
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.set_exclusion_pairs(exclude_pairs=True, exclusion_pairs=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.set_one_to_one_pairing_tolerance(adjustable_tolerance=True, use_length_factor=True, relative_length_factor=1.0, absolute_tolerance=1.0)
+

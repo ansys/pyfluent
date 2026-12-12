@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.axes.x.log_scale, results.graphics.pathline.<name>.axes.x.log_scale, solver_session.settings.results.graphics.pathline.<name>.axes.y.log_scale, results.graphics.pathline.<name>.axes.y.log_scale, solver_session.settings.results.graphics.particle_track.<name>.axes.x.log_scale, results.graphics.particle_track.<name>.axes.x.log_scale, solver_session.settings.results.graphics.particle_track.<name>.axes.y.log_scale, results.graphics.particle_track.<name>.axes.y.log_scale, solver_session.settings.results.plot.xy_plot.<name>.axes.x.log_scale, results.plot.xy_plot.<name>.axes.x.log_scale, solver_session.settings.results.plot.xy_plot.<name>.axes.y.log_scale, results.plot.xy_plot.<name>.axes.y.log_scale
+
+.. _log_scale_2:
+
+log_scale
+=========
+
+.. _log_scale_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`.\ :ref:`log_scale <log_scale_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`y <y_9>`.\ :ref:`log_scale <log_scale_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`.\ :ref:`log_scale <log_scale_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`y <y_9>`.\ :ref:`log_scale <log_scale_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`.\ :ref:`log_scale <log_scale_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`y <y_9>`.\ :ref:`log_scale <log_scale_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.log_scale_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <log_scale_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].axes.x.log_scale = True
+

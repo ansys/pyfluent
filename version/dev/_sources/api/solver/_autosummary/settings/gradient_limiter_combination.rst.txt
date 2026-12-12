@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.turbo_numerics.options.gradient_limiter_combination, solution.methods.turbo_numerics.options.gradient_limiter_combination
+
+.. _gradient_limiter_combination:
+
+gradient_limiter_combination
+============================
+
+.. _gradient_limiter_combination_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`turbo_numerics <turbo_numerics>`.\ :ref:`options <options_10>`.\ :ref:`gradient_limiter_combination <gradient_limiter_combination>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gradient_limiter_combination
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.turbo_numerics.options.gradient_limiter_combination = "ls-cell-face"  # one of: ls-cell-face, ls-cell-node, gg-node-face, gg-node-node
+

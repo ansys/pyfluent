@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.view_mode, results.animations.playback.view_mode
+
+.. _view_mode:
+
+view_mode
+=========
+
+.. _view_mode_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`view_mode <view_mode>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.view_mode
+
+.. rubric:: Arguments
+
+==============================   =========================================================
+
+Argument                                                                           Summary
+
+==============================   =========================================================
+:ref:`view_name <view_name_4>`   Play animation in the stored, current or key-frames view.
+
+==============================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # view_name: one of: stored-view, current-view, key-frames
+   solver_session.settings.results.animations.playback.view_mode(view_name="stored-view")
+

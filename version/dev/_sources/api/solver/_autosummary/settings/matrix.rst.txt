@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.matrix, setup.models.discrete_phase.injections.<name>.initial_values.matrix, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.matrix.r, setup.models.discrete_phase.injections.<name>.initial_values.matrix.r, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.matrix.u, setup.models.discrete_phase.injections.<name>.initial_values.matrix.u
+
+.. _matrix:
+
+matrix
+======
+
+.. _matrix_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`matrix <matrix>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.matrix
+
+.. rubric:: Attributes
+
+============   =======================================
+
+Attribute                                      Summary
+
+============   =======================================
+:ref:`r <r>`   Lagrangian matrix injection u settings.
+
+:ref:`u <u>`   Lagrangian matrix injection r settings.
+
+============   =======================================
+

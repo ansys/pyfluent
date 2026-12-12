@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion, setup.models.echemistry.electrolysis.advanced.membrane_diffusion, solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.enable, setup.models.echemistry.electrolysis.advanced.membrane_diffusion.enable
+
+.. _membrane_diffusion:
+
+membrane_diffusion
+==================
+
+.. _membrane_diffusion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`advanced <advanced_1>`.\ :ref:`membrane_diffusion <membrane_diffusion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.membrane_diffusion
+
+.. rubric:: Attributes
+
+=========================   ==================================
+
+Attribute                                              Summary
+
+=========================   ==================================
+:ref:`enable <enable_15>`   Enable Membrane Species Diffusion.
+
+=========================   ==================================
+
+.. rubric:: Methods
+
+======================================   ============================================
+
+Method                                                                        Summary
+
+======================================   ============================================
+:ref:`delete_species <delete_species>`   Delete species from membrane diffusion list.
+
+:ref:`list_species <list_species>`           List membrane species diffusion entries.
+
+:ref:`setup <setup_1>`                           Set membrane species diffusion list.
+
+======================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.enable = True
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.delete_species(species_name="name")
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.list_species()
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.setup(species_name="name", diffusivity=1.0)
+

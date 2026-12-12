@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking.interface_viscosity_factor, setup.gap_model.gap_regions.<name>.flow_blocking.interface_viscosity_factor
+
+.. _interface_viscosity_factor:
+
+interface_viscosity_factor
+==========================
+
+.. _interface_viscosity_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_blocking <flow_blocking>`.\ :ref:`interface_viscosity_factor <interface_viscosity_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interface_viscosity_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_blocking.interface_viscosity_factor = 1.0
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.enabled, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.option, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.option, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.random_eddy_lifetime, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.random_eddy_lifetime, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.number_of_tries, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.number_of_tries, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.time_scale_constant, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.time_scale_constant, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.length_scale_constant, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion.length_scale_constant
+
+.. _turbulent_dispersion:
+
+turbulent_dispersion
+====================
+
+.. _turbulent_dispersion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`.\ :ref:`turbulent_dispersion <turbulent_dispersion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulent_dispersion
+
+.. rubric:: Attributes
+
+====================================================   ==================================================================================
+
+Attribute                                                                                                                         Summary
+
+====================================================   ==================================================================================
+:ref:`enabled <enabled_23>`                            Specifies whether turbulent dispersion of the particles should be modelled or not.
+
+:ref:`length_scale_constant <length_scale_constant>`                                                       The eddy size scaling factor:.
+
+:ref:`number_of_tries <number_of_tries>`                                                                            The number of tries:.
+
+:ref:`option <option_38>`                                                                                 The turbulent dispersion model.
+
+:ref:`random_eddy_lifetime <random_eddy_lifetime>`                                               Enable the random eddy lifetime option?.
+
+:ref:`time_scale_constant <time_scale_constant_1>`                                                              The time scale constant:.
+
+====================================================   ==================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.enabled = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.length_scale_constant = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.number_of_tries = 1
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.option = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.random_eddy_lifetime = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.turbulent_dispersion.time_scale_constant = 1.0
+

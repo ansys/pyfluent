@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.venting_model.gas_composition, setup.models.battery.advanced_models.venting_model.gas_composition
+
+.. _gas_composition:
+
+gas_composition
+===============
+
+.. _gas_composition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`venting_model <venting_model>`.\ :ref:`gas_composition <gas_composition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gas_composition
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.gas_composition = [1.0]
+

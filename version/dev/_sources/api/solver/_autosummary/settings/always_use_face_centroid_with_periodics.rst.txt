@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.always_use_face_centroid_with_periodics, setup.models.discrete_phase.numerics.high_res_tracking.always_use_face_centroid_with_periodics
+
+.. _always_use_face_centroid_with_periodics:
+
+always_use_face_centroid_with_periodics
+=======================================
+
+.. _always_use_face_centroid_with_periodics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`high_res_tracking <high_res_tracking>`.\ :ref:`always_use_face_centroid_with_periodics <always_use_face_centroid_with_periodics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.always_use_face_centroid_with_periodics
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.always_use_face_centroid_with_periodics = True
+

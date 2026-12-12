@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2_exp, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2_exp
+
+.. _mbh_nuc_c2_exp:
+
+mbh_nuc_c2_exp
+==============
+
+.. _mbh_nuc_c2_exp_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`moss_brookes_hall_params <moss_brookes_hall_params>`.\ :ref:`mbh_nuc_c2_exp <mbh_nuc_c2_exp>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mbh_nuc_c2_exp
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2_exp = 1.0
+

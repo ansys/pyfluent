@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.open_channel_auto_init, solution.initialization.open_channel_auto_init, solver_session.settings.solution.initialization.open_channel_auto_init.boundary_zone, solution.initialization.open_channel_auto_init.boundary_zone, solver_session.settings.solution.initialization.open_channel_auto_init.open_channel_initialization_method, solution.initialization.open_channel_auto_init.open_channel_initialization_method, solver_session.settings.solution.initialization.open_channel_auto_init.flat_init, solution.initialization.open_channel_auto_init.flat_init, solver_session.settings.solution.initialization.open_channel_auto_init.wavy_surface_init, solution.initialization.open_channel_auto_init.wavy_surface_init
+
+.. _open_channel_auto_init:
+
+open_channel_auto_init
+======================
+
+.. _open_channel_auto_init_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`open_channel_auto_init <open_channel_auto_init>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open_channel_auto_init
+
+.. rubric:: Attributes
+
+==============================================================================   ================================================
+
+Attribute                                                                                                                 Summary
+
+==============================================================================   ================================================
+:ref:`boundary_zone <boundary_zone>`                                                                          Boundary thread id.
+
+:ref:`flat_init <flat_init>`                                                     Enable/disable flat free surface initialization.
+
+:ref:`open_channel_initialization_method <open_channel_initialization_method>`                Open channel initialization method.
+
+:ref:`wavy_surface_init <wavy_surface_init>`                                     Enable/disable wavy free surface initialization.
+
+==============================================================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.open_channel_auto_init.boundary_zone = "name"
+   solver_session.settings.solution.initialization.open_channel_auto_init.flat_init = True
+   solver_session.settings.solution.initialization.open_channel_auto_init.open_channel_initialization_method = "Flat"  # one of: Flat, Wavy, None
+   solver_session.settings.solution.initialization.open_channel_auto_init.wavy_surface_init = True
+

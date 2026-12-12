@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.ntu_effectiveness_data.auxiliary_fluid_temperature, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.ntu_effectiveness_data.auxiliary_fluid_temperature
+
+.. _auxiliary_fluid_temperature:
+
+auxiliary_fluid_temperature
+===========================
+
+.. _auxiliary_fluid_temperature_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`model_data <model_data>`.\ :ref:`ntu_effectiveness_data <ntu_effectiveness_data>`.\ :ref:`auxiliary_fluid_temperature <auxiliary_fluid_temperature>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auxiliary_fluid_temperature
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.ntu_effectiveness_data.auxiliary_fluid_temperature = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.c_ref_anode, setup.models.echemistry.lithium_battery.swelling_model.c_ref_anode
+
+.. _c_ref_anode:
+
+c_ref_anode
+===========
+
+.. _c_ref_anode_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`swelling_model <swelling_model>`.\ :ref:`c_ref_anode <c_ref_anode>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.c_ref_anode
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.swelling_model.c_ref_anode = 1.0
+

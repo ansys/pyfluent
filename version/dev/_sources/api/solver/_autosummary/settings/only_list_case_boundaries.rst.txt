@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.by_type.only_list_case_boundaries, results.graphics.colors.by_type.only_list_case_boundaries
+
+.. _only_list_case_boundaries:
+
+only_list_case_boundaries
+=========================
+
+.. _only_list_case_boundaries_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`by_type <by_type>`.\ :ref:`only_list_case_boundaries <only_list_case_boundaries>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.only_list_case_boundaries
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.by_type.only_list_case_boundaries = True
+

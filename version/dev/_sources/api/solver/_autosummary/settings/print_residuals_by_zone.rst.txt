@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.expert.diagnosis.print_residuals_by_zone, design.utilities.expert.diagnosis.print_residuals_by_zone, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.print_residuals_by_zone, design.gradient_based.utilities.expert.diagnosis.print_residuals_by_zone
+
+.. _print_residuals_by_zone:
+
+print_residuals_by_zone
+=======================
+
+.. _print_residuals_by_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`print_residuals_by_zone <print_residuals_by_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`print_residuals_by_zone <print_residuals_by_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_residuals_by_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <print_residuals_by_zone_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.expert.diagnosis.print_residuals_by_zone = True
+

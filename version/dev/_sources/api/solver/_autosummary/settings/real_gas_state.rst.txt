@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.real_gas_state, setup.general.operating_conditions.real_gas_state
+
+.. _real_gas_state:
+
+real_gas_state
+==============
+
+.. _real_gas_state_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`real_gas_state <real_gas_state>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.real_gas_state
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.real_gas_state = "vapor"  # one of: vapor, liquid
+

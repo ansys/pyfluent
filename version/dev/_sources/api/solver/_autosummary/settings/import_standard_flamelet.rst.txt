@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.import_standard_flamelet, setup.models.species.partially_premixed_model_options.chemistry.import_standard_flamelet
+
+.. _import_standard_flamelet:
+
+import_standard_flamelet
+========================
+
+.. _import_standard_flamelet_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`chemistry <chemistry>`.\ :ref:`import_standard_flamelet <import_standard_flamelet>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_standard_flamelet
+
+.. rubric:: Arguments
+
+======================================================   ==============================
+
+Argument                                                                        Summary
+
+======================================================   ==============================
+:ref:`standard_flamelet_file <standard_flamelet_file>`   Import Standard Flamelet File.
+
+======================================================   ==============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.import_standard_flamelet(standard_flamelet_file=["file-name"])
+

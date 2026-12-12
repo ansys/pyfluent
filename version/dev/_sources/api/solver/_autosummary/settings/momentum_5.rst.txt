@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum, setup.physics.boundaries.mass_flow_outlet.<name>.momentum, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.reference_frame, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.reference_frame, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flow_specification, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flow_specification, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flow_rate, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flow_rate, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.exit_corrected_mass_flow_rate, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.exit_corrected_mass_flow_rate, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flux, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.average_mass_flux, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.average_mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.ecmf_reference_temperature, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.ecmf_reference_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.reference_frame, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.reference_frame, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_rate, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_rate, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.exit_corrected_mass_flow_rate, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.exit_corrected_mass_flow_rate, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flux, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_temperature, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.reference_frame, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.reference_frame, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_rate, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_rate, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.exit_corrected_mass_flow_rate, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.exit_corrected_mass_flow_rate, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flux, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.average_mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_temperature, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum, setup.boundary_conditions.mass_flow_outlet.<name>.momentum, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.reference_frame, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.reference_frame, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flow_specification, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flow_specification, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flow_rate, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flow_rate, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.exit_corrected_mass_flow_rate, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.exit_corrected_mass_flow_rate, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flux, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.average_mass_flux, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.average_mass_flux, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.ecmf_reference_temperature, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.ecmf_reference_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure
+
+.. _momentum_5:
+
+momentum
+========
+
+.. _momentum_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.momentum_5
+
+.. rubric:: Attributes
+
+====================================================================   ===============================
+
+Attribute                                                                                      Summary
+
+====================================================================   ===============================
+:ref:`average_mass_flux <average_mass_flux>`                                        Average Mass Flux.
+
+:ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`    ECMF Reference Gauge Pressure.
+
+:ref:`ecmf_reference_temperature <ecmf_reference_temperature>`             ECMF Reference Temperature.
+
+:ref:`exit_corrected_mass_flow_rate <exit_corrected_mass_flow_rate>`    Exit Corrected Mass Flow Rate.
+
+:ref:`mass_flow_rate <mass_flow_rate_3>`                                               Mass Flow Rate.
+
+:ref:`mass_flow_specification <mass_flow_specification_1>`             Mass Flow Specification Method.
+
+:ref:`mass_flux <mass_flux>`                                                                Mass Flux.
+
+:ref:`reference_frame <reference_frame_5>`                                            Reference Frame.
+
+====================================================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <momentum_5_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].momentum.average_mass_flux = 1.0
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].momentum.ecmf_reference_gauge_pressure = 1.0
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].momentum.ecmf_reference_temperature = 1.0
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].momentum.mass_flow_specification = "Mass Flow Rate"  # one of: Mass Flow Rate, Mass Flux, Mass Flux with Average Mass Flux, Exit Corrected Mass Flow Rate
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].momentum.reference_frame = "Relative to Adjacent Cell Zone"  # one of: Relative to Adjacent Cell Zone
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings.mesh_quality.criteria.min_orthogonal, design.optimizer.settings.mesh_quality.criteria.min_orthogonal, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.criteria.min_orthogonal, design.gradient_based.optimizer.settings.mesh_quality.criteria.min_orthogonal
+
+.. _min_orthogonal:
+
+min_orthogonal
+==============
+
+.. _min_orthogonal_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`criteria <criteria>`.\ :ref:`min_orthogonal <min_orthogonal>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`criteria <criteria>`.\ :ref:`min_orthogonal <min_orthogonal>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_orthogonal
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <min_orthogonal_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.settings.mesh_quality.criteria.min_orthogonal = 1.0
+

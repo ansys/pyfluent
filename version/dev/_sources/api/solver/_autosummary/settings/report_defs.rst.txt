@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _report_defs:
+
+report_defs
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_defs
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.compute(report_defs=["name"])
+

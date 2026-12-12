@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing, parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing.type, parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing.type, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing.optislang_license_type, parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing.optislang_license_type, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing.optislang_license_count, parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing.optislang_license_count
+
+.. _licensing:
+
+licensing
+=========
+
+.. _licensing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`concurrent_settings <concurrent_settings>`.\ :ref:`licensing <licensing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.licensing
+
+.. rubric:: Attributes
+
+========================================================   =======================
+
+Attribute                                                                  Summary
+
+========================================================   =======================
+:ref:`optislang_license_count <optislang_license_count>`             License Port.
+
+:ref:`optislang_license_type <optislang_license_type>`     OptiSLang License Type.
+
+:ref:`type <type_30>`                                                License Type.
+
+========================================================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].concurrent_settings.licensing.optislang_license_count = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].concurrent_settings.licensing.optislang_license_type = "None"  # one of: None, Premium, Enterprise
+   solver_session.settings.parameter_workspace.parametric_studies["name"].concurrent_settings.licensing.type = "Solver Licenses"  # one of: Solver Licenses, HPC Parametric
+

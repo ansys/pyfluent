@@ -1,0 +1,74 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.fluxes, results.report.fluxes
+
+.. _fluxes:
+
+fluxes
+======
+
+.. _fluxes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`fluxes <fluxes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fluxes
+
+.. rubric:: Methods
+
+========================================================   =================================================
+
+Method                                                                                               Summary
+
+========================================================   =================================================
+:ref:`electric_current <electric_current>`                        Print electric current rate at boundaries.
+
+:ref:`film_heat_transfer <film_heat_transfer>`                  Print film heat transfer rate at boundaries.
+
+:ref:`film_mass_flow <film_mass_flow>`                              Print film mass flow rate at boundaries.
+
+:ref:`heat_transfer <heat_transfer>`                                 Print heat transfer rate at boundaries.
+
+:ref:`heat_transfer_sensible <heat_transfer_sensible>`      Print sensible heat transfer rate at boundaries.
+
+:ref:`mass_flow <mass_flow_2>`                                   Print mass flow rate at inlets and outlets.
+
+:ref:`pressure_work <pressure_work_1>`                        Print pressure work rate at moving boundaries.
+
+:ref:`radiation_heat_transfer <radiation_heat_transfer>`   Print radiation heat transfer rate at boundaries.
+
+:ref:`viscous_work <viscous_work_2>`                                  Print viscous work rate at boundaries.
+
+========================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.fluxes.electric_current(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.film_heat_transfer(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.film_mass_flow(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.heat_transfer(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.heat_transfer_sensible(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.mass_flow(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.pressure_work(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.radiation_heat_transfer(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes.viscous_work(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+
+   solver_session.settings.results.report.fluxes = "name"
+

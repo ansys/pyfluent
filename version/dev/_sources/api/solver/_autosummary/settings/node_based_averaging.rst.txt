@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging, setup.models.discrete_phase.numerics.node_based_averaging, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.enabled, setup.models.discrete_phase.numerics.node_based_averaging.enabled, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.source_avg_enabled, setup.models.discrete_phase.numerics.node_based_averaging.source_avg_enabled, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.average_every_step, setup.models.discrete_phase.numerics.node_based_averaging.average_every_step, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.kernel, setup.models.discrete_phase.numerics.node_based_averaging.kernel, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.kernel_type, setup.models.discrete_phase.numerics.node_based_averaging.kernel_type, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor, setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor, solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.ddpm_var_avg_enabled, setup.models.discrete_phase.numerics.node_based_averaging.ddpm_var_avg_enabled
+
+.. _node_based_averaging:
+
+node_based_averaging
+====================
+
+.. _node_based_averaging_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`node_based_averaging <node_based_averaging>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.node_based_averaging
+
+.. rubric:: Attributes
+
+==================================================   =========================================================================================================================================
+
+Attribute                                                                                                                                                                              Summary
+
+==================================================   =========================================================================================================================================
+:ref:`average_every_step <average_every_step>`                                                                   Enables averaging after each integration step (higher accuracy, higher cost).
+
+:ref:`ddpm_var_avg_enabled <ddpm_var_avg_enabled>`                                        Enables node-based averaging iof DDPM-specific variables (e.g., volume fraction, velocity) on nodes.
+
+:ref:`enabled <enabled_17>`                                                                                                                     Enables node-based averaging of DPM variables.
+
+:ref:`gaussian_factor <gaussian_factor>`             Controls the size of the Gaussian kernel for node-based averaging.~%Large values give small size, small values give large size of kernel.
+
+:ref:`kernel <kernel>`                                                                                                                   Kernel selection for nodal averaging (legacy option).
+
+:ref:`kernel_type <kernel_type>`                                                                                                             Selects the kernel type for node-based averaging.
+
+:ref:`source_avg_enabled <source_avg_enabled>`                                                                                               Enables node-based averaging of DPM source terms.
+
+==================================================   =========================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.average_every_step = True
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.ddpm_var_avg_enabled = True
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.enabled = True
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.gaussian_factor = 1.0
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.kernel = "name"
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.kernel_type = "name"
+   solver_session.settings.setup.models.discrete_phase.numerics.node_based_averaging.source_avg_enabled = True
+

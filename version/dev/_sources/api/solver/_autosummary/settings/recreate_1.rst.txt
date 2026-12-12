@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _recreate_1:
+
+recreate
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.recreate_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.non_conformal_interface_numerics.change_numerics(use_sided_area_vector=True, use_nci_sided_area_vectors=True, recreate=True)
+

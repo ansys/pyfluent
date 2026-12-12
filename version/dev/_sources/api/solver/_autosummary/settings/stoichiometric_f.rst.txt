@@ -1,0 +1,10 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _stoichiometric_f:
+
+stoichiometric_f
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stoichiometric_f
+

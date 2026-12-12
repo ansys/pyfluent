@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.life_model, setup.models.battery.advanced_models.life_model, solver_session.settings.setup.models.battery.advanced_models.life_model.enabled, setup.models.battery.advanced_models.life_model.enabled, solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_time, setup.models.battery.advanced_models.life_model.calendar_time, solver_session.settings.setup.models.battery.advanced_models.life_model.cycle_number, setup.models.battery.advanced_models.life_model.cycle_number, solver_session.settings.setup.models.battery.advanced_models.life_model.operation_temperature, setup.models.battery.advanced_models.life_model.operation_temperature, solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params, setup.models.battery.advanced_models.life_model.calendar_life_params, solver_session.settings.setup.models.battery.advanced_models.life_model.cycle_life_table, setup.models.battery.advanced_models.life_model.cycle_life_table
+
+.. _life_model:
+
+life_model
+==========
+
+.. _life_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`life_model <life_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.life_model
+
+.. rubric:: Attributes
+
+====================================================   =================================================================
+
+Attribute                                                                                                        Summary
+
+====================================================   =================================================================
+:ref:`calendar_life_params <calendar_life_params>`     Calendar life related parameters in empirical battery life model.
+
+:ref:`calendar_time <calendar_time>`                                      Calendar time in empirical battery life model.
+
+:ref:`cycle_life_table <cycle_life_table>`                                 Cycle life table in the empirical life model.
+
+:ref:`cycle_number <cycle_number>`                                         Cycle number in empirical battery life model.
+
+:ref:`enabled <enabled_38>`                                                         Enable empirical battery life model.
+
+:ref:`operation_temperature <operation_temperature>`              Operation temperature in empirical battery life model.
+
+====================================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_time = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.life_model.cycle_number = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.life_model.enabled = True
+   solver_session.settings.setup.models.battery.advanced_models.life_model.operation_temperature = 1.0
+

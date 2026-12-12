@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.quantities, solution.calculation_activity.automatic_exports.ascii.<name>.quantities, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.quantities, solution.calculation_activity.automatic_exports.cgns.<name>.quantities, solver_session.settings.solution.calculation_activity.automatic_exports.visualize.<name>.quantities, solution.calculation_activity.automatic_exports.visualize.<name>.quantities, solver_session.settings.solution.calculation_activity.automatic_exports.nastran.<name>.quantities, solution.calculation_activity.automatic_exports.nastran.<name>.quantities, solver_session.settings.solution.calculation_activity.automatic_exports.tecplot.<name>.quantities, solution.calculation_activity.automatic_exports.tecplot.<name>.quantities
+
+.. _quantities:
+
+quantities
+==========
+
+.. _quantities_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`ascii <ascii_1>`\ ``["name"]``.\ :ref:`quantities <quantities>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`cgns <cgns_1>`\ ``["name"]``.\ :ref:`quantities <quantities>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`visualize <visualize>`\ ``["name"]``.\ :ref:`quantities <quantities>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`nastran <nastran_1>`\ ``["name"]``.\ :ref:`quantities <quantities>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`tecplot <tecplot_1>`\ ``["name"]``.\ :ref:`quantities <quantities>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.quantities
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <quantities_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].quantities = ["name"]
+

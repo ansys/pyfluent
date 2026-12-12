@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>, setup.profiles.replicate_profile.field_entries.<index>, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.scalar_quantity, setup.profiles.replicate_profile.field_entries.<index>.scalar_quantity, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.complex_pair, setup.profiles.replicate_profile.field_entries.<index>.complex_pair, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.vector_field_names, setup.profiles.replicate_profile.field_entries.<index>.vector_field_names, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.vector_compute_from, setup.profiles.replicate_profile.field_entries.<index>.vector_compute_from, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.complex_real_field_names, setup.profiles.replicate_profile.field_entries.<index>.complex_real_field_names, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.complex_real_compute_from, setup.profiles.replicate_profile.field_entries.<index>.complex_real_compute_from, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.complex_imag_field_names, setup.profiles.replicate_profile.field_entries.<index>.complex_imag_field_names, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.complex_imag_compute_from, setup.profiles.replicate_profile.field_entries.<index>.complex_imag_compute_from, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.scalar_field_names, setup.profiles.replicate_profile.field_entries.<index>.scalar_field_names, solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.scalar_compute_from, setup.profiles.replicate_profile.field_entries.<index>.scalar_compute_from
+
+.. _field_entries_item:
+
+field_entries_item
+==================
+
+.. _field_entries_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`replicate_profile <replicate_profile>`.\ :ref:`field_entries <field_entries>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.field_entries_item
+
+.. rubric:: Attributes
+
+============================================================   ==========================================
+
+Attribute                                                                                         Summary
+
+============================================================   ==========================================
+:ref:`complex_imag_compute_from <complex_imag_compute_from>`            Source fields for imaginary-part.
+
+:ref:`complex_imag_field_names <complex_imag_field_names>`            List of imaginary-part field names.
+
+:ref:`complex_pair <complex_pair>`                             Does this represent a complex-pair field?.
+
+:ref:`complex_real_compute_from <complex_real_compute_from>`                 Source fields for real-part.
+
+:ref:`complex_real_field_names <complex_real_field_names>`                 List of real-part field names.
+
+:ref:`scalar_compute_from <scalar_compute_from>`                    Source fields for scalar computation.
+
+:ref:`scalar_field_names <scalar_field_names>`                                List of scalar field names.
+
+:ref:`scalar_quantity <scalar_quantity>`                                      Is this a scalar quantity?.
+
+:ref:`vector_compute_from <vector_compute_from>`                                Source fields for vector.
+
+:ref:`vector_field_names <vector_field_names>`                      List of vector component field names.
+
+============================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].complex_imag_compute_from = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].complex_imag_field_names = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].complex_pair = True
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].complex_real_compute_from = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].complex_real_field_names = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].scalar_compute_from = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].scalar_field_names = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].scalar_quantity = True
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].vector_compute_from = ["name"]
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].vector_field_names = ["name"]
+

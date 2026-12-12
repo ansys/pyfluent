@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis, setup.models.echemistry.electrolysis, solver_session.settings.setup.models.echemistry.electrolysis.options, setup.models.echemistry.electrolysis.options, solver_session.settings.setup.models.echemistry.electrolysis.parameters, setup.models.echemistry.electrolysis.parameters, solver_session.settings.setup.models.echemistry.electrolysis.anode, setup.models.echemistry.electrolysis.anode, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte, setup.models.echemistry.electrolysis.electrolyte, solver_session.settings.setup.models.echemistry.electrolysis.cathode, setup.models.echemistry.electrolysis.cathode, solver_session.settings.setup.models.echemistry.electrolysis.electrical_tab, setup.models.echemistry.electrolysis.electrical_tab, solver_session.settings.setup.models.echemistry.electrolysis.customization, setup.models.echemistry.electrolysis.customization, solver_session.settings.setup.models.echemistry.electrolysis.advanced, setup.models.echemistry.electrolysis.advanced, solver_session.settings.setup.models.echemistry.electrolysis.reactions, setup.models.echemistry.electrolysis.reactions, solver_session.settings.setup.models.echemistry.electrolysis.mechanisms, setup.models.echemistry.electrolysis.mechanisms
+
+.. _electrolysis:
+
+electrolysis
+============
+
+.. _electrolysis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electrolysis
+
+.. rubric:: Attributes
+
+======================================   ================================================
+
+Attribute                                                                         Summary
+
+======================================   ================================================
+:ref:`advanced <advanced_1>`                                           Advanced settings.
+
+:ref:`anode <anode>`                                                            Up anode.
+
+:ref:`cathode <cathode>`                                                      Up cathode.
+
+:ref:`customization <customization>`                Customization for electrolysis model.
+
+:ref:`electrical_tab <electrical_tab>`                       Up external electrical tabs.
+
+:ref:`electrolyte <electrolyte>`                                          Up electrolyte.
+
+:ref:`mechanisms <mechanisms>`                                                The object.
+
+:ref:`options <options_5>`                                                 Model options.
+
+:ref:`parameters <parameters_4>`                                        Model parameters.
+
+:ref:`reactions <reactions_1>`           The electrochemical reactions management object.
+
+======================================   ================================================
+

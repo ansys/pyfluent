@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.default_controls.recommended_defaults_for_existing_cases, solution.methods.multiphase_numerics.default_controls.recommended_defaults_for_existing_cases
+
+.. _recommended_defaults_for_existing_cases:
+
+recommended_defaults_for_existing_cases
+=======================================
+
+.. _recommended_defaults_for_existing_cases_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`default_controls <default_controls>`.\ :ref:`recommended_defaults_for_existing_cases <recommended_defaults_for_existing_cases>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.recommended_defaults_for_existing_cases
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.default_controls.recommended_defaults_for_existing_cases = True
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.selection.adjoint_observable, design.observables.selection.adjoint_observable, solver_session.settings.design.gradient_based.observables.selection.adjoint_observable, design.gradient_based.observables.selection.adjoint_observable
+
+.. _adjoint_observable:
+
+adjoint_observable
+==================
+
+.. _adjoint_observable_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`selection <selection>`.\ :ref:`adjoint_observable <adjoint_observable>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`selection <selection>`.\ :ref:`adjoint_observable <adjoint_observable>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adjoint_observable
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <adjoint_observable_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.selection.adjoint_observable = "name"
+

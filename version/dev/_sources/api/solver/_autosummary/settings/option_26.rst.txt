@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.model.option, setup.models.species.model.option
+
+.. _option_26:
+
+option
+======
+
+.. _option_26_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`model <model_6>`.\ :ref:`option <option_26>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_26
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.model.option = "off"  # one of: off, species-transport, partially-premixed-combustion
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.x, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.auxiliary_fluid_inlet_direction.x
+
+.. _x:
+
+x
+=
+
+.. _x_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`.\ :ref:`flow_directions <flow_directions>`.\ :ref:`auxiliary_fluid_inlet_direction <auxiliary_fluid_inlet_direction>`.\ :ref:`x <x>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.auxiliary_fluid_inlet_direction.x = 1.0
+

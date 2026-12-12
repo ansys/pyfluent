@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.global_dt_verbosity, solution.controls.zonal_pbns_solution_controls.global_dt_verbosity
+
+.. _global_dt_verbosity:
+
+global_dt_verbosity
+===================
+
+.. _global_dt_verbosity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`global_dt_verbosity <global_dt_verbosity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.global_dt_verbosity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.global_dt_verbosity = 1
+

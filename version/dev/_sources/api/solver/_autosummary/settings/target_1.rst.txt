@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.camera.target, results.graphics.views.camera.target
+
+.. _target_1:
+
+target
+======
+
+.. _target_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`camera <camera>`.\ :ref:`target <target_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.target_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.camera.target = [1.0]
+

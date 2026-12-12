@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.c2, setup.physics.boundaries.porous_jump.<name>.porous_jump.c2, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.c2, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.c2, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.c2, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.c2, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.c2, setup.physics.interfaces.<name>.radiator_settings.porous_jump.c2, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.c2, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.c2, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.c2, setup.boundary_conditions.porous_jump.<name>.porous_jump.c2
+
+.. _c2_1:
+
+c2
+==
+
+.. _c2_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`porous_jump <porous_jump>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`c2 <c2_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`porous_jump <porous_jump>`\ ``["name"]``.\ :ref:`phase <phase_20>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`c2 <c2_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`porous_jump_settings <porous_jump_settings>`.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`c2 <c2_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`radiator_settings <radiator_settings>`.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`c2 <c2_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`porous_jump <porous_jump_2>`\ ``["name"]``.\ :ref:`phase <phase_44>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`c2 <c2_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`porous_jump <porous_jump_2>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`c2 <c2_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.c2_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <c2_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.porous_jump["name"].porous_jump.c2 = 1.0
+

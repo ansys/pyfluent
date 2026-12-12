@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.beta_star_inf, setup.models.turbulence.k_omega.coefficients.beta_star_inf
+
+.. _beta_star_inf:
+
+beta_star_inf
+=============
+
+.. _beta_star_inf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`beta_star_inf <beta_star_inf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.beta_star_inf
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.beta_star_inf = 1.0
+

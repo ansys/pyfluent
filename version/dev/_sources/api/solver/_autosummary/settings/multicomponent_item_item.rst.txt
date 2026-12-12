@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>, setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>, solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>.option, setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>.option, solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>.value, setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>.value, solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>.polynomial, setup.materials.mixture.<name>.mass_diffusivity.multicomponent.<name>.<name>.polynomial
+
+.. _multicomponent_item_item:
+
+multicomponent_item_item
+========================
+
+.. _multicomponent_item_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`mass_diffusivity <mass_diffusivity>`.\ :ref:`multicomponent <multicomponent>`\ ``["name"]``\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multicomponent_item_item
+
+.. rubric:: Attributes
+
+================================   ======================================
+
+Attribute                                                         Summary
+
+================================   ======================================
+:ref:`option <option_47>`                       Material property method.
+
+:ref:`polynomial <polynomial_2>`        Property polynomial coefficients.
+
+:ref:`value <value_25>`            Constant or expression property value.
+
+================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.multicomponent["name"]["name"].option = "name"
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.multicomponent["name"]["name"].value = 1.0
+

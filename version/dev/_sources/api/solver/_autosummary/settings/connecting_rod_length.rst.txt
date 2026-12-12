@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.in_cylinder.connecting_rod_length, setup.dynamic_mesh.options.in_cylinder.connecting_rod_length
+
+.. _connecting_rod_length:
+
+connecting_rod_length
+=====================
+
+.. _connecting_rod_length_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`in_cylinder <in_cylinder>`.\ :ref:`connecting_rod_length <connecting_rod_length>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.connecting_rod_length
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.in_cylinder.connecting_rod_length = 1.0
+

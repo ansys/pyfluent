@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.name, setup.physics.interfaces.<name>.name, solver_session.settings.setup.mesh_interfaces.interface.<name>.name, setup.mesh_interfaces.interface.<name>.name
+
+.. _name_26:
+
+name
+====
+
+.. _name_26_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`name <name_26>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`\ ``["name"]``.\ :ref:`name <name_26>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_26
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <name_26_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].name = "name"
+

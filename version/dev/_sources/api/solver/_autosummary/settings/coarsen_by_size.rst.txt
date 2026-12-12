@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.coarsen_by_size, solution.controls.advanced.multi_grid.amg_gpgpu_options.<name>.coarsen_by_size
+
+.. _coarsen_by_size:
+
+coarsen_by_size
+===============
+
+.. _coarsen_by_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`amg_gpgpu_options <amg_gpgpu_options>`\ ``["name"]``.\ :ref:`coarsen_by_size <coarsen_by_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coarsen_by_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options["name"].coarsen_by_size = 1
+

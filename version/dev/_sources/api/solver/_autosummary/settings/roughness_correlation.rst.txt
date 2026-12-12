@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation, setup.models.turbulence.transition_sst.roughness_correlation, solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.enabled, setup.models.turbulence.transition_sst.roughness_correlation.enabled, solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height, setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height
+
+.. _roughness_correlation:
+
+roughness_correlation
+=====================
+
+.. _roughness_correlation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition_sst <transition_sst>`.\ :ref:`roughness_correlation <roughness_correlation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.roughness_correlation
+
+.. rubric:: Attributes
+
+==============================================================   =====================================================
+
+Attribute                                                                                                      Summary
+
+==============================================================   =====================================================
+:ref:`enabled <enabled_7>`                                       Enable/Disable Transition-SST roughness correlation?.
+
+:ref:`geometric_roughness_height <geometric_roughness_height>`                         The geometric roughness height.
+
+==============================================================   =====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.enabled = True
+

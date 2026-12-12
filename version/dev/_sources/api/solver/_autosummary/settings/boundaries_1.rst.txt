@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.contact_detection.boundaries, setup.dynamic_mesh.options.contact_detection.boundaries
+
+.. _boundaries_1:
+
+boundaries
+==========
+
+.. _boundaries_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`contact_detection <contact_detection>`.\ :ref:`boundaries <boundaries_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boundaries_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.boundaries = ["name"]
+

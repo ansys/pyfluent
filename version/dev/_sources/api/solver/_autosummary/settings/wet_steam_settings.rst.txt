@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.wet_steam_settings, setup.models.multiphase.wet_steam_settings, solver_session.settings.setup.models.multiphase.wet_steam_settings.max_liquid_mass_fraction, setup.models.multiphase.wet_steam_settings.max_liquid_mass_fraction, solver_session.settings.setup.models.multiphase.wet_steam_settings.virial_equation_of_state, setup.models.multiphase.wet_steam_settings.virial_equation_of_state, solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate, setup.models.multiphase.wet_steam_settings.droplet_growth_rate, solver_session.settings.setup.models.multiphase.wet_steam_settings.stagnation_conditions, setup.models.multiphase.wet_steam_settings.stagnation_conditions, solver_session.settings.setup.models.multiphase.wet_steam_settings.enhanced_source_linearization, setup.models.multiphase.wet_steam_settings.enhanced_source_linearization
+
+.. _wet_steam_settings:
+
+wet_steam_settings
+==================
+
+.. _wet_steam_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`wet_steam_settings <wet_steam_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wet_steam_settings
+
+.. rubric:: Attributes
+
+====================================================================   =========================================================================================================================
+
+Attribute                                                                                                                                                                                Summary
+
+====================================================================   =========================================================================================================================
+:ref:`droplet_growth_rate <droplet_growth_rate>`                                                                       The formula to model the droplet growth rate and set modeling parameters.
+
+:ref:`enhanced_source_linearization <enhanced_source_linearization>`                                           Enable/disable enhanced source terms linearization for wet steam model equations.
+
+:ref:`max_liquid_mass_fraction <max_liquid_mass_fraction>`                                                  The maximum limit on the condensed liquid-phase mass-fraction to prevent divergence.
+
+:ref:`stagnation_conditions <stagnation_conditions>`                   If the gas phase is selected, zero wetness is assumed when evaluating total or static values of pressure and temperature.
+
+:ref:`virial_equation_of_state <virial_equation_of_state>`                       The formulation of the virial equation of state and associated equations for thermodynamic properties of steam.
+
+====================================================================   =========================================================================================================================
+
+.. rubric:: Methods
+
+==========================================================   ============================================================
+
+Method                                                                                                            Summary
+
+==========================================================   ============================================================
+:ref:`real_gas_property_tables <real_gas_property_tables>`   Select which properties to use: built-in or from RGP tables.
+
+:ref:`zonal_phase_change <zonal_phase_change>`                    Select cell zones where phase change process is active.
+
+==========================================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.enhanced_source_linearization = True
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.max_liquid_mass_fraction = 1.0
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.stagnation_conditions = "mixture"  # one of: mixture, gas-phase
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.virial_equation_of_state = "vukalovich"  # one of: vukalovich, young
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.real_gas_property_tables(use_rgp_tables=True, rgp_table_name="name")
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.zonal_phase_change(modify=True, zones=["name"], active_per_zone=["name"])
+

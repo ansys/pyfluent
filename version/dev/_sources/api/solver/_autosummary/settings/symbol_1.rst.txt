@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.curves.<name>.marker.symbol, results.graphics.pathline.<name>.curves.<name>.marker.symbol, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.marker.symbol, results.graphics.particle_track.<name>.curves.<name>.marker.symbol, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.marker.symbol, results.plot.xy_plot.<name>.curves.<name>.marker.symbol
+
+.. _symbol_1:
+
+symbol
+======
+
+.. _symbol_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`.\ :ref:`symbol <symbol_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`.\ :ref:`symbol <symbol_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`.\ :ref:`symbol <symbol_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.symbol_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <symbol_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].marker.symbol = "name"
+

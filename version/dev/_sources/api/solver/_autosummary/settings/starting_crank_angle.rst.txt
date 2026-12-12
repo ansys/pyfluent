@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.in_cylinder.starting_crank_angle, setup.dynamic_mesh.options.in_cylinder.starting_crank_angle
+
+.. _starting_crank_angle:
+
+starting_crank_angle
+====================
+
+.. _starting_crank_angle_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`in_cylinder <in_cylinder>`.\ :ref:`starting_crank_angle <starting_crank_angle>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.starting_crank_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.in_cylinder.starting_crank_angle = 1.0
+

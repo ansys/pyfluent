@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _capacity:
+
+capacity
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.capacity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.ntgk_curve_fitting(file_name=["file-name"], capacity=1.0, number_dod_level=1, min_dod=1.0, max_dod=1.0, capacity_fade_enabled=True)
+

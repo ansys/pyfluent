@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.oxidation_models, setup.models.species.soot.oxidation_models, solver_session.settings.setup.models.species.soot.oxidation_models.oh_mode, setup.models.species.soot.oxidation_models.oh_mode, solver_session.settings.setup.models.species.soot.oxidation_models.o_mode, setup.models.species.soot.oxidation_models.o_mode, solver_session.settings.setup.models.species.soot.oxidation_models.oxidation_fjo, setup.models.species.soot.oxidation_models.oxidation_fjo, solver_session.settings.setup.models.species.soot.oxidation_models.fjo_comega, setup.models.species.soot.oxidation_models.fjo_comega, solver_session.settings.setup.models.species.soot.oxidation_models.fjo_coleff, setup.models.species.soot.oxidation_models.fjo_coleff, solver_session.settings.setup.models.species.soot.oxidation_models.fjo_coxid, setup.models.species.soot.oxidation_models.fjo_coxid, solver_session.settings.setup.models.species.soot.oxidation_models.oxidation_lee, setup.models.species.soot.oxidation_models.oxidation_lee, solver_session.settings.setup.models.species.soot.oxidation_models.lee_c1, setup.models.species.soot.oxidation_models.lee_c1, solver_session.settings.setup.models.species.soot.oxidation_models.lee_c2, setup.models.species.soot.oxidation_models.lee_c2, solver_session.settings.setup.models.species.soot.oxidation_models.lee_t2, setup.models.species.soot.oxidation_models.lee_t2, solver_session.settings.setup.models.species.soot.oxidation_models.lee_coleff, setup.models.species.soot.oxidation_models.lee_coleff, solver_session.settings.setup.models.species.soot.oxidation_models.lee_coxid, setup.models.species.soot.oxidation_models.lee_coxid
+
+.. _oxidation_models:
+
+oxidation_models
+================
+
+.. _oxidation_models_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`oxidation_models <oxidation_models>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.oxidation_models
+
+.. rubric:: Attributes
+
+====================================   ===========================================================
+
+Attribute                                                                                  Summary
+
+====================================   ===========================================================
+:ref:`fjo_coleff <fjo_coleff>`          Collisional efficiency for Fenimore-Jones oxidation model.
+
+:ref:`fjo_comega <fjo_comega>`          Oxidation model constant C-Omega for Fenimore-Jones model.
+
+:ref:`fjo_coxid <fjo_coxid>`                 Oxidation scaling parameter for Fenimore-Jones model.
+
+:ref:`lee_c1 <lee_c1>`                            Oxidation model constant C-Omega1 for Lee model.
+
+:ref:`lee_c2 <lee_c2>`                            Oxidation model constant C-Omega2 for Lee model.
+
+:ref:`lee_coleff <lee_coleff>`                     Collisional efficiency for Lee oxidation model.
+
+:ref:`lee_coxid <lee_coxid>`                            Oxidation scaling parameter for Lee model.
+
+:ref:`lee_t2 <lee_t2>`                 Activation temperature T-Omega2 of oxidation for Lee model.
+
+:ref:`o_mode <o_mode>`                                                    [O] model for oxidation.
+
+:ref:`oh_mode <oh_mode>`                                                 [OH] model for oxidation.
+
+:ref:`oxidation_fjo <oxidation_fjo>`                        Enable Fenimore-Jones oxidation model.
+
+:ref:`oxidation_lee <oxidation_lee>`                                   Enable Lee oxidation model.
+
+====================================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.oxidation_models.fjo_coleff = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.fjo_comega = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.fjo_coxid = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.lee_c1 = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.lee_c2 = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.lee_coleff = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.lee_coxid = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.lee_t2 = 1.0
+   solver_session.settings.setup.models.species.soot.oxidation_models.o_mode = "equilibrium"  # one of: equilibrium, partial-equilibrium, instantaneous
+   solver_session.settings.setup.models.species.soot.oxidation_models.oh_mode = "partial-equilibrium"  # one of: partial-equilibrium, instantaneous
+   solver_session.settings.setup.models.species.soot.oxidation_models.oxidation_fjo = True
+   solver_session.settings.setup.models.species.soot.oxidation_models.oxidation_lee = True
+

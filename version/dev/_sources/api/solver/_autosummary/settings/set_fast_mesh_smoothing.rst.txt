@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_fast_mesh_smoothing, setup.dynamic_mesh.options.periodic_displacements.set_fast_mesh_smoothing
+
+.. _set_fast_mesh_smoothing:
+
+set_fast_mesh_smoothing
+=======================
+
+.. _set_fast_mesh_smoothing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`set_fast_mesh_smoothing <set_fast_mesh_smoothing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_fast_mesh_smoothing
+
+.. rubric:: Arguments
+
+=========================   ======================================
+
+Argument                                                   Summary
+
+=========================   ======================================
+:ref:`enable <enable_24>`   Enable or disable fast mesh smoothing.
+
+=========================   ======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_fast_mesh_smoothing(enable=True)
+

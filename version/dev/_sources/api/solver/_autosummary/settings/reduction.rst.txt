@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction, results.report.discrete_phase.histogram.reduction, solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction, results.report.discrete_phase.histogram.reduction.setup_reduction
+
+.. _reduction:
+
+reduction
+=========
+
+.. _reduction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reduction
+
+.. rubric:: Attributes
+
+========================================   ==================================================================================================
+
+Attribute                                                                                                                             Summary
+
+========================================   ==================================================================================================
+:ref:`setup_reduction <setup_reduction>`   Up the sample data reduction by specifying all relevant options and setting parameters as desired.
+
+========================================   ==================================================================================================
+
+.. rubric:: Methods
+
+====================================================   ================================================================================================
+
+Method                                                                                                                                          Summary
+
+====================================================   ================================================================================================
+:ref:`pick_sample_to_reduce <pick_sample_to_reduce>`                       Pick a sample for which to first set-up and then perform the data reduction.
+
+:ref:`reduce_picked_sample <reduce_picked_sample>`     Reduce a sample after first picking it and setting up all data-reduction options and parameters.
+
+====================================================   ================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.pick_sample_to_reduce(change_curr_sample=True, sample="name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.reduce_picked_sample(check_reduction_wt=True, file_name="file-name")
+

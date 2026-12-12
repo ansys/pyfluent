@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, solver_session.settings.setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, solver_session.settings.setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, solver_session.settings.setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, solver_session.settings.setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, solver_session.settings.setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, solver_session.settings.setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic, solver_session.settings.setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.matrix_component, solver_session.settings.setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity, setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.anisotropic.diffusivity
+
+.. _anisotropic_2:
+
+anisotropic
+===========
+
+.. _anisotropic_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`anisotropic <anisotropic_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`anisotropic <anisotropic_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`anisotropic <anisotropic_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`anisotropic <anisotropic_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`anisotropic <anisotropic_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anisotropic_2
+
+.. rubric:: Attributes
+
+==========================================   =======================================
+
+Attribute                                                                    Summary
+
+==========================================   =======================================
+:ref:`diffusivity <diffusivity_1>`                                Property settings.
+
+:ref:`matrix_component <matrix_component>`   Anisotropic property matrix components.
+
+==========================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <anisotropic_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].uds_diffusivity.uds_diffusivities["name"].anisotropic.matrix_component = [1.0]
+

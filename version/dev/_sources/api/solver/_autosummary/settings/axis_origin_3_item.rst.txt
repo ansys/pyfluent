@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.periodic.<name>.periodic.axis_origin.<index>, setup.physics.boundaries.periodic.<name>.periodic.axis_origin.<index>, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.axis_origin.<index>, setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.axis_origin.<index>, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.axis_origin.<index>, setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.axis_origin.<index>, solver_session.settings.setup.boundary_conditions.periodic.<name>.periodic.axis_origin.<index>, setup.boundary_conditions.periodic.<name>.periodic.axis_origin.<index>
+
+.. _axis_origin_3_item:
+
+axis_origin_item
+================
+
+.. _axis_origin_3_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_origin <axis_origin_3>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`phase <phase_19>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_origin <axis_origin_3>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`phase <phase_43>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_origin <axis_origin_3>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_origin <axis_origin_3>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_origin_3_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <axis_origin_3_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.axis_origin[0] = 1.0
+

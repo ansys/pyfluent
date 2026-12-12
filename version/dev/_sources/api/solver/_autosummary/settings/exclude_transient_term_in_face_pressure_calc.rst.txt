@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.exclude_transient_term_in_face_pressure_calc, solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.exclude_transient_term_in_face_pressure_calc
+
+.. _exclude_transient_term_in_face_pressure_calc:
+
+exclude_transient_term_in_face_pressure_calc
+============================================
+
+.. _exclude_transient_term_in_face_pressure_calc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`face_pressure_controls <face_pressure_controls>`.\ :ref:`face_pressure_options <face_pressure_options>`.\ :ref:`exclude_transient_term_in_face_pressure_calc <exclude_transient_term_in_face_pressure_calc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.exclude_transient_term_in_face_pressure_calc
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.face_pressure_controls.face_pressure_options.exclude_transient_term_in_face_pressure_calc = True
+

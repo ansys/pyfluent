@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.custom_field_functions, results.custom_field_functions
+
+.. _custom_field_functions_1:
+
+custom_field_functions
+======================
+
+.. _custom_field_functions_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`custom_field_functions <custom_field_functions_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.custom_field_functions_1
+   :show-inheritance:
+
+.. rubric:: Methods
+
+====================   ===================================================
+
+Method                                                             Summary
+
+====================   ===================================================
+:ref:`load <load_1>`   Read custom field-function definitions from a file.
+
+:ref:`save <save_2>`        Save saving a custom field function to a file.
+
+====================   ===================================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.custom_field_functions.load(file_name="file-name")
+
+   solver_session.settings.results.custom_field_functions.save(file_name="file-name")
+
+   names = solver_session.settings.results.custom_field_functions.get_object_names()
+   solver_session.settings.results.custom_field_functions["name"]
+

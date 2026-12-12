@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter, setup.models.discrete_phase.physical_models.wall_film.temperature_limiter, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.leidenfrost_temp_postproc_enabled, setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.leidenfrost_temp_postproc_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.enabled, setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.enabled, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.temp_limit_rel_to_boil_point, setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.temp_limit_rel_to_boil_point
+
+.. _temperature_limiter:
+
+temperature_limiter
+===================
+
+.. _temperature_limiter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`wall_film <wall_film>`.\ :ref:`temperature_limiter <temperature_limiter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.temperature_limiter
+
+.. rubric:: Attributes
+
+============================================================================   =============================================================
+
+Attribute                                                                                                                            Summary
+
+============================================================================   =============================================================
+:ref:`enabled <enabled_13>`                                                                     Enables the Leidenfrost temperature limiter.
+
+:ref:`leidenfrost_temp_postproc_enabled <leidenfrost_temp_postproc_enabled>`       Reports wall faces exceeding the Leidenfrost temperature.
+
+:ref:`temp_limit_rel_to_boil_point <temp_limit_rel_to_boil_point>`             Sets the temperature difference above the film boiling point.
+
+============================================================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.leidenfrost_temp_postproc_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter.temp_limit_rel_to_boil_point = 1.0
+

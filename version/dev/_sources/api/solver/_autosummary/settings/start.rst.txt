@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.server.web_server.start, server.web_server.start
+
+.. _start:
+
+start
+=====
+
+.. _start_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`server <server>`.\ :ref:`web_server <web_server>`.\ :ref:`start <start>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.start
+
+.. rubric:: Arguments
+
+========================================   ===================================================================
+
+Argument                                                                                               Summary
+
+========================================   ===================================================================
+:ref:`email_id <email_id>`                            The email address for email notification on job startup.
+
+:ref:`job_service_url <job_service_url>`                                   Job service URL to register Fluent.
+
+:ref:`port <port>`                                                          Listening port for the web server.
+
+:ref:`port_span <port_span>`               Number of ports to try starting from given port for the web server.
+
+:ref:`session_name <session_name>`                                                    Name for the web server.
+
+========================================   ===================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.web_server.start(session_name="name", port=1, port_span=1, job_service_url="name", email_id="name")
+

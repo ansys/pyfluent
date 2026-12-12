@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.patch, solution.initialization.patch, solver_session.settings.solution.initialization.patch.vof_smooth_options, solution.initialization.patch.vof_smooth_options
+
+.. _patch:
+
+patch
+=====
+
+.. _patch_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`patch <patch>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.patch
+
+.. rubric:: Attributes
+
+==============================================   ================================================
+
+Attribute                                                                                 Summary
+
+==============================================   ================================================
+:ref:`vof_smooth_options <vof_smooth_options>`   Patch and smoothing options for volume fraction.
+
+==============================================   ================================================
+
+.. rubric:: Methods
+
+========================================   ================================================
+
+Method                                                                              Summary
+
+========================================   ================================================
+:ref:`calculate_patch <calculate_patch>`   Patch a value for a flow variable in the domain.
+
+========================================   ================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # reference_frame: one of: Relative to Cell Zone, Absolute
+   solver_session.settings.solution.initialization.patch.calculate_patch(domain="name", cell_zones=["name"], volumes="name", registers=["name"], variable="name", reference_frame="Relative to Cell Zone", use_custom_field_function=True, custom_field_function_name="name", value=1.0)
+

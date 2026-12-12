@@ -1,0 +1,104 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.wall.<name>, setup.physics.boundaries.wall.<name>, solver_session.settings.setup.physics.boundaries.wall.<name>.name, setup.physics.boundaries.wall.<name>.name, solver_session.settings.setup.physics.boundaries.wall.<name>.volume, setup.physics.boundaries.wall.<name>.volume, solver_session.settings.setup.physics.boundaries.wall.<name>.locations, setup.physics.boundaries.wall.<name>.locations, solver_session.settings.setup.physics.boundaries.wall.<name>.momentum, setup.physics.boundaries.wall.<name>.momentum, solver_session.settings.setup.physics.boundaries.wall.<name>.turbulence, setup.physics.boundaries.wall.<name>.turbulence, solver_session.settings.setup.physics.boundaries.wall.<name>.thermal, setup.physics.boundaries.wall.<name>.thermal, solver_session.settings.setup.physics.boundaries.wall.<name>.radiation, setup.physics.boundaries.wall.<name>.radiation, solver_session.settings.setup.physics.boundaries.wall.<name>.species, setup.physics.boundaries.wall.<name>.species, solver_session.settings.setup.physics.boundaries.wall.<name>.discrete_phase, setup.physics.boundaries.wall.<name>.discrete_phase, solver_session.settings.setup.physics.boundaries.wall.<name>.wall_film, setup.physics.boundaries.wall.<name>.wall_film, solver_session.settings.setup.physics.boundaries.wall.<name>.multiphase, setup.physics.boundaries.wall.<name>.multiphase, solver_session.settings.setup.physics.boundaries.wall.<name>.potential, setup.physics.boundaries.wall.<name>.potential, solver_session.settings.setup.physics.boundaries.wall.<name>.structure, setup.physics.boundaries.wall.<name>.structure, solver_session.settings.setup.physics.boundaries.wall.<name>.uds, setup.physics.boundaries.wall.<name>.uds, solver_session.settings.setup.physics.boundaries.wall.<name>.icing, setup.physics.boundaries.wall.<name>.icing, solver_session.settings.setup.physics.boundaries.wall.<name>.ablation, setup.physics.boundaries.wall.<name>.ablation, solver_session.settings.setup.physics.boundaries.wall.<name>.geometry, setup.physics.boundaries.wall.<name>.geometry, solver_session.settings.setup.physics.boundaries.wall.<name>.phase, setup.physics.boundaries.wall.<name>.phase, solver_session.settings.setup.physics.boundaries.wall.<name>.netm_solid_wall, setup.physics.boundaries.wall.<name>.netm_solid_wall
+
+.. _wall_item:
+
+wall_item
+=========
+
+.. _wall_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`wall <wall>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_item
+
+.. rubric:: Attributes
+
+========================================   ========================================================
+
+Attribute                                                                                   Summary
+
+========================================   ========================================================
+:ref:`ablation <ablation_1>`                 Allows to change ablation model variables or settings.
+
+:ref:`discrete_phase <discrete_phase_1>`          Allows to change DPM model variables or settings.
+
+:ref:`geometry <geometry_8>`                 Allows to change geometry model variables or settings.
+
+:ref:`icing <icing>`                            Allows to change icing model variables or settings.
+
+:ref:`locations <locations_2>`                                                 Input location name.
+
+:ref:`momentum <momentum>`                   Allows to change momentum model variables or settings.
+
+:ref:`multiphase <multiphase_3>`           Allows to change multiphase model variables or settings.
+
+:ref:`name <name_5>`                                                            Name of the object.
+
+:ref:`netm_solid_wall <netm_solid_wall>`                       Define settings for NETM solid wall.
+
+:ref:`phase <phase_29>`                                          Domain name to define settings on.
+
+:ref:`potential <potential>`                Allows to change potential model variables or settings.
+
+:ref:`radiation <radiation_1>`                      Radiation settings for this boundary-condition.
+
+:ref:`species <species_8>`                    Allows to change species model variables or settings.
+
+:ref:`structure <structure_1>`              Allows to change structure model variables or settings.
+
+:ref:`thermal <thermal>`                      Allows to change thermal model variables or settings.
+
+:ref:`turbulence <turbulence_1>`           Allows to change turbulence model variables or settings.
+
+:ref:`uds <uds>`                                  Allows to change UDS model variables or settings.
+
+:ref:`volume <volume_1>`                      Boudary object is associated with this volume object.
+
+:ref:`wall_film <wall_film_1>`                           Wall Film Settings for boundary-condition.
+
+========================================   ========================================================
+
+.. rubric:: Methods
+
+==================================   ===========================================
+
+Method                                                                   Summary
+
+==================================   ===========================================
+:ref:`display <display_6>`                               Display physics object.
+
+:ref:`set_location <set_location>`                          Input location name.
+
+:ref:`set_type <set_type_3>`                  Change the type for this boundary.
+
+:ref:`split <split_1>`               Input boundary and location names to split.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.wall["name"].locations = ["name"]
+   solver_session.settings.setup.physics.boundaries.wall["name"].name = "name"
+   solver_session.settings.setup.physics.boundaries.wall["name"].volume = "name"
+
+   solver_session.settings.setup.physics.boundaries.wall["name"].display()
+
+   solver_session.settings.setup.physics.boundaries.wall["name"].set_location(locations=["name"])
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.boundaries.wall["name"].set_type(type="axis")
+
+   solver_session.settings.setup.physics.boundaries.wall["name"].split(name="name", locations=["name"])
+

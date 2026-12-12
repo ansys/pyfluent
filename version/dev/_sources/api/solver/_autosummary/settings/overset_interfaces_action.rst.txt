@@ -1,0 +1,26 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _overset_interfaces_action:
+
+overset_interfaces_action
+=========================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.overset_interfaces_action
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # mesh_manipulation_option: one of: cancel, proceed, clean-up
+   # dynamic_zones_action: one of: delete-all, keep-all
+   # grid_interfaces_action: one of: delete-all, keep-all
+   # deactivated_zones_action: one of: activate-all, do-not-activate
+   # shell_conduction_zones_action: one of: disable-all, do-not-disable
+   # overset_interfaces_action: one of: delete-all, clear-all, keep-all
+   solver_session.settings.mesh.modify_zones.make_periodic(zone_name="name", shadow_zone_name="name", rotate_periodic=True, create=True, auto_translation=True, direction=[1.0], mesh_manipulation_option="cancel", dynamic_zones_action="delete-all", grid_interfaces_action="delete-all", deactivated_zones_action="activate-all", shell_conduction_zones_action="disable-all", overset_interfaces_action="delete-all")
+

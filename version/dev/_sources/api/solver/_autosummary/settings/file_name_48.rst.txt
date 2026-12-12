@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _file_name_48:
+
+file_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_name_48
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # output_quantity: one of: vbm-thrust, vbm-power, vbm-torque, vbm-roll-moment, vbm-pitch-moment, vbm-xp-force, vbm-yp-force
+   solver_session.settings.results.report.vbm(output_quantity="vbm-thrust", rotor_name="name", scale_output=True, write_to_file=True, file_name="file-name", append=True)
+

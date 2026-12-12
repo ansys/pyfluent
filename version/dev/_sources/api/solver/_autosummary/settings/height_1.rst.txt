@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t0.height, setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t0.height, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1.height, setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1.height
+
+.. _height_1:
+
+height
+======
+
+.. _height_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`adjacent_zones <adjacent_zones>`.\ :ref:`t0 <t0>`.\ :ref:`height <height_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`adjacent_zones <adjacent_zones>`.\ :ref:`t1 <t1>`.\ :ref:`height <height_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.height_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <height_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.adjacent_zones.t0.height = 1.0
+

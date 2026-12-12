@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_alpha_a, setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_alpha_a
+
+.. _cathode_alpha_a:
+
+cathode_alpha_a
+===============
+
+.. _cathode_alpha_a_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`butler_volmer_rate <butler_volmer_rate>`.\ :ref:`cathode_alpha_a <cathode_alpha_a>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_alpha_a
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_alpha_a = 1.0
+

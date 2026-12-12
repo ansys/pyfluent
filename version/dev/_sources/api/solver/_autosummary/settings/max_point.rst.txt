@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.hexahedron.max_point, solution.cell_registers.<name>.type.hexahedron.max_point
+
+.. _max_point:
+
+max_point
+=========
+
+.. _max_point_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`hexahedron <hexahedron>`.\ :ref:`max_point <max_point>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_point
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.hexahedron.max_point = [1.0]
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.ixx, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.ixx, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.iyy, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.iyy, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.izz, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.izz, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.ixy, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.ixy, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.ixz, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.ixz, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.iyz, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.inertia_tensor.iyz
+
+.. _inertia_tensor:
+
+inertia_tensor
+==============
+
+.. _inertia_tensor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`inertia_tensor <inertia_tensor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inertia_tensor
+
+.. rubric:: Attributes
+
+================   ============
+
+Attribute               Summary
+
+================   ============
+:ref:`ixx <ixx>`   'ixx' child.
+
+:ref:`ixy <ixy>`   'ixy' child.
+
+:ref:`ixz <ixz>`   'ixz' child.
+
+:ref:`iyy <iyy>`   'iyy' child.
+
+:ref:`iyz <iyz>`   'iyz' child.
+
+:ref:`izz <izz>`   'izz' child.
+
+================   ============
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].inertia_tensor.ixx = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].inertia_tensor.ixy = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].inertia_tensor.ixz = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].inertia_tensor.iyy = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].inertia_tensor.iyz = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].inertia_tensor.izz = 1.0
+

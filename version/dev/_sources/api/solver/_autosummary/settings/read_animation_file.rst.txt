@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.read_animation_file, results.animations.playback.read_animation_file
+
+.. _read_animation_file:
+
+read_animation_file
+===================
+
+.. _read_animation_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`read_animation_file <read_animation_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_animation_file
+
+.. rubric:: Arguments
+
+================================================   =====================================
+
+Argument                                                                         Summary
+
+================================================   =====================================
+:ref:`animation_file_name <animation_file_name>`   Load animation from a specified file.
+
+================================================   =====================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.read_animation_file(animation_file_name="file-name")
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.feature_detection.feature_angle, setup.dynamic_mesh.dynamic_zones.<name>.geometry.feature_detection.feature_angle, solver_session.settings.results.graphics.mesh.<name>.edge_type.feature.feature_angle, results.graphics.mesh.<name>.edge_type.feature.feature_angle
+
+.. _feature_angle:
+
+feature_angle
+=============
+
+.. _feature_angle_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`feature_detection <feature_detection>`.\ :ref:`feature_angle <feature_angle>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`edge_type <edge_type>`.\ :ref:`feature <feature>`.\ :ref:`feature_angle <feature_angle>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.feature_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <feature_angle_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.feature_detection.feature_angle = 1.0
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.anisotropic, setup.materials.solid.<name>.thermal_conductivity.anisotropic, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.anisotropic.matrix_component, setup.materials.solid.<name>.thermal_conductivity.anisotropic.matrix_component, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.anisotropic.conductivity, setup.materials.solid.<name>.thermal_conductivity.anisotropic.conductivity, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.anisotropic, setup.materials.solid.<name>.electric_conductivity.anisotropic, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.anisotropic.matrix_component, setup.materials.solid.<name>.electric_conductivity.anisotropic.matrix_component, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.anisotropic.conductivity, setup.materials.solid.<name>.electric_conductivity.anisotropic.conductivity
+
+.. _anisotropic_3:
+
+anisotropic
+===========
+
+.. _anisotropic_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`.\ :ref:`anisotropic <anisotropic_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`electric_conductivity <electric_conductivity_1>`.\ :ref:`anisotropic <anisotropic_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anisotropic_3
+
+.. rubric:: Attributes
+
+==========================================   =======================================
+
+Attribute                                                                    Summary
+
+==========================================   =======================================
+:ref:`conductivity <conductivity>`                                Property settings.
+
+:ref:`matrix_component <matrix_component>`   Anisotropic property matrix components.
+
+==========================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <anisotropic_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.anisotropic.matrix_component = [1.0]
+

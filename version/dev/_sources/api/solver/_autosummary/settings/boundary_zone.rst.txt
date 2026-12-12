@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.open_channel_auto_init.boundary_zone, solution.initialization.open_channel_auto_init.boundary_zone
+
+.. _boundary_zone:
+
+boundary_zone
+=============
+
+.. _boundary_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`open_channel_auto_init <open_channel_auto_init>`.\ :ref:`boundary_zone <boundary_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boundary_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.open_channel_auto_init.boundary_zone = "name"
+

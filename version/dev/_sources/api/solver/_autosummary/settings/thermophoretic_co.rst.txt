@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co, setup.materials.inert_particle.<name>.thermophoretic_co, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co.option, setup.materials.inert_particle.<name>.thermophoretic_co.option, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co.value, setup.materials.inert_particle.<name>.thermophoretic_co.value, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co.piecewise_linear, setup.materials.inert_particle.<name>.thermophoretic_co.piecewise_linear, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co.piecewise_polynomial, setup.materials.inert_particle.<name>.thermophoretic_co.piecewise_polynomial, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co.polynomial, setup.materials.inert_particle.<name>.thermophoretic_co.polynomial, solver_session.settings.setup.materials.inert_particle.<name>.thermophoretic_co.user_defined_function, setup.materials.inert_particle.<name>.thermophoretic_co.user_defined_function, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co, setup.materials.droplet_particle.<name>.thermophoretic_co, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co.option, setup.materials.droplet_particle.<name>.thermophoretic_co.option, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co.value, setup.materials.droplet_particle.<name>.thermophoretic_co.value, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co.piecewise_linear, setup.materials.droplet_particle.<name>.thermophoretic_co.piecewise_linear, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co.piecewise_polynomial, setup.materials.droplet_particle.<name>.thermophoretic_co.piecewise_polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co.polynomial, setup.materials.droplet_particle.<name>.thermophoretic_co.polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.thermophoretic_co.user_defined_function, setup.materials.droplet_particle.<name>.thermophoretic_co.user_defined_function, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co, setup.materials.combusting_particle.<name>.thermophoretic_co, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co.option, setup.materials.combusting_particle.<name>.thermophoretic_co.option, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co.value, setup.materials.combusting_particle.<name>.thermophoretic_co.value, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co.piecewise_linear, setup.materials.combusting_particle.<name>.thermophoretic_co.piecewise_linear, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co.piecewise_polynomial, setup.materials.combusting_particle.<name>.thermophoretic_co.piecewise_polynomial, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co.polynomial, setup.materials.combusting_particle.<name>.thermophoretic_co.polynomial, solver_session.settings.setup.materials.combusting_particle.<name>.thermophoretic_co.user_defined_function, setup.materials.combusting_particle.<name>.thermophoretic_co.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.piecewise_linear, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.piecewise_polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.user_defined_function, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.option, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.value, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.piecewise_linear, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.piecewise_polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.user_defined_function, setup.materials.particle_mixture.<name>.species.material.<name>.thermophoretic_co.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co, setup.materials.particle_mixture.<name>.thermophoretic_co, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co.option, setup.materials.particle_mixture.<name>.thermophoretic_co.option, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co.value, setup.materials.particle_mixture.<name>.thermophoretic_co.value, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co.piecewise_linear, setup.materials.particle_mixture.<name>.thermophoretic_co.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co.piecewise_polynomial, setup.materials.particle_mixture.<name>.thermophoretic_co.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co.polynomial, setup.materials.particle_mixture.<name>.thermophoretic_co.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.thermophoretic_co.user_defined_function, setup.materials.particle_mixture.<name>.thermophoretic_co.user_defined_function
+
+.. _thermophoretic_co:
+
+thermophoretic_co
+=================
+
+.. _thermophoretic_co_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``.\ :ref:`thermophoretic_co <thermophoretic_co>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`thermophoretic_co <thermophoretic_co>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`thermophoretic_co <thermophoretic_co>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`thermophoretic_co <thermophoretic_co>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`thermophoretic_co <thermophoretic_co>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`thermophoretic_co <thermophoretic_co>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermophoretic_co
+
+.. rubric:: Attributes
+
+======================================================   ===========================================
+
+Attribute                                                                                    Summary
+
+======================================================   ===========================================
+:ref:`option <option_47>`                                                  Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                       Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`       Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                   Property polynomial coefficients.
+
+:ref:`user_defined_function <user_defined_function_1>`               User-defined property function.
+
+:ref:`value <value_25>`                                       Constant or expression property value.
+
+======================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <thermophoretic_co_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.inert_particle["name"].thermophoretic_co.option = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].thermophoretic_co.user_defined_function = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].thermophoretic_co.value = 1.0
+

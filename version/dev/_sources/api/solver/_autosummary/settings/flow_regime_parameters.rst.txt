@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters, setup.models.multiphase.model_options.flow_regime_parameters, solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.critical_vf, setup.models.multiphase.model_options.flow_regime_parameters.critical_vf, solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.delta_vf, setup.models.multiphase.model_options.flow_regime_parameters.delta_vf, solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.ncells_fs, setup.models.multiphase.model_options.flow_regime_parameters.ncells_fs, solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.delta_grad, setup.models.multiphase.model_options.flow_regime_parameters.delta_grad
+
+.. _flow_regime_parameters:
+
+flow_regime_parameters
+======================
+
+.. _flow_regime_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`model_options <model_options>`.\ :ref:`flow_regime_parameters <flow_regime_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_regime_parameters
+
+.. rubric:: Attributes
+
+================================   ==============================================================
+
+Attribute                                                                                 Summary
+
+================================   ==============================================================
+:ref:`critical_vf <critical_vf>`   Critical volume fraction for bubbly and droplet flow blending.
+
+:ref:`delta_grad <delta_grad>`      Critical gradient fraction for intermediate transition width.
+
+:ref:`delta_vf <delta_vf>`                     Volume fraction width for intermediate transition.
+
+:ref:`ncells_fs <ncells_fs>`                          Number of cells defining interfacial width.
+
+================================   ==============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.critical_vf = 1.0
+   solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.delta_grad = 1.0
+   solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.delta_vf = 1.0
+   solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters.ncells_fs = 1.0
+

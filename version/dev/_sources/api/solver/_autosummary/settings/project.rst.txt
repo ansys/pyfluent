@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.project, file.project, solver_session.settings.file.project.simulation, file.project.simulation
+
+.. _project:
+
+project
+=======
+
+.. _project_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`project <project>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.project
+
+.. rubric:: Attributes
+
+==============================   =====================================================
+
+Attribute                                                                      Summary
+
+==============================   =====================================================
+:ref:`simulation <simulation>`   Manage simulations within the current Fluent project.
+
+==============================   =====================================================
+
+.. rubric:: Methods
+
+====================================   ====================================================================
+
+Method                                                                                              Summary
+
+====================================   ====================================================================
+:ref:`archive <archive_1>`                  Archive the current Fluent project to a compressed .flprz file.
+
+:ref:`new <new_1>`                                                  Create a new standalone Fluent project.
+
+:ref:`open <open_1>`                               Open an existing Fluent project file (.flprj or .flprz).
+
+:ref:`save <save_1>`                                                       Save the current Fluent project.
+
+:ref:`save_as <save_as_1>`                               Save the current Fluent project to a new location.
+
+:ref:`save_as_copy <save_as_copy_1>`   Export a copy of the current Fluent project without switching to it.
+
+====================================   ====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.archive(archive_name="file-name")
+
+   solver_session.settings.file.project.new(project_file_name="file-name")
+
+   solver_session.settings.file.project.open(load_current_case_or_mesh=True, project_file_name="file-name")
+
+   solver_session.settings.file.project.save()
+
+   solver_session.settings.file.project.save_as(project_file_name="file-name")
+
+   solver_session.settings.file.project.save_as_copy(project_file_name="file-name")
+

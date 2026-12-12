@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters, solution.methods.multiphase_numerics.boiling_parameters, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.thin_film, solution.methods.multiphase_numerics.boiling_parameters.thin_film, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.liquid_vof_factor, solution.methods.multiphase_numerics.boiling_parameters.liquid_vof_factor, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.bubble_diameter_model_options, solution.methods.multiphase_numerics.boiling_parameters.bubble_diameter_model_options, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.droplet_diameter, solution.methods.multiphase_numerics.boiling_parameters.droplet_diameter, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.droplet_diameter_model_options, solution.methods.multiphase_numerics.boiling_parameters.droplet_diameter_model_options, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.liquid_droplet_diameter, solution.methods.multiphase_numerics.boiling_parameters.liquid_droplet_diameter, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.min_droplet_diameter, solution.methods.multiphase_numerics.boiling_parameters.min_droplet_diameter, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.max_droplet_diameter, solution.methods.multiphase_numerics.boiling_parameters.max_droplet_diameter, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.vof_lower_limit, solution.methods.multiphase_numerics.boiling_parameters.vof_lower_limit, solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.vof_upper_limit, solution.methods.multiphase_numerics.boiling_parameters.vof_upper_limit
+
+.. _boiling_parameters:
+
+boiling_parameters
+==================
+
+.. _boiling_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`boiling_parameters <boiling_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boiling_parameters
+
+.. rubric:: Attributes
+
+======================================================================   ====================================================================================================
+
+Attribute                                                                                                                                                             Summary
+
+======================================================================   ====================================================================================================
+:ref:`bubble_diameter_model_options <bubble_diameter_model_options>`                                                                   The bubble diameter model for boiling.
+
+:ref:`droplet_diameter <droplet_diameter_1>`                                    Enable the modeling of liquid-phase droplet diameter in the critical heat flux boiling model.
+
+:ref:`droplet_diameter_model_options <droplet_diameter_model_options>`                                   The droplet diameter model for the critical heat flux boiling model.
+
+:ref:`liquid_droplet_diameter <liquid_droplet_diameter>`                 A constant value for the liquid-phase droplet diameter used in the critical heat flux boiling model.
+
+:ref:`liquid_vof_factor <liquid_vof_factor>`                                                                               Multiphase boiling liquid volume fraction effects.
+
+:ref:`max_droplet_diameter <max_droplet_diameter>`                                        The maximum liquid-phase droplet diameter for the critical heat flux boiling model.
+
+:ref:`min_droplet_diameter <min_droplet_diameter>`                                        The minimum liquid-phase droplet diameter for the critical heat flux boiling model.
+
+:ref:`thin_film <thin_film>`                                                                                                            Multiphase boiling thin film effects.
+
+:ref:`vof_lower_limit <vof_lower_limit>`                                                   The lower limit for the vapor-phase volume fraction used in the blending function.
+
+:ref:`vof_upper_limit <vof_upper_limit>`                                                   The upper limit for the vapor-phase volume fraction used in the blending function.
+
+======================================================================   ====================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.bubble_diameter_model_options = 1
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.droplet_diameter = True
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.droplet_diameter_model_options = 1
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.liquid_droplet_diameter = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.liquid_vof_factor = True
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.max_droplet_diameter = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.min_droplet_diameter = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.thin_film = True
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.vof_lower_limit = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.boiling_parameters.vof_upper_limit = 1.0
+

@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.enabled, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.enabled, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.direction, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.direction, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.preload, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.preload, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.spring_stiffness, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.spring_stiffness, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.constraint, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_translation.constraint
+
+.. _one_dof_translation:
+
+one_dof_translation
+===================
+
+.. _one_dof_translation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`one_dof_translation <one_dof_translation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.one_dof_translation
+
+.. rubric:: Attributes
+
+==========================================   =========================
+
+Attribute                                                      Summary
+
+==========================================   =========================
+:ref:`constraint <constraint>`                     'constraint' child.
+
+:ref:`direction <direction_6>`                      'direction' child.
+
+:ref:`enabled <enabled_64>`                           'enabled' child.
+
+:ref:`preload <preload>`                              'preload' child.
+
+:ref:`spring_stiffness <spring_stiffness>`   'spring_stiffness' child.
+
+==========================================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_translation.direction = [1.0]
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_translation.enabled = True
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_translation.preload = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_translation.spring_stiffness = 1.0
+

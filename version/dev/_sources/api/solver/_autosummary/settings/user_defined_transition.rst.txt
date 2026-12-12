@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.user_defined_transition, setup.models.turbulence.user_defined_transition, solver_session.settings.setup.models.turbulence.user_defined_transition.f_length, setup.models.turbulence.user_defined_transition.f_length, solver_session.settings.setup.models.turbulence.user_defined_transition.re_theta_c, setup.models.turbulence.user_defined_transition.re_theta_c, solver_session.settings.setup.models.turbulence.user_defined_transition.re_theta_t, setup.models.turbulence.user_defined_transition.re_theta_t
+
+.. _user_defined_transition:
+
+user_defined_transition
+=======================
+
+.. _user_defined_transition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`user_defined_transition <user_defined_transition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_transition
+
+.. rubric:: Attributes
+
+==============================   =====================================
+
+Attribute                                                      Summary
+
+==============================   =====================================
+:ref:`f_length <f_length>`       User-defined transition correlations.
+
+:ref:`re_theta_c <re_theta_c>`   User-defined transition correlations.
+
+:ref:`re_theta_t <re_theta_t>`   User-defined transition correlations.
+
+==============================   =====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.user_defined_transition.f_length = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_transition.re_theta_c = "name"
+   solver_session.settings.setup.models.turbulence.user_defined_transition.re_theta_t = "name"
+

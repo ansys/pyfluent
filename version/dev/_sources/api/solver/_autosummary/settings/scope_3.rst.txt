@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _scope_3:
+
+scope
+=====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scope_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # scope: one of: volume-select, surface-select
+   solver_session.settings.file.export.vtk(file_name="file-name", scope="volume-select", cell_zones=["name"], surfaces=["name"], cell_centered=True, binary_format=True, point_cloud=True, quantities=["name"])
+

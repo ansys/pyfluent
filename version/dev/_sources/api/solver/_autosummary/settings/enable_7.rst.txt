@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.discrete_ordinates.do_energy_coupling.enable, setup.models.radiation.discrete_ordinates.do_energy_coupling.enable
+
+.. _enable_7:
+
+enable
+======
+
+.. _enable_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`discrete_ordinates <discrete_ordinates>`.\ :ref:`do_energy_coupling <do_energy_coupling>`.\ :ref:`enable <enable_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_7
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.discrete_ordinates.do_energy_coupling.enable = True
+

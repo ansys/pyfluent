@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.p_v_coupling.skewness_neighbor_coupling, solution.methods.p_v_coupling.skewness_neighbor_coupling, solver_session.settings.solution.controls.zonal_pbns_solution_controls.skewness_neighbor_coupling, solution.controls.zonal_pbns_solution_controls.skewness_neighbor_coupling
+
+.. _skewness_neighbor_coupling:
+
+skewness_neighbor_coupling
+==========================
+
+.. _skewness_neighbor_coupling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`p_v_coupling <p_v_coupling>`.\ :ref:`skewness_neighbor_coupling <skewness_neighbor_coupling>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`skewness_neighbor_coupling <skewness_neighbor_coupling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.skewness_neighbor_coupling
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <skewness_neighbor_coupling_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.p_v_coupling.skewness_neighbor_coupling = True
+

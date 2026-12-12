@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.axes.x, results.graphics.pathline.<name>.axes.x, solver_session.settings.results.graphics.pathline.<name>.axes.x.label, results.graphics.pathline.<name>.axes.x.label, solver_session.settings.results.graphics.pathline.<name>.axes.x.log_scale, results.graphics.pathline.<name>.axes.x.log_scale, solver_session.settings.results.graphics.pathline.<name>.axes.x.number_format, results.graphics.pathline.<name>.axes.x.number_format, solver_session.settings.results.graphics.pathline.<name>.axes.x.auto_range, results.graphics.pathline.<name>.axes.x.auto_range, solver_session.settings.results.graphics.pathline.<name>.axes.x.show_major_gridlines, results.graphics.pathline.<name>.axes.x.show_major_gridlines, solver_session.settings.results.graphics.pathline.<name>.axes.x.major_gridlines, results.graphics.pathline.<name>.axes.x.major_gridlines, solver_session.settings.results.graphics.pathline.<name>.axes.x.show_minor_gridlines, results.graphics.pathline.<name>.axes.x.show_minor_gridlines, solver_session.settings.results.graphics.pathline.<name>.axes.x.minor_gridlines, results.graphics.pathline.<name>.axes.x.minor_gridlines, solver_session.settings.results.graphics.particle_track.<name>.axes.x, results.graphics.particle_track.<name>.axes.x, solver_session.settings.results.graphics.particle_track.<name>.axes.x.label, results.graphics.particle_track.<name>.axes.x.label, solver_session.settings.results.graphics.particle_track.<name>.axes.x.log_scale, results.graphics.particle_track.<name>.axes.x.log_scale, solver_session.settings.results.graphics.particle_track.<name>.axes.x.number_format, results.graphics.particle_track.<name>.axes.x.number_format, solver_session.settings.results.graphics.particle_track.<name>.axes.x.auto_range, results.graphics.particle_track.<name>.axes.x.auto_range, solver_session.settings.results.graphics.particle_track.<name>.axes.x.show_major_gridlines, results.graphics.particle_track.<name>.axes.x.show_major_gridlines, solver_session.settings.results.graphics.particle_track.<name>.axes.x.major_gridlines, results.graphics.particle_track.<name>.axes.x.major_gridlines, solver_session.settings.results.graphics.particle_track.<name>.axes.x.show_minor_gridlines, results.graphics.particle_track.<name>.axes.x.show_minor_gridlines, solver_session.settings.results.graphics.particle_track.<name>.axes.x.minor_gridlines, results.graphics.particle_track.<name>.axes.x.minor_gridlines, solver_session.settings.results.plot.xy_plot.<name>.axes.x, results.plot.xy_plot.<name>.axes.x, solver_session.settings.results.plot.xy_plot.<name>.axes.x.label, results.plot.xy_plot.<name>.axes.x.label, solver_session.settings.results.plot.xy_plot.<name>.axes.x.log_scale, results.plot.xy_plot.<name>.axes.x.log_scale, solver_session.settings.results.plot.xy_plot.<name>.axes.x.number_format, results.plot.xy_plot.<name>.axes.x.number_format, solver_session.settings.results.plot.xy_plot.<name>.axes.x.auto_range, results.plot.xy_plot.<name>.axes.x.auto_range, solver_session.settings.results.plot.xy_plot.<name>.axes.x.show_major_gridlines, results.plot.xy_plot.<name>.axes.x.show_major_gridlines, solver_session.settings.results.plot.xy_plot.<name>.axes.x.major_gridlines, results.plot.xy_plot.<name>.axes.x.major_gridlines, solver_session.settings.results.plot.xy_plot.<name>.axes.x.show_minor_gridlines, results.plot.xy_plot.<name>.axes.x.show_minor_gridlines, solver_session.settings.results.plot.xy_plot.<name>.axes.x.minor_gridlines, results.plot.xy_plot.<name>.axes.x.minor_gridlines
+
+.. _x_9:
+
+x
+=
+
+.. _x_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`axes <axes_1>`.\ :ref:`x <x_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_9
+
+.. rubric:: Attributes
+
+====================================================   ================================================================================
+
+Attribute                                                                                                                       Summary
+
+====================================================   ================================================================================
+:ref:`auto_range <auto_range_4>`                                                   Modify the minimum and/or the maximum axis value(s).
+
+:ref:`label <label_1>`                                                                                                      Axis label.
+
+:ref:`log_scale <log_scale_2>`                                                                                             Enable log?.
+
+:ref:`major_gridlines <major_gridlines_1>`                                                                        Major rules settings.
+
+:ref:`minor_gridlines <minor_gridlines_1>`                                                                        Minor rules settings.
+
+:ref:`number_format <number_format_1>`                 Contains controls for changing the format of the data labels on the active axis.
+
+:ref:`show_major_gridlines <show_major_gridlines_1>`                                                   Draw major rules for this axis?.
+
+:ref:`show_minor_gridlines <show_minor_gridlines_1>`                                                   Draw minor rules for this axis?.
+
+====================================================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <x_9_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].axes.x.label = "name"
+   solver_session.settings.results.graphics.pathline["name"].axes.x.log_scale = True
+   solver_session.settings.results.graphics.pathline["name"].axes.x.show_major_gridlines = True
+   solver_session.settings.results.graphics.pathline["name"].axes.x.show_minor_gridlines = True
+

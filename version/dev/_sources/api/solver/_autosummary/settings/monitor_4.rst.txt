@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.calculation_activities.monitor, design.optimizer.calculation_activities.monitor, solver_session.settings.design.optimizer.calculation_activities.monitor.plot_during_optimization, design.optimizer.calculation_activities.monitor.plot_during_optimization, solver_session.settings.design.optimizer.calculation_activities.monitor.observables_values, design.optimizer.calculation_activities.monitor.observables_values, solver_session.settings.design.optimizer.calculation_activities.monitor.expected_observables_values, design.optimizer.calculation_activities.monitor.expected_observables_values, solver_session.settings.design.optimizer.calculation_activities.monitor.normalize, design.optimizer.calculation_activities.monitor.normalize, solver_session.settings.design.optimizer.calculation_activities.monitor.plot_all_optimization_ids, design.optimizer.calculation_activities.monitor.plot_all_optimization_ids, solver_session.settings.design.optimizer.calculation_activities.monitor.optimization_id_to_plot, design.optimizer.calculation_activities.monitor.optimization_id_to_plot, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor, design.gradient_based.optimizer.calculation_activities.monitor, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor.plot_during_optimization, design.gradient_based.optimizer.calculation_activities.monitor.plot_during_optimization, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor.observables_values, design.gradient_based.optimizer.calculation_activities.monitor.observables_values, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor.expected_observables_values, design.gradient_based.optimizer.calculation_activities.monitor.expected_observables_values, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor.normalize, design.gradient_based.optimizer.calculation_activities.monitor.normalize, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor.plot_all_optimization_ids, design.gradient_based.optimizer.calculation_activities.monitor.plot_all_optimization_ids, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor.optimization_id_to_plot, design.gradient_based.optimizer.calculation_activities.monitor.optimization_id_to_plot
+
+.. _monitor_4:
+
+monitor
+=======
+
+.. _monitor_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`monitor <monitor_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`monitor <monitor_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.monitor_4
+
+.. rubric:: Attributes
+
+================================================================   =============================================
+
+Attribute                                                                                                Summary
+
+================================================================   =============================================
+:ref:`expected_observables_values <expected_observables_values>`       Plot expected observables values history.
+
+:ref:`normalize <normalize_2>`                                               Normalize the optimization history.
+
+:ref:`observables_values <observables_values>`                                  Plot observables values history.
+
+:ref:`optimization_id_to_plot <optimization_id_to_plot>`                 Sets the optimization ID to be plotted.
+
+:ref:`plot_all_optimization_ids <plot_all_optimization_ids>`       Plot adjoint optimization history of all IDs.
+
+:ref:`plot_during_optimization <plot_during_optimization>`                             Plot during optimization.
+
+================================================================   =============================================
+
+.. rubric:: Methods
+
+=====================   ====================================
+
+Method                                               Summary
+
+=====================   ====================================
+:ref:`plot <plot_19>`   Initialize gradient-based optimizer.
+
+=====================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <monitor_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.calculation_activities.monitor.expected_observables_values = True
+   solver_session.settings.design.optimizer.calculation_activities.monitor.normalize = True
+   solver_session.settings.design.optimizer.calculation_activities.monitor.observables_values = True
+   solver_session.settings.design.optimizer.calculation_activities.monitor.optimization_id_to_plot = 1
+   solver_session.settings.design.optimizer.calculation_activities.monitor.plot_all_optimization_ids = True
+   solver_session.settings.design.optimizer.calculation_activities.monitor.plot_during_optimization = True
+
+   solver_session.settings.design.optimizer.calculation_activities.monitor.plot()
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attributes.space_factor, results.graphics.pathline.<name>.style_attributes.space_factor, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.space_factor, results.graphics.particle_track.<name>.style_attributes.space_factor
+
+.. _space_factor:
+
+space_factor
+============
+
+.. _space_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`space_factor <space_factor>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`space_factor <space_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.space_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <space_factor_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.space_factor = 1.0
+

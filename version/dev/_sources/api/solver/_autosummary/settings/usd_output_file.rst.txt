@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _usd_output_file:
+
+usd_output_file
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.usd_output_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.display_in_omniverse(usd_output_file="name")
+

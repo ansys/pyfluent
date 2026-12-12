@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.group_surface, results.surfaces.group_surface
+
+.. _group_surface:
+
+group_surface
+=============
+
+.. _group_surface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`group_surface <group_surface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.group_surface
+   :show-inheritance:
+
+.. rubric:: Methods
+
+========================   ====================================
+
+Method                                                  Summary
+
+========================   ====================================
+:ref:`ungroup <ungroup>`   Ungroup previously-grouped surfaces.
+
+========================   ====================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.group_surface.ungroup(surface="name")
+
+   names = solver_session.settings.results.surfaces.group_surface.get_object_names()
+   solver_session.settings.results.surfaces.group_surface["name"]
+

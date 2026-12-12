@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface.<name>.enable_local_mapped_tolerance, setup.mesh_interfaces.interface.<name>.enable_local_mapped_tolerance
+
+.. _enable_local_mapped_tolerance:
+
+enable_local_mapped_tolerance
+=============================
+
+.. _enable_local_mapped_tolerance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`\ ``["name"]``.\ :ref:`enable_local_mapped_tolerance <enable_local_mapped_tolerance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_local_mapped_tolerance
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface["name"].enable_local_mapped_tolerance = True
+

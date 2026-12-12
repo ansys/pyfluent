@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.scene.<name>, results.scene.<name>, solver_session.settings.results.scene.<name>.name, results.scene.<name>.name, solver_session.settings.results.scene.<name>.title, results.scene.<name>.title, solver_session.settings.results.scene.<name>.temporary, results.scene.<name>.temporary, solver_session.settings.results.scene.<name>.graphics_objects, results.scene.<name>.graphics_objects, solver_session.settings.results.scene.<name>.display_state_name, results.scene.<name>.display_state_name
+
+.. _scene_item:
+
+scene_item
+==========
+
+.. _scene_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`scene <scene>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scene_item
+
+.. rubric:: Attributes
+
+==============================================   =====================================================
+
+Attribute                                                                                      Summary
+
+==============================================   =====================================================
+:ref:`display_state_name <display_state_name>`               Display state settings selection by name.
+
+:ref:`graphics_objects <graphics_objects>`                                The graphics objects object.
+
+:ref:`name <name_42>`                                                            A name for an object.
+
+:ref:`temporary <temporary>`                          Specifies whether object to be temporary or not.
+
+:ref:`title <title_3>`                           The title to be displayed on the graphics window tab.
+
+==============================================   =====================================================
+
+.. rubric:: Methods
+
+===========================   ==================================================================
+
+Method                                                                                   Summary
+
+===========================   ==================================================================
+:ref:`display <display_11>`   Displays the selected graphics object type in the graphics viewer.
+
+===========================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.scene["name"].display_state_name = "name"
+   solver_session.settings.results.scene["name"].name = "name"
+   solver_session.settings.results.scene["name"].temporary = True
+   solver_session.settings.results.scene["name"].title = "name"
+
+   solver_session.settings.results.scene["name"].display()
+

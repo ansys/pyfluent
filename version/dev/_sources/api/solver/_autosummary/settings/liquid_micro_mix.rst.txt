@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.liquid_micro_mix, setup.models.species.partially_premixed_model_options.chemistry.options.liquid_micro_mix
+
+.. _liquid_micro_mix:
+
+liquid_micro_mix
+================
+
+.. _liquid_micro_mix_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`chemistry <chemistry>`.\ :ref:`options <options_3>`.\ :ref:`liquid_micro_mix <liquid_micro_mix>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.liquid_micro_mix
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.liquid_micro_mix = True
+

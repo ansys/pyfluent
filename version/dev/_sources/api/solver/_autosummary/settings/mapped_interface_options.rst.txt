@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.mapped_interface_options, setup.mesh_interfaces.mapped_interface_options
+
+.. _mapped_interface_options:
+
+mapped_interface_options
+========================
+
+.. _mapped_interface_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`mapped_interface_options <mapped_interface_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mapped_interface_options
+
+.. rubric:: Methods
+
+================================================================   ====================================================================================
+
+Method                                                                                                                                          Summary
+
+================================================================   ====================================================================================
+:ref:`convert_to_mapped_interface <convert_to_mapped_interface>`                        Convert non-conformal mesh interface to mapped mesh interfaces.
+
+:ref:`solution_controls <solution_controls>`                       Specification of mapped frequency and under-relaxation factor for mapped interfaces.
+
+:ref:`tolerance <tolerance_2>`                                                                             Specification of mapped interface tolerance.
+
+================================================================   ====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.mapped_interface_options.convert_to_mapped_interface(convert_all=True, convert_poorly_matching=True, use_local_edge_length_factor=True, gtol_length_factor=1.0, gtol_absolute_value=1.0)
+
+   solver_session.settings.setup.mesh_interfaces.mapped_interface_options.solution_controls(mapping_frequency=1, under_relaxation_factor=1.0)
+
+   solver_session.settings.setup.mesh_interfaces.mapped_interface_options.tolerance(use_local_edge_length_factor=True, gtol_length_factor=1.0, gtol_absolute_value=1.0, update=True)
+
+   solver_session.settings.setup.mesh_interfaces.mapped_interface_options = "name"
+

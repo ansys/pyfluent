@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_zone_list, setup.models.pemfc.advanced.coolant_channel.coolant_zone_list
+
+.. _coolant_zone_list:
+
+coolant_zone_list
+=================
+
+.. _coolant_zone_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`coolant_channel <coolant_channel>`.\ :ref:`coolant_zone_list <coolant_zone_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coolant_zone_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_zone_list = ["name"]
+

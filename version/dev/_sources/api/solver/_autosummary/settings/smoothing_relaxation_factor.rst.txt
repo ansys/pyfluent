@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.patch.vof_smooth_options.smoothing_relaxation_factor, solution.initialization.patch.vof_smooth_options.smoothing_relaxation_factor
+
+.. _smoothing_relaxation_factor:
+
+smoothing_relaxation_factor
+===========================
+
+.. _smoothing_relaxation_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`patch <patch>`.\ :ref:`vof_smooth_options <vof_smooth_options>`.\ :ref:`smoothing_relaxation_factor <smoothing_relaxation_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smoothing_relaxation_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.patch.vof_smooth_options.smoothing_relaxation_factor = 1.0
+

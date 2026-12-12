@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports.export_simulation_report_as_html, results.report.simulation_reports.export_simulation_report_as_html
+
+.. _export_simulation_report_as_html:
+
+export_simulation_report_as_html
+================================
+
+.. _export_simulation_report_as_html_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`.\ :ref:`export_simulation_report_as_html <export_simulation_report_as_html>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_simulation_report_as_html
+
+.. rubric:: Arguments
+
+======================================================   ==========================================================================================================================================================================
+
+Argument                                                                                                                                                                                                                    Summary
+
+======================================================   ==========================================================================================================================================================================
+:ref:`output_dir <output_dir>`                           Directory to export the simulation report as an HTML file. If saving with an active Fluent project, provide only a new directory name; otherwise provide an existing path.
+
+:ref:`register_with_project <register_with_project_1>`                                                                                                                                                      Register With Project?.
+
+:ref:`report_name <report_name_4>`                                                                                                                                                Simulation report to be exported as an HTML file.
+
+======================================================   ==========================================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.export_simulation_report_as_html(report_name="name", register_with_project=True, output_dir="file-name")
+

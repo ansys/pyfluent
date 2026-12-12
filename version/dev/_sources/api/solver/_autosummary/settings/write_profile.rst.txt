@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.write_profile, file.write_profile
+
+.. _write_profile:
+
+write_profile
+=============
+
+.. _write_profile_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`write_profile <write_profile>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_profile
+
+.. rubric:: Arguments
+
+==================================================   ===============================================
+
+Argument                                                                                     Summary
+
+==================================================   ===============================================
+:ref:`file_name <file_name_9>`                       The name of the boundary profile file to write.
+
+:ref:`quantities <quantities_1>`                        Variables to include in the written profile.
+
+:ref:`surfaces <surfaces_4>`                               List of surfaces to create profiles from.
+
+:ref:`write_merge_profiles <write_merge_profiles>`                             Write merge profiles.
+
+==================================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.write_profile(file_name="file-name", write_merge_profiles=True, surfaces=["name"], quantities=["name"])
+

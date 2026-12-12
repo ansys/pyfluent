@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.p_limit_method, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.p_limit_method
+
+.. _p_limit_method:
+
+p_limit_method
+==============
+
+.. _p_limit_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`heat_mass_transfer <heat_mass_transfer_1>`.\ :ref:`cavitation <cavitation>`.\ :ref:`p_limit_method <p_limit_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.p_limit_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.p_limit_method = "local-pvap-min"  # one of: local-pvap-min, global-pvap-min, pabs-min
+

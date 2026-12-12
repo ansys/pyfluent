@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.hybrid_nita.outer_iterations, solution.methods.multiphase_numerics.advanced_stability_controls.hybrid_nita.outer_iterations
+
+.. _outer_iterations:
+
+outer_iterations
+================
+
+.. _outer_iterations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`advanced_stability_controls <advanced_stability_controls>`.\ :ref:`hybrid_nita <hybrid_nita>`.\ :ref:`outer_iterations <outer_iterations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.outer_iterations
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.hybrid_nita.outer_iterations = 1
+

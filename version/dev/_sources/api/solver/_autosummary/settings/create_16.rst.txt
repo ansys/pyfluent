@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.turbo_description.rows.create, setup.turbomachinery.turbo_description.rows.create
+
+.. _create_16:
+
+create
+======
+
+.. _create_16_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_description <turbo_description>`.\ :ref:`rows <rows_1>`.\ :ref:`create <create_16>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_16
+
+.. rubric:: Arguments
+
+========================================   ================================================================================================================
+
+Argument                                                                                                                                            Summary
+
+========================================   ================================================================================================================
+:ref:`insert_position <insert_position>`   Position at which to insert the new row (0-based). 0 inserts before the first row, max value appends at the end.
+
+:ref:`name <name_38>`                                                                                                                 Name for the new row.
+
+========================================   ================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.turbo_description.rows.create(name="name", insert_position=1)
+

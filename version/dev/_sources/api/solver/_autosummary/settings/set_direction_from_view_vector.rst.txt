@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.lighting.lights.<index>.set_direction_from_view_vector, results.graphics.lighting.lights.<index>.set_direction_from_view_vector
+
+.. _set_direction_from_view_vector:
+
+set_direction_from_view_vector
+==============================
+
+.. _set_direction_from_view_vector_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lighting <lighting>`.\ :ref:`lights <lights>`\ ``[0]``.\ :ref:`set_direction_from_view_vector <set_direction_from_view_vector>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_direction_from_view_vector
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.lighting.lights[0].set_direction_from_view_vector()
+

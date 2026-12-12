@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.cursys_name, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.cursys_name, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.cursys_name, setup.cell_zone_conditions.fluid.<name>.porous_zone.cursys_name, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation.cursys_name, setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation.cursys_name, solver_session.settings.setup.cell_zone_conditions.solid.<name>.material_orientation.cursys_name, setup.cell_zone_conditions.solid.<name>.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.cursys_name, setup.physics.volumes.fluid.<name>.porous_zone.cursys_name, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.cursys_name, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.cursys_name, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation.cursys_name, setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.solid.<name>.material_orientation.cursys_name, setup.physics.volumes.solid.<name>.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.material_orientation.cursys_name, setup.physics.volumes.solid.<name>.phase.<name>.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation.cursys_name, setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation.cursys_name
+
+.. _cursys_name:
+
+cursys_name
+===========
+
+.. _cursys_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`material_orientation <material_orientation>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`.\ :ref:`cursys_name <cursys_name>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`material_orientation <material_orientation>`.\ :ref:`cursys_name <cursys_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cursys_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <cursys_name_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.cursys_name = "name"
+

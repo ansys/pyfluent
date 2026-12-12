@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation.read_abuse_rate_file, setup.models.battery.advanced_models.thermal_abuse_model.n_equation.read_abuse_rate_file
+
+.. _read_abuse_rate_file:
+
+read_abuse_rate_file
+====================
+
+.. _read_abuse_rate_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`n_equation <n_equation>`.\ :ref:`read_abuse_rate_file <read_abuse_rate_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_abuse_rate_file
+
+.. rubric:: Arguments
+
+=================================   ==================================================
+
+Argument                                                                       Summary
+
+=================================   ==================================================
+:ref:`file_name <file_name_1_29>`   N-eqn abuse kinetics file name with its full path.
+
+=================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation.read_abuse_rate_file(file_name="file-name")
+

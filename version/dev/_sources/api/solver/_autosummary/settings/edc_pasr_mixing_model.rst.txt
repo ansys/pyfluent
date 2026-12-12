@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.edc_options.pasr_options.edc_pasr_mixing_model, setup.models.species.edc_options.pasr_options.edc_pasr_mixing_model
+
+.. _edc_pasr_mixing_model:
+
+edc_pasr_mixing_model
+=====================
+
+.. _edc_pasr_mixing_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`edc_options <edc_options>`.\ :ref:`pasr_options <pasr_options>`.\ :ref:`edc_pasr_mixing_model <edc_pasr_mixing_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.edc_pasr_mixing_model
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.edc_options.pasr_options.edc_pasr_mixing_model = "constant-cmix"  # one of: constant-cmix, dynamic-cmix
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.boundary_treatment_location, solution.controls.gradient_options.green_gauss_node_based.boundary_treatment_location
+
+.. _boundary_treatment_location:
+
+boundary_treatment_location
+===========================
+
+.. _boundary_treatment_location_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`gradient_options <gradient_options>`.\ :ref:`green_gauss_node_based <green_gauss_node_based>`.\ :ref:`boundary_treatment_location <boundary_treatment_location>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boundary_treatment_location
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.boundary_treatment_location = "physical-boundary-cells"  # one of: physical-boundary-cells, physical-boundary-junction-node-cells
+

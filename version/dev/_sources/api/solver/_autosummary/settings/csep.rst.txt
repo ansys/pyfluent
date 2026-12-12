@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.geko.csep, setup.models.turbulence.geko.csep, solver_session.settings.setup.models.turbulence.geko.csep.option, setup.models.turbulence.geko.csep.option, solver_session.settings.setup.models.turbulence.geko.csep.value, setup.models.turbulence.geko.csep.value, solver_session.settings.setup.models.turbulence.geko.csep.expression, setup.models.turbulence.geko.csep.expression, solver_session.settings.setup.models.turbulence.geko.csep.user_defined, setup.models.turbulence.geko.csep.user_defined
+
+.. _csep:
+
+csep
+====
+
+.. _csep_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`geko <geko>`.\ :ref:`csep <csep>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.csep
+
+.. rubric:: Attributes
+
+====================================   ===============================
+
+Attribute                                                      Summary
+
+====================================   ===============================
+:ref:`expression <expression_1>`                  Expression for CSEP.
+
+:ref:`option <option_7>`                                  CSEP option.
+
+:ref:`user_defined <user_defined_4>`   User-Defined Function for CSEP.
+
+:ref:`value <value_4>`                        Constant value for CSEP.
+
+====================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.geko.csep.expression = 1.0
+   solver_session.settings.setup.models.turbulence.geko.csep.option = "constant"  # one of: constant, expression, adjoint-model, user-defined
+   solver_session.settings.setup.models.turbulence.geko.csep.user_defined = "name"
+   solver_session.settings.setup.models.turbulence.geko.csep.value = 1.0
+

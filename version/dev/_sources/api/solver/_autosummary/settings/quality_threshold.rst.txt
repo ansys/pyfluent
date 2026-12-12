@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.quality_threshold, solution.methods.poor_mesh_numerics.quality_threshold
+
+.. _quality_threshold:
+
+quality_threshold
+=================
+
+.. _quality_threshold_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`quality_threshold <quality_threshold>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.quality_threshold
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.quality_threshold = 1.0
+

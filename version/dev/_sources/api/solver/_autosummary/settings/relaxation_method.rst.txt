@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.pseudo_time_method.relaxation_method, solution.methods.pseudo_time_method.relaxation_method
+
+.. _relaxation_method:
+
+relaxation_method
+=================
+
+.. _relaxation_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`pseudo_time_method <pseudo_time_method>`.\ :ref:`relaxation_method <relaxation_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relaxation_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.pseudo_time_method.relaxation_method = "combined-implicit-and-pseudo-relaxation"  # one of: combined-implicit-and-pseudo-relaxation, effective-pseudo-relaxation
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture.jpeg_hardcopy_quality, results.graphics.picture.jpeg_hardcopy_quality
+
+.. _jpeg_hardcopy_quality:
+
+jpeg_hardcopy_quality
+=====================
+
+.. _jpeg_hardcopy_quality_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`.\ :ref:`jpeg_hardcopy_quality <jpeg_hardcopy_quality>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.jpeg_hardcopy_quality
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.jpeg_hardcopy_quality = 1
+

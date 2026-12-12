@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options.display_live_preview, results.graphics.raytracing_options.display_live_preview
+
+.. _display_live_preview:
+
+display_live_preview
+====================
+
+.. _display_live_preview_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`.\ :ref:`display_live_preview <display_live_preview>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_live_preview
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.display_live_preview()
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value.option.in_range.value1, solution.cell_registers.<name>.type.field_value.option.in_range.value1, solver_session.settings.solution.cell_registers.<name>.type.field_value.option.except_in_range.value1, solution.cell_registers.<name>.type.field_value.option.except_in_range.value1
+
+.. _value1:
+
+value1
+======
+
+.. _value1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`option <option_68>`.\ :ref:`in_range <in_range>`.\ :ref:`value1 <value1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`option <option_68>`.\ :ref:`except_in_range <except_in_range>`.\ :ref:`value1 <value1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <value1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.option.in_range.value1 = 1.0
+

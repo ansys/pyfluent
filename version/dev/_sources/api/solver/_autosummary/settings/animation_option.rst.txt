@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.rendering_options.animation_option, results.graphics.views.rendering_options.animation_option
+
+.. _animation_option:
+
+animation_option
+================
+
+.. _animation_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`rendering_options <rendering_options>`.\ :ref:`animation_option <animation_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.animation_option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.rendering_options.animation_option = "level-of-detail"  # one of: level-of-detail, all, wireframe
+

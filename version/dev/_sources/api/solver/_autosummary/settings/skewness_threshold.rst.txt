@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _skewness_threshold:
+
+skewness_threshold
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.skewness_threshold
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.smooth_mesh(type_of_smoothing="name", number_of_iterations=1, relaxation_factor=1.0, percentage_of_cells=1.0, skewness_threshold=1.0)
+

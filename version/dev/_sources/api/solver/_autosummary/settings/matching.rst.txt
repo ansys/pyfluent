@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _matching:
+
+matching
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.matching
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.mrf_to_sliding_mesh(cell_zones=["name"], cell_zone_name="name", matching=True)
+

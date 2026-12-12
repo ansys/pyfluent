@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group, setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group, solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group.continuous_heat_coeff, setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group.continuous_heat_coeff, solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group.dispersed_heat_coeff, setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group.dispersed_heat_coeff
+
+.. _ht_two_resistance_group:
+
+ht_two_resistance_group
+=======================
+
+.. _ht_two_resistance_group_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`heat_transfer_list <heat_transfer_list>`\ ``[0]``.\ :ref:`ht_two_resistance_group <ht_two_resistance_group>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ht_two_resistance_group
+
+.. rubric:: Attributes
+
+====================================================   =====================================================
+
+Attribute                                                                                            Summary
+
+====================================================   =====================================================
+:ref:`continuous_heat_coeff <continuous_heat_coeff>`   Continuous phase heat transfer coefficient sub-model.
+
+:ref:`dispersed_heat_coeff <dispersed_heat_coeff>`      Dispersed phase heat transfer coefficient sub-model.
+
+====================================================   =====================================================
+

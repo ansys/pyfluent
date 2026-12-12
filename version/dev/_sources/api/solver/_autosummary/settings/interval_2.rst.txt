@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.load_balance.physical_models.interval, parallel.load_balance.physical_models.interval
+
+.. _interval_2:
+
+interval
+========
+
+.. _interval_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`load_balance <load_balance>`.\ :ref:`physical_models <physical_models_2>`.\ :ref:`interval <interval_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interval_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.load_balance.physical_models.interval = 1
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.correction_coefficient, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow.correction_coefficient
+
+.. _correction_coefficient:
+
+correction_coefficient
+======================
+
+.. _correction_coefficient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_modeling <flow_modeling>`.\ :ref:`reduced_order_model <reduced_order_model>`.\ :ref:`resisted_flow <resisted_flow>`.\ :ref:`correction_coefficient <correction_coefficient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.correction_coefficient
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.resisted_flow.correction_coefficient = 1.0
+

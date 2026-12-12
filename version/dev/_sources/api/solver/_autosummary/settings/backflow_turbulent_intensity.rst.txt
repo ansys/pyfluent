@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.turbulence.backflow_turbulent_intensity, setup.physics.boundaries.exhaust_fan.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.turbulence.backflow_turbulent_intensity, setup.physics.boundaries.outlet_vent.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, setup.physics.boundaries.outlet_vent.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.turbulence.backflow_turbulent_intensity, setup.physics.boundaries.pressure_outlet.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.turbulence.backflow_turbulent_intensity, setup.boundary_conditions.exhaust_fan.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, setup.boundary_conditions.outlet_vent.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.turbulence.backflow_turbulent_intensity, setup.boundary_conditions.outlet_vent.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.turbulence.backflow_turbulent_intensity, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.turbulence.backflow_turbulent_intensity, setup.boundary_conditions.pressure_outlet.<name>.turbulence.backflow_turbulent_intensity
+
+.. _backflow_turbulent_intensity:
+
+backflow_turbulent_intensity
+============================
+
+.. _backflow_turbulent_intensity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`phase <phase_7>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_18>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_outlet <pressure_outlet>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_outlet <pressure_outlet>`\ ``["name"]``.\ :ref:`phase <phase_23>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_31>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outlet_vent <outlet_vent_1>`\ ``["name"]``.\ :ref:`phase <phase_42>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outlet_vent <outlet_vent_1>`\ ``["name"]``.\ :ref:`turbulence <turbulence_2>`.\ :ref:`backflow_turbulent_intensity <backflow_turbulent_intensity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.backflow_turbulent_intensity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <backflow_turbulent_intensity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].turbulence.backflow_turbulent_intensity = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.gravity.gravity_mrf_behavior, setup.general.operating_conditions.gravity.gravity_mrf_behavior
+
+.. _gravity_mrf_behavior:
+
+gravity_mrf_behavior
+====================
+
+.. _gravity_mrf_behavior_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`gravity <gravity>`.\ :ref:`gravity_mrf_behavior <gravity_mrf_behavior>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gravity_mrf_behavior
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.gravity.gravity_mrf_behavior = True
+

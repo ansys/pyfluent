@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.network.kill_node, parallel.network.kill_node
+
+.. _kill_node:
+
+kill_node
+=========
+
+.. _kill_node_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`network <network_2>`.\ :ref:`kill_node <kill_node>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.kill_node
+
+.. rubric:: Arguments
+
+========================================   ===============================================================
+
+Argument                                                                                           Summary
+
+========================================   ===============================================================
+:ref:`compute_node <compute_node>`                                                   Compute node to kill.
+
+:ref:`invalidate_case <invalidate_case>`   Allow to invalidate current case and data by killing the node?.
+
+========================================   ===============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.network.kill_node(compute_node=1, invalidate_case=True)
+

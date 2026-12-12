@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.enhanced_mpm_bands_viability_check, setup.turbomachinery.models.general_turbo_interface.expert.enhanced_mpm_bands_viability_check
+
+.. _enhanced_mpm_bands_viability_check:
+
+enhanced_mpm_bands_viability_check
+==================================
+
+.. _enhanced_mpm_bands_viability_check_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`.\ :ref:`expert <expert_6>`.\ :ref:`enhanced_mpm_bands_viability_check <enhanced_mpm_bands_viability_check>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enhanced_mpm_bands_viability_check
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.enhanced_mpm_bands_viability_check = True
+

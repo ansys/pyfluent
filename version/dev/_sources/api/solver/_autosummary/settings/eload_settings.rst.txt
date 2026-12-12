@@ -1,0 +1,72 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.eload_condition.eload_settings, setup.models.battery.eload_condition.eload_settings, solver_session.settings.setup.models.battery.eload_condition.eload_settings.nominal_capacity, setup.models.battery.eload_condition.eload_settings.nominal_capacity, solver_session.settings.setup.models.battery.eload_condition.eload_settings.eload_type, setup.models.battery.eload_condition.eload_settings.eload_type, solver_session.settings.setup.models.battery.eload_condition.eload_settings.crate_value, setup.models.battery.eload_condition.eload_settings.crate_value, solver_session.settings.setup.models.battery.eload_condition.eload_settings.current_value, setup.models.battery.eload_condition.eload_settings.current_value, solver_session.settings.setup.models.battery.eload_condition.eload_settings.voltage_value, setup.models.battery.eload_condition.eload_settings.voltage_value, solver_session.settings.setup.models.battery.eload_condition.eload_settings.power_value, setup.models.battery.eload_condition.eload_settings.power_value, solver_session.settings.setup.models.battery.eload_condition.eload_settings.external_resistance, setup.models.battery.eload_condition.eload_settings.external_resistance, solver_session.settings.setup.models.battery.eload_condition.eload_settings.profile_type, setup.models.battery.eload_condition.eload_settings.profile_type, solver_session.settings.setup.models.battery.eload_condition.eload_settings.profile_file, setup.models.battery.eload_condition.eload_settings.profile_file, solver_session.settings.setup.models.battery.eload_condition.eload_settings.udf_profile_name, setup.models.battery.eload_condition.eload_settings.udf_profile_name, solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table, setup.models.battery.eload_condition.eload_settings.fast_charging_table, solver_session.settings.setup.models.battery.eload_condition.eload_settings.monitor_names, setup.models.battery.eload_condition.eload_settings.monitor_names
+
+.. _eload_settings:
+
+eload_settings
+==============
+
+.. _eload_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`.\ :ref:`eload_settings <eload_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.eload_settings
+
+.. rubric:: Attributes
+
+================================================   ===================================
+
+Attribute                                                                      Summary
+
+================================================   ===================================
+:ref:`crate_value <crate_value>`                                   System c-rate type.
+
+:ref:`current_value <current_value>`                             System current value.
+
+:ref:`eload_type <eload_type>`                                             Eload type.
+
+:ref:`external_resistance <external_resistance>`              System resistance value.
+
+:ref:`fast_charging_table <fast_charging_table>`                  Fast charging table.
+
+:ref:`monitor_names <monitor_names_1>`             Pick temperature report definition.
+
+:ref:`nominal_capacity <nominal_capacity>`                   Battery nominal capacity.
+
+:ref:`power_value <power_value>`                                   System power value.
+
+:ref:`profile_file <profile_file>`                                  Profile file name.
+
+:ref:`profile_type <profile_type>`                                 Eload profile type.
+
+:ref:`udf_profile_name <udf_profile_name>`                           Profile udf name.
+
+:ref:`voltage_value <voltage_value>`                             System voltage value.
+
+================================================   ===================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.crate_value = 1.0
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.current_value = 1.0
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.eload_type = "specified-c-rate"  # one of: specified-c-rate, specified-system-current, specified-system-voltage, specified-system-power, specified-resistance, profile/data-table, set-in-bc-panel
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.external_resistance = 1.0
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.monitor_names = ["name"]
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.nominal_capacity = 1.0
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.power_value = 1.0
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.profile_file = "file-name"
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.profile_type = "time-scheduled"  # one of: time-scheduled, event-scheduled, udf, table
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.udf_profile_name = "name"
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.voltage_value = 1.0
+

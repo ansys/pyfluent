@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry.exchange_current, setup.models.sofc.electrochemistry.exchange_current, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.temp_depend_anode_i0, setup.models.sofc.electrochemistry.exchange_current.temp_depend_anode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.temp_depend_cathode_i0, setup.models.sofc.electrochemistry.exchange_current.temp_depend_cathode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.anode_i0, setup.models.sofc.electrochemistry.exchange_current.anode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.cathode_i0, setup.models.sofc.electrochemistry.exchange_current.cathode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.a_anode_i0, setup.models.sofc.electrochemistry.exchange_current.a_anode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.b_anode_i0, setup.models.sofc.electrochemistry.exchange_current.b_anode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.a_cathode_i0, setup.models.sofc.electrochemistry.exchange_current.a_cathode_i0, solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.b_cathode_i0, setup.models.sofc.electrochemistry.exchange_current.b_cathode_i0
+
+.. _exchange_current:
+
+exchange_current
+================
+
+.. _exchange_current_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`.\ :ref:`exchange_current <exchange_current>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.exchange_current
+
+.. rubric:: Attributes
+
+======================================================   ======================================================================
+
+Attribute                                                                                                               Summary
+
+======================================================   ======================================================================
+:ref:`a_anode_i0 <a_anode_i0>`                                                    Temperature dependent coefficient A at anode.
+
+:ref:`a_cathode_i0 <a_cathode_i0>`                                              Temperature dependent coefficient A at cathode.
+
+:ref:`anode_i0 <anode_i0_2>`                                                              Exchange current density I0 at anode.
+
+:ref:`b_anode_i0 <b_anode_i0>`                                                    Temperature dependent coefficient B at anode.
+
+:ref:`b_cathode_i0 <b_cathode_i0>`                                              Temperature dependent coefficient B at cathode.
+
+:ref:`cathode_i0 <cathode_i0_2>`                                                        Exchange current density I0 at cathode.
+
+:ref:`temp_depend_anode_i0 <temp_depend_anode_i0>`         Enable/disable anode temperature dependent exchange current density.
+
+:ref:`temp_depend_cathode_i0 <temp_depend_cathode_i0>`   Enable/disable cathode temperature dependent exchange current density.
+
+======================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.a_anode_i0 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.a_cathode_i0 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.anode_i0 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.b_anode_i0 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.b_cathode_i0 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.cathode_i0 = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.temp_depend_anode_i0 = True
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.temp_depend_cathode_i0 = True
+

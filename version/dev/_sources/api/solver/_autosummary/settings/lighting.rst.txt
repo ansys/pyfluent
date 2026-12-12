@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.lighting, results.graphics.lighting, solver_session.settings.results.graphics.lighting.ambient_color, results.graphics.lighting.ambient_color, solver_session.settings.results.graphics.lighting.headlight_setting, results.graphics.lighting.headlight_setting, solver_session.settings.results.graphics.lighting.lights_on, results.graphics.lighting.lights_on, solver_session.settings.results.graphics.lighting.lighting_interpolation, results.graphics.lighting.lighting_interpolation, solver_session.settings.results.graphics.lighting.lights, results.graphics.lighting.lights
+
+.. _lighting:
+
+lighting
+========
+
+.. _lighting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lighting <lighting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lighting
+
+.. rubric:: Attributes
+
+======================================================   =============================================================================
+
+Attribute                                                                                                                      Summary
+
+======================================================   =============================================================================
+:ref:`ambient_color <ambient_color>`                                                            The ambient light color for the scene.
+
+:ref:`headlight_setting <headlight_setting>`             Enable or disable headlight-style illumination for consistent front lighting.
+
+:ref:`lighting_interpolation <lighting_interpolation>`                                                  Lighting interpolation method.
+
+:ref:`lights <lights>`                                              Access and manage directional light sources used in the 3D viewer.
+
+:ref:`lights_on <lights_on>`                                                                          Turn all active lighting on/off.
+
+======================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.lighting.ambient_color = [1.0]
+   solver_session.settings.results.graphics.lighting.headlight_setting = "yes"  # one of: yes, no, automatic
+   solver_session.settings.results.graphics.lighting.lighting_interpolation = "Automatic"  # one of: Automatic, Flat, Gouraud, Phong
+   solver_session.settings.results.graphics.lighting.lights_on = True
+

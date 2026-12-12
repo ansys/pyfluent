@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.cgns, file.export.cgns
+
+.. _cgns:
+
+cgns
+====
+
+.. _cgns_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`cgns <cgns>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cgns
+
+.. rubric:: Arguments
+
+====================================   =========================================================
+
+Argument                                                                                 Summary
+
+====================================   =========================================================
+:ref:`cell_centered <cell_centered>`       Specifies whether export the cell center data values.
+
+:ref:`cell_zones <cell_zones>`                                              Cell zone name list.
+
+:ref:`file_name <file_name_1>`                                  The desired file name to export.
+
+:ref:`format_class <format_class>`                                         The format to export.
+
+:ref:`ngon_form <ngon_form>`           Export the current mesh as Polyhedral (NGON_n + NFACE_n).
+
+:ref:`quantities <quantities>`                                 The list of quantities to export.
+
+:ref:`scope <scope_2>`                   The scope of the export (volume, surface, full domain).
+
+:ref:`surfaces <surfaces_1>`                                                            Surface.
+
+====================================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # scope: one of: full-domain, volume-select, surface-select
+   # format_class: one of: hdf5, adf
+   solver_session.settings.file.export.cgns(file_name="file-name", ngon_form=True, scope="full-domain", cell_zones=["name"], surfaces=["name"], cell_centered=True, format_class="hdf5", quantities=["name"])
+

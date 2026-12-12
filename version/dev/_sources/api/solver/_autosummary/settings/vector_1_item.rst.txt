@@ -1,0 +1,94 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.vector.<name>, results.graphics.vector.<name>, solver_session.settings.results.graphics.vector.<name>.name, results.graphics.vector.<name>.name, solver_session.settings.results.graphics.vector.<name>.vector_field, results.graphics.vector.<name>.vector_field, solver_session.settings.results.graphics.vector.<name>.field, results.graphics.vector.<name>.field, solver_session.settings.results.graphics.vector.<name>.surfaces_list, results.graphics.vector.<name>.surfaces_list, solver_session.settings.results.graphics.vector.<name>.locations, results.graphics.vector.<name>.locations, solver_session.settings.results.graphics.vector.<name>.range_option, results.graphics.vector.<name>.range_option, solver_session.settings.results.graphics.vector.<name>.range_options, results.graphics.vector.<name>.range_options, solver_session.settings.results.graphics.vector.<name>.options, results.graphics.vector.<name>.options, solver_session.settings.results.graphics.vector.<name>.scale, results.graphics.vector.<name>.scale, solver_session.settings.results.graphics.vector.<name>.style, results.graphics.vector.<name>.style, solver_session.settings.results.graphics.vector.<name>.skip, results.graphics.vector.<name>.skip, solver_session.settings.results.graphics.vector.<name>.vector_opt, results.graphics.vector.<name>.vector_opt, solver_session.settings.results.graphics.vector.<name>.color_map, results.graphics.vector.<name>.color_map, solver_session.settings.results.graphics.vector.<name>.annotations_list, results.graphics.vector.<name>.annotations_list, solver_session.settings.results.graphics.vector.<name>.draw_mesh, results.graphics.vector.<name>.draw_mesh, solver_session.settings.results.graphics.vector.<name>.mesh_object, results.graphics.vector.<name>.mesh_object, solver_session.settings.results.graphics.vector.<name>.display_state_name, results.graphics.vector.<name>.display_state_name
+
+.. _vector_1_item:
+
+vector_item
+===========
+
+.. _vector_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vector_1_item
+
+.. rubric:: Attributes
+
+==============================================   ===============================================================================================
+
+Attribute                                                                                                                                Summary
+
+==============================================   ===============================================================================================
+:ref:`annotations_list <annotations_list>`                                           The annotation objects to be added to this graphics object.
+
+:ref:`color_map <color_map>`                                                                                  Coloring using the colormap panel.
+
+:ref:`display_state_name <display_state_name>`                                                         Display state settings selection by name.
+
+:ref:`draw_mesh <draw_mesh_1>`                              Specifies whether you would like to display the mesh alongside your graphics object.
+
+:ref:`field <field_4>`                                                                                              One of the coloring options.
+
+:ref:`locations <locations_5>`                                                                                                'locations' child.
+
+:ref:`mesh_object <mesh_object>`                                                                                Properties for your mesh object.
+
+:ref:`name <name_42>`                                                                                                      A name for an object.
+
+:ref:`options <options_18>`                                                                                            Options for Vector Style.
+
+:ref:`range_option <range_option>`               Specifies whether you want the range to be Global, Local to the selected surface(s), or Custom.
+
+:ref:`range_options <range_options>`                                                                            Range using the min max options.
+
+:ref:`scale <scale_4>`                                                                        A number by which the vector size would be scaled.
+
+:ref:`skip <skip>`                                                                A multiple by which the no. of vectors drawn would be reduced.
+
+:ref:`style <style>`                                                                                        The shape for the displayed vectors.
+
+:ref:`surfaces_list <surfaces_list>`                                                 The planar surface(s) where you want the results displayed.
+
+:ref:`vector_field <vector_field>`                                                                   A field for which you want to draw vectors.
+
+:ref:`vector_opt <vector_opt>`                                                                                     Additional vector properties.
+
+==============================================   ===============================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================================================================
+
+Method                                                                                   Summary
+
+===========================   ==================================================================
+:ref:`display <display_11>`   Displays the selected graphics object type in the graphics viewer.
+
+===========================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.vector["name"].annotations_list = ["name"]
+   solver_session.settings.results.graphics.vector["name"].display_state_name = "name"
+   solver_session.settings.results.graphics.vector["name"].draw_mesh = True
+   solver_session.settings.results.graphics.vector["name"].field = "name"
+   solver_session.settings.results.graphics.vector["name"].mesh_object = "name"
+   solver_session.settings.results.graphics.vector["name"].name = "name"
+   solver_session.settings.results.graphics.vector["name"].skip = 1
+   solver_session.settings.results.graphics.vector["name"].style = "name"
+   solver_session.settings.results.graphics.vector["name"].surfaces_list = ["name"]
+   solver_session.settings.results.graphics.vector["name"].vector_field = "name"
+
+   solver_session.settings.results.graphics.vector["name"].display()
+

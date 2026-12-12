@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.from_location, setup.models.discrete_phase.injections.<name>.initial_values.location.from_location, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.physics, setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.physics, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.geometry, setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.geometry, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.surfaces, setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.surfaces, solver_session.settings.results.surfaces.iso_clip.<name>.from_location, results.surfaces.iso_clip.<name>.from_location, solver_session.settings.results.surfaces.iso_clip.<name>.from_location.physics, results.surfaces.iso_clip.<name>.from_location.physics, solver_session.settings.results.surfaces.iso_clip.<name>.from_location.geometry, results.surfaces.iso_clip.<name>.from_location.geometry, solver_session.settings.results.surfaces.iso_clip.<name>.from_location.surfaces, results.surfaces.iso_clip.<name>.from_location.surfaces, solver_session.settings.results.surfaces.transform_surface.<name>.from_location, results.surfaces.transform_surface.<name>.from_location, solver_session.settings.results.surfaces.transform_surface.<name>.from_location.physics, results.surfaces.transform_surface.<name>.from_location.physics, solver_session.settings.results.surfaces.transform_surface.<name>.from_location.geometry, results.surfaces.transform_surface.<name>.from_location.geometry, solver_session.settings.results.surfaces.transform_surface.<name>.from_location.surfaces, results.surfaces.transform_surface.<name>.from_location.surfaces
+
+.. _from_location:
+
+from_location
+=============
+
+.. _from_location_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`location <location_1>`.\ :ref:`from_location <from_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``.\ :ref:`from_location <from_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`transform_surface <transform_surface>`\ ``["name"]``.\ :ref:`from_location <from_location>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.from_location
+
+.. rubric:: Attributes
+
+============================   ===========================================================
+
+Attribute                                                                          Summary
+
+============================   ===========================================================
+:ref:`geometry <geometry_5>`       The geometry(s) that will be used to define the object.
+
+:ref:`physics <physics_2>`         The boundary(s) that will be used to define the object.
+
+:ref:`surfaces <surfaces_6>`   The user-surface(s) that will be used to define the object.
+
+============================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <from_location_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.from_location.geometry = ["name"]
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.from_location.physics = ["name"]
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.from_location.surfaces = ["name"]
+

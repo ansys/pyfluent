@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.anisotropic_adaption.maximum_anisotropic_ratio, mesh.anisotropic_adaption.maximum_anisotropic_ratio
+
+.. _maximum_anisotropic_ratio:
+
+maximum_anisotropic_ratio
+=========================
+
+.. _maximum_anisotropic_ratio_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`anisotropic_adaption <anisotropic_adaption>`.\ :ref:`maximum_anisotropic_ratio <maximum_anisotropic_ratio>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.maximum_anisotropic_ratio
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.anisotropic_adaption.maximum_anisotropic_ratio = 1.0
+

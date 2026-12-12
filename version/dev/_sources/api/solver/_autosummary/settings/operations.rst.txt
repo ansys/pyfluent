@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.anisotropic_adaption.operations, mesh.anisotropic_adaption.operations, solver_session.settings.mesh.anisotropic_adaption.operations.coarsen, mesh.anisotropic_adaption.operations.coarsen, solver_session.settings.mesh.anisotropic_adaption.operations.refine, mesh.anisotropic_adaption.operations.refine, solver_session.settings.mesh.anisotropic_adaption.operations.swap, mesh.anisotropic_adaption.operations.swap, solver_session.settings.mesh.anisotropic_adaption.operations.move, mesh.anisotropic_adaption.operations.move
+
+.. _operations:
+
+operations
+==========
+
+.. _operations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`anisotropic_adaption <anisotropic_adaption>`.\ :ref:`operations <operations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.operations
+
+.. rubric:: Attributes
+
+========================   ==========================
+
+Attribute                                     Summary
+
+========================   ==========================
+:ref:`coarsen <coarsen>`   Enable coarsen operations.
+
+:ref:`move <move>`            Enable move operations.
+
+:ref:`refine <refine>`      Enable refine operations.
+
+:ref:`swap <swap>`            Enable swap operations.
+
+========================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.anisotropic_adaption.operations.coarsen = True
+   solver_session.settings.mesh.anisotropic_adaption.operations.move = True
+   solver_session.settings.mesh.anisotropic_adaption.operations.refine = True
+   solver_session.settings.mesh.anisotropic_adaption.operations.swap = True
+

@@ -1,0 +1,112 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>, results.graphics.pathline.<name>, solver_session.settings.results.graphics.pathline.<name>.name, results.graphics.pathline.<name>.name, solver_session.settings.results.graphics.pathline.<name>.velocity_domain, results.graphics.pathline.<name>.velocity_domain, solver_session.settings.results.graphics.pathline.<name>.field, results.graphics.pathline.<name>.field, solver_session.settings.results.graphics.pathline.<name>.release_from_surfaces, results.graphics.pathline.<name>.release_from_surfaces, solver_session.settings.results.graphics.pathline.<name>.from_location, results.graphics.pathline.<name>.from_location, solver_session.settings.results.graphics.pathline.<name>.range, results.graphics.pathline.<name>.range, solver_session.settings.results.graphics.pathline.<name>.range_options, results.graphics.pathline.<name>.range_options, solver_session.settings.results.graphics.pathline.<name>.style_attribute, results.graphics.pathline.<name>.style_attribute, solver_session.settings.results.graphics.pathline.<name>.style_attributes, results.graphics.pathline.<name>.style_attributes, solver_session.settings.results.graphics.pathline.<name>.options, results.graphics.pathline.<name>.options, solver_session.settings.results.graphics.pathline.<name>.accuracy_control, results.graphics.pathline.<name>.accuracy_control, solver_session.settings.results.graphics.pathline.<name>.option, results.graphics.pathline.<name>.option, solver_session.settings.results.graphics.pathline.<name>.step, results.graphics.pathline.<name>.step, solver_session.settings.results.graphics.pathline.<name>.skip, results.graphics.pathline.<name>.skip, solver_session.settings.results.graphics.pathline.<name>.coarsen, results.graphics.pathline.<name>.coarsen, solver_session.settings.results.graphics.pathline.<name>.onzone, results.graphics.pathline.<name>.onzone, solver_session.settings.results.graphics.pathline.<name>.on_location, results.graphics.pathline.<name>.on_location, solver_session.settings.results.graphics.pathline.<name>.plot, results.graphics.pathline.<name>.plot, solver_session.settings.results.graphics.pathline.<name>.color_map, results.graphics.pathline.<name>.color_map, solver_session.settings.results.graphics.pathline.<name>.annotations_list, results.graphics.pathline.<name>.annotations_list, solver_session.settings.results.graphics.pathline.<name>.draw_mesh, results.graphics.pathline.<name>.draw_mesh, solver_session.settings.results.graphics.pathline.<name>.mesh_object, results.graphics.pathline.<name>.mesh_object, solver_session.settings.results.graphics.pathline.<name>.display_state_name, results.graphics.pathline.<name>.display_state_name, solver_session.settings.results.graphics.pathline.<name>.axes, results.graphics.pathline.<name>.axes, solver_session.settings.results.graphics.pathline.<name>.curves, results.graphics.pathline.<name>.curves
+
+.. _pathline_item:
+
+pathline_item
+=============
+
+.. _pathline_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pathline_item
+
+.. rubric:: Attributes
+
+====================================================   ==================================================================================================
+
+Attribute                                                                                                                                         Summary
+
+====================================================   ==================================================================================================
+:ref:`accuracy_control <accuracy_control_1>`                                                                                        Control the accuracy.
+
+:ref:`annotations_list <annotations_list>`                                                    The annotation objects to be added to this graphics object.
+
+:ref:`axes <axes_1>`                                   Contains check buttons that allow you to set abscissa (-axis) or ordinate (-axis) characteristics.
+
+:ref:`coarsen <coarsen_2>`                                                                                                   Coarsen level for pathlines.
+
+:ref:`color_map <color_map>`                                                                                           Coloring using the colormap panel.
+
+:ref:`curves <curves_1>`                                                                                         Line, marker style and color for Curves.
+
+:ref:`display_state_name <display_state_name>`                                                                  Display state settings selection by name.
+
+:ref:`draw_mesh <draw_mesh_1>`                                       Specifies whether you would like to display the mesh alongside your graphics object.
+
+:ref:`field <field_5>`                                                                                                                Path line color by.
+
+:ref:`from_location <from_location_1>`                                                                                             'from_location' child.
+
+:ref:`mesh_object <mesh_object>`                                                                                         Properties for your mesh object.
+
+:ref:`name <name_42>`                                                                                                               A name for an object.
+
+:ref:`on_location <on_location>`                                                                                                     'on_location' child.
+
+:ref:`onzone <onzone>`                                                                                                       On zone from the given list.
+
+:ref:`option <option_77>`                                                                                                      Check the control options.
+
+:ref:`options <options_19>`                                                                                                    Check the control options.
+
+:ref:`plot <plot_6>`                                                                                                              Enable the plot option.
+
+:ref:`range <range_5>`                                                                                                   Range using the min max options.
+
+:ref:`range_options <range_options_1>`                                                                                   Range using the min max options.
+
+:ref:`release_from_surfaces <release_from_surfaces>`                                                                          Surface list from the list.
+
+:ref:`skip <skip_2>`                                                                                                    A number to skip pathline tracks.
+
+:ref:`step <step>`                                                                                                         Number of steps for pathlines.
+
+:ref:`style_attribute <style_attribute>`                                                                                            The style attributes.
+
+:ref:`style_attributes <style_attributes>`                                                                      Specifies Track Style for graphic object.
+
+:ref:`velocity_domain <velocity_domain>`                                                                                                 Velocity domain.
+
+====================================================   ==================================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================================================================
+
+Method                                                                                   Summary
+
+===========================   ==================================================================
+:ref:`display <display_11>`   Displays the selected graphics object type in the graphics viewer.
+
+===========================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].annotations_list = ["name"]
+   solver_session.settings.results.graphics.pathline["name"].coarsen = 1
+   solver_session.settings.results.graphics.pathline["name"].display_state_name = "name"
+   solver_session.settings.results.graphics.pathline["name"].draw_mesh = True
+   solver_session.settings.results.graphics.pathline["name"].field = "name"
+   solver_session.settings.results.graphics.pathline["name"].mesh_object = "name"
+   solver_session.settings.results.graphics.pathline["name"].name = "name"
+   solver_session.settings.results.graphics.pathline["name"].onzone = ["name"]
+   solver_session.settings.results.graphics.pathline["name"].release_from_surfaces = ["name"]
+   solver_session.settings.results.graphics.pathline["name"].skip = 1
+   solver_session.settings.results.graphics.pathline["name"].step = 1
+   solver_session.settings.results.graphics.pathline["name"].velocity_domain = "name"
+
+   solver_session.settings.results.graphics.pathline["name"].display()
+

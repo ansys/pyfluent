@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity, solution.calculation_activity, solver_session.settings.solution.calculation_activity.auto_save, solution.calculation_activity.auto_save, solver_session.settings.solution.calculation_activity.execute_commands, solution.calculation_activity.execute_commands, solver_session.settings.solution.calculation_activity.solution_animations, solution.calculation_activity.solution_animations, solver_session.settings.solution.calculation_activity.case_modification, solution.calculation_activity.case_modification, solver_session.settings.solution.calculation_activity.poor_mesh_numerics, solution.calculation_activity.poor_mesh_numerics, solver_session.settings.solution.calculation_activity.automatic_exports, solution.calculation_activity.automatic_exports
+
+.. _calculation_activity:
+
+calculation_activity
+====================
+
+.. _calculation_activity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calculation_activity
+
+.. rubric:: Attributes
+
+================================================   ====================================================================================
+
+Attribute                                                                                                                       Summary
+
+================================================   ====================================================================================
+:ref:`auto_save <auto_save>`                       Automatic saving of case and data files at specified intervals during a calculation.
+
+:ref:`automatic_exports <automatic_exports>`                                                     Automatic exports for transient cases.
+
+:ref:`case_modification <case_modification>`                        The automatic initialization and case modification strategy object.
+
+:ref:`execute_commands <execute_commands>`                                                                            Execute commands.
+
+:ref:`poor_mesh_numerics <poor_mesh_numerics_2>`    Provides tools to monitor and address numerical issues caused by poor mesh quality.
+
+:ref:`solution_animations <solution_animations>`                 Controls settings for generating animations during the simulation run.
+
+================================================   ====================================================================================
+

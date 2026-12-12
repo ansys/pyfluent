@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.option, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.option, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.value, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.value, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.option, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.option, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.value, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.value, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.option, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.option, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.value, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.value, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.option, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.option, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.value, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.value, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.profile_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.field_name, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.udf, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.species_mass_fractions.<name>.udf
+
+.. _species_mass_fractions_item:
+
+species_mass_fractions_item
+===========================
+
+.. _species_mass_fractions_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`species_mass_fractions <species_mass_fractions>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`phase <phase_26>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`species_mass_fractions <species_mass_fractions>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`phase <phase_50>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`species_mass_fractions <species_mass_fractions>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`species_mass_fractions <species_mass_fractions>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_mass_fractions_item
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <species_mass_fractions_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.species_mass_fractions["name"].field_name = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.species_mass_fractions["name"].option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.species_mass_fractions["name"].profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.species_mass_fractions["name"].udf = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.species_mass_fractions["name"].value = 1.0
+

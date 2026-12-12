@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change.export.expected_changes, design.design_tool.design_change.export.expected_changes, solver_session.settings.design.parameterize_and_explore.design_change.export.expected_changes, design.parameterize_and_explore.design_change.export.expected_changes, solver_session.settings.design.gradient_based.design_tool.design_change.export.expected_changes, design.gradient_based.design_tool.design_change.export.expected_changes
+
+.. _expected_changes:
+
+expected_changes
+================
+
+.. _expected_changes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`.\ :ref:`expected_changes <expected_changes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`.\ :ref:`expected_changes <expected_changes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`.\ :ref:`expected_changes <expected_changes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expected_changes
+
+.. rubric:: Arguments
+
+==================================   =============================
+
+Argument                                                   Summary
+
+==================================   =============================
+:ref:`append_data <append_data_1>`            Append data to file.
+
+:ref:`file_name <file_name_57>`      Expected changes report name.
+
+==================================   =============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <expected_changes_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_change.export.expected_changes(file_name="file-name", append_data=True)
+

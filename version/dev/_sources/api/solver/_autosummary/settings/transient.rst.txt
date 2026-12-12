@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.transient, solution.controls.contact_solution_controls.transient, solver_session.settings.solution.controls.contact_solution_controls.transient.transient_parameters_specify, solution.controls.contact_solution_controls.transient.transient_parameters_specify, solver_session.settings.solution.controls.contact_solution_controls.transient.transient_scheme, solution.controls.contact_solution_controls.transient.transient_scheme, solver_session.settings.solution.controls.contact_solution_controls.transient.time_scale_modification_method, solution.controls.contact_solution_controls.transient.time_scale_modification_method, solver_session.settings.solution.controls.contact_solution_controls.transient.time_scale_modification_factor, solution.controls.contact_solution_controls.transient.time_scale_modification_factor
+
+.. _transient:
+
+transient
+=========
+
+.. _transient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`transient <transient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transient
+
+.. rubric:: Attributes
+
+======================================================================   =================================================
+
+Attribute                                                                                                          Summary
+
+======================================================================   =================================================
+:ref:`time_scale_modification_factor <time_scale_modification_factor>`                     Time-scale modification factor.
+
+:ref:`time_scale_modification_method <time_scale_modification_method>`                     Time scale modification method.
+
+:ref:`transient_parameters_specify <transient_parameters_specify>`       Enable/Disable transient parameter specification.
+
+:ref:`transient_scheme <transient_scheme>`                                                     Temporal scheme to be used.
+
+======================================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.transient.time_scale_modification_factor = 1.0
+   solver_session.settings.solution.controls.contact_solution_controls.transient.time_scale_modification_method = "Time Step"  # one of: Time Step, CFL
+   solver_session.settings.solution.controls.contact_solution_controls.transient.transient_parameters_specify = True
+   solver_session.settings.solution.controls.contact_solution_controls.transient.transient_scheme = 1
+

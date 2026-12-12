@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.bodies, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.bodies, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.material, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.material, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources
+
+.. _regions_item:
+
+regions_item
+============
+
+.. _regions_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`wrapped_solid <wrapped_solid>`\ ``["name"]``.\ :ref:`regions <regions>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.regions_item
+
+.. rubric:: Attributes
+
+============================   =================================================
+
+Attribute                                                                Summary
+
+============================   =================================================
+:ref:`bodies <bodies>`         List of body names referred by this solid region.
+
+:ref:`material <material_7>`          This material is assigned to solid region.
+
+:ref:`sources <sources_2>`           Source term settings for this solid region.
+
+============================   =================================================
+
+.. rubric:: Methods
+
+========================================   =======================================================================================
+
+Method                                                                                                                     Summary
+
+========================================   =======================================================================================
+:ref:`create_surface <create_surface_2>`                                Create wrapped solid region surface for this solid region.
+
+:ref:`display <display_4>`                 Display wrapped solid region surface for this solid region. Creates it first if needed.
+
+========================================   =======================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].bodies = ["name"]
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].material = "name"
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].create_surface()
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].display()
+

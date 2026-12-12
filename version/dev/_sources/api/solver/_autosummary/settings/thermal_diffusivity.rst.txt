@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity, setup.materials.mixture.<name>.thermal_diffusivity, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.option, setup.materials.mixture.<name>.thermal_diffusivity.option, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity, setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.user_defined_function, setup.materials.mixture.<name>.thermal_diffusivity.user_defined_function
+
+.. _thermal_diffusivity:
+
+thermal_diffusivity
+===================
+
+.. _thermal_diffusivity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`thermal_diffusivity <thermal_diffusivity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_diffusivity
+
+.. rubric:: Attributes
+
+======================================================   ==========================================
+
+Attribute                                                                                   Summary
+
+======================================================   ==========================================
+:ref:`option <option_47>`                                                 Material property method.
+
+:ref:`species_diffusivity <species_diffusivity>`         Mixture species mass diffusion coeffients.
+
+:ref:`user_defined_function <user_defined_function_1>`              User-defined property function.
+
+======================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].thermal_diffusivity.option = "name"
+   solver_session.settings.setup.materials.mixture["name"].thermal_diffusivity.user_defined_function = "name"
+

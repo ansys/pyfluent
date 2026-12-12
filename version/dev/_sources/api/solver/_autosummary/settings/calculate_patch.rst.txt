@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.patch.calculate_patch, solution.initialization.patch.calculate_patch
+
+.. _calculate_patch:
+
+calculate_patch
+===============
+
+.. _calculate_patch_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`patch <patch>`.\ :ref:`calculate_patch <calculate_patch>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calculate_patch
+
+.. rubric:: Arguments
+
+==============================================================   ==================================================
+
+Argument                                                                                                    Summary
+
+==============================================================   ==================================================
+:ref:`cell_zones <cell_zones_12>`                                                                        Cell zone.
+
+:ref:`custom_field_function_name <custom_field_function_name>`                                     Custom function.
+
+:ref:`domain <domain_1>`                                                                                    Domain.
+
+:ref:`reference_frame <reference_frame_12>`                                               Velocity Reference Frame.
+
+:ref:`registers <registers>`                                                                              Register.
+
+:ref:`use_custom_field_function <use_custom_field_function>`     Enable/disable custom field function for patching.
+
+:ref:`value <value_37>`                                                                                Patch value.
+
+:ref:`variable <variable>`                                                                                Variable.
+
+:ref:`volumes <volumes_2>`                                                                              The object.
+
+==============================================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # reference_frame: one of: Relative to Cell Zone, Absolute
+   solver_session.settings.solution.initialization.patch.calculate_patch(domain="name", cell_zones=["name"], volumes="name", registers=["name"], variable="name", reference_frame="Relative to Cell Zone", use_custom_field_function=True, custom_field_function_name="name", value=1.0)
+

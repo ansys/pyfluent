@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.methods.default, design.sensitivity_analysis.methods.default
+
+.. _default_1:
+
+default
+=======
+
+.. _default_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`methods <methods_4>`.\ :ref:`default <default_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.default_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.methods.default()
+

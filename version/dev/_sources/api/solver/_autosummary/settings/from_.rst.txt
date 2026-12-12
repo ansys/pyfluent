@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _from_:
+
+from_
+=====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.from_
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.manage_criteria.make_a_copy(from_="name", to="name")
+

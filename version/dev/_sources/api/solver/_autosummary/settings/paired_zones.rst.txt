@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _paired_zones:
+
+paired_zones
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.paired_zones
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # turbo_choice: one of: Pitch-Scale, No-Pitch-Scale, Mixing-Plane, Standard-Interface
+   solver_session.settings.setup.mesh_interfaces.turbo_interface.create(mesh_interface_name="name", adjacent_cell_zone_1="name", zone1="name", adjacent_cell_zone_2="name", zone2="name", paired_zones=["name"], turbo_choice="Pitch-Scale", turbo_non_overlap=True)
+

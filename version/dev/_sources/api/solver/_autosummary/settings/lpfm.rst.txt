@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.lpfm, solution.initialization.lpfm, solver_session.settings.solution.initialization.lpfm.full_mesh, solution.initialization.lpfm.full_mesh, solver_session.settings.solution.initialization.lpfm.geometry_zones, solution.initialization.lpfm.geometry_zones, solver_session.settings.solution.initialization.lpfm.flow_boundary, solution.initialization.lpfm.flow_boundary, solver_session.settings.solution.initialization.lpfm.vmag, solution.initialization.lpfm.vmag
+
+.. _lpfm:
+
+lpfm
+====
+
+.. _lpfm_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`lpfm <lpfm>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lpfm
+
+.. rubric:: Attributes
+
+======================================   ===========================================================================================
+
+Attribute                                                                                                                    Summary
+
+======================================   ===========================================================================================
+:ref:`flow_boundary <flow_boundary>`                         Fluent velocity-inlet face zone used to read freestream speed for LPFM.
+
+:ref:`full_mesh <full_mesh>`             Determines whether LPFM treats the Fluent mesh as a full-domain mesh or a half-domain mesh.
+
+:ref:`geometry_zones <geometry_zones>`                                        Fluent wall zone for the vehicle surface sent to LPFM.
+
+:ref:`vmag <vmag_1>`                                                Velocity magnitude for the selected velocity boundary condition.
+
+======================================   ===========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.lpfm.flow_boundary = "name"
+   solver_session.settings.solution.initialization.lpfm.full_mesh = True
+   solver_session.settings.solution.initialization.lpfm.geometry_zones = ["name"]
+   solver_session.settings.solution.initialization.lpfm.vmag = 1.0
+

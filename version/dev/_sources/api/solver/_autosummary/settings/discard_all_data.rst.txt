@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _discard_all_data:
+
+discard_all_data
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.discard_all_data
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # save_mode: one of: current-only, current-and-future
+   solver_session.settings.solution.calculation_activity.case_modification.execute_strategy(save_mode="current-only", continue_with_current_mesh=True, discard_all_data=True)
+

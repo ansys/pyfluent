@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.cumulative_plot.<name>.split_direction, results.plot.cumulative_plot.<name>.split_direction
+
+.. _split_direction:
+
+split_direction
+===============
+
+.. _split_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`split_direction <split_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.split_direction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.cumulative_plot["name"].split_direction = [1.0]
+

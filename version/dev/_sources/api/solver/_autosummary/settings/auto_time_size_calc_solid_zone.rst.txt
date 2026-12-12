@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.pseudo_time_settings.time_step_method.auto_time_size_calc_solid_zone, solution.run_calculation.pseudo_time_settings.time_step_method.auto_time_size_calc_solid_zone
+
+.. _auto_time_size_calc_solid_zone:
+
+auto_time_size_calc_solid_zone
+==============================
+
+.. _auto_time_size_calc_solid_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`pseudo_time_settings <pseudo_time_settings>`.\ :ref:`time_step_method <time_step_method>`.\ :ref:`auto_time_size_calc_solid_zone <auto_time_size_calc_solid_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auto_time_size_calc_solid_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.pseudo_time_settings.time_step_method.auto_time_size_calc_solid_zone = True
+

@@ -1,0 +1,37 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives, design.optimizer.objectives, solver_session.settings.design.optimizer.objectives.observables, design.optimizer.objectives.observables, solver_session.settings.design.optimizer.objectives.operating_conditions, design.optimizer.objectives.operating_conditions, solver_session.settings.design.optimizer.objectives.objectives, design.optimizer.objectives.objectives, solver_session.settings.design.optimizer.objectives.definitions, design.optimizer.objectives.definitions, solver_session.settings.design.gradient_based.optimizer.objectives, design.gradient_based.optimizer.objectives, solver_session.settings.design.gradient_based.optimizer.objectives.observables, design.gradient_based.optimizer.objectives.observables, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions, design.gradient_based.optimizer.objectives.operating_conditions, solver_session.settings.design.gradient_based.optimizer.objectives.objectives, design.gradient_based.optimizer.objectives.objectives, solver_session.settings.design.gradient_based.optimizer.objectives.definitions, design.gradient_based.optimizer.objectives.definitions
+
+.. _objectives_1:
+
+objectives
+==========
+
+.. _objectives_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.objectives_1
+
+.. rubric:: Attributes
+
+====================================================   =====================================================
+
+Attribute                                                                                            Summary
+
+====================================================   =====================================================
+:ref:`definitions <definitions_3>`                        Objectives with various parameters and conditions.
+
+:ref:`objectives <objectives_2>`                          Objectives with various parameters and conditions.
+
+:ref:`observables <observables_1>`                                                    Optimizer observables.
+
+:ref:`operating_conditions <operating_conditions_1>`   Operating conditions for multiobjective optimization.
+
+====================================================   =====================================================
+

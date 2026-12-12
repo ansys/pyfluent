@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg, design.sensitivity_analysis.controls.advancement_controls.amg, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg.tolerance, design.sensitivity_analysis.controls.advancement_controls.amg.tolerance, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg.max_iterations, design.sensitivity_analysis.controls.advancement_controls.amg.max_iterations, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg.show_iterations, design.sensitivity_analysis.controls.advancement_controls.amg.show_iterations
+
+.. _amg_1:
+
+amg
+===
+
+.. _amg_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`advancement_controls <advancement_controls>`.\ :ref:`amg <amg_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.amg_1
+
+.. rubric:: Attributes
+
+========================================   =======================================
+
+Attribute                                                                  Summary
+
+========================================   =======================================
+:ref:`max_iterations <max_iterations>`     Algebraic multigrid maximum iterations.
+
+:ref:`show_iterations <show_iterations>`      Show algebraic multigrid iterations.
+
+:ref:`tolerance <tolerance_6>`                      Algebraic multigrid tolerance.
+
+========================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg.max_iterations = 1
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg.show_iterations = True
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg.tolerance = 1.0
+

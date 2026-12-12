@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.name, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.name, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.motion_type, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.motion_type, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.active_displacement, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.active_displacement, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.method, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.method, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.nodal_diameter, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.nodal_diameter, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.wave_direction, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.wave_direction, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.ibpa, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.ibpa, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.aerodynamic_damping, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.aerodynamic_damping, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.forced_motion, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.forced_motion, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.pluck_test, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.pluck_test
+
+.. _perdisp_group_properties_item:
+
+perdisp_group_properties_item
+=============================
+
+.. _perdisp_group_properties_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_group_properties <perdisp_group_properties>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.perdisp_group_properties_item
+
+.. rubric:: Attributes
+
+================================================   ==============================================================================
+
+Attribute                                                                                                                 Summary
+
+================================================   ==============================================================================
+:ref:`active_displacement <active_displacement>`                                 The active periodic displacement for this group.
+
+:ref:`aerodynamic_damping <aerodynamic_damping>`            Enable aerodynamic damping calculation for the periodic displacement.
+
+:ref:`forced_motion <forced_motion>`                              Enable forced motion for periodic displacements in solved mode.
+
+:ref:`ibpa <ibpa>`                                 Inter-Blade Phase Angle calculated from nodal diameter and number of passages.
+
+:ref:`method <method_13>`                                                         The solution method for periodic displacements.
+
+:ref:`motion_type <motion_type>`                                    Motion type for periodic displacements: Prescribed or Solved.
+
+:ref:`name <name_5>`                                                                                          Name of the object.
+
+:ref:`nodal_diameter <nodal_diameter>`                                          The nodal diameter for the periodic displacement.
+
+:ref:`pluck_test <pluck_test>`                                  Enable pluck-test mode for periodic displacements in solved mode.
+
+:ref:`wave_direction <wave_direction>`                                          The wave direction for the periodic displacement.
+
+================================================   ==============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].active_displacement = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].aerodynamic_damping = True
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].forced_motion = True
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].ibpa = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].method = "none"  # one of: none, travelling-wave-method, influence-coefficient-method
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].motion_type = "prescribed"  # one of: prescribed, solved
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].name = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].nodal_diameter = 1
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].pluck_test = True
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].wave_direction = "forward"  # one of: forward, backward
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.equations.<name>.absolute_criteria, solution.monitor.residual.equations.<name>.absolute_criteria, solver_session.settings.design.sensitivity_analysis.monitors.adjoint_equations.<name>.absolute_criteria, design.sensitivity_analysis.monitors.adjoint_equations.<name>.absolute_criteria
+
+.. _absolute_criteria:
+
+absolute_criteria
+=================
+
+.. _absolute_criteria_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`equations <equations_1>`\ ``["name"]``.\ :ref:`absolute_criteria <absolute_criteria>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`.\ :ref:`adjoint_equations <adjoint_equations_1>`\ ``["name"]``.\ :ref:`absolute_criteria <absolute_criteria>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.absolute_criteria
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <absolute_criteria_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.equations["name"].absolute_criteria = 1.0
+

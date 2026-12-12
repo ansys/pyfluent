@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.detect_surfaces, setup.turbomachinery.periodic_instances.detect_surfaces, solver_session.settings.results.graphics.periodic_instances.detect_surfaces, results.graphics.periodic_instances.detect_surfaces
+
+.. _detect_surfaces:
+
+detect_surfaces
+===============
+
+.. _detect_surfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`.\ :ref:`detect_surfaces <detect_surfaces>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`.\ :ref:`detect_surfaces <detect_surfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.detect_surfaces
+
+.. rubric:: Arguments
+
+========================================================   =====================================
+
+Argument                                                                                 Summary
+
+========================================================   =====================================
+:ref:`clear_current_instances <clear_current_instances>`   Clear the current periodic instances.
+
+========================================================   =====================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <detect_surfaces_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances.detect_surfaces(clear_current_instances=True)
+

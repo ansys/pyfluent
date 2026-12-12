@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.expert.no_species.molecular_weight, setup.models.species.nox.expert.no_species.molecular_weight, solver_session.settings.setup.models.species.nox.expert.hcn_species.molecular_weight, setup.models.species.nox.expert.hcn_species.molecular_weight, solver_session.settings.setup.models.species.nox.expert.nh3_species.molecular_weight, setup.models.species.nox.expert.nh3_species.molecular_weight, solver_session.settings.setup.models.species.nox.expert.n2o_species.molecular_weight, setup.models.species.nox.expert.n2o_species.molecular_weight, solver_session.settings.setup.models.species.nox.expert.urea_species.molecular_weight, setup.models.species.nox.expert.urea_species.molecular_weight, solver_session.settings.setup.models.species.nox.expert.hnco_species.molecular_weight, setup.models.species.nox.expert.hnco_species.molecular_weight, solver_session.settings.setup.models.species.nox.expert.nco_species.molecular_weight, setup.models.species.nox.expert.nco_species.molecular_weight
+
+.. _molecular_weight:
+
+molecular_weight
+================
+
+.. _molecular_weight_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`no_species <no_species>`.\ :ref:`molecular_weight <molecular_weight>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`hcn_species <hcn_species>`.\ :ref:`molecular_weight <molecular_weight>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`nh3_species <nh3_species>`.\ :ref:`molecular_weight <molecular_weight>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`n2o_species <n2o_species>`.\ :ref:`molecular_weight <molecular_weight>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`urea_species <urea_species>`.\ :ref:`molecular_weight <molecular_weight>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`hnco_species <hnco_species>`.\ :ref:`molecular_weight <molecular_weight>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`nco_species <nco_species>`.\ :ref:`molecular_weight <molecular_weight>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.molecular_weight
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <molecular_weight_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.expert.no_species.molecular_weight = 1.0
+

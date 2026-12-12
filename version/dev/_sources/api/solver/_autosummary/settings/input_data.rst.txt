@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.impedance_data_fitting.input_data, setup.general.impedance_data_fitting.input_data, solver_session.settings.setup.general.impedance_data_fitting.input_data.type, setup.general.impedance_data_fitting.input_data.type, solver_session.settings.setup.general.impedance_data_fitting.input_data.impedance_file, setup.general.impedance_data_fitting.input_data.impedance_file, solver_session.settings.setup.general.impedance_data_fitting.input_data.reflection_file, setup.general.impedance_data_fitting.input_data.reflection_file, solver_session.settings.setup.general.impedance_data_fitting.input_data.absorption_file, setup.general.impedance_data_fitting.input_data.absorption_file
+
+.. _input_data:
+
+input_data
+==========
+
+.. _input_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`impedance_data_fitting <impedance_data_fitting>`.\ :ref:`input_data <input_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.input_data
+
+.. rubric:: Attributes
+
+========================================   ==========================================================
+
+Attribute                                                                                     Summary
+
+========================================   ==========================================================
+:ref:`absorption_file <absorption_file>`   Path to the experimental absorption coefficient data file.
+
+:ref:`impedance_file <impedance_file>`         Path to the experimental specific impedance data file.
+
+:ref:`reflection_file <reflection_file>`   Path to the experimental reflection coefficient data file.
+
+:ref:`type <type_5>`                                            The type of experimental data to fit.
+
+========================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.input_data.absorption_file = "file-name"
+   solver_session.settings.setup.general.impedance_data_fitting.input_data.impedance_file = "file-name"
+   solver_session.settings.setup.general.impedance_data_fitting.input_data.reflection_file = "file-name"
+   solver_session.settings.setup.general.impedance_data_fitting.input_data.type = "impedance"  # one of: impedance, reflection, absorption
+

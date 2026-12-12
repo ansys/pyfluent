@@ -1,0 +1,77 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools, solution.methods.stabilization_tools.diagnostics_tools, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_verbosity, solution.methods.stabilization_tools.diagnostics_tools.diagnostics_verbosity, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector, solution.methods.stabilization_tools.diagnostics_tools.inspector, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization, solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization
+
+.. _diagnostics_tools:
+
+diagnostics_tools
+=================
+
+.. _diagnostics_tools_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diagnostics_tools
+
+.. rubric:: Attributes
+
+============================================================   ==========================================================================
+
+Attribute                                                                                                                         Summary
+
+============================================================   ==========================================================================
+:ref:`diagnostics_verbosity <diagnostics_verbosity>`                     Verbosity level for diagnostics reporting (0=normal, 1=verbose).
+
+:ref:`diagnostics_visualization <diagnostics_visualization>`                Enable visualization of stabilization tool diagnostic fields.
+
+:ref:`divergence_tracker <divergence_tracker>`                                   Stop simulation after a divergence incident is detected.
+
+:ref:`global_extrema_tracker <global_extrema_tracker>`         Monitor global maximum and minimum field extrema values during simulation.
+
+:ref:`inspector <inspector>`                                                                                  Inspect mesh and case data.
+
+============================================================   ==========================================================================
+
+.. rubric:: Methods
+
+========================================================================   ========================================================================
+
+Method                                                                                                                                      Summary
+
+========================================================================   ========================================================================
+:ref:`clear_divergence_tracker_files <clear_divergence_tracker_files>`                                      Clear divergence tracker history files.
+
+:ref:`mark_cell_neighbors_by_register <mark_cell_neighbors_by_register>`     Mark neighboring cells based on the provided id or name of a register.
+
+:ref:`mark_cells_neighbor_by_id <mark_cells_neighbor_by_id>`                                       Mark neighboring cells of the provided cell IDs.
+
+:ref:`report_cell_info_by_id <report_cell_info_by_id>`                                         Report cells information based on provided cell IDs.
+
+:ref:`report_cell_info_by_register <report_cell_info_by_register>`         Report cells information based on the provided id or name of a register.
+
+========================================================================   ========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_verbosity = 1
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.clear_divergence_tracker_files()
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.mark_cell_neighbors_by_register(register="name", max_cell_number=1)
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.mark_cells_neighbor_by_id(cell_ids=[1])
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.report_cell_info_by_id(cell_ids=[1])
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.report_cell_info_by_register(register="name", max_cell_number=1)
+

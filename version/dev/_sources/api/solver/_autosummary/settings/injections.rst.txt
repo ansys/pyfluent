@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections, setup.models.discrete_phase.injections
+
+.. _injections:
+
+injections
+==========
+
+.. _injections_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injections
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.models.discrete_phase.injections.get_object_names()
+   solver_session.settings.setup.models.discrete_phase.injections["name"]
+

@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>.type.primitive.cone, mesh.geometry.<name>.type.primitive.cone, solver_session.settings.mesh.geometry.<name>.type.primitive.cone.axis, mesh.geometry.<name>.type.primitive.cone.axis, solver_session.settings.mesh.geometry.<name>.type.primitive.cone.radius, mesh.geometry.<name>.type.primitive.cone.radius, solver_session.settings.mesh.geometry.<name>.type.primitive.cone.length, mesh.geometry.<name>.type.primitive.cone.length, solver_session.settings.mesh.geometry.<name>.type.primitive.cone.origin, mesh.geometry.<name>.type.primitive.cone.origin
+
+.. _cone:
+
+cone
+====
+
+.. _cone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`primitive <primitive>`.\ :ref:`cone <cone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cone
+
+.. rubric:: Attributes
+
+======================   ==============================
+
+Attribute                                       Summary
+
+======================   ==============================
+:ref:`axis <axis>`               The axis for the cone.
+
+:ref:`length <length>`         The length for the cone.
+
+:ref:`origin <origin>`   The origin point for the cone.
+
+:ref:`radius <radius>`          The radius of the cone.
+
+======================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].type.primitive.cone.axis = [1.0]
+   solver_session.settings.mesh.geometry["name"].type.primitive.cone.length = 1.0
+   solver_session.settings.mesh.geometry["name"].type.primitive.cone.origin = [1.0]
+   solver_session.settings.mesh.geometry["name"].type.primitive.cone.radius = 1.0
+

@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.model_options, setup.models.multiphase.model_options, solver_session.settings.setup.models.multiphase.model_options.open_channel_flow, setup.models.multiphase.model_options.open_channel_flow, solver_session.settings.setup.models.multiphase.model_options.open_channel_flow_wave_bc, setup.models.multiphase.model_options.open_channel_flow_wave_bc, solver_session.settings.setup.models.multiphase.model_options.slip_velocity_on, setup.models.multiphase.model_options.slip_velocity_on, solver_session.settings.setup.models.multiphase.model_options.flow_regime_modeling, setup.models.multiphase.model_options.flow_regime_modeling, solver_session.settings.setup.models.multiphase.model_options.flow_regime_parameters, setup.models.multiphase.model_options.flow_regime_parameters, solver_session.settings.setup.models.multiphase.model_options.boiling_model, setup.models.multiphase.model_options.boiling_model, solver_session.settings.setup.models.multiphase.model_options.boiling_model_type, setup.models.multiphase.model_options.boiling_model_type, solver_session.settings.setup.models.multiphase.model_options.aiad, setup.models.multiphase.model_options.aiad, solver_session.settings.setup.models.multiphase.model_options.gentop, setup.models.multiphase.model_options.gentop
+
+.. _model_options:
+
+model_options
+=============
+
+.. _model_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`model_options <model_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_options
+
+.. rubric:: Attributes
+
+============================================================   ========================================================================================
+
+Attribute                                                                                                                                       Summary
+
+============================================================   ========================================================================================
+:ref:`aiad <aiad>`                                                         Enable Algebraic Interfacial Area Density (AIAD) regime transition modeling.
+
+:ref:`boiling_model <boiling_model>`                                                          Enable Eulerian Boiling Model (Eulerian multiphase only).
+
+:ref:`boiling_model_type <boiling_model_type>`                 The Eulerian boiling model variant: RPI Boiling, Non-Equilibrium, or Critical Heat Flux.
+
+:ref:`flow_regime_modeling <flow_regime_modeling>`                                                                 Enable/disable Flow Regime Modeling.
+
+:ref:`flow_regime_parameters <flow_regime_parameters>`                                                                 Flow regime blending parameters.
+
+:ref:`gentop <gentop>`                                                           Enable Generalized Two Phase Flow (GENTOP) regime transition modeling.
+
+:ref:`open_channel_flow <open_channel_flow>`                                                                                                      Help.
+
+:ref:`open_channel_flow_wave_bc <open_channel_flow_wave_bc>`                                                                                      Help.
+
+:ref:`slip_velocity_on <slip_velocity_on>`                                                                                     Mixture model parameter.
+
+============================================================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.model_options.aiad = True
+   solver_session.settings.setup.models.multiphase.model_options.boiling_model = True
+   solver_session.settings.setup.models.multiphase.model_options.boiling_model_type = "rpi-boiling"  # one of: rpi-boiling, non-equilibrium, critical-heat-flux
+   solver_session.settings.setup.models.multiphase.model_options.flow_regime_modeling = True
+   solver_session.settings.setup.models.multiphase.model_options.gentop = True
+   solver_session.settings.setup.models.multiphase.model_options.open_channel_flow = True
+   solver_session.settings.setup.models.multiphase.model_options.open_channel_flow_wave_bc = True
+   solver_session.settings.setup.models.multiphase.model_options.slip_velocity_on = True
+

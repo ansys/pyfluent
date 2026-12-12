@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters, solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.sweeps, solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.sweeps, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.max_fine_relaxations, solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.max_fine_relaxations, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.max_coarse_relaxations, solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.max_coarse_relaxations
+
+.. _flexible_cycle_parameters:
+
+flexible_cycle_parameters
+=========================
+
+.. _flexible_cycle_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`amg_controls <amg_controls>`.\ :ref:`flexible_cycle_parameters <flexible_cycle_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flexible_cycle_parameters
+
+.. rubric:: Attributes
+
+======================================================   ==============================================================
+
+Attribute                                                                                                       Summary
+
+======================================================   ==============================================================
+:ref:`max_coarse_relaxations <max_coarse_relaxations>`   Maximum number of coarse level relaxations for flexible cycle.
+
+:ref:`max_fine_relaxations <max_fine_relaxations>`         Maximum number of fine level relaxations for flexible cycle.
+
+:ref:`sweeps <sweeps>`                                                             Number of sweeps for flexible cycle.
+
+======================================================   ==============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.max_coarse_relaxations = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.max_fine_relaxations = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.flexible_cycle_parameters.sweeps = 1
+

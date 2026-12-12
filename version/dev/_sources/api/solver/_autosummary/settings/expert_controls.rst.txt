@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls.number_of_recycled_modes, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls.number_of_recycled_modes, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls.amg_iterations, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls.amg_iterations, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls.number_of_recycled_modes, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls.number_of_recycled_modes, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls.amg_iterations, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls.amg_iterations
+
+.. _expert_controls:
+
+expert_controls
+===============
+
+.. _expert_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`current_scheme <current_scheme>`.\ :ref:`residual_minimization <residual_minimization>`.\ :ref:`expert_controls <expert_controls>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`second_scheme <second_scheme>`.\ :ref:`residual_minimization <residual_minimization>`.\ :ref:`expert_controls <expert_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_controls
+
+.. rubric:: Attributes
+
+==========================================================   =================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                              Summary
+
+==========================================================   =================================================================================================================================================================
+:ref:`amg_iterations <amg_iterations>`                       Number of AMG iterations in each sub-iteration. Increasing the number may improve the overall convergence, but it also increases the time for each sub-iteration.
+
+:ref:`number_of_recycled_modes <number_of_recycled_modes>`                                                             Number of modes that are selected, stored, and used for the next iteration to speed up the convergence.
+
+==========================================================   =================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <expert_controls_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls.amg_iterations = 1
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls.number_of_recycled_modes = 1
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models, setup.models.discrete_phase.injections.<name>.physical_models, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.particle_drag, setup.models.discrete_phase.injections.<name>.physical_models.particle_drag, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion, setup.models.discrete_phase.injections.<name>.physical_models.turbulent_dispersion, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange, setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup, setup.models.discrete_phase.injections.<name>.physical_models.droplet_breakup, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.particle_rotation, setup.models.discrete_phase.injections.<name>.physical_models.particle_rotation, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.rough_wall_treatment_enabled, setup.models.discrete_phase.injections.<name>.physical_models.rough_wall_treatment_enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.flash_boiling_enabled, setup.models.discrete_phase.injections.<name>.physical_models.flash_boiling_enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws
+
+.. _physical_models_1:
+
+physical_models
+===============
+
+.. _physical_models_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.physical_models_1
+
+.. rubric:: Attributes
+
+==================================================================   =========================================
+
+Attribute                                                                                              Summary
+
+==================================================================   =========================================
+:ref:`custom_laws <custom_laws>`                                      Lagrangian custom particle law settings.
+
+:ref:`droplet_breakup <droplet_breakup>`                                 Lagrangian droplet break-up settings.
+
+:ref:`flash_boiling_enabled <flash_boiling_enabled>`                                    Enable flash boiling?.
+
+:ref:`heat_exchange <heat_exchange>`                                        Lagrangian heat transfer settings.
+
+:ref:`particle_drag <particle_drag>`                                           Lagrangian drag model settings.
+
+:ref:`particle_rotation <particle_rotation>`                            Lagrangian particle rotation settings.
+
+:ref:`rough_wall_treatment_enabled <rough_wall_treatment_enabled>`               Enable rough wall treatment?.
+
+:ref:`turbulent_dispersion <turbulent_dispersion>`                   Lagrangian turbulent dispersion settings.
+
+==================================================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.flash_boiling_enabled = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.rough_wall_treatment_enabled = True
+

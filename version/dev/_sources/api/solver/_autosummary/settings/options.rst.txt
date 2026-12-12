@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.polyhedra.options, mesh.polyhedra.options, solver_session.settings.mesh.polyhedra.options.migrate_and_reorder, mesh.polyhedra.options.migrate_and_reorder, solver_session.settings.mesh.polyhedra.options.preserve_boundary_layer, mesh.polyhedra.options.preserve_boundary_layer, solver_session.settings.mesh.polyhedra.options.preserve_interior_zones, mesh.polyhedra.options.preserve_interior_zones
+
+.. _options:
+
+options
+=======
+
+.. _options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`polyhedra <polyhedra>`.\ :ref:`options <options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options
+
+.. rubric:: Attributes
+
+========================================================   =============================================================================================
+
+Attribute                                                                                                                                        Summary
+
+========================================================   =============================================================================================
+:ref:`migrate_and_reorder <migrate_and_reorder>`           Specifies whether to perform migration and reordering at the end of the polyhedra conversion.
+
+:ref:`preserve_boundary_layer <preserve_boundary_layer>`                                                                          0 = Decide at runtime.
+
+:ref:`preserve_interior_zones <preserve_interior_zones>`                     Name pattern of interior zones to be preserved during polyhedra conversion.
+
+========================================================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.polyhedra.options.migrate_and_reorder = True
+   solver_session.settings.mesh.polyhedra.options.preserve_boundary_layer = "decide-at-runtime"  # one of: decide-at-runtime, never-preserve, always-preserve
+   solver_session.settings.mesh.polyhedra.options.preserve_interior_zones = "name"
+

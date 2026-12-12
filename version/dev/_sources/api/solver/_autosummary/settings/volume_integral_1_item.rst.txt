@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.volume_integral.<name>, design.observables.definitions.volume_integral.<name>, solver_session.settings.design.observables.definitions.volume_integral.<name>.name, design.observables.definitions.volume_integral.<name>.name, solver_session.settings.design.observables.definitions.volume_integral.<name>.integral_type, design.observables.definitions.volume_integral.<name>.integral_type, solver_session.settings.design.observables.definitions.volume_integral.<name>.field_variable, design.observables.definitions.volume_integral.<name>.field_variable, solver_session.settings.design.observables.definitions.volume_integral.<name>.target_field, design.observables.definitions.volume_integral.<name>.target_field, solver_session.settings.design.observables.definitions.volume_integral.<name>.integration_domain, design.observables.definitions.volume_integral.<name>.integration_domain, solver_session.settings.design.observables.definitions.volume_integral.<name>.zones, design.observables.definitions.volume_integral.<name>.zones, solver_session.settings.design.observables.definitions.volume_integral.<name>.location, design.observables.definitions.volume_integral.<name>.location, solver_session.settings.design.observables.definitions.volume_integral.<name>.box_bounds, design.observables.definitions.volume_integral.<name>.box_bounds, solver_session.settings.design.observables.definitions.volume_integral.<name>.cell_register, design.observables.definitions.volume_integral.<name>.cell_register, solver_session.settings.design.observables.definitions.volume_integral.<name>.field_direction, design.observables.definitions.volume_integral.<name>.field_direction, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>, design.gradient_based.observables.definitions.volume_integral.<name>, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.name, design.gradient_based.observables.definitions.volume_integral.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.integral_type, design.gradient_based.observables.definitions.volume_integral.<name>.integral_type, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.field_variable, design.gradient_based.observables.definitions.volume_integral.<name>.field_variable, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.target_field, design.gradient_based.observables.definitions.volume_integral.<name>.target_field, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.integration_domain, design.gradient_based.observables.definitions.volume_integral.<name>.integration_domain, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.zones, design.gradient_based.observables.definitions.volume_integral.<name>.zones, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.location, design.gradient_based.observables.definitions.volume_integral.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.box_bounds, design.gradient_based.observables.definitions.volume_integral.<name>.box_bounds, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.cell_register, design.gradient_based.observables.definitions.volume_integral.<name>.cell_register, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.field_direction, design.gradient_based.observables.definitions.volume_integral.<name>.field_direction
+
+.. _volume_integral_1_item:
+
+volume_integral_item
+====================
+
+.. _volume_integral_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`volume_integral <volume_integral_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`volume_integral <volume_integral_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_integral_1_item
+
+.. rubric:: Attributes
+
+==============================================   ===============================================
+
+Attribute                                                                                Summary
+
+==============================================   ===============================================
+:ref:`box_bounds <box_bounds>`                                The box bounds for the box region.
+
+:ref:`cell_register <cell_register>`                                     Integral cell register.
+
+:ref:`field_direction <field_direction>`                               Integral field direction.
+
+:ref:`field_variable <field_variable_2>`             The field variable for the volume integral.
+
+:ref:`integral_type <integral_type_1>`                              The type of volume integral.
+
+:ref:`integration_domain <integration_domain>`   The integration domain for the volume integral.
+
+:ref:`location <location_4>`                                                         The object.
+
+:ref:`name <name_5>`                                                         Name of the object.
+
+:ref:`target_field <target_field>`                                        Target field variable.
+
+:ref:`zones <zones_14>`                                                        Integral volumes.
+
+==============================================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <volume_integral_1_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.volume_integral["name"].box_bounds = [1.0]
+   solver_session.settings.design.observables.definitions.volume_integral["name"].cell_register = "name"
+   solver_session.settings.design.observables.definitions.volume_integral["name"].field_direction = [1.0]
+   solver_session.settings.design.observables.definitions.volume_integral["name"].field_variable = "name"
+   solver_session.settings.design.observables.definitions.volume_integral["name"].integral_type = "name"
+   solver_session.settings.design.observables.definitions.volume_integral["name"].integration_domain = "box-region"  # one of: box-region, zones, cell-register
+   solver_session.settings.design.observables.definitions.volume_integral["name"].name = "name"
+   solver_session.settings.design.observables.definitions.volume_integral["name"].target_field = "name"
+   solver_session.settings.design.observables.definitions.volume_integral["name"].zones = ["name"]
+

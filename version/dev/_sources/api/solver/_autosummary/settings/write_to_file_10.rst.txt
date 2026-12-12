@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.write_to_file, design.sensitivity_analysis.postprocessing.reporting.write_to_file
+
+.. _write_to_file_10:
+
+write_to_file
+=============
+
+.. _write_to_file_10_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`postprocessing <postprocessing>`.\ :ref:`reporting <reporting>`.\ :ref:`write_to_file <write_to_file_10>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_to_file_10
+
+.. rubric:: Arguments
+
+==================================   ====================
+
+Argument                                          Summary
+
+==================================   ====================
+:ref:`append_data <append_data_1>`   Append data to file.
+
+:ref:`file_name <file_name_51>`                File name.
+
+==================================   ====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.write_to_file(file_name="file-name", append_data=True)
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _update_mesh_interfaces:
+
+update_mesh_interfaces
+======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.update_mesh_interfaces
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.mesh_motion(dt=1.0, steps=1, display_grid=True, display_frequency=1, save_picture=True, enable_autosave=True, update_mesh_interfaces=True, update_overset_interfaces=True, update_monitors=True, pseudo_dt=1.0, update=True)
+

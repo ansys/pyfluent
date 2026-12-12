@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _write_flamelet_file:
+
+write_flamelet_file
+===================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_flamelet_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.write_flamelet_cmd(write_flamelet_file="file-name")
+

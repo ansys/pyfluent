@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attribute.arrow_space, results.graphics.pathline.<name>.style_attribute.arrow_space
+
+.. _arrow_space:
+
+arrow_space
+===========
+
+.. _arrow_space_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute>`.\ :ref:`arrow_space <arrow_space>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.arrow_space
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.arrow_space = 1.0
+

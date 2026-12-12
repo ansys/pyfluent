@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.dpm_sample_contour_plots, results.report.discrete_phase.histogram.dpm_sample_contour_plots
+
+.. _dpm_sample_contour_plots:
+
+dpm_sample_contour_plots
+========================
+
+.. _dpm_sample_contour_plots_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`dpm_sample_contour_plots <dpm_sample_contour_plots>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dpm_sample_contour_plots
+
+.. rubric:: Arguments
+
+==================================================================================   =================================================================================================================================================================================================================
+
+Argument                                                                                                                                                                                                                                                                                       Summary
+
+==================================================================================   =================================================================================================================================================================================================================
+:ref:`interval_size <interval_size>`                                                 Define the spatial resolution of the DPM Sample Contour Plots. Higher resolution (i.e. a smaller interval size) may cause noisy plots and data points representing too few statistical events in the sample file.
+
+:ref:`sample_name <sample_name>`                                                                                                                                                     Pick a sample, for which a .dpm sample file of the same name is available, for creating DPM Sample Contour Plots.
+
+:ref:`writing_radial_profile_files_enabled <writing_radial_profile_files_enabled>`                       If the plane is (parallel to) a cartesian coordinate plane, instead of producing the Expressions for DPM Sample Contour Plots, calculate radial profiles and write them into .csv data files.
+
+==================================================================================   =================================================================================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.dpm_sample_contour_plots(sample_name="name", interval_size=1.0, writing_radial_profile_files_enabled=True)
+

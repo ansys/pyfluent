@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage, solution.controls.advanced.expert.pseudo_time_method_usage
+
+.. _pseudo_time_method_usage:
+
+pseudo_time_method_usage
+========================
+
+.. _pseudo_time_method_usage_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`.\ :ref:`pseudo_time_method_usage <pseudo_time_method_usage>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pseudo_time_method_usage
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage.get_object_names()
+   solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage["name"]
+

@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, setup.physics.boundaries.fan.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.tangential_velocity_polynomial_coeff, setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.tangential_velocity_polynomial_coeff, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, solver_session.settings.setup.boundary_conditions.fan.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff, setup.boundary_conditions.fan.<name>.swirl_velocity_specification.tangential_velocity_polynomial_coeff
+
+.. _tangential_velocity_polynomial_coeff:
+
+tangential_velocity_polynomial_coeff
+====================================
+
+.. _tangential_velocity_polynomial_coeff_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`tangential_velocity_polynomial_coeff <tangential_velocity_polynomial_coeff>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`tangential_velocity_polynomial_coeff <tangential_velocity_polynomial_coeff>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`tangential_velocity_polynomial_coeff <tangential_velocity_polynomial_coeff>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`tangential_velocity_polynomial_coeff <tangential_velocity_polynomial_coeff>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`tangential_velocity_polynomial_coeff <tangential_velocity_polynomial_coeff>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tangential_velocity_polynomial_coeff
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <tangential_velocity_polynomial_coeff_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].swirl_velocity_specification.tangential_velocity_polynomial_coeff = [1.0]
+

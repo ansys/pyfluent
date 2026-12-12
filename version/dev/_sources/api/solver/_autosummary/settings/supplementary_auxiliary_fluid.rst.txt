@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.enable, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.enable, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.temperature, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.temperature, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.quality, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.quality
+
+.. _supplementary_auxiliary_fluid:
+
+supplementary_auxiliary_fluid
+=============================
+
+.. _supplementary_auxiliary_fluid_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`supplementary_auxiliary_fluid <supplementary_auxiliary_fluid>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.supplementary_auxiliary_fluid
+
+.. rubric:: Attributes
+
+========================================   =============================================================
+
+Attribute                                                                                        Summary
+
+========================================   =============================================================
+:ref:`enable <enable_8>`                                    Enable supplementary auxiliary fluid stream.
+
+:ref:`mass_flow_rate <mass_flow_rate_1>`   The total supplementary auxiliary fluid mass flow rate value.
+
+:ref:`quality <quality_1>`                        Inlet quality [0, 1] for two-phase supplementary flow.
+
+:ref:`temperature <temperature>`                    The supplementary auxiliary fluid temperature value.
+
+========================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.supplementary_auxiliary_fluid.enable = True
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.supplementary_auxiliary_fluid.quality = 1.0
+

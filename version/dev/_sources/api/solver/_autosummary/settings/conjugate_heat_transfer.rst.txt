@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer, parallel.multidomain.conjugate_heat_transfer, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.enabled, parallel.multidomain.conjugate_heat_transfer.enabled, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set, parallel.multidomain.conjugate_heat_transfer.set
+
+.. _conjugate_heat_transfer:
+
+conjugate_heat_transfer
+=======================
+
+.. _conjugate_heat_transfer_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.conjugate_heat_transfer
+
+.. rubric:: Attributes
+
+===========================   =======================================================
+
+Attribute                                                                     Summary
+
+===========================   =======================================================
+:ref:`enabled <enabled_88>`   Enable/disable loosely coupled conjugate heat transfer.
+
+:ref:`set <set_5>`                                                    The set object.
+
+===========================   =======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.enabled = True
+

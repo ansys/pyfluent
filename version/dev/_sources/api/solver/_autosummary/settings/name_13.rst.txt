@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _name_13:
+
+name
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_13
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations.create(name="name", value=1.0)
+

@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.surface_cells.<name>, results.surfaces.surface_cells.<name>, solver_session.settings.results.surfaces.surface_cells.<name>.name, results.surfaces.surface_cells.<name>.name, solver_session.settings.results.surfaces.surface_cells.<name>.surface, results.surfaces.surface_cells.<name>.surface
+
+.. _surface_cells_item:
+
+surface_cells_item
+==================
+
+.. _surface_cells_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`surface_cells <surface_cells>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_cells_item
+
+.. rubric:: Attributes
+
+==========================   ===================
+
+Attribute                                Summary
+
+==========================   ===================
+:ref:`name <name_5>`         Name of the object.
+
+:ref:`surface <surface_4>`              Surface.
+
+==========================   ===================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.surface_cells["name"].name = "name"
+   solver_session.settings.results.surfaces.surface_cells["name"].surface = "name"
+
+   solver_session.settings.results.surfaces.surface_cells["name"].display()
+

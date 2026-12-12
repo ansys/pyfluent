@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports.view_simulation_report, results.report.simulation_reports.view_simulation_report
+
+.. _view_simulation_report:
+
+view_simulation_report
+======================
+
+.. _view_simulation_report_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`.\ :ref:`view_simulation_report <view_simulation_report>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.view_simulation_report
+
+.. rubric:: Arguments
+
+==================================   =============================================
+
+Argument                                                                   Summary
+
+==================================   =============================================
+:ref:`report_name <report_name_1>`   Simulation report to be displayed in the TUI.
+
+==================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.view_simulation_report(report_name="name")
+

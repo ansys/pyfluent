@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced.predefined_workflow.enabled, setup.models.pemfc.advanced.predefined_workflow.enabled
+
+.. _enabled_48:
+
+enabled
+=======
+
+.. _enabled_48_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`predefined_workflow <predefined_workflow>`.\ :ref:`enabled <enabled_48>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_48
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.predefined_workflow.enabled = True
+

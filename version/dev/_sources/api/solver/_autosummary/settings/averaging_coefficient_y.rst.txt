@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.averaging_coefficient_y, setup.materials.droplet_particle.<name>.averaging_coefficient_y, solver_session.settings.setup.materials.droplet_particle.<name>.averaging_coefficient_y.option, setup.materials.droplet_particle.<name>.averaging_coefficient_y.option, solver_session.settings.setup.materials.droplet_particle.<name>.averaging_coefficient_y.value, setup.materials.droplet_particle.<name>.averaging_coefficient_y.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y, setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.averaging_coefficient_y, setup.materials.particle_mixture.<name>.species.material.<name>.averaging_coefficient_y, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.averaging_coefficient_y.option, setup.materials.particle_mixture.<name>.species.material.<name>.averaging_coefficient_y.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.averaging_coefficient_y.value, setup.materials.particle_mixture.<name>.species.material.<name>.averaging_coefficient_y.value, solver_session.settings.setup.materials.particle_mixture.<name>.averaging_coefficient_y, setup.materials.particle_mixture.<name>.averaging_coefficient_y, solver_session.settings.setup.materials.particle_mixture.<name>.averaging_coefficient_y.option, setup.materials.particle_mixture.<name>.averaging_coefficient_y.option, solver_session.settings.setup.materials.particle_mixture.<name>.averaging_coefficient_y.value, setup.materials.particle_mixture.<name>.averaging_coefficient_y.value
+
+.. _averaging_coefficient_y:
+
+averaging_coefficient_y
+=======================
+
+.. _averaging_coefficient_y_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`averaging_coefficient_y <averaging_coefficient_y>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`averaging_coefficient_y <averaging_coefficient_y>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`averaging_coefficient_y <averaging_coefficient_y>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`averaging_coefficient_y <averaging_coefficient_y>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.averaging_coefficient_y
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <averaging_coefficient_y_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].averaging_coefficient_y.option = "name"
+   solver_session.settings.setup.materials.droplet_particle["name"].averaging_coefficient_y.value = 1.0
+

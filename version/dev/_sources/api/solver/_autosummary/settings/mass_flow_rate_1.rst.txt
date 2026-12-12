@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.option, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.option, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.value, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.value, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.polynomial, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.polynomial, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.piecewise_linear, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.piecewise_linear
+
+.. _mass_flow_rate_1:
+
+mass_flow_rate
+==============
+
+.. _mass_flow_rate_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`supplementary_auxiliary_fluid <supplementary_auxiliary_fluid>`.\ :ref:`mass_flow_rate <mass_flow_rate_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mass_flow_rate_1
+
+.. rubric:: Attributes
+
+============================================   ==================================================================
+
+Attribute                                                                                                 Summary
+
+============================================   ==================================================================
+:ref:`option <option_25>`                      The profile type: constant value, polynomial, or piecewise-linear.
+
+:ref:`piecewise_linear <piecewise_linear_1>`                     Ranges and values for piecewise-linear property.
+
+:ref:`polynomial <polynomial_1>`                                                             Polynomial settings.
+
+:ref:`value <value_14>`                                                                   Constant profile value.
+
+============================================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.supplementary_auxiliary_fluid.mass_flow_rate.option = "constant"  # one of: constant, polynomial, piecewise-linear
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.supplementary_auxiliary_fluid.mass_flow_rate.value = 1.0
+

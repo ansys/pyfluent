@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.gradient_based.enable, design.gradient_based.enable, solver_session.settings.design.geometry.enable, design.geometry.enable, solver_session.settings.design.enable, design.enable
+
+.. _enable_54:
+
+enable
+======
+
+.. deprecated:: Ansys Fluent 2026 R1
+
+.. _enable_54_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`enable <enable_54>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`geometry <geometry_14>`.\ :ref:`enable <enable_54>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`enable <enable_54>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_54
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <enable_54_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.gradient_based.enable()
+

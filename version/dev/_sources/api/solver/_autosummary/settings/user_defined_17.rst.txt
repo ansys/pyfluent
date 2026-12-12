@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.user_defined, setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.user_defined
+
+.. _user_defined_17:
+
+user_defined
+============
+
+.. _user_defined_17_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition_sst <transition_sst>`.\ :ref:`roughness_correlation <roughness_correlation>`.\ :ref:`geometric_roughness_height <geometric_roughness_height>`.\ :ref:`user_defined <user_defined_17>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_17
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.user_defined = "name"
+

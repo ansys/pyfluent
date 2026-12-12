@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.create, setup.dynamic_mesh.dynamic_zones.create
+
+.. _create_12:
+
+create
+======
+
+.. _create_12_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`.\ :ref:`create <create_12>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_12
+
+.. rubric:: Arguments
+
+======================================   =========================================================
+
+Argument                                                                                   Summary
+
+======================================   =========================================================
+:ref:`physics_region <physics_region>`   Physics region for which you want to create dynamic mesh.
+
+:ref:`zone <zone_3>`                               Zone for which you want to create dynamic mesh.
+
+======================================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones.create(physics_region="name", zone="name")
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.<name>.translation, setup.turbomachinery.periodic_instances.<name>.translation, solver_session.settings.results.graphics.periodic_instances.<name>.translation, results.graphics.periodic_instances.<name>.translation
+
+.. _translation:
+
+translation
+===========
+
+.. _translation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`translation <translation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`translation <translation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.translation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <translation_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].translation = [1.0]
+

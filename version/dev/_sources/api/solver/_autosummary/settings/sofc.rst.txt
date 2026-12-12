@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc, setup.models.sofc, solver_session.settings.setup.models.sofc.enabled, setup.models.sofc.enabled, solver_session.settings.setup.models.sofc.model_parameters, setup.models.sofc.model_parameters, solver_session.settings.setup.models.sofc.electrochemistry, setup.models.sofc.electrochemistry, solver_session.settings.setup.models.sofc.electrolyte_porous, setup.models.sofc.electrolyte_porous, solver_session.settings.setup.models.sofc.electric_field, setup.models.sofc.electric_field, solver_session.settings.setup.models.sofc.customized_udf, setup.models.sofc.customized_udf
+
+.. _sofc:
+
+sofc
+====
+
+.. _sofc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sofc
+
+.. rubric:: Attributes
+
+==============================================   ======================================
+
+Attribute                                                                       Summary
+
+==============================================   ======================================
+:ref:`customized_udf <customized_udf>`                        Customized UDFs settings.
+
+:ref:`electric_field <electric_field>`                   Electric field model settings.
+
+:ref:`electrochemistry <electrochemistry>`               The electrochemistry settings.
+
+:ref:`electrolyte_porous <electrolyte_porous>`   Electrolyte and porous zones settings.
+
+:ref:`enabled <enabled_44>`                                   Enable/diable SOFC model.
+
+:ref:`model_parameters <model_parameters>`               The model parameters settings.
+
+==============================================   ======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.enabled = True
+

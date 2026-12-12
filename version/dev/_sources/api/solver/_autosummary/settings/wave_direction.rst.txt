@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.wave_direction, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.<name>.wave_direction
+
+.. _wave_direction:
+
+wave_direction
+==============
+
+.. _wave_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_group_properties <perdisp_group_properties>`\ ``["name"]``.\ :ref:`wave_direction <wave_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wave_direction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties["name"].wave_direction = "forward"  # one of: forward, backward
+

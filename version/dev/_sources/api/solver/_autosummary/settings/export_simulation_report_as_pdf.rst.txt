@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports.export_simulation_report_as_pdf, results.report.simulation_reports.export_simulation_report_as_pdf
+
+.. _export_simulation_report_as_pdf:
+
+export_simulation_report_as_pdf
+===============================
+
+.. _export_simulation_report_as_pdf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`.\ :ref:`export_simulation_report_as_pdf <export_simulation_report_as_pdf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_simulation_report_as_pdf
+
+.. rubric:: Arguments
+
+======================================================   =======================================================================================================================================================
+
+Argument                                                                                                                                                                                                 Summary
+
+======================================================   =======================================================================================================================================================
+:ref:`file_name <file_name_37>`                          File name to export the simulation report as a PDF file. If saving with an active Fluent project, provide only a file name; otherwise include the path.
+
+:ref:`register_with_project <register_with_project_1>`                                                                                                                                   Register With Project?.
+
+:ref:`report_name <report_name_3>`                                                                                                                               Simulation report to be exported as a PDF file.
+
+======================================================   =======================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.export_simulation_report_as_pdf(report_name="name", register_with_project=True, file_name="report.pdf")
+

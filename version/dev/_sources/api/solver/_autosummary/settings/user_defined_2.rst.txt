@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.user_defined, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.user_defined, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.user_defined, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.user_defined
+
+.. _user_defined_2:
+
+user_defined
+============
+
+.. _user_defined_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`tke_prandtl_number <tke_prandtl_number>`.\ :ref:`user_defined <user_defined_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_epsilon <k_epsilon>`.\ :ref:`coefficients <coefficients_5>`.\ :ref:`tke_prandtl_number <tke_prandtl_number>`.\ :ref:`user_defined <user_defined_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <user_defined_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.user_defined = "name"
+

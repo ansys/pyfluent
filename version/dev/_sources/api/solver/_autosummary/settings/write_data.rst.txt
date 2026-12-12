@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.write_data, file.write_data
+
+.. _write_data:
+
+write_data
+==========
+
+.. _write_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`write_data <write_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_data
+
+.. rubric:: Arguments
+
+====================================================   ==============================================================================
+
+Argument                                                                                                                      Summary
+
+====================================================   ==============================================================================
+:ref:`file_name <file_name_8>`                                                                    The name of the data file to write.
+
+:ref:`register_with_project <register_with_project>`   Specifies whether to register the written file with the active Fluent project.
+
+====================================================   ==============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.write_data(file_name="data-file-name", register_with_project=True)
+

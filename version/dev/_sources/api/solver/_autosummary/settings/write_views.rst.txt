@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.write_views, results.graphics.views.write_views
+
+.. _write_views:
+
+write_views
+===========
+
+.. _write_views_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`write_views <write_views>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_views
+
+.. rubric:: Arguments
+
+===============================   ==============================================================================
+
+Argument                                                                                                 Summary
+
+===============================   ==============================================================================
+:ref:`file_name <file_name_33>`                                          The name of the file to write views to.
+
+:ref:`view_list <view_list>`      Views to write to a file. If no views are selected, all views will be written.
+
+===============================   ==============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.write_views(file_name="file-name", view_list=["name"])
+

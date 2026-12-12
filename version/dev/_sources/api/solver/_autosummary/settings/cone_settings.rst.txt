@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.half_angle, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.half_angle, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.dispersion_angle, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.dispersion_angle, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.inner_radius, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.inner_radius, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.outer_radius, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.outer_radius, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.x_axis, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.x_axis, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.y_axis, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.y_axis, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.z_axis, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings.z_axis
+
+.. _cone_settings:
+
+cone_settings
+=============
+
+.. _cone_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`cone_settings <cone_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cone_settings
+
+.. rubric:: Attributes
+
+==========================================   =================
+
+Attribute                                              Summary
+
+==========================================   =================
+:ref:`dispersion_angle <dispersion_angle>`   Dispersion Angle.
+
+:ref:`half_angle <half_angle>`                Cone Half Angle.
+
+:ref:`inner_radius <inner_radius>`               Inner Radius.
+
+:ref:`outer_radius <outer_radius>`               Outer Radius.
+
+:ref:`x_axis <x_axis>`                                 X-Axis.
+
+:ref:`y_axis <y_axis>`                                 Y-Axis.
+
+:ref:`z_axis <z_axis>`                                 Z-Axis.
+
+==========================================   =================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.dispersion_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.half_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.inner_radius = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.outer_radius = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.x_axis = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.y_axis = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.cone_settings.z_axis = 1.0
+

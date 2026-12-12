@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable, results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.size_by, results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.size_by, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range, results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range_options, results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range_options
+
+.. _variable_1:
+
+variable
+========
+
+.. _variable_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute_1>`.\ :ref:`sphere_settings <sphere_settings>`.\ :ref:`options <options_21>`.\ :ref:`variable <variable_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.variable_1
+
+.. rubric:: Attributes
+
+======================================   ================================
+
+Attribute                                                         Summary
+
+======================================   ================================
+:ref:`range <range_5>`                   Range using the min max options.
+
+:ref:`range_options <range_options_2>`              Min max of the range.
+
+:ref:`size_by <size_by_1>`                         The size by attribute.
+
+======================================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.sphere_settings.options.variable.size_by = "name"
+

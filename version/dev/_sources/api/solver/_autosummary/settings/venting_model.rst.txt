@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.venting_model, setup.models.battery.advanced_models.venting_model, solver_session.settings.setup.models.battery.advanced_models.venting_model.enabled, setup.models.battery.advanced_models.venting_model.enabled, solver_session.settings.setup.models.battery.advanced_models.venting_model.venting_gas_phase, setup.models.battery.advanced_models.venting_model.venting_gas_phase, solver_session.settings.setup.models.battery.advanced_models.venting_model.gas_release_faces, setup.models.battery.advanced_models.venting_model.gas_release_faces, solver_session.settings.setup.models.battery.advanced_models.venting_model.reacting_model, setup.models.battery.advanced_models.venting_model.reacting_model, solver_session.settings.setup.models.battery.advanced_models.venting_model.rate_method, setup.models.battery.advanced_models.venting_model.rate_method, solver_session.settings.setup.models.battery.advanced_models.venting_model.one_mass, setup.models.battery.advanced_models.venting_model.one_mass, solver_session.settings.setup.models.battery.advanced_models.venting_model.four_sei, setup.models.battery.advanced_models.venting_model.four_sei, solver_session.settings.setup.models.battery.advanced_models.venting_model.four_pe, setup.models.battery.advanced_models.venting_model.four_pe, solver_session.settings.setup.models.battery.advanced_models.venting_model.four_ne, setup.models.battery.advanced_models.venting_model.four_ne, solver_session.settings.setup.models.battery.advanced_models.venting_model.four_e, setup.models.battery.advanced_models.venting_model.four_e, solver_session.settings.setup.models.battery.advanced_models.venting_model.n_eqn_mass, setup.models.battery.advanced_models.venting_model.n_eqn_mass, solver_session.settings.setup.models.battery.advanced_models.venting_model.trigger_t, setup.models.battery.advanced_models.venting_model.trigger_t, solver_session.settings.setup.models.battery.advanced_models.venting_model.rate_file, setup.models.battery.advanced_models.venting_model.rate_file, solver_session.settings.setup.models.battery.advanced_models.venting_model.gas_composition, setup.models.battery.advanced_models.venting_model.gas_composition
+
+.. _venting_model:
+
+venting_model
+=============
+
+.. _venting_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`venting_model <venting_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.venting_model
+
+.. rubric:: Attributes
+
+============================================   ====================================================================================
+
+Attribute                                                                                                                   Summary
+
+============================================   ====================================================================================
+:ref:`enabled <enabled_40>`                                                                           Enable battery venting model.
+
+:ref:`four_e <four_e>`                         Total gas release due to electrolyte decomposition reaction in the 4-eq abuse model.
+
+:ref:`four_ne <four_ne>`                                              Total gas release due to NE-reaction in the 4-eq abuse model.
+
+:ref:`four_pe <four_pe>`                                              Total gas release due to PE-reaction in the 4-eq abuse model.
+
+:ref:`four_sei <four_sei>`                                           Total gas release due to SEI-reaction in the 4-eq abuse model.
+
+:ref:`gas_composition <gas_composition>`                                                            Define venting gas composition.
+
+:ref:`gas_release_faces <gas_release_faces>`                                                             Venting gas release faces.
+
+:ref:`n_eqn_mass <n_eqn_mass>`                                Total gas release due to each abuse reaction in the N-eq abuse model.
+
+:ref:`one_mass <one_mass>`                                                       Total venting gas release in the 1-eq abuse model.
+
+:ref:`rate_file <rate_file>`                                                      File name of the venting gas release information.
+
+:ref:`rate_method <rate_method>`                                               The venting gas release method in the venting model.
+
+:ref:`reacting_model <reacting_model>`                                             The species reaction model in the venting model.
+
+:ref:`trigger_t <trigger_t_1>`                                                         Trigger temperature for venting gas release.
+
+:ref:`venting_gas_phase <venting_gas_phase>`                                                             Venting gas release phase.
+
+============================================   ====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.enabled = True
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.four_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.four_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.four_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.four_sei = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.gas_composition = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.gas_release_faces = ["name"]
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.n_eqn_mass = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.one_mass = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.rate_file = "file-name"
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.rate_method = "from-abuse-reaction"  # one of: from-abuse-reaction, from-input-file
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.reacting_model = "species-transport-w/o-reaction"  # one of: species-transport-w/o-reaction, eddy-dissipation-model, eddy-dissipation/finite-rate-model
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.trigger_t = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.venting_gas_phase = "name"
+

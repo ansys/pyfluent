@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.options, design.optimizer.turbulence_model_design_tool.design_variables.options, solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.options.enable_turbulence_source_term, design.optimizer.turbulence_model_design_tool.design_variables.options.enable_turbulence_source_term, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.options, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.options, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.options.enable_turbulence_source_term, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.options.enable_turbulence_source_term
+
+.. _options_28:
+
+options
+=======
+
+.. _options_28_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`design_variables <design_variables>`.\ :ref:`options <options_28>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`design_variables <design_variables>`.\ :ref:`options <options_28>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_28
+
+.. rubric:: Attributes
+
+====================================================================   ===============================
+
+Attribute                                                                                      Summary
+
+====================================================================   ===============================
+:ref:`enable_turbulence_source_term <enable_turbulence_source_term>`   Enable turbulence source term?.
+
+====================================================================   ===============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <options_28_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.options.enable_turbulence_source_term = True
+

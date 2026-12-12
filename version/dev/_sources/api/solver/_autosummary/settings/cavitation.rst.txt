@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.schnerr_evap_coeff, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.schnerr_evap_coeff, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.schnerr_cond_coeff, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.schnerr_cond_coeff, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.max_vapor_pressure_ratio, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.max_vapor_pressure_ratio, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.min_vapor_pressure, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.min_vapor_pressure, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.display_clipped_pressure, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.display_clipped_pressure, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.p_limit_method, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.p_limit_method, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.turbulent_diffusion, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.turbulent_diffusion, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.old_treatment_for_turbulent_diffusion, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.old_treatment_for_turbulent_diffusion
+
+.. _cavitation:
+
+cavitation
+==========
+
+.. _cavitation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`heat_mass_transfer <heat_mass_transfer_1>`.\ :ref:`cavitation <cavitation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cavitation
+
+.. rubric:: Attributes
+
+====================================================================================   ==============================================================================================================
+
+Attribute                                                                                                                                                                                     Summary
+
+====================================================================================   ==============================================================================================================
+:ref:`display_clipped_pressure <display_clipped_pressure>`                                   Clipped pressure is just used for the properties evaluation. Mass Transfer Rate uses unclipped pressure.
+
+:ref:`max_vapor_pressure_ratio <max_vapor_pressure_ratio>`                                                                   Maximum limit on vapor pressure after turbulence and thermal correction.
+
+:ref:`min_vapor_pressure <min_vapor_pressure>`                                                                                                     Minimum vapor pressure limit for cavitation model.
+
+:ref:`old_treatment_for_turbulent_diffusion <old_treatment_for_turbulent_diffusion>`   Old turbulent diffusion treatment is applicable to two phase flow when vapor is selected as a secondary phase.
+
+:ref:`p_limit_method <p_limit_method>`                                                      It provides the pressure limit during properties calculation when pressure goes below the vapor pressure.
+
+:ref:`schnerr_cond_coeff <schnerr_cond_coeff>`                                                                                                      Condensation coefficient for Schnerr-Sauer model.
+
+:ref:`schnerr_evap_coeff <schnerr_evap_coeff>`                                                                                                       Evaporation coefficient for Schnerr-Sauer model.
+
+:ref:`turbulent_diffusion <turbulent_diffusion>`                                                              New turbulent diffusion treatment is applicable to N-phase flow when one of the phases 
+
+====================================================================================   ==============================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.display_clipped_pressure = True
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.max_vapor_pressure_ratio = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.min_vapor_pressure = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.old_treatment_for_turbulent_diffusion = True
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.p_limit_method = "local-pvap-min"  # one of: local-pvap-min, global-pvap-min, pabs-min
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.schnerr_cond_coeff = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.schnerr_evap_coeff = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation.turbulent_diffusion = True
+

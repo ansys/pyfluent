@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _face_zones:
+
+face_zones
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.face_zones
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.fuse_face_zones(face_zones=["name"], fused_zone_name="name")
+

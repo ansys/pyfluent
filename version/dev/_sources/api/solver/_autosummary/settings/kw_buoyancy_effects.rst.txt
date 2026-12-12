@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.kw_buoyancy_effects, setup.models.turbulence.options.kw_buoyancy_effects
+
+.. _kw_buoyancy_effects:
+
+kw_buoyancy_effects
+===================
+
+.. deprecated:: Ansys Fluent 2027 R1
+
+.. _kw_buoyancy_effects_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`kw_buoyancy_effects <kw_buoyancy_effects>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.kw_buoyancy_effects
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.kw_buoyancy_effects = 1
+

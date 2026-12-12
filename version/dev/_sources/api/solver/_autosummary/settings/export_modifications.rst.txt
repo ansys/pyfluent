@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.export_modifications, solution.calculation_activity.case_modification.export_modifications
+
+.. _export_modifications:
+
+export_modifications
+====================
+
+.. _export_modifications_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`export_modifications <export_modifications>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_modifications
+
+.. rubric:: Arguments
+
+==================================   ==================================
+
+Argument                                                        Summary
+
+==================================   ==================================
+:ref:`command_list <command_list>`   Case modification names to export.
+
+:ref:`file_name <file_name_28>`                   The default filename.
+
+==================================   ==================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.case_modification.export_modifications(command_list=["name"], file_name="file-name")
+

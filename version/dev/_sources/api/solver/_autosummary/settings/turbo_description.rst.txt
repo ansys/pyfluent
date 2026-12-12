@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.turbo_description, setup.turbomachinery.turbo_description, solver_session.settings.setup.turbomachinery.turbo_description.number_of_rows, setup.turbomachinery.turbo_description.number_of_rows, solver_session.settings.setup.turbomachinery.turbo_description.rotational_axis, setup.turbomachinery.turbo_description.rotational_axis, solver_session.settings.setup.turbomachinery.turbo_description.rows, setup.turbomachinery.turbo_description.rows
+
+.. _turbo_description:
+
+turbo_description
+=================
+
+.. _turbo_description_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_description <turbo_description>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbo_description
+
+.. rubric:: Attributes
+
+========================================   =====================================================================================================================================================
+
+Attribute                                                                                                                                                                                Summary
+
+========================================   =====================================================================================================================================================
+:ref:`number_of_rows <number_of_rows>`                                                                                                              Number of rows (stages) in the turbomachine.
+
+:ref:`rotational_axis <rotational_axis>`   Rotational axis vector of the turbomachine (X, Y, Z components). First axis extracted is set as machine axis, next axes are compared for consistency.
+
+:ref:`rows <rows_1>`                                                                                                Collection of turbomachine rows. Create rows and configure their properties.
+
+========================================   =====================================================================================================================================================
+
+.. rubric:: Methods
+
+==================================   ================================================================================================================================================================================================================
+
+Method                                                                                                                                                                                                                                        Summary
+
+==================================   ================================================================================================================================================================================================================
+:ref:`create <create_15>`            Create turbomachine description with specified number of rows. Each row will be initialized with default values that you need to configure. Enable 'Auto from Turbo Setup' to populate from Turbo Workflow data.
+
+:ref:`delete <delete_8>`                                                                                                                                                                                 Delete the current turbomachine description.
+
+:ref:`list_details <list_details>`                                                                                                                                                              Display the current turbomachine description details.
+
+==================================   ================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.turbo_description.number_of_rows = 1
+   solver_session.settings.setup.turbomachinery.turbo_description.rotational_axis = [1.0]
+
+   # component_type: one of: Axial Compressor, Radial Compressor, Axial Turbine, Radial Turbine
+   solver_session.settings.setup.turbomachinery.turbo_description.create(autofill_from_turbo_setup=True, component_type="Axial Compressor", number_of_rows=1)
+
+   solver_session.settings.setup.turbomachinery.turbo_description.delete()
+
+   solver_session.settings.setup.turbomachinery.turbo_description.list_details()
+

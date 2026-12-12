@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.water_corrosion_pre.input_parameters.ph_value, setup.models.species.water_corrosion_pre.input_parameters.ph_value
+
+.. _ph_value:
+
+ph_value
+========
+
+.. _ph_value_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`water_corrosion_pre <water_corrosion_pre>`.\ :ref:`input_parameters <input_parameters>`.\ :ref:`ph_value <ph_value>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ph_value
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.water_corrosion_pre.input_parameters.ph_value = 1.0
+

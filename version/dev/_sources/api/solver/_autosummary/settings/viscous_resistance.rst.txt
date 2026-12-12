@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.viscous_resistance, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.viscous_resistance, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.viscous_resistance, setup.cell_zone_conditions.fluid.<name>.porous_zone.viscous_resistance, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.viscous_resistance, setup.physics.volumes.fluid.<name>.porous_zone.viscous_resistance, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.viscous_resistance, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.viscous_resistance
+
+.. _viscous_resistance:
+
+viscous_resistance
+==================
+
+.. _viscous_resistance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`viscous_resistance <viscous_resistance>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`viscous_resistance <viscous_resistance>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`viscous_resistance <viscous_resistance>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`viscous_resistance <viscous_resistance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.viscous_resistance
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <viscous_resistance_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.viscous_resistance.list_properties(object_at=1)
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.viscous_resistance.resize(size=1)
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.viscous_resistance[0]
+

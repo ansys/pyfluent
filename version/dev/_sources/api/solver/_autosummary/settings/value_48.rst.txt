@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.solid_thread_weight.value, parallel.partition.set.solid_thread_weight.value
+
+.. _value_48:
+
+value
+=====
+
+.. _value_48_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`solid_thread_weight <solid_thread_weight>`.\ :ref:`value <value_48>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_48
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.solid_thread_weight.value = 1.0
+

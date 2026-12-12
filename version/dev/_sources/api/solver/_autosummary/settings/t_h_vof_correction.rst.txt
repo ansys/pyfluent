@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_vof_correction, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_vof_correction
+
+.. _t_h_vof_correction:
+
+t_h_vof_correction
+==================
+
+.. _t_h_vof_correction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`interphase_interactions <interphase_interactions>`.\ :ref:`turbulence_interaction <turbulence_interaction_1>`.\ :ref:`turbulent_interaction_troshko_hassan <turbulent_interaction_troshko_hassan>`.\ :ref:`t_h_vof_correction <t_h_vof_correction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.t_h_vof_correction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_vof_correction = True
+

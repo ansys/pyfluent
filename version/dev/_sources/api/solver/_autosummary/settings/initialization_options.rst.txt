@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options, solution.initialization.hybrid_init_options.general_settings.initialization_options, solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options.initial_pressure, solution.initialization.hybrid_init_options.general_settings.initialization_options.initial_pressure, solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options.external_aero, solution.initialization.hybrid_init_options.general_settings.initialization_options.external_aero, solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options.const_velocity, solution.initialization.hybrid_init_options.general_settings.initialization_options.const_velocity
+
+.. _initialization_options:
+
+initialization_options
+======================
+
+.. _initialization_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`hybrid_init_options <hybrid_init_options>`.\ :ref:`general_settings <general_settings_1>`.\ :ref:`initialization_options <initialization_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.initialization_options
+
+.. rubric:: Attributes
+
+==========================================   ====================================================
+
+Attribute                                                                                 Summary
+
+==========================================   ====================================================
+:ref:`const_velocity <const_velocity>`                Enable/Disable constant velocity magnitude.
+
+:ref:`external_aero <external_aero>`             Enable/Disable external-aero favorable settings.
+
+:ref:`initial_pressure <initial_pressure>`   Enable/Disable specified initial pressure on inlets.
+
+==========================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options.const_velocity = True
+   solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options.external_aero = True
+   solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options.initial_pressure = True
+

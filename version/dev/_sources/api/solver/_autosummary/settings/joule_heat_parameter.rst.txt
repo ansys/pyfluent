@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.enabled, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.enabled, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.value, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.value
+
+.. _joule_heat_parameter:
+
+joule_heat_parameter
+====================
+
+.. _joule_heat_parameter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`joule_heat_parameter <joule_heat_parameter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.joule_heat_parameter
+
+.. rubric:: Attributes
+
+===========================   ============================================
+
+Attribute                                                          Summary
+
+===========================   ============================================
+:ref:`enabled <enabled_43>`   Add joule heating as input parameter in ROM.
+
+:ref:`value <value_23>`                   Electric tab current in ROM run.
+
+===========================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.enabled = True
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.value = 1.0
+

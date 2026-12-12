@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.flow_boundary_coupling.specify_zones_to_activate, setup.models.system_coupling.flow_boundary_coupling.specify_zones_to_activate
+
+.. _specify_zones_to_activate:
+
+specify_zones_to_activate
+=========================
+
+.. _specify_zones_to_activate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`flow_boundary_coupling <flow_boundary_coupling>`.\ :ref:`specify_zones_to_activate <specify_zones_to_activate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.specify_zones_to_activate
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.flow_boundary_coupling.specify_zones_to_activate = ["name"]
+

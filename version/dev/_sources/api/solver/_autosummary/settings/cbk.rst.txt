@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.cbk, setup.materials.combusting_particle.<name>.combustion_model.cbk, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.cbk.option, setup.materials.combusting_particle.<name>.combustion_model.cbk.option, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.cbk.char_intrinsic_reactivity, setup.materials.combusting_particle.<name>.combustion_model.cbk.char_intrinsic_reactivity, solver_session.settings.setup.materials.combusting_particle.<name>.combustion_model.cbk.carbon_content_percentage, setup.materials.combusting_particle.<name>.combustion_model.cbk.carbon_content_percentage
+
+.. _cbk:
+
+cbk
+===
+
+.. _cbk_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustion_model <combustion_model>`.\ :ref:`cbk <cbk>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cbk
+
+.. rubric:: Attributes
+
+============================================================   ==================================
+
+Attribute                                                                                 Summary
+
+============================================================   ==================================
+:ref:`carbon_content_percentage <carbon_content_percentage>`   Carbon content %(DAF) correlation.
+
+:ref:`char_intrinsic_reactivity <char_intrinsic_reactivity>`           Char intrinsic reactivity.
+
+:ref:`option <option_52>`                                            CBK combustion model method.
+
+============================================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.cbk.carbon_content_percentage = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.cbk.char_intrinsic_reactivity = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].combustion_model.cbk.option = "builtin-correlation"  # one of: builtin-correlation, user-specified
+

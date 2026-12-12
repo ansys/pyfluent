@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.operating_density.method, setup.general.operating_conditions.operating_density.method
+
+.. _method:
+
+method
+======
+
+.. _method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`operating_density <operating_density>`.\ :ref:`method <method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.operating_density.method = "minimum-phase-averaged"  # one of: minimum-phase-averaged, primary-phase-averaged, mixture-averaged, user-input
+

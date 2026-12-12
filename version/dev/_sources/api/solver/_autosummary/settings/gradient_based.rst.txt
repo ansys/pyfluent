@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.gradient_based, design.gradient_based, solver_session.settings.design.gradient_based.enabled, design.gradient_based.enabled, solver_session.settings.design.gradient_based.observables, design.gradient_based.observables, solver_session.settings.design.gradient_based.design_tool, design.gradient_based.design_tool, solver_session.settings.design.gradient_based.optimizer, design.gradient_based.optimizer, solver_session.settings.design.gradient_based.utilities, design.gradient_based.utilities
+
+.. _gradient_based:
+
+gradient_based
+==============
+
+.. deprecated:: Ansys Fluent 2027 R1
+
+.. _gradient_based_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gradient_based
+
+.. rubric:: Attributes
+
+================================   ==================================
+
+Attribute                                                     Summary
+
+================================   ==================================
+:ref:`design_tool <design_tool>`   Gradient-based design tool object.
+
+:ref:`enabled <enabled_84>`          Toggle to enable adjoint module.
+
+:ref:`observables <observables>`          Adjoint observables object.
+
+:ref:`optimizer <optimizer>`         Gradient-based optimizer object.
+
+:ref:`utilities <utilities>`                Adjoint utilities object.
+
+================================   ==================================
+
+.. rubric:: Methods
+
+=========================   ====================================================================================
+
+Method                                                                                                   Summary
+
+=========================   ====================================================================================
+:ref:`enable <enable_54>`   Enables and loads adjoint module. Deprecated: use 'Enabled' boolean setting instead.
+
+=========================   ====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.gradient_based.enabled = True
+
+   solver_session.settings.design.gradient_based.enable()
+

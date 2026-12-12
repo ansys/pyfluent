@@ -1,0 +1,99 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>, setup.materials.particle_mixture.<name>.species.particle_species.<name>, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.name, setup.materials.particle_mixture.<name>.species.particle_species.<name>.name, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.chemical_formula, setup.materials.particle_mixture.<name>.species.particle_species.<name>.chemical_formula, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.density, setup.materials.particle_mixture.<name>.species.particle_species.<name>.density, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.viscosity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.viscosity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermal_conductivity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermal_conductivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model, setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.latent_heat, setup.materials.particle_mixture.<name>.species.particle_species.<name>.latent_heat, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction, setup.materials.particle_mixture.<name>.species.particle_species.<name>.volatile_fraction, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.heat_of_pyrolysis, setup.materials.particle_mixture.<name>.species.particle_species.<name>.heat_of_pyrolysis, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.binary_diffusivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure, setup.materials.particle_mixture.<name>.species.particle_species.<name>.diffusivity_reference_pressure, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_t, setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_t, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y, setup.materials.particle_mixture.<name>.species.particle_species.<name>.averaging_coefficient_y, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.vapor_pressure, setup.materials.particle_mixture.<name>.species.particle_species.<name>.vapor_pressure, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight, setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_temperature, setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_temperature, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.boiling_point, setup.materials.particle_mixture.<name>.species.particle_species.<name>.boiling_point, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermophoretic_co, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.scattering_factor, setup.materials.particle_mixture.<name>.species.particle_species.<name>.scattering_factor, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.emissivity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.emissivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.dpm_surften, setup.materials.particle_mixture.<name>.species.particle_species.<name>.dpm_surften, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.electric_conductivity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.electric_conductivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.dual_electric_conductivity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.dual_electric_conductivity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability, setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.charge_density, setup.materials.particle_mixture.<name>.species.particle_species.<name>.charge_density, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_entropy, setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_entropy, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy, setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature, setup.materials.particle_mixture.<name>.species.particle_species.<name>.reference_temperature
+
+.. _particle_species_item:
+
+particle_species_item
+=====================
+
+.. _particle_species_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_species_item
+
+.. rubric:: Attributes
+
+======================================================================   ==================================================
+
+Attribute                                                                                                           Summary
+
+======================================================================   ==================================================
+:ref:`averaging_coefficient_t <averaging_coefficient_t>`                        Material property: averaging-coefficient-t.
+
+:ref:`averaging_coefficient_y <averaging_coefficient_y>`                        Material property: averaging-coefficient-y.
+
+:ref:`binary_diffusivity <binary_diffusivity>`                                       Material property: binary-diffusivity.
+
+:ref:`boiling_point <boiling_point>`                                                      Material property: boiling-point.
+
+:ref:`charge_density <charge_density>`                                                   Material property: charge-density.
+
+:ref:`chemical_formula <chemical_formula>`                                                       Material chemical formula.
+
+:ref:`density <density_6>`                                                                      Material property: density.
+
+:ref:`diffusivity_reference_pressure <diffusivity_reference_pressure>`   Material property: diffusivity-reference-pressure.
+
+:ref:`dpm_surften <dpm_surften_1>`                                                          Material property: dpm-surften.
+
+:ref:`dual_electric_conductivity <dual_electric_conductivity>`               Material property: dual-electric-conductivity.
+
+:ref:`electric_conductivity <electric_conductivity>`                              Material property: electric-conductivity.
+
+:ref:`emissivity <emissivity_1>`                                                             Material property: emissivity.
+
+:ref:`formation_enthalpy <formation_enthalpy>`                                       Material property: formation-enthalpy.
+
+:ref:`formation_entropy <formation_entropy>`                                          Material property: formation-entropy.
+
+:ref:`heat_of_pyrolysis <heat_of_pyrolysis>`                                          Material property: heat-of-pyrolysis.
+
+:ref:`latent_heat <latent_heat_1>`                                                          Material property: latent-heat.
+
+:ref:`magnetic_permeability <magnetic_permeability>`                              Material property: magnetic-permeability.
+
+:ref:`molecular_weight <molecular_weight_5>`                                           Material property: molecular-weight.
+
+:ref:`name <name_16>`                                                                                        Material name.
+
+:ref:`reference_temperature <reference_temperature>`                              Material property: reference-temperature.
+
+:ref:`scattering_factor <scattering_factor_1>`                                        Material property: scattering-factor.
+
+:ref:`specific_heat <specific_heat_4>`                                                    Material property: specific-heat.
+
+:ref:`thermal_conductivity <thermal_conductivity_4>`                               Material property: thermal-conductivity.
+
+:ref:`thermolysis_model <thermolysis_model>`                                          Material property: thermolysis-model.
+
+:ref:`thermophoretic_co <thermophoretic_co>`                                          Material property: thermophoretic-co.
+
+:ref:`vapor_pressure <vapor_pressure_1>`                                                 Material property: vapor-pressure.
+
+:ref:`vaporization_model <vaporization_model>`                                       Material property: vaporization-model.
+
+:ref:`vaporization_temperature <vaporization_temperature>`                     Material property: vaporization-temperature.
+
+:ref:`viscosity <viscosity_2>`                                                                Material property: viscosity.
+
+:ref:`volatile_fraction <volatile_fraction>`                                          Material property: volatile-fraction.
+
+======================================================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.particle_mixture["name"].species.particle_species["name"].chemical_formula = "name"
+   solver_session.settings.setup.materials.particle_mixture["name"].species.particle_species["name"].name = "name"
+

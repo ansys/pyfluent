@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_values.ratio_of_specific_heats, setup.reference_values.ratio_of_specific_heats
+
+.. _ratio_of_specific_heats:
+
+ratio_of_specific_heats
+=======================
+
+.. _ratio_of_specific_heats_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_values <reference_values>`.\ :ref:`ratio_of_specific_heats <ratio_of_specific_heats>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ratio_of_specific_heats
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_values.ratio_of_specific_heats = 1.0
+

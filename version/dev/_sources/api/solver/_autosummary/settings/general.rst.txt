@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general, setup.general, solver_session.settings.setup.general.solver, setup.general.solver, solver_session.settings.setup.general.adjust_solver_defaults_based_on_setup, setup.general.adjust_solver_defaults_based_on_setup, solver_session.settings.setup.general.operating_conditions, setup.general.operating_conditions, solver_session.settings.setup.general.units_settings, setup.general.units_settings, solver_session.settings.setup.general.impedance_data_fitting, setup.general.impedance_data_fitting
+
+.. _general:
+
+general
+=======
+
+.. _general_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.general
+
+.. rubric:: Attributes
+
+====================================================================================   ===============================================================
+
+Attribute                                                                                                                                      Summary
+
+====================================================================================   ===============================================================
+:ref:`adjust_solver_defaults_based_on_setup <adjust_solver_defaults_based_on_setup>`      Enable/disable adjustment of solver defaults based on setup.
+
+:ref:`impedance_data_fitting <impedance_data_fitting>`                                                              The impedance data fitting object.
+
+:ref:`operating_conditions <operating_conditions>`                                                            Operating conditions for the simulation.
+
+:ref:`solver <solver>`                                                                 The solver type, 2D space, velocity formulation and time model.
+
+:ref:`units_settings <units_settings>`                                                                                                  Units options.
+
+====================================================================================   ===============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.adjust_solver_defaults_based_on_setup = True
+

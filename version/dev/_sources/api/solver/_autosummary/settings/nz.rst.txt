@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_option.cell_clustering.nz, setup.models.battery.solution_option.cell_clustering.nz
+
+.. _nz:
+
+nz
+==
+
+.. _nz_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_option <solution_option>`.\ :ref:`cell_clustering <cell_clustering>`.\ :ref:`nz <nz>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nz
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.nz = 1
+

@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.range_options, results.graphics.pathline.<name>.range_options, solver_session.settings.results.graphics.pathline.<name>.range_options.auto_range, results.graphics.pathline.<name>.range_options.auto_range, solver_session.settings.results.graphics.pathline.<name>.range_options.minimum, results.graphics.pathline.<name>.range_options.minimum, solver_session.settings.results.graphics.pathline.<name>.range_options.maximum, results.graphics.pathline.<name>.range_options.maximum, solver_session.settings.results.graphics.particle_track.<name>.range_options, results.graphics.particle_track.<name>.range_options, solver_session.settings.results.graphics.particle_track.<name>.range_options.auto_range, results.graphics.particle_track.<name>.range_options.auto_range, solver_session.settings.results.graphics.particle_track.<name>.range_options.minimum, results.graphics.particle_track.<name>.range_options.minimum, solver_session.settings.results.graphics.particle_track.<name>.range_options.maximum, results.graphics.particle_track.<name>.range_options.maximum
+
+.. _range_options_1:
+
+range_options
+=============
+
+.. _range_options_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`range_options <range_options_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`range_options <range_options_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.range_options_1
+
+.. rubric:: Attributes
+
+================================   ===================================================================================================
+
+Attribute                                                                                                                      Summary
+
+================================   ===================================================================================================
+:ref:`auto_range <auto_range_1>`   Auto calculate the minimum and maximum values of the scalar field will be the limits of that field.
+
+:ref:`maximum <maximum_6>`                                      The maximum field value, which can be computed when you click Compute.
+
+:ref:`minimum <minimum_6>`                                      The minimum field value, which can be computed when you click Compute.
+
+================================   ===================================================================================================
+
+.. rubric:: Methods
+
+==========================   ================================
+
+Method                                                Summary
+
+==========================   ================================
+:ref:`compute <compute_8>`   Update min-max for Range object.
+
+==========================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <range_options_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].range_options.auto_range = True
+   solver_session.settings.results.graphics.pathline["name"].range_options.maximum = 1.0
+   solver_session.settings.results.graphics.pathline["name"].range_options.minimum = 1.0
+
+   solver_session.settings.results.graphics.pathline["name"].range_options.compute()
+

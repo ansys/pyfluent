@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_method, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_method
+
+.. _ia_method:
+
+ia_method
+=========
+
+.. _ia_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`intf_area <intf_area>`\ ``[0]``.\ :ref:`ia_method <ia_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ia_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_method = "name"
+

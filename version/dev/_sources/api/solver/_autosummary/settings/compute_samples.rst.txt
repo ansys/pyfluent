@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.sampling_and_erosion.compute_samples, results.report.discrete_phase.sampling_and_erosion.compute_samples
+
+.. _compute_samples:
+
+compute_samples
+===============
+
+.. _compute_samples_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`sampling_and_erosion <sampling_and_erosion>`.\ :ref:`compute_samples <compute_samples>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_samples
+
+.. rubric:: Arguments
+
+==========================================   =================================================================================
+
+Argument                                                                                                               Summary
+
+==========================================   =================================================================================
+:ref:`accumulate_rates <accumulate_rates>`   Enable accumulation of erosion and accretion rates over multiple tracking passes.
+
+:ref:`append_sample <append_sample>`                                           Enable appending data to existing sample files.
+
+:ref:`boundaries <boundaries_3>`                                               Pick boundary face zones for particle sampling.
+
+:ref:`injections <injections_1>`                                                    Pick injections for DPM particle sampling.
+
+:ref:`lines <lines>`                                                             Pick line surfaces for DPM particle sampling.
+
+:ref:`op_udf <op_udf>`                                                                            The DPM sampling output UDF.
+
+:ref:`planes <planes>`                                                          Pick plane surfaces for DPM particle sampling.
+
+:ref:`sort_sample <sort_sample>`                                                           Enable writing sorted sample files.
+
+==========================================   =================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.compute_samples(injections=["name"], boundaries=["name"], lines=["name"], planes=["name"], op_udf="name", append_sample=True, accumulate_rates=True, sort_sample=True)
+

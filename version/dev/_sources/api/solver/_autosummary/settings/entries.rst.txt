@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.linear_combination.<name>.entries, design.observables.definitions.linear_combination.<name>.entries, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries, design.gradient_based.observables.definitions.linear_combination.<name>.entries
+
+.. _entries:
+
+entries
+=======
+
+.. _entries_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`entries <entries>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`entries <entries>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.entries
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <entries_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries.list_properties(object_at=1)
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries.resize(size=1)
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries[0]
+

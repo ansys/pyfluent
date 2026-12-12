@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.flaf_fan_sheet_constant, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.flaf_fan_sheet_constant
+
+.. _flaf_fan_sheet_constant:
+
+flaf_fan_sheet_constant
+=======================
+
+.. _flaf_fan_sheet_constant_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`atomizer <atomizer>`.\ :ref:`flaf_fan_sheet_constant <flaf_fan_sheet_constant>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flaf_fan_sheet_constant
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.flaf_fan_sheet_constant = 1.0
+

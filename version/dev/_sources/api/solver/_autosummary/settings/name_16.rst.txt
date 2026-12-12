@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.name, setup.materials.fluid.<name>.name, solver_session.settings.setup.materials.solid.<name>.name, setup.materials.solid.<name>.name, solver_session.settings.setup.materials.mixture.<name>.name, setup.materials.mixture.<name>.name, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.name, setup.materials.mixture.<name>.species.volumetric_species.<name>.name, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.name, setup.materials.mixture.<name>.species.material.<name>.name, solver_session.settings.setup.materials.inert_particle.<name>.name, setup.materials.inert_particle.<name>.name, solver_session.settings.setup.materials.droplet_particle.<name>.name, setup.materials.droplet_particle.<name>.name, solver_session.settings.setup.materials.combusting_particle.<name>.name, setup.materials.combusting_particle.<name>.name, solver_session.settings.setup.materials.particle_mixture.<name>.name, setup.materials.particle_mixture.<name>.name, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.name, setup.materials.particle_mixture.<name>.species.particle_species.<name>.name, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.name, setup.materials.particle_mixture.<name>.species.material.<name>.name
+
+.. _name_16:
+
+name
+====
+
+.. _name_16_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`name <name_16>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`name <name_16>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_16
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <name_16_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].name = "name"
+

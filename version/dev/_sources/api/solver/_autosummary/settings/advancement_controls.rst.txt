@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.advancement_controls, design.sensitivity_analysis.controls.advancement_controls, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.solution_based_initialization, design.sensitivity_analysis.controls.advancement_controls.solution_based_initialization, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.auto_adjust, design.sensitivity_analysis.controls.advancement_controls.auto_adjust, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.show_advancement_controls, design.sensitivity_analysis.controls.advancement_controls.show_advancement_controls, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.apply_precondition, design.sensitivity_analysis.controls.advancement_controls.apply_precondition, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.advancement, design.sensitivity_analysis.controls.advancement_controls.advancement, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.under_relaxation, design.sensitivity_analysis.controls.advancement_controls.under_relaxation, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.amg, design.sensitivity_analysis.controls.advancement_controls.amg
+
+.. _advancement_controls:
+
+advancement_controls
+====================
+
+.. _advancement_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`advancement_controls <advancement_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advancement_controls
+
+.. rubric:: Attributes
+
+====================================================================   ======================================================================================================================
+
+Attribute                                                                                                                                                                             Summary
+
+====================================================================   ======================================================================================================================
+:ref:`advancement <advancement>`                                                                                                                         Adjoint advancement controls object.
+
+:ref:`amg <amg_1>`                                                                                                                                        Adjoint algebraic multigrid object.
+
+:ref:`apply_precondition <apply_precondition>`                                                                                                 Apply preconditioning for adjoint calculation.
+
+:ref:`auto_adjust <auto_adjust>`                                                                                                             Auto-adjust controls during adjoint calculation.
+
+:ref:`show_advancement_controls <show_advancement_controls>`                                                                                                       Show advancement controls.
+
+:ref:`solution_based_initialization <solution_based_initialization>`   Enable solution-based controls initialization which changes controls options when the adjoint solution is initialized.
+
+:ref:`under_relaxation <under_relaxation_3>`                                                                                                        Adjoint under-relaxation controls object.
+
+====================================================================   ======================================================================================================================
+
+.. rubric:: Methods
+
+==========================   ========================
+
+Method                                        Summary
+
+==========================   ========================
+:ref:`default <default_2>`   Set controls to default.
+
+==========================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.apply_precondition = True
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.auto_adjust = True
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.show_advancement_controls = True
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.solution_based_initialization = True
+
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.default()
+

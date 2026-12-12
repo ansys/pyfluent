@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.dissipation.damping_factor, design.sensitivity_analysis.controls.stabilization.current_scheme.dissipation.damping_factor, solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.dissipation.damping_factor, design.sensitivity_analysis.controls.stabilization.first_scheme.dissipation.damping_factor
+
+.. _damping_factor_1:
+
+damping_factor
+==============
+
+.. _damping_factor_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`current_scheme <current_scheme>`.\ :ref:`dissipation <dissipation>`.\ :ref:`damping_factor <damping_factor_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`first_scheme <first_scheme>`.\ :ref:`dissipation <dissipation>`.\ :ref:`damping_factor <damping_factor_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.damping_factor_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <damping_factor_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.dissipation.damping_factor = 1.0
+

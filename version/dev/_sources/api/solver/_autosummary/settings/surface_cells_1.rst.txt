@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.display.surface_cells, results.graphics.display.surface_cells
+
+.. _surface_cells_1:
+
+surface_cells
+=============
+
+.. _surface_cells_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`display <display_14>`.\ :ref:`surface_cells <surface_cells_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_cells_1
+
+.. rubric:: Arguments
+
+======================================================   ==============================
+
+Argument                                                                        Summary
+
+======================================================   ==============================
+:ref:`surface_cell_names_ids <surface_cell_names_ids>`   The list of surface names/ids.
+
+======================================================   ==============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.display.surface_cells(surface_cell_names_ids=["name"])
+

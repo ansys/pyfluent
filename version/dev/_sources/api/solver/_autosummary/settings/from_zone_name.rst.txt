@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _from_zone_name:
+
+from_zone_name
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.from_zone_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_values.compute(from_zone_type="name", from_physics_type="name", from_zone_name="name", from_physics_name="name", phase="name")
+

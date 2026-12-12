@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.scene.<name>.graphics_objects.<name>, results.scene.<name>.graphics_objects.<name>, solver_session.settings.results.scene.<name>.graphics_objects.<name>.name, results.scene.<name>.graphics_objects.<name>.name, solver_session.settings.results.scene.<name>.graphics_objects.<name>.transparency, results.scene.<name>.graphics_objects.<name>.transparency, solver_session.settings.results.scene.<name>.graphics_objects.<name>.colormap_position, results.scene.<name>.graphics_objects.<name>.colormap_position, solver_session.settings.results.scene.<name>.graphics_objects.<name>.colormap_left, results.scene.<name>.graphics_objects.<name>.colormap_left, solver_session.settings.results.scene.<name>.graphics_objects.<name>.colormap_bottom, results.scene.<name>.graphics_objects.<name>.colormap_bottom, solver_session.settings.results.scene.<name>.graphics_objects.<name>.colormap_width, results.scene.<name>.graphics_objects.<name>.colormap_width, solver_session.settings.results.scene.<name>.graphics_objects.<name>.colormap_height, results.scene.<name>.graphics_objects.<name>.colormap_height
+
+.. _graphics_objects_item:
+
+graphics_objects_item
+=====================
+
+.. _graphics_objects_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`scene <scene>`\ ``["name"]``.\ :ref:`graphics_objects <graphics_objects>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.graphics_objects_item
+
+.. rubric:: Attributes
+
+============================================   ==========================
+
+Attribute                                                         Summary
+
+============================================   ==========================
+:ref:`colormap_bottom <colormap_bottom>`         'colormap_bottom' child.
+
+:ref:`colormap_height <colormap_height>`         'colormap_height' child.
+
+:ref:`colormap_left <colormap_left>`               'colormap_left' child.
+
+:ref:`colormap_position <colormap_position>`   'colormap_position' child.
+
+:ref:`colormap_width <colormap_width>`            'colormap_width' child.
+
+:ref:`name <name_2>`                                        'name' child.
+
+:ref:`transparency <transparency_2>`              The transparency value.
+
+============================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.scene["name"].graphics_objects["name"].colormap_bottom = 1.0
+   solver_session.settings.results.scene["name"].graphics_objects["name"].colormap_height = 1.0
+   solver_session.settings.results.scene["name"].graphics_objects["name"].colormap_left = 1.0
+   solver_session.settings.results.scene["name"].graphics_objects["name"].colormap_position = 1
+   solver_session.settings.results.scene["name"].graphics_objects["name"].colormap_width = 1.0
+   solver_session.settings.results.scene["name"].graphics_objects["name"].name = "name"
+   solver_session.settings.results.scene["name"].graphics_objects["name"].transparency = 1
+

@@ -1,0 +1,86 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities, parameter_workspace.parametric_studies.<name>.optislang_capabilities, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.active_parameters, parameter_workspace.parametric_studies.<name>.optislang_capabilities.active_parameters, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.inactive_parameters, parameter_workspace.parametric_studies.<name>.optislang_capabilities.inactive_parameters
+
+.. _optislang_capabilities:
+
+optislang_capabilities
+======================
+
+.. _optislang_capabilities_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.optislang_capabilities
+
+.. rubric:: Attributes
+
+================================================   ============================
+
+Attribute                                                               Summary
+
+================================================   ============================
+:ref:`active_parameters <active_parameters>`         List of active Parameters.
+
+:ref:`inactive_parameters <inactive_parameters>`   List of inactive Parameters.
+
+:ref:`optimize <optimize_1>`                                          Optimize.
+
+================================================   ============================
+
+.. rubric:: Methods
+
+========================================================================================   =============================================
+
+Method                                                                                                                           Summary
+
+========================================================================================   =============================================
+:ref:`create_doe <create_doe>`                                                             Create Design of Experiments using optiSLang.
+
+:ref:`export_designs <export_designs>`                                                                                   Export Designs.
+
+:ref:`get_number_of_designs <get_number_of_designs>`                                                              Get Number of Designs.
+
+:ref:`go_to_optislang <go_to_optislang>`                                                                         Open optiSLang project.
+
+:ref:`open_designs_in_optislang_postprocessor <open_designs_in_optislang_postprocessor>`        Open Designs in optiSLang Postprocessor.
+
+:ref:`set_active_parameters <set_active_parameters>`                                                              Set Active Parameters.
+
+:ref:`set_bounds <set_bounds>`                                                                                               Set Bounds.
+
+:ref:`set_inactive_parameter <set_inactive_parameter>`                                                          Set Inactive Parameters.
+
+========================================================================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.active_parameters = ["name"]
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.inactive_parameters = ["name"]
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.create_doe(sampling_type="name", number_of_samples_or_levels=1, delete_existing_dps=True)
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.export_designs(filepath="name")
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.get_number_of_designs(sampling_type="name", number_of_levels=1)
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.go_to_optislang()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.open_designs_in_optislang_postprocessor()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.set_active_parameters(names=["name"])
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.set_bounds(name="name", lower_bound=1.0, upper_bound=1.0)
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.set_inactive_parameter(name="name", default_val=1.0)
+

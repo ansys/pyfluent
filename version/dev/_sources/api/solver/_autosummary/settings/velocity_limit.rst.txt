@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.velocity_limit, solution.methods.poor_mesh_numerics.solution_based_pmn.velocity_limit
+
+.. _velocity_limit:
+
+velocity_limit
+==============
+
+.. _velocity_limit_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`solution_based_pmn <solution_based_pmn>`.\ :ref:`velocity_limit <velocity_limit>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.velocity_limit
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.velocity_limit = 1.0
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.turbulence.rfg_number_of_modes, setup.physics.boundaries.rans_les_interface.<name>.turbulence.rfg_number_of_modes, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.turbulence.rfg_number_of_modes, setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.turbulence.rfg_number_of_modes, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.phase.<name>.turbulence.rfg_number_of_modes, setup.boundary_conditions.rans_les_interface.<name>.phase.<name>.turbulence.rfg_number_of_modes, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.turbulence.rfg_number_of_modes, setup.boundary_conditions.rans_les_interface.<name>.turbulence.rfg_number_of_modes
+
+.. _rfg_number_of_modes:
+
+rfg_number_of_modes
+===================
+
+.. _rfg_number_of_modes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`rans_les_interface <rans_les_interface>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`rfg_number_of_modes <rfg_number_of_modes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`rans_les_interface <rans_les_interface>`\ ``["name"]``.\ :ref:`phase <phase_25>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`rfg_number_of_modes <rfg_number_of_modes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`rans_les_interface <rans_les_interface_1>`\ ``["name"]``.\ :ref:`phase <phase_49>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`rfg_number_of_modes <rfg_number_of_modes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`rans_les_interface <rans_les_interface_1>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`rfg_number_of_modes <rfg_number_of_modes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rfg_number_of_modes
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <rfg_number_of_modes_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.rans_les_interface["name"].turbulence.rfg_number_of_modes = 1
+

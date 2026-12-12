@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>, design.optimizer.calculation_activities.execute_commands.<name>, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.name, design.optimizer.calculation_activities.execute_commands.<name>.name, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.enable, design.optimizer.calculation_activities.execute_commands.<name>.enable, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.execution_type, design.optimizer.calculation_activities.execute_commands.<name>.execution_type, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.execution_command, design.optimizer.calculation_activities.execute_commands.<name>.execution_command, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.when_to_execute, design.optimizer.calculation_activities.execute_commands.<name>.when_to_execute, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.frequency_cmd, design.optimizer.calculation_activities.execute_commands.<name>.frequency_cmd, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.python_cmd, design.optimizer.calculation_activities.execute_commands.<name>.python_cmd, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.name, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.name, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.enable, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.enable, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.execution_type, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.execution_type, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.execution_command, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.execution_command, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.when_to_execute, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.when_to_execute, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.frequency_cmd, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.frequency_cmd, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.python_cmd, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.python_cmd
+
+.. _execute_commands_2_item:
+
+execute_commands_item
+=====================
+
+.. _execute_commands_2_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`execute_commands <execute_commands_2>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`execute_commands <execute_commands_2>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.execute_commands_2_item
+
+.. rubric:: Attributes
+
+============================================   =============================================================================================
+
+Attribute                                                                                                                            Summary
+
+============================================   =============================================================================================
+:ref:`enable <enable_50>`                      Enable or Disable Execute Command. In order to enable, Execution Command Should Not be Empty.
+
+:ref:`execution_command <execution_command>`                                                                              Execution Command.
+
+:ref:`execution_type <execution_type>`                                                                               Command Execution Type.
+
+:ref:`frequency_cmd <frequency_cmd>`                                                                          Frequency To Execute Commands.
+
+:ref:`name <name_5>`                                                                                                     Name of the object.
+
+:ref:`python_cmd <python_cmd>`                                                                                      Execute python command?.
+
+:ref:`when_to_execute <when_to_execute>`                                                                           When To Execute Commands.
+
+============================================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <execute_commands_2_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].enable = True
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].execution_command = "name"
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].execution_type = "execute-repeatedly"  # one of: execute-repeatedly, execute-once, execute-at-end
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].frequency_cmd = 1.0
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].name = "name"
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].python_cmd = True
+   solver_session.settings.design.optimizer.calculation_activities.execute_commands["name"].when_to_execute = "iteration"  # one of: iteration, time-step, flow-time, adjoint-iteration, design-iteration
+

@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.by_type.type_name, results.graphics.colors.by_type.type_name
+
+.. _type_name:
+
+type_name
+=========
+
+.. _type_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`by_type <by_type>`.\ :ref:`type_name <type_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.type_name
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.results.graphics.colors.by_type.type_name.get_object_names()
+   solver_session.settings.results.graphics.colors.by_type.type_name["name"]
+

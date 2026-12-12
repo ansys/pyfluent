@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.scene_animation.set_custom_frames.end_keyframe, results.animations.scene_animation.set_custom_frames.end_keyframe
+
+.. _end_keyframe:
+
+end_keyframe
+============
+
+.. _end_keyframe_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`scene_animation <scene_animation>`.\ :ref:`set_custom_frames <set_custom_frames_1>`.\ :ref:`end_keyframe <end_keyframe>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.end_keyframe
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.scene_animation.set_custom_frames.end_keyframe = 1
+

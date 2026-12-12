@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.list_defaults, solution.initialization.list_defaults
+
+.. _list_defaults:
+
+list_defaults
+=============
+
+.. _list_defaults_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`list_defaults <list_defaults>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_defaults
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.list_defaults()
+

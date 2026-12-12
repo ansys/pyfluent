@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.moss_brookes_hall_params, setup.models.species.soot.moss_brookes_hall_params, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c1, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c1, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c1_exp, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c1_exp, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_t1, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_t1, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2_exp, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2_exp, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_t2, setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_t2, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_cgamma, setup.models.species.soot.moss_brookes_hall_params.mbh_cgamma
+
+.. _moss_brookes_hall_params:
+
+moss_brookes_hall_params
+========================
+
+.. _moss_brookes_hall_params_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`moss_brookes_hall_params <moss_brookes_hall_params>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.moss_brookes_hall_params
+
+.. rubric:: Attributes
+
+======================================   ======================================================
+
+Attribute                                                                               Summary
+
+======================================   ======================================================
+:ref:`mbh_cgamma <mbh_cgamma>`                      Surface growth rate scaling factor C-Gamma.
+
+:ref:`mbh_nuc_c1 <mbh_nuc_c1>`                           PAH inception model constant C-Alpha1.
+
+:ref:`mbh_nuc_c1_exp <mbh_nuc_c1_exp>`   Exponent of the PAH inception model constant C-Alpha1.
+
+:ref:`mbh_nuc_c2 <mbh_nuc_c2>`                           PAH inception model constant C-Alpha2.
+
+:ref:`mbh_nuc_c2_exp <mbh_nuc_c2_exp>`   Exponent of the PAH inception model constant C-Alpha2.
+
+:ref:`mbh_nuc_t1 <mbh_nuc_t1>`                Activation temperature T-Alpha1 of PAH inception.
+
+:ref:`mbh_nuc_t2 <mbh_nuc_t2>`                Activation temperature T-Alpha2 of PAH inception.
+
+======================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_cgamma = 1.0
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c1 = 1.0
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c1_exp = 1.0
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2 = 1.0
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_c2_exp = 1.0
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_t1 = 1.0
+   solver_session.settings.setup.models.species.soot.moss_brookes_hall_params.mbh_nuc_t2 = 1.0
+

@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.acoustics_wave_eqn_controls, solution.controls.acoustics_wave_eqn_controls, solver_session.settings.solution.controls.acoustics_wave_eqn_controls.expert, solution.controls.acoustics_wave_eqn_controls.expert, solver_session.settings.solution.controls.acoustics_wave_eqn_controls.relative_convergence_criterion, solution.controls.acoustics_wave_eqn_controls.relative_convergence_criterion, solver_session.settings.solution.controls.acoustics_wave_eqn_controls.max_iter_per_timestep_count, solution.controls.acoustics_wave_eqn_controls.max_iter_per_timestep_count
+
+.. _acoustics_wave_eqn_controls:
+
+acoustics_wave_eqn_controls
+===========================
+
+.. _acoustics_wave_eqn_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`acoustics_wave_eqn_controls <acoustics_wave_eqn_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.acoustics_wave_eqn_controls
+
+.. rubric:: Attributes
+
+======================================================================   ==================================================
+
+Attribute                                                                                                           Summary
+
+======================================================================   ==================================================
+:ref:`expert <expert_12>`                                                                                           Object.
+
+:ref:`max_iter_per_timestep_count <max_iter_per_timestep_count>`                 Maximum number of iterations per timestep.
+
+:ref:`relative_convergence_criterion <relative_convergence_criterion>`   Convergence tolerance for the timestep iterations.
+
+======================================================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.acoustics_wave_eqn_controls.max_iter_per_timestep_count = 1
+   solver_session.settings.solution.controls.acoustics_wave_eqn_controls.relative_convergence_criterion = 1.0
+

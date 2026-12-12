@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _mode_3:
+
+mode
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mode_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.delete_invalid_cells(mode="name", augment=True)
+

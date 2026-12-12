@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.eload_condition.eload_settings.udf_profile_name, setup.models.battery.eload_condition.eload_settings.udf_profile_name
+
+.. _udf_profile_name:
+
+udf_profile_name
+================
+
+.. _udf_profile_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`.\ :ref:`eload_settings <eload_settings>`.\ :ref:`udf_profile_name <udf_profile_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.udf_profile_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.udf_profile_name = "name"
+

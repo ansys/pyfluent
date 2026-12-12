@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.outflow.<name>.uds, setup.physics.boundaries.outflow.<name>.uds, solver_session.settings.setup.physics.boundaries.outflow.<name>.uds.uds_bc, setup.physics.boundaries.outflow.<name>.uds.uds_bc, solver_session.settings.setup.physics.boundaries.outflow.<name>.uds.uds, setup.physics.boundaries.outflow.<name>.uds.uds, solver_session.settings.setup.physics.boundaries.outflow.<name>.phase.<name>.uds, setup.physics.boundaries.outflow.<name>.phase.<name>.uds, solver_session.settings.setup.physics.boundaries.outflow.<name>.phase.<name>.uds.uds_bc, setup.physics.boundaries.outflow.<name>.phase.<name>.uds.uds_bc, solver_session.settings.setup.physics.boundaries.outflow.<name>.phase.<name>.uds.uds, setup.physics.boundaries.outflow.<name>.phase.<name>.uds.uds, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.uds, setup.boundary_conditions.outflow.<name>.phase.<name>.uds, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.uds.uds_bc, setup.boundary_conditions.outflow.<name>.phase.<name>.uds.uds_bc, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.uds.uds, setup.boundary_conditions.outflow.<name>.phase.<name>.uds.uds, solver_session.settings.setup.boundary_conditions.outflow.<name>.uds, setup.boundary_conditions.outflow.<name>.uds, solver_session.settings.setup.boundary_conditions.outflow.<name>.uds.uds_bc, setup.boundary_conditions.outflow.<name>.uds.uds_bc, solver_session.settings.setup.boundary_conditions.outflow.<name>.uds.uds, setup.boundary_conditions.outflow.<name>.uds.uds
+
+.. _uds_2:
+
+uds
+===
+
+.. _uds_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outflow <outflow>`\ ``["name"]``.\ :ref:`uds <uds_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outflow <outflow>`\ ``["name"]``.\ :ref:`phase <phase_17>`\ ``["name"]``.\ :ref:`uds <uds_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outflow <outflow_1>`\ ``["name"]``.\ :ref:`phase <phase_41>`\ ``["name"]``.\ :ref:`uds <uds_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outflow <outflow_1>`\ ``["name"]``.\ :ref:`uds <uds_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.uds_2
+
+.. rubric:: Attributes
+
+======================   ===========================================
+
+Attribute                                                    Summary
+
+======================   ===========================================
+:ref:`uds <uds_1>`       User-defined scalar boundary value or flux.
+
+:ref:`uds_bc <uds_bc>`       User-defined scalar boundary condition.
+
+======================   ===========================================
+

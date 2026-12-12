@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _index_2:
+
+index
+=====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.index_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.reactions["name"].delete_product(index=1)
+

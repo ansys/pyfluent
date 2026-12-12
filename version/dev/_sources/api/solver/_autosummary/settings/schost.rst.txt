@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _schost:
+
+schost
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.schost
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.connect_parallel(schost="name", scport=1, scname="name")
+

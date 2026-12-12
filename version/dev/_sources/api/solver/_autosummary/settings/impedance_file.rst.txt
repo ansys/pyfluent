@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.impedance_data_fitting.input_data.impedance_file, setup.general.impedance_data_fitting.input_data.impedance_file
+
+.. _impedance_file:
+
+impedance_file
+==============
+
+.. _impedance_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`impedance_data_fitting <impedance_data_fitting>`.\ :ref:`input_data <input_data>`.\ :ref:`impedance_file <impedance_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.impedance_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.input_data.impedance_file = "file-name"
+

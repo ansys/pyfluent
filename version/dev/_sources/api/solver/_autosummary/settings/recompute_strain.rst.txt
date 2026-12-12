@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.property.recompute_strain, setup.models.species.partially_premixed_model_options.property.recompute_strain
+
+.. _recompute_strain:
+
+recompute_strain
+================
+
+.. _recompute_strain_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`property <property>`.\ :ref:`recompute_strain <recompute_strain>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.recompute_strain
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.property.recompute_strain()
+

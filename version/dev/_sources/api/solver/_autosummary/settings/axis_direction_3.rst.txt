@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.periodic.<name>.periodic.axis_direction, setup.physics.boundaries.periodic.<name>.periodic.axis_direction, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.axis_direction, setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.axis_direction, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.axis_direction, setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.axis_direction, solver_session.settings.setup.boundary_conditions.periodic.<name>.periodic.axis_direction, setup.boundary_conditions.periodic.<name>.periodic.axis_direction
+
+.. _axis_direction_3:
+
+axis_direction
+==============
+
+.. _axis_direction_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_direction <axis_direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`phase <phase_19>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_direction <axis_direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`phase <phase_43>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_direction <axis_direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`axis_direction <axis_direction_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_direction_3
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <axis_direction_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.axis_direction.list_properties(object_at=1)
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.axis_direction.resize(size=1)
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.axis_direction[0]
+

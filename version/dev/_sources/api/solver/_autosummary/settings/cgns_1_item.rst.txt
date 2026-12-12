@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>, solution.calculation_activity.automatic_exports.cgns.<name>, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.name, solution.calculation_activity.automatic_exports.cgns.<name>.name, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.scope, solution.calculation_activity.automatic_exports.cgns.<name>.scope, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.cell_zones, solution.calculation_activity.automatic_exports.cgns.<name>.cell_zones, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.surfaces, solution.calculation_activity.automatic_exports.cgns.<name>.surfaces, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.cell_centered, solution.calculation_activity.automatic_exports.cgns.<name>.cell_centered, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.file_format, solution.calculation_activity.automatic_exports.cgns.<name>.file_format, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.quantities, solution.calculation_activity.automatic_exports.cgns.<name>.quantities, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.frequency_of, solution.calculation_activity.automatic_exports.cgns.<name>.frequency_of, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.frequency, solution.calculation_activity.automatic_exports.cgns.<name>.frequency, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.flow_frequency, solution.calculation_activity.automatic_exports.cgns.<name>.flow_frequency, solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.file_name, solution.calculation_activity.automatic_exports.cgns.<name>.file_name
+
+.. _cgns_1_item:
+
+cgns_item
+=========
+
+.. _cgns_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`cgns <cgns_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cgns_1_item
+
+.. rubric:: Attributes
+
+========================================   =======================================================
+
+Attribute                                                                                  Summary
+
+========================================   =======================================================
+:ref:`cell_centered <cell_centered>`         Specifies whether export the cell center data values.
+
+:ref:`cell_zones <cell_zones>`                                                Cell zone name list.
+
+:ref:`file_format <file_format>`                                             The format to export.
+
+:ref:`file_name <file_name_29>`                                           The file name to export.
+
+:ref:`flow_frequency <flow_frequency_1>`                                         Export Frequency.
+
+:ref:`frequency <frequency_9>`                                                   Export Frequency.
+
+:ref:`frequency_of <frequency_of_3>`                     Export data every (Time Step, Flow Time).
+
+:ref:`name <name_5>`                                                           Name of the object.
+
+:ref:`quantities <quantities>`                                   The list of quantities to export.
+
+:ref:`scope <scope_2>`                     The scope of the export (volume, surface, full domain).
+
+:ref:`surfaces <surfaces_1>`                                                              Surface.
+
+========================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].cell_centered = True
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].cell_zones = ["name"]
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].file_format = "HDF5"  # one of: HDF5, ADF
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].file_name = "file-name"
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].flow_frequency = 1.0
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].frequency = 1
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].frequency_of = "Time Step"  # one of: Time Step, Flow Time
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].name = "name"
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].quantities = ["name"]
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].scope = "full-domain"  # one of: full-domain, volume-select, surface-select
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].surfaces = ["name"]
+

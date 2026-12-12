@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.create_volume_surface, solution.cell_registers.<name>.create_volume_surface
+
+.. _create_volume_surface:
+
+create_volume_surface
+=====================
+
+.. _create_volume_surface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`create_volume_surface <create_volume_surface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_volume_surface
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].create_volume_surface()
+

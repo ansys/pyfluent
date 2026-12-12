@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.report_files.<name>, solution.monitor.report_files.<name>, solver_session.settings.solution.monitor.report_files.<name>.name, solution.monitor.report_files.<name>.name, solver_session.settings.solution.monitor.report_files.<name>.file_name, solution.monitor.report_files.<name>.file_name, solver_session.settings.solution.monitor.report_files.<name>.frequency_of, solution.monitor.report_files.<name>.frequency_of, solver_session.settings.solution.monitor.report_files.<name>.frequency, solution.monitor.report_files.<name>.frequency, solver_session.settings.solution.monitor.report_files.<name>.flow_frequency, solution.monitor.report_files.<name>.flow_frequency, solver_session.settings.solution.monitor.report_files.<name>.itr_index, solution.monitor.report_files.<name>.itr_index, solver_session.settings.solution.monitor.report_files.<name>.run_index, solution.monitor.report_files.<name>.run_index, solver_session.settings.solution.monitor.report_files.<name>.report_defs, solution.monitor.report_files.<name>.report_defs, solver_session.settings.solution.monitor.report_files.<name>.print, solution.monitor.report_files.<name>.print, solver_session.settings.solution.monitor.report_files.<name>.active, solution.monitor.report_files.<name>.active, solver_session.settings.solution.monitor.report_files.<name>.write_instantaneous_values, solution.monitor.report_files.<name>.write_instantaneous_values
+
+.. _report_files_item:
+
+report_files_item
+=================
+
+.. _report_files_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_files <report_files>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_files_item
+
+.. rubric:: Attributes
+
+==============================================================   ===========================================
+
+Attribute                                                                                            Summary
+
+==============================================================   ===========================================
+:ref:`active <active_1>`                                                                     'active' child.
+
+:ref:`file_name <file_name_3_1>`                                                          'file_name' child.
+
+:ref:`flow_frequency <flow_frequency>`                                               'flow_frequency' child.
+
+:ref:`frequency <frequency_5>`                                   How often convergence checks are performed.
+
+:ref:`frequency_of <frequency_of>`                                                     'frequency_of' child.
+
+:ref:`itr_index <itr_index>`                                                              'itr_index' child.
+
+:ref:`name <name_2>`                                                                           'name' child.
+
+:ref:`print <print_4>`                                                                        'print' child.
+
+:ref:`report_defs <report_defs_1>`                                                      'report_defs' child.
+
+:ref:`run_index <run_index>`                                                              'run_index' child.
+
+:ref:`write_instantaneous_values <write_instantaneous_values>`           'write_instantaneous_values' child.
+
+==============================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.report_files["name"].active = True
+   solver_session.settings.solution.monitor.report_files["name"].file_name = "file-name"
+   solver_session.settings.solution.monitor.report_files["name"].flow_frequency = 1.0
+   solver_session.settings.solution.monitor.report_files["name"].frequency = 1
+   solver_session.settings.solution.monitor.report_files["name"].frequency_of = "name"
+   solver_session.settings.solution.monitor.report_files["name"].itr_index = "name"
+   solver_session.settings.solution.monitor.report_files["name"].name = "name"
+   solver_session.settings.solution.monitor.report_files["name"].print = True
+   solver_session.settings.solution.monitor.report_files["name"].report_defs = ["name"]
+   solver_session.settings.solution.monitor.report_files["name"].run_index = "name"
+   solver_session.settings.solution.monitor.report_files["name"].write_instantaneous_values = True
+

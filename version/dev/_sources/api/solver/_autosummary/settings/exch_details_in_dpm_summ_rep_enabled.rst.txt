@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.exch_details_in_dpm_summ_rep_enabled, results.report.discrete_phase.exch_details_in_dpm_summ_rep_enabled
+
+.. _exch_details_in_dpm_summ_rep_enabled:
+
+exch_details_in_dpm_summ_rep_enabled
+====================================
+
+.. _exch_details_in_dpm_summ_rep_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`exch_details_in_dpm_summ_rep_enabled <exch_details_in_dpm_summ_rep_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.exch_details_in_dpm_summ_rep_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.exch_details_in_dpm_summ_rep_enabled = True
+

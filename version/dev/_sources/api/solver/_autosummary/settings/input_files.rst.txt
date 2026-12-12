@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _input_files:
+
+input_files
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.input_files
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.delete_files_from_the_cluster(project_id="name", job_id="name", list_of_files_to_delete=["name"], input_files=True)
+

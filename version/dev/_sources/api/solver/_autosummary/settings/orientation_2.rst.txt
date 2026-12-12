@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.skip, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.skip, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.display_arrows, design.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.display_arrows, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.skip, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.skip, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.display_arrows, design.parameterize_and_explore.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.display_arrows, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.skip, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.skip, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.display_arrows, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_surfaces.<name>.orientation.display_arrows
+
+.. _orientation_2:
+
+orientation
+===========
+
+.. _orientation_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_surfaces <bounded_by_surfaces>`\ ``["name"]``.\ :ref:`orientation <orientation_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_surfaces <bounded_by_surfaces>`\ ``["name"]``.\ :ref:`orientation <orientation_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_surfaces <bounded_by_surfaces>`\ ``["name"]``.\ :ref:`orientation <orientation_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orientation_2
+
+.. rubric:: Attributes
+
+======================================   =============================================================================================
+
+Attribute                                                                                                                      Summary
+
+======================================   =============================================================================================
+:ref:`display_arrows <display_arrows>`                                   Toggle display of orientation arrows on the bounded surfaces.
+
+:ref:`skip <skip_6>`                     Display fewer orientation arrows, for cases where the arrow density obscures the orientation.
+
+======================================   =============================================================================================
+
+.. rubric:: Methods
+
+==========================================   ==========================
+
+Method                                                          Summary
+
+==========================================   ==========================
+:ref:`reverse_surfaces <reverse_surfaces>`   Reverse selected surfaces.
+
+==========================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <orientation_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].orientation.display_arrows = True
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].orientation.skip = 1
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].orientation.reverse_surfaces(surfaces=["name"])
+

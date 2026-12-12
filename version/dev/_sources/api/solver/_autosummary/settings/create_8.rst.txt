@@ -1,0 +1,72 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.create, setup.mesh_interfaces.create
+
+.. _create_8:
+
+create
+======
+
+.. _create_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`create <create_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_8
+
+.. rubric:: Arguments
+
+========================================================================   =================================================================================
+
+Argument                                                                                                                                             Summary
+
+========================================================================   =================================================================================
+:ref:`all_bnd <all_bnd>`                                                                                          Pick up zones for mesh interface creation.
+
+:ref:`coupled <coupled_1>`                                                                                      Specifies whether mesh-interface is coupled.
+
+:ref:`enable_local_mapped_tolerance <enable_local_mapped_tolerance>`                                         Enable local tolerance for this mesh interface.
+
+:ref:`exclude_pair <exclude_pair>`                                                                                           Excluding specified zone pairs.
+
+:ref:`exclude_zone_ids <exclude_zone_ids>`                                                                          Wall and/or interface zones for pairing.
+
+:ref:`ignore_area_difference <ignore_area_difference>`                                                Check if user want to create poorly matched interface.
+
+:ref:`local_absolute_mapped_tolerance <local_absolute_mapped_tolerance>`                                                                          Tolerance.
+
+:ref:`local_relative_mapped_tolerance <local_relative_mapped_tolerance>`                                                                          Tolerance.
+
+:ref:`mapped <mapped>`                                                                                           Specifies whether mesh-interface is mapped.
+
+:ref:`matching <matching_1>`                                                                                   Specifies whether mesh-interface is matching.
+
+:ref:`periodic <periodic_3>`                                                            Specifies whether mesh-interface is adjacent to periodic boundaries.
+
+:ref:`si_name <si_name>`                                                                                             The name/prefix for the mesh interface.
+
+:ref:`static <static_1>`                                                                                         Specifies whether mesh-interface is static.
+
+:ref:`use_local_edge_length_factor <use_local_edge_length_factor>`         Enable tolerance based on local edge length factor instead of absolute tolerance.
+
+:ref:`zone1_list <zone1_list>`                                                                                 First interface defining this mesh-interface.
+
+:ref:`zone2_list <zone2_list>`                                                                                Second interface defining this mesh-interface.
+
+:ref:`zone_ids <zone_ids_1>`                                                                                   Boundary zones and/or cell zones for pairing.
+
+========================================================================   =================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.create(si_name="name", all_bnd=True, zone_ids=["name"], exclude_pair=True, exclude_zone_ids=["name"], zone1_list=["name"], zone2_list=["name"], mapped=True, enable_local_mapped_tolerance=True, use_local_edge_length_factor=True, local_relative_mapped_tolerance=1.0, local_absolute_mapped_tolerance=1.0, periodic=True, coupled=True, matching=True, static=True, ignore_area_difference=True)
+

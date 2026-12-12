@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>, setup.models.multiphase.phase_interaction.reactions_list.<index>, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_name, setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_name, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_method, setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_method, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_reactant_list, setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_reactant_list, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_product_list, setup.models.multiphase.phase_interaction.reactions_list.<index>.rxn_product_list, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params
+
+.. _reactions_list_item:
+
+reactions_list_item
+===================
+
+.. _reactions_list_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`reactions_list <reactions_list>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reactions_list_item
+
+.. rubric:: Attributes
+
+============================================   ========================================
+
+Attribute                                                                       Summary
+
+============================================   ========================================
+:ref:`arrh_params <arrh_params>`               Parameters for the Arrhenius rate model.
+
+:ref:`rxn_method <rxn_method>`                                         Reaction method.
+
+:ref:`rxn_name <rxn_name>`                          Name of the heterogeneous reaction.
+
+:ref:`rxn_product_list <rxn_product_list>`                                    Products.
+
+:ref:`rxn_reactant_list <rxn_reactant_list>`                                 Reactants.
+
+============================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].rxn_method = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].rxn_name = "name"
+

@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.enabled, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.enabled, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_method, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_method, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_power_coeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_power_coeff, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_ref_quant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_filmhf_par, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_filmhf_par, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt
+
+.. _boil_adv_settings:
+
+boil_adv_settings
+=================
+
+.. _boil_adv_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`.\ :ref:`boil_adv_settings <boil_adv_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boil_adv_settings
+
+.. rubric:: Attributes
+
+================================================================================   ==================================================================
+
+Attribute                                                                                                                                     Summary
+
+================================================================================   ==================================================================
+:ref:`enabled <enabled>`                                                           Enable/disable Semi Mechanistic Model advanced boiling parameters.
+
+:ref:`mt_evap_cond_sbm_boil_method <mt_evap_cond_sbm_boil_method>`                                                   Semi Mechanistic Boiling method.
+
+:ref:`mt_evap_cond_sbm_boil_model_exp_opt <mt_evap_cond_sbm_boil_model_exp_opt>`                                        Boiling model expert options.
+
+:ref:`mt_evap_cond_sbm_filmhf_par <mt_evap_cond_sbm_filmhf_par>`                                                        Film boiling flux parameters.
+
+:ref:`mt_evap_cond_sbm_nuchf_par <mt_evap_cond_sbm_nuchf_par>`                                           Nucleate boiling model reference quantities.
+
+:ref:`mt_evap_cond_sbm_power_coeff <mt_evap_cond_sbm_power_coeff>`                                                  Power law superposition constant.
+
+:ref:`mt_evap_cond_sbm_ref_quant <mt_evap_cond_sbm_ref_quant>`                                                              Boiling model ref quants.
+
+:ref:`mt_evap_cond_sbm_sphf_par <mt_evap_cond_sbm_sphf_par>`                                                  Single phase heat flux parameter group.
+
+================================================================================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.enabled = True
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_method = "Chen"  # one of: Chen, User-Defined, Micro-Channel
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_power_coeff = 1.0
+

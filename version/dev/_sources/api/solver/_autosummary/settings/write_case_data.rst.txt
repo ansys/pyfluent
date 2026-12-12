@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.write_case_data, file.write_case_data
+
+.. _write_case_data:
+
+write_case_data
+===============
+
+.. _write_case_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`write_case_data <write_case_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_case_data
+
+.. rubric:: Arguments
+
+==========================================================   ==============================================================================
+
+Argument                                                                                                                            Summary
+
+==========================================================   ==============================================================================
+:ref:`file_name <file_name_7>`                                                                          The name of the case file to write.
+
+:ref:`register_with_project <register_with_project>`         Specifies whether to register the written file with the active Fluent project.
+
+:ref:`write_in_new_simulation <write_in_new_simulation_1>`          Specifies whether to write the case and data files in a new simulation.
+
+==========================================================   ==============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.write_case_data(file_name="data-file-name", register_with_project=True, write_in_new_simulation=True)
+

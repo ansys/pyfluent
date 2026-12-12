@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _submit:
+
+submit
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.submit
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.stack_management.stack_submit_fcu(submit=True)
+

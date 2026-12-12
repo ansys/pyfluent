@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.oxidation_models.oh_mode, setup.models.species.soot.oxidation_models.oh_mode
+
+.. _oh_mode:
+
+oh_mode
+=======
+
+.. _oh_mode_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`oxidation_models <oxidation_models>`.\ :ref:`oh_mode <oh_mode>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.oh_mode
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.oxidation_models.oh_mode = "partial-equilibrium"  # one of: partial-equilibrium, instantaneous
+

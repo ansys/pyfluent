@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.patch.vof_smooth_options, solution.initialization.patch.vof_smooth_options, solver_session.settings.solution.initialization.patch.vof_smooth_options.patch_reconstructed_interface, solution.initialization.patch.vof_smooth_options.patch_reconstructed_interface, solver_session.settings.solution.initialization.patch.vof_smooth_options.use_volumetric_smoothing, solution.initialization.patch.vof_smooth_options.use_volumetric_smoothing, solver_session.settings.solution.initialization.patch.vof_smooth_options.smoothing_relaxation_factor, solution.initialization.patch.vof_smooth_options.smoothing_relaxation_factor
+
+.. _vof_smooth_options:
+
+vof_smooth_options
+==================
+
+.. _vof_smooth_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`patch <patch>`.\ :ref:`vof_smooth_options <vof_smooth_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vof_smooth_options
+
+.. rubric:: Attributes
+
+====================================================================   ===============================================
+
+Attribute                                                                                                      Summary
+
+====================================================================   ===============================================
+:ref:`patch_reconstructed_interface <patch_reconstructed_interface>`     Enable/Disable patch reconstructed interface.
+
+:ref:`smoothing_relaxation_factor <smoothing_relaxation_factor>`       Smoothing relaxation factor (min : 0, max : 1).
+
+:ref:`use_volumetric_smoothing <use_volumetric_smoothing>`                        Enable/Disable volumetric smoothing.
+
+====================================================================   ===============================================
+
+.. rubric:: Methods
+
+============================================   =================================================
+
+Method                                                                                   Summary
+
+============================================   =================================================
+:ref:`execute_smoothing <execute_smoothing>`   Execute volumetric smoothing for volume fraction.
+
+============================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.patch.vof_smooth_options.patch_reconstructed_interface = True
+   solver_session.settings.solution.initialization.patch.vof_smooth_options.smoothing_relaxation_factor = 1.0
+   solver_session.settings.solution.initialization.patch.vof_smooth_options.use_volumetric_smoothing = True
+
+   solver_session.settings.solution.initialization.patch.vof_smooth_options.execute_smoothing()
+

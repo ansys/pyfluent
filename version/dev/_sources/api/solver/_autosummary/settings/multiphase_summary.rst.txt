@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.multiphase_summary, results.report.multiphase_summary
+
+.. _multiphase_summary:
+
+multiphase_summary
+==================
+
+.. _multiphase_summary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`multiphase_summary <multiphase_summary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiphase_summary
+
+.. rubric:: Arguments
+
+==========================================   ==========================================================
+
+Argument                                                                                        Summary
+
+==========================================   ==========================================================
+:ref:`verbosity_option <verbosity_option>`   Verbosity level for multiphase case check summary report. 
+
+==========================================   ==========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # verbosity_option: one of: basic, detailed, expert
+   solver_session.settings.results.report.multiphase_summary(verbosity_option="basic")
+

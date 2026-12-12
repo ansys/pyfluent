@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.tfm_options.efficiency_function, setup.models.species.tfm_options.efficiency_function
+
+.. _efficiency_function:
+
+efficiency_function
+===================
+
+.. _efficiency_function_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`tfm_options <tfm_options>`.\ :ref:`efficiency_function <efficiency_function>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.efficiency_function
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.tfm_options.efficiency_function = "none"  # one of: none, colin, charlette
+

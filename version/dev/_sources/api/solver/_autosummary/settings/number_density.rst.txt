@@ -1,0 +1,77 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.population_balance.number_density, results.report.population_balance.number_density, solver_session.settings.results.report.population_balance.number_density.report_type, results.report.population_balance.number_density.report_type, solver_session.settings.results.report.population_balance.number_density.surface_list, results.report.population_balance.number_density.surface_list, solver_session.settings.results.report.population_balance.number_density.volume_list, results.report.population_balance.number_density.volume_list, solver_session.settings.results.report.population_balance.number_density.num_dens_func, results.report.population_balance.number_density.num_dens_func, solver_session.settings.results.report.population_balance.number_density.dia_upper_limit, results.report.population_balance.number_density.dia_upper_limit
+
+.. _number_density:
+
+number_density
+==============
+
+.. _number_density_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`population_balance <population_balance_1>`.\ :ref:`number_density <number_density>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.number_density
+
+.. rubric:: Attributes
+
+========================================   ==============================================================
+
+Attribute                                                                                         Summary
+
+========================================   ==============================================================
+:ref:`dia_upper_limit <dia_upper_limit>`   The upper limit for the diameter in the number density report.
+
+:ref:`num_dens_func <num_dens_func>`                The number density function to be used in the report.
+
+:ref:`report_type <report_type_1>`                         The type of number density report to generate.
+
+:ref:`surface_list <surface_list>`                                                               Surface.
+
+:ref:`volume_list <volume_list>`                                                     Cell zone name list.
+
+========================================   ==============================================================
+
+.. rubric:: Methods
+
+======================================   ====================================
+
+Method                                                                Summary
+
+======================================   ====================================
+:ref:`histogram <histogram_2>`                      Number density histogram.
+
+:ref:`plot <plot_17>`                             Plot number density report.
+
+:ref:`print <print_8>`                           Print number density report.
+
+:ref:`write_to_file <write_to_file_5>`   Write number density report to file.
+
+======================================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.population_balance.number_density.dia_upper_limit = 1.0
+   solver_session.settings.results.report.population_balance.number_density.num_dens_func = "discrete"  # one of: discrete, length, volume
+   solver_session.settings.results.report.population_balance.number_density.report_type = "surface"  # one of: surface, volume
+   solver_session.settings.results.report.population_balance.number_density.surface_list = ["name"]
+   solver_session.settings.results.report.population_balance.number_density.volume_list = ["name"]
+
+   solver_session.settings.results.report.population_balance.number_density.histogram()
+
+   solver_session.settings.results.report.population_balance.number_density.plot()
+
+   solver_session.settings.results.report.population_balance.number_density.print()
+
+   solver_session.settings.results.report.population_balance.number_density.write_to_file(file_name="file-name")
+

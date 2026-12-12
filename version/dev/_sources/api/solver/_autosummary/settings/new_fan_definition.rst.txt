@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.momentum.new_fan_definition, setup.physics.boundaries.exhaust_fan.<name>.momentum.new_fan_definition, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.momentum.new_fan_definition, setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.momentum.new_fan_definition, solver_session.settings.setup.physics.boundaries.fan.<name>.pressure_jump_specification.new_fan_definition, setup.physics.boundaries.fan.<name>.pressure_jump_specification.new_fan_definition, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.new_fan_definition, setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.new_fan_definition, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.momentum.new_fan_definition, setup.physics.boundaries.intake_fan.<name>.momentum.new_fan_definition, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.new_fan_definition, setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.new_fan_definition, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.new_fan_definition, setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.new_fan_definition, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.momentum.new_fan_definition, setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.momentum.new_fan_definition, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.momentum.new_fan_definition, setup.boundary_conditions.exhaust_fan.<name>.momentum.new_fan_definition, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.new_fan_definition, setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.new_fan_definition, solver_session.settings.setup.boundary_conditions.fan.<name>.pressure_jump_specification.new_fan_definition, setup.boundary_conditions.fan.<name>.pressure_jump_specification.new_fan_definition, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.new_fan_definition, setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.new_fan_definition, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.momentum.new_fan_definition, setup.boundary_conditions.intake_fan.<name>.momentum.new_fan_definition
+
+.. _new_fan_definition:
+
+new_fan_definition
+==================
+
+.. _new_fan_definition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`phase <phase_7>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`phase <phase_10>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_31>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`new_fan_definition <new_fan_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`new_fan_definition <new_fan_definition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.new_fan_definition
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <new_fan_definition_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].momentum.new_fan_definition = True
+

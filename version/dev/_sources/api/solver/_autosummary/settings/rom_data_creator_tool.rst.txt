@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_type, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_type, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.transient_setup, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter
+
+.. _rom_data_creator_tool:
+
+rom_data_creator_tool
+=====================
+
+.. _rom_data_creator_tool_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rom_data_creator_tool
+
+.. rubric:: Attributes
+
+====================================================   =================================================
+
+Attribute                                                                                        Summary
+
+====================================================   =================================================
+:ref:`file_saving_frequency <file_saving_frequency>`   File saving-frequency used in the ROM simulation.
+
+:ref:`joule_heat_parameter <joule_heat_parameter>`         Joule heat parameter related settings in ROM.
+
+:ref:`rom_type <rom_type>`                                                                     ROM type.
+
+:ref:`transient_setup <transient_setup>`                     Up transient simulation related parameters.
+
+====================================================   =================================================
+
+.. rubric:: Methods
+
+==================================================   ================================
+
+Method                                                                        Summary
+
+==================================================   ================================
+:ref:`add_rom_parameter <add_rom_parameter>`                   Add parameter command.
+
+:ref:`create_journal_file <create_journal_file>`                 Create journal file.
+
+:ref:`delete_rom_parameter <delete_rom_parameter>`      Delete ROM-related paramters.
+
+:ref:`list_rom_parameter <list_rom_parameter>`       Print all ROM-related paramters.
+
+:ref:`rom_data_creator <rom_data_creator>`                          ROM data creator.
+
+==================================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_type = "LTI"  # one of: LTI, SVD
+
+   # parameter_type: one of: volume-heat, face-heat, face-temperature, output-cell-group, output-face-group, output-surface-group, output-point-group, output-report-definition-group, svd-rom-zones
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.add_rom_parameter(parameter_type="volume-heat", entity_list=["name"], group_value=1.0, individual_or_group=True, individual_value=True, value_list=[1.0], allow_profile=True, profile_file_name="file-name")
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.create_journal_file(rom_type=1)
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.delete_rom_parameter(parameter_names=["name"])
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.list_rom_parameter()
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.rom_data_creator(rom_type=1)
+

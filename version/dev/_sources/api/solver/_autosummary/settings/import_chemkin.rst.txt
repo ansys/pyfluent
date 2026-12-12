@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.import_chemkin, setup.models.species.import_chemkin
+
+.. _import_chemkin:
+
+import_chemkin
+==============
+
+.. _import_chemkin_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`import_chemkin <import_chemkin>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_chemkin
+
+.. rubric:: Arguments
+
+================================================   ===========================================
+
+Argument                                                                               Summary
+
+================================================   ===========================================
+:ref:`kinetics_input_file <kinetics_input_file>`                          Kinetics Input File.
+
+:ref:`name <name_8>`                                                 The name for the mixture.
+
+:ref:`surf_mech <surf_mech>`                          Enable/Disable Import Surface Mechanism.
+
+:ref:`surfchem_input_file <surfchem_input_file>`               Surface CHEMKIN Mechanism File.
+
+:ref:`thermodb_input_file <thermodb_input_file>`            Thermodynamic Database Input File.
+
+:ref:`trans_input_file <trans_input_file>`                            Transport Database File.
+
+:ref:`trans_prop <trans_prop>`                     Import CHEMKIN Transport Property Database.
+
+================================================   ===========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.import_chemkin(kinetics_input_file="file-name", thermodb_input_file="file-name", surf_mech=True, trans_prop=True, trans_input_file="file-name", surfchem_input_file="file-name", name="name")
+

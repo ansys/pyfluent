@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.create, setup.physics.interfaces.create
+
+.. _create_7:
+
+create
+======
+
+.. _create_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`.\ :ref:`create <create_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_7
+
+.. rubric:: Arguments
+
+============================================   ====================================
+
+Argument                                                                    Summary
+
+============================================   ====================================
+:ref:`boundary_1 <boundary_1>`                   First interface zones for pairing.
+
+:ref:`boundary_2 <boundary_2>`                  Second interface zones for pairing.
+
+:ref:`intf_type <intf_type>`                                        Interface type.
+
+:ref:`mesh_connectivity <mesh_connectivity>`      Interface mesh connectivity type.
+
+:ref:`name <name_26>`                          The prefix for mesh interface names.
+
+:ref:`periodicity <periodicity>`                                Periodic settings .
+
+============================================   ====================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces.create(name="name", boundary_1="name", boundary_2="name", periodicity="name", intf_type="name", mesh_connectivity="name")
+

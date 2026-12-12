@@ -1,0 +1,86 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phases.<name>, setup.models.multiphase.phases.<name>, solver_session.settings.setup.models.multiphase.phases.<name>.name, setup.models.multiphase.phases.<name>.name, solver_session.settings.setup.models.multiphase.phases.<name>.material, setup.models.multiphase.phases.<name>.material, solver_session.settings.setup.models.multiphase.phases.<name>.phase_state, setup.models.multiphase.phases.<name>.phase_state, solver_session.settings.setup.models.multiphase.phases.<name>.phase_morphology, setup.models.multiphase.phases.<name>.phase_morphology, solver_session.settings.setup.models.multiphase.phases.<name>.diameter, setup.models.multiphase.phases.<name>.diameter, solver_session.settings.setup.models.multiphase.phases.<name>.constant_dia, setup.models.multiphase.phases.<name>.constant_dia, solver_session.settings.setup.models.multiphase.phases.<name>.udf_dia, setup.models.multiphase.phases.<name>.udf_dia, solver_session.settings.setup.models.multiphase.phases.<name>.granular, setup.models.multiphase.phases.<name>.granular, solver_session.settings.setup.models.multiphase.phases.<name>.pde_granular, setup.models.multiphase.phases.<name>.pde_granular, solver_session.settings.setup.models.multiphase.phases.<name>.packed_bed, setup.models.multiphase.phases.<name>.packed_bed, solver_session.settings.setup.models.multiphase.phases.<name>.local_solve_eulerian, setup.models.multiphase.phases.<name>.local_solve_eulerian, solver_session.settings.setup.models.multiphase.phases.<name>.solve_eulerian_max_vof_factor, setup.models.multiphase.phases.<name>.solve_eulerian_max_vof_factor, solver_session.settings.setup.models.multiphase.phases.<name>.solve_eulerian_max_vof_factor_constant, setup.models.multiphase.phases.<name>.solve_eulerian_max_vof_factor_constant, solver_session.settings.setup.models.multiphase.phases.<name>.solve_eulerian_max_vof_factor_udf, setup.models.multiphase.phases.<name>.solve_eulerian_max_vof_factor_udf, solver_session.settings.setup.models.multiphase.phases.<name>.granular_props, setup.models.multiphase.phases.<name>.granular_props, solver_session.settings.setup.models.multiphase.phases.<name>.iac, setup.models.multiphase.phases.<name>.iac, solver_session.settings.setup.models.multiphase.phases.<name>.iac_props, setup.models.multiphase.phases.<name>.iac_props
+
+.. _phases_item:
+
+phases_item
+===========
+
+.. _phases_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phases <phases>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phases_item
+
+.. rubric:: Attributes
+
+======================================================================================   =========================================================================================
+
+Attribute                                                                                                                                                                  Summary
+
+======================================================================================   =========================================================================================
+:ref:`constant_dia <constant_dia>`                                                                                                                                   Constant dia.
+
+:ref:`diameter <diameter>`                                                                                                                                         Phase Diameter.
+
+:ref:`granular <granular>`                                                                                                                            Designate phase as granular.
+
+:ref:`granular_props <granular_props>`                                                                                                                  Granular phase properties.
+
+:ref:`iac <iac>`                                                                            Activate interfacial area-based population balance (IAC) modeling for dispersed phase.
+
+:ref:`iac_props <iac_props>`                                                                                                                                 IAC properties group.
+
+:ref:`local_solve_eulerian <local_solve_eulerian>`                                       Enable Eulerian source term coupling when volume fraction approaches the specified limit.
+
+:ref:`material <material>`                                                                                                                                     Material for phase.
+
+:ref:`name <name_4>`                                                                                                                                               Name for phase.
+
+:ref:`packed_bed <packed_bed>`                                                                                                                      Designate phase as packed bed.
+
+:ref:`pde_granular <pde_granular>`                                                                                                                     Granular temperature model.
+
+:ref:`phase_morphology <phase_morphology>`                                                                                                                       Phase Morphology.
+
+:ref:`phase_state <phase_state>`                                                                                                                      Phase State (Liquid or Gas).
+
+:ref:`solve_eulerian_max_vof_factor <solve_eulerian_max_vof_factor>`                                                              Transition Factor for Volume Fraction threshold.
+
+:ref:`solve_eulerian_max_vof_factor_constant <solve_eulerian_max_vof_factor_constant>`                                                           Transition Factor constant value.
+
+:ref:`solve_eulerian_max_vof_factor_udf <solve_eulerian_max_vof_factor_udf>`                                                                                Transition Factor UDF.
+
+:ref:`udf_dia <udf_dia>`                                                                                                                                                  Udf dia.
+
+======================================================================================   =========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phases["name"].constant_dia = 1.0
+   solver_session.settings.setup.models.multiphase.phases["name"].diameter = "sauter-mean"  # one of: sauter-mean, constant, user-defined
+   solver_session.settings.setup.models.multiphase.phases["name"].granular = True
+   solver_session.settings.setup.models.multiphase.phases["name"].iac = True
+   solver_session.settings.setup.models.multiphase.phases["name"].local_solve_eulerian = True
+   solver_session.settings.setup.models.multiphase.phases["name"].material = "name"
+   solver_session.settings.setup.models.multiphase.phases["name"].name = "name"
+   solver_session.settings.setup.models.multiphase.phases["name"].packed_bed = True
+   solver_session.settings.setup.models.multiphase.phases["name"].pde_granular = "phase-property"  # one of: phase-property, partial-differential-equation
+   solver_session.settings.setup.models.multiphase.phases["name"].phase_morphology = "Continuous"  # one of: Continuous, Dispersed, Hybrid
+   solver_session.settings.setup.models.multiphase.phases["name"].phase_state = "Liquid"  # one of: Liquid, Gas
+   solver_session.settings.setup.models.multiphase.phases["name"].solve_eulerian_max_vof_factor = "name"
+   solver_session.settings.setup.models.multiphase.phases["name"].solve_eulerian_max_vof_factor_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phases["name"].solve_eulerian_max_vof_factor_udf = "name"
+   solver_session.settings.setup.models.multiphase.phases["name"].udf_dia = "name"
+

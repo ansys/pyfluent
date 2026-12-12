@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change.results.<name>, design.design_tool.design_change.results.<name>, solver_session.settings.design.design_tool.design_change.results.<name>.file_name, design.design_tool.design_change.results.<name>.file_name, solver_session.settings.design.design_tool.design_change.results.<name>.observable, design.design_tool.design_change.results.<name>.observable, solver_session.settings.design.design_tool.design_change.results.<name>.value, design.design_tool.design_change.results.<name>.value, solver_session.settings.design.design_tool.design_change.results.<name>.weight, design.design_tool.design_change.results.<name>.weight, solver_session.settings.design.design_tool.design_change.results.<name>.expected_change, design.design_tool.design_change.results.<name>.expected_change, solver_session.settings.design.parameterize_and_explore.design_change.results.<name>, design.parameterize_and_explore.design_change.results.<name>, solver_session.settings.design.parameterize_and_explore.design_change.results.<name>.file_name, design.parameterize_and_explore.design_change.results.<name>.file_name, solver_session.settings.design.parameterize_and_explore.design_change.results.<name>.observable, design.parameterize_and_explore.design_change.results.<name>.observable, solver_session.settings.design.parameterize_and_explore.design_change.results.<name>.value, design.parameterize_and_explore.design_change.results.<name>.value, solver_session.settings.design.parameterize_and_explore.design_change.results.<name>.weight, design.parameterize_and_explore.design_change.results.<name>.weight, solver_session.settings.design.parameterize_and_explore.design_change.results.<name>.expected_change, design.parameterize_and_explore.design_change.results.<name>.expected_change, solver_session.settings.design.gradient_based.design_tool.design_change.results.<name>, design.gradient_based.design_tool.design_change.results.<name>, solver_session.settings.design.gradient_based.design_tool.design_change.results.<name>.file_name, design.gradient_based.design_tool.design_change.results.<name>.file_name, solver_session.settings.design.gradient_based.design_tool.design_change.results.<name>.observable, design.gradient_based.design_tool.design_change.results.<name>.observable, solver_session.settings.design.gradient_based.design_tool.design_change.results.<name>.value, design.gradient_based.design_tool.design_change.results.<name>.value, solver_session.settings.design.gradient_based.design_tool.design_change.results.<name>.weight, design.gradient_based.design_tool.design_change.results.<name>.weight, solver_session.settings.design.gradient_based.design_tool.design_change.results.<name>.expected_change, design.gradient_based.design_tool.design_change.results.<name>.expected_change
+
+.. _results_1_item:
+
+results_item
+============
+
+.. _results_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`results <results_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`.\ :ref:`results <results_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`results <results_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.results_1_item
+
+.. rubric:: Attributes
+
+========================================   ===========================================
+
+Attribute                                                                      Summary
+
+========================================   ===========================================
+:ref:`expected_change <expected_change>`                              Objective value.
+
+:ref:`file_name <file_name_56>`                                             File Name.
+
+:ref:`observable <observable_3>`                                      Observable name.
+
+:ref:`value <value_40>`                                               Objective value.
+
+:ref:`weight <weight_7>`                   Objective weight for multiobjective design.
+
+========================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <results_1_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_change.results["name"].expected_change = 1.0
+   solver_session.settings.design.design_tool.design_change.results["name"].file_name = "name"
+   solver_session.settings.design.design_tool.design_change.results["name"].observable = "name"
+   solver_session.settings.design.design_tool.design_change.results["name"].value = 1.0
+   solver_session.settings.design.design_tool.design_change.results["name"].weight = 1.0
+

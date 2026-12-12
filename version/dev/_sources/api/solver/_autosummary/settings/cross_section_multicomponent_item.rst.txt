@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.collision_cross_section.cross_section_multicomponent.<name>, setup.materials.mixture.<name>.collision_cross_section.cross_section_multicomponent.<name>
+
+.. _cross_section_multicomponent_item:
+
+cross_section_multicomponent_item
+=================================
+
+.. _cross_section_multicomponent_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`collision_cross_section <collision_cross_section>`.\ :ref:`cross_section_multicomponent <cross_section_multicomponent>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cross_section_multicomponent_item
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.materials.mixture["name"].collision_cross_section.cross_section_multicomponent["name"].get_object_names()
+   solver_session.settings.setup.materials.mixture["name"].collision_cross_section.cross_section_multicomponent["name"]["name"]
+

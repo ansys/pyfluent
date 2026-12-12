@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.turbo_description.rotational_axis, setup.turbomachinery.turbo_description.rotational_axis
+
+.. _rotational_axis:
+
+rotational_axis
+===============
+
+.. _rotational_axis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_description <turbo_description>`.\ :ref:`rotational_axis <rotational_axis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotational_axis
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.turbo_description.rotational_axis = [1.0]
+

@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.under_relaxation, solution.controls.under_relaxation
+
+.. _under_relaxation_2:
+
+under_relaxation
+================
+
+.. _under_relaxation_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`under_relaxation <under_relaxation_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.under_relaxation_2
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.controls.under_relaxation.get_object_names()
+   solver_session.settings.solution.controls.under_relaxation["name"]
+

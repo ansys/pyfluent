@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.plot_direction, results.plot.plot_direction
+
+.. _plot_direction:
+
+plot_direction
+==============
+
+.. _plot_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_direction <plot_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_direction
+
+.. rubric:: Arguments
+
+========================================   ===================
+
+Argument                                               Summary
+
+========================================   ===================
+:ref:`plot_direction <plot_direction_2>`   The plot direction.
+
+========================================   ===================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.plot_direction(plot_direction=[1.0])
+

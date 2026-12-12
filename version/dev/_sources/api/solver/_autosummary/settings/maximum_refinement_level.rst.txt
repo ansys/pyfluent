@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.set.maximum_refinement_level, mesh.adapt.set.maximum_refinement_level
+
+.. _maximum_refinement_level:
+
+maximum_refinement_level
+========================
+
+.. _maximum_refinement_level_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`set <set>`.\ :ref:`maximum_refinement_level <maximum_refinement_level>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.maximum_refinement_level
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.set.maximum_refinement_level = 1
+

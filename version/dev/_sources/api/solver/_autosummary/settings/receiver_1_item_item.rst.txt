@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.ansys_sound_analysis.receiver.<name>.<index>, results.ansys_sound_analysis.receiver.<name>.<index>, solver_session.settings.results.ansys_sound_analysis.receiver.<name>.<index>.input_filename, results.ansys_sound_analysis.receiver.<name>.<index>.input_filename, solver_session.settings.results.ansys_sound_analysis.receiver.<name>.<index>.frf_filename, results.ansys_sound_analysis.receiver.<name>.<index>.frf_filename
+
+.. _receiver_1_item_item:
+
+receiver_item_item
+==================
+
+.. _receiver_1_item_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`ansys_sound_analysis <ansys_sound_analysis>`.\ :ref:`receiver <receiver_1>`\ ``["name"]``\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.receiver_1_item_item
+
+.. rubric:: Attributes
+
+======================================   ========================================================================
+
+Attribute                                                                                                 Summary
+
+======================================   ========================================================================
+:ref:`frf_filename <frf_filename>`       The Frequency Response Function (FRF) file to be used for this receiver.
+
+:ref:`input_filename <input_filename>`                               The input file to be used for this receiver.
+
+======================================   ========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.ansys_sound_analysis.receiver["name"][0].frf_filename = "name"
+   solver_session.settings.results.ansys_sound_analysis.receiver["name"][0].input_filename = "name"
+

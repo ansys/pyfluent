@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.species, setup.materials.mixture.<name>.species, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species, setup.materials.mixture.<name>.species.volumetric_species, solver_session.settings.setup.materials.mixture.<name>.species.volumetric, setup.materials.mixture.<name>.species.volumetric, solver_session.settings.setup.materials.mixture.<name>.species.site, setup.materials.mixture.<name>.species.site, solver_session.settings.setup.materials.mixture.<name>.species.solid, setup.materials.mixture.<name>.species.solid, solver_session.settings.setup.materials.mixture.<name>.species.last_species, setup.materials.mixture.<name>.species.last_species, solver_session.settings.setup.materials.mixture.<name>.species.material, setup.materials.mixture.<name>.species.material
+
+.. _species_6:
+
+species
+=======
+
+.. _species_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_6
+
+.. rubric:: Attributes
+
+==============================================   ============================================================================================================
+
+Attribute                                                                                                                                             Summary
+
+==============================================   ============================================================================================================
+:ref:`last_species <last_species>`               Assign the last species in mixture. It should be the most abundant and its transport equation is not solved.
+
+:ref:`material <material_4>`                                                                                                       Mixture species materials.
+
+:ref:`site <site>`                                                                                                                              Site species.
+
+:ref:`solid <solid_1>`                                                                                                                         Solid species.
+
+:ref:`volumetric <volumetric>`                                                                                                            Volumetric species.
+
+:ref:`volumetric_species <volumetric_species>`                                              Lists species involved in the mixture as volumetric contributors.
+
+==============================================   ============================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].species.last_species = "name"
+   solver_session.settings.setup.materials.mixture["name"].species.site = ["name"]
+   solver_session.settings.setup.materials.mixture["name"].species.solid = ["name"]
+   solver_session.settings.setup.materials.mixture["name"].species.volumetric = ["name"]
+

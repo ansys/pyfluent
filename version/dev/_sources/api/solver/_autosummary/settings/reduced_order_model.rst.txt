@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.flow_control_type, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.flow_control_type, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.resisted_flow, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.gap_flow, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.gap_flow
+
+.. _reduced_order_model:
+
+reduced_order_model
+===================
+
+.. _reduced_order_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_modeling <flow_modeling>`.\ :ref:`reduced_order_model <reduced_order_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reduced_order_model
+
+.. rubric:: Attributes
+
+============================================   ========================================================================
+
+Attribute                                                                                                       Summary
+
+============================================   ========================================================================
+:ref:`decelerated_flow <decelerated_flow>`                     Parameters for the Decelerated Flow reduced-order model.
+
+:ref:`flow_control_type <flow_control_type>`               Type of reduced-order flow model applied in this gap region.
+
+:ref:`gap_flow <gap_flow>`                     Prescribed gap velocity components for the Gap Flow reduced-order model.
+
+:ref:`resisted_flow <resisted_flow>`                              Parameters for the Resisted Flow reduced-order model.
+
+============================================   ========================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.flow_control_type = "decelerated-flow"  # one of: decelerated-flow, resisted-flow, gap-flow
+

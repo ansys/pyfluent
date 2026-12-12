@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_combustion_parameters, setup.models.species.partially_premixed_combustion_parameters, solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.probability_density_function, setup.models.species.partially_premixed_combustion_parameters.probability_density_function, solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.flow_iter_per_property_update, setup.models.species.partially_premixed_combustion_parameters.flow_iter_per_property_update, solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.expert_flamelet_options, setup.models.species.partially_premixed_combustion_parameters.expert_flamelet_options, solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.non_adiabatic_laminar_flame_speed, setup.models.species.partially_premixed_combustion_parameters.non_adiabatic_laminar_flame_speed
+
+.. _partially_premixed_combustion_parameters:
+
+partially_premixed_combustion_parameters
+========================================
+
+.. _partially_premixed_combustion_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_combustion_parameters <partially_premixed_combustion_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.partially_premixed_combustion_parameters
+
+.. rubric:: Attributes
+
+============================================================================   =================================================
+
+Attribute                                                                                                                Summary
+
+============================================================================   =================================================
+:ref:`expert_flamelet_options <expert_flamelet_options>`                           Enable/disable expert flamelet model options.
+
+:ref:`flow_iter_per_property_update <flow_iter_per_property_update>`              Number of Flow Iterations Per Property Update.
+
+:ref:`non_adiabatic_laminar_flame_speed <non_adiabatic_laminar_flame_speed>`   Enable/disable non-adiabatic laminar flame speed.
+
+:ref:`probability_density_function <probability_density_function>`                                 Probability Density Function.
+
+============================================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.expert_flamelet_options = True
+   solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.flow_iter_per_property_update = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.non_adiabatic_laminar_flame_speed = True
+   solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.probability_density_function = "double-delta"  # one of: double-delta, beta
+

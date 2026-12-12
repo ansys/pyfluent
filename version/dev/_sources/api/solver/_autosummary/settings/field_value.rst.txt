@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value, solution.cell_registers.<name>.type.field_value, solver_session.settings.solution.cell_registers.<name>.type.field_value.field, solution.cell_registers.<name>.type.field_value.field, solver_session.settings.solution.cell_registers.<name>.type.field_value.option, solution.cell_registers.<name>.type.field_value.option, solver_session.settings.solution.cell_registers.<name>.type.field_value.min, solution.cell_registers.<name>.type.field_value.min, solver_session.settings.solution.cell_registers.<name>.type.field_value.max, solution.cell_registers.<name>.type.field_value.max, solver_session.settings.solution.cell_registers.<name>.type.field_value.average, solution.cell_registers.<name>.type.field_value.average, solver_session.settings.solution.cell_registers.<name>.type.field_value.std_dev, solution.cell_registers.<name>.type.field_value.std_dev, solver_session.settings.solution.cell_registers.<name>.type.field_value.scaling, solution.cell_registers.<name>.type.field_value.scaling, solver_session.settings.solution.cell_registers.<name>.type.field_value.derivative, solution.cell_registers.<name>.type.field_value.derivative, solver_session.settings.solution.cell_registers.<name>.type.field_value.size_ratio, solution.cell_registers.<name>.type.field_value.size_ratio
+
+.. _field_value:
+
+field_value
+===========
+
+.. _field_value_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.field_value
+
+.. rubric:: Attributes
+
+==============================   ========================================================
+
+Attribute                                                                         Summary
+
+==============================   ========================================================
+:ref:`average <average>`                                                 'average' child.
+
+:ref:`derivative <derivative>`                    The derivative method for field values.
+
+:ref:`field <field_1>`                             The field name for this cell register.
+
+:ref:`max <max_1>`                                                           'max' child.
+
+:ref:`min <min_1>`                                                           'min' child.
+
+:ref:`option <option_68>`        The range option for cell marking based on field values.
+
+:ref:`scaling <scaling>`                             The scaling method for field values.
+
+:ref:`size_ratio <size_ratio>`    The size ratio factor for field scaling by cell volume.
+
+:ref:`std_dev <std_dev>`                                                 'std_dev' child.
+
+==============================   ========================================================
+
+.. rubric:: Methods
+
+==========================   ==================
+
+Method                                  Summary
+
+==========================   ==================
+:ref:`compute <compute_4>`   'compute' command.
+
+==========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.average = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.field_value.derivative = "none"  # one of: none, gradient, curvature, hessian
+   solver_session.settings.solution.cell_registers["name"].type.field_value.field = "name"
+   solver_session.settings.solution.cell_registers["name"].type.field_value.max = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.field_value.min = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.field_value.scaling = "none"  # one of: none, scale-by-global-average, scale-by-zone-average, scale-by-global-maximum, scale-by-zone-maximum
+   solver_session.settings.solution.cell_registers["name"].type.field_value.size_ratio = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.field_value.std_dev = 1.0
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.compute()
+

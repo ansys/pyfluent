@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.parameters.liq_diff, setup.models.pemfc.parameters.liq_diff
+
+.. _liq_diff:
+
+liq_diff
+========
+
+.. _liq_diff_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`.\ :ref:`liq_diff <liq_diff>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.liq_diff
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.parameters.liq_diff = 1.0
+

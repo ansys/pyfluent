@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general, setup.models.virtual_blade_model.rotor.<name>.general, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.basic_info, setup.models.virtual_blade_model.rotor.<name>.general.basic_info, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_origin, setup.models.virtual_blade_model.rotor.<name>.general.disk_origin, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_id, setup.models.virtual_blade_model.rotor.<name>.general.disk_id, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.blade_pitch_angles, setup.models.virtual_blade_model.rotor.<name>.general.blade_pitch_angles, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.blade_flap_angles, setup.models.virtual_blade_model.rotor.<name>.general.blade_flap_angles, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.tip_loss, setup.models.virtual_blade_model.rotor.<name>.general.tip_loss, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.cl_cd_interpolation, setup.models.virtual_blade_model.rotor.<name>.general.cl_cd_interpolation
+
+.. _general_1:
+
+general
+=======
+
+.. _general_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``.\ :ref:`general <general_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.general_1
+
+.. rubric:: Attributes
+
+================================================   ===================================================
+
+Attribute                                                                                      Summary
+
+================================================   ===================================================
+:ref:`basic_info <basic_info>`                            Menu to define the rotor basic informations:
+
+:ref:`blade_flap_angles <blade_flap_angles>`                 Menu to define the rotor flapping angles:
+
+:ref:`blade_pitch_angles <blade_pitch_angles>`                 Menu to define the rotor pitch angles: 
+
+:ref:`cl_cd_interpolation <cl_cd_interpolation>`   Menu to define the Cl/Cd data interpolation model: 
+
+:ref:`disk_id <disk_id>`                                    Menu to define the disk face/surface name:
+
+:ref:`disk_orientation <disk_orientation>`                  Menu to define the rotor disk orientation.
+
+:ref:`disk_origin <disk_origin>`                           Menu to define the disk center coordinates.
+
+:ref:`tip_loss <tip_loss>`                                   Menu to define the rotor tip loss model: 
+
+================================================   ===================================================
+

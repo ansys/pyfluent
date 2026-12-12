@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.set_type, setup.physics.boundaries.set_type
+
+.. _set_type_2:
+
+set_type
+========
+
+.. _set_type_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`set_type <set_type_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_type_2
+
+.. rubric:: Arguments
+
+======================================   ======================
+
+Argument                                                Summary
+
+======================================   ======================
+:ref:`boundary_names <boundary_names>`   Input boundary names .
+
+:ref:`type <type_10>`                      Input boundary type.
+
+======================================   ======================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.boundaries.set_type(boundary_names=["name"], type="axis")
+

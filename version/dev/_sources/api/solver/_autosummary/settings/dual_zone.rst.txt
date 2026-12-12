@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _dual_zone:
+
+dual_zone
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dual_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # detect_type: one of: auto-detection, manual-selection
+   solver_session.settings.setup.cell_zone_conditions.dual_potential_zone(detect_type="auto-detection", dual_zone=["name"], exclusion_zone=["name"], electrode_zone=["name"], electrolyte_zone=["name"])
+

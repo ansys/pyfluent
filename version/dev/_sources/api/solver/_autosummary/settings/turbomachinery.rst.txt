@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery, setup.turbomachinery, solver_session.settings.setup.turbomachinery.models, setup.turbomachinery.models, solver_session.settings.setup.turbomachinery.turbo_interfaces, setup.turbomachinery.turbo_interfaces, solver_session.settings.setup.turbomachinery.turbo_description, setup.turbomachinery.turbo_description, solver_session.settings.setup.turbomachinery.performance, setup.turbomachinery.performance, solver_session.settings.setup.turbomachinery.periodic_instances, setup.turbomachinery.periodic_instances, solver_session.settings.setup.turbomachinery.spectral_content, setup.turbomachinery.spectral_content
+
+.. _turbomachinery:
+
+turbomachinery
+==============
+
+.. _turbomachinery_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbomachinery
+
+.. rubric:: Attributes
+
+==============================================   ======================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                       Summary
+
+==============================================   ======================================================================================================================================================================================================
+:ref:`models <models_1>`                                                                                                                                                                                                     The turbo-models settings.
+
+:ref:`performance <performance>`                                                                                                                                                                                                            The object.
+
+:ref:`periodic_instances <periodic_instances>`                                                                                                                           Periodic instance objects are used to specify periodic repetition of surfaces.
+
+:ref:`spectral_content <spectral_content>`       Spectral content management for turbomachinery. Provides creation, configuration, and deletion of graphics (post-processing) and phaselag spectral descriptions for Fourier coefficient-based methods.
+
+:ref:`turbo_description <turbo_description>`                                                                                                                           Turbomachine description defining rows, sectors, and rotational characteristics.
+
+:ref:`turbo_interfaces <turbo_interfaces>`                                                                                                                                                                                     Create turbo interfaces.
+
+==============================================   ======================================================================================================================================================================================================
+

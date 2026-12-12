@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings.interaction.enabled, setup.models.discrete_phase.general_settings.interaction.enabled
+
+.. _enabled_8:
+
+enabled
+=======
+
+.. _enabled_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`.\ :ref:`interaction <interaction>`.\ :ref:`enabled <enabled_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.interaction.enabled = True
+

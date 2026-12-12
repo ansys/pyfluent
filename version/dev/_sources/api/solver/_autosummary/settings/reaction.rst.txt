@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction, setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.react, setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.react, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.reaction_mechs, setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.reaction_mechs, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.surface_volume_ratio, setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.surface_volume_ratio, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.faradaic_heat, setup.cell_zone_conditions.fluid.<name>.phase.<name>.reaction.faradaic_heat, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reaction, setup.cell_zone_conditions.fluid.<name>.reaction, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reaction.react, setup.cell_zone_conditions.fluid.<name>.reaction.react, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reaction.reaction_mechs, setup.cell_zone_conditions.fluid.<name>.reaction.reaction_mechs, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reaction.surface_volume_ratio, setup.cell_zone_conditions.fluid.<name>.reaction.surface_volume_ratio, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.reaction.faradaic_heat, setup.cell_zone_conditions.fluid.<name>.reaction.faradaic_heat, solver_session.settings.setup.physics.volumes.fluid.<name>.reaction, setup.physics.volumes.fluid.<name>.reaction, solver_session.settings.setup.physics.volumes.fluid.<name>.reaction.react, setup.physics.volumes.fluid.<name>.reaction.react, solver_session.settings.setup.physics.volumes.fluid.<name>.reaction.reaction_mechs, setup.physics.volumes.fluid.<name>.reaction.reaction_mechs, solver_session.settings.setup.physics.volumes.fluid.<name>.reaction.surface_volume_ratio, setup.physics.volumes.fluid.<name>.reaction.surface_volume_ratio, solver_session.settings.setup.physics.volumes.fluid.<name>.reaction.faradaic_heat, setup.physics.volumes.fluid.<name>.reaction.faradaic_heat, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.reaction, setup.physics.volumes.fluid.<name>.phase.<name>.reaction, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.reaction.react, setup.physics.volumes.fluid.<name>.phase.<name>.reaction.react, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.reaction.reaction_mechs, setup.physics.volumes.fluid.<name>.phase.<name>.reaction.reaction_mechs, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.reaction.surface_volume_ratio, setup.physics.volumes.fluid.<name>.phase.<name>.reaction.surface_volume_ratio, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.reaction.faradaic_heat, setup.physics.volumes.fluid.<name>.phase.<name>.reaction.faradaic_heat
+
+.. _reaction:
+
+reaction
+========
+
+.. _reaction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`reaction <reaction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`reaction <reaction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`reaction <reaction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`reaction <reaction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reaction
+
+.. rubric:: Attributes
+
+==================================================   ==============================
+
+Attribute                                                                   Summary
+
+==================================================   ==============================
+:ref:`faradaic_heat <faradaic_heat>`                         Enable Faradaic Heat?.
+
+:ref:`react <react>`                                 Activate reaction mechanisms?.
+
+:ref:`reaction_mechs <reaction_mechs_1>`                        Reaction Mechanism.
+
+:ref:`surface_volume_ratio <surface_volume_ratio>`            Surface-Volume-Ratio.
+
+==================================================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <reaction_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].reaction.faradaic_heat = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].reaction.react = True
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].reaction.reaction_mechs = "name"
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].reaction.surface_volume_ratio = 1.0
+

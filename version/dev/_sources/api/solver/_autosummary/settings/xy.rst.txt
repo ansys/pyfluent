@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.xy, results.graphics.windows.xy, solver_session.settings.results.graphics.windows.xy.border, results.graphics.windows.xy.border, solver_session.settings.results.graphics.windows.xy.bottom, results.graphics.windows.xy.bottom, solver_session.settings.results.graphics.windows.xy.left, results.graphics.windows.xy.left, solver_session.settings.results.graphics.windows.xy.right, results.graphics.windows.xy.right, solver_session.settings.results.graphics.windows.xy.top, results.graphics.windows.xy.top, solver_session.settings.results.graphics.windows.xy.visible, results.graphics.windows.xy.visible
+
+.. _xy:
+
+xy
+==
+
+.. _xy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`xy <xy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.xy
+
+.. rubric:: Attributes
+
+==========================   ================================================================
+
+Attribute                                                                             Summary
+
+==========================   ================================================================
+:ref:`border <border_4>`     Enable/disable drawing of borders around the X-Y plotter window.
+
+:ref:`bottom <bottom_4>`                       The bottom boundary of the X-Y plotter window.
+
+:ref:`left <left_4>`                             The left boundary of the X-Y plotter window.
+
+:ref:`right <right_7>`                          The right boundary of the X-Y plotter window.
+
+:ref:`top <top_4>`                                The top boundary of the X-Y plotter window.
+
+:ref:`visible <visible_6>`                      Enable/disable X-Y plotter window visibility.
+
+==========================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.xy.border = True
+   solver_session.settings.results.graphics.windows.xy.bottom = 1.0
+   solver_session.settings.results.graphics.windows.xy.left = 1.0
+   solver_session.settings.results.graphics.windows.xy.right = 1.0
+   solver_session.settings.results.graphics.windows.xy.top = 1.0
+   solver_session.settings.results.graphics.windows.xy.visible = True
+

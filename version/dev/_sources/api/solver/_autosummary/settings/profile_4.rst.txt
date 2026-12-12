@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.fmu_model_settings.tab_elec_current.profile, setup.models.battery.fmu_model_settings.tab_elec_current.profile
+
+.. _profile_4:
+
+profile
+=======
+
+.. _profile_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`fmu_model_settings <fmu_model_settings>`.\ :ref:`tab_elec_current <tab_elec_current_1>`.\ :ref:`profile <profile_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profile_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.fmu_model_settings.tab_elec_current.profile = "file-name"
+

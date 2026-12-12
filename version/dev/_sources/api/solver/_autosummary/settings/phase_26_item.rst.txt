@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.geometry, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.geometry
+
+.. _phase_26_item:
+
+phase_item
+==========
+
+.. _phase_26_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`phase <phase_26>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_26_item
+
+.. rubric:: Attributes
+
+==================================================   =================================================================
+
+Attribute                                                                                                      Summary
+
+==================================================   =================================================================
+:ref:`geometry <geometry_8>`                                    Allows to change geometry model variables or settings.
+
+:ref:`recirculation_inlet <recirculation_inlet_1>`   Allows to change recirculation-inlet model variables or settings.
+
+==================================================   =================================================================
+
