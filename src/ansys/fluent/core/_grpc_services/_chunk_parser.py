@@ -52,7 +52,7 @@ class ChunkParserV0:
 
     def extract_fields(  # noqa: C901
         self, chunk_iterator
-    ) -> dict[Any, dict[str, npt.NDArray[Any]]]:
+    ) -> dict[Any, dict[int, dict[str, npt.NDArray[Any]]]]:
         """Extracts field data received from Fluent.
 
         if callbacks_provider is set then callbacks are triggered with extracted data.
@@ -124,7 +124,7 @@ class ChunkParserV0:
                     if index == field_size:
                         return field_arr
 
-        fields_data = dict[Any, dict[str, npt.NDArray[Any]]]()
+        fields_data = dict[Any, dict[int, dict[str, npt.NDArray[Any]]]]()
         for chunk in chunk_iterator:
             from ansys.fluent.core._grpc_services.field_data_service_v0 import (
                 _FieldDataConstants,
@@ -211,7 +211,7 @@ class ChunkParser(ChunkParserV0):
 
     def extract_fields(  # noqa: C901
         self, chunk_iterator
-    ) -> dict[Any, dict[str, npt.NDArray[Any]]]:
+    ) -> dict[Any, dict[int, dict[str, npt.NDArray[Any]]]]:
         """Extracts field data received from Fluent."""
 
         def _get_tag_for_surface_request():

@@ -44,7 +44,7 @@ class AbstractObjectModel(ABC):
         pass
 
     @abstractmethod
-    def get_object_names(self, rules: str, path: str) -> list[str]:
+    def get_object_names(self, rules: str, path: str) -> Sequence[str]:
         """Get object names."""
         pass
 
@@ -86,7 +86,7 @@ class AbstractObjectModel(ABC):
         rules: str,
         path: str,
         dict_state: dict[str, ValueT],
-        recursive=False,
+        recursive: bool = False,
     ) -> None:
         """Update the dict."""
         pass

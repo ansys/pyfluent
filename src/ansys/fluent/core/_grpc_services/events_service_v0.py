@@ -73,7 +73,7 @@ class EventsService(StreamingService, ServiceProtocol):  # type: ignore
         ordered_values = [
             event_info_dict[f.json_name] for f in event_info_msg.DESCRIPTOR.fields
         ]
-        return event_info_cls(*ordered_values)
+        return event_info_cls._from_raw(*ordered_values)
 
     def _process_streaming(self, id, stream_begin_method, started_evt, *args, **kwargs):
         """Processes events streaming."""
