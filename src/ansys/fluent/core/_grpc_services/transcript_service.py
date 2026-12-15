@@ -28,9 +28,7 @@ from ansys.fluent.core._grpc_services._streaming import StreamingService
 from ansys.fluent.core.services._protocols import ServiceProtocol
 
 
-class TranscriptService(
-    StreamingService, ServiceProtocol
-):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class TranscriptService(StreamingService, ServiceProtocol):  # type: ignore
     """Class wrapping the transcript gRPC service of Fluent (v1 proto API)."""
 
     def __init__(

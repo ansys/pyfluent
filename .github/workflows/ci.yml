@@ -126,8 +126,12 @@ jobs:
       # - name: "Regenerate API codegen"
       #   run: uv run codegen/allapigen.py
 
-      # - name: "Check type hints"
-      #   run: uv run basedpyright --baselinemode=auto
+      - name: "Check project type hints (non-blocking)"
+        continue-on-error: true
+        run: |
+          python -m pip install basedpyright==1.40.2
+          python -m basedpyright --level error \
+            .
 
   commit-style:
     name: "Run commit style checks"

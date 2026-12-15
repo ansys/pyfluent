@@ -131,12 +131,12 @@ def test_settings_allowed_values(new_solver_session):
     )
 
     file_type_1 = getattr(module, "file_type_1")
-    assert set(file_type_1._allowed_values) == set(
+    assert set(file_type_1._static_allowed_values) == set(
         ["case", "case-data", "data", "mesh"]
     )
 
     unit = getattr(module, "unit")
-    assert set(unit._allowed_values) == set(["m", "cm", "mm", "in", "ft"])
+    assert set(unit._static_allowed_values) == set(["m", "cm", "mm", "in", "ft"])
 
 
 def test_codegen_with_no_static_info(monkeypatch):
@@ -599,6 +599,7 @@ from ansys.fluent.core.solver.flobject import (
     _ChildNamedObjectAccessorMixin,
     _NonCreatableNamedObjectMixin,
     _NamedObjectCommandBase,
+    _StaticStringAllowedValuesMixin,
     _merge_named_object_child_classes,
     _merge_named_object_command_names,
     _InputFile,
@@ -850,6 +851,30 @@ def test_codegen_with_settings_static_info(monkeypatch):
     shutil.rmtree(str(codegen_outdir))
 
 
+def test_populate_settings_tree_avoids_list_object_subclass_scan(monkeypatch):
+    static_info = {
+        "type": "group",
+        "children": {
+            "items": {"type": "list-object", "object_type": {"type": "string"}},
+            "model": {"type": "string"},
+        },
+    }
+    root, _ = flobject.get_cls("", static_info, version="271")
+
+    def reject_subclass_scan(cls, subclass):
+        raise AssertionError("codegen must not scan ListObject subclasses")
+
+    monkeypatch.setattr(
+        flobject.ListObject, "__subclasshook__", classmethod(reject_subclass_scan)
+    )
+    flobject.ListObject._abc_caches_clear()
+
+    api_tree = {}
+    settingsgen._populate_data(root, api_tree, "271")
+
+    assert api_tree == {"items:<index>": "Parameter", "model": "Parameter"}
+
+
 def test_settings_command_stub_generates_command_objects(monkeypatch, tmp_path):
     monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
     settings_static_info = {
@@ -889,6 +914,120 @@ def test_settings_command_stub_generates_command_objects(monkeypatch, tmp_path):
     assert "    read_case: read_case\n" in stub
     assert "    rename: rename\n" in stub
     assert "    def status(self, name: str):\n" in stub
+
+
+def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
+    monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
+    settings_static_info = {
+        "children": {
+            "model": {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar", "k-omega", "a-b", "__class__"],
+            },
+            "list-model": {
+                "type": "string-list",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar"],
+            },
+            "dynamic-model": {"type": "string", "has_allowed_values": True},
+            "integer-model": {
+                "type": "integer",
+                "has_allowed_values": True,
+                "allowed_values": ["laminar"],
+            },
+        },
+        "commands": {},
+        "queries": {},
+        "type": "group",
+    }
+
+    settingsgen.generate("271", {StaticInfoType.SETTINGS: settings_static_info})
+    stub = (tmp_path / "v271" / "solver" / "settings.pyi").read_text(encoding="utf-8")
+    classes = {
+        node.name: node
+        for node in ast.parse(stub).body
+        if isinstance(node, ast.ClassDef)
+    }
+
+    model = classes["model"]
+    get_method = next(
+        node
+        for node in model.body
+        if isinstance(node, ast.FunctionDef) and node.name == "get"
+    )
+    assert isinstance(get_method.returns, ast.Name) and get_method.returns.id == "str"
+    setter = next(node for node in model.body if isinstance(node, ast.ClassDef))
+    assert {node.name for node in setter.body if isinstance(node, ast.FunctionDef)} == {
+        "laminar",
+        "k_omega",
+        "a_b",
+        "__class___",
+    }
+    for name in ("list_model", "dynamic_model", "integer_model"):
+        assert not any(
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id == "set"
+            for node in classes[name].body
+        )
+        assert not any(
+            isinstance(node, ast.FunctionDef) and node.name == "get"
+            for node in classes[name].body
+        )
+
+    directory = tmp_path / "v271" / "solver"
+    spec = importlib.util.spec_from_file_location(
+        "test_generated_enum_settings", directory / "settings.py"
+    )
+    generated = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generated)
+    for name in ("model", "list_model", "dynamic_model", "integer_model"):
+        cls = generated.root._child_classes[name]
+        assert hasattr(cls, "set") is (name == "model")
+        assert hasattr(cls, "get") is (name == "model")
+
+    class ValueProxy:
+        def get_attrs(self, path, attrs, recursive=False):
+            return {
+                attr: (
+                    ["laminar", "__class__", "server-only"]
+                    if attr == "allowed-values"
+                    else True
+                )
+                for attr in attrs
+            }
+
+        def set_var(self, path, value):
+            self.value = value
+
+        def get_var(self, path):
+            return self.value
+
+    setting = generated.root._child_classes["model"]("model")
+    proxy = ValueProxy()
+    setting.set_flproxy(proxy)
+    assert "laminar" in dir(setting.set)
+    assert "server_only" not in dir(setting.set)
+    setting.set.laminar()
+    assert proxy.value == "laminar"
+    assert setting.get().is_active()
+    setting.set.__class___()
+    assert proxy.value == "__class__"
+
+
+def _prepare_settings_rstgen(monkeypatch, root):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
+    settings_rstgen = importlib.import_module("settings_rstgen")
+    monkeypatch.setattr(settings_rstgen, "rst_list", [])
+    monkeypatch.setattr(settings_rstgen, "paths_dict", {})
+    monkeypatch.setattr(settings_rstgen, "subtree_names", set())
+    monkeypatch.setattr(settings_rstgen, "argument_owner", {})
+    monkeypatch.setattr(settings_rstgen, "deprecated_class_version", {})
+    monkeypatch.setattr(settings_rstgen, "tree_root", root)
+    settings_rstgen._collect_paths(root, ["root"], [root])
+    settings_rstgen._collect_subtree(root)
+    return settings_rstgen
 
 
 @pytest.mark.parametrize("version", ["242", "251", "261"])
@@ -1048,13 +1187,9 @@ def test_named_object_commands_share_generated_bases(
             root.hidden.make_a_copy
 
     if version == "251":
-        monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
-        settings_rstgen = importlib.import_module("settings_rstgen")
-        monkeypatch.setattr(settings_rstgen, "rst_list", [])
-        monkeypatch.setattr(settings_rstgen, "parents_dict", {})
+        settings_rstgen = _prepare_settings_rstgen(monkeypatch, generated.root)
         rst_dir = tmp_path / "rst"
         rst_dir.mkdir()
-        settings_rstgen._populate_parents_list(generated.root)
         settings_rstgen._populate_rst_from_settings(rst_dir, generated.root, version)
         container_page = (rst_dir / f"{second.__name__}.rst").read_text()
         base_page = (rst_dir / f"{second.__bases__[0].__name__}.rst").read_text()
@@ -1071,10 +1206,6 @@ def test_named_object_commands_share_generated_bases(
 def test_named_object_command_base_rendered_docs(monkeypatch, tmp_path):
     sphinx = pytest.importorskip("sphinx.application")
     monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
-    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
-    settings_rstgen = importlib.import_module("settings_rstgen")
-    monkeypatch.setattr(settings_rstgen, "rst_list", [])
-    monkeypatch.setattr(settings_rstgen, "parents_dict", {})
     commands = (
         _get_command_settings_static_info("create", [("name", "string")])
         | _get_command_settings_static_info("delete", [("name", "string")])
@@ -1119,13 +1250,10 @@ def test_named_object_command_base_rendered_docs(monkeypatch, tmp_path):
     generated.container_1_item = child_type
     source = tmp_path / "docs"
     source.mkdir()
-    settings_rstgen._populate_parents_list(generated.root)
+    settings_rstgen = _prepare_settings_rstgen(monkeypatch, generated.root)
     settings_rstgen._populate_rst_from_settings(source, generated.root, "271")
     container_rst = (source / f"{container.__name__}.rst").read_text()
-    assert (
-        "organised like a Python dictionary holding objects of type "
-        ":ref:`container_item <container_1_item>` by name."
-    ) in container_rst
+    assert ".. rubric:: Named objects" in container_rst
     (source / "conf.py").write_text(
         "extensions = ['sphinx.ext.autodoc']\nmaster_doc = 'index'\n",
         encoding="utf-8",
@@ -1170,6 +1298,10 @@ def test_named_object_command_base_rendered_docs(monkeypatch, tmp_path):
     assert "display.html" in container_html
     assert "create.html" not in container_html
     assert "delete.html" not in container_html
+    assert (
+        f'id="ansys.fluent.core.generated.v271.solver.settings.{base.__name__}"'
+        in base_html
+    )
     assert "create.html" in base_html
     assert "delete.html" in base_html
 

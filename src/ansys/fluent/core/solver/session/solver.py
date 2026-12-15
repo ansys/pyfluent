@@ -42,6 +42,9 @@ import warnings
 import weakref
 
 import ansys.fluent.core as pyfluent
+from ansys.fluent.core._type_checking import no_runtime_type_check
+from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
+from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.diagnostics.exceptions import (
     BetaFeaturesNotEnabled,
     DeprecatedSettingWarning,
@@ -68,6 +71,7 @@ from ansys.fluent.core.solver.flobject import (
     StateT,
     StateType,
 )
+from ansys.fluent.core.solver.session.http_solver import HttpSolver
 from ansys.fluent.core.system_coupling import SystemCoupling
 from ansys.fluent.core.utils.fluent_version import (
     get_version_for_file_name,
@@ -75,17 +79,12 @@ from ansys.fluent.core.utils.fluent_version import (
 from ansys.fluent.core.workflow_old import ClassicWorkflow
 
 if TYPE_CHECKING:
-    from ansys.fluent.core.connectivity.file_transfer_service import (
-        FileTransferStrategy,
-    )
-    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
     from ansys.fluent.core.generated.v261.object_model.preferences import (
         Root as preferences_root,
     )
     import ansys.fluent.core.generated.v261.solver.settings as settings_root
     from ansys.fluent.core.generated.v261.solver.tui import main_menu
     from ansys.fluent.core.meshing.session.meshing import Meshing
-    from ansys.fluent.core.solver.session.http_solver import HttpSolver
 
 
 tui_logger: logging.Logger = logging.getLogger("pyfluent.tui")
@@ -269,7 +268,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             weakref.WeakMethod(self._stop_bg_sessions), at_start=True
         )
 
+    # The return hint names a generated, version-specific class imported only
+    # under TYPE_CHECKING, so a runtime checker cannot resolve it.
     @property
+    @no_runtime_type_check
     def settings(self) -> "settings_root.root":
         """Settings root handle.
 
@@ -314,7 +316,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             self._fluent_version = get_version_for_file_name(session=self)
         return self._fluent_version
 
+    # The return hint names a generated, version-specific class imported only
+    # under TYPE_CHECKING, so a runtime checker cannot resolve it.
     @property
+    @no_runtime_type_check
     def tui(self) -> "main_menu":
         """Instance of ``main_menu`` on which Fluent's SolverTUI methods can be
         executed. See the :ref:`solver TUI <ref_solver_tui>` documentation for
@@ -368,7 +373,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             self._system_coupling = SystemCoupling(self)
         return self._system_coupling
 
+    # The return hint names a generated, version-specific class imported only
+    # under TYPE_CHECKING, so a runtime checker cannot resolve it.
     @property
+    @no_runtime_type_check
     def preferences(self) -> "preferences_root":
         """Datamodel root of preferences.
 

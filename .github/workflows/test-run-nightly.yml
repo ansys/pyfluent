@@ -1,8 +1,8 @@
 name: Test Run Nightly
 
 on:
-  schedule: # UTC at 0400
-    - cron: "0 4 * * *"
+  schedule: # UTC at 2000
+    - cron: "0 20 * * *"
   workflow_dispatch:
 
 concurrency:

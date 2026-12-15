@@ -1,8 +1,8 @@
 name: Promote Candidate Fluent Image
 
 on:
-  schedule: # UTC at 0300
-    - cron: "0 0 * * SUN,WED"
+  schedule: # UTC at 2000
+    - cron: "0 20 * * SUN,WED"
   workflow_dispatch:
 
 concurrency:

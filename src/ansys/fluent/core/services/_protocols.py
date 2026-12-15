@@ -23,17 +23,18 @@
 
 """Provides protocol definitions for gRPC services."""
 
-from typing import TYPE_CHECKING, Protocol
+from typing import Protocol, runtime_checkable
 
-if TYPE_CHECKING:
-    import grpc
+import grpc
 
 
+# Bound of the ``S`` TypeVar in ``FluentConnection.create_grpc_service``. A
+# runtime checker validates a TypeVar against its bound with ``isinstance()``,
+# which Python only allows on ``@runtime_checkable`` protocols.
+@runtime_checkable
 class ServiceProtocol(Protocol):
     """Protocol for gRPC service classes."""
 
-    if TYPE_CHECKING:
-
-        def __init__(
-            self, channel: "grpc.Channel", metadata: list[tuple[str, str]]
-        ) -> None: ...
+    def __init__(
+        self, channel: grpc.Channel, metadata: list[tuple[str, str]]
+    ) -> None: ...

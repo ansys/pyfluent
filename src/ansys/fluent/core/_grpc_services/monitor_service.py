@@ -59,9 +59,7 @@ def _normalize_monitor_set_dict_keys(data: dict) -> dict:
     return data
 
 
-class MonitorService(
-    StreamingService, ServiceProtocol
-):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class MonitorService(StreamingService, ServiceProtocol):  # type: ignore
     """Class wrapping the monitor gRPC service of Fluent (v1 proto API)."""
 
     def __init__(self, intercept_channel, metadata: list[tuple[str, str]]) -> None:

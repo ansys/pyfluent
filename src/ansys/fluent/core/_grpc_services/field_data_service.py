@@ -37,9 +37,7 @@ def get_fields_request() -> field_data_pb2.GetFieldsRequest:
     )
 
 
-class FieldDataService(  # pyright: ignore[reportUnsafeMultipleInheritance]
-    StreamingService, ServiceProtocol
-):
+class FieldDataService(StreamingService, ServiceProtocol):  # type: ignore
     """FieldData service of Fluent (v1 proto API)."""
 
     def __init__(self, intercept_channel, metadata: list[tuple[str, str]]):
