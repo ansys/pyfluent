@@ -573,7 +573,14 @@ from ansys.fluent.core._tools.settings.state_types import (  # noqa: E402, F401
 
 
 def check_type(val: object, tp: object) -> bool:
-    """Check type of object."""
+    """Check type of object.
+
+    Handles PEP 695 TypeAliasType and validates values against recursive type definitions.
+    """
+    # Handle TypeAliasType (PEP 695 `type` statements)
+    if isinstance(tp, TypeAliasType):
+        return check_type(val, tp.__value__)
+
     if hasattr(tp, "__supertype__"):
         return check_type(val, getattr(tp, "__supertype__"))
     if isinstance(tp, str):
@@ -2047,14 +2054,16 @@ class WildcardPath(Group):
                 )
             ) from ex
 
-    def items(self) -> Iterator[tuple[str, StateType]]:
+    def items(self) -> Iterator[tuple[str, SettingsBase[StateType]]]:
         """Items."""
-        for key, value in cast("NamedObject[StateType]", self._parent).items():
+        for key, value in cast(
+            "NamedObject[SettingsBase[StateType]]", self._parent
+        ).items():
             if fnmatch.fnmatch(key, self._path.rsplit(sep="/", maxsplit=1)[-1]):
                 yield key, value
 
     def __iter__(self) -> Iterator[str]:
-        for item in cast("NamedObject[StateType]", self._parent):
+        for item in cast("NamedObject[SettingsBase[StateType]]", self._parent):
             if fnmatch.fnmatch(item, self._path.rsplit(sep="/", maxsplit=1)[-1]):
                 yield item
 
@@ -2806,7 +2815,9 @@ class BaseCommand(Action):
                 ret = _fix_parameter_list_return(ret)
             return ret
 
-    def execute_command(self, *args: object, **kwds: object) -> StateType | Base | None:
+    def execute_command(
+        self, *args: object, **kwds: object
+    ) -> StateType | SettingsBase:
         """Execute command.
 
         ``create`` and ``make-a-copy`` on a named object return the new child
@@ -2890,7 +2901,7 @@ _fix_parameter_list_return.scheme_eval = None
 class Command(BaseCommand):
     """Command object."""
 
-    def __call__(self, **kwds: object) -> StateType | Base | None:
+    def __call__(self, **kwds: object) -> StateType | SettingsBase | None:
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2921,7 +2932,9 @@ class Command(BaseCommand):
 class CommandWithPositionalArgs(BaseCommand):
     """Command Object supporting positional arguments."""
 
-    def __call__(self, *args: object, **kwds: object) -> StateType | Base | None:
+    def __call__(
+        self, *args: object, **kwds: object
+    ) -> StateType | SettingsBase | None:
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -3738,7 +3751,9 @@ def get_cls(
                 PyFluentUserWarning,
                 stacklevel=2,
             )
-            info = {**info, "allowed_values": list(info["allowed_values"].values())}
+            # Type-only cast: the isinstance check above guarantees a dict.
+            allowed_values = cast("dict[str, ValueT]", info["allowed_values"])
+            info = {**info, "allowed_values": list(allowed_values.values())}
         cls, parent_attr_name, taboo, user_creatable = _create_generated_class(
             name,
             info,
