@@ -33,13 +33,11 @@ Inheritance
 """
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
+from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.solver.session.solver import Solver
-
-if TYPE_CHECKING:
-    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 
 
 class SolverLite(Solver):
@@ -57,7 +55,7 @@ class SolverLite(Solver):
 
     def __init__(
         self,
-        fluent_connection: "FluentConnection",
+        fluent_connection: FluentConnection,
         scheme_eval: SchemeInterpreter,
         start_transcript: bool = True,
         launcher_args: Mapping[str, object] | None = None,
@@ -88,7 +86,7 @@ class SolverLite(Solver):
         """A switch to move to the full-solver session from solver-lite."""
         # Public methods are blocked on inactive sessions, so the connection is set here.
         solver_session = Solver(
-            fluent_connection=cast("FluentConnection", self._fluent_connection),
+            fluent_connection=cast(FluentConnection, self._fluent_connection),
             scheme_eval=self.scheme,
         )
         return solver_session

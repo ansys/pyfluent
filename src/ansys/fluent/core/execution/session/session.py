@@ -34,7 +34,7 @@ import json
 import logging
 import os
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Literal, overload
+from typing import TYPE_CHECKING, Any, Literal, cast, overload
 import warnings
 import weakref
 
@@ -61,6 +61,7 @@ if TYPE_CHECKING:
     from ansys.fluent.core.execution.launcher.container_launcher import (
         ContainerArgsWithoutDryRunMode,
     )
+    from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
     from ansys.fluent.core.execution.launcher.pim_launcher import PIMArgsWithoutMode
     from ansys.fluent.core.execution.launcher.standalone_launcher import (
         StandaloneArgsWithoutDryRunMode,
@@ -204,7 +205,7 @@ class BaseSession:
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
         launcher_args: Mapping[str, object] | None = None,
-        event_type: Enum | None = None,
+        event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ):
         """BaseSession.
@@ -446,10 +447,10 @@ class BaseSession:
 
     def _exit_compose_service(self):
         args = self._launcher_args or {}
-        compose_config = args.get("compose_config", None)
+        compose_config = cast("ComposeConfig | None", args.get("compose_config"))
 
         container = self._fluent_connection._container
-        if compose_config and getattr(compose_config, "is_compose", False):
+        if compose_config and compose_config.is_compose:
             container.stop()
 
     def wait_process_finished(self, wait: float | int | bool = 100):

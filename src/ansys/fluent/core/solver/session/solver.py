@@ -216,7 +216,6 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         >>> solver.settings.setup.models.energy.enabled()
         """
         from ansys.fluent.core.rest.client import FluentRestClient
-        from ansys.fluent.core.solver.session.http_solver import HttpSolver
 
         rest_client = FluentRestClient.connect(
             url=url,
@@ -484,6 +483,8 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         }
         return sorted(dir_list)
 
+    # A runtime import of Meshing here would create a circular dependency.
+    @no_runtime_type_check
     def switch_to_meshing(self) -> "Meshing":
         """Switch to meshing mode and return a meshing session object. Deactivate this
         object's public interface and streaming services.
