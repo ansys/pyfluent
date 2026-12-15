@@ -23,6 +23,7 @@
 
 from pathlib import Path
 import sys
+import warnings
 
 import pytest
 
@@ -74,13 +75,11 @@ def test_pyconsole_launch():
     grpc_kwds = get_grpc_launcher_args_for_gh_runs()
     grpc_version_pyfluent = _get_grpc_version_in_pyfluent_env()
     grpc_version_fluent = _get_grpc_version_in_fluent_env(launch_kwargs=grpc_kwds)
-    if grpc_version_pyfluent > grpc_version_fluent:
-        pytest.skip(
-            "gRPC version in PyFluent environment is higher than in Fluent environment. gRPC and related dependencies must be updated in Fluent environment."
-        )
-    elif grpc_version_pyfluent < grpc_version_fluent:
-        pytest.skip(
-            "gRPC version in Fluent environment is higher than in PyFluent environment. gRPC and related dependencies must be updated in PyFluent environment."
+    if grpc_version_pyfluent != grpc_version_fluent:
+        warnings.warn(
+            f"gRPC version mismatch: PyFluent has {grpc_version_pyfluent}, "
+            f"Fluent has {grpc_version_fluent}.",
+            stacklevel=1,
         )
 
     src_pyfluent_dir = str(Path(pyfluent.__file__).parents[3])
@@ -111,3 +110,37 @@ def test_pyconsole_launch():
     assert meshing_session is not None
     assert _is_pyconsole_activated(meshing_session) is True
     assert _transcript_has_errors(meshing_session) is False
+
+
+@pytest.mark.parametrize(
+    "pyfluent_version, fluent_version",
+    [("1.86.0", "1.84.1"), ("1.84.1", "1.86.0"), ("1.84.1", "1.84.1")],
+)
+def test_pyconsole_grpc_version_mismatch(
+    mocker, recwarn, pyfluent_version, fluent_version
+):
+    module = sys.modules[__name__]
+    mocker.patch.object(module, "_in_venv", return_value=True)
+    mocker.patch.object(module, "get_grpc_launcher_args_for_gh_runs", return_value={})
+    mocker.patch.object(
+        module, "_get_grpc_version_in_pyfluent_env", return_value=pyfluent_version
+    )
+    mocker.patch.object(
+        module, "_get_grpc_version_in_fluent_env", return_value=fluent_version
+    )
+    mocker.patch.object(module, "_is_pyconsole_activated", return_value=True)
+    mocker.patch.object(module, "_transcript_has_errors", return_value=False)
+    launch = mocker.patch.object(
+        pyfluent,
+        "launch_fluent",
+        side_effect=[{"volumes": []}, object(), {"volumes": []}, object()],
+    )
+
+    test_pyconsole_launch()
+
+    assert launch.call_count == 4
+    if pyfluent_version != fluent_version:
+        warning = recwarn.pop(UserWarning)
+        assert pyfluent_version in str(warning.message)
+        assert fluent_version in str(warning.message)
+    assert not recwarn
