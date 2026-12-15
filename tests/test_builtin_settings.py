@@ -573,7 +573,7 @@ def test_inactive_objects(new_solver_session):
     for model in models:
         with pytest.raises(InactiveObjectError):
             model.set_state("inviscid")
-        if getattr(type(model), "_allowed_values", None):
+        if getattr(type(model), "_static_allowed_values", None):
             with pytest.warns(PyFluentUserWarning, match="static.*reference"):
                 assert "inviscid" in model.allowed_values()
         else:

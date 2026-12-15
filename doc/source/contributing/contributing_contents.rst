@@ -39,51 +39,84 @@ You can change the Fluent version by replacing ``25.1`` with the version you wan
 
 Build documentation
 -------------------
-To build the PyFluent documentation locally, run the following commands in the root
-(``pyfluent``) directory of the repository:
+The basic HTML build does not require a Fluent installation, API codegen, or
+the optional cheat-sheet PDF dependencies. Run these steps from the
+repository root:
 
-Windows
-~~~~~~~
+Optional build settings
+~~~~~~~~~~~~~~~~~~~~~~~
+Choose any optional content before running the build in step 3:
 
-1. Install poppler
-    i. Download `Release-24.08.0-0.zip <https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip>`_.
-    ii. Unzip `Release-24.08.0-0.zip`.
-    iii. Add `<path to..>/Release-24.08.0-0/poppler-24.08.0/Library/bin` to PATH.
+* ``BUILD_ALL_DOCS=1`` generates the API, settings, object-model, and TUI
+  reference pages. If unset, the generation scripts are skipped and the rest
+  of the documentation is built without those generated pages. To build the
+  reference pages:
 
-2. Execute the following commands:
+  1. Generate the API files by running ``python codegen/allapigen.py`` from
+     the repository root. This requires an installed, licensed Ansys Fluent.
+  2. Set ``BUILD_ALL_DOCS=1`` before step 3.
 
-.. code:: console
+* ``PYFLUENT_DOC_SKIP_EXAMPLES=1`` omits the examples gallery. Set it before
+  step 3 if you want to omit the gallery.
 
-    pip install ansys-fluent-core[docs]
-    quarto install tinytex --no-prompt --update-path
-    cd doc
-    set BUILD_ALL_DOCS=1
-    set FLUENT_IMAGE_TAG=v25.1.0
-    make html
+* ``PYFLUENT_DOC_SKIP_CHEATSHEET=1`` skips the optional cheat sheet. For the
+  basic build, set this before step 3:
 
-Linux
-~~~~~
+  * **Windows PowerShell:** ``$env:PYFLUENT_DOC_SKIP_CHEATSHEET = "1"``
+  * **Windows Command Prompt:** ``set PYFLUENT_DOC_SKIP_CHEATSHEET=1``
+  * **Linux or macOS:** ``export PYFLUENT_DOC_SKIP_CHEATSHEET=1``
 
-.. code:: console
+  To include the cheat sheet, leave this variable unset and:
 
-    pip install ansys-fluent-core[docs]
-    sudo apt-get update
-    sudo apt-get install -y poppler-utils
-    quarto install tinytex --no-prompt --update-path
-    cd doc
-    set BUILD_ALL_DOCS=1
-    set FLUENT_IMAGE_TAG=v25.1.0
-    make html
+  1. Install poppler:
 
-After the build completes, the HTML documentation is located in the
-``_build/html`` directory. You can load the ``index.html`` file in
-this directory into a web browser.
+     * **Windows:** download and unzip
+       `Release-24.08.0-0.zip <https://github.com/oschwartz10612/poppler-windows/releases/download/v24.08.0-0/Release-24.08.0-0.zip>`_,
+       then add ``<path to>/Release-24.08.0-0/poppler-24.08.0/Library/bin``
+       to ``PATH``.
+     * **Linux:** run ``sudo apt-get update`` and
+       ``sudo apt-get install -y poppler-utils``.
+     * **macOS:** install poppler with ``brew install poppler``.
 
-You can clear all HTML files from the ``_build/html`` directory with:
+  2. Install TinyTeX with ``quarto install tinytex --no-prompt --update-path``.
+  3. Run the HTML build in step 3 without setting
+     ``PYFLUENT_DOC_SKIP_CHEATSHEET``.
 
-.. code::
+Build steps
+~~~~~~~~~~~
+1. Install the documentation dependencies:
 
-    make clean
+   .. code:: console
+
+       python -m pip install "ansys-fluent-core[docs]"
+
+2. Change to the documentation directory:
+
+   .. code:: console
+
+       cd doc
+
+3. Build the HTML documentation, applying any optional-content settings above:
+
+   * **Windows PowerShell:**
+
+     .. code:: powershell
+
+         .\make.bat html
+
+   * **Windows Command Prompt:**
+
+     .. code:: bat
+
+         make.bat html
+
+   * **Linux or macOS:**
+
+     .. code:: console
+
+         make html
+
+4. Open ``doc/_build/html/index.html`` in a browser.
 
 Adhere to code style
 --------------------

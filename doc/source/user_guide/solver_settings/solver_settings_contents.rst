@@ -132,14 +132,13 @@ of container objects: :obj:`~ansys.fluent.core.solver.flobject.Group`,
   children can be accessed via ``<NamedObject>.get_object_names()``.
 
 - The :obj:`~ansys.fluent.core.solver.flobject.ListObject` type is a container holding dynamically
-  created unnamed objects of
+  created, unnamed objects of
   its specified child type (accessible via a ``child_object_type`` attribute) in a
-  list. Children of a ``ListObject`` object can be accessed using the index operator.
+  :term:`sequence`\. ``ListObject`` behaves much like a tuple though it supports :meth:`object.__setitem__`.
+  Children of a ``ListObject`` object can be accessed using the index operator.
   For example, ``solver_session.settings.setup.cell_zone_conditions.fluid['fluid-1'].sources.terms['mass'][2]``
   refers to the third (starting from index 0) mass source entry for the fluid zone
-  named ``fluid-1``. The current number of child objects can be accessed with the
-  ``get_size()`` method.
-
+  named ``fluid-1``.
 .. vale Google.Spacing = YES
 
 
@@ -288,6 +287,25 @@ for that object or returns ``None`` otherwise.
   >>> viscous = Viscous(settings_source=solver_session)
   >>> viscous.model.get_attrs(['allowed-values'])
   {'allowed-values': ['inviscid', 'laminar', 'k-epsilon', 'k-omega', 'mixing-length', 'spalart-allmaras', 'k-kl-w', 'transition-sst', 'reynolds-stress', 'scale-adaptive-simulation', 'detached-eddy-simulation', 'large-eddy-simulation']}
+
+
+For single-string settings with static allowed values, ``get()`` returns the
+current value as a string-like constant when one is available. The ``set``
+object provides methods for static values currently allowed by Fluent. For
+example, in Fluent 2027 R1 or later, with the turbulence model active and
+``laminar`` currently allowed:
+
+.. code-block:: python
+
+  >>> model = solver_session.settings.setup.models.turbulence.model
+  >>> model.set_state("k-omega")
+  >>> model.get() == model.K_OMEGA
+  True
+  >>> "laminar" in dir(model.set)
+  True
+  >>> model.set.laminar()
+  >>> model.get()
+  'laminar'
 
 
 These examples accesses the list of zone surfaces:

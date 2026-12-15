@@ -38,6 +38,37 @@ from ansys.fluent.core.diagnostics.search import (
 )
 
 
+def test_legacy_search_module_imports():
+    from ansys.fluent.core.diagnostics.search import search
+    from ansys.fluent.core.search import _get_api_tree_data as legacy_get_api_tree_data
+    from ansys.fluent.core.search import (
+        _get_capitalize_match_for_word_from_names as legacy_capitalize_matches,
+    )
+    from ansys.fluent.core.search import (
+        _get_close_matches_for_word_from_names as legacy_close_matches,
+    )
+    from ansys.fluent.core.search import (
+        _get_exact_match_for_word_from_names as legacy_exact_matches,
+    )
+    from ansys.fluent.core.search import (
+        _get_wildcard_matches_for_word_from_names as legacy_wildcard_matches,
+    )
+    from ansys.fluent.core.search import _search_semantic as legacy_search_semantic
+    from ansys.fluent.core.search import _search_whole_word as legacy_search_whole_word
+    from ansys.fluent.core.search import _search_wildcard as legacy_search_wildcard
+    from ansys.fluent.core.search import search as legacy_search
+
+    assert legacy_get_api_tree_data is _get_api_tree_data
+    assert legacy_capitalize_matches is _get_capitalize_match_for_word_from_names
+    assert legacy_close_matches is _get_close_matches_for_word_from_names
+    assert legacy_exact_matches is _get_exact_match_for_word_from_names
+    assert legacy_wildcard_matches is _get_wildcard_matches_for_word_from_names
+    assert legacy_search_semantic is _search_semantic
+    assert legacy_search_whole_word is _search_whole_word
+    assert legacy_search_wildcard is _search_wildcard
+    assert legacy_search is search is pyfluent.search
+
+
 @pytest.mark.fluent_version("==24.2")
 def test_nltk_data_download():
     import nltk

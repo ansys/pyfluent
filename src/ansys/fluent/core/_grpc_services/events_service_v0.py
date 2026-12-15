@@ -35,9 +35,7 @@ from ansys.fluent.core.services._protocols import ServiceProtocol
 network_logger = logging.getLogger("pyfluent.networking")
 
 
-class EventsService(
-    StreamingService, ServiceProtocol
-):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class EventsService(StreamingService, ServiceProtocol):  # type: ignore
     """Class wrapping the events gRPC service of Fluent (v0 proto API)."""
 
     def __init__(

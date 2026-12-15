@@ -264,5 +264,7 @@ reportExplicitAny = false
 reportPrivateUsage = false
 reportUnusedCallResult = false
 reportUnannotatedClassAttribute = false
+enableTypeIgnoreComments = true
+reportIgnoreCommentWithoutRule = "none"
 ignore = ["doc", "src/ansys/fluent/core/generated"]
 baselineFile = ".ci/basedpyright.json"

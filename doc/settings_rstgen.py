@@ -276,7 +276,7 @@ def _value(name, child, command=""):
     (e.g. ``read_journal`` takes a journal file).
     """
     names = {base.__name__ for base in child.__mro__}
-    allowed = getattr(child, "_allowed_values", None)
+    allowed = getattr(child, "_static_allowed_values", None)
     note = ""
     if allowed:
         literal = f'"{allowed[0]}"'
