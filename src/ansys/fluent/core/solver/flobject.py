@@ -3741,7 +3741,7 @@ def get_cls(
         if (
             version == "261"
             and name == "calculation-method"
-            and isinstance(info.get("allowed_values"), dict)
+            and isinstance(allowed_values := info.get("allowed_values"), dict)
             and _build_fluent_path(name, parent)
             == "setup.models.system-coupling.htc.calculation-method"
         ):
@@ -3751,8 +3751,6 @@ def get_cls(
                 PyFluentUserWarning,
                 stacklevel=2,
             )
-            # Type-only cast: the isinstance check above guarantees a dict.
-            allowed_values = cast("dict[str, ValueT]", info["allowed_values"])
             info = {**info, "allowed_values": list(allowed_values.values())}
         cls, parent_attr_name, taboo, user_creatable = _create_generated_class(
             name,

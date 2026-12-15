@@ -48,9 +48,13 @@ def allowed_name_error_message(
     message += ".\n"
     if allowed_values:
         matches = None
-        if all(isinstance(item, str) for item in allowed_values) and allowed_values:
+        if (
+            isinstance(trial_name, str)
+            and all(isinstance(item, str) for item in allowed_values)
+            and allowed_values
+        ):
             matches = closest_allowed_names(
-                cast("str", trial_name), cast("Iterable[str]", allowed_values)
+                trial_name, cast("Iterable[str]", allowed_values)
             )
         if matches:
             message += f"The most similar names are: {', '.join(matches)}"
