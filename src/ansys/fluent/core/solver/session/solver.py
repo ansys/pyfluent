@@ -42,6 +42,7 @@ import warnings
 import weakref
 
 import ansys.fluent.core as pyfluent
+from ansys.fluent.core._tools.settings.state_types import DictStateType
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
@@ -436,15 +437,17 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             )
         )
 
-    def get_state(self) -> StateT:
-        """Get the state of the object."""
+    # The solver settings root is a group, so its state is dictionary-shaped.
+    def get_state(self) -> DictStateType:
+        """Return the current state of the solver settings as a dictionary."""
         return self.settings.get_state()
 
     def set_state(self, state: StateT | None = None, **kwargs: StateType) -> None:
         """Set the state of the object."""
         self.settings.set_state(state, **kwargs)
 
-    def __call__(self) -> StateT:
+    def __call__(self) -> DictStateType:
+        """Return the current settings state, like :meth:`get_state`."""
         return self.get_state()
 
     if not TYPE_CHECKING:
