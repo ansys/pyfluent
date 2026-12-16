@@ -1,0 +1,80 @@
+name: Windows Container Workflow Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: windows-container-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  ANSYSLMD_LICENSE_FILE: ${{ format('1055@{0}', secrets.LICENSE_SERVER) }}
+  FLUENT_IMAGE_TAG: ${{ vars.FLUENT_STABLE_IMAGE_DEV }}
+  FLUENT_WEBSERVER_TOKEN: ${{ vars.FLUENT_WEBSERVER_TOKEN }}
+  PYFLUENT_LAUNCH_CONTAINER: 1
+  PYFLUENT_LAUNCH_FLUENT_TIMEOUT: 180
+  PYTEST_XDIST_AUTO_NUM_WORKERS: 4
+
+jobs:
+  windows-container-test:
+    name: Validate Windows container support (Fluent 27.2)
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '(skip tests)'))
+    runs-on: windows-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify Docker daemon supports Linux containers
+        run: |
+          $osType = docker info --format '{{.OSType}}'
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          if ($osType -ne "linux") {
+            Write-Error "Docker daemon must support Linux containers; found '$osType'."
+            exit 1
+          }
+
+      - name: Install PyFluent and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[reader,search,tests]"
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ansys-bot
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull Fluent Docker image
+        run: python .ci/pull_fluent_image.py
+
+      - name: Generate gRPC certificates
+        shell: bash
+        run: bash .ci/generate_certs.sh
+
+      - name: Run API codegen
+        run: python codegen/allapigen.py
+
+      - name: Run regular Fluent 27.2 unit tests
+        shell: bash
+        run: |
+          python -m pytest --fluent-version=27.2 --cache-clear --cov=ansys.fluent --cov-report=xml:cov_xml.xml --cov-report=html -n auto ||
+            python -m pytest --fluent-version=27.2 --last-failed --last-failed-no-failures none -n auto
