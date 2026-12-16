@@ -40,36 +40,41 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Set up Linux Docker in WSL2
+      - name: Set up Rancher Desktop
         run: |
+          $ErrorActionPreference = "Stop"
           "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nvmIdleTimeout=-1" |
             Set-Content -Path "$env:USERPROFILE\.wslconfig" -Encoding ascii
           wsl --set-default-version 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $wslLocation = Join-Path (Split-Path -Parent $env:GITHUB_WORKSPACE) "wsl-ubuntu"
-          wsl --install --distribution Ubuntu --web-download --no-launch --location $wslLocation
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          wsl --distribution Ubuntu --user root --exec sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          wsl --distribution Ubuntu --user root --exec systemctl stop docker.socket docker.service
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $stdoutLog = Join-Path $env:RUNNER_TEMP "wsl-dockerd.stdout.log"
-          $stderrLog = Join-Path $env:RUNNER_TEMP "wsl-dockerd.stderr.log"
-          $daemon = Start-Process wsl.exe -ArgumentList '--distribution Ubuntu --user root --exec dockerd --host=unix:///var/run/docker.sock --host=tcp://127.0.0.1:2375' -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog -PassThru
-          $env:DOCKER_HOST = "tcp://127.0.0.1:2375"
-          for ($attempt = 1; $attempt -le 30; $attempt++) {
-            docker info --format '{{.OSType}}' 2>$null
-            if ($LASTEXITCODE -eq 0) {
-              "DOCKER_HOST=$env:DOCKER_HOST" >> $env:GITHUB_ENV
-              exit 0
-            }
-            $daemon.Refresh()
-            if ($daemon.HasExited) { break }
-            Start-Sleep -Seconds 2
+          $storageRoot = Split-Path -Parent $env:GITHUB_WORKSPACE
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
+          $installer = Join-Path $storageRoot "rancher-desktop.msi"
+          Invoke-WebRequest -Uri "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop.Setup.1.25.0.msi" -OutFile $installer
+          $expectedHash = "8e8a703cafc101495bfc9aecc515a91f9c781e572c39d93698bfa96655ec21f8"
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash -ne $expectedHash) {
+            throw "Rancher Desktop installer checksum mismatch."
           }
-          Get-Content $stdoutLog, $stderrLog
-          Write-Error "Linux Docker daemon did not become ready or could not be reached from Windows."
-          exit 1
+          $install = Start-Process msiexec.exe -ArgumentList "/i", "`"$installer`"", "/qn", "/norestart", "ALLUSERS=1", "WSLINSTALLED=1" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "Rancher Desktop installation failed: $($install.ExitCode)" }
+          $bin = Join-Path $env:ProgramFiles "Rancher Desktop\resources\resources\win32\bin"
+          $rdctl = Join-Path $bin "rdctl.exe"
+          if (-not (Test-Path $rdctl)) { throw "Rancher Desktop CLI was not installed at $rdctl" }
+          $dockerService = Get-Service -Name docker -ErrorAction SilentlyContinue
+          if ($dockerService -and $dockerService.Status -ne "Stopped") {
+            Stop-Service -Name docker
+          }
+          & $rdctl start --no-modal-dialogs --wait --wait-timeout 8m --container-engine.name moby --kubernetes.enabled=false --application.updater.enabled=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $rdctl shutdown
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $wslLocation = Join-Path $storageRoot "rancher-desktop-data"
+          wsl --manage rancher-desktop-data --move $wslLocation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $rdctl start --no-modal-dialogs --wait --wait-timeout 8m --container-engine.name moby --kubernetes.enabled=false --application.updater.enabled=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "DOCKER_HOST=npipe:////./pipe/docker_engine" >> $env:GITHUB_ENV
+          $bin >> $env:GITHUB_PATH
 
       - name: Verify Docker daemon supports Linux containers
         run: |
@@ -85,7 +90,11 @@ jobs:
       - name: Install PyFluent and test dependencies
         run: |
           python -m pip install --upgrade pip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pip install -e ".[reader,search,tests]"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import docker; client = docker.from_env(); print('Docker SDK daemon:', client.version()['Os']); assert client.ping()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -113,8 +122,7 @@ jobs:
         if: ${{ failure() && steps.pull-fluent.outcome == 'failure' }}
         run: |
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
-          wsl --distribution Ubuntu --user root --exec df -h
-          Get-Content (Join-Path $env:RUNNER_TEMP "wsl-dockerd.stderr.log") -Tail 100
+          wsl --distribution rancher-desktop --user root --exec df -h
 
       - name: Generate gRPC certificates
         shell: bash
