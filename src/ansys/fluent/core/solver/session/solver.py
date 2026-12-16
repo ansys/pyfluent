@@ -428,7 +428,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         self.settings.file.read(
             file_type="case", file_name=file_name, lightweight_setup=True
         )
-        launcher_args = dict(self._launcher_args or {})
+        launcher_args = dict(self._launcher_args)
         launcher_args.pop("lightweight_mode", None)
         launcher_args["case_file_name"] = file_name
         self._bg_session_threads.append(
