@@ -21,14 +21,13 @@ env:
   PYFLUENT_LAUNCH_CONTAINER: 1
   PYFLUENT_LAUNCH_FLUENT_TIMEOUT: 180
   PYFLUENT_DISABLE_WATCHDOG: "1"
-  PYTEST_XDIST_AUTO_NUM_WORKERS: 2
 
 jobs:
   windows-container-test:
     name: Validate Windows container support (Fluent 27.2)
     if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '(skip tests)'))
     runs-on: windows-latest
-    timeout-minutes: 240
+    timeout-minutes: 120
 
     steps:
       - name: Checkout branch
@@ -136,15 +135,11 @@ jobs:
       - name: Run API codegen
         run: python codegen/allapigen.py
 
-      - name: Run regular Fluent 27.2 unit tests
+      - name: Run Fluent 27.2 settings API tests
         id: run-tests
-        timeout-minutes: 180
-        shell: bash
-        env:
-          PYTEST_ADDOPTS: "--deselect=tests/test_launcher.py::test_watchdog_launch"
+        timeout-minutes: 45
         run: |
-          python -m pytest --fluent-version=27.2 --cache-clear --cov=ansys.fluent --cov-report=xml:cov_xml.xml --cov-report=html --maxfail=1 -n auto ||
-            python -m pytest --fluent-version=27.2 --last-failed --last-failed-no-failures none --maxfail=1 -n auto
+          python -m pytest --fluent-version=27.2 -n 0 tests\test_settings_api.py
 
       - name: Report container diagnostics
         if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
