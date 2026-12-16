@@ -141,5 +141,5 @@ jobs:
         env:
           PYTEST_ADDOPTS: "--deselect=tests/test_launcher.py::test_watchdog_launch"
         run: |
-          python -m pytest --fluent-version=27.2 --cache-clear --cov=ansys.fluent --cov-report=xml:cov_xml.xml --cov-report=html -n auto ||
-            python -m pytest --fluent-version=27.2 --last-failed --last-failed-no-failures none -n auto
+          python -m pytest --fluent-version=27.2 --cache-clear --cov=ansys.fluent --cov-report=xml:cov_xml.xml --cov-report=html --maxfail=1 -n auto ||
+            python -m pytest --fluent-version=27.2 --last-failed --last-failed-no-failures none --maxfail=1 -n auto
