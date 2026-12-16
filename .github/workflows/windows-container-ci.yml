@@ -42,6 +42,8 @@ jobs:
 
       - name: Set up Linux Docker in WSL2
         run: |
+          "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nvmIdleTimeout=-1" |
+            Set-Content -Path "$env:USERPROFILE\.wslconfig" -Encoding ascii
           wsl --set-default-version 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           wsl --install --distribution Ubuntu --web-download --no-launch
