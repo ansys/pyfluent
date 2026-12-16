@@ -28,7 +28,7 @@ jobs:
     name: Validate Windows container support (Fluent 27.2)
     if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '(skip tests)'))
     runs-on: windows-latest
-    timeout-minutes: 150
+    timeout-minutes: 90
 
     steps:
       - name: Checkout branch
@@ -44,12 +44,11 @@ jobs:
       - name: Set up Rancher Desktop
         run: |
           $ErrorActionPreference = "Stop"
-          "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nvmIdleTimeout=-1`nmemory=11GB`nswap=4GB" |
+          "[wsl2]`nmemory=11GB`nswap=4GB" |
             Set-Content -Path "$env:USERPROFILE\.wslconfig" -Encoding ascii
           wsl --set-default-version 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $storageRoot = Split-Path -Parent $env:GITHUB_WORKSPACE
-          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
           $installer = Join-Path $storageRoot "rancher-desktop.msi"
           Invoke-WebRequest -Uri "https://github.com/rancher-sandbox/rancher-desktop/releases/download/v1.25.0/Rancher.Desktop.Setup.1.25.0.msi" -OutFile $installer
           $expectedHash = "8e8a703cafc101495bfc9aecc515a91f9c781e572c39d93698bfa96655ec21f8"
@@ -107,25 +106,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull Fluent Docker image
-        id: pull-fluent
-        run: |
-          $image = python -c "import os; from ansys.fluent.core.execution.docker.utils import get_ghcr_fluent_image_name; t = os.environ['FLUENT_IMAGE_TAG']; print(get_ghcr_fluent_image_name(t) + ('@' if t.startswith('sha256:') else ':') + t)"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          for ($attempt = 1; $attempt -le 3; $attempt++) {
-            docker pull $image 2>&1 | Tee-Object -Variable pullOutput
-            if ($LASTEXITCODE -eq 0) { exit 0 }
-            if ($attempt -eq 3 -or -not ($pullOutput -match 'unexpected EOF')) {
-              exit $LASTEXITCODE
-            }
-            Write-Warning "Docker pull ended unexpectedly; retrying (attempt $attempt of 3)."
-            Start-Sleep -Seconds (5 * $attempt)
-          }
-
-      - name: Report Docker pull diagnostics
-        if: ${{ failure() && steps.pull-fluent.outcome == 'failure' }}
-        run: |
-          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
-          wsl --distribution rancher-desktop --user root --exec df -h
+        run: python .ci/pull_fluent_image.py
 
       - name: Generate gRPC certificates
         shell: bash
@@ -137,50 +118,4 @@ jobs:
         run: python codegen/allapigen.py
 
       - name: Run Fluent 27.2 settings API tests
-        id: run-tests
-        timeout-minutes: 90
-        run: |
-          $memoryLog = Join-Path $env:RUNNER_TEMP "wsl-memory.log"
-          $monitor = Start-Job -ArgumentList $memoryLog -ScriptBlock {
-            param($log)
-            while ($true) {
-              "=== $(Get-Date -Format o) ===" | Out-File $log -Append
-              Get-CimInstance Win32_OperatingSystem |
-                Select-Object TotalVisibleMemorySize, FreePhysicalMemory |
-                Out-String | Out-File $log -Append
-              wsl --distribution rancher-desktop --user root --exec sh -c "grep -E '^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo; grep -E '^(oom_kill|compact_stall|allocstall_)' /proc/vmstat; cat /proc/pressure/memory" |
-                Out-File $log -Append
-              Start-Sleep -Seconds 15
-            }
-          }
-          try {
-            python -m pytest --fluent-version=27.2 -n auto --maxfail=1 tests\test_settings_api.py
-            $testExitCode = $LASTEXITCODE
-          } finally {
-            Stop-Job $monitor
-            Remove-Job $monitor
-          }
-          exit $testExitCode
-
-      - name: Report container diagnostics
-        if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
-        timeout-minutes: 3
-        run: |
-          $ErrorActionPreference = "Stop"
-          $memoryLog = Join-Path $env:RUNNER_TEMP "wsl-memory.log"
-          if (Test-Path $memoryLog) { Get-Content $memoryLog }
-          $helperLog = Join-Path $env:LOCALAPPDATA "rancher-desktop\logs\wsl-helper.log"
-          if (Test-Path $helperLog) {
-            Select-String -Path $helperLog -Pattern "hyper-v", "timeout", "timed out" |
-              Select-Object -Last 100
-          }
-          Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
-          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
-          wsl --list --verbose
-          if ($LASTEXITCODE -ne 0) { throw "WSL diagnostics failed." }
-          wsl --distribution rancher-desktop --user root --exec cat /proc/meminfo
-          if ($LASTEXITCODE -ne 0) { throw "WSL memory diagnostics failed." }
-          wsl --distribution rancher-desktop --user root --exec dmesg | Select-String -Pattern "out of memory", "oom-kill", "killed process"
-          if ($LASTEXITCODE -ne 0) { throw "WSL kernel diagnostics failed." }
-          docker info --format 'OS={{.OSType}} containers={{.Containers}} running={{.ContainersRunning}}'
-          if ($LASTEXITCODE -ne 0) { throw "Docker daemon diagnostics failed." }
+        run: python -m pytest --fluent-version=27.2 -n auto tests\test_settings_api.py
