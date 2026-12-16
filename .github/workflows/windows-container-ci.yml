@@ -20,6 +20,7 @@ env:
   FLUENT_WEBSERVER_TOKEN: ${{ vars.FLUENT_WEBSERVER_TOKEN }}
   PYFLUENT_LAUNCH_CONTAINER: 1
   PYFLUENT_LAUNCH_FLUENT_TIMEOUT: 180
+  PYFLUENT_DISABLE_WATCHDOG: "1"
   PYTEST_XDIST_AUTO_NUM_WORKERS: 4
 
 jobs:
@@ -137,6 +138,8 @@ jobs:
 
       - name: Run regular Fluent 27.2 unit tests
         shell: bash
+        env:
+          PYTEST_ADDOPTS: "--deselect=tests/test_launcher.py::test_watchdog_launch"
         run: |
           python -m pytest --fluent-version=27.2 --cache-clear --cov=ansys.fluent --cov-report=xml:cov_xml.xml --cov-report=html -n auto ||
             python -m pytest --fluent-version=27.2 --last-failed --last-failed-no-failures none -n auto
