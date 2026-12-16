@@ -137,6 +137,7 @@ jobs:
         run: python codegen/allapigen.py
 
       - name: Run regular Fluent 27.2 unit tests
+        id: run-tests
         timeout-minutes: 180
         shell: bash
         env:
@@ -144,3 +145,15 @@ jobs:
         run: |
           python -m pytest --fluent-version=27.2 --cache-clear --cov=ansys.fluent --cov-report=xml:cov_xml.xml --cov-report=html --maxfail=1 -n auto ||
             python -m pytest --fluent-version=27.2 --last-failed --last-failed-no-failures none --maxfail=1 -n auto
+
+      - name: Report container diagnostics
+        if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
+        timeout-minutes: 2
+        run: |
+          $ErrorActionPreference = "Stop"
+          Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
+          wsl --list --verbose
+          if ($LASTEXITCODE -ne 0) { throw "WSL diagnostics failed." }
+          docker info --format 'OS={{.OSType}} containers={{.Containers}} running={{.ContainersRunning}}'
+          if ($LASTEXITCODE -ne 0) { throw "Docker daemon diagnostics failed." }

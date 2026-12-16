@@ -1549,6 +1549,56 @@ def test_launcher_timeout_defaults_via_launch_fluent(monkeypatch):
     assert captured_launcher["instance"]._argvals["start_timeout"] == -1
 
 
+@pytest.mark.parametrize("complete", [True, False])
+def test_container_waits_for_complete_server_info(tmp_path, mocker, complete):
+    from ansys.fluent.core.execution.launcher import fluent_container
+
+    server_info_file = tmp_path / "server-info.txt"
+    mocker.patch.object(
+        fluent_container,
+        "configure_container_dict",
+        return_value=(
+            {"command": ["fluent"], "fluent_image": "image"},
+            None,
+            1234,
+            server_info_file,
+            "server-info.txt",
+            True,
+        ),
+    )
+    container = mocker.patch("docker.from_env").return_value.containers.run.return_value
+
+    def wait_for_info(check, timeout):
+        assert timeout == 5
+        modified_time = server_info_file.stat().st_mtime + 2
+        os.utime(server_info_file, (modified_time, modified_time))
+        assert check() is None
+        server_info_file.write_text("127.0.0.1:1234\n")
+        os.utime(server_info_file, (modified_time, modified_time))
+        assert check() is None
+        if not complete:
+            return False
+        server_info_file.write_text("127.0.0.1:1234\npassword")
+        os.utime(server_info_file, (modified_time, modified_time))
+        return check()
+
+    mocker.patch.object(fluent_container, "timeout_loop", side_effect=wait_for_info)
+
+    if complete:
+        assert fluent_container.start_fluent_container([], start_timeout=5) == (
+            1234,
+            "password",
+            container,
+        )
+        container.stop.assert_not_called()
+    else:
+        with pytest.raises(LaunchFluentError) as exc_info:
+            fluent_container.start_fluent_container([], start_timeout=5)
+        assert isinstance(exc_info.value.__cause__, TimeoutError)
+        container.stop.assert_called_once()
+    assert not server_info_file.exists()
+
+
 def test_standalone_launcher_cleanup_on_exit_false_preserves_file():
     """Verify cleanup_on_exit=False preserves server-info file (issue #5145)."""
     from pathlib import Path
