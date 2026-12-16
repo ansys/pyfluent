@@ -46,7 +46,8 @@ jobs:
             Set-Content -Path "$env:USERPROFILE\.wslconfig" -Encoding ascii
           wsl --set-default-version 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          wsl --install --distribution Ubuntu --web-download --no-launch
+          $wslLocation = Join-Path (Split-Path -Parent $env:GITHUB_WORKSPACE) "wsl-ubuntu"
+          wsl --install --distribution Ubuntu --web-download --no-launch --location $wslLocation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           wsl --distribution Ubuntu --user root --exec sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
