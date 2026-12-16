@@ -44,7 +44,7 @@ jobs:
       - name: Set up Rancher Desktop
         run: |
           $ErrorActionPreference = "Stop"
-          "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nvmIdleTimeout=-1" |
+          "[general]`ninstanceIdleTimeout=-1`n[wsl2]`nvmIdleTimeout=-1`nmemory=11GB`nswap=4GB" |
             Set-Content -Path "$env:USERPROFILE\.wslconfig" -Encoding ascii
           wsl --set-default-version 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
