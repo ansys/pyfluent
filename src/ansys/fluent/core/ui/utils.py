@@ -23,7 +23,6 @@
 
 """Utilities methods for ui rendering."""
 
-from typing import cast
 
 from ansys.fluent.core.solver.flobject import (
     BaseCommand,
