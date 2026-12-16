@@ -118,6 +118,8 @@ jobs:
 
       - name: Generate gRPC certificates
         shell: bash
+        env:
+          MSYS_NO_PATHCONV: "1"
         run: bash .ci/generate_certs.sh
 
       - name: Run API codegen
