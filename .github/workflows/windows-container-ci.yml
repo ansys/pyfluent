@@ -48,8 +48,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           wsl --distribution Ubuntu --user root --exec sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          wsl --distribution Ubuntu --user root --exec sh -c 'nohup dockerd --host=unix:///var/run/docker.sock --host=tcp://127.0.0.1:2375 > /var/log/dockerd-ci.log 2>&1 < /dev/null &'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $stdoutLog = Join-Path $env:RUNNER_TEMP "wsl-dockerd.stdout.log"
+          $stderrLog = Join-Path $env:RUNNER_TEMP "wsl-dockerd.stderr.log"
+          $daemon = Start-Process wsl.exe -ArgumentList '--distribution Ubuntu --user root --exec dockerd --host=unix:///var/run/docker.sock --host=tcp://127.0.0.1:2375' -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog -PassThru
           $env:DOCKER_HOST = "tcp://127.0.0.1:2375"
           for ($attempt = 1; $attempt -le 30; $attempt++) {
             docker info --format '{{.OSType}}' 2>$null
@@ -57,10 +58,12 @@ jobs:
               "DOCKER_HOST=$env:DOCKER_HOST" >> $env:GITHUB_ENV
               exit 0
             }
+            $daemon.Refresh()
+            if ($daemon.HasExited) { break }
             Start-Sleep -Seconds 2
           }
-          wsl --distribution Ubuntu --user root --exec cat /var/log/dockerd-ci.log
-          Write-Error "Linux Docker daemon did not become ready."
+          Get-Content $stdoutLog, $stderrLog
+          Write-Error "Linux Docker daemon did not become ready or could not be reached from Windows."
           exit 1
 
       - name: Verify Docker daemon supports Linux containers
