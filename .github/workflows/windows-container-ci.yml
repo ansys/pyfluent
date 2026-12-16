@@ -148,7 +148,7 @@ jobs:
               Get-CimInstance Win32_OperatingSystem |
                 Select-Object TotalVisibleMemorySize, FreePhysicalMemory |
                 Out-String | Out-File $log -Append
-              wsl --distribution rancher-desktop --user root --exec sh -c "grep -E '^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo; grep '^oom_kill ' /proc/vmstat; cat /proc/pressure/memory" |
+              wsl --distribution rancher-desktop --user root --exec sh -c "grep -E '^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo; grep -E '^(oom_kill|compact_stall|allocstall_)' /proc/vmstat; cat /proc/pressure/memory" |
                 Out-File $log -Append
               Start-Sleep -Seconds 15
             }
@@ -169,6 +169,11 @@ jobs:
           $ErrorActionPreference = "Stop"
           $memoryLog = Join-Path $env:RUNNER_TEMP "wsl-memory.log"
           if (Test-Path $memoryLog) { Get-Content $memoryLog }
+          $helperLog = Join-Path $env:LOCALAPPDATA "rancher-desktop\logs\wsl-helper.log"
+          if (Test-Path $helperLog) {
+            Select-String -Path $helperLog -Pattern "hyper-v", "timeout", "timed out" |
+              Select-Object -Last 100
+          }
           Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
           wsl --list --verbose
