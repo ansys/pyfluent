@@ -68,6 +68,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $rdctl shutdown
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          wsl --shutdown
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $wslLocation = Join-Path $storageRoot "rancher-desktop-data"
           wsl --manage rancher-desktop-data --move $wslLocation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
