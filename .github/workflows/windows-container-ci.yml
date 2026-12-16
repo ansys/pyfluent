@@ -21,6 +21,7 @@ env:
   PYFLUENT_LAUNCH_CONTAINER: 1
   PYFLUENT_LAUNCH_FLUENT_TIMEOUT: 180
   PYFLUENT_DISABLE_WATCHDOG: "1"
+  PYTEST_XDIST_AUTO_NUM_WORKERS: 4
 
 jobs:
   windows-container-test:
@@ -139,7 +140,7 @@ jobs:
         id: run-tests
         timeout-minutes: 90
         run: |
-          python -m pytest --fluent-version=27.2 -n 4 tests\test_settings_api.py
+          python -m pytest --fluent-version=27.2 -n auto tests\test_settings_api.py
 
       - name: Report container diagnostics
         if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
