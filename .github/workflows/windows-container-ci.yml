@@ -21,7 +21,7 @@ env:
   PYFLUENT_LAUNCH_CONTAINER: 1
   PYFLUENT_LAUNCH_FLUENT_TIMEOUT: 180
   PYFLUENT_DISABLE_WATCHDOG: "1"
-  PYTEST_XDIST_AUTO_NUM_WORKERS: 4
+  PYTEST_XDIST_AUTO_NUM_WORKERS: 2
 
 jobs:
   windows-container-test:
@@ -148,12 +148,16 @@ jobs:
 
       - name: Report container diagnostics
         if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
-        timeout-minutes: 2
+        timeout-minutes: 3
         run: |
           $ErrorActionPreference = "Stop"
           Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
           wsl --list --verbose
           if ($LASTEXITCODE -ne 0) { throw "WSL diagnostics failed." }
+          wsl --distribution rancher-desktop --user root --exec cat /proc/meminfo
+          if ($LASTEXITCODE -ne 0) { throw "WSL memory diagnostics failed." }
+          wsl --distribution rancher-desktop --user root --exec dmesg | Select-String -Pattern "out of memory", "oom-kill", "killed process"
+          if ($LASTEXITCODE -ne 0) { throw "WSL kernel diagnostics failed." }
           docker info --format 'OS={{.OSType}} containers={{.Containers}} running={{.ContainersRunning}}'
           if ($LASTEXITCODE -ne 0) { throw "Docker daemon diagnostics failed." }
