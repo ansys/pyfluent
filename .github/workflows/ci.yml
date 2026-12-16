@@ -221,7 +221,7 @@ jobs:
 
       - name: Build wheelhouse and perform smoke test
         if: ${{ !contains(github.event.pull_request.title, '(skip tests)') }}
-        uses: ansys/actions/build-wheelhouse@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
+        uses: ansys/actions/build-wheelhouse@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
         with:
           library-name: ${{ env.PACKAGE_NAME }}
           operating-system: ${{ matrix.os }}

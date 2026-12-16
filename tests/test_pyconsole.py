@@ -23,6 +23,7 @@
 
 from pathlib import Path
 import sys
+import warnings
 
 import pytest
 
@@ -74,13 +75,11 @@ def test_pyconsole_launch():
     grpc_kwds = get_grpc_launcher_args_for_gh_runs()
     grpc_version_pyfluent = _get_grpc_version_in_pyfluent_env()
     grpc_version_fluent = _get_grpc_version_in_fluent_env(launch_kwargs=grpc_kwds)
-    if grpc_version_pyfluent > grpc_version_fluent:
-        pytest.skip(
-            "gRPC version in PyFluent environment is higher than in Fluent environment. gRPC and related dependencies must be updated in Fluent environment."
-        )
-    elif grpc_version_pyfluent < grpc_version_fluent:
-        pytest.skip(
-            "gRPC version in Fluent environment is higher than in PyFluent environment. gRPC and related dependencies must be updated in PyFluent environment."
+    if grpc_version_pyfluent != grpc_version_fluent:
+        warnings.warn(
+            f"gRPC version mismatch: PyFluent has {grpc_version_pyfluent}, "
+            f"Fluent has {grpc_version_fluent}.",
+            stacklevel=1,
         )
 
     src_pyfluent_dir = str(Path(pyfluent.__file__).parents[3])
