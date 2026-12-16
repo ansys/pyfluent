@@ -132,24 +132,8 @@ jobs:
           MSYS_NO_PATHCONV: "1"
         run: bash .ci/generate_certs.sh
 
-      - name: Disable watchdog for Windows CI
-        run: |
-          $pluginDir = Join-Path $env:RUNNER_TEMP "pyfluent-ci"
-          New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
-          @'
-          from ansys.fluent.core import config
-          from ansys.fluent.core.execution.launcher import launcher
-
-          def pytest_configure():
-              config.start_watchdog = False
-              # connect_to_fluent does not consult config.start_watchdog.
-              launcher._confirm_watchdog_start = lambda *args, **kwargs: False
-          '@ | Set-Content -Path (Join-Path $pluginDir "pyfluent_windows_ci.py") -Encoding utf8
-          "PYTHONPATH=$pluginDir" >> $env:GITHUB_ENV
-          "PYTEST_ADDOPTS=-p pyfluent_windows_ci --deselect=tests/test_launcher.py::test_watchdog_launch" >> $env:GITHUB_ENV
-
       - name: Run API codegen
-        run: python -c "import runpy; from ansys.fluent.core import config; config.start_watchdog = False; runpy.run_path('codegen/allapigen.py', run_name='__main__')"
+        run: python codegen/allapigen.py
 
       - name: Run regular Fluent 27.2 unit tests
         shell: bash
