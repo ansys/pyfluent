@@ -11,8 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
-  packages: read
+  contents: read # Required to check out the repository.
+  packages: read # Required to pull the Fluent image from GHCR.
 
 env:
   ANSYSLMD_LICENSE_FILE: ${{ format('1055@{0}', secrets.LICENSE_SERVER) }}
@@ -94,7 +94,26 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Pull Fluent Docker image
-        run: python .ci/pull_fluent_image.py
+        id: pull-fluent
+        run: |
+          $image = python -c "import os; from ansys.fluent.core.execution.docker.utils import get_ghcr_fluent_image_name; t = os.environ['FLUENT_IMAGE_TAG']; print(get_ghcr_fluent_image_name(t) + ('@' if t.startswith('sha256:') else ':') + t)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            docker pull $image 2>&1 | Tee-Object -Variable pullOutput
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if ($attempt -eq 3 -or -not ($pullOutput -match 'unexpected EOF')) {
+              exit $LASTEXITCODE
+            }
+            Write-Warning "Docker pull ended unexpectedly; retrying (attempt $attempt of 3)."
+            Start-Sleep -Seconds (5 * $attempt)
+          }
+
+      - name: Report Docker pull diagnostics
+        if: ${{ failure() && steps.pull-fluent.outcome == 'failure' }}
+        run: |
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
+          wsl --distribution Ubuntu --user root --exec df -h
+          Get-Content (Join-Path $env:RUNNER_TEMP "wsl-dockerd.stderr.log") -Tail 100
 
       - name: Generate gRPC certificates
         shell: bash
