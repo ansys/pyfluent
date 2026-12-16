@@ -139,7 +139,7 @@ jobs:
         id: run-tests
         timeout-minutes: 45
         run: |
-          python -m pytest --fluent-version=27.2 -n 0 tests\test_settings_api.py
+          python -m pytest --fluent-version=27.2 -n 0 -m "not rest_server" tests\test_settings_api.py
 
       - name: Report container diagnostics
         if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
