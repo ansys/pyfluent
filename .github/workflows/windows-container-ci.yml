@@ -27,7 +27,7 @@ jobs:
     name: Validate Windows container support (Fluent 27.2)
     if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '(skip tests)'))
     runs-on: windows-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
 
     steps:
       - name: Checkout branch
@@ -137,9 +137,9 @@ jobs:
 
       - name: Run Fluent 27.2 settings API tests
         id: run-tests
-        timeout-minutes: 45
+        timeout-minutes: 90
         run: |
-          python -m pytest --fluent-version=27.2 -n 0 -m "not rest_server" tests\test_settings_api.py
+          python -m pytest --fluent-version=27.2 tests\test_settings_api.py
 
       - name: Report container diagnostics
         if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
