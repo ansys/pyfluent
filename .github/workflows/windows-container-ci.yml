@@ -48,6 +48,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           wsl --distribution Ubuntu --user root --exec sh -c 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          wsl --distribution Ubuntu --user root --exec systemctl stop docker.socket docker.service
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $stdoutLog = Join-Path $env:RUNNER_TEMP "wsl-dockerd.stdout.log"
           $stderrLog = Join-Path $env:RUNNER_TEMP "wsl-dockerd.stderr.log"
           $daemon = Start-Process wsl.exe -ArgumentList '--distribution Ubuntu --user root --exec dockerd --host=unix:///var/run/docker.sock --host=tcp://127.0.0.1:2375' -RedirectStandardOutput $stdoutLog -RedirectStandardError $stderrLog -PassThru
