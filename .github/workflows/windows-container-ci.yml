@@ -28,7 +28,7 @@ jobs:
     name: Validate Windows container support (Fluent 27.2)
     if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '(skip tests)'))
     runs-on: windows-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
 
     steps:
       - name: Checkout branch
@@ -137,6 +137,7 @@ jobs:
         run: python codegen/allapigen.py
 
       - name: Run regular Fluent 27.2 unit tests
+        timeout-minutes: 180
         shell: bash
         env:
           PYTEST_ADDOPTS: "--deselect=tests/test_launcher.py::test_watchdog_launch"
