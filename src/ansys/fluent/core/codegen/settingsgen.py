@@ -40,6 +40,7 @@ from ansys.fluent.core.solver.flobject import (
     ListObject,
     NamedObject,
     _allowed_value_constants,
+    _build_fluent_path,
     _NamedObjectCommandBase,
     get_cls,
     to_python_name,
@@ -166,9 +167,13 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
         data["child_object_type"] = None
     data["allowed_values"] = getattr(cls, "_static_allowed_values", [])
     setting_name = to_python_name(cls.fluent_name)
+    setting_path = _build_fluent_path(cls.fluent_name, cls._parent_class)
+    if cls._parent_class is None:
+        setting_path = cls.fluent_name
     data["allowed_value_constants"] = _allowed_value_constants(
-        data["allowed_values"], setting_name
+        data["allowed_values"], setting_name, setting_path
     )
+    data["custom_allowed_value_names"] = getattr(cls, "_custom_allowed_value_names", {})
     data["set_methods"] = getattr(cls, "_set_methods", {})
     data["has_migration_adapter"] = getattr(cls, "_has_migration_adapter", False)
     return data
@@ -402,6 +407,10 @@ def _write_optional_attrs(s, s_stub, data):
     for name, value in data["allowed_value_constants"].items():
         s.write(f"    {name} = _FlStringConstant({value!r})\n")
         s_stub.write(f"    {name}: Final[str] = {value!r}\n")
+    if data["custom_allowed_value_names"]:
+        s.write(
+            f"    _custom_allowed_value_names = {data['custom_allowed_value_names']!r}\n"
+        )
     if data["allowed_values"]:
         s.write(f"    _static_allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _static_allowed_values: list[str]\n")

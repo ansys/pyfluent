@@ -1373,8 +1373,8 @@ def test_custom_allowed_value_names(mocker, monkeypatch):
     setting.set_flproxy(proxy)
     assert setting.GREATER_THAN_OR_EQUAL == ">="
     assert setting.get().is_active()
-    assert "__" not in cls.__dict__
-    assert "SOLID" not in cls.__dict__
+    assert str(cls.__) == "<="
+    assert str(cls.SOLID) == "solid"
     assert "greater_than_or_equal" in dir(setting.set)
     assert "__" in dir(setting.set)
     assert "solid" in dir(setting.set)
@@ -1386,7 +1386,10 @@ def test_custom_allowed_value_names(mocker, monkeypatch):
     assert "GREATER_THAN_OR_EQUAL = _FlStringConstant('>=')" in generated.getvalue()
     assert "GREATER_THAN_OR_EQUAL: Final[str] = '>='" in stub.getvalue()
     assert "def greater_than_or_equal(self) -> None" in stub.getvalue()
-    assert "    __ = " not in generated.getvalue()
+    assert "__ = _FlStringConstant('<=')" in generated.getvalue()
+    assert "SOLID = _FlStringConstant('solid')" in generated.getvalue()
+    assert "__: Final[str] = '<='" in stub.getvalue()
+    assert "SOLID: Final[str] = 'solid'" in stub.getvalue()
     namespace = {"_FlStringConstant": flobject._FlStringConstant}
     exec("class Generated:\n" + generated.getvalue(), namespace)
     assert str(namespace["Generated"].GREATER_THAN_OR_EQUAL) == ">="
@@ -1400,7 +1403,18 @@ def test_custom_allowed_value_names(mocker, monkeypatch):
     assert normal._set_methods == {"__": ">="}
 
 
-def test_player_custom_constants_with_colliding_setters(mocker):
+@pytest.fixture
+def root_player_custom_names(monkeypatch):
+    monkeypatch.setitem(
+        flobject._CUSTOM_ALLOWED_VALUE_NAMES,
+        "player",
+        flobject._CUSTOM_ALLOWED_VALUE_NAMES["results.animations.playback.play.player"],
+    )
+
+
+def test_player_custom_constants_with_colliding_setters(
+    mocker, root_player_custom_names
+):
     values = ["<<", "<", "<|", "[]", "|>", ">", ">>"]
     assert "player" not in flobject._EXCLUDED_ALLOWED_VALUE_SETTINGS
     cls, _ = flobject.get_cls(
@@ -1449,9 +1463,11 @@ def test_player_custom_constants_with_colliding_setters(mocker):
         assert f"def {name.lower()}(self) -> None" in stub.getvalue()
 
 
-def test_custom_names_are_scoped_to_setting(monkeypatch, mocker):
+def test_custom_names_are_scoped_to_setting(
+    monkeypatch, mocker, root_player_custom_names
+):
     monkeypatch.setitem(
-        flobject._CUSTOM_ALLOWED_VALUE_NAMES, "marker_symbol", {"|>": "RIGHT_TRIANGLE"}
+        flobject._CUSTOM_ALLOWED_VALUE_NAMES, "marker-symbol", {"|>": "RIGHT_TRIANGLE"}
     )
     info = {"type": "string", "has_allowed_values": True, "allowed_values": ["|>"]}
     proxy = mocker.Mock()
@@ -1484,7 +1500,114 @@ def test_custom_names_are_scoped_to_setting(monkeypatch, mocker):
     assert other._set_methods == {"__": "|>"}
 
 
-def test_non_excluded_setting_uses_custom_and_automatic_names():
+def test_custom_names_are_scoped_to_full_path(monkeypatch, mocker):
+    monkeypatch.setitem(
+        flobject._CUSTOM_ALLOWED_VALUE_NAMES, "other.play.player", {"|>": "ADVANCE"}
+    )
+    info = {"type": "string", "has_allowed_values": True, "allowed_values": ["|>"]}
+    proxy = mocker.Mock()
+    proxy.get_var.return_value = "|>"
+    proxy.get_attrs.side_effect = lambda path, attrs, recursive=False: {
+        attr: ["|>"] if attr == "allowed-values" else True for attr in attrs
+    }
+
+    for path, constant in (
+        ("results.animations.playback.play.player", "PLAY"),
+        ("other.play.player", "ADVANCE"),
+        ("unmapped.play.player", "__"),
+    ):
+        parts = path.split(".")
+        parent = None
+        for name in parts[:-1]:
+            parent = type(
+                name,
+                (),
+                {
+                    "fluent_name": name,
+                    "_parent_class": parent,
+                    "exposure_level": ExposureLevel.STABLE,
+                },
+            )
+        cls, _ = flobject.get_cls(parts[-1], info, parent=parent, version="271")
+        setting = cls("player")
+        setting.set_flproxy(proxy)
+        assert getattr(setting, constant) == "|>"
+        assert setting.get().is_active()
+        getattr(setting.set, constant.lower())()
+        proxy.set_var.assert_called_with("player", "|>")
+        generated, stub = io.StringIO(), io.StringIO()
+        settingsgen._write_optional_attrs(
+            generated, stub, settingsgen._populate_data(cls, {}, "271")
+        )
+        assert f"{constant} = _FlStringConstant('|>')" in generated.getvalue()
+        assert f"def {constant.lower()}(self) -> None" in stub.getvalue()
+        namespace = {
+            "flobject": flobject,
+            "_FlStringConstant": flobject._FlStringConstant,
+        }
+        exec(
+            "class Generated(flobject.String, flobject._StaticStringAllowedValuesMixin):\n"
+            "    fluent_name = 'player'\n"
+            "    _version = '271'\n" + generated.getvalue(),
+            namespace,
+        )
+        generated_setting = namespace["Generated"]("player")
+        generated_setting.set_flproxy(proxy)
+        assert generated_setting.get().is_active()
+
+
+def test_get_supports_previously_generated_custom_constants(mocker):
+    class GeneratedPlayer(flobject.String, flobject._StaticStringAllowedValuesMixin):
+        fluent_name = "player"
+        _version = "271"
+        PLAY = flobject._FlStringConstant("|>")
+        _set_methods = {"play": "|>"}
+
+    proxy = mocker.Mock()
+    proxy.get_var.return_value = "|>"
+    proxy.get_attrs.side_effect = lambda path, attrs, recursive=False: {
+        attr: ["|>"] if attr == "allowed-values" else True for attr in attrs
+    }
+    setting = GeneratedPlayer("player")
+    setting.set_flproxy(proxy)
+    assert setting.get().is_active()
+
+
+@pytest.mark.parametrize(
+    "prefix", ["parametric-studies", "parameter-workspace.parametric-studies"]
+)
+@pytest.mark.parametrize("node", ["add-constraint", "child-object-type"])
+def test_criteria_custom_names_use_full_fluent_path(prefix, node):
+    path = (
+        f"{prefix}.child-object-type.optislang-capabilities.optimize.criteria"
+        f".{node}.criteria"
+    )
+    parent = None
+    for name in path.split(".")[:-1]:
+        parent = type(
+            name,
+            (),
+            {
+                "fluent_name": name,
+                "_parent_class": parent,
+                "exposure_level": ExposureLevel.STABLE,
+            },
+        )
+    cls, _ = flobject.get_cls(
+        "criteria",
+        {"type": "string", "has_allowed_values": True, "allowed_values": [">=", "<="]},
+        parent=parent,
+        version="271",
+    )
+    assert cls.GREATER_THAN_OR_EQUAL == ">="
+    assert cls.LESS_THAN_OR_EQUAL == "<="
+    assert cls._set_methods == {
+        "greater_than_or_equal": ">=",
+        "less_than_or_equal": "<=",
+    }
+
+
+def test_non_excluded_setting_uses_custom_and_automatic_names(root_player_custom_names):
     cls, _ = flobject.get_cls(
         "player",
         {
@@ -1509,7 +1632,9 @@ def test_non_excluded_setting_uses_custom_and_automatic_names():
 
 
 @pytest.mark.parametrize("values", [["<<", "rewind"], ["rewind", "<<"]])
-def test_custom_constant_collision_with_automatic_name(values):
+def test_custom_constant_collision_with_automatic_name(
+    values, root_player_custom_names
+):
     with pytest.raises(ValueError, match="both map to the constant name 'REWIND'"):
         flobject.get_cls(
             "player",
@@ -1540,9 +1665,9 @@ def test_custom_setter_collision_with_unmapped_value(monkeypatch):
     monkeypatch.setitem(
         flobject._CUSTOM_ALLOWED_VALUE_NAMES, "pattern", {"----": "SOLID"}
     )
-    assert flobject._set_method_values(["----", "solid", "other"], "pattern") == {
-        "other": "other"
-    }
+    assert flobject._set_method_values(
+        ["----", "solid", "other"], "pattern", "pattern"
+    ) == {"other": "other"}
 
 
 @pytest.mark.parametrize("names", [{"a": "SAME", "b": "SAME"}, {"a": "not valid"}])
