@@ -140,13 +140,35 @@ jobs:
         id: run-tests
         timeout-minutes: 90
         run: |
-          python -m pytest --fluent-version=27.2 -n auto tests\test_settings_api.py
+          $memoryLog = Join-Path $env:RUNNER_TEMP "wsl-memory.log"
+          $monitor = Start-Job -ArgumentList $memoryLog -ScriptBlock {
+            param($log)
+            while ($true) {
+              "=== $(Get-Date -Format o) ===" | Out-File $log -Append
+              Get-CimInstance Win32_OperatingSystem |
+                Select-Object TotalVisibleMemorySize, FreePhysicalMemory |
+                Out-String | Out-File $log -Append
+              wsl --distribution rancher-desktop --user root --exec sh -c "grep -E '^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo; grep '^oom_kill ' /proc/vmstat; cat /proc/pressure/memory" |
+                Out-File $log -Append
+              Start-Sleep -Seconds 15
+            }
+          }
+          try {
+            python -m pytest --fluent-version=27.2 -n auto --maxfail=1 tests\test_settings_api.py
+            $testExitCode = $LASTEXITCODE
+          } finally {
+            Stop-Job $monitor
+            Remove-Job $monitor
+          }
+          exit $testExitCode
 
       - name: Report container diagnostics
         if: ${{ failure() && steps.run-tests.outcome == 'failure' }}
         timeout-minutes: 3
         run: |
           $ErrorActionPreference = "Stop"
+          $memoryLog = Join-Path $env:RUNNER_TEMP "wsl-memory.log"
+          if (Test-Path $memoryLog) { Get-Content $memoryLog }
           Get-CimInstance Win32_OperatingSystem | Select-Object TotalVisibleMemorySize, FreePhysicalMemory
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free, Root
           wsl --list --verbose
