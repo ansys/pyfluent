@@ -86,6 +86,10 @@ def launch(  # noqa: C901
     UnsuccessfulWatchdogLaunch
         If Watchdog fails to launch.
     """
+    if pyfluent.config.start_watchdog is False:
+        logger.info("Watchdog disabled by configuration.")
+        return
+
     watchdog_id = "".join(
         secrets.choice(string.ascii_uppercase + string.ascii_lowercase + string.digits)
         for _ in range(6)
