@@ -609,8 +609,6 @@ def check_type(val: object, tp) -> bool:
             check_type(k, k_t) and check_type(v, k_v) for k, v in val.items()
         )
     elif origin is None:
-        if not isinstance(tp, type):
-            return False
         try:
             return isinstance(val, tp)
         except TypeError:
@@ -619,7 +617,7 @@ def check_type(val: object, tp) -> bool:
         return False
 
 
-def assert_type(val: object, tp: object) -> None:
+def assert_type(val: object, tp) -> None:
     """Assert type.
 
     Raises
