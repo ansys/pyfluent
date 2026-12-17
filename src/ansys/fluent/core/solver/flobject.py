@@ -2826,7 +2826,7 @@ class BaseCommand(Action):
 
     def execute_command(
         self, *args: object, **kwds: object
-    ) -> StateType | SettingsBase:
+    ) -> StateType | SettingsBase[StateType]:
         """Execute command.
 
         ``create`` and ``make-a-copy`` on a named object return the new child
@@ -2910,7 +2910,7 @@ _fix_parameter_list_return.scheme_eval = None
 class Command(BaseCommand):
     """Command object."""
 
-    def __call__(self, **kwds: object) -> StateType | SettingsBase | None:
+    def __call__(self, **kwds: object) -> StateType | SettingsBase[StateType] | None:
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2943,7 +2943,7 @@ class CommandWithPositionalArgs(BaseCommand):
 
     def __call__(
         self, *args: object, **kwds: object
-    ) -> StateType | SettingsBase | None:
+    ) -> StateType | SettingsBase[StateType] | None:
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
