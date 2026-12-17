@@ -572,7 +572,7 @@ from ansys.fluent.core._tools.settings.state_types import (  # noqa: E402, F401
 )
 
 
-def check_type(val: object, tp: object) -> bool:
+def check_type(val: object, tp) -> bool:
     """Check type of object.
 
     Handles PEP 695 TypeAliasType and validates values against recursive type definitions.
