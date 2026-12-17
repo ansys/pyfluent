@@ -607,7 +607,6 @@ def check_type(val: object, tp) -> bool:
             check_type(k, k_t) and check_type(v, k_v) for k, v in val.items()
         )
     elif origin is None:
-            return False
         try:
             return isinstance(val, tp)
         except TypeError:
