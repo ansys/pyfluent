@@ -37,11 +37,8 @@ def pull_fluent_image():  # pylint: disable=missing-raises-doc
         except subprocess.CalledProcessError as e:
             stderr_output = (e.stderr or "").lower()
 
-            # GHCR may report throttling only as "error from registry: retry-after: <N>ms"
-            if any(
-                marker in stderr_output
-                for marker in ("toomanyrequests", "429", "retry-after")
-            ):
+            # Check if it's a 429 rate limit error
+            if "toomanyrequests" in stderr_output or "429" in stderr_output:
                 if attempt < MAX_RETRIES - 1:
                     # Parse retry-after hint if available
                     retry_after = None
@@ -49,12 +46,15 @@ def pull_fluent_image():  # pylint: disable=missing-raises-doc
                     if match:
                         retry_after = float(match.group(1)) / 1000
 
-                    # The registry hint can be only a few ms, so never wait less
-                    # than the exponential backoff.
-                    delay = max(retry_after or 0.0, BASE_DELAY * (2**attempt))
+                    # Use retry-after if available, otherwise exponential backoff
+                    delay = (
+                        retry_after
+                        if retry_after is not None
+                        else BASE_DELAY * (2**attempt)
+                    )
 
                     print(
-                        f"Registry rate limit hit, retrying in {delay:.2f} seconds... (attempt {attempt + 1}/{MAX_RETRIES})"
+                        f"Rate limit hit (429), retrying in {delay:.2f} seconds... (attempt {attempt + 1}/{MAX_RETRIES})"
                     )
                     time.sleep(delay)
                 else:
