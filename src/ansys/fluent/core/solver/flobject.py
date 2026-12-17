@@ -572,7 +572,9 @@ from ansys.fluent.core._tools.settings.state_types import (  # noqa: E402, F401
 )
 
 
-def check_type(val: object, tp: object) -> bool:
+# To typehints tp we need the TypeForm[StateType | RealVectorType] | NewType] from python 3.15.
+# It is better to add it in the separate PR as it introduces a new concept.
+def check_type(val: object, tp) -> bool:
     """Check type of object.
 
     Handles PEP 695 TypeAliasType and validates values against recursive type definitions.
