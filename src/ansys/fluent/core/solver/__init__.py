@@ -50,7 +50,7 @@ try:
     )
 except (ImportError, AttributeError, SyntaxError, ValueError) as ex:
     _settings_all: list[str] = []
-    logger.debug(_ex)
+    logger.debug(ex)
 
 _SESSION_MODULES = {
     "Solver": "solver",
