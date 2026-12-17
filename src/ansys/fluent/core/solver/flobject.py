@@ -69,11 +69,11 @@ import types
 from typing import (
     TYPE_CHECKING,
     Any,
+    ClassVar,
     ForwardRef,
     Generic,
     Iterable,
     NewType,
-    NoReturn,
     TextIO,
     TypeAliasType,
     TypeVar,
@@ -607,8 +607,10 @@ def check_type(val: object, tp: object) -> bool:
             check_type(k, k_t) and check_type(v, k_v) for k, v in val.items()
         )
     elif origin is None:
+        if not isinstance(tp, type):
+            return False
         try:
-            return isinstance(val, cast(type, tp))
+            return isinstance(val, tp)
         except TypeError:
             return False
     else:
@@ -878,10 +880,17 @@ class Base:
 
         The proxy object is set at the root level and accessed via the parent for the
         child classes.
+
+        Raises
+        ------
+        RuntimeError
+            If the settings object is not connected to a Fluent session.
         """
-        if self._flproxy is None:
-            return cast("Base", self._parent).flproxy
-        return self._flproxy
+        if self._flproxy is not None:
+            return self._flproxy
+        if self._parent is None:
+            raise RuntimeError("Settings object is not connected to a Fluent session.")
+        return self._parent.flproxy
 
     @property
     def _file_transfer_handler(self):
@@ -897,6 +906,8 @@ class Base:
     _name = None
     fluent_name = None
     _python_name = None
+    _version: ClassVar[str]
+    _state_type: ClassVar[object]
 
     @property
     def parent(self) -> "Base | None":
@@ -1029,12 +1040,16 @@ class Base:
             If any attribute is queried when the object is not active.
         """
         attrs = self.get_attrs([attr])
-        if attrs:
+        if isinstance(attrs, dict) and attrs:
             attrs = attrs.get("attrs", attrs)
-        if attr != "active?" and attrs and attrs.get("active?", True) is False:
+        if (
+            attr != "active?"
+            and isinstance(attrs, dict)
+            and attrs.get("active?", True) is False
+        ):
             raise InactiveObjectError(self.python_path)
         val = None
-        if attrs:
+        if isinstance(attrs, dict) and attrs:
             val = attrs[attr]
 
         if attr_type_or_types:
@@ -1097,7 +1112,7 @@ class Base:
         attr = self.get_attr(_InlineConstants.is_read_only)
         return False if attr is None else attr
 
-    def __setattr__(self, name: str, value: object) -> NoReturn:
+    def __setattr__(self, name: str, value: object) -> None:
         raise AttributeError(name)
 
     # __setattr__ is overridden to prevent creation of new attributes or
@@ -1119,25 +1134,19 @@ class Base:
         self, command_name: str, value: StateType, kwargs: dict[str, StateType]
     ) -> StateType:
         """Executes before command execution."""
-        if hasattr(self, "_do_before_execute"):
-            base_file_name = self._do_before_execute(
-                command_name=command_name, value=value, kwargs=kwargs
-            )
-            return base_file_name
-        else:
-            return value
+        hook = getattr(self, "_do_before_execute", None)
+        if hook is not None:
+            return hook(command_name=command_name, value=value, kwargs=kwargs)
+        return value
 
     def after_execute(
         self, command_name: str, value: StateType, kwargs: dict[str, StateType]
     ) -> StateType:
         """Executes after command execution."""
-        if hasattr(self, "_do_after_execute"):
-            base_file_name = self._do_after_execute(
-                command_name=command_name, value=value, kwargs=kwargs
-            )
-            return base_file_name
-        else:
-            return value
+        hook = getattr(self, "_do_after_execute", None)
+        if hook is not None:
+            return hook(command_name=command_name, value=value, kwargs=kwargs)
+        return value
 
     def _while_setting_state(self):
         """Avoid additional processing while setting the state."""
@@ -1957,7 +1966,7 @@ class Group(SettingsBase[DictStateType]):
             ex.args = (error_msg,)
             raise
 
-    def __setattr__(self, name: str, value: StateType) -> None:
+    def __setattr__(self, name: str, value: object) -> None:
         # 'settings_source' will be set to settings object when they are created from builtin settings classes.
         # We don't allow overwriting it.
         if name == "settings_source":
@@ -2016,11 +2025,6 @@ class WildcardPath(Group):
         # construct the scheme path for children.
         self._setattr("_settings_cls", settings_cls)
         self._setattr("_parent", parent)
-
-    @property
-    def flproxy(self) -> AbstractSettings:
-        """Proxy object."""
-        return cast("AbstractSettings", self._flproxy)
 
     @property
     def path(self) -> str:
@@ -2719,6 +2723,13 @@ class Action(Base):
     _child_aliases = {}
     argument_names: list[str] = []
 
+    @property
+    def _parent_path(self) -> str:
+        """Path of the settings object that owns this command or query."""
+        if self._parent is None:
+            raise RuntimeError("Command or query has no parent settings object.")
+        return self._parent.path
+
     def __init__(self, name: str | None = None, parent: "Base | None" = None):
         """__init__ of Action class."""
         super().__init__(name, parent)
@@ -2759,7 +2770,7 @@ class Action(Base):
                     f"'{self.python_path}' is a command/query object and has no attribute '{name}'"
                 ) from None
 
-    def __setattr__(self, name: str, value: StateType) -> None:
+    def __setattr__(self, name: str, value: object) -> None:
         attr = getattr(self, name)
         # Invalid assignments to non-state attributes should raise without a
         # misleading state-assignment deprecation warning.
@@ -2785,7 +2796,7 @@ class BaseCommand(Action):
 
         if self.flproxy.is_interactive_mode():
             prompt = self.flproxy.get_command_confirmation_prompt(
-                cast("Base", self._parent).path, self.obj_name, **kwds
+                self._parent_path, self.obj_name, **kwds
             )
             if prompt:
                 valid_responses = {"y": True, "yes": True, "n": False, "no": False}
@@ -2800,9 +2811,7 @@ class BaseCommand(Action):
         with self._while_executing_command():
             if "path" in kwds:
                 kwds["path_1"] = kwds.pop("path")
-            ret = self.flproxy.execute_cmd(
-                cast("Base", self._parent).path, self.obj_name, **kwds
-            )
+            ret = self.flproxy.execute_cmd(self._parent_path, self.obj_name, **kwds)
             if (
                 not config.disable_parameter_list_return_fix
                 and FluentVersion(self._version) <= FluentVersion.v252
@@ -2979,9 +2988,7 @@ class Query(Action):
                 argument._root.__class__,
                 _get_python_path_comps(argument),
             )
-        return self.flproxy.execute_query(
-            cast("Base", self._parent).path, self.obj_name, **scmKwds
-        )
+        return self.flproxy.execute_query(self._parent_path, self.obj_name, **scmKwds)
 
 
 # Value of a dynamically resolved attribute (a child settings object, a state value or
