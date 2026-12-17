@@ -720,6 +720,22 @@ def _set_method_values(values: list[str], setting_name: str = "") -> dict[str, s
 _to_field_name_str = naming_strategy().to_string
 
 
+def _unwrap_attrs(attrs: StateType) -> dict[str, StateType]:
+    """Return the attribute dictionary, which Fluent may nest under ``"attrs"``.
+
+    Raises
+    ------
+    TypeError
+        If Fluent returns attributes in a shape other than a dictionary.
+    """
+    nested = attrs.get("attrs", attrs) if isinstance(attrs, dict) else attrs
+    if not isinstance(nested, dict):
+        raise TypeError(
+            f"Expected a dictionary of attributes, got {type(nested).__name__}."
+        )
+    return nested
+
+
 def _get_python_path_comps(obj):
     """Get python path components for traversing class hierarchy."""
     comps = []
@@ -842,8 +858,8 @@ class Base:
         self._flproxy: AbstractSettings | None
         self._file_transfer_service: FileTransferStrategy | None
         self._child_alias_objs: dict[str, Base]
-        self._on_interrupt: Callable[[object], object]
-        self._is_interruptible_command: Callable[[str], bool]
+        self._on_interrupt: Callable[[Base], object]
+        self._is_interruptible_command: Callable[[Base], bool]
         self._setattr("_parent", weakref.proxy(parent) if parent is not None else None)
         self._setattr("_flproxy", None)
         self._setattr("_file_transfer_service", None)
@@ -992,10 +1008,7 @@ class Base:
             self._check_active()
             result = self.flproxy.get_attrs(self.path, attrs, recursive)
             if not recursive and result:
-                # Type-only cast (no runtime effect): the value under "attrs" (or the
-                # flat result itself) is an attribute dict, but ``dict.get`` types it
-                # as the generic ``StateType``.
-                values = cast("dict[str, StateType]", result.get("attrs", result))
+                values = _unwrap_attrs(result)
                 if values.get(_InlineConstants.is_active, True) is False:
                     raise InactiveObjectError(self.python_path)
             return result
@@ -1040,17 +1053,10 @@ class Base:
             If any attribute is queried when the object is not active.
         """
         attrs = self.get_attrs([attr])
-        if isinstance(attrs, dict) and attrs:
-            attrs = attrs.get("attrs", attrs)
-        if (
-            attr != "active?"
-            and isinstance(attrs, dict)
-            and attrs.get("active?", True) is False
-        ):
+        values = _unwrap_attrs(attrs) if attrs else {}
+        if attr != "active?" and values.get("active?", True) is False:
             raise InactiveObjectError(self.python_path)
-        val = None
-        if isinstance(attrs, dict) and attrs:
-            val = attrs[attr]
+        val = values[attr] if values else None
 
         if attr_type_or_types:
             if not isinstance(attr_type_or_types, tuple):
@@ -1325,10 +1331,12 @@ class RealNumerical(Numerical):
                 return units
 
             if isinstance(state, (ansys.units.Quantity, tuple)):
-                state = (
+                # typechecker gives errors due to reusing the parameter name for a different types.
+                # To avoid this, we create a new variable for the quantity object.
+                quantity = (
                     ansys.units.Quantity(*state) if isinstance(state, tuple) else state
                 )
-                state = state.to(get_units()).value
+                state = quantity.to(get_units()).value
             elif isinstance(state, tuple):
                 if state[1] == get_units():
                     state = state[0]
@@ -2058,16 +2066,29 @@ class WildcardPath(Group):
                 )
             ) from ex
 
+    def _named_parent(self) -> "NamedObject[Any] | WildcardPath":
+        """Parent whose names this wildcard path is matched against.
+
+        Raises
+        ------
+        TypeError
+            If the parent is neither a named object nor another wildcard path.
+        """
+        parent = self._parent
+        if not isinstance(parent, (NamedObject, WildcardPath)):
+            raise TypeError(
+                f"A wildcard path cannot be iterated under {type(parent).__name__}."
+            )
+        return parent
+
     def items(self) -> Iterator[tuple[str, SettingsBase[StateType]]]:
         """Items."""
-        for key, value in cast(
-            "NamedObject[SettingsBase[StateType]]", self._parent
-        ).items():
+        for key, value in self._named_parent().items():
             if fnmatch.fnmatch(key, self._path.rsplit(sep="/", maxsplit=1)[-1]):
                 yield key, value
 
     def __iter__(self) -> Iterator[str]:
-        for item in cast("NamedObject[SettingsBase[StateType]]", self._parent):
+        for item in self._named_parent():
             if fnmatch.fnmatch(item, self._path.rsplit(sep="/", maxsplit=1)[-1]):
                 yield item
 
@@ -2212,11 +2233,10 @@ class NamedObject(
         if not ret:
             cls = self.__class__.child_object_type
             ret = self._objects[cname] = _create_child(cls, cname, self)
-        child = cast("Base", ret)
-        child._setattr("_python_name", f'["{cname}"]')
-        child._setattr(
+        ret._setattr("_python_name", f'["{cname}"]')
+        ret._setattr(
             "rename",
-            types.MethodType(lambda obj, name: _rename(self, name, cname), child),
+            types.MethodType(lambda obj, name: _rename(self, name, cname), ret),
         )
         return ret
 
@@ -2422,9 +2442,12 @@ class CombinedNamedObject(Generic[ChildTypeT]):
     def __call__(self) -> dict[str, StateType]:
         temp_dict: dict[str, StateType] = {}
         for obj in self.objects:
-            # Type-only cast (no runtime effect): each combined object is a named
-            # object, whose state is always a dict.
-            temp_dict.update(cast("DictStateType", obj()))
+            state = obj()
+            if not isinstance(state, dict):
+                raise TypeError(
+                    f"Expected a dictionary state, got {type(state).__name__}."
+                )
+            temp_dict.update(state)
         return temp_dict
 
 
@@ -2790,7 +2813,7 @@ class Action(Base):
 class BaseCommand(Action):
     """Executes command."""
 
-    def _execute_command(self, *args, **kwds):
+    def _execute_command(self, *args: object, **kwds: ValueT) -> StateType:
         """Execute a command with the specified positional and keyword arguments."""
         from ansys.fluent.core.module_config import config
 
@@ -3812,8 +3835,8 @@ def _gethash(obj_info):
 def get_root(
     flproxy: AbstractSettings,
     version: str = "",
-    interrupt: Callable[[object], object] | None = None,
-    is_interruptible_command: Callable[[str], bool] | None = None,
+    interrupt: Callable[[Base], object] | None = None,
+    is_interruptible_command: Callable[[Base], bool] | None = None,
     file_transfer_service: FileTransferStrategy | None = None,
     scheme_eval: Callable[[str], StateType] | None = None,
 ) -> Group:
@@ -3885,7 +3908,7 @@ def get_root(
     return root
 
 
-def find_children(obj: object, identifier: str = "*") -> list[str]:
+def find_children(obj: Base, identifier: str = "*") -> list[str]:
     """Returns path of all the child objects matching an identifier.
 
     Parameters
