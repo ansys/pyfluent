@@ -87,12 +87,12 @@ from typing import (
 import warnings
 import weakref
 
+from ansys.fluent.core._tools.settings.state_types import ValueT
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
 )
 from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
-from ansys.fluent.core.services.abstract_object_model import ValueT
 from ansys.fluent.core.services.abstract_settings import AbstractSettings
 from ansys.fluent.core.services.batch_ops import BatchOps
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment

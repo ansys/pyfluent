@@ -26,7 +26,11 @@
 from collections.abc import Iterable
 import difflib
 from functools import partial
-from typing import cast
+from typing import TypeGuard
+
+
+def _all_strings(items: Iterable[object]) -> TypeGuard[Iterable[str]]:
+    return all(isinstance(item, str) for item in items)
 
 
 def closest_allowed_names(trial_name: str, allowed_names: Iterable[str]) -> list[str]:
@@ -48,14 +52,8 @@ def allowed_name_error_message(
     message += ".\n"
     if allowed_values:
         matches = None
-        if (
-            isinstance(trial_name, str)
-            and all(isinstance(item, str) for item in allowed_values)
-            and allowed_values
-        ):
-            matches = closest_allowed_names(
-                trial_name, cast("Iterable[str]", allowed_values)
-            )
+        if isinstance(trial_name, str) and _all_strings(allowed_values):
+            matches = closest_allowed_names(trial_name, allowed_values)
         if matches:
             message += f"The most similar names are: {', '.join(matches)}"
         else:

@@ -24,8 +24,7 @@
 
 from abc import ABC, abstractmethod
 
-from ansys.fluent.core._tools.settings.state_types import StateType
-from ansys.fluent.core.services.abstract_object_model import ValueT
+from ansys.fluent.core._tools.settings.state_types import StateType, ValueT
 
 
 class AbstractSettings(ABC):
@@ -83,12 +82,12 @@ class AbstractSettings(ABC):
         pass
 
     @abstractmethod
-    def execute_cmd(self, path: str, command: str, **kwds: object) -> StateType:
+    def execute_cmd(self, path: str, command: str, **kwds: ValueT) -> StateType:
         """Execute a given command with the provided keyword arguments."""
         pass
 
     @abstractmethod
-    def execute_query(self, path: str, query: str, **kwds: object) -> StateType:
+    def execute_query(self, path: str, query: str, **kwds: ValueT) -> StateType:
         """Execute a given query with the provided keyword arguments."""
         pass
 
@@ -105,7 +104,7 @@ class AbstractSettings(ABC):
         pass
 
     def get_command_confirmation_prompt(
-        self, path: str, command: str, **kwds: object
+        self, path: str, command: str, **kwds: ValueT
     ) -> str | None:
         """Return the prompt to confirm a command in interactive mode, if any."""
         return None
