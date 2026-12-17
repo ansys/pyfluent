@@ -49,6 +49,9 @@ class MonitorService(StreamingService, ServiceProtocol):  # type: ignore
     def get_monitors_info(self) -> dict:
         """Get monitors information.
 
+        See :meth:`~ansys.fluent.core.services.monitors.Monitor.get_monitors_info`
+        for the dictionary format.
+
         Parameters
         ----------
         None
