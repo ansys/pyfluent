@@ -615,7 +615,7 @@ def check_type(val: object, tp) -> bool:
         return False
 
 
-def assert_type(val: object, tp: object) -> None:
+def assert_type(val: object, tp) -> None:
     """Assert type.
 
     Raises
