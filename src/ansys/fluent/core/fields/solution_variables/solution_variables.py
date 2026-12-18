@@ -42,6 +42,7 @@ __all__ = [
     "ZoneError",
 ]
 
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
@@ -58,6 +59,7 @@ from ansys.fluent.core.fields.solution_variables.abstract_solution_variables imp
 )
 from ansys.fluent.core.solver.error_message import allowed_name_error_message
 from ansys.fluent.core.utils.deprecate import deprecate_arguments
+from ansys.units.variable_descriptor import VariableDescriptor
 
 _to_field_name_str = naming_strategy().to_string
 
@@ -77,7 +79,9 @@ class Data(AbstractData):
         self,
         domain_name: str | None,
         zone_id_name_map: dict[int, str],
-        solution_variable_data: dict[int, npt.NDArray[Any]],
+        solution_variable_data: Mapping[
+            int, npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64]
+        ],
     ) -> None:
         """Initialize Data."""
         self._domain_name = domain_name
@@ -97,11 +101,15 @@ class Data(AbstractData):
         return list(self._data.keys())
 
     @property
-    def data(self) -> dict[str, npt.NDArray[Any]]:
+    def data(
+        self,
+    ) -> dict[str, npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64]]:
         """Solution variable data."""
         return self._data
 
-    def __getitem__(self, name: str) -> npt.NDArray[Any] | None:
+    def __getitem__(
+        self, name: str
+    ) -> npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64] | None:
         return self._data.get(name, None)
 
 
@@ -128,7 +136,7 @@ class SolutionVariableInfo(AbstractSolutionVariableInfo):
     def __init__(
         self,
         service,
-    ):
+    ) -> None:
         """Initialize SolutionVariableInfo."""
         self._service = service
 
@@ -146,8 +154,9 @@ class SolutionVariableInfo(AbstractSolutionVariableInfo):
 
         Returns
         -------
-        Any
-            Metadata for SVARs common to the requested zones.
+        SolutionVariables or None
+            Metadata for SVARs common to the requested zones, or ``None`` if
+            no zones were requested.
         """
 
         return self._service.get_variables_info(
@@ -240,9 +249,14 @@ class _AllowedSvarNames:
     def __call__(
         self, zone_names: list[str], domain_name: str | None = "mixture"
     ) -> list[str]:
-        return self._solution_variable_info.get_variables_info(
+        info = self._solution_variable_info.get_variables_info(
             zone_names=zone_names, domain_name=domain_name
-        ).solution_variables
+        )
+        if info is None:
+            raise ValueError(
+                f"No solution-variable metadata available for zones {zone_names!r}."
+            )
+        return info.solution_variables
 
     @deprecate_arguments(
         old_args="solution_variable_name",
@@ -251,10 +265,10 @@ class _AllowedSvarNames:
     )
     def is_valid(
         self,
-        variable_name,
+        variable_name: str,
         zone_names: list[str],
         domain_name: str | None = "mixture",
-    ):
+    ) -> bool:
         """Check whether solution variable name is valid or not."""
         return variable_name in self(zone_names=zone_names, domain_name=domain_name)
 
@@ -265,26 +279,28 @@ class _AllowedSvarNames:
     )
     def valid_name(
         self,
-        variable_name,
+        variable_name: str | VariableDescriptor,
         zone_names: list[str],
         domain_name: str | None = "mixture",
-    ):
+    ) -> str:
         """Get a valid solution variable name.
 
         Raises
         ------
+        TypeError
+            If ``variable_name`` is not a string or ``VariableDescriptor``.
         InvalidSolutionVariableNameError
             If the given solution variable name is invalid.
         """
-        variable_name = _to_field_name_str(variable_name)
-        if not self.is_valid(
-            variable_name, zone_names=zone_names, domain_name=domain_name
-        ):
+        name = _to_field_name_str(variable_name)
+        if name is None:
+            raise TypeError("variable_name must be a string or VariableDescriptor.")
+        if not self.is_valid(name, zone_names=zone_names, domain_name=domain_name):
             raise InvalidSolutionVariableNameError(
-                variable_name=variable_name,
+                variable_name=name,
                 allowed_values=self(zone_names=zone_names, domain_name=domain_name),
             )
-        return variable_name
+        return name
 
 
 class _AllowedZoneNames(_AllowedNames):
@@ -381,7 +397,7 @@ class SolutionVariableData(AbstractSolutionVariableData):
         self,
         service,
         solution_variable_info: AbstractSolutionVariableInfo,
-    ):
+    ) -> None:
         """Initialize SolutionVariableData."""
         self._service = service
         self._solution_variable_info = solution_variable_info
@@ -405,13 +421,15 @@ class SolutionVariableData(AbstractSolutionVariableData):
 
     def create_empty_array(
         self,
-        variable_name: str,
+        variable_name: str | VariableDescriptor,
         zone_name: str,
         domain_name: str | None = "mixture",
-    ) -> npt.NDArray[Any] | None:
+    ) -> npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64] | None:
         """Get numpy zeros array for the SVAR on a zone.
 
-        This array can be populated  with values to set SVAR data.
+        Supply a solution-variable name or a supported variable descriptor.
+        The array's dtype is determined by the solution-variable metadata.
+        The array can be populated with values to set SVAR data.
         """
         self._update_solution_variable_info()
         variable_name = self._allowed_solution_variable_names.valid_name(
@@ -434,16 +452,16 @@ class SolutionVariableData(AbstractSolutionVariableData):
 
     def get_data(
         self,
-        variable_name: str,
+        variable_name: str | VariableDescriptor,
         zone_names: list[str],
         domain_name: str | None = "mixture",
-    ) -> AbstractData:
+    ) -> Data:
         """Get SVAR data on zones.
 
         Parameters
         ----------
-        variable_name : str
-            Name of the solution variable.
+        variable_name : str or VariableDescriptor
+            Name or supported descriptor of the solution variable.
         zone_names: List[str]
             Zone names list for solution variable data.
         domain_name : str, optional
@@ -451,7 +469,7 @@ class SolutionVariableData(AbstractSolutionVariableData):
 
         Returns
         -------
-        AbstractData
+        Data
             Object containing SVAR data.
         """
         self._update_solution_variable_info()
@@ -471,18 +489,21 @@ class SolutionVariableData(AbstractSolutionVariableData):
 
     def set_data(
         self,
-        variable_name: str,
-        zone_names_to_data: dict[str, np.ndarray],
+        variable_name: str | VariableDescriptor,
+        zone_names_to_data: Mapping[
+            str, npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64]
+        ],
         domain_name: str | None = "mixture",
     ) -> None:
         """Set SVAR data on zones.
 
         Parameters
         ----------
-        variable_name : str
-            Name of the solution variable.
-        zone_names_to_data: Dict[str, np.array]
-            Dictionary containing zone names for solution variable data.
+        variable_name : str or VariableDescriptor
+            Name or supported descriptor of the solution variable.
+        zone_names_to_data : mapping of str to numpy.ndarray
+            Arrays keyed by zone name. Supported dtypes are ``int32``, ``int64``,
+            ``float32``, and ``float64``.
         domain_name : str, optional
             Domain name. The default is ``mixture``.
 
