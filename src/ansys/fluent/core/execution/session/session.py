@@ -27,6 +27,10 @@
 exposed by :mod:`ansys.fluent.core.execution.session`.
 """
 
+# The checker follows resilient's lazy Solver import and PIM's type-only imports.
+# Those edges are not runtime import cycles.
+# pyright: reportImportCycles=false
+
 from collections.abc import Callable, Mapping
 from enum import Enum
 from functools import cached_property
@@ -34,7 +38,7 @@ import json
 import logging
 import os
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Literal, cast, overload
+from typing import TYPE_CHECKING, Any, Literal, overload
 import warnings
 import weakref
 
@@ -61,7 +65,6 @@ if TYPE_CHECKING:
     from ansys.fluent.core.execution.launcher.container_launcher import (
         ContainerArgsWithoutDryRunMode,
     )
-    from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
     from ansys.fluent.core.execution.launcher.pim_launcher import PIMArgsWithoutMode
     from ansys.fluent.core.execution.launcher.standalone_launcher import (
         StandaloneArgsWithoutDryRunMode,
@@ -447,10 +450,17 @@ class BaseSession:
 
     def _exit_compose_service(self):
         args = self._launcher_args or {}
-        compose_config = cast("ComposeConfig | None", args.get("compose_config"))
+        compose_config = args.get("compose_config")
+        is_compose = False
+        if compose_config is not None:
+            is_compose = getattr(compose_config, "is_compose", None)
+            if not isinstance(is_compose, bool):
+                raise TypeError(
+                    "launcher_args['compose_config'] must expose a boolean is_compose"
+                )
 
         container = self._fluent_connection._container
-        if compose_config and compose_config.is_compose:
+        if is_compose:
             container.stop()
 
     def wait_process_finished(self, wait: float | int | bool = 100):

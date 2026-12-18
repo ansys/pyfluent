@@ -36,12 +36,15 @@ Examples
 >>> pim_solver_session = pim_solver_launcher()
 """
 
+# The session-class imports below exist only for type checking.
+# pyright: reportImportCycles=false
+
 from collections.abc import Mapping
 import logging
 import os
 import tempfile
 import time
-from typing import TYPE_CHECKING, Any, TypedDict, cast
+from typing import TYPE_CHECKING, Any, TypedDict
 
 from typing_extensions import Unpack
 
@@ -358,9 +361,18 @@ def create_fluent_connection(
     instance,
     launcher_args: Mapping[str, object] | None,
 ):
-    """Create a Fluent connection."""
+    """Create a Fluent connection.
+
+    Raises
+    ------
+    TypeError
+        If ``launcher_args["slurm_job_id"]`` is neither a string nor ``None``.
+    """
 
     slurm_job_id = launcher_args.get("slurm_job_id") if launcher_args else None
+    if slurm_job_id is not None and not isinstance(slurm_job_id, str):
+        raise TypeError("launcher_args['slurm_job_id'] must be a str or None")
+
     return FluentConnection(
         ip=ip,
         port=port,
@@ -368,7 +380,7 @@ def create_fluent_connection(
         channel=channel,
         cleanup_on_exit=cleanup_on_exit,
         remote_instance=instance,
-        slurm_job_id=cast("str | None", slurm_job_id),
+        slurm_job_id=slurm_job_id,
     )
 
 

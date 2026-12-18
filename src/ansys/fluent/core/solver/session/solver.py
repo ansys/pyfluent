@@ -47,7 +47,6 @@ from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.diagnostics.exceptions import (
-    BetaFeaturesNotEnabled,
     DeprecatedSettingWarning,
     PyFluentDeprecationWarning,
 )
@@ -391,7 +390,8 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
     def _start_bg_session_and_sync(self, launcher_args: dict[str, object]) -> None:
         """Start a background session and sync it with the current session."""
         try:
-            # launch_fluent validates its keyword arguments at runtime.
+            # launch_fluent validates this dynamic kwargs mapping at runtime;
+            # its Unpack[TypedDict] overload cannot accept Mapping[str, object].
             bg_session = pyfluent.launch_fluent(**cast("dict[str, Any]", launcher_args))
         except Exception as ex:
             raise RuntimeError("Unable to read mesh") from ex
@@ -423,7 +423,16 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         ----------
         file_name : str
             Case file name
+
+        Raises
+        ------
+        RuntimeError
+            If the launch arguments needed to start the background solver are
+            unavailable.
         """
+
+        if self._launcher_args is None:
+            raise RuntimeError("launcher arguments are unavailable")
 
         self.settings.file.read(
             file_type="case", file_name=file_name, lightweight_setup=True
@@ -501,6 +510,12 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         RuntimeError
             If Fluent version is less than 25.2.
         """
+        fluent_connection = self._fluent_connection
+        if fluent_connection is None:
+            raise RuntimeError(
+                "Cannot switch to meshing from an inactive solver session"
+            )
+
         from ansys.fluent.core.utils.fluent_version import FluentVersion
 
         fluent_version = self.get_fluent_version()
@@ -513,8 +528,6 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         from ansys.fluent.core.meshing.session.meshing import Meshing
 
         self.settings.switch_to_meshing_mode()
-        # Public methods are blocked on inactive sessions, so the connection is set here.
-        fluent_connection = cast("FluentConnection", self._fluent_connection)
         for cb in fluent_connection.finalizer_cbs:
             cb()
         meshing_session = Meshing(

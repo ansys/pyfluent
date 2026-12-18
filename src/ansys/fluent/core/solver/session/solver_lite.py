@@ -33,7 +33,6 @@ Inheritance
 """
 
 from collections.abc import Mapping
-from typing import cast
 
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
@@ -83,10 +82,19 @@ class SolverLite(Solver):
     # One can inherit methods from 'Solver' and re-define it here to make it unavailable in solver-Lite
 
     def switch_to_full_solver(self) -> Solver:
-        """A switch to move to the full-solver session from solver-lite."""
-        # Public methods are blocked on inactive sessions, so the connection is set here.
+        """A switch to move to the full-solver session from solver-lite.
+
+        Raises
+        ------
+        RuntimeError
+            If the solver-lite session is inactive.
+        """
+        fluent_connection = self._fluent_connection
+        if fluent_connection is None:
+            raise RuntimeError("Cannot switch to full solver from an inactive session")
+
         solver_session = Solver(
-            fluent_connection=cast(FluentConnection, self._fluent_connection),
+            fluent_connection=fluent_connection,
             scheme_eval=self.scheme,
         )
         return solver_session

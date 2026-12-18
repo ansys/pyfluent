@@ -1337,6 +1337,23 @@ def test_error_for_selecting_both_compose_sources():
         pyfluent.launch_fluent(use_docker_compose=True, use_podman_compose=True)
 
 
+def test_create_fluent_connection_rejects_invalid_slurm_job_id():
+    from ansys.fluent.core.execution.launcher.pim_launcher import (
+        create_fluent_connection,
+    )
+
+    with pytest.raises(TypeError, match="must be a str or None"):
+        create_fluent_connection(
+            ip="127.0.0.1",
+            port=50000,
+            password="password",
+            channel=None,
+            cleanup_on_exit=True,
+            instance=None,
+            launcher_args={"slurm_job_id": 1},
+        )
+
+
 def test_warning_for_deprecated_compose_env_vars(monkeypatch):
     monkeypatch.setattr(pyfluent.config, "use_docker_compose", True)
     with pytest.warns(PyFluentDeprecationWarning):

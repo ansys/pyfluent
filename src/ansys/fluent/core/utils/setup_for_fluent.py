@@ -23,26 +23,30 @@
 
 """Provides a module to get global PyConsole objects."""
 
-from typing import TYPE_CHECKING, cast
-
 from ansys.fluent.core.execution.launcher.launcher import launch_fluent
 from ansys.fluent.core.solver.session.solver import Solver
-
-if TYPE_CHECKING:
-    from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 
 __all__ = ("setup_for_fluent",)
 
 
 def setup_for_fluent(*args, **kwargs):
-    """Returns global PyConsole objects."""
+    """Returns global PyConsole objects.
+
+    Raises
+    ------
+    RuntimeError
+        If setting up globals for an inactive meshing session.
+    """
     session = launch_fluent(*args, **kwargs)
     globals = {}
     if kwargs.get("mode", "solver") == "meshing":
         globals["meshing"] = session
         globals["PartManagement"] = session.PartManagement
         globals["PMFileManagement"] = session.PMFileManagement
-        fluent_connection = cast("FluentConnection", session._fluent_connection)
+        fluent_connection = session._fluent_connection
+        if fluent_connection is None:
+            raise RuntimeError("Cannot set up globals for an inactive Fluent session")
+
         globals["solver"] = Solver(
             fluent_connection=fluent_connection,
             scheme_eval=fluent_connection.scheme_eval,
