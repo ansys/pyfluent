@@ -105,7 +105,7 @@ class Weight(Enum):
     MASS_FLOW_RATE = "MassFlowRate"
     ABS_MASS_FLOW_RATE = "AbsMassFlowRate"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.value
 
 
@@ -255,7 +255,7 @@ def _extent_expression(
     return numerator / denominator
 
 
-def _extent_moment_vector(f_string, expr, locations, ctxt):
+def _extent_moment_vector(f_string, expr, locations, ctxt) -> tuple[np.float64, ...]:
     locns = _locns(locations, ctxt)
     total = array([0.0, 0.0, 0.0])
     for solver, names in locns:
@@ -293,7 +293,7 @@ def _extent(extent_name, locations, ctxt, expression=None):
     return total
 
 
-def _extent_vectors(extent_name, locations, ctxt):
+def _extent_vectors(extent_name, locations, ctxt) -> tuple[np.float64, ...]:
     locns = _locns(locations, ctxt)
     total = array([0.0, 0.0, 0.0])
     for solver, names in locns:
@@ -443,7 +443,7 @@ def count_if(condition, locations, ctxt=None):
     return _extent("CountIf", locations, ctxt, expression=condition)
 
 
-def centroid(locations, ctxt=None):
+def centroid(locations, ctxt=None) -> tuple[np.float64, ...]:
     """Compute the geometric centroid of the specified location(s) as a vector.
 
     Parameters
@@ -452,12 +452,12 @@ def centroid(locations, ctxt=None):
     ctxt : Any, optional
     Returns
     -------
-    tuple
+    tuple of numpy.float64
     """
     return _extent_vectors("Centroid", locations, ctxt)
 
 
-def force(locations, ctxt=None):
+def force(locations, ctxt=None) -> tuple[np.float64, ...]:
     """Compute the force acting on the location(s) specified (should be walls) as a
     vector.
 
@@ -467,12 +467,12 @@ def force(locations, ctxt=None):
     ctxt : Any, optional
     Returns
     -------
-    tuple
+    tuple of numpy.float64
     """
     return _extent_vectors("Force", locations, ctxt)
 
 
-def pressure_force(locations, ctxt=None):
+def pressure_force(locations, ctxt=None) -> tuple[np.float64, ...]:
     """Compute the pressure force acting on the location(s) specified (should be walls)
     as a vector.
 
@@ -482,12 +482,12 @@ def pressure_force(locations, ctxt=None):
     ctxt : Any, optional
     Returns
     -------
-    tuple
+    tuple of numpy.float64
     """
     return _extent_vectors("PressureForce", locations, ctxt)
 
 
-def viscous_force(locations, ctxt=None):
+def viscous_force(locations, ctxt=None) -> tuple[np.float64, ...]:
     """Compute the viscous force acting on the location(s) specified (should be walls)
     as a vector.
 
@@ -497,12 +497,12 @@ def viscous_force(locations, ctxt=None):
     ctxt : Any, optional
     Returns
     -------
-    tuple
+    tuple of numpy.float64
     """
     return _extent_vectors("ViscousForce", locations, ctxt)
 
 
-def moment(expression, locations, ctxt=None):
+def moment(expression, locations, ctxt=None) -> tuple[np.float64, ...]:
     """Compute  the moment vector about the specified point (which can be single-valued
     expression) for the specified location(s).
 
@@ -513,7 +513,7 @@ def moment(expression, locations, ctxt=None):
     ctxt : Any, optional
     Returns
     -------
-    tuple
+    tuple of numpy.float64
     """
     return _extent_moment_vector("Moment", expression, locations, ctxt)
 
@@ -658,7 +658,7 @@ def sum(expression, locations, weight: str | Weight, ctxt=None):
     return _extent_expression("Sum", "Sum", expression, locations, ctxt, weight=weight)
 
 
-def sum_if(expression, condition, locations, weight: str | Weight, ctxt=None):
+def sum_if(expression, condition: str, locations, weight: str | Weight, ctxt=None):
     """Compute the sum of the specified expression over the specified locations if a
     condition is satisfied.
 

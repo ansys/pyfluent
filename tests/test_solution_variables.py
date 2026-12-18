@@ -23,16 +23,24 @@
 
 import copy
 import pickle
+from unittest.mock import MagicMock, Mock
 
 import numpy as np
 import pytest
 
 from ansys.fluent.core import examples
+from ansys.fluent.core._grpc_services.solution_variable_service import (
+    SolutionVariableService,
+)
+from ansys.fluent.core._grpc_services.solution_variable_service_v0 import (
+    SolutionVariableService as SolutionVariableServiceV0,
+)
 from ansys.fluent.core.diagnostics.exceptions import (
     IncompleteSolutionVariableDataError,
     _format_bytes,
 )
 from ansys.fluent.core.examples.downloads import download_file
+from ansys.fluent.core.fields.solution_variables import SolutionVariableData
 from ansys.units.variable_descriptor import VariableCatalog
 
 
@@ -66,6 +74,40 @@ def test_incomplete_solution_variable_error_copy_and_pickle(item_size):
             1000,
             item_size,
         )
+
+
+@pytest.mark.parametrize(
+    "service_type", [SolutionVariableServiceV0, SolutionVariableService]
+)
+def test_solution_variable_info_no_zones_returns_none(service_type):
+    service = service_type(Mock(), [])
+
+    assert service.get_variables_info([], "mixture", Mock(), Mock()) is None
+
+
+def test_create_empty_array_reports_missing_variable_metadata():
+    info = Mock()
+    info.get_variables_info.return_value = None
+    data = SolutionVariableData(Mock(), info)
+
+    with pytest.raises(ValueError, match="No solution-variable metadata.*wall"):
+        data.create_empty_array("SV_T", "wall")
+
+
+def test_create_empty_array_accepts_variable_descriptor():
+    info = Mock()
+    zones = info.get_zones_info.return_value = MagicMock(zone_names=["wall"])
+    zones["wall"].count = 3
+    variables = info.get_variables_info.return_value = MagicMock(
+        solution_variables=["SV_T"]
+    )
+    variables["SV_T"].dimension = 1
+    variables["SV_T"].field_type = np.float32
+    data = SolutionVariableData(Mock(), info)
+
+    result = data.create_empty_array(VariableCatalog.TEMPERATURE, "wall")
+
+    np.testing.assert_array_equal(result, np.zeros(3, dtype=np.float32), strict=True)
 
 
 def test_solution_variables(new_solver_session):

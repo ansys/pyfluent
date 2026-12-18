@@ -22,6 +22,8 @@
 
 """Public response models returned by Fluent field-data requests."""
 
+from collections.abc import Mapping, Sequence
+
 import numpy as np
 import numpy.typing as npt
 
@@ -36,27 +38,41 @@ class SurfaceData:
 
     Attributes
     ----------
-    vertices: npt.NDArray[np.float64] | None
-    connectivity: list[npt.NDArray[np.float64]] | None
-    face_centroids: npt.NDArray[np.float64] | None
-    face_normals: npt.NDArray[np.float64] | None
+    vertices : numpy.ndarray or None
+        Vertex coordinates, in the precision provided by the data source.
+    connectivity : numpy.ndarray or sequence of numpy.ndarray or None
+        Flat connectivity or one index array per face. Fluent returns a list
+        for the structured form.
+    face_centroids : numpy.ndarray or None
+        Face centroid coordinates.
+    face_normals : numpy.ndarray or None
+        Face normal vectors.
     """
 
-    def __init__(self, surf_data):
+    def __init__(
+        self,
+        surf_data: Mapping[
+            SurfaceDataType, npt.NDArray[np.generic] | Sequence[npt.NDArray[np.generic]]
+        ],
+    ) -> None:
         """__init__ method of SurfaceData class."""
         self._surf_data = surf_data
-        self.vertices: npt.NDArray[np.float64] | None = self._surf_data.get(
-            SurfaceDataType.Vertices
-        )
-        self.connectivity: list[npt.NDArray[np.int32]] | None = self._surf_data.get(
-            SurfaceDataType.FacesConnectivity
-        )
-        self.face_centroids: npt.NDArray[np.float64] | None = self._surf_data.get(
-            SurfaceDataType.FacesCentroid
-        )
-        self.face_normals: npt.NDArray[np.float64] | None = self._surf_data.get(
-            SurfaceDataType.FacesNormal
-        )
+        vertices = surf_data.get(SurfaceDataType.Vertices)
+        face_centroids = surf_data.get(SurfaceDataType.FacesCentroid)
+        face_normals = surf_data.get(SurfaceDataType.FacesNormal)
+        if (
+            not isinstance(vertices, (np.ndarray, type(None)))
+            or not isinstance(face_centroids, (np.ndarray, type(None)))
+            or not isinstance(face_normals, (np.ndarray, type(None)))
+        ):
+            raise TypeError("Only face connectivity may be a sequence of arrays.")
+
+        self.vertices: npt.NDArray[np.generic] | None = vertices
+        self.connectivity: (
+            npt.NDArray[np.generic] | Sequence[npt.NDArray[np.generic]] | None
+        ) = surf_data.get(SurfaceDataType.FacesConnectivity)
+        self.face_centroids: npt.NDArray[np.generic] | None = face_centroids
+        self.face_normals: npt.NDArray[np.generic] | None = face_normals
 
 
 class PathlinesData:
@@ -65,33 +81,49 @@ class PathlinesData:
 
     Attributes
     ----------
-    scalar_field_name: str
-    vertices: npt.NDArray[np.float64] | None
-    lines: list[npt.NDArray[np.float64]] | None
-    scalar_field: npt.NDArray[np.float64] | None
-    pathlines_count: npt.NDArray[np.float64] | None
-    particle_time: npt.NDArray[np.float64] | None
+    scalar_field_name : str
+        Name of the scalar field tracked along the pathlines.
+    vertices : numpy.ndarray or None
+        Pathline vertex coordinates.
+    lines : numpy.ndarray or sequence of numpy.ndarray or None
+        Flat connectivity or one index array per line segment. Fluent returns
+        a list for the structured form.
+    scalar_field : numpy.ndarray or None
+        Tracked scalar values.
+    pathlines_count : numpy.ndarray or None
+        Number of pathlines.
+    particle_time : numpy.ndarray or None
+        Particle time, if requested.
     """
 
-    def __init__(self, pathlines_data_for_surface):
+    def __init__(
+        self,
+        pathlines_data_for_surface: Mapping[
+            str, npt.NDArray[np.generic] | Sequence[npt.NDArray[np.generic]]
+        ],
+    ) -> None:
         """__init__ method of PathlinesData class."""
         self._pathlines_data_for_surface = pathlines_data_for_surface
         self.scalar_field_name: str = list(
             set(self._pathlines_data_for_surface.keys())
             - {"lines", "vertices", "pathlines-count", "particle-time"}
         )[0]
-        self.vertices: npt.NDArray[np.float64] | None = (
-            self._pathlines_data_for_surface.get("vertices")
-        )
-        self.lines: list[npt.NDArray[np.int32]] | None = (
-            self._pathlines_data_for_surface.get("lines")
-        )
-        self.scalar_field: npt.NDArray[np.float64] | None = (
-            self._pathlines_data_for_surface.get(self.scalar_field_name)
-        )
-        self.pathlines_count: npt.NDArray[np.float64] | None = (
-            self._pathlines_data_for_surface.get("pathlines-count")
-        )
-        self.particle_time: npt.NDArray[np.float64] | None = (
-            self._pathlines_data_for_surface.get("particle-time")
-        )
+        vertices = pathlines_data_for_surface.get("vertices")
+        scalar_field = pathlines_data_for_surface.get(self.scalar_field_name)
+        pathlines_count = pathlines_data_for_surface.get("pathlines-count")
+        particle_time = pathlines_data_for_surface.get("particle-time")
+        if (
+            not isinstance(vertices, (np.ndarray, type(None)))
+            or not isinstance(scalar_field, (np.ndarray, type(None)))
+            or not isinstance(pathlines_count, (np.ndarray, type(None)))
+            or not isinstance(particle_time, (np.ndarray, type(None)))
+        ):
+            raise TypeError("Only pathline connectivity may be a sequence of arrays.")
+
+        self.vertices: npt.NDArray[np.generic] | None = vertices
+        self.lines: (
+            npt.NDArray[np.generic] | Sequence[npt.NDArray[np.generic]] | None
+        ) = pathlines_data_for_surface.get("lines")
+        self.scalar_field: npt.NDArray[np.generic] | None = scalar_field
+        self.pathlines_count: npt.NDArray[np.generic] | None = pathlines_count
+        self.particle_time: npt.NDArray[np.generic] | None = particle_time

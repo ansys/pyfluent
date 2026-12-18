@@ -184,7 +184,7 @@ class AbstractFieldData(ABC):
         pass
 
     @abstractmethod
-    def get_scalar_fields_info(self) -> dict[str, dict]:
+    def get_scalar_fields_info(self) -> dict[str, dict[str, str]]:
         """Get fields information (field name, domain, and section).
 
         Returns
@@ -194,7 +194,7 @@ class AbstractFieldData(ABC):
         pass
 
     @abstractmethod
-    def get_vector_fields_info(self) -> dict[str, dict]:
+    def get_vector_fields_info(self) -> dict[str, dict[str, str]]:
         """Get vector fields information (vector components).
 
         Returns
@@ -204,7 +204,7 @@ class AbstractFieldData(ABC):
         pass
 
     @abstractmethod
-    def get_surfaces_info(self) -> dict[str, dict]:
+    def get_surfaces_info(self) -> dict[str, dict[str, str | int | list[int]]]:
         """Get surfaces information (surface name, ID, and type).
 
         Returns

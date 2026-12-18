@@ -23,8 +23,9 @@
 """Abstract contract for Fluent reduction operations."""
 
 from abc import ABC, abstractmethod
-from enum import Enum
 from typing import Any
+
+from ansys.fluent.core.fields.reduction.functional import Weight
 
 __all__ = ("AbstractReduction",)
 
@@ -48,7 +49,7 @@ class AbstractReduction(ABC):
         pass
 
     @abstractmethod
-    def centroid(self, locations, ctxt=None) -> Any:
+    def centroid(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get centroid."""
         pass
 
@@ -63,7 +64,7 @@ class AbstractReduction(ABC):
         pass
 
     @abstractmethod
-    def force(self, locations, ctxt=None) -> Any:
+    def force(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get force."""
         pass
 
@@ -103,12 +104,12 @@ class AbstractReduction(ABC):
         pass
 
     @abstractmethod
-    def pressure_force(self, locations, ctxt=None) -> Any:
+    def pressure_force(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get pressure force."""
         pass
 
     @abstractmethod
-    def viscous_force(self, locations, ctxt=None) -> Any:
+    def viscous_force(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get viscous force."""
         pass
 
@@ -128,18 +129,18 @@ class AbstractReduction(ABC):
         pass
 
     @abstractmethod
-    def moment(self, expression, locations, ctxt=None) -> Any:
+    def moment(self, expression, locations, ctxt=None) -> tuple[float, float, float]:
         """Get moment."""
         pass
 
     @abstractmethod
-    def sum(self, expression, locations, weight: str | Enum, ctxt=None) -> Any:
+    def sum(self, expression, locations, weight: str | Weight, ctxt=None) -> Any:
         """Get sum."""
         pass
 
     @abstractmethod
     def sum_if(
-        self, expression, condition, locations, weight: str | Enum, ctxt=None
+        self, expression, condition: str, locations, weight: str | Weight, ctxt=None
     ) -> Any:
         """Compute the weighted sum of the expression at locations where the given condition is satisfied."""
         pass

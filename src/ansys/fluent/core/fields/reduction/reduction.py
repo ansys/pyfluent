@@ -39,12 +39,12 @@ Path = list[tuple[str, str]]
 class Reduction(AbstractReduction):
     """Reduction backed by the Reduction gRPC service."""
 
-    def __init__(self, service):
+    def __init__(self, service) -> None:
         """Initialize Reduction."""
         self.service = service
         self.ctxt = None
 
-    def set_context(self, ctxt):
+    def set_context(self, ctxt) -> None:
         """Set the context over which reduction service should operate."""
         self.ctxt = weakref.proxy(ctxt)
 
@@ -84,7 +84,7 @@ class Reduction(AbstractReduction):
         self._validate_locations(locations=locations)
         return self.service.area_integral(expression, locations, ctxt)
 
-    def centroid(self, locations, ctxt=None) -> Any:
+    def centroid(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get centroid."""
         self._validate_locations(locations=locations)
         return self.service.centroid(locations, ctxt)
@@ -99,7 +99,7 @@ class Reduction(AbstractReduction):
         self._validate_locations(locations=locations)
         return self.service.count_if(condition, locations, ctxt)
 
-    def force(self, locations, ctxt=None) -> Any:
+    def force(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get force."""
         self._validate_locations(locations=locations)
         return self.service.force(locations, ctxt)
@@ -139,12 +139,12 @@ class Reduction(AbstractReduction):
         self._validate_locations(locations=locations)
         return self.service.minimum(expression, locations, ctxt)
 
-    def pressure_force(self, locations, ctxt=None) -> Any:
+    def pressure_force(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get pressure force."""
         self._validate_locations(locations=locations)
         return self.service.pressure_force(locations, ctxt)
 
-    def viscous_force(self, locations, ctxt=None) -> Any:
+    def viscous_force(self, locations, ctxt=None) -> tuple[float, float, float]:
         """Get viscous force."""
         self._validate_locations(locations=locations)
         return self.service.viscous_force(locations, ctxt)
@@ -164,7 +164,7 @@ class Reduction(AbstractReduction):
         self._validate_locations(locations=locations)
         return self.service.volume_integral(expression, locations, ctxt)
 
-    def moment(self, expression, locations, ctxt=None) -> Any:
+    def moment(self, expression, locations, ctxt=None) -> tuple[float, float, float]:
         """Get moment."""
         self._validate_locations(locations=locations)
         return self.service.moment(expression, locations, ctxt)
@@ -175,7 +175,7 @@ class Reduction(AbstractReduction):
         return self.service.sum(expression, locations, weight, ctxt)
 
     def sum_if(
-        self, expression, condition, locations, weight: str | Weight, ctxt=None
+        self, expression, condition: str, locations, weight: str | Weight, ctxt=None
     ) -> Any:
         """Compute the weighted sum of the expression at locations where the given condition is satisfied."""
         self._validate_locations(locations=locations)

@@ -96,13 +96,13 @@ class _FieldInfo(_BaseFieldInfo):
             _to_field_name_str(field), node_value, surface_ids
         )
 
-    def _get_scalar_fields_info(self) -> dict[str, dict]:
+    def _get_scalar_fields_info(self) -> dict[str, dict[str, str]]:
         return self._field_data.get_scalar_fields_info()
 
-    def _get_vector_fields_info(self) -> dict[str, dict]:
+    def _get_vector_fields_info(self) -> dict[str, dict[str, str]]:
         return self._field_data.get_vector_fields_info()
 
-    def _get_surfaces_info(self) -> dict[str, dict]:
+    def _get_surfaces_info(self) -> dict[str, dict[str, str | int | list[int]]]:
         return self._field_data.get_surfaces_info()
 
 
@@ -284,7 +284,7 @@ class BatchFieldData(BaseFieldData):
     >>> batch.add_requests(
     ...     ScalarFieldDataRequest(field_name="pressure", surfaces=["wall"])
     ... )
-    >>> result: FieldDataSource = batch.get_response()
+    >>> result: BatchFieldData = batch.get_response()
     >>> pressure = result.get_field_data(
     ...     ScalarFieldDataRequest(field_name="pressure", surfaces=["wall"])
     ... )
@@ -477,7 +477,7 @@ class Batch(FieldBatch):
         | ScalarFieldDataRequest
         | VectorFieldDataRequest
         | PathlinesFieldDataRequest,
-    ) -> FieldBatch:
+    ) -> Batch:
         """Add one or more field data requests to the batch queue.
 
         Accepts requests for surface geometry, scalar fields, vector fields, or
@@ -556,7 +556,7 @@ class Batch(FieldBatch):
             self._cache_requests.append(req)
         return self
 
-    def get_response(self) -> FieldDataSource:
+    def get_response(self) -> BatchFieldData:
         """Send all queued requests to Fluent and return the retrieved field data.
 
         Executes all requests added via :meth:`add_requests` in a single server
@@ -566,9 +566,8 @@ class Batch(FieldBatch):
 
         Returns
         -------
-        FieldDataSource
-            Abstract field-data source contract implemented by the returned
-            response container.
+        BatchFieldData
+            Field-data source containing the response to the queued requests.
 
         Examples
         --------
@@ -635,7 +634,7 @@ class LiveFieldData(BaseFieldData, FieldDataSource):
         field_info: _FieldInfo,
         scheme_interpreter: Any,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
-    ):
+    ) -> None:
         """Initialize a LiveFieldData instance.
 
         Parameters
@@ -657,7 +656,7 @@ class LiveFieldData(BaseFieldData, FieldDataSource):
         self.is_data_valid = field_data.is_data_valid
         self.scheme = scheme_interpreter
 
-        self.get_zones_info = lambda: get_zones_info()()
+        self.get_zones_info: Callable[[], list[ZoneInfo]] = lambda: get_zones_info()()
 
         self._allowed_surface_names = _AllowedSurfaceNames(field_info)
 
@@ -687,7 +686,7 @@ class LiveFieldData(BaseFieldData, FieldDataSource):
         )
         self._returned_data = _ReturnFieldData()
 
-    def new_batch(self) -> FieldBatch:
+    def new_batch(self) -> Batch:
         """Create a new :class:`Batch` for queuing multiple field data requests.
 
         Use a batch to accumulate several field data requests (scalar, vector,
