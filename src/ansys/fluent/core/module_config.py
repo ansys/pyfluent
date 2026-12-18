@@ -175,9 +175,12 @@ class Config:
         lambda instance: False, "SUPPORT_SOLVER_INTERRUPT"
     )
 
-    #: Whether to start watchdog.
+    #: Whether to start watchdog. Set ``PYFLUENT_DISABLE_WATCHDOG`` to "1" to disable it.
     start_watchdog = _ConfigDescriptor["Config"](
-        lambda instance: None, "START_WATCHDOG"
+        lambda instance: (
+            False if instance._env.get("PYFLUENT_DISABLE_WATCHDOG") == "1" else None
+        ),
+        "START_WATCHDOG",
     )
 
     #: Whether to enable debug logging for the watchdog, defaults to the value of ``PYFLUENT_WATCHDOG_DEBUG`` environment variable.
