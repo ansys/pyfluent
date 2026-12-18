@@ -57,6 +57,7 @@ from enum import Enum
 import fnmatch
 from functools import total_ordering
 import hashlib
+import importlib
 import keyword
 import logging
 import os
@@ -68,16 +69,17 @@ import types
 from typing import (
     TYPE_CHECKING,
     Any,
+    ClassVar,
     ForwardRef,
     Generic,
     Iterable,
     NewType,
-    NoReturn,
     TextIO,
     TypeAliasType,
     TypeVar,
     Union,
     _eval_type,
+    cast,
     get_args,
     get_origin,
     overload,
@@ -85,11 +87,13 @@ from typing import (
 import warnings
 import weakref
 
+from ansys.fluent.core._tools.settings.state_types import ValueT
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
 )
 from ansys.fluent.core.diagnostics.exceptions import PyFluentUserWarning
+from ansys.fluent.core.services.abstract_settings import AbstractSettings
 from ansys.fluent.core.services.batch_ops import BatchOps
 from ansys.fluent.core.utils.deprecate import _warn_state_assignment
 from ansys.fluent.core.utils.fluent_version import FluentVersion
@@ -568,7 +572,9 @@ from ansys.fluent.core._tools.settings.state_types import (  # noqa: E402, F401
 )
 
 
-def check_type(val: Any, tp: Any) -> bool:
+# To typehints tp we need the TypeForm[StateType | RealVectorType] | NewType] from python 3.15.
+# It is better to add it in the separate PR as it introduces a new concept.
+def check_type(val: object, tp) -> bool:
     """Check type of object.
 
     Handles PEP 695 TypeAliasType and validates values against recursive type definitions.
@@ -578,7 +584,7 @@ def check_type(val: Any, tp: Any) -> bool:
         return check_type(val, tp.__value__)
 
     if hasattr(tp, "__supertype__"):
-        return check_type(val, tp.__supertype__)
+        return check_type(val, getattr(tp, "__supertype__"))
     if isinstance(tp, str):
         try:
             return check_type(val, _eval_type(ForwardRef(tp), globals(), locals()))
@@ -611,7 +617,7 @@ def check_type(val: Any, tp: Any) -> bool:
         return False
 
 
-def assert_type(val: Any, tp: Any) -> None:
+def assert_type(val: object, tp) -> None:
     """Assert type.
 
     Raises
@@ -712,6 +718,22 @@ def _set_method_values(values: list[str], setting_name: str = "") -> dict[str, s
 
 
 _to_field_name_str = naming_strategy().to_string
+
+
+def _unwrap_attrs(attrs: StateType) -> dict[str, StateType]:
+    """Return the attribute dictionary, which Fluent may nest under ``"attrs"``.
+
+    Raises
+    ------
+    TypeError
+        If Fluent returns attributes in a shape other than a dictionary.
+    """
+    nested = attrs.get("attrs", attrs) if isinstance(attrs, dict) else attrs
+    if not isinstance(nested, dict):
+        raise TypeError(
+            f"Expected a dictionary of attributes, got {type(nested).__name__}."
+        )
+    return nested
 
 
 def _get_python_path_comps(obj):
@@ -832,6 +854,12 @@ class Base:
 
     def __init__(self, name: str | None = None, parent: "Base | None" = None):
         """__init__ of Base class."""
+        self._parent: Base | None
+        self._flproxy: AbstractSettings | None
+        self._file_transfer_service: FileTransferStrategy | None
+        self._child_alias_objs: dict[str, Base]
+        self._on_interrupt: Callable[[Base], object]
+        self._is_interruptible_command: Callable[[Base], bool]
         self._setattr("_parent", weakref.proxy(parent) if parent is not None else None)
         self._setattr("_flproxy", None)
         self._setattr("_file_transfer_service", None)
@@ -846,7 +874,7 @@ class Base:
         else:
             return self._parent._root
 
-    def set_flproxy(self, flproxy: Any) -> None:
+    def set_flproxy(self, flproxy: AbstractSettings) -> None:
         """Set flproxy object."""
         self._setattr("_flproxy", flproxy)
 
@@ -863,15 +891,22 @@ class Base:
         self._setattr("_file_transfer_service", file_transfer_service)
 
     @property
-    def flproxy(self) -> Any:
+    def flproxy(self) -> AbstractSettings:
         """Proxy object.
 
         The proxy object is set at the root level and accessed via the parent for the
         child classes.
+
+        Raises
+        ------
+        RuntimeError
+            If the settings object is not connected to a Fluent session.
         """
-        if self._flproxy is None:
-            return self._parent.flproxy
-        return self._flproxy
+        if self._flproxy is not None:
+            return self._flproxy
+        if self._parent is None:
+            raise RuntimeError("Settings object is not connected to a Fluent session.")
+        return self._parent.flproxy
 
     @property
     def _file_transfer_handler(self):
@@ -887,6 +922,8 @@ class Base:
     _name = None
     fluent_name = None
     _python_name = None
+    _version: ClassVar[str]
+    _state_type: ClassVar[object]
 
     @property
     def parent(self) -> "Base | None":
@@ -971,7 +1008,7 @@ class Base:
             self._check_active()
             result = self.flproxy.get_attrs(self.path, attrs, recursive)
             if not recursive and result:
-                values = result.get("attrs", result)
+                values = _unwrap_attrs(result)
                 if values.get(_InlineConstants.is_active, True) is False:
                     raise InactiveObjectError(self.python_path)
             return result
@@ -1016,13 +1053,10 @@ class Base:
             If any attribute is queried when the object is not active.
         """
         attrs = self.get_attrs([attr])
-        if attrs:
-            attrs = attrs.get("attrs", attrs)
-        if attr != "active?" and attrs and attrs.get("active?", True) is False:
+        values = _unwrap_attrs(attrs) if attrs else {}
+        if attr != "active?" and values.get("active?", True) is False:
             raise InactiveObjectError(self.python_path)
-        val = None
-        if attrs:
-            val = attrs[attr]
+        val = values[attr] if values else None
 
         if attr_type_or_types:
             if not isinstance(attr_type_or_types, tuple):
@@ -1084,7 +1118,7 @@ class Base:
         attr = self.get_attr(_InlineConstants.is_read_only)
         return False if attr is None else attr
 
-    def __setattr__(self, name: str, value: Any) -> NoReturn:
+    def __setattr__(self, name: str, value: object) -> None:
         raise AttributeError(name)
 
     # __setattr__ is overridden to prevent creation of new attributes or
@@ -1106,25 +1140,19 @@ class Base:
         self, command_name: str, value: StateType, kwargs: dict[str, StateType]
     ) -> StateType:
         """Executes before command execution."""
-        if hasattr(self, "_do_before_execute"):
-            base_file_name = self._do_before_execute(
-                command_name=command_name, value=value, kwargs=kwargs
-            )
-            return base_file_name
-        else:
-            return value
+        hook = getattr(self, "_do_before_execute", None)
+        if hook is not None:
+            return hook(command_name=command_name, value=value, kwargs=kwargs)
+        return value
 
     def after_execute(
         self, command_name: str, value: StateType, kwargs: dict[str, StateType]
     ) -> StateType:
         """Executes after command execution."""
-        if hasattr(self, "_do_after_execute"):
-            base_file_name = self._do_after_execute(
-                command_name=command_name, value=value, kwargs=kwargs
-            )
-            return base_file_name
-        else:
-            return value
+        hook = getattr(self, "_do_after_execute", None)
+        if hook is not None:
+            return hook(command_name=command_name, value=value, kwargs=kwargs)
+        return value
 
     def _while_setting_state(self):
         """Avoid additional processing while setting the state."""
@@ -1303,10 +1331,12 @@ class RealNumerical(Numerical):
                 return units
 
             if isinstance(state, (ansys.units.Quantity, tuple)):
-                state = (
+                # typechecker gives errors due to reusing the parameter name for a different types.
+                # To avoid this, we create a new variable for the quantity object.
+                quantity = (
                     ansys.units.Quantity(*state) if isinstance(state, tuple) else state
                 )
-                state = state.to(get_units()).value
+                state = quantity.to(get_units()).value
             elif isinstance(state, tuple):
                 if state[1] == get_units():
                     state = state[0]
@@ -1499,7 +1529,7 @@ class SettingsBase(Base, Generic[StateT]):
         Set the state of the object.
     """
 
-    def __init_subclass__(cls, **kwargs):
+    def __init_subclass__(cls, **kwargs: object) -> None:
         """Enforce correct wiring of the settings-expression protocol.
 
         A leaf opts into the protocol by declaring ``_expression_kinds``.  Because
@@ -1574,7 +1604,7 @@ class SettingsBase(Base, Generic[StateT]):
     def get_state(self) -> StateT:
         """Get the state of the object."""
         self._check_active()
-        return self.to_python_keys(self.flproxy.get_var(self.path))
+        return self.to_python_keys(cast("StateT", self.flproxy.get_var(self.path)))
 
     def set_state(self, state: StateT | None = None, **kwargs: StateType) -> None:
         """Set the state of the object."""
@@ -1587,10 +1617,13 @@ class SettingsBase(Base, Generic[StateT]):
             else:
                 self.flproxy.set_var(
                     self.path,
-                    self.to_scheme_keys(
-                        kwargs or state,
-                        self._root.__class__,
-                        _get_python_path_comps(self),
+                    cast(
+                        "StateType",
+                        self.to_scheme_keys(
+                            cast("StateT", kwargs or state),
+                            self._root.__class__,
+                            _get_python_path_comps(self),
+                        ),
                     ),
                 )
 
@@ -1913,7 +1946,7 @@ class Group(SettingsBase[DictStateType]):
         )
         return dir_list - hidden
 
-    def __getattribute__(self, name: str) -> Any:
+    def __getattribute__(self, name: str) -> SettingsAttribute:
         # Avoiding server queries for static attributes
         if name in _static_class_attributes:
             return super().__getattribute__(name)
@@ -1941,7 +1974,7 @@ class Group(SettingsBase[DictStateType]):
             ex.args = (error_msg,)
             raise
 
-    def __setattr__(self, name: str, value: StateType) -> None:
+    def __setattr__(self, name: str, value: object) -> None:
         # 'settings_source' will be set to settings object when they are created from builtin settings classes.
         # We don't allow overwriting it.
         if name == "settings_source":
@@ -1979,13 +2012,16 @@ class WildcardPath(Group):
 
     def __init__(
         self,
-        flproxy: Any,
+        flproxy: AbstractSettings,
         path: str,
         state_cls: type,
         settings_cls: type,
         parent: "Base",
     ):
         """__init__ of WildcardPath class."""
+        self._path: str
+        self._state_cls: type
+        self._settings_cls: type
         self._setattr("_flproxy", flproxy)
         self._setattr("_path", path)
         # _state_cls is the settings class at which the state is constructed.
@@ -1997,11 +2033,6 @@ class WildcardPath(Group):
         # construct the scheme path for children.
         self._setattr("_settings_cls", settings_cls)
         self._setattr("_parent", parent)
-
-    @property
-    def flproxy(self) -> Any:
-        """Proxy object."""
-        return self._flproxy
 
     @property
     def path(self) -> str:
@@ -2035,14 +2066,29 @@ class WildcardPath(Group):
                 )
             ) from ex
 
-    def items(self) -> Iterator[tuple[str, StateType]]:
+    def _named_parent(self) -> "NamedObject[Any] | WildcardPath":
+        """Parent whose names this wildcard path is matched against.
+
+        Raises
+        ------
+        TypeError
+            If the parent is neither a named object nor another wildcard path.
+        """
+        parent = self._parent
+        if not isinstance(parent, (NamedObject, WildcardPath)):
+            raise TypeError(
+                f"A wildcard path cannot be iterated under {type(parent).__name__}."
+            )
+        return parent
+
+    def items(self) -> Iterator[tuple[str, SettingsBase[StateType]]]:
         """Items."""
-        for key, value in self._parent.items():
+        for key, value in self._named_parent().items():
             if fnmatch.fnmatch(key, self._path.rsplit(sep="/", maxsplit=1)[-1]):
                 yield key, value
 
     def __iter__(self) -> Iterator[str]:
-        for item in self._parent:
+        for item in self._named_parent():
             if fnmatch.fnmatch(item, self._path.rsplit(sep="/", maxsplit=1)[-1]):
                 yield item
 
@@ -2084,14 +2130,14 @@ ChildTypeT = TypeVar("ChildTypeT", bound="SettingsBase")
 class _NamedObjectCommandMixin:
     """Provide shared named-object command behavior."""
 
-    def list(self) -> Any:
+    def list(self) -> StateType | None:
         """Print the object names."""
         if FluentVersion(self._version) >= FluentVersion.v261:
             return self._root.list(object_path=self.path)
         else:
             return self.list_1()
 
-    def list_properties(self, object_name: str) -> Any:
+    def list_properties(self, object_name: str) -> StateType | None:
         """Print the properties of the given object name.
 
         Parameters
@@ -2122,6 +2168,7 @@ class NamedObject(
     def __init__(self, name: str | None = None, parent: "Base | None" = None):
         """__init__ of NamedObject class."""
         super().__init__(name, parent)
+        self._objects: dict[str, ChildTypeT]
         self._setattr("_objects", {})
         for cmd in self.command_names:
             cls = self.__class__._child_classes[cmd]
@@ -2173,7 +2220,7 @@ class NamedObject(
         )
         return dir_list - hidden
 
-    def __getattribute__(self, name: str) -> Any:
+    def __getattribute__(self, name: str) -> SettingsAttribute:
         if name in _static_class_attributes:
             return super().__getattribute__(name)
         _raise_if_exposure_hidden(
@@ -2181,7 +2228,7 @@ class NamedObject(
         )
         return super().__getattribute__(name)
 
-    def _create_child_object(self, cname: str):
+    def _create_child_object(self, cname: str) -> ChildTypeT:
         ret = self._objects.get(cname)
         if not ret:
             cls = self.__class__.child_object_type
@@ -2257,12 +2304,15 @@ class NamedObject(
             if self.flproxy.has_wildcard(name):
                 child_cls = self.__class__.child_object_type
                 # TODO: alias
-                return WildcardPath(
-                    self.flproxy,
-                    self.path + "/" + name,
-                    self.__class__,
-                    child_cls,
-                    self,
+                return cast(
+                    "ChildTypeT",
+                    WildcardPath(
+                        self.flproxy,
+                        self.path + "/" + name,
+                        self.__class__,
+                        child_cls,
+                        self,
+                    ),
                 )
             raise KeyError(
                 allowed_name_error_message(
@@ -2295,7 +2345,7 @@ class NamedObject(
         except Exception:
             return
 
-    def __getattr__(self, name: str) -> Any:
+    def __getattr__(self, name: str) -> SettingsAttribute:
         alias = self._child_aliases.get(name)
         if alias:
             alias = alias[0]
@@ -2314,7 +2364,9 @@ class NamedObject(
                     f"'{self.__class__.__name__}' has no attribute '{name}'"
                 ) from ex
 
-    def __add__(self, other: "NamedObject[Any]") -> "CombinedNamedObject":
+    def __add__(
+        self, other: NamedObject[ChildTypeT]
+    ) -> CombinedNamedObject[ChildTypeT]:
         if not isinstance(other, NamedObject):
             raise TypeError(
                 f"Can only add NamedObject to NamedObject, not {type(other).__name__}"
@@ -2357,13 +2409,13 @@ def _merge_named_object_child_classes(
     return dict(children)
 
 
-class CombinedNamedObject:
+class CombinedNamedObject(Generic[ChildTypeT]):
     """A ``CombinedNamedObject`` contains the concatenated named-objects."""
 
-    def __init__(self, objects: list[NamedObject[Any]]):
+    def __init__(self, objects: list[NamedObject[ChildTypeT]]):
         """__init__ of CombinedNamedObject."""
-        self.objects: list[NamedObject[Any]] = []
-        self._items: list[tuple[str, Any]] = []
+        self.objects: list[NamedObject[ChildTypeT]] = []
+        self._items: list[tuple[str, ChildTypeT]] = []
         for obj in objects:
             if isinstance(obj, CombinedNamedObject):
                 self.objects.extend(obj.objects)
@@ -2372,23 +2424,30 @@ class CombinedNamedObject:
         for obj in self.objects:
             self._items.extend(obj.items())
 
-    def items(self) -> list[tuple[str, Any]]:
+    def items(self) -> list[tuple[str, ChildTypeT]]:
         """Return items like a dictionary."""
         return self._items
 
-    def __iter__(self) -> Iterator[Any]:
+    def __iter__(self) -> Iterator[str]:
         for obj in self.objects:
             yield from obj
 
-    def __add__(self, other: NamedObject[Any]) -> "CombinedNamedObject":
+    def __add__(
+        self, other: NamedObject[ChildTypeT]
+    ) -> CombinedNamedObject[ChildTypeT]:
         if not isinstance(other, NamedObject):
             raise TypeError(f"Cannot add {type(self)} to NamedObject")
         return CombinedNamedObject(self.objects + [other])
 
-    def __call__(self) -> dict[str, Any]:
-        temp_dict = {}
+    def __call__(self) -> dict[str, StateType]:
+        temp_dict: dict[str, StateType] = {}
         for obj in self.objects:
-            temp_dict.update(obj())
+            state = obj()
+            if not isinstance(state, dict):
+                raise TypeError(
+                    f"Expected a dictionary state, got {type(state).__name__}."
+                )
+            temp_dict.update(state)
         return temp_dict
 
 
@@ -2472,6 +2531,7 @@ class ListObject(SettingsBase[ListStateType], Sequence[ChildTypeT]):
     def __init__(self, name: str | None = None, parent: "Base | None" = None):
         """__init__ of ListObject class."""
         super().__init__(name, parent)
+        self._objects: list[ChildTypeT]
         self._setattr("_objects", [])
         for cmd in self.command_names:
             cls = self.__class__._child_classes[cmd]
@@ -2512,7 +2572,7 @@ class ListObject(SettingsBase[ListStateType], Sequence[ChildTypeT]):
         )
         return dir_list - hidden
 
-    def __getattribute__(self, name: str) -> Any:
+    def __getattribute__(self, name: str) -> SettingsAttribute:
         if name in _static_class_attributes:
             return super().__getattribute__(name)
         _raise_if_exposure_hidden(
@@ -2570,7 +2630,7 @@ class ListObject(SettingsBase[ListStateType], Sequence[ChildTypeT]):
         child = self[index]
         child.set_state(value)
 
-    def __getattr__(self, name: str) -> Any:
+    def __getattr__(self, name: str) -> SettingsAttribute:
         alias = self._child_aliases.get(name)
         if alias:
             alias = alias[0]
@@ -2686,6 +2746,13 @@ class Action(Base):
     _child_aliases = {}
     argument_names: list[str] = []
 
+    @property
+    def _parent_path(self) -> str:
+        """Path of the settings object that owns this command or query."""
+        if self._parent is None:
+            raise RuntimeError("Command or query has no parent settings object.")
+        return self._parent.path
+
     def __init__(self, name: str | None = None, parent: "Base | None" = None):
         """__init__ of Action class."""
         super().__init__(name, parent)
@@ -2699,7 +2766,7 @@ class Action(Base):
         hidden = _get_hidden_names(self.argument_names, type(self)._child_classes, self)
         return dir_list - hidden
 
-    def __getattribute__(self, name: str) -> Any:
+    def __getattribute__(self, name: str) -> SettingsAttribute:
         if name in _static_class_attributes:
             return super().__getattribute__(name)
         _raise_if_exposure_hidden(
@@ -2707,7 +2774,7 @@ class Action(Base):
         )
         return super().__getattribute__(name)
 
-    def __getattr__(self, name: str) -> Any:
+    def __getattr__(self, name: str) -> SettingsAttribute:
         alias = self._child_aliases.get(name)
         if alias:
             alias = alias[0]
@@ -2726,7 +2793,7 @@ class Action(Base):
                     f"'{self.python_path}' is a command/query object and has no attribute '{name}'"
                 ) from None
 
-    def __setattr__(self, name: str, value: StateType) -> None:
+    def __setattr__(self, name: str, value: object) -> None:
         attr = getattr(self, name)
         # Invalid assignments to non-state attributes should raise without a
         # misleading state-assignment deprecation warning.
@@ -2746,13 +2813,13 @@ class Action(Base):
 class BaseCommand(Action):
     """Executes command."""
 
-    def _execute_command(self, *args, **kwds):
+    def _execute_command(self, *args: object, **kwds: ValueT) -> StateType:
         """Execute a command with the specified positional and keyword arguments."""
         from ansys.fluent.core.module_config import config
 
         if self.flproxy.is_interactive_mode():
             prompt = self.flproxy.get_command_confirmation_prompt(
-                self._parent.path, self.obj_name, **kwds
+                self._parent_path, self.obj_name, **kwds
             )
             if prompt:
                 valid_responses = {"y": True, "yes": True, "n": False, "no": False}
@@ -2767,7 +2834,7 @@ class BaseCommand(Action):
         with self._while_executing_command():
             if "path" in kwds:
                 kwds["path_1"] = kwds.pop("path")
-            ret = self.flproxy.execute_cmd(self._parent.path, self.obj_name, **kwds)
+            ret = self.flproxy.execute_cmd(self._parent_path, self.obj_name, **kwds)
             if (
                 not config.disable_parameter_list_return_fix
                 and FluentVersion(self._version) <= FluentVersion.v252
@@ -2780,12 +2847,14 @@ class BaseCommand(Action):
                 ret = _fix_parameter_list_return(ret)
             return ret
 
-    # ``create`` and ``make-a-copy`` on a named object return the new child
-    # settings object rather than a state value.
     def execute_command(
-        self, *args: StateType, **kwds: StateType
-    ) -> StateType | SettingsBase:
-        """Execute command."""
+        self, *args: object, **kwds: object
+    ) -> StateType | SettingsBase[StateType]:
+        """Execute command.
+
+        ``create`` and ``make-a-copy`` on a named object return the new child
+        settings object; other commands return their state value or ``None``.
+        """
         self._check_active(for_mutation=True)
         kwds = _get_new_keywords(self, *args, **kwds)
         # Normalize any settings-expression arguments to their rendered string
@@ -2819,6 +2888,7 @@ class BaseCommand(Action):
         if (
             self.obj_name in ["create", "make-a-copy"]
             and isinstance(self._parent, NamedObject)
+            and isinstance(ret, str)
             and ret in self._parent
         ):
             return self._parent[ret]
@@ -2863,7 +2933,7 @@ _fix_parameter_list_return.scheme_eval = None
 class Command(BaseCommand):
     """Command object."""
 
-    def __call__(self, **kwds: Any) -> StateType | SettingsBase | None:
+    def __call__(self, **kwds: object) -> StateType | SettingsBase[StateType] | None:
         """Call a command with the specified keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2894,7 +2964,9 @@ class Command(BaseCommand):
 class CommandWithPositionalArgs(BaseCommand):
     """Command Object supporting positional arguments."""
 
-    def __call__(self, *args: Any, **kwds: Any) -> StateType | SettingsBase | None:
+    def __call__(
+        self, *args: object, **kwds: object
+    ) -> StateType | SettingsBase[StateType] | None:
         """Call a command with the specified positional and keyword arguments."""
         # Earlier queued commands may activate this command or make it writable.
         if not self._is_batching():
@@ -2925,7 +2997,7 @@ class CommandWithPositionalArgs(BaseCommand):
 class Query(Action):
     """Query object."""
 
-    def __call__(self, **kwds: Any) -> StateType | None:
+    def __call__(self, **kwds: object) -> StateType | None:
         """Call a query with the specified keyword arguments."""
         if self.is_read_only():
             raise ReadOnlyActionError(self.python_path)
@@ -2939,7 +3011,14 @@ class Query(Action):
                 argument._root.__class__,
                 _get_python_path_comps(argument),
             )
-        return self.flproxy.execute_query(self._parent.path, self.obj_name, **scmKwds)
+        return self.flproxy.execute_query(self._parent_path, self.obj_name, **scmKwds)
+
+
+# Value of a dynamically resolved attribute (a child settings object, a state value or
+# a method). Kept as ``Any`` on purpose: names resolved only at runtime (no generated
+# class) must stay usable for chaining, calling and assignment. A union here makes a
+# type checker reject common calls such as ``group.child()`` or ``group.child.leaf``.
+SettingsAttribute = Any
 
 
 _baseTypes = {
@@ -3398,7 +3477,9 @@ def _get_override_exposure_level(
         should not affect the exposure level computation.
     """
     try:
-        from ansys.fluent.core.solver import exposure_overrides
+        exposure_overrides = importlib.import_module(
+            "ansys.fluent.core.solver.exposure_overrides"
+        )
         from ansys.fluent.core.utils.fluent_version import FluentVersion
 
         version = info.get("version") or getattr(cls, "_version", "") or ""
@@ -3680,7 +3761,7 @@ def _create_generated_class(
 # pylint: disable=missing-raises-doc
 def get_cls(
     name: str,
-    info: dict[str, Any],
+    info: dict[str, ValueT],
     parent: type | None = None,
     version: str | None = None,
     parent_taboo: set[str] | None = None,
@@ -3690,7 +3771,7 @@ def get_cls(
         if (
             version == "261"
             and name == "calculation-method"
-            and isinstance(info.get("allowed_values"), dict)
+            and isinstance(allowed_values := info.get("allowed_values"), dict)
             and _build_fluent_path(name, parent)
             == "setup.models.system-coupling.htc.calculation-method"
         ):
@@ -3700,7 +3781,7 @@ def get_cls(
                 PyFluentUserWarning,
                 stacklevel=2,
             )
-            info = {**info, "allowed_values": list(info["allowed_values"].values())}
+            info = {**info, "allowed_values": list(allowed_values.values())}
         cls, parent_attr_name, taboo, user_creatable = _create_generated_class(
             name,
             info,
@@ -3752,10 +3833,10 @@ def _gethash(obj_info):
 # so a runtime checker cannot resolve this hint.
 @no_runtime_type_check
 def get_root(
-    flproxy: Any,
+    flproxy: AbstractSettings,
     version: str = "",
-    interrupt: Any | None = None,
-    is_interruptible_command: Callable[[str], bool] | None = None,
+    interrupt: Callable[[Base], object] | None = None,
+    is_interruptible_command: Callable[[Base], bool] | None = None,
     file_transfer_service: FileTransferStrategy | None = None,
     scheme_eval: Callable[[str], StateType] | None = None,
 ) -> Group:
@@ -3827,7 +3908,7 @@ def get_root(
     return root
 
 
-def find_children(obj: Any, identifier: str = "*") -> list[str]:
+def find_children(obj: Base, identifier: str = "*") -> list[str]:
     """Returns path of all the child objects matching an identifier.
 
     Parameters

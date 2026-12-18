@@ -41,7 +41,7 @@ import logging
 
 from ansys.fluent.core.execution import using
 
-logger = logging.getLogger("pyfluent.general")
+logger: logging.Logger = logging.getLogger("pyfluent.general")
 
 try:
     from ansys.fluent.core.generated.solver.settings_builtin import *  # noqa: F401, F403
@@ -63,6 +63,8 @@ _SESSION_MODULES = {
 __all__ = ["using", *_settings_all, *_SESSION_MODULES]
 
 
+# Return type intentionally left unannotated: annotating it requires importing the
+# session classes, and those imports create import cycles with this package.
 def __getattr__(name: str):
     module_name = _SESSION_MODULES.get(name)
     if module_name is None:

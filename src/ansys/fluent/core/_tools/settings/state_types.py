@@ -33,12 +33,15 @@ These types describe values exchanged with a settings backend:
   in order.
 * ``StateType`` combines primitive, ``None``, dictionary, and list states
   recursively.
+* ``ValueT`` describes the generic values exchanged with the settings and object
+  model services.
 
 Transport and service contracts can use these definitions without depending on
 Fluent's object framework. ``ansys.fluent.core.solver.flobject`` re-exports them
 for backward compatibility.
 """
 
+from collections.abc import Sequence
 from typing import NewType, Union
 
 RealType = NewType("real", float | str)  # constant or expression
@@ -66,3 +69,4 @@ PrimitiveStateType = Union[
 type StateType = PrimitiveStateType | None | dict[str, StateType] | list[StateType]
 DictStateType = dict[str, StateType]
 ListStateType = list[StateType]
+ValueT = None | bool | int | float | str | Sequence["ValueT"] | dict[str, "ValueT"]
