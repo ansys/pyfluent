@@ -27,7 +27,11 @@
 exposed by :mod:`ansys.fluent.core.execution.session`.
 """
 
-from collections.abc import Callable
+# The checker follows resilient's lazy Solver import and PIM's type-only imports.
+# Those edges are not runtime import cycles.
+# pyright: reportImportCycles=false
+
+from collections.abc import Callable, Mapping
 from enum import Enum
 from functools import cached_property
 import json
@@ -203,7 +207,7 @@ class BaseSession:
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
         event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ):
@@ -255,10 +259,10 @@ class BaseSession:
         file_transfer_service: FileTransferStrategy | None = None,
         event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ):
         """Build a BaseSession object from fluent_connection object."""
-        self._fluent_connection = fluent_connection
+        self._fluent_connection: FluentConnection | None = fluent_connection
         # Stores the backup of the fluent connection for later reference.
         self._fluent_connection_backup = self._fluent_connection
         self._file_transfer_service = file_transfer_service
@@ -385,7 +389,7 @@ class BaseSession:
         server_info_file_name: str,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
         **connection_kwargs,
     ):
         """Create a Session instance from server-info file.
@@ -446,10 +450,17 @@ class BaseSession:
 
     def _exit_compose_service(self):
         args = self._launcher_args or {}
-        compose_config = args.get("compose_config", None)
+        compose_config = args.get("compose_config")
+        is_compose = False
+        if compose_config is not None:
+            is_compose = getattr(compose_config, "is_compose", None)
+            if not isinstance(is_compose, bool):
+                raise TypeError(
+                    "launcher_args['compose_config'] must expose a boolean is_compose"
+                )
 
         container = self._fluent_connection._container
-        if compose_config and compose_config.is_compose:
+        if is_compose:
             container.stop()
 
     def wait_process_finished(self, wait: float | int | bool = 100):

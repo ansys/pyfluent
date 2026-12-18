@@ -36,6 +36,10 @@ Examples
 >>> pim_solver_session = pim_solver_launcher()
 """
 
+# The session-class imports below exist only for type checking.
+# pyright: reportImportCycles=false
+
+from collections.abc import Mapping
 import logging
 import os
 import tempfile
@@ -249,7 +253,7 @@ def launch_remote_fluent(
     cleanup_on_exit: bool = True,
     mode: FluentMode = FluentMode.SOLVER,
     dimensionality: Dimension | int = Dimension.THREE,
-    launcher_args: dict[str, Any] | None = None,
+    launcher_args: Mapping[str, object] | None = None,
     file_transfer_service: Any | None = None,
 ) -> "Meshing | PureMeshing | Solver | SolverIcing | SolverAero":
     """Launch Fluent remotely using `PyPIM <https://pypim.docs.pyansys.com>`.
@@ -274,7 +278,7 @@ def launch_remote_fluent(
         Geometric dimensionality of the Fluent simulation. Default is Dimension.THREE.
     file_transfer_service : optional
         Service for uploading/downloading files to/from the server.
-    launcher_args : Any
+    launcher_args : Mapping[str, object], optional
         Launcher arguments.
 
     Returns
@@ -355,9 +359,19 @@ def create_fluent_connection(
     channel,
     cleanup_on_exit: bool,
     instance,
-    launcher_args: dict[str, Any] | None,
+    launcher_args: Mapping[str, object] | None,
 ):
-    """Create a Fluent connection."""
+    """Create a Fluent connection.
+
+    Raises
+    ------
+    TypeError
+        If ``launcher_args["slurm_job_id"]`` is neither a string nor ``None``.
+    """
+
+    slurm_job_id = launcher_args.get("slurm_job_id") if launcher_args else None
+    if slurm_job_id is not None and not isinstance(slurm_job_id, str):
+        raise TypeError("launcher_args['slurm_job_id'] must be a str or None")
 
     return FluentConnection(
         ip=ip,
@@ -366,7 +380,7 @@ def create_fluent_connection(
         channel=channel,
         cleanup_on_exit=cleanup_on_exit,
         remote_instance=instance,
-        slurm_job_id=launcher_args.get("slurm_job_id") if launcher_args else None,
+        slurm_job_id=slurm_job_id,
     )
 
 

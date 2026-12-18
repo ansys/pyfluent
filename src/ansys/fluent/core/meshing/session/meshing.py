@@ -63,12 +63,23 @@ class Meshing(BaseMeshing):
         -------
         :class:`~ansys.fluent.core.solver.session.solver.Solver`
             Solver session connected to the same Fluent process.
+
+        Raises
+        ------
+        RuntimeError
+            If the meshing session is inactive.
         """
-        for cb in self._fluent_connection.finalizer_cbs:
+        fluent_connection = self._fluent_connection
+        if fluent_connection is None:
+            raise RuntimeError(
+                "Cannot switch to solver from an inactive meshing session"
+            )
+
+        for cb in fluent_connection.finalizer_cbs:
             cb()
         self.tui.switch_to_solution_mode("yes")
         solver_session = Solver(
-            fluent_connection=self._fluent_connection,
+            fluent_connection=fluent_connection,
             scheme_eval=self.scheme,
             file_transfer_service=self._file_transfer_service,
         )

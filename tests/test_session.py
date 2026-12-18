@@ -76,6 +76,31 @@ from ansys.fluent.core.utils.fluent_version import FluentVersion
 from ansys.fluent.core.utils.networking import get_free_port
 
 
+def test_read_case_lightweight_requires_launcher_args(mocker):
+    solver = mocker.Mock(_launcher_args=None)
+
+    with pytest.raises(RuntimeError, match="launcher arguments are unavailable"):
+        Solver.read_case_lightweight(solver, "case.cas.h5")
+
+    solver.settings.file.read.assert_not_called()
+
+
+def test_switch_to_meshing_rejects_inactive_solver():
+    solver = object.__new__(Solver)
+    solver._fluent_connection = None
+
+    with pytest.raises(RuntimeError, match="inactive solver session"):
+        Solver.switch_to_meshing(solver)
+
+
+def test_exit_compose_service_rejects_invalid_compose_config():
+    session = object.__new__(BaseSession)
+    session._launcher_args = {"compose_config": object()}
+
+    with pytest.raises(TypeError, match="must expose a boolean is_compose"):
+        session._exit_compose_service()
+
+
 class MockSettingsServicer(settings_pb2_grpc.SettingsServicer):
     def GetStaticInfo(
         self, request: settings_pb2.GetStaticInfoRequest, context: grpc.ServicerContext

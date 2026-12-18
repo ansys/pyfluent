@@ -32,8 +32,10 @@ Inheritance
         └── SolverLite      ← this class
 """
 
-from typing import Any
+from collections.abc import Mapping
 
+from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
+from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.solver.session.solver import Solver
 
 
@@ -52,18 +54,18 @@ class SolverLite(Solver):
 
     def __init__(
         self,
-        fluent_connection=None,
-        scheme_eval=None,
+        fluent_connection: FluentConnection,
+        scheme_eval: SchemeInterpreter,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
-    ):
+        launcher_args: Mapping[str, object] | None = None,
+    ) -> None:
         """SolverLite session.
 
         Parameters
         ----------
             fluent_connection : FluentConnection
                 Encapsulates a :class:`~ansys.fluent.core.connectivity.fluent_connection.FluentConnection`.
-            scheme_eval: SchemeEval
+            scheme_eval: SchemeInterpreter
                 Instance of :class:`~ansys.fluent.core.services.scheme_interpreter.SchemeInterpreter` to execute Fluent's scheme code on.
             start_transcript : bool, optional
                 Whether to start the Fluent transcript in the client.
@@ -79,9 +81,20 @@ class SolverLite(Solver):
 
     # One can inherit methods from 'Solver' and re-define it here to make it unavailable in solver-Lite
 
-    def switch_to_full_solver(self):
-        """A switch to move to the full-solver session from solver-lite."""
+    def switch_to_full_solver(self) -> Solver:
+        """A switch to move to the full-solver session from solver-lite.
+
+        Raises
+        ------
+        RuntimeError
+            If the solver-lite session is inactive.
+        """
+        fluent_connection = self._fluent_connection
+        if fluent_connection is None:
+            raise RuntimeError("Cannot switch to full solver from an inactive session")
+
         solver_session = Solver(
-            fluent_connection=self._fluent_connection, scheme_eval=self.scheme
+            fluent_connection=fluent_connection,
+            scheme_eval=self.scheme,
         )
         return solver_session

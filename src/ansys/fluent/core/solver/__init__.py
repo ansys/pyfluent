@@ -38,6 +38,7 @@ the hierarchy to find them.
 
 from importlib import import_module
 import logging
+from typing import TYPE_CHECKING, Literal, overload
 
 from ansys.fluent.core.execution import using
 
@@ -62,8 +63,32 @@ _SESSION_MODULES = {
 
 __all__ = ["using", *_settings_all, *_SESSION_MODULES]
 
+# The session modules import this package, so the type-only imports below form
+# cycles for the type checker. At runtime they are loaded lazily by __getattr__.
+# pyright: reportImportCycles=false
+if TYPE_CHECKING:
+    from ansys.fluent.core.solver.session.solver import Solver
+    from ansys.fluent.core.solver.session.solver_aero import SolverAero
+    from ansys.fluent.core.solver.session.solver_icing import SolverIcing
+    from ansys.fluent.core.solver.session.solver_lite import SolverLite
+    from ansys.fluent.core.solver.session.solver_pre_post import PrePost
 
-def __getattr__(name: str):
+
+@overload
+def __getattr__(name: Literal["Solver"]) -> "type[Solver]": ...
+@overload
+def __getattr__(name: Literal["SolverAero"]) -> "type[SolverAero]": ...
+@overload
+def __getattr__(name: Literal["SolverIcing"]) -> "type[SolverIcing]": ...
+@overload
+def __getattr__(name: Literal["SolverLite"]) -> "type[SolverLite]": ...
+@overload
+def __getattr__(name: Literal["PrePost"]) -> "type[PrePost]": ...
+@overload
+def __getattr__(name: str) -> object: ...
+
+
+def __getattr__(name: str) -> object:
     module_name = _SESSION_MODULES.get(name)
     if module_name is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
