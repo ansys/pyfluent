@@ -674,16 +674,79 @@ _EXCLUDED_ALLOWED_VALUE_SETTINGS = frozenset(
     [
         "pattern",
         "bitrate_scale",
-        "player",
-        "criteria",
+        # below are till 26R1, not required 27R1 onwards.
         "profile_point_marker",
         "symbol",
         "marker_symbol",
     ]
 )
 
+# Explicit constant and setter names by dotted Fluent schema path and allowed value.
+_CRITERIA_ALLOWED_VALUE_NAMES = {
+    ">=": "GREATER_THAN_OR_EQUAL",
+    "<=": "LESS_THAN_OR_EQUAL",
+}
+_CUSTOM_ALLOWED_VALUE_NAMES: dict[str, dict[str, str]] = {
+    "results.animations.playback.play.player": {
+        "<<": "REWIND",
+        "<": "STEP_BACK",
+        "<|": "PREVIOUS_TRACK",
+        "[]": "STOP",
+        "|>": "PLAY",
+        ">": "STEP_FORWARD",
+        ">>": "FAST_FORWARD",
+    },
+    (
+        "parametric-studies.child-object-type.optislang-capabilities.optimize.criteria."
+        "add-constraint.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+    (
+        "parametric-studies.child-object-type.optislang-capabilities.optimize.criteria."
+        "child-object-type.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+    (
+        "parameter-workspace.parametric-studies.child-object-type.optislang-capabilities."
+        "optimize.criteria.add-constraint.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+    (
+        "parameter-workspace.parametric-studies.child-object-type.optislang-capabilities."
+        "optimize.criteria.child-object-type.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+}
 
-def _set_method_values(values: list[str], setting_name: str = "") -> dict[str, str]:
+
+def _allowed_value_constants(
+    values: list[str], setting_name: str, setting_path: str
+) -> dict[str, str]:
+    """Map constant names to allowed values for a setting."""
+    constants = {}
+    custom_names = _CUSTOM_ALLOWED_VALUE_NAMES.get(setting_path, {})
+    for value in values:
+        custom_name = custom_names.get(value)
+        if custom_name is None and setting_name in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
+            continue
+        name = custom_name if custom_name is not None else to_constant_name(value)
+        if custom_name is not None and (
+            not name.isidentifier() or keyword.iskeyword(name)
+        ):
+            raise ValueError(f"Invalid constant name {name!r} for {value!r}.")
+        existing = constants.get(name)
+        if (
+            existing is not None
+            and existing != value
+            and (custom_name is not None or existing in custom_names)
+        ):
+            raise ValueError(
+                f"Allowed values {existing!r} and {value!r} both map to the "
+                f"constant name '{name}'."
+            )
+        constants[name] = value
+    return constants
+
+
+def _set_method_values(
+    values: list[str], setting_name: str = "", setting_path: str = ""
+) -> dict[str, str]:
     """Map generated setter names to allowed values.
 
     Omit ambiguous setters only for explicitly excluded settings.
@@ -695,8 +758,10 @@ def _set_method_values(values: list[str], setting_name: str = "") -> dict[str, s
     """
     methods = {}
     ambiguous_names = set()
+    custom_names = _CUSTOM_ALLOWED_VALUE_NAMES.get(setting_path, {})
     for value in values:
-        name = _to_set_method_name(value)
+        name_source = custom_names.get(value, value)
+        name = _to_set_method_name(name_source)
         existing = methods.setdefault(name, value)
         if existing != value:
             if setting_name in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
@@ -3151,9 +3216,20 @@ class _StaticStringAllowedValuesMixin(AllowedValuesMixin):
     def get(self) -> str:
         """Return the generated constant when available, otherwise the raw state."""
         state = self.get_state()
-        value_object = getattr(self, to_constant_name(state), None)
+        custom_names = getattr(type(self), "_custom_allowed_value_names", {})
+        constant_name = custom_names.get(state, to_constant_name(state))
+        value_object = getattr(self, constant_name, None)
         if isinstance(value_object, _MaybeActiveString) and value_object == state:
             return value_object
+        if not hasattr(type(self), "_custom_allowed_value_names"):
+            for name, value in self._set_methods.items():
+                if value == state:
+                    value_object = getattr(self, name.upper(), None)
+                    if (
+                        isinstance(value_object, _MaybeActiveString)
+                        and value_object == state
+                    ):
+                        return value_object
         return state
 
     @property
@@ -3572,16 +3648,22 @@ def _set_generated_allowed_values(cls, info: dict):
     if not allowed_values:
         return
     setting_name = to_python_name(cls.fluent_name)
-    if setting_name not in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
-        for allowed_value in allowed_values:
-            setattr(
-                cls,
-                to_constant_name(allowed_value),
-                _FlStringConstant(allowed_value),
-            )
+    setting_path = _build_fluent_path(cls.fluent_name, cls._parent_class)
+    if cls._parent_class is None:
+        setting_path = cls.fluent_name
+    custom_names = _CUSTOM_ALLOWED_VALUE_NAMES.get(setting_path, {})
+    cls._custom_allowed_value_names = {
+        value: custom_names[value] for value in allowed_values if value in custom_names
+    }
+    for name, value in _allowed_value_constants(
+        allowed_values, setting_name, setting_path
+    ).items():
+        setattr(cls, name, _FlStringConstant(value))
     cls._static_allowed_values = allowed_values
     if issubclass(cls, _StaticStringAllowedValuesMixin):
-        cls._set_methods = _set_method_values(allowed_values, setting_name=setting_name)
+        cls._set_methods = _set_method_values(
+            allowed_values, setting_name=setting_name, setting_path=setting_path
+        )
 
 
 def _set_generated_migration_adapter(cls, info: dict):

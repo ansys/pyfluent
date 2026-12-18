@@ -36,13 +36,13 @@ from ansys.fluent.core import launch_fluent
 from ansys.fluent.core.codegen import StaticInfoType, walk_api
 from ansys.fluent.core.solver import _docstrings
 from ansys.fluent.core.solver.flobject import (
-    _EXCLUDED_ALLOWED_VALUE_SETTINGS,
     _NAMED_OBJECT_COMMANDS,
     ListObject,
     NamedObject,
+    _allowed_value_constants,
+    _build_fluent_path,
     _NamedObjectCommandBase,
     get_cls,
-    to_constant_name,
     to_python_name,
 )
 from ansys.fluent.core.utils.fix_doc import fix_settings_doc
@@ -166,9 +166,14 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
     else:
         data["child_object_type"] = None
     data["allowed_values"] = getattr(cls, "_static_allowed_values", [])
-    data["generate_allowed_value_constants"] = (
-        to_python_name(cls.fluent_name) not in _EXCLUDED_ALLOWED_VALUE_SETTINGS
+    setting_name = to_python_name(cls.fluent_name)
+    setting_path = _build_fluent_path(cls.fluent_name, cls._parent_class)
+    if cls._parent_class is None:
+        setting_path = cls.fluent_name
+    data["allowed_value_constants"] = _allowed_value_constants(
+        data["allowed_values"], setting_name, setting_path
     )
+    data["custom_allowed_value_names"] = getattr(cls, "_custom_allowed_value_names", {})
     data["set_methods"] = getattr(cls, "_set_methods", {})
     data["has_migration_adapter"] = getattr(cls, "_has_migration_adapter", False)
     return data
@@ -399,14 +404,13 @@ def _write_optional_attrs(s, s_stub, data):
     if return_type:
         s.write(f"    return_type = {return_type!r}\n")
         s_stub.write("    return_type: str\n")
-    if data["generate_allowed_value_constants"]:
-        for allowed_value in data["allowed_values"]:
-            s.write(
-                f"    {to_constant_name(allowed_value)} = _FlStringConstant({allowed_value!r})\n"
-            )
-            s_stub.write(
-                f"    {to_constant_name(allowed_value)}: Final[str] = {allowed_value!r}\n"
-            )
+    for name, value in data["allowed_value_constants"].items():
+        s.write(f"    {name} = _FlStringConstant({value!r})\n")
+        s_stub.write(f"    {name}: Final[str] = {value!r}\n")
+    if data["custom_allowed_value_names"]:
+        s.write(
+            f"    _custom_allowed_value_names = {data['custom_allowed_value_names']!r}\n"
+        )
     if data["allowed_values"]:
         s.write(f"    _static_allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _static_allowed_values: list[str]\n")
