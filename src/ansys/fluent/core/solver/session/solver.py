@@ -58,6 +58,9 @@ from ansys.fluent.core.fields.field_data.live_field_data import ZoneInfo, ZoneTy
 from ansys.fluent.core.module_config import config
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.services.streaming_services.events_streaming import SolverEvent
+from ansys.fluent.core.services.streaming_services.monitor_streaming import (
+    MonitorsManager,
+)
 from ansys.fluent.core.solver import flobject
 from ansys.fluent.core.solver.flobject import (
     Group,
@@ -122,8 +125,8 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         Field data container (``solution_variable_info``,
         ``solution_variable_data``, ``reduction``, ``field_data``).
     monitors : MonitorsManager
-        Residual and report-definition monitors; auto-refreshed on
-        solution events. See the :ref:`monitors API <ref_ansys_fluent_core_services_monitors>` for details.
+        Read streamed residuals and report-definition values through the
+        :ref:`MonitorsManager API <ref_monitor_manager>`.
     system_coupling : SystemCoupling
         System Coupling co-simulation integration object.
     scheme : SchemeInterpreter
@@ -242,8 +245,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         )
 
         #: Manage Fluent's solution monitors.
-        self.monitors = fluent_connection._service_factory._get_monitors_manager(
-            fluent_connection._id
+        self.monitors: MonitorsManager = (
+            fluent_connection._service_factory._get_monitors_manager(
+                fluent_connection._id
+            )
         )
         if not config.disable_monitor_refresh_on_init:
             self.events.register_callback(

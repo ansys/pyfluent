@@ -37,14 +37,34 @@ def _pandas():
 
 
 class MonitorsManager(StreamingService):
-    """Manages monitors (Fluent residuals and report definitions monitors).
+    """Read streamed residuals and report-definition values.
+
+    Get this manager from ``solver_session.monitors``. A monitor set groups
+    named series. Configure sets through ``solver_session.settings.solution.monitor``;
+    this manager does not provide a setter for samples.
 
     Parameters
     ----------
     session_id : str
         Session ID.
-    service : MonitorsService
-        Monitors streaming service.
+    service : object
+        Monitor streaming backend supplied by the solver session.
+
+    Notes
+    -----
+    Register callbacks with ``register_callback(callback, *args, **kwargs)``.
+    Each callback receives only the arguments supplied at registration. It
+    runs on the streaming thread, under the manager lock, after each set
+    update. One response can update several sets and trigger several calls.
+    Keep callbacks short and register, unregister, start, or stop outside
+    the callback.
+
+    By default the solver starts or restarts the stream on initialization
+    and data loading. Restarting reloads set metadata and clears the sample
+    buffer but keeps callbacks registered. Stopping alone keeps the buffer.
+    See the :ref:`monitor guide <ref_monitors_guide>` for examples and
+    :meth:`~ansys.fluent.core.services.monitors.Monitor.get_monitors_info`
+    for the low-level metadata format.
     """
 
     def __init__(self, session_id: str, service):
@@ -60,21 +80,20 @@ class MonitorsManager(StreamingService):
         self._data_frames = {}
 
     def get_monitor_set_names(self) -> list[str]:
-        """Get monitor set names.
-
-        Parameters
-        ----------
-        None
+        """List the monitor sets prepared for streaming.
 
         Returns
         -------
-        List[str]
-            List of all monitor set names.
+        list[str]
+            Names of sets with series. The list can be empty before stream
+            preparation even when report plots are configured.
         """
         with self._lock:
             return list(self._data_frames)
 
-    def get_monitor_set_prop(self, monitor_set_name: str, property: str) -> str:
+    def get_monitor_set_prop(
+        self, monitor_set_name: str, property: str
+    ) -> str | int | list[str] | dict[str, str | float] | None:
         """Get monitor set property.
 
         Parameters
@@ -82,12 +101,17 @@ class MonitorsManager(StreamingService):
         monitor_set_name : str
             Name of the monitor.
         property : str
-            Property of the monitor set. It can be ``title``, ``xlabel``, or ``ylabel``.
+            Metadata key, such as ``title``, ``xlabel``, or ``ylabel``.
 
         Returns
         -------
-        str
-            Monitor set property.
+        str or int or list[str] or dict or None
+            Value of the requested field, or ``None`` if the set or field is absent.
+
+        Raises
+        ------
+        AttributeError
+            If monitor metadata has not been loaded yet.
         """
         with self._lock:
             return self._monitors_info.get(monitor_set_name, {}).get(property)
@@ -100,15 +124,20 @@ class MonitorsManager(StreamingService):
         monitor_set_name : str
             Name of the monitor.
         args : Any
-            Arguments.
+            Positional arguments forwarded to the pandas plotting method.
         kwargs : Any
-            Keyword arguments.
+            Keyword arguments forwarded to the pandas plotting method.
 
         Returns
         -------
-        None | object
-            Returns ``None`` if the `DataFrame <https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.plot.html>`_
-            is empty. Otherwise, it returns the plot object, depending on the ``plotting.backend``.
+        object or None
+            Plot returned by :meth:`pandas.DataFrame.plot`, or ``None`` if the
+            set has no samples.
+
+        Raises
+        ------
+        KeyError
+            If the set is not available for streaming.
         """
         with self._lock:
             df = self._data_frames[monitor_set_name]["df"]
@@ -116,26 +145,33 @@ class MonitorsManager(StreamingService):
 
     def get_monitor_set_data(
         self,
-        monitor_set_name,
+        monitor_set_name: str,
         start_index: int = 0,
         end_index: int | None = None,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Get monitor set data.
+        """Read buffered samples for a monitor set.
 
         Parameters
         ----------
         monitor_set_name : str
             Name of the monitor set.
-        start_index: int, optional
-            Start index to provide data.
-        end_index: int, optional
-            End index to provide data.
+        start_index : int, optional
+            Inclusive row position, defaulting to 0. Negative positions count
+            from the end. Positions are not x-axis values.
+        end_index : int or None, optional
+            Exclusive row position. ``None`` reads through the end.
 
         Returns
         -------
-        Tuple[np.array, Dict[str, np.array]]
-            Tuple containing two elements: a numpy array of x-axis values and a dictionary
-            associating monitor names of type ``str`` to numpy arrays of y-axis values.
+        tuple of numpy.ndarray and dict
+            X-axis values and a dictionary of y-value arrays keyed by series
+            name. An empty slice returns an empty array and ``{}``. Samples
+            are in arrival order and x-axis values can repeat.
+
+        Raises
+        ------
+        KeyError
+            If the set is not available for streaming.
         """
         with self._lock:
             df_data = self._data_frames[monitor_set_name]
@@ -153,10 +189,10 @@ class MonitorsManager(StreamingService):
             )
 
     def refresh(self, session, event_info) -> None:
-        """Refresh plots on-initialized and data-read events.
+        """Restart streaming with fresh metadata and empty sample buffers.
 
-        This method is registered with the EventsManager and is called
-        to refresh plots whenever on-initialized and data-read events occur.
+        The solver uses this handler for initialization and data-load events.
+        To restart manually, call ``stop()`` and then ``start()``.
 
         Parameters
         ----------
