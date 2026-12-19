@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.set.additional_refinement_layers, mesh.adapt.set.additional_refinement_layers
+
+.. _additional_refinement_layers:
+
+additional_refinement_layers
+============================
+
+.. _additional_refinement_layers_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`set <set>`.\ :ref:`additional_refinement_layers <additional_refinement_layers>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.additional_refinement_layers
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.set.additional_refinement_layers = 1
+

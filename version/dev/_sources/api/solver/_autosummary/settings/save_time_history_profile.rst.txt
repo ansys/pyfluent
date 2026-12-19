@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.pybamm_model_settings.save_time_history_profile, setup.models.battery.pybamm_model_settings.save_time_history_profile
+
+.. _save_time_history_profile:
+
+save_time_history_profile
+=========================
+
+.. _save_time_history_profile_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`pybamm_model_settings <pybamm_model_settings>`.\ :ref:`save_time_history_profile <save_time_history_profile>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.save_time_history_profile
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.pybamm_model_settings.save_time_history_profile = True
+

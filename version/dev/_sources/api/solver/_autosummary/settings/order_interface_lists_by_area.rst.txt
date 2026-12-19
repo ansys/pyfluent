@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.auto_options.order_interface_lists_by_area, setup.mesh_interfaces.auto_options.order_interface_lists_by_area
+
+.. _order_interface_lists_by_area:
+
+order_interface_lists_by_area
+=============================
+
+.. _order_interface_lists_by_area_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`auto_options <auto_options>`.\ :ref:`order_interface_lists_by_area <order_interface_lists_by_area>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.order_interface_lists_by_area
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.order_interface_lists_by_area = True
+

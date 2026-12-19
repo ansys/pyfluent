@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.rotate_zone, mesh.modify_zones.rotate_zone
+
+.. _rotate_zone:
+
+rotate_zone
+===========
+
+.. _rotate_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`rotate_zone <rotate_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotate_zone
+
+.. rubric:: Arguments
+
+========================================   ============================================
+
+Argument                                                                        Summary
+
+========================================   ============================================
+:ref:`axis <axis_5>`                         Specifies the axis of rotation for a zone.
+
+:ref:`origin <origin_4>`                       Specifies the origin point for rotation.
+
+:ref:`rotation_angle <rotation_angle_1>`   Sets the rotation angle for rotating a zone.
+
+:ref:`zone_names <zone_names_1>`                           Rotate specified cell zones.
+
+========================================   ============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.rotate_zone(zone_names=["name"], rotation_angle=1.0, origin=[1.0], axis=[1.0])
+

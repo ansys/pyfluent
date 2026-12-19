@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_from.direction_option, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_from.direction_option, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.direction_option, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.direction_option, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_from.direction_option, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_from.direction_option, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.direction_option, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.direction_option
+
+.. _direction_option:
+
+direction_option
+================
+
+.. _direction_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`first_axis <first_axis>`.\ :ref:`axis_from <axis_from>`.\ :ref:`direction_option <direction_option>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`first_axis <first_axis>`.\ :ref:`axis_to <axis_to>`.\ :ref:`direction_option <direction_option>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`second_axis <second_axis>`.\ :ref:`axis_from <axis_from>`.\ :ref:`direction_option <direction_option>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`second_axis <second_axis>`.\ :ref:`axis_to <axis_to>`.\ :ref:`direction_option <direction_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <direction_option_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.first_axis.axis_from.direction_option = "point"  # one of: point, vector, axis-label
+

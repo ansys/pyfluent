@@ -1,0 +1,90 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.cumulative_plot.<name>, results.plot.cumulative_plot.<name>, solver_session.settings.results.plot.cumulative_plot.<name>.name, results.plot.cumulative_plot.<name>.name, solver_session.settings.results.plot.cumulative_plot.<name>.option, results.plot.cumulative_plot.<name>.option, solver_session.settings.results.plot.cumulative_plot.<name>.zones, results.plot.cumulative_plot.<name>.zones, solver_session.settings.results.plot.cumulative_plot.<name>.locations, results.plot.cumulative_plot.<name>.locations, solver_session.settings.results.plot.cumulative_plot.<name>.split_direction, results.plot.cumulative_plot.<name>.split_direction, solver_session.settings.results.plot.cumulative_plot.<name>.number_of_divisions, results.plot.cumulative_plot.<name>.number_of_divisions, solver_session.settings.results.plot.cumulative_plot.<name>.force_direction, results.plot.cumulative_plot.<name>.force_direction, solver_session.settings.results.plot.cumulative_plot.<name>.moment_center, results.plot.cumulative_plot.<name>.moment_center, solver_session.settings.results.plot.cumulative_plot.<name>.moment_axis, results.plot.cumulative_plot.<name>.moment_axis, solver_session.settings.results.plot.cumulative_plot.<name>.x_axis_quantity, results.plot.cumulative_plot.<name>.x_axis_quantity, solver_session.settings.results.plot.cumulative_plot.<name>.compute_from_stats, results.plot.cumulative_plot.<name>.compute_from_stats, solver_session.settings.results.plot.cumulative_plot.<name>.axes, results.plot.cumulative_plot.<name>.axes, solver_session.settings.results.plot.cumulative_plot.<name>.curves, results.plot.cumulative_plot.<name>.curves
+
+.. _cumulative_plot_item:
+
+cumulative_plot_item
+====================
+
+.. _cumulative_plot_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cumulative_plot_item
+
+.. rubric:: Attributes
+
+================================================   ============================
+
+Attribute                                                               Summary
+
+================================================   ============================
+:ref:`axes <axes>`                                             Axes-properties.
+
+:ref:`compute_from_stats <compute_from_stats>`      'compute_from_stats' child.
+
+:ref:`curves <curves_2>`                                 Parameters for curves.
+
+:ref:`force_direction <force_direction>`               'force_direction' child.
+
+:ref:`locations <locations_5>`                               'locations' child.
+
+:ref:`moment_axis <moment_axis>`                           'moment_axis' child.
+
+:ref:`moment_center <moment_center>`                     'moment_center' child.
+
+:ref:`name <name_2>`                                              'name' child.
+
+:ref:`number_of_divisions <number_of_divisions>`   'number_of_divisions' child.
+
+:ref:`option <option_86>`                                       'option' child.
+
+:ref:`split_direction <split_direction>`               'split_direction' child.
+
+:ref:`x_axis_quantity <x_axis_quantity>`               'x_axis_quantity' child.
+
+:ref:`zones <zones_6>`                                           'zones' child.
+
+================================================   ============================
+
+.. rubric:: Methods
+
+======================================   ====================================
+
+Method                                                                Summary
+
+======================================   ====================================
+:ref:`plot <plot_10>`                               Plot the cumulative plot.
+
+:ref:`write_to_file <write_to_file_2>`   Write the Cumulative Forces/Moments.
+
+======================================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.cumulative_plot["name"].compute_from_stats = True
+   solver_session.settings.results.plot.cumulative_plot["name"].force_direction = [1.0]
+   solver_session.settings.results.plot.cumulative_plot["name"].moment_axis = [1.0]
+   solver_session.settings.results.plot.cumulative_plot["name"].moment_center = [1.0]
+   solver_session.settings.results.plot.cumulative_plot["name"].name = "name"
+   solver_session.settings.results.plot.cumulative_plot["name"].number_of_divisions = 1
+   solver_session.settings.results.plot.cumulative_plot["name"].option = "cumulative-force"  # one of: cumulative-force, cumulative-force-coefficient, cumulative-moment, cumulative-moment-coefficient
+   solver_session.settings.results.plot.cumulative_plot["name"].split_direction = [1.0]
+   solver_session.settings.results.plot.cumulative_plot["name"].x_axis_quantity = "distance"  # one of: distance, x-coordinates, y-coordinates, z-coordinates
+   solver_session.settings.results.plot.cumulative_plot["name"].zones = ["name"]
+
+   solver_session.settings.results.plot.cumulative_plot["name"].plot()
+
+   solver_session.settings.results.plot.cumulative_plot["name"].write_to_file(file_name="file-name")
+

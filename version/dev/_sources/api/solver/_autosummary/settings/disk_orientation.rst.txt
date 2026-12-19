@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.terminology, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.terminology, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_pitch_angle, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_pitch_angle, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_bank_angle, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_bank_angle, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_normal_x, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_normal_x, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_normal_y, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_normal_y, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_normal_z, setup.models.virtual_blade_model.rotor.<name>.general.disk_orientation.disk_normal_z
+
+.. _disk_orientation:
+
+disk_orientation
+================
+
+.. _disk_orientation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``.\ :ref:`general <general_1>`.\ :ref:`disk_orientation <disk_orientation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.disk_orientation
+
+.. rubric:: Attributes
+
+==========================================   =======================================
+
+Attribute                                                                    Summary
+
+==========================================   =======================================
+:ref:`disk_bank_angle <disk_bank_angle>`                        The disk bank angle.
+
+:ref:`disk_normal_x <disk_normal_x>`         The x-component of disk normal vector:.
+
+:ref:`disk_normal_y <disk_normal_y>`         The y-component of disk normal vector:.
+
+:ref:`disk_normal_z <disk_normal_z>`          The z-component of disk normal vector.
+
+:ref:`disk_pitch_angle <disk_pitch_angle>`                     The disk pitch angle.
+
+:ref:`terminology <terminology>`                Rotor Disk Orientation Terminology:.
+
+==========================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.disk_orientation.disk_bank_angle = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.disk_orientation.disk_normal_x = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.disk_orientation.disk_normal_y = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.disk_orientation.disk_normal_z = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.disk_orientation.disk_pitch_angle = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.disk_orientation.terminology = "Rotor Disk Angles"  # one of: Rotor Disk Angles, Rotor Disk Normal
+

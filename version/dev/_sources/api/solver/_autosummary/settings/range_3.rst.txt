@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_surface.<name>.range, results.surfaces.iso_surface.<name>.range, solver_session.settings.results.surfaces.iso_surface.<name>.range.minimum, results.surfaces.iso_surface.<name>.range.minimum, solver_session.settings.results.surfaces.iso_surface.<name>.range.maximum, results.surfaces.iso_surface.<name>.range.maximum
+
+.. _range_3:
+
+range
+=====
+
+.. _range_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`range <range_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.range_3
+
+.. rubric:: Attributes
+
+==========================   ======================================================================================================
+
+Attribute                                                                                                                   Summary
+
+==========================   ======================================================================================================
+:ref:`maximum <maximum_4>`   Indicates the maximum value of the selected field variable in the selected surfaces and/or cell zones.
+
+:ref:`minimum <minimum_4>`   Indicates the minimum value of the selected field variable in the selected surfaces and/or cell zones.
+
+==========================   ======================================================================================================
+
+.. rubric:: Methods
+
+==========================   =======================================================================
+
+Method                                                                                       Summary
+
+==========================   =======================================================================
+:ref:`compute <compute_6>`   Sets the minimum and maximum fields based on the current solution data.
+
+==========================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_surface["name"].range.maximum = 1.0
+   solver_session.settings.results.surfaces.iso_surface["name"].range.minimum = 1.0
+
+   solver_session.settings.results.surfaces.iso_surface["name"].range.compute()
+

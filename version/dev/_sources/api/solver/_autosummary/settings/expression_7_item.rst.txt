@@ -1,0 +1,77 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.expression.<name>, solution.report_definitions.expression.<name>, solver_session.settings.solution.report_definitions.expression.<name>.name, solution.report_definitions.expression.<name>.name, solver_session.settings.solution.report_definitions.expression.<name>.average_over, solution.report_definitions.expression.<name>.average_over, solver_session.settings.solution.report_definitions.expression.<name>.expr_value, solution.report_definitions.expression.<name>.expr_value, solver_session.settings.solution.report_definitions.expression.<name>.define, solution.report_definitions.expression.<name>.define, solver_session.settings.solution.report_definitions.expression.<name>.output_parameter, solution.report_definitions.expression.<name>.output_parameter, solver_session.settings.solution.report_definitions.expression.<name>.create_report_file, solution.report_definitions.expression.<name>.create_report_file, solver_session.settings.solution.report_definitions.expression.<name>.create_report_plot, solution.report_definitions.expression.<name>.create_report_plot, solver_session.settings.solution.report_definitions.expression.<name>.print_to_console, solution.report_definitions.expression.<name>.print_to_console, solver_session.settings.solution.report_definitions.expression.<name>.frequency, solution.report_definitions.expression.<name>.frequency
+
+.. _expression_7_item:
+
+expression_item
+===============
+
+.. _expression_7_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`expression <expression_7>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expression_7_item
+
+.. rubric:: Attributes
+
+==============================================   ===========================================================================
+
+Attribute                                                                                                            Summary
+
+==============================================   ===========================================================================
+:ref:`average_over <average_over>`                                                                     'average_over' child.
+
+:ref:`create_report_file <create_report_file>`                              Create a new file set for the report definition.
+
+:ref:`create_report_plot <create_report_plot>`                              Create a new plot set for the report definition.
+
+:ref:`define <define_1>`                                                                                     'define' child.
+
+:ref:`expr_value <expr_value>`                                                                           'expr_value' child.
+
+:ref:`frequency <frequency_4>`                                                       Frequency of report definition updates.
+
+:ref:`name <name_5>`                                                                                     Name of the object.
+
+:ref:`output_parameter <output_parameter_1>`              Option to make report definition available as an output parameter.
+
+:ref:`print_to_console <print_to_console>`       Enable printing of report definition values to the console during solution.
+
+==============================================   ===========================================================================
+
+.. rubric:: Methods
+
+========================================================   ==================================================================
+
+Method                                                                                                                Summary
+
+========================================================   ==================================================================
+:ref:`create_output_parameter <create_output_parameter>`   Option to make report definition available as an output parameter.
+
+========================================================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.expression["name"].average_over = 1
+   solver_session.settings.solution.report_definitions.expression["name"].create_report_file = True
+   solver_session.settings.solution.report_definitions.expression["name"].create_report_plot = True
+   solver_session.settings.solution.report_definitions.expression["name"].define = "name"
+   solver_session.settings.solution.report_definitions.expression["name"].expr_value = 1.0
+   solver_session.settings.solution.report_definitions.expression["name"].frequency = 1
+   solver_session.settings.solution.report_definitions.expression["name"].name = "name"
+   solver_session.settings.solution.report_definitions.expression["name"].output_parameter = True
+   solver_session.settings.solution.report_definitions.expression["name"].print_to_console = True
+
+   solver_session.settings.solution.report_definitions.expression["name"].create_output_parameter()
+

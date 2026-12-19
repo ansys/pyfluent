@@ -1,0 +1,75 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity, setup.materials.fluid.<name>.viscosity, solver_session.settings.setup.materials.fluid.<name>.viscosity.option, setup.materials.fluid.<name>.viscosity.option, solver_session.settings.setup.materials.fluid.<name>.viscosity.value, setup.materials.fluid.<name>.viscosity.value, solver_session.settings.setup.materials.fluid.<name>.viscosity.piecewise_linear, setup.materials.fluid.<name>.viscosity.piecewise_linear, solver_session.settings.setup.materials.fluid.<name>.viscosity.piecewise_polynomial, setup.materials.fluid.<name>.viscosity.piecewise_polynomial, solver_session.settings.setup.materials.fluid.<name>.viscosity.polynomial, setup.materials.fluid.<name>.viscosity.polynomial, solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law, setup.materials.fluid.<name>.viscosity.power_law, solver_session.settings.setup.materials.fluid.<name>.viscosity.blottner_curve_fit, setup.materials.fluid.<name>.viscosity.blottner_curve_fit, solver_session.settings.setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity, setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity, solver_session.settings.setup.materials.fluid.<name>.viscosity.sutherland, setup.materials.fluid.<name>.viscosity.sutherland, solver_session.settings.setup.materials.fluid.<name>.viscosity.cross, setup.materials.fluid.<name>.viscosity.cross, solver_session.settings.setup.materials.fluid.<name>.viscosity.herschel_bulkley, setup.materials.fluid.<name>.viscosity.herschel_bulkley, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau, setup.materials.fluid.<name>.viscosity.carreau, solver_session.settings.setup.materials.fluid.<name>.viscosity.non_newtonian_power_law, setup.materials.fluid.<name>.viscosity.non_newtonian_power_law, solver_session.settings.setup.materials.fluid.<name>.viscosity.user_defined_function, setup.materials.fluid.<name>.viscosity.user_defined_function, solver_session.settings.setup.materials.fluid.<name>.viscosity.rgp_table, setup.materials.fluid.<name>.viscosity.rgp_table, solver_session.settings.setup.materials.fluid.<name>.viscosity.real_gas_nist, setup.materials.fluid.<name>.viscosity.real_gas_nist, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.piecewise_linear, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.piecewise_polynomial, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.polynomial, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.polynomial, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.blottner_curve_fit, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.blottner_curve_fit, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.sutherland, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.sutherland, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.cross, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.cross, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.herschel_bulkley, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.herschel_bulkley, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.non_newtonian_power_law, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.non_newtonian_power_law, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.user_defined_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.rgp_table, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.rgp_table, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.real_gas_nist, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.real_gas_nist, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.option, setup.materials.mixture.<name>.species.material.<name>.viscosity.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.value, setup.materials.mixture.<name>.species.material.<name>.viscosity.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.piecewise_linear, setup.materials.mixture.<name>.species.material.<name>.viscosity.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.piecewise_polynomial, setup.materials.mixture.<name>.species.material.<name>.viscosity.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.polynomial, setup.materials.mixture.<name>.species.material.<name>.viscosity.polynomial, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.blottner_curve_fit, setup.materials.mixture.<name>.species.material.<name>.viscosity.blottner_curve_fit, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.sutherland, setup.materials.mixture.<name>.species.material.<name>.viscosity.sutherland, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.cross, setup.materials.mixture.<name>.species.material.<name>.viscosity.cross, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.herschel_bulkley, setup.materials.mixture.<name>.species.material.<name>.viscosity.herschel_bulkley, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.non_newtonian_power_law, setup.materials.mixture.<name>.species.material.<name>.viscosity.non_newtonian_power_law, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.user_defined_function, setup.materials.mixture.<name>.species.material.<name>.viscosity.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.rgp_table, setup.materials.mixture.<name>.species.material.<name>.viscosity.rgp_table, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.real_gas_nist, setup.materials.mixture.<name>.species.material.<name>.viscosity.real_gas_nist
+
+.. _viscosity:
+
+viscosity
+=========
+
+.. _viscosity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.viscosity
+
+.. rubric:: Attributes
+
+============================================================   ===========================================
+
+Attribute                                                                                          Summary
+
+============================================================   ===========================================
+:ref:`blottner_curve_fit <blottner_curve_fit>`                      Blottner curve fit viscosity settings.
+
+:ref:`carreau <carreau>`                                                 Carreau model viscosity settings.
+
+:ref:`cross <cross>`                                                       Cross model viscosity settings.
+
+:ref:`gupta_curve_fit_viscosity <gupta_curve_fit_viscosity>`           Gupta curve fit viscosity settings.
+
+:ref:`herschel_bulkley <herschel_bulkley>`                            Herschel-Bulkley viscosity settings.
+
+:ref:`non_newtonian_power_law <non_newtonian_power_law>`       Non-Newtonian power law viscosity settings.
+
+:ref:`option <option_47>`                                                        Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                             Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`             Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                         Property polynomial coefficients.
+
+:ref:`power_law <power_law>`                                                 Power law viscosity settings.
+
+:ref:`real_gas_nist <real_gas_nist>`                                         NIST real gas model settings.
+
+:ref:`rgp_table <rgp_table>`                                                           RGP Table Data Set.
+
+:ref:`sutherland <sutherland>`                                              Sutherland viscosity settings.
+
+:ref:`user_defined_function <user_defined_function_1>`                     User-defined property function.
+
+:ref:`value <value_25>`                                             Constant or expression property value.
+
+============================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <viscosity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].viscosity.rgp_table = "name"
+   solver_session.settings.setup.materials.fluid["name"].viscosity.user_defined_function = "name"
+   solver_session.settings.setup.materials.fluid["name"].viscosity.value = 1.0
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.second_order_time_options.bounded_formulation, solution.methods.second_order_time_options.bounded_formulation, solver_session.settings.solution.methods.second_order_time_options.bounded_formulation.use_bounded_variant, solution.methods.second_order_time_options.bounded_formulation.use_bounded_variant, solver_session.settings.solution.methods.second_order_time_options.bounded_formulation.use_alternative_bounded_variant, solution.methods.second_order_time_options.bounded_formulation.use_alternative_bounded_variant, solver_session.settings.solution.methods.second_order_time_options.bounded_formulation.include_combustion_variables, solution.methods.second_order_time_options.bounded_formulation.include_combustion_variables
+
+.. _bounded_formulation:
+
+bounded_formulation
+===================
+
+.. _bounded_formulation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`second_order_time_options <second_order_time_options>`.\ :ref:`bounded_formulation <bounded_formulation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bounded_formulation
+
+.. rubric:: Attributes
+
+========================================================================   =================================================================================================
+
+Attribute                                                                                                                                                            Summary
+
+========================================================================   =================================================================================================
+:ref:`include_combustion_variables <include_combustion_variables>`             Include PDF-combustion variables with meaningful physical bounds in time limiter calculation.
+
+:ref:`use_alternative_bounded_variant <use_alternative_bounded_variant>`   Use alternative variant of the bounded second-order implicit formulation for primitive variables.
+
+:ref:`use_bounded_variant <use_bounded_variant>`                               Use bounded variant of the second-order time implicit formulation for conservative variables.
+
+========================================================================   =================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.second_order_time_options.bounded_formulation.include_combustion_variables = True
+   solver_session.settings.solution.methods.second_order_time_options.bounded_formulation.use_alternative_bounded_variant = True
+   solver_session.settings.solution.methods.second_order_time_options.bounded_formulation.use_bounded_variant = True
+

@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.sc_def_file_settings, file.export.sc_def_file_settings, solver_session.settings.file.export.sc_def_file_settings.enable_auto_creation_of_scp_file, file.export.sc_def_file_settings.enable_auto_creation_of_scp_file
+
+.. _sc_def_file_settings:
+
+sc_def_file_settings
+====================
+
+.. _sc_def_file_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`sc_def_file_settings <sc_def_file_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sc_def_file_settings
+
+.. rubric:: Attributes
+
+==========================================================================   ================================================================
+
+Attribute                                                                                                                             Summary
+
+==========================================================================   ================================================================
+:ref:`enable_auto_creation_of_scp_file <enable_auto_creation_of_scp_file>`   Enable/disable automatic creation of scp file during case write.
+
+==========================================================================   ================================================================
+
+.. rubric:: Methods
+
+====================================   ==============================================
+
+Method                                                                        Summary
+
+====================================   ==============================================
+:ref:`write_sc_file <write_sc_file>`   Write a Fluent Input File for System Coupling.
+
+====================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.sc_def_file_settings.enable_auto_creation_of_scp_file = True
+
+   solver_session.settings.file.export.sc_def_file_settings.write_sc_file(file_name="name")
+

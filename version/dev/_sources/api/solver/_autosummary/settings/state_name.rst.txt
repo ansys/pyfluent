@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _state_name:
+
+state_name
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.state_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.display_states.use_active(state_name="name")
+

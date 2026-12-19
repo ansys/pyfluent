@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.expression_volume.<name>.expression_definition, results.surfaces.expression_volume.<name>.expression_definition, solver_session.settings.results.surfaces.wrapped_body_surface.<name>.expression_definition, results.surfaces.wrapped_body_surface.<name>.expression_definition, solver_session.settings.results.surfaces.wrapped_part_surface.<name>.expression_definition, results.surfaces.wrapped_part_surface.<name>.expression_definition, solver_session.settings.results.surfaces.wrapped_solid_region_surface.<name>.expression_definition, results.surfaces.wrapped_solid_region_surface.<name>.expression_definition
+
+.. _expression_definition:
+
+expression_definition
+=====================
+
+.. _expression_definition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`expression_volume <expression_volume>`\ ``["name"]``.\ :ref:`expression_definition <expression_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`wrapped_body_surface <wrapped_body_surface>`\ ``["name"]``.\ :ref:`expression_definition <expression_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`wrapped_part_surface <wrapped_part_surface>`\ ``["name"]``.\ :ref:`expression_definition <expression_definition>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`wrapped_solid_region_surface <wrapped_solid_region_surface>`\ ``["name"]``.\ :ref:`expression_definition <expression_definition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expression_definition
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <expression_definition_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.expression_volume["name"].expression_definition = "name"
+

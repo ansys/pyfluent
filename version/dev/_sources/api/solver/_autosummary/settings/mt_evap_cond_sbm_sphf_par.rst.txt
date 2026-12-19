@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc_udf
+
+.. _mt_evap_cond_sbm_sphf_par:
+
+mt_evap_cond_sbm_sphf_par
+=========================
+
+.. _mt_evap_cond_sbm_sphf_par_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`.\ :ref:`boil_adv_settings <boil_adv_settings>`.\ :ref:`mt_evap_cond_sbm_sphf_par <mt_evap_cond_sbm_sphf_par>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_evap_cond_sbm_sphf_par
+
+.. rubric:: Attributes
+
+================================================   =======================================================
+
+Attribute                                                                                          Summary
+
+================================================   =======================================================
+:ref:`conv_aug <conv_aug>`                         Convective augmentation factor due to bubble agitation.
+
+:ref:`conv_aug_constant <conv_aug_constant>`                      Convective augmentation factor constant.
+
+:ref:`conv_aug_udf <conv_aug_udf>`                                     Convective augmentation factor UDF.
+
+:ref:`hflux_mult <hflux_mult>`                                                       Heat flux multiplier.
+
+:ref:`hflux_mult_constant <hflux_mult_constant>`                            Heat flux multiplier constant.
+
+:ref:`hflux_mult_udf <hflux_mult_udf>`                                      Heat flux multiplier constant.
+
+:ref:`liq_htc <liq_htc>`                                                  Liquid heat transfer coefficent.
+
+:ref:`liq_htc_constant <liq_htc_constant>`                       Liquid heat transfer coefficent constant.
+
+:ref:`liq_htc_udf <liq_htc_udf>`                                      Liquid heat transfer coefficent udf.
+
+:ref:`vap_htc <vap_htc>`                                                  Vapor heat transfer coefficient.
+
+:ref:`vap_htc_constant <vap_htc_constant>`                       Vapor heat transfer coefficient constant.
+
+:ref:`vap_htc_udf <vap_htc_udf>`                                      Vapor heat transfer coefficient udf.
+
+================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.conv_aug_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.hflux_mult_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.liq_htc_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_sphf_par.vap_htc_udf = "name"
+

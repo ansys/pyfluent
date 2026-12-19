@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model, setup.models.battery.advanced_models.capacity_fade_model, solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model.enabled, setup.models.battery.advanced_models.capacity_fade_model.enabled, solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model.capacity_fade_table, setup.models.battery.advanced_models.capacity_fade_model.capacity_fade_table
+
+.. _capacity_fade_model:
+
+capacity_fade_model
+===================
+
+.. _capacity_fade_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`capacity_fade_model <capacity_fade_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.capacity_fade_model
+
+.. rubric:: Attributes
+
+================================================   ===========================
+
+Attribute                                                              Summary
+
+================================================   ===========================
+:ref:`capacity_fade_table <capacity_fade_table>`   Define capacity fade table.
+
+:ref:`enabled <enabled_37>`                        Enable capacity fade model.
+
+================================================   ===========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model.enabled = True
+

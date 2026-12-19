@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.enable_visualization_of_interfaces, setup.mesh_interfaces.enable_visualization_of_interfaces
+
+.. _enable_visualization_of_interfaces:
+
+enable_visualization_of_interfaces
+==================================
+
+.. _enable_visualization_of_interfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`enable_visualization_of_interfaces <enable_visualization_of_interfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_visualization_of_interfaces
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.enable_visualization_of_interfaces = True
+

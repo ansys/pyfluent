@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition.critical_reynolds_number_correlation, setup.models.turbulence.transition.critical_reynolds_number_correlation, solver_session.settings.setup.models.turbulence.transition.critical_reynolds_number_correlation.option, setup.models.turbulence.transition.critical_reynolds_number_correlation.option, solver_session.settings.setup.models.turbulence.transition.critical_reynolds_number_correlation.user_defined, setup.models.turbulence.transition.critical_reynolds_number_correlation.user_defined
+
+.. _critical_reynolds_number_correlation:
+
+critical_reynolds_number_correlation
+====================================
+
+.. _critical_reynolds_number_correlation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition <transition>`.\ :ref:`critical_reynolds_number_correlation <critical_reynolds_number_correlation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.critical_reynolds_number_correlation
+
+.. rubric:: Attributes
+
+=====================================   =========================================================
+
+Attribute                                                                                 Summary
+
+=====================================   =========================================================
+:ref:`option <option_17>`               Option for critical Reynolds number correlation function.
+
+:ref:`user_defined <user_defined_16>`   The name of the critical Reynolds number correlation UDF.
+
+=====================================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition.critical_reynolds_number_correlation.option = "built-in"  # one of: built-in, user-defined
+   solver_session.settings.setup.models.turbulence.transition.critical_reynolds_number_correlation.user_defined = "name"
+

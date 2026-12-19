@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.set_window, results.graphics.windows.set_window
+
+.. _set_window:
+
+set_window
+==========
+
+.. _set_window_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`set_window <set_window>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_window
+
+.. rubric:: Arguments
+
+==============================   ===========================================================
+
+Argument                                                                             Summary
+
+==============================   ===========================================================
+:ref:`window_id <window_id_2>`   The specified user graphics window to be the active window.
+
+==============================   ===========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.set_window(window_id=1)
+

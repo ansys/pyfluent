@@ -1,0 +1,81 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.camera, results.graphics.views.camera, solver_session.settings.results.graphics.views.camera.field, results.graphics.views.camera.field, solver_session.settings.results.graphics.views.camera.position, results.graphics.views.camera.position, solver_session.settings.results.graphics.views.camera.projection, results.graphics.views.camera.projection, solver_session.settings.results.graphics.views.camera.target, results.graphics.views.camera.target, solver_session.settings.results.graphics.views.camera.up_vector, results.graphics.views.camera.up_vector
+
+.. _camera:
+
+camera
+======
+
+.. _camera_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`camera <camera>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.camera
+
+.. rubric:: Attributes
+
+==============================   =============================================================
+
+Attribute                                                                              Summary
+
+==============================   =============================================================
+:ref:`field <field_12>`          Settings for specifying the field of view (width and height).
+
+:ref:`position <position_1>`                      Settings for specifying the camera position.
+
+:ref:`projection <projection>`                    Options for setting the camera's projection.
+
+:ref:`target <target_1>`                        Specifies the center point of the camera view.
+
+:ref:`up_vector <up_vector>`                     Settings for specifying the camera up-vector.
+
+==============================   =============================================================
+
+.. rubric:: Methods
+
+====================   ========================================================================
+
+Method                                                                                  Summary
+
+====================   ========================================================================
+:ref:`dolly <dolly>`                                     Adjust the camera position and target.
+
+:ref:`orbit <orbit>`   Settings for adjusting the camera position without modifying the target.
+
+:ref:`pan <pan>`       Settings for adjusting the camera position without modifying the target.
+
+:ref:`roll <roll>`                                 Settings for adjusting the camera up-vector.
+
+:ref:`zoom <zoom>`      Settings for controlling the zoom level (field of view for the camera).
+
+====================   ========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.camera.field = [1.0]
+   solver_session.settings.results.graphics.views.camera.position = [1.0]
+   solver_session.settings.results.graphics.views.camera.projection = "perspective"  # one of: perspective, orthographic
+   solver_session.settings.results.graphics.views.camera.target = [1.0]
+   solver_session.settings.results.graphics.views.camera.up_vector = [1.0]
+
+   solver_session.settings.results.graphics.views.camera.dolly(right=1.0, up=1.0, in_=1.0)
+
+   solver_session.settings.results.graphics.views.camera.orbit(right=1.0, up=1.0)
+
+   solver_session.settings.results.graphics.views.camera.pan(right=1.0, up=1.0)
+
+   solver_session.settings.results.graphics.views.camera.roll(counter_clockwise=1.0)
+
+   solver_session.settings.results.graphics.views.camera.zoom(factor=1.0)
+

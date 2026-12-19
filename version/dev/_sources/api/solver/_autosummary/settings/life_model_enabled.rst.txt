@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.life_model_enabled, setup.models.battery.tool_kits.standalone_echem_model.life_model_enabled
+
+.. _life_model_enabled:
+
+life_model_enabled
+==================
+
+.. _life_model_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`standalone_echem_model <standalone_echem_model>`.\ :ref:`life_model_enabled <life_model_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.life_model_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.life_model_enabled = True
+

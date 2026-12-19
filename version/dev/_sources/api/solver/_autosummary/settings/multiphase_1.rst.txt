@@ -1,0 +1,74 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase, setup.models.multiphase, solver_session.settings.setup.models.multiphase.model, setup.models.multiphase.model, solver_session.settings.setup.models.multiphase.hybrid_models, setup.models.multiphase.hybrid_models, solver_session.settings.setup.models.multiphase.number_of_phases, setup.models.multiphase.number_of_phases, solver_session.settings.setup.models.multiphase.number_of_eulerian_discrete_phases, setup.models.multiphase.number_of_eulerian_discrete_phases, solver_session.settings.setup.models.multiphase.model_options, setup.models.multiphase.model_options, solver_session.settings.setup.models.multiphase.vaporization_pressure, setup.models.multiphase.vaporization_pressure, solver_session.settings.setup.models.multiphase.non_condensable_gas, setup.models.multiphase.non_condensable_gas, solver_session.settings.setup.models.multiphase.liquid_surface_tension, setup.models.multiphase.liquid_surface_tension, solver_session.settings.setup.models.multiphase.bubble_number_density, setup.models.multiphase.bubble_number_density, solver_session.settings.setup.models.multiphase.vof_parameters, setup.models.multiphase.vof_parameters, solver_session.settings.setup.models.multiphase.advanced_formulation, setup.models.multiphase.advanced_formulation, solver_session.settings.setup.models.multiphase.phases, setup.models.multiphase.phases, solver_session.settings.setup.models.multiphase.phase_interaction, setup.models.multiphase.phase_interaction, solver_session.settings.setup.models.multiphase.wet_steam_settings, setup.models.multiphase.wet_steam_settings, solver_session.settings.setup.models.multiphase.wet_steam_enabled, setup.models.multiphase.wet_steam_enabled
+
+.. _multiphase_1:
+
+multiphase
+==========
+
+.. _multiphase_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiphase_1
+
+.. rubric:: Attributes
+
+==============================================================================   ====================================================================
+
+Attribute                                                                                                                                     Summary
+
+==============================================================================   ====================================================================
+:ref:`advanced_formulation <advanced_formulation>`                                                                            Body force formulation.
+
+:ref:`bubble_number_density <bubble_number_density>`                                                                           Bubble number density.
+
+:ref:`hybrid_models <hybrid_models>`                                                                                                   Hybrid models.
+
+:ref:`liquid_surface_tension <liquid_surface_tension>`                                                                        Liquid surface tension.
+
+:ref:`model <model>`                                                                                                                Multiphase model.
+
+:ref:`model_options <model_options>`                                                                                        Multiphase model options.
+
+:ref:`non_condensable_gas <non_condensable_gas>`                                                                                 Non condensable gas.
+
+:ref:`number_of_eulerian_discrete_phases <number_of_eulerian_discrete_phases>`   Sets the number of phases, calculated with the Discrete Phase model.
+
+:ref:`number_of_phases <number_of_phases>`                                                                                 Number of phases settings.
+
+:ref:`phase_interaction <phase_interaction>`                                                                                       Phase interaction.
+
+:ref:`phases <phases>`                                                                                                               Group of phases.
+
+:ref:`vaporization_pressure <vaporization_pressure>`                                                                           Vaporization pressure.
+
+:ref:`vof_parameters <vof_parameters>`                                                                                                VOF Parameters.
+
+:ref:`wet_steam_enabled <wet_steam_enabled>`                                                                      Enable/disable the wet steam model.
+
+:ref:`wet_steam_settings <wet_steam_settings>`                                                               Adjust settings for the wet steam model.
+
+==============================================================================   ====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.bubble_number_density = 1.0
+   solver_session.settings.setup.models.multiphase.liquid_surface_tension = 1.0
+   solver_session.settings.setup.models.multiphase.model = "none"  # one of: none, vof, mixture, wetsteam, eulerian
+   solver_session.settings.setup.models.multiphase.non_condensable_gas = 1.0
+   solver_session.settings.setup.models.multiphase.number_of_eulerian_discrete_phases = [1]
+   solver_session.settings.setup.models.multiphase.vaporization_pressure = 1.0
+   solver_session.settings.setup.models.multiphase.wet_steam_enabled = True
+

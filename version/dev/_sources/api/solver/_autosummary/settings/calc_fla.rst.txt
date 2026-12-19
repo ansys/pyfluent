@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.calc_fla, setup.models.species.partially_premixed_model_options.flamelet.parameters.calc_fla
+
+.. _calc_fla:
+
+calc_fla
+========
+
+.. _calc_fla_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`flamelet <flamelet>`.\ :ref:`parameters <parameters_2>`.\ :ref:`calc_fla <calc_fla>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calc_fla
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.calc_fla()
+

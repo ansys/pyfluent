@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _table_name:
+
+table_name
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.table_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.table_file_manager.read_rgp_file(file_name="file-name", component="name", table_name="name", save_in_case_file=True, create_update_rgp_material=True)
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition.crossflow_transition, setup.models.turbulence.transition.crossflow_transition, solver_session.settings.setup.models.turbulence.transition.crossflow_transition.enabled, setup.models.turbulence.transition.crossflow_transition.enabled, solver_session.settings.setup.models.turbulence.transition.crossflow_transition.crsf, setup.models.turbulence.transition.crossflow_transition.crsf
+
+.. _crossflow_transition:
+
+crossflow_transition
+====================
+
+.. _crossflow_transition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition <transition>`.\ :ref:`crossflow_transition <crossflow_transition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.crossflow_transition
+
+.. rubric:: Attributes
+
+==========================   ===========================================================================
+
+Attribute                                                                                        Summary
+
+==========================   ===========================================================================
+:ref:`crsf <crsf>`                                            The crossflow transition coefficient CRSF.
+
+:ref:`enabled <enabled_6>`   Enable/disable crossflow transition for the intermittency transition model.
+
+==========================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition.crossflow_transition.crsf = 1.0
+   solver_session.settings.setup.models.turbulence.transition.crossflow_transition.enabled = True
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _convert_to_managed:
+
+convert_to_managed
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convert_to_managed
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.parametric_project.save_as_copy(project_file_name="file-name", convert_to_managed=True)
+

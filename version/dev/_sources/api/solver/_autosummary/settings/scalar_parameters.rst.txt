@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.coarsening_parameters, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.coarsening_parameters, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.smoother_type, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.smoother_type
+
+.. _scalar_parameters:
+
+scalar_parameters
+=================
+
+.. _scalar_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`amg_controls <amg_controls>`.\ :ref:`scalar_parameters <scalar_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scalar_parameters
+
+.. rubric:: Attributes
+
+========================================================   ===========================================================================================
+
+Attribute                                                                                                                                      Summary
+
+========================================================   ===========================================================================================
+:ref:`coarsening_parameters <coarsening_parameters_1>`      Configures coarsening parameters for scalar equations in algebraic multigrid (AMG) solver.
+
+:ref:`fixed_cycle_parameters <fixed_cycle_parameters_1>`   Configures fixed-cycle parameters for scalar equations in algebraic multigrid (AMG) solver.
+
+:ref:`smoother_type <smoother_type>`                                                                                                    Smoother type.
+
+========================================================   ===========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.smoother_type = "Gauss-Seidel"  # one of: Gauss-Seidel, ILU
+

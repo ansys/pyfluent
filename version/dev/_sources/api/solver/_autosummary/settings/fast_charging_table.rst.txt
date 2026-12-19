@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table, setup.models.battery.eload_condition.eload_settings.fast_charging_table
+
+.. _fast_charging_table:
+
+fast_charging_table
+===================
+
+.. _fast_charging_table_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`.\ :ref:`eload_settings <eload_settings>`.\ :ref:`fast_charging_table <fast_charging_table>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fast_charging_table
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`print_table <print_table_3>`                       3D table-printing command.
+
+:ref:`read_table <read_table_3>`                          3D Reading table command.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+:ref:`write_table <write_table_3>`                        Writing 3D table command.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.print_table()
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.read_table(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.resize(size=1)
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.write_table(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table[0]
+

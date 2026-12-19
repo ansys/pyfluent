@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.morpher.numerics.direct_interpolation.freeform_motions, design.design_tool.morpher.numerics.direct_interpolation.freeform_motions, solver_session.settings.design.design_tool.morpher.numerics.direct_interpolation.freeform_motions.max_iterations, design.design_tool.morpher.numerics.direct_interpolation.freeform_motions.max_iterations, solver_session.settings.design.parameterize_and_explore.morpher.numerics.direct_interpolation.freeform_motions, design.parameterize_and_explore.morpher.numerics.direct_interpolation.freeform_motions, solver_session.settings.design.parameterize_and_explore.morpher.numerics.direct_interpolation.freeform_motions.max_iterations, design.parameterize_and_explore.morpher.numerics.direct_interpolation.freeform_motions.max_iterations, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.direct_interpolation.freeform_motions, design.gradient_based.design_tool.morpher.numerics.direct_interpolation.freeform_motions, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.direct_interpolation.freeform_motions.max_iterations, design.gradient_based.design_tool.morpher.numerics.direct_interpolation.freeform_motions.max_iterations
+
+.. _freeform_motions_2:
+
+freeform_motions
+================
+
+.. _freeform_motions_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`direct_interpolation <direct_interpolation>`.\ :ref:`freeform_motions <freeform_motions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`direct_interpolation <direct_interpolation>`.\ :ref:`freeform_motions <freeform_motions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`direct_interpolation <direct_interpolation>`.\ :ref:`freeform_motions <freeform_motions_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.freeform_motions_2
+
+.. rubric:: Attributes
+
+========================================   ===================================
+
+Attribute                                                              Summary
+
+========================================   ===================================
+:ref:`max_iterations <max_iterations_3>`   Freeform motion maximum iterations.
+
+========================================   ===================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <freeform_motions_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.morpher.numerics.direct_interpolation.freeform_motions.max_iterations = 1
+

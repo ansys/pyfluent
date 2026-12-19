@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.transient_post_processing.enable, transient_post_processing.enable
+
+.. _enable_55:
+
+enable
+======
+
+.. _enable_55_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`transient_post_processing <transient_post_processing>`.\ :ref:`enable <enable_55>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_55
+
+.. rubric:: Arguments
+
+===========================   =========================================
+
+Argument                                                        Summary
+
+===========================   =========================================
+:ref:`enabled <enabled_89>`   Enable/Disable transient postprocessing?.
+
+===========================   =========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.enable(enabled=True)
+

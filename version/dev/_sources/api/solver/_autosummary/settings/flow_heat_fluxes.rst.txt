@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling.flow_heat_fluxes, solution.run_calculation.data_sampling.flow_heat_fluxes
+
+.. _flow_heat_fluxes:
+
+flow_heat_fluxes
+================
+
+.. _flow_heat_fluxes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling <data_sampling>`.\ :ref:`flow_heat_fluxes <flow_heat_fluxes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_heat_fluxes
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling.flow_heat_fluxes = True
+

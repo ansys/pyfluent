@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.option, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.option, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.value, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.value, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.piecewise_linear, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.piecewise_linear, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.piecewise_polynomial, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.piecewise_polynomial, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.polynomial, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.polynomial, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.user_defined_function, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic.radial_conductivity.user_defined_function, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.option, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.option, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.value, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.value, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.piecewise_linear, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.piecewise_linear, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.piecewise_polynomial, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.piecewise_polynomial, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.polynomial, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.polynomial, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.user_defined_function, setup.materials.solid.<name>.electric_conductivity.cyl_orthotropic.radial_conductivity.user_defined_function
+
+.. _radial_conductivity:
+
+radial_conductivity
+===================
+
+.. _radial_conductivity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`.\ :ref:`cyl_orthotropic <cyl_orthotropic_1>`.\ :ref:`radial_conductivity <radial_conductivity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`electric_conductivity <electric_conductivity_1>`.\ :ref:`cyl_orthotropic <cyl_orthotropic_1>`.\ :ref:`radial_conductivity <radial_conductivity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.radial_conductivity
+
+.. rubric:: Attributes
+
+======================================================   ===========================================
+
+Attribute                                                                                    Summary
+
+======================================================   ===========================================
+:ref:`option <option_47>`                                                  Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                       Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`       Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                   Property polynomial coefficients.
+
+:ref:`user_defined_function <user_defined_function_1>`               User-defined property function.
+
+:ref:`value <value_25>`                                       Constant or expression property value.
+
+======================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <radial_conductivity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.cyl_orthotropic.radial_conductivity.option = "name"
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.cyl_orthotropic.radial_conductivity.user_defined_function = "name"
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.cyl_orthotropic.radial_conductivity.value = 1.0
+

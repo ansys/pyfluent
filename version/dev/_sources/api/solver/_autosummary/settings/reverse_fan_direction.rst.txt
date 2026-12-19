@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.pressure_jump_specification.reverse_fan_direction, setup.physics.boundaries.fan.<name>.pressure_jump_specification.reverse_fan_direction, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.reverse_fan_direction, setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.reverse_fan_direction, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.reverse_fan_direction, setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.reverse_fan_direction, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.reverse_fan_direction, setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.reverse_fan_direction, solver_session.settings.setup.boundary_conditions.fan.<name>.pressure_jump_specification.reverse_fan_direction, setup.boundary_conditions.fan.<name>.pressure_jump_specification.reverse_fan_direction
+
+.. _reverse_fan_direction:
+
+reverse_fan_direction
+=====================
+
+.. _reverse_fan_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`reverse_fan_direction <reverse_fan_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`reverse_fan_direction <reverse_fan_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`reverse_fan_direction <reverse_fan_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`reverse_fan_direction <reverse_fan_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`reverse_fan_direction <reverse_fan_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reverse_fan_direction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <reverse_fan_direction_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].pressure_jump_specification.reverse_fan_direction = True
+

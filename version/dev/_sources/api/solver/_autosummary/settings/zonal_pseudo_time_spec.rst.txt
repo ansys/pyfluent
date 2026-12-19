@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.zonal_models.zonal_pseudo_time_spec, setup.cell_zone_conditions.fluid.<name>.phase.<name>.zonal_models.zonal_pseudo_time_spec, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.zonal_models.zonal_pseudo_time_spec, setup.cell_zone_conditions.fluid.<name>.zonal_models.zonal_pseudo_time_spec, solver_session.settings.setup.physics.volumes.fluid.<name>.zonal_models.zonal_pseudo_time_spec, setup.physics.volumes.fluid.<name>.zonal_models.zonal_pseudo_time_spec, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.zonal_models.zonal_pseudo_time_spec, setup.physics.volumes.fluid.<name>.phase.<name>.zonal_models.zonal_pseudo_time_spec
+
+.. _zonal_pseudo_time_spec:
+
+zonal_pseudo_time_spec
+======================
+
+.. _zonal_pseudo_time_spec_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`zonal_models <zonal_models>`.\ :ref:`zonal_pseudo_time_spec <zonal_pseudo_time_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`zonal_models <zonal_models>`.\ :ref:`zonal_pseudo_time_spec <zonal_pseudo_time_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`zonal_models <zonal_models>`.\ :ref:`zonal_pseudo_time_spec <zonal_pseudo_time_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`zonal_models <zonal_models>`.\ :ref:`zonal_pseudo_time_spec <zonal_pseudo_time_spec>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zonal_pseudo_time_spec
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <zonal_pseudo_time_spec_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].zonal_models.zonal_pseudo_time_spec = "Off"  # one of: Off, Local Time Step, Global Time Step
+

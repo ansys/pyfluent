@@ -1,0 +1,118 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation, setup.models.battery.advanced_models.thermal_abuse_model.four_equation, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_sei, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_sei, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_sei, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_sei, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_sei, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_sei, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_sei, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_sei, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_sei, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_sei, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.sei0, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.sei0, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_ne, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_ne, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_ne, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_ne, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_ne, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_ne, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_ne, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_ne, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_ne, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_ne, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne0, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne0, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne_tsei_ref, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne_tsei_ref, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne_tsei0, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne_tsei0, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_pe, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_pe, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_pe, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_pe, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m1_pe, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m1_pe, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m2_pe, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m2_pe, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_pe, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_pe, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_pe, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_pe, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.pe0, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.pe0, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_e, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_e, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_e, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_e, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_e, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e0, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e0
+
+.. _four_equation:
+
+four_equation
+=============
+
+.. _four_equation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`four_equation <four_equation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.four_equation
+
+.. rubric:: Attributes
+
+================================   ==================================================
+
+Attribute                                                                     Summary
+
+================================   ==================================================
+:ref:`a_e <a_e>`                           A-e value in the 4-eq thermal abuse model.
+
+:ref:`a_ne <a_ne>`                        A-ne value in the 4-eq thermal abuse model.
+
+:ref:`a_pe <a_pe>`                        A-pe value in the 4-eq thermal abuse model.
+
+:ref:`a_sei <a_sei>`                     A-sei value in the 4-eq thermal abuse model.
+
+:ref:`e0 <e0>`                              E0 value in the 4-eq thermal abuse model.
+
+:ref:`e_e <e_e>`                           E-e value in the 4-eq thermal abuse model.
+
+:ref:`e_ne <e_ne>`                        E-ne value in the 4-eq thermal abuse model.
+
+:ref:`e_pe <e_pe>`                        E-pe value in the 4-eq thermal abuse model.
+
+:ref:`e_sei <e_sei>`                     E-sei value in the 4-eq thermal abuse model.
+
+:ref:`h_e <h_e>`                           H-e value in the 4-eq thermal abuse model.
+
+:ref:`h_ne <h_ne>`                        H-ne value in the 4-eq thermal abuse model.
+
+:ref:`h_pe <h_pe>`                        H-pe value in the 4-eq thermal abuse model.
+
+:ref:`h_sei <h_sei>`                     H-sei value in the 4-eq thermal abuse model.
+
+:ref:`m1_pe <m1_pe>`                     M1-pe value in the 4-eq thermal abuse model.
+
+:ref:`m2_pe <m2_pe>`                     M2-pe value in the 4-eq thermal abuse model.
+
+:ref:`m_e <m_e>`                           M-e value in the 4-eq thermal abuse model.
+
+:ref:`m_ne <m_ne>`                        M-ne value in the 4-eq thermal abuse model.
+
+:ref:`m_sei <m_sei>`                     M-sei value in the 4-eq thermal abuse model.
+
+:ref:`ne0 <ne0>`                           Ne0 value in the 4-eq thermal abuse model.
+
+:ref:`ne_tsei0 <ne_tsei0>`            Ne-tsei0 value in the 4-eq thermal abuse model.
+
+:ref:`ne_tsei_ref <ne_tsei_ref>`   Ne-tsei-ref value in the 4-eq thermal abuse model.
+
+:ref:`pe0 <pe0>`                           Pe0 value in the 4-eq thermal abuse model.
+
+:ref:`sei0 <sei0>`                       W-sei value in the 4-eq thermal abuse model.
+
+:ref:`w_e <w_e>`                           W-e value in the 4-eq thermal abuse model.
+
+:ref:`w_ne <w_ne>`                        W-ne value in the 4-eq thermal abuse model.
+
+:ref:`w_pe <w_pe>`                        W-pe value in the 4-eq thermal abuse model.
+
+:ref:`w_sei <w_sei>`                     W-sei value in the 4-eq thermal abuse model.
+
+================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.a_sei = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.e_sei = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.h_sei = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m1_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m2_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_sei = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne_tsei0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.ne_tsei_ref = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.pe0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.sei0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.w_sei = 1.0
+

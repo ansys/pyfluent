@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.sbes.coefficients, setup.models.turbulence.sbes.coefficients, solver_session.settings.setup.models.turbulence.sbes.coefficients.c_shielded_des, setup.models.turbulence.sbes.coefficients.c_shielded_des, solver_session.settings.setup.models.turbulence.sbes.coefficients.csdes, setup.models.turbulence.sbes.coefficients.csdes, solver_session.settings.setup.models.turbulence.sbes.coefficients.cs, setup.models.turbulence.sbes.coefficients.cs, solver_session.settings.setup.models.turbulence.sbes.coefficients.cwale, setup.models.turbulence.sbes.coefficients.cwale
+
+.. _coefficients_7:
+
+coefficients
+============
+
+.. _coefficients_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`sbes <sbes>`.\ :ref:`coefficients <coefficients_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coefficients_7
+
+.. rubric:: Attributes
+
+======================================   ==========================================
+
+Attribute                                                                   Summary
+
+======================================   ==========================================
+:ref:`c_shielded_des <c_shielded_des>`   The C Shielded DES constant for SBES/SDES.
+
+:ref:`cs <cs>`                                            The model coefficient Cs.
+
+:ref:`csdes <csdes>`                              The Csdes constant for SBES/SDES.
+
+:ref:`cwale <cwale>`                                   The model coefficient Cwale.
+
+======================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.sbes.coefficients.c_shielded_des = 1.0
+   solver_session.settings.setup.models.turbulence.sbes.coefficients.cs = 1.0
+   solver_session.settings.setup.models.turbulence.sbes.coefficients.csdes = 1.0
+   solver_session.settings.setup.models.turbulence.sbes.coefficients.cwale = 1.0
+

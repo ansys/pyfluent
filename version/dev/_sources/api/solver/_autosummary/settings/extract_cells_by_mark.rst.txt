@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.extract_cells_by_mark, mesh.modify_zones.extract_cells_by_mark
+
+.. _extract_cells_by_mark:
+
+extract_cells_by_mark
+=====================
+
+.. _extract_cells_by_mark_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`extract_cells_by_mark <extract_cells_by_mark>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.extract_cells_by_mark
+
+.. rubric:: Arguments
+
+============================   =======================================================================
+
+Argument                                                                                       Summary
+
+============================   =======================================================================
+:ref:`nlayers <nlayers>`       Number of adjacent cell layers to augment the marked cell cluster with.
+
+:ref:`register <register_2>`                                     Provide the ID or name of a register.
+
+============================   =======================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.extract_cells_by_mark(register="name", nlayers=1)
+

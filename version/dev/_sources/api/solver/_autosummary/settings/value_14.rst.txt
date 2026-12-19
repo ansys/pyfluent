@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.mass_flow_rate.value, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.mass_flow_rate.value, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.heat_rejection.value, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.heat_rejection.value, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_temperature.value, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_temperature.value, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.initial_temperature.value, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.initial_temperature.value, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.value, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.mass_flow_rate.value, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.temperature.value, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid.temperature.value
+
+.. _value_14:
+
+value
+=====
+
+.. _value_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`inlet_conditions <inlet_conditions>`.\ :ref:`mass_flow_rate <mass_flow_rate>`.\ :ref:`value <value_14>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`inlet_conditions <inlet_conditions>`.\ :ref:`heat_rejection <heat_rejection>`.\ :ref:`value <value_14>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`inlet_conditions <inlet_conditions>`.\ :ref:`inlet_temperature <inlet_temperature>`.\ :ref:`value <value_14>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`inlet_conditions <inlet_conditions>`.\ :ref:`initial_temperature <initial_temperature>`.\ :ref:`value <value_14>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`supplementary_auxiliary_fluid <supplementary_auxiliary_fluid>`.\ :ref:`mass_flow_rate <mass_flow_rate_1>`.\ :ref:`value <value_14>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`supplementary_auxiliary_fluid <supplementary_auxiliary_fluid>`.\ :ref:`temperature <temperature>`.\ :ref:`value <value_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_14
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <value_14_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.inlet_conditions.mass_flow_rate.value = 1.0
+

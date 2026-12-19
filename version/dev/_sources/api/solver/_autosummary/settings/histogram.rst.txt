@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.histogram, results.plot.histogram, solver_session.settings.results.plot.histogram.cell_function, results.plot.histogram.cell_function, solver_session.settings.results.plot.histogram.auto_range, results.plot.histogram.auto_range, solver_session.settings.results.plot.histogram.minimum, results.plot.histogram.minimum, solver_session.settings.results.plot.histogram.maximum, results.plot.histogram.maximum, solver_session.settings.results.plot.histogram.num_divisions, results.plot.histogram.num_divisions, solver_session.settings.results.plot.histogram.zones, results.plot.histogram.zones, solver_session.settings.results.plot.histogram.physics, results.plot.histogram.physics, solver_session.settings.results.plot.histogram.axes, results.plot.histogram.axes, solver_session.settings.results.plot.histogram.curves, results.plot.histogram.curves
+
+.. _histogram:
+
+histogram
+=========
+
+.. _histogram_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.histogram
+
+.. rubric:: Attributes
+
+====================================   ============================================================
+
+Attribute                                                                                   Summary
+
+====================================   ============================================================
+:ref:`auto_range <auto_range_5>`              Specifies whether to compute the range automatically.
+
+:ref:`axes <axes>`                                                                 Axes-properties.
+
+:ref:`cell_function <cell_function>`                                   The field to plot histogram.
+
+:ref:`curves <curves_2>`                                                     Parameters for curves.
+
+:ref:`maximum <maximum_9>`                   The maximum value of the field variable to be plotted.
+
+:ref:`minimum <minimum_10>`                  The minimum value of the field variable to be plotted.
+
+:ref:`num_divisions <num_divisions>`   The number of divisions of the field variable to be plotted.
+
+:ref:`physics <physics_4>`                                           Physics boundary/volume names.
+
+:ref:`zones <zones_7>`                                                              Zone name list.
+
+====================================   ============================================================
+
+.. rubric:: Methods
+
+======================   =================================================
+
+Method                                                             Summary
+
+======================   =================================================
+:ref:`plot <plot_8>`                Plot a histogram of a scalar quantity.
+
+:ref:`print <print_6>`             Print a histogram of a scalar quantity.
+
+:ref:`write <write_6>`   Write a histogram of a scalar quantity to a file.
+
+======================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.histogram.auto_range = True
+   solver_session.settings.results.plot.histogram.cell_function = "name"
+   solver_session.settings.results.plot.histogram.maximum = 1.0
+   solver_session.settings.results.plot.histogram.minimum = 1.0
+   solver_session.settings.results.plot.histogram.num_divisions = 1
+   solver_session.settings.results.plot.histogram.physics = ["name"]
+   solver_session.settings.results.plot.histogram.zones = ["name"]
+
+   solver_session.settings.results.plot.histogram.plot()
+
+   solver_session.settings.results.plot.histogram.print()
+
+   solver_session.settings.results.plot.histogram.write(file_name="file-name")
+

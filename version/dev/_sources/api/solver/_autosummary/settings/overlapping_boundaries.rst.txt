@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries, setup.physics.interfaces.<name>.overlapping_boundaries
+
+.. _overlapping_boundaries:
+
+overlapping_boundaries
+======================
+
+.. _overlapping_boundaries_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`overlapping_boundaries <overlapping_boundaries>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.overlapping_boundaries
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.physics.interfaces["name"].overlapping_boundaries.get_object_names()
+   solver_session.settings.setup.physics.interfaces["name"].overlapping_boundaries["name"]
+

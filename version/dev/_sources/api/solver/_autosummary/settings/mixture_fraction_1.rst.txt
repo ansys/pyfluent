@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.static_setup.static_injection.<index>.mixture_fraction, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.static_setup.static_injection.<index>.mixture_fraction
+
+.. _mixture_fraction_1:
+
+mixture_fraction
+================
+
+.. _mixture_fraction_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`model_setup <model_setup>`.\ :ref:`injection <injection_1>`\ ``[0]``.\ :ref:`static_setup <static_setup>`.\ :ref:`static_injection <static_injection>`\ ``[0]``.\ :ref:`mixture_fraction <mixture_fraction_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mixture_fraction_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].static_setup.static_injection[0].mixture_fraction = 1.0
+

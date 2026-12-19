@@ -1,0 +1,39 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _locations_6:
+
+locations
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.locations_6
+
+.. rubric:: Attributes
+
+============================   =======================
+
+Attribute                                      Summary
+
+============================   =======================
+:ref:`geometry <geometry>`         The geometry names.
+
+:ref:`physics <physics>`            The physics names.
+
+:ref:`surfaces <surfaces_8>`   The user-surface names.
+
+============================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.geometry = ["name"]
+   solver_session.settings.physics = ["name"]
+   solver_session.settings.surfaces = ["name"]
+
+   solver_session.settings.results.report.surface_integrals.volume_flow_rate(surface_names=["name"], locations="name", cust_vec_func="name", report_of="name", current_domain="name", write_to_file=True, file_name="file-name", append_data=True)
+

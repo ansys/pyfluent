@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_table_name, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_table_name, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_sat_temp, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_sat_temp, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_sat_press, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_sat_press, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_lat_heat, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_lat_heat, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_rgp_data_set, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_rgp_data_set, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_polynomial, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_polynomial, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_piecewise_polynomial, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_piecewise_polynomial, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_piecewise_linear, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_piecewise_linear, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_sat_press, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_sat_press, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_fs_temp, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_fs_temp, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_tcoeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_tcoeff
+
+.. _mt_cav_prop:
+
+mt_cav_prop
+===========
+
+.. _mt_cav_prop_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_cav_group <mt_cav_group>`.\ :ref:`mt_cav_prop <mt_cav_prop>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_cav_prop
+
+.. rubric:: Attributes
+
+================================================================================   =================================================
+
+Attribute                                                                                                                    Summary
+
+================================================================================   =================================================
+:ref:`mt_cav_p_vap <mt_cav_p_vap>`                                                                        Cavitation vapor pressure.
+
+:ref:`mt_cav_p_vap_constant <mt_cav_p_vap_constant>`                                                                 Constant p-vap.
+
+:ref:`mt_cav_p_vap_piecewise_linear <mt_cav_p_vap_piecewise_linear>`                                         Piecewise-linear p-vap.
+
+:ref:`mt_cav_p_vap_piecewise_polynomial <mt_cav_p_vap_piecewise_polynomial>`                             Piecewise-polynomial p-vap.
+
+:ref:`mt_cav_p_vap_polynomial <mt_cav_p_vap_polynomial>`                                                           Polynomial p-vap.
+
+:ref:`mt_cav_p_vap_ptl_tabular_lat_heat <mt_cav_p_vap_ptl_tabular_lat_heat>`                        PTL LSAT name setting for p-vap.
+
+:ref:`mt_cav_p_vap_ptl_tabular_sat_press <mt_cav_p_vap_ptl_tabular_sat_press>`                      PTL PSAT name setting for p-vap.
+
+:ref:`mt_cav_p_vap_ptl_tabular_sat_temp <mt_cav_p_vap_ptl_tabular_sat_temp>`                        PTL TSAT name setting for p-vap.
+
+:ref:`mt_cav_p_vap_ptl_tabular_table_name <mt_cav_p_vap_ptl_tabular_table_name>`                      PTL tabular setting for p-vap.
+
+:ref:`mt_cav_p_vap_rgp_data_set <mt_cav_p_vap_rgp_data_set>`                                                     RGP table colummns.
+
+:ref:`mt_cav_p_vap_taylor_fs_temp <mt_cav_p_vap_taylor_fs_temp>`                   Free stream temperature for Taylor approximation.
+
+:ref:`mt_cav_p_vap_taylor_sat_press <mt_cav_p_vap_taylor_sat_press>`                   Saturation pressure for Taylor approximation.
+
+:ref:`mt_cav_p_vap_taylor_tcoeff <mt_cav_p_vap_taylor_tcoeff>`                               Thermal coeff for Taylor approximation.
+
+:ref:`mt_cav_p_vap_udf <mt_cav_p_vap_udf>`                                                                       User-defined p-vap.
+
+================================================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap = "constant"  # one of: constant, tabular-pt-sat, tabular-ptl-sat, rgp-table-sat, polynomial, piecewise-polynomial, piecewise-linear, user-defined, taylor-approximation
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_lat_heat = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_sat_press = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_sat_temp = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_ptl_tabular_table_name = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_rgp_data_set = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_fs_temp = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_sat_press = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_taylor_tcoeff = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_prop.mt_cav_p_vap_udf = "name"
+

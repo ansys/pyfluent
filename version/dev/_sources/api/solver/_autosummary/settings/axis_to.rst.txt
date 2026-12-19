@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.direction_option, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.direction_option, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.vector, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.vector, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.point, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.point, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.axis_label, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to.axis_label, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.direction_option, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.direction_option, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.vector, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.vector, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.point, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.point, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.axis_label, setup.reference_frames.<name>.initial_state.orientation.second_axis.axis_to.axis_label
+
+.. _axis_to:
+
+axis_to
+=======
+
+.. _axis_to_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`first_axis <first_axis>`.\ :ref:`axis_to <axis_to>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`second_axis <second_axis>`.\ :ref:`axis_to <axis_to>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_to
+
+.. rubric:: Attributes
+
+==========================================   =============================================================================================================================================
+
+Attribute                                                                                                                                                                          Summary
+
+==========================================   =============================================================================================================================================
+:ref:`axis_label <axis_label>`                                                                                                                        Which  XYZ axis you want to specify.
+
+:ref:`direction_option <direction_option>`   The axis you are specifying using by selecting either X, Y, or Z. You can either specify the orientation by providing a point or a direction.
+
+:ref:`point <point_2>`                                                                                                                        The XYZ components of the orientation point.
+
+:ref:`vector <vector>`                                                                                                                    The XYZ components of the orientation direction.
+
+==========================================   =============================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <axis_to_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.first_axis.axis_to.axis_label = "name"
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.first_axis.axis_to.direction_option = "point"  # one of: point, vector, axis-label
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.first_axis.axis_to.point = [1.0]
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.first_axis.axis_to.vector = [1.0]
+

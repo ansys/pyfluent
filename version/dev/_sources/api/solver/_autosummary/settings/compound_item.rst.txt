@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.compound.<name>, design.design_tool.design_conditions.definitions.compound.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.compound.<name>.name, design.design_tool.design_conditions.definitions.compound.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.compound.<name>.method, design.design_tool.design_conditions.definitions.compound.<name>.method, solver_session.settings.design.design_tool.design_conditions.definitions.compound.<name>.conditions, design.design_tool.design_conditions.definitions.compound.<name>.conditions, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.compound.<name>, design.parameterize_and_explore.design_conditions.definitions.compound.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.compound.<name>.name, design.parameterize_and_explore.design_conditions.definitions.compound.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.compound.<name>.method, design.parameterize_and_explore.design_conditions.definitions.compound.<name>.method, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.compound.<name>.conditions, design.parameterize_and_explore.design_conditions.definitions.compound.<name>.conditions, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.compound.<name>, design.gradient_based.design_tool.design_conditions.definitions.compound.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.compound.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.compound.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.compound.<name>.method, design.gradient_based.design_tool.design_conditions.definitions.compound.<name>.method, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.compound.<name>.conditions, design.gradient_based.design_tool.design_conditions.definitions.compound.<name>.conditions
+
+.. _compound_item:
+
+compound_item
+=============
+
+.. _compound_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`compound <compound>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`compound <compound>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`compound <compound>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compound_item
+
+.. rubric:: Attributes
+
+================================   ====================================
+
+Attribute                                                       Summary
+
+================================   ====================================
+:ref:`conditions <conditions_1>`   List of conditions to be compounded.
+
+:ref:`method <method_27>`                           Compounding method.
+
+:ref:`name <name_5>`                                Name of the object.
+
+================================   ====================================
+
+.. rubric:: Methods
+
+===========================   =========================
+
+Method                                          Summary
+
+===========================   =========================
+:ref:`display <display_18>`   Display design condition.
+
+===========================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <compound_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.compound["name"].conditions = ["translation"]  # one of: translation, rotation, scaling, prescribed-profile
+   solver_session.settings.design.design_tool.design_conditions.definitions.compound["name"].method = "superposed"  # one of: superposed, sequenced
+   solver_session.settings.design.design_tool.design_conditions.definitions.compound["name"].name = "name"
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.compound["name"].display()
+

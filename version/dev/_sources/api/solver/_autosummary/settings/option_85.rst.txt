@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.x_axis_data.option, results.plot.xy_plot.<name>.x_axis_data.option, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.option, results.plot.xy_plot.<name>.y_axis_data.option
+
+.. _option_85:
+
+option
+======
+
+.. _option_85_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`x_axis_data <x_axis_data>`.\ :ref:`option <option_85>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`y_axis_data <y_axis_data>`.\ :ref:`option <option_85>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_85
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <option_85_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].x_axis_data.option = "Direction Vector"  # one of: Direction Vector, Curve Length, Field Function
+

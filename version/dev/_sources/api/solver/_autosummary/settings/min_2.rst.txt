@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.min, solution.run_calculation.data_sampling_options.data_sets.<name>.min
+
+.. _min_2:
+
+min
+===
+
+.. _min_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling_options <data_sampling_options>`.\ :ref:`data_sets <data_sets>`\ ``["name"]``.\ :ref:`min <min_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].min = True
+

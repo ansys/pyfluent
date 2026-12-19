@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.soot_process_parameters.prec_from, setup.models.species.soot.soot_process_parameters.prec_from
+
+.. _prec_from:
+
+prec_from
+=========
+
+.. _prec_from_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`soot_process_parameters <soot_process_parameters>`.\ :ref:`prec_from <prec_from>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.prec_from
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.soot_process_parameters.prec_from = "name"
+

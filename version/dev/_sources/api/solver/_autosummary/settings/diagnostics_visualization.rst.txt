@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization, solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization.enable, solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization.enable, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization.expert, solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization.expert
+
+.. _diagnostics_visualization:
+
+diagnostics_visualization
+=========================
+
+.. _diagnostics_visualization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`diagnostics_visualization <diagnostics_visualization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diagnostics_visualization
+
+.. rubric:: Attributes
+
+=========================   =====================================================================
+
+Attribute                                                                                 Summary
+
+=========================   =====================================================================
+:ref:`enable <enable_47>`           Enable visualization of stabilization tool diagnostic fields.
+
+:ref:`expert <expert_11>`   Enable auxiliary grid metric qualities for diagnostics visualization.
+
+=========================   =====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization.enable = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.diagnostics_visualization.expert = True
+

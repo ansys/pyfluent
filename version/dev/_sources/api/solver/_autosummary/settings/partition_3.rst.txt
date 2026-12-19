@@ -1,0 +1,89 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition, parallel.partition, solver_session.settings.parallel.partition.auto, parallel.partition.auto, solver_session.settings.parallel.partition.set, parallel.partition.set
+
+.. _partition_3:
+
+partition
+=========
+
+.. _partition_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.partition_3
+
+.. rubric:: Attributes
+
+==================   ===========
+
+Attribute                Summary
+
+==================   ===========
+:ref:`auto <auto>`   The object.
+
+:ref:`set <set_3>`   The object.
+
+==================   ===========
+
+.. rubric:: Methods
+
+==============================================================================   ===================================
+
+Method                                                                                                       Summary
+
+==============================================================================   ===================================
+:ref:`combine_partition <combine_partition>`                                               Merge every N partitions.
+
+:ref:`merge_clusters <merge_clusters>`                                                     Merge partition clusters.
+
+:ref:`method <method_31>`                                                                      Partition the domain.
+
+:ref:`print_active_partitions <print_active_partitions>`                         Print active partition information.
+
+:ref:`print_partitions <print_partitions>`                                              Print partition information.
+
+:ref:`print_stored_partitions <print_stored_partitions>`                         Print stored partition information.
+
+:ref:`reorder_partitions <reorder_partitions>`                                                   Reorder partitions.
+
+:ref:`reorder_partitions_to_architecture <reorder_partitions_to_architecture>`   Reorder partitions to architecture.
+
+:ref:`smooth_partition <smooth_partition>`                                               Smooth partition interface.
+
+:ref:`use_stored_partitions <use_stored_partitions>`                                        Use stored partitioning.
+
+==============================================================================   ===================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.combine_partition(number_of_partitions=1)
+
+   solver_session.settings.parallel.partition.merge_clusters(merge_iterations=1)
+
+   solver_session.settings.parallel.partition.method(partition_method="name", count=1)
+
+   solver_session.settings.parallel.partition.print_active_partitions()
+
+   solver_session.settings.parallel.partition.print_partitions()
+
+   solver_session.settings.parallel.partition.print_stored_partitions()
+
+   solver_session.settings.parallel.partition.reorder_partitions()
+
+   solver_session.settings.parallel.partition.reorder_partitions_to_architecture()
+
+   solver_session.settings.parallel.partition.smooth_partition(smoothing_iteration=1)
+
+   solver_session.settings.parallel.partition.use_stored_partitions()
+

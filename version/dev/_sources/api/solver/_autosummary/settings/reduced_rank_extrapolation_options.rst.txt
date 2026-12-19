@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.reduced_rank_extrapolation_options, solution.methods.reduced_rank_extrapolation_options, solver_session.settings.solution.methods.reduced_rank_extrapolation_options.subspace_size, solution.methods.reduced_rank_extrapolation_options.subspace_size, solver_session.settings.solution.methods.reduced_rank_extrapolation_options.skip_iter_count, solution.methods.reduced_rank_extrapolation_options.skip_iter_count
+
+.. _reduced_rank_extrapolation_options:
+
+reduced_rank_extrapolation_options
+==================================
+
+.. _reduced_rank_extrapolation_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`reduced_rank_extrapolation_options <reduced_rank_extrapolation_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reduced_rank_extrapolation_options
+
+.. rubric:: Attributes
+
+========================================   ========================
+
+Attribute                                                   Summary
+
+========================================   ========================
+:ref:`skip_iter_count <skip_iter_count>`   Skip every n iterations.
+
+:ref:`subspace_size <subspace_size>`                 Subspace size.
+
+========================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.reduced_rank_extrapolation_options.skip_iter_count = 1
+   solver_session.settings.solution.methods.reduced_rank_extrapolation_options.subspace_size = 1
+

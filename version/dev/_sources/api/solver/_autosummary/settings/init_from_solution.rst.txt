@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _init_from_solution:
+
+init_from_solution
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.init_from_solution
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # initialization_type: one of: init-from-case, init-from-data-file, init-from-solution
+   # init_from_solution: one of: init-from-case, init-from-data-file
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_initialization(initialization_type="init-from-case", data_file_name="data-file-name", init_from_solution="init-from-case", data_file_name2="data-file-name")
+

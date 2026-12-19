@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.limits.max_turb_visc_ratio, solution.controls.limits.max_turb_visc_ratio
+
+.. _max_turb_visc_ratio:
+
+max_turb_visc_ratio
+===================
+
+.. _max_turb_visc_ratio_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`limits <limits>`.\ :ref:`max_turb_visc_ratio <max_turb_visc_ratio>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_turb_visc_ratio
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.limits.max_turb_visc_ratio = 1.0
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.setup, setup.models.echemistry.electrolysis.advanced.membrane_diffusion.setup
+
+.. _setup_1:
+
+setup
+=====
+
+.. _setup_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`advanced <advanced_1>`.\ :ref:`membrane_diffusion <membrane_diffusion>`.\ :ref:`setup <setup_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.setup_1
+
+.. rubric:: Arguments
+
+====================================   ====================================
+
+Argument                                                            Summary
+
+====================================   ====================================
+:ref:`diffusivity <diffusivity>`                         Diffusivity value.
+
+:ref:`species_name <species_name_1>`   Species name for membrane diffusion.
+
+====================================   ====================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.membrane_diffusion.setup(species_name="name", diffusivity=1.0)
+

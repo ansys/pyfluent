@@ -1,0 +1,91 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.efficiency, results.report.efficiency, solver_session.settings.results.report.efficiency.inlets, results.report.efficiency.inlets, solver_session.settings.results.report.efficiency.outlets, results.report.efficiency.outlets, solver_session.settings.results.report.efficiency.type, results.report.efficiency.type, solver_session.settings.results.report.efficiency.process, results.report.efficiency.process, solver_session.settings.results.report.efficiency.ratio, results.report.efficiency.ratio, solver_session.settings.results.report.efficiency.expression_name, results.report.efficiency.expression_name, solver_session.settings.results.report.efficiency.use_in_turbo_report, results.report.efficiency.use_in_turbo_report
+
+.. _efficiency:
+
+efficiency
+==========
+
+.. _efficiency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`efficiency <efficiency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.efficiency
+
+.. rubric:: Attributes
+
+================================================   ==================================================================================================
+
+Attribute                                                                                                                                     Summary
+
+================================================   ==================================================================================================
+:ref:`expression_name <expression_name>`                                                                                 Name for the new expression.
+
+:ref:`inlets <inlets>`                                                                                                                Inlet surfaces.
+
+:ref:`outlets <outlets>`                                                                                                             Outlet surfaces.
+
+:ref:`process <process>`                                                                                                                Process type.
+
+:ref:`ratio <ratio_1>`                                                                                                              Efficiency ratio.
+
+:ref:`type <type_20>`                                                                                                                Efficiency type.
+
+:ref:`use_in_turbo_report <use_in_turbo_report>`   Use this general method instead of constant Cp-based to compute efficiency with Turbo Report tool.
+
+================================================   ==================================================================================================
+
+.. rubric:: Methods
+
+==============================   ================================================
+
+Method                                                                    Summary
+
+==============================   ================================================
+:ref:`compute <compute_12>`                             Compute efficiency value.
+
+:ref:`define <define_2>`                  Define named expression for efficiency.
+
+:ref:`display <display_17>`      Display surfaces selected as inlets and outlets.
+
+:ref:`isentropic <isentropic>`                   Calculate isentropic efficiency.
+
+:ref:`polytropic <polytropic>`                   Calculate polytropic efficiency.
+
+==============================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.efficiency.expression_name = "name"
+   solver_session.settings.results.report.efficiency.inlets = ["name"]
+   solver_session.settings.results.report.efficiency.outlets = ["name"]
+   solver_session.settings.results.report.efficiency.process = "expansion"  # one of: expansion, compression
+   solver_session.settings.results.report.efficiency.ratio = "total-to-total"  # one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.results.report.efficiency.type = "isentropic"  # one of: isentropic, polytropic
+   solver_session.settings.results.report.efficiency.use_in_turbo_report = True
+
+   solver_session.settings.results.report.efficiency.compute()
+
+   solver_session.settings.results.report.efficiency.define()
+
+   solver_session.settings.results.report.efficiency.display()
+
+   # process: one of: expansion, compression
+   # ratio: one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.results.report.efficiency.isentropic(inlets=["name"], outlets=["name"], process="expansion", ratio="total-to-total", add_expression=True, expression_name="name", compute=True)
+
+   # process: one of: expansion, compression
+   # ratio: one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.results.report.efficiency.polytropic(inlets=["name"], outlets=["name"], process="expansion", ratio="total-to-total", add_expression=True, expression_name="name", compute=True)
+

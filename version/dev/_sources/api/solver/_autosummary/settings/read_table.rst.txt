@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.ntu_effectiveness_data.heat_transfer_table.read_table, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.ntu_effectiveness_data.heat_transfer_table.read_table
+
+.. _read_table:
+
+read_table
+==========
+
+.. _read_table_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`model_data <model_data>`.\ :ref:`ntu_effectiveness_data <ntu_effectiveness_data>`.\ :ref:`heat_transfer_table <heat_transfer_table>`.\ :ref:`read_table <read_table>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_table
+
+.. rubric:: Arguments
+
+=================================   ======================
+
+Argument                                           Summary
+
+=================================   ======================
+:ref:`file_name <file_name_1_24>`   File name for reading.
+
+=================================   ======================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.ntu_effectiveness_data.heat_transfer_table.read_table(file_name="file-name")
+

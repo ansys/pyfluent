@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.output_parameters, parameter_workspace.parameters.output_parameters, solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions, parameter_workspace.parameters.output_parameters.report_definitions, solver_session.settings.parameter_workspace.parameters.output_parameters.named_expressions, parameter_workspace.parameters.output_parameters.named_expressions
+
+.. _output_parameters:
+
+output_parameters
+=================
+
+.. _output_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`output_parameters <output_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.output_parameters
+
+.. rubric:: Attributes
+
+================================================   =======================================================
+
+Attribute                                                                                          Summary
+
+================================================   =======================================================
+:ref:`named_expressions <named_expressions_1>`                         Named Expression parameters object.
+
+:ref:`report_definitions <report_definitions_1>`   Accesses output parameters based on report definitions.
+
+================================================   =======================================================
+
+.. rubric:: Methods
+
+==================================================   ======================================
+
+Method                                                                              Summary
+
+==================================================   ======================================
+:ref:`list <list_7>`                                            List all output parameters.
+
+:ref:`print_all_to_console <print_all_to_console>`   Print all parameters value to console.
+
+:ref:`write_all_to_file <write_all_to_file>`            Write all parameters value to file.
+
+==================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.list()
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.print_all_to_console()
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.write_all_to_file(file_name="file-name", append_data=True)
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.iter_per_coupling_count, parallel.multidomain.conjugate_heat_transfer.set.coupling.iter_per_coupling_count
+
+.. _iter_per_coupling_count:
+
+iter_per_coupling_count
+=======================
+
+.. _iter_per_coupling_count_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`.\ :ref:`coupling <coupling>`.\ :ref:`iter_per_coupling_count <iter_per_coupling_count>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iter_per_coupling_count
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.iter_per_coupling_count = 1
+

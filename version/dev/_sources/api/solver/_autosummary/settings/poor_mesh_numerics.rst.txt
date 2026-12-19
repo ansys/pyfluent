@@ -1,0 +1,101 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics, solution.methods.poor_mesh_numerics, solver_session.settings.solution.methods.poor_mesh_numerics.cell_quality_based, solution.methods.poor_mesh_numerics.cell_quality_based, solver_session.settings.solution.methods.poor_mesh_numerics.quality_threshold, solution.methods.poor_mesh_numerics.quality_threshold, solver_session.settings.solution.methods.poor_mesh_numerics.turbulence_production_term, solution.methods.poor_mesh_numerics.turbulence_production_term, solver_session.settings.solution.methods.poor_mesh_numerics.solution_and_quality_based, solution.methods.poor_mesh_numerics.solution_and_quality_based, solver_session.settings.solution.methods.poor_mesh_numerics.combined_quality_imbalance_threshold, solution.methods.poor_mesh_numerics.combined_quality_imbalance_threshold, solver_session.settings.solution.methods.poor_mesh_numerics.combined_quality_marking_frequency, solution.methods.poor_mesh_numerics.combined_quality_marking_frequency, solver_session.settings.solution.methods.poor_mesh_numerics.tangent_skewness_quality_based, solution.methods.poor_mesh_numerics.tangent_skewness_quality_based, solver_session.settings.solution.methods.poor_mesh_numerics.tangent_skewness_threshold, solution.methods.poor_mesh_numerics.tangent_skewness_threshold, solver_session.settings.solution.methods.poor_mesh_numerics.gradient_quality_based, solution.methods.poor_mesh_numerics.gradient_quality_based, solver_session.settings.solution.methods.poor_mesh_numerics.gradient_quality_threshold, solution.methods.poor_mesh_numerics.gradient_quality_threshold, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn, solution.methods.poor_mesh_numerics.solution_based_pmn, solver_session.settings.solution.methods.poor_mesh_numerics.reset_poor_elements, solution.methods.poor_mesh_numerics.reset_poor_elements, solver_session.settings.solution.methods.poor_mesh_numerics.enhanced_pmn, solution.methods.poor_mesh_numerics.enhanced_pmn
+
+.. _poor_mesh_numerics:
+
+poor_mesh_numerics
+==================
+
+.. _poor_mesh_numerics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.poor_mesh_numerics
+
+.. rubric:: Attributes
+
+==================================================================================   ============================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                 Summary
+
+==================================================================================   ============================================================================================================================================================================================================================
+:ref:`cell_quality_based <cell_quality_based>`                                                                                                                                                                                                       Enable/disable poor mesh numerics on cells with low quality.
+
+:ref:`combined_quality_imbalance_threshold <combined_quality_imbalance_threshold>`                                                                                                                                                         Threshold for combined quality and imbalance-based poor mesh numerics.
+
+:ref:`combined_quality_marking_frequency <combined_quality_marking_frequency>`                                                                                                                                                     Marking frequency for combined quality and imbalance-based poor mesh numerics.
+
+:ref:`enhanced_pmn <enhanced_pmn>`                                                   This option is available with the density-based solver. When enabled, it will apply quality-based poor-mesh-numerics order=1 on any cells with a quality-measure below 0.2. In addition, their CFL number is limited to 1.0.
+
+:ref:`gradient_quality_based <gradient_quality_based>`                                                                                                                                                                                          Enable/disable poor mesh numerics based on cell gradient quality.
+
+:ref:`gradient_quality_threshold <gradient_quality_threshold>`                                                                                                                                                                                           Threshold for gradient quality-based poor mesh numerics.
+
+:ref:`quality_threshold <quality_threshold>`                                                                                                                                                                                                                                                   Quality threshold.
+
+:ref:`reset_poor_elements <reset_poor_elements>`                                                                                                                                                                                                                             Reset marking of poor cell elements.
+
+:ref:`solution_and_quality_based <solution_and_quality_based>`                                                                                                                                                                              Enable/disable poor mesh numerics based on solution and cell quality.
+
+:ref:`solution_based_pmn <solution_based_pmn>`                                                                                                                                                                                             Solution-based poor mesh numerics marking based on solution imbalance.
+
+:ref:`tangent_skewness_quality_based <tangent_skewness_quality_based>`                                                                                                                                                                       Enable/disable poor mesh numerics based on tangent skewness quality.
+
+:ref:`tangent_skewness_threshold <tangent_skewness_threshold_2>`                                                                                                                                                                                 Threshold for tangent skewness quality-based poor mesh numerics.
+
+:ref:`turbulence_production_term <turbulence_production_term>`                                                                                                                                                                                  Enable/disable poor mesh numerics for turbulence production term.
+
+==================================================================================   ============================================================================================================================================================================================================================
+
+.. rubric:: Methods
+
+======================================================================================   ========================================================================================
+
+Method                                                                                                                                                                    Summary
+
+======================================================================================   ========================================================================================
+:ref:`improve_tangent_skewness <improve_tangent_skewness>`                               Relocate select cell centroids, to improve orthogonality metrics and solution stability.
+
+:ref:`orthogonality_enhancing_cell_centroids <orthogonality_enhancing_cell_centroids>`   Relocate select cell centroids, to improve orthogonality metrics and solution stability.
+
+:ref:`pmn_enable_solution_order <pmn_enable_solution_order>`                                                                       Solution correction on meshes of poor quality.
+
+:ref:`poor_mesh_numerics_on_register <poor_mesh_numerics_on_register>`                                                           Include cells in register in poor mesh numerics.
+
+======================================================================================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.cell_quality_based = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.combined_quality_imbalance_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_numerics.combined_quality_marking_frequency = 1
+   solver_session.settings.solution.methods.poor_mesh_numerics.enhanced_pmn = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.gradient_quality_based = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.gradient_quality_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_numerics.quality_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_numerics.reset_poor_elements = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_and_quality_based = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.tangent_skewness_quality_based = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.tangent_skewness_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_numerics.turbulence_production_term = True
+
+   # improve_tangent_skewness_method: one of: off, face-based, cell-based, boundary-stack
+   solver_session.settings.solution.methods.poor_mesh_numerics.improve_tangent_skewness(improve_tangent_skewness_method="off", skewness_threshold=1.0, skewness_delta_factor=1.0, skewness_gamma_factor=1.0, skewness_verbosity_level=1, skewness_neighbors=True, skewness_reported_cells=1)
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.orthogonality_enhancing_cell_centroids(enable=True, threshold=1.0)
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.pmn_enable_solution_order(enable=True, solution_order=1)
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.poor_mesh_numerics_on_register(enable=True, reg_name="name")
+

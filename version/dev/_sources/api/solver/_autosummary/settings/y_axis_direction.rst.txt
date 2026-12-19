@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.y_axis_direction, results.plot.xy_plot.<name>.y_axis_data.y_axis_direction, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.x_component, results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.x_component, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.y_component, results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.y_component, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.z_component, results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.z_component, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.curve_length, results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.curve_length
+
+.. _y_axis_direction:
+
+y_axis_direction
+================
+
+.. _y_axis_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`y_axis_data <y_axis_data>`.\ :ref:`y_axis_direction <y_axis_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.y_axis_direction
+
+.. rubric:: Attributes
+
+==================================   ===============================
+
+Attribute                                                    Summary
+
+==================================   ===============================
+:ref:`curve_length <curve_length>`                Curve-length type.
+
+:ref:`x_component <x_component_1>`   X-Component for Plot Direction.
+
+:ref:`y_component <y_component_1>`   Y-Component for Plot Direction.
+
+:ref:`z_component <z_component_1>`   Z-Component for Plot Direction.
+
+==================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].y_axis_data.y_axis_direction.curve_length = "Default"  # one of: Default, Reverse
+   solver_session.settings.results.plot.xy_plot["name"].y_axis_data.y_axis_direction.x_component = 1
+   solver_session.settings.results.plot.xy_plot["name"].y_axis_data.y_axis_direction.y_component = 1
+   solver_session.settings.results.plot.xy_plot["name"].y_axis_data.y_axis_direction.z_component = 1
+

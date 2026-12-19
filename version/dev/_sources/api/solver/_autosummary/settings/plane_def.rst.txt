@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def, setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def.point, setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def.point, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def.normal, setup.dynamic_mesh.dynamic_zones.<name>.geometry.plane_def.normal
+
+.. _plane_def:
+
+plane_def
+=========
+
+.. _plane_def_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`plane_def <plane_def>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plane_def
+
+.. rubric:: Attributes
+
+========================   ===============
+
+Attribute                          Summary
+
+========================   ===============
+:ref:`normal <normal_2>`   'normal' child.
+
+:ref:`point <point_1>`      'point' child.
+
+========================   ===============
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.plane_def.normal = [1.0]
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.plane_def.point = [1.0]
+

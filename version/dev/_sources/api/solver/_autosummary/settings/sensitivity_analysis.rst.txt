@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis, design.sensitivity_analysis, solver_session.settings.design.sensitivity_analysis.methods, design.sensitivity_analysis.methods, solver_session.settings.design.sensitivity_analysis.controls, design.sensitivity_analysis.controls, solver_session.settings.design.sensitivity_analysis.monitors, design.sensitivity_analysis.monitors, solver_session.settings.design.sensitivity_analysis.calculation, design.sensitivity_analysis.calculation, solver_session.settings.design.sensitivity_analysis.postprocessing, design.sensitivity_analysis.postprocessing, solver_session.settings.design.sensitivity_analysis.automation, design.sensitivity_analysis.automation
+
+.. _sensitivity_analysis:
+
+sensitivity_analysis
+====================
+
+.. _sensitivity_analysis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sensitivity_analysis
+
+.. rubric:: Attributes
+
+======================================   =====================================================
+
+Attribute                                                                              Summary
+
+======================================   =====================================================
+:ref:`automation <automation>`           Run sensitivity-analysis reports and result graphics.
+
+:ref:`calculation <calculation>`                               The adjoint calculation object.
+
+:ref:`controls <controls_2>`                                      The adjoint controls object.
+
+:ref:`methods <methods_4>`                                The adjoint solution methods object.
+
+:ref:`monitors <monitors>`                                       The residual monitors object.
+
+:ref:`postprocessing <postprocessing>`                          Adjoint postprocessing object.
+
+======================================   =====================================================
+

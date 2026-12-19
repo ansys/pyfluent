@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.edc_options.user_defined_edc_scales, setup.models.species.edc_options.user_defined_edc_scales
+
+.. _user_defined_edc_scales:
+
+user_defined_edc_scales
+=======================
+
+.. _user_defined_edc_scales_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`edc_options <edc_options>`.\ :ref:`user_defined_edc_scales <user_defined_edc_scales>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_edc_scales
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.edc_options.user_defined_edc_scales = "name"
+

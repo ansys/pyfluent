@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.earsm.c1prime, setup.models.turbulence.earsm.c1prime
+
+.. _c1prime:
+
+c1prime
+=======
+
+.. _c1prime_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`earsm <earsm>`.\ :ref:`c1prime <c1prime>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.c1prime
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.earsm.c1prime = 1.0
+

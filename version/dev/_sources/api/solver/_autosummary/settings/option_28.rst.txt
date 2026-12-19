@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.premix.turbulence_chemistry_interaction.option, setup.models.species.partially_premixed_model_options.premix.turbulence_chemistry_interaction.option
+
+.. _option_28:
+
+option
+======
+
+.. _option_28_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`premix <premix>`.\ :ref:`turbulence_chemistry_interaction <turbulence_chemistry_interaction>`.\ :ref:`option <option_28>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_28
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.turbulence_chemistry_interaction.option = "fr"  # one of: fr, tfs
+

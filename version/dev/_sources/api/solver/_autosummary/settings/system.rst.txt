@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _system:
+
+system
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.system
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # system: one of: british, cgs, default, si
+   solver_session.settings.setup.general.units_settings.set_unit_system(system="british")
+

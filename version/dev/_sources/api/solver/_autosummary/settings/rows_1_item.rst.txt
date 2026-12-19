@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>, setup.turbomachinery.turbo_description.rows.<name>, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.name, setup.turbomachinery.turbo_description.rows.<name>.name, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.index, setup.turbomachinery.turbo_description.rows.<name>.index, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.sectors_per_360, setup.turbomachinery.turbo_description.rows.<name>.sectors_per_360, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.modeled_sectors, setup.turbomachinery.turbo_description.rows.<name>.modeled_sectors, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.cell_zones, setup.turbomachinery.turbo_description.rows.<name>.cell_zones, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.rotational_speed, setup.turbomachinery.turbo_description.rows.<name>.rotational_speed, solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.reference_frame, setup.turbomachinery.turbo_description.rows.<name>.reference_frame
+
+.. _rows_1_item:
+
+rows_item
+=========
+
+.. _rows_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_description <turbo_description>`.\ :ref:`rows <rows_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rows_1_item
+
+.. rubric:: Attributes
+
+==========================================   ============================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                         Summary
+
+==========================================   ============================================================================================================================================================================
+:ref:`cell_zones <cell_zones_9>`                                                    List of cell zones belonging to this row. When set, omega and axis are automatically extracted from the first zone's motion settings.
+
+:ref:`index <index_5>`                                                                                        Index of the row in the turbomachine (stage order, 0-based). Automatically reordered when rows are deleted.
+
+:ref:`modeled_sectors <modeled_sectors>`                                                                                                                                           Number of modeled sectors in this row.
+
+:ref:`name <name_39>`                                                                                                                                    Name of the turbomachine row. Changing this will rename the row.
+
+:ref:`reference_frame <reference_frame_7>`   Reference frame for virtual rows (rows without cell zones). Select a reference frame to extract omega. Axis is validated against machine axis but NOT set from virtual rows.
+
+:ref:`rotational_speed <rotational_speed>`                                                                                                           Rotational speed of this row. Stored internally in SI units (rad/s).
+
+:ref:`sectors_per_360 <sectors_per_360>`                                                                                                                                   Number of sectors in 360 degrees for this row.
+
+==========================================   ============================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].cell_zones = ["name"]
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].index = 1
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].modeled_sectors = 1
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].name = "name"
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].reference_frame = "name"
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].rotational_speed = 1.0
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].sectors_per_360 = 1
+

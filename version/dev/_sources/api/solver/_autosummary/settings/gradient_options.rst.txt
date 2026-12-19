@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.gradient_options, solution.controls.gradient_options, solver_session.settings.solution.controls.gradient_options.pressure_reconstruction_generic, solution.controls.gradient_options.pressure_reconstruction_generic, solver_session.settings.solution.controls.gradient_options.least_squares, solution.controls.gradient_options.least_squares, solver_session.settings.solution.controls.gradient_options.green_gauss_node_based, solution.controls.gradient_options.green_gauss_node_based
+
+.. _gradient_options:
+
+gradient_options
+================
+
+.. _gradient_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`gradient_options <gradient_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gradient_options
+
+.. rubric:: Attributes
+
+========================================================================   ================================================================================================================================
+
+Attribute                                                                                                                                                                                           Summary
+
+========================================================================   ================================================================================================================================
+:ref:`green_gauss_node_based <green_gauss_node_based>`                                                                                                  Options for Green-Gauss Node Based gradient scheme.
+
+:ref:`least_squares <least_squares>`                                                                                                                  Options for Least Squares Cell Based gradient scheme.
+
+:ref:`pressure_reconstruction_generic <pressure_reconstruction_generic>`   Enable use of the specified spatial gradient scheme for the reconstruction gradient used in second order pressure interpolation.
+
+========================================================================   ================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.gradient_options.pressure_reconstruction_generic = True
+

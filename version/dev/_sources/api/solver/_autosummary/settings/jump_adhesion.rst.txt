@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.forces.jump_adhesion, setup.models.multiphase.phase_interaction.forces.jump_adhesion
+
+.. _jump_adhesion:
+
+jump_adhesion
+=============
+
+.. _jump_adhesion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`jump_adhesion <jump_adhesion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.jump_adhesion
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.jump_adhesion = True
+

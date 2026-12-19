@@ -1,0 +1,86 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.enabled, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_1, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_1, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_2, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_2, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_3, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_3, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_4, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_4, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_5, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_5, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_6, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_6, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_7, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_7, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_8, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_8, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_9, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_9, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_10, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.law_10, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.switch, setup.models.discrete_phase.injections.<name>.physical_models.custom_laws.switch
+
+.. _custom_laws:
+
+custom_laws
+===========
+
+.. _custom_laws_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`.\ :ref:`custom_laws <custom_laws>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.custom_laws
+
+.. rubric:: Attributes
+
+===========================   ==========================================================================================
+
+Attribute                                                                                                        Summary
+
+===========================   ==========================================================================================
+:ref:`enabled <enabled_26>`   In e.g. the Web UI, open access to the individual particle laws and the switcher function.
+
+:ref:`law_1 <law_1>`                                                                                     DPM Law no. 1:.
+
+:ref:`law_10 <law_10>`                                                                                  DPM Law no. 10:.
+
+:ref:`law_2 <law_2>`                                                                                     DPM Law no. 2:.
+
+:ref:`law_3 <law_3>`                                                                                     DPM Law no. 3:.
+
+:ref:`law_4 <law_4>`                                                                                     DPM Law no. 4:.
+
+:ref:`law_5 <law_5>`                                                                                     DPM Law no. 5:.
+
+:ref:`law_6 <law_6>`                                                                                     DPM Law no. 6:.
+
+:ref:`law_7 <law_7>`                                                                                     DPM Law no. 7:.
+
+:ref:`law_8 <law_8>`                                                                                     DPM Law no. 8:.
+
+:ref:`law_9 <law_9>`                                                                                     DPM Law no. 9:.
+
+:ref:`switch <switch>`                                                                           DPM Law switching UDF:.
+
+===========================   ==========================================================================================
+
+.. rubric:: Methods
+
+==============================   ==========================================
+
+Method                                                              Summary
+
+==============================   ==========================================
+:ref:`reset_laws <reset_laws>`   Reset all particle laws to their defaults.
+
+==============================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.enabled = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_1 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_10 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_2 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_3 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_4 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_5 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_6 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_7 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_8 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.law_9 = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.switch = "name"
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.custom_laws.reset_laws()
+

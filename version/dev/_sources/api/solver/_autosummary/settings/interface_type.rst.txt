@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.vof_parameters.interface_modeling_options.interface_type, setup.models.multiphase.vof_parameters.interface_modeling_options.interface_type
+
+.. _interface_type:
+
+interface_type
+==============
+
+.. _interface_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`vof_parameters <vof_parameters>`.\ :ref:`interface_modeling_options <interface_modeling_options>`.\ :ref:`interface_type <interface_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interface_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.vof_parameters.interface_modeling_options.interface_type = "sharp"  # one of: sharp, sharp/dispersed, dispersed
+

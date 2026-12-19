@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c, setup.models.battery.ecm_model_settings.table_voc_c, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.interp_method, setup.models.battery.ecm_model_settings.table_voc_c.interp_method, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.z_value, setup.models.battery.ecm_model_settings.table_voc_c.z_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.column_number, setup.models.battery.ecm_model_settings.table_voc_c.column_number, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.row_number, setup.models.battery.ecm_model_settings.table_voc_c.row_number, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.column_value, setup.models.battery.ecm_model_settings.table_voc_c.column_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.row_value, setup.models.battery.ecm_model_settings.table_voc_c.row_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.table_value, setup.models.battery.ecm_model_settings.table_voc_c.table_value, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.z_label, setup.models.battery.ecm_model_settings.table_voc_c.z_label, solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.table_label, setup.models.battery.ecm_model_settings.table_voc_c.table_label
+
+.. _table_voc_c:
+
+table_voc_c
+===========
+
+.. _table_voc_c_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ecm_model_settings <ecm_model_settings>`.\ :ref:`table_voc_c <table_voc_c>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.table_voc_c
+
+.. rubric:: Attributes
+
+======================================   ================================
+
+Attribute                                                         Summary
+
+======================================   ================================
+:ref:`column_number <column_number_1>`   Number of columns in a 2D table.
+
+:ref:`column_value <column_value_1>`         Column values in a 2D table.
+
+:ref:`interp_method <interp_method>`                Interpolation method.
+
+:ref:`row_number <row_number_1>`            Number of rows in a 2D table.
+
+:ref:`row_value <row_value_1>`                  Row values in a 2D table.
+
+:ref:`table_label <table_label_1>`                Show table value label.
+
+:ref:`table_value <table_value_1>`            Table values in a 2D table.
+
+:ref:`z_label <z_label>`                                    Show z label.
+
+:ref:`z_value <z_value>`                           Z value in a 2D table.
+
+======================================   ================================
+
+.. rubric:: Methods
+
+==================================   ==========================
+
+Method                                                  Summary
+
+==================================   ==========================
+:ref:`print_table <print_table_2>`   2D table printing command.
+
+:ref:`read_table <read_table_2>`      2D table reading command.
+
+:ref:`write_table <write_table_2>`   2D table writting command.
+
+==================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.column_number = 1
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.column_value = [1.0]
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.interp_method = "bi-linear"  # one of: bi-linear, stair-floor, staricase-ceiling, corner-minimum
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.row_number = 1
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.row_value = [1.0]
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.table_label = "name"
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.table_value = [1.0]
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.z_label = "name"
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.z_value = 1.0
+
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.print_table()
+
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.read_table(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.ecm_model_settings.table_voc_c.write_table(file_name="file-name")
+

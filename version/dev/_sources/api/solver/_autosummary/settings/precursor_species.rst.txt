@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.precursor_sgs_parameters.precursor_species, setup.models.species.soot.precursor_sgs_parameters.precursor_species
+
+.. _precursor_species:
+
+precursor_species
+=================
+
+.. _precursor_species_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`precursor_sgs_parameters <precursor_sgs_parameters>`.\ :ref:`precursor_species <precursor_species>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.precursor_species
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.precursor_sgs_parameters.precursor_species = ["name"]
+

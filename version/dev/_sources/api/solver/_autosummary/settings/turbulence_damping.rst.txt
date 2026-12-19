@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.turbulence_expert.turbulence_damping, setup.models.turbulence.turbulence_expert.turbulence_damping, solver_session.settings.setup.models.turbulence.turbulence_expert.turbulence_damping.enable_turb_damping, setup.models.turbulence.turbulence_expert.turbulence_damping.enable_turb_damping, solver_session.settings.setup.models.turbulence.turbulence_expert.turbulence_damping.turb_damping_factor, setup.models.turbulence.turbulence_expert.turbulence_damping.turb_damping_factor
+
+.. _turbulence_damping:
+
+turbulence_damping
+==================
+
+.. _turbulence_damping_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`turbulence_expert <turbulence_expert>`.\ :ref:`turbulence_damping <turbulence_damping>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence_damping
+
+.. rubric:: Attributes
+
+================================================   ==================================
+
+Attribute                                                                     Summary
+
+================================================   ==================================
+:ref:`enable_turb_damping <enable_turb_damping>`   Enable/Disable Turbulence Damping.
+
+:ref:`turb_damping_factor <turb_damping_factor>`                      Damping Factor.
+
+================================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.turbulence_expert.turbulence_damping.enable_turb_damping = True
+   solver_session.settings.setup.models.turbulence.turbulence_expert.turbulence_damping.turb_damping_factor = 1.0
+

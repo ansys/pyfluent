@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _customize_addon:
+
+customize_addon
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.customize_addon
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.customized_addon_library(customize_addon=True, addon_udf_file="file-name")
+

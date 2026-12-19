@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.orthotropic_k.pouch_normal_vec, setup.models.battery.advanced_models.orthotropic_k.pouch_normal_vec
+
+.. _pouch_normal_vec:
+
+pouch_normal_vec
+================
+
+.. _pouch_normal_vec_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`orthotropic_k <orthotropic_k>`.\ :ref:`pouch_normal_vec <pouch_normal_vec>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pouch_normal_vec
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.orthotropic_k.pouch_normal_vec = [1.0]
+

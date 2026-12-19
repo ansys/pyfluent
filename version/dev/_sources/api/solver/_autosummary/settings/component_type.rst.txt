@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _component_type:
+
+component_type
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.component_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # component_type: one of: Axial Compressor, Radial Compressor, Axial Turbine, Radial Turbine
+   solver_session.settings.setup.turbomachinery.turbo_description.create(autofill_from_turbo_setup=True, component_type="Axial Compressor", number_of_rows=1)
+

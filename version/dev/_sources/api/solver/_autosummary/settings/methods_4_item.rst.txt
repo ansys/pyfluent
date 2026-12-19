@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.methods.<name>, design.sensitivity_analysis.methods.<name>, solver_session.settings.design.sensitivity_analysis.methods.<name>.flow_solver, design.sensitivity_analysis.methods.<name>.flow_solver, solver_session.settings.design.sensitivity_analysis.methods.<name>.adjoint_solver, design.sensitivity_analysis.methods.<name>.adjoint_solver, solver_session.settings.design.sensitivity_analysis.methods.<name>.adjoint_activation, design.sensitivity_analysis.methods.<name>.adjoint_activation, solver_session.settings.design.sensitivity_analysis.methods.<name>.adjoint_equations, design.sensitivity_analysis.methods.<name>.adjoint_equations
+
+.. _methods_4_item:
+
+methods_item
+============
+
+.. _methods_4_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`methods <methods_4>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.methods_4_item
+
+.. rubric:: Attributes
+
+==============================================   =======================================================
+
+Attribute                                                                                        Summary
+
+==============================================   =======================================================
+:ref:`adjoint_activation <adjoint_activation>`   Activate adjoint computation for this set of equations.
+
+:ref:`adjoint_equations <adjoint_equations>`                               Associated adjoint equations.
+
+:ref:`adjoint_solver <adjoint_solver>`                                Method used by the adjoint solver.
+
+:ref:`flow_solver <flow_solver>`                                         Method used by the flow solver.
+
+==============================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.methods["name"].adjoint_activation = True
+   solver_session.settings.design.sensitivity_analysis.methods["name"].adjoint_solver = "name"
+   solver_session.settings.design.sensitivity_analysis.methods["name"].flow_solver = "name"
+

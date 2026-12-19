@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.yplus_star.range, solution.cell_registers.<name>.type.yplus_star.range, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.range.minimum, solution.cell_registers.<name>.type.yplus_star.range.minimum, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.range.maximum, solution.cell_registers.<name>.type.yplus_star.range.maximum, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.range, solution.cell_registers.<name>.type.yplus_ystar.range, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.range.minimum, solution.cell_registers.<name>.type.yplus_ystar.range.minimum, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.range.maximum, solution.cell_registers.<name>.type.yplus_ystar.range.maximum
+
+.. _range_2:
+
+range
+=====
+
+.. _range_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_star <yplus_star>`.\ :ref:`range <range_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_ystar <yplus_ystar_1>`.\ :ref:`range <range_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.range_2
+
+.. rubric:: Attributes
+
+==========================   ================
+
+Attribute                             Summary
+
+==========================   ================
+:ref:`maximum <maximum_3>`   'maximum' child.
+
+:ref:`minimum <minimum_3>`   'minimum' child.
+
+==========================   ================
+
+.. rubric:: Methods
+
+==========================   ==================
+
+Method                                  Summary
+
+==========================   ==================
+:ref:`compute <compute_4>`   'compute' command.
+
+==========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <range_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.range.maximum = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.range.minimum = 1.0
+
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.range.compute()
+

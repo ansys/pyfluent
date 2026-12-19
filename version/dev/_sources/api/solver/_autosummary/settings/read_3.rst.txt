@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.surface_mesh.read, mesh.surface_mesh.read
+
+.. _read_3:
+
+read
+====
+
+.. _read_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`surface_mesh <surface_mesh>`.\ :ref:`read <read_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_3
+
+.. rubric:: Arguments
+
+=================================   =======================================
+
+Argument                                                            Summary
+
+=================================   =======================================
+:ref:`file_name <file_name_1_21>`                       The case file name.
+
+:ref:`unit <unit_2>`                The unit in which the mesh was created.
+
+=================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.surface_mesh.read(file_name="file-name", unit="name")
+

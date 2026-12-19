@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking, setup.gap_model.gap_regions.<name>.flow_blocking, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking.interface_viscosity_factor, setup.gap_model.gap_regions.<name>.flow_blocking.interface_viscosity_factor, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking.explicit_boundary_condition, setup.gap_model.gap_regions.<name>.flow_blocking.explicit_boundary_condition, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_blocking.interpolation, setup.gap_model.gap_regions.<name>.flow_blocking.interpolation
+
+.. _flow_blocking:
+
+flow_blocking
+=============
+
+.. _flow_blocking_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_blocking <flow_blocking>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_blocking
+
+.. rubric:: Attributes
+
+================================================================   ================================================================================
+
+Attribute                                                                                                                                   Summary
+
+================================================================   ================================================================================
+:ref:`explicit_boundary_condition <explicit_boundary_condition>`                 Enable explicit treatment of the gap interface boundary condition.
+
+:ref:`interface_viscosity_factor <interface_viscosity_factor>`     Scaling factor for the viscous resistance applied at the gap interface boundary.
+
+:ref:`interpolation <interpolation>`                                                    Flood filling interpolation settings for blocked gap cells.
+
+================================================================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_blocking.explicit_boundary_condition = True
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_blocking.interface_viscosity_factor = 1.0
+

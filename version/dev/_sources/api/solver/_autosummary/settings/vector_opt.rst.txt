@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.vector.<name>.vector_opt, results.graphics.vector.<name>.vector_opt, solver_session.settings.results.graphics.vector.<name>.vector_opt.in_plane, results.graphics.vector.<name>.vector_opt.in_plane, solver_session.settings.results.graphics.vector.<name>.vector_opt.fixed_length, results.graphics.vector.<name>.vector_opt.fixed_length, solver_session.settings.results.graphics.vector.<name>.vector_opt.x_comp, results.graphics.vector.<name>.vector_opt.x_comp, solver_session.settings.results.graphics.vector.<name>.vector_opt.y_comp, results.graphics.vector.<name>.vector_opt.y_comp, solver_session.settings.results.graphics.vector.<name>.vector_opt.z_comp, results.graphics.vector.<name>.vector_opt.z_comp, solver_session.settings.results.graphics.vector.<name>.vector_opt.scale_head, results.graphics.vector.<name>.vector_opt.scale_head, solver_session.settings.results.graphics.vector.<name>.vector_opt.tessellation, results.graphics.vector.<name>.vector_opt.tessellation, solver_session.settings.results.graphics.vector.<name>.vector_opt.color, results.graphics.vector.<name>.vector_opt.color
+
+.. _vector_opt:
+
+vector_opt
+==========
+
+.. _vector_opt_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`vector_opt <vector_opt>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vector_opt
+
+.. rubric:: Attributes
+
+==================================   =============================================================
+
+Attribute                                                                                  Summary
+
+==================================   =============================================================
+:ref:`color <color_5>`                                                    A color for the vectors.
+
+:ref:`fixed_length <fixed_length>`                Specifies whether you want fixed length vectors.
+
+:ref:`in_plane <in_plane>`                            Specifies whether you want in plane vectors.
+
+:ref:`scale_head <scale_head>`                    A value for scaling the size of the vector head.
+
+:ref:`tessellation <tessellation>`                                       A value for tessellation.
+
+:ref:`x_comp <x_comp>`               Specifies whether you want to display X-axis aligned vectors.
+
+:ref:`y_comp <y_comp>`               Specifies whether you want to display Y-axis aligned vectors.
+
+:ref:`z_comp <z_comp>`               Specifies whether you want to display Z-axis aligned vectors.
+
+==================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.vector["name"].vector_opt.color = "name"
+   solver_session.settings.results.graphics.vector["name"].vector_opt.fixed_length = True
+   solver_session.settings.results.graphics.vector["name"].vector_opt.in_plane = True
+   solver_session.settings.results.graphics.vector["name"].vector_opt.scale_head = 1.0
+   solver_session.settings.results.graphics.vector["name"].vector_opt.tessellation = 1
+   solver_session.settings.results.graphics.vector["name"].vector_opt.x_comp = True
+   solver_session.settings.results.graphics.vector["name"].vector_opt.y_comp = True
+   solver_session.settings.results.graphics.vector["name"].vector_opt.z_comp = True
+

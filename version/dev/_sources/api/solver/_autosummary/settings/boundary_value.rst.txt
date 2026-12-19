@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _boundary_value:
+
+boundary_value
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boundary_value
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.set_boundary_val_off(boundary_value=True)
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.morpher.numerics.direct_interpolation, design.design_tool.morpher.numerics.direct_interpolation, solver_session.settings.design.design_tool.morpher.numerics.direct_interpolation.freeform_motions, design.design_tool.morpher.numerics.direct_interpolation.freeform_motions, solver_session.settings.design.parameterize_and_explore.morpher.numerics.direct_interpolation, design.parameterize_and_explore.morpher.numerics.direct_interpolation, solver_session.settings.design.parameterize_and_explore.morpher.numerics.direct_interpolation.freeform_motions, design.parameterize_and_explore.morpher.numerics.direct_interpolation.freeform_motions, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.direct_interpolation, design.gradient_based.design_tool.morpher.numerics.direct_interpolation, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.direct_interpolation.freeform_motions, design.gradient_based.design_tool.morpher.numerics.direct_interpolation.freeform_motions
+
+.. _direct_interpolation:
+
+direct_interpolation
+====================
+
+.. _direct_interpolation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`direct_interpolation <direct_interpolation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`direct_interpolation <direct_interpolation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`direct_interpolation <direct_interpolation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direct_interpolation
+
+.. rubric:: Attributes
+
+============================================   ========================
+
+Attribute                                                       Summary
+
+============================================   ========================
+:ref:`freeform_motions <freeform_motions_2>`   Freeform motions object.
+
+============================================   ========================
+

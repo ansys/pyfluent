@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.options.water_content, setup.models.echemistry.electrolysis.options.water_content
+
+.. _water_content:
+
+water_content
+=============
+
+.. _water_content_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`options <options_5>`.\ :ref:`water_content <water_content>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.water_content
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.options.water_content = True
+

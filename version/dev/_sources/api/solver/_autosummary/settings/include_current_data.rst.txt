@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives.include_current_data, design.design_tool.objectives.include_current_data, solver_session.settings.design.parameterize_and_explore.objectives.include_current_data, design.parameterize_and_explore.objectives.include_current_data, solver_session.settings.design.gradient_based.design_tool.objectives.include_current_data, design.gradient_based.design_tool.objectives.include_current_data
+
+.. _include_current_data:
+
+include_current_data
+====================
+
+.. _include_current_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`include_current_data <include_current_data>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`.\ :ref:`include_current_data <include_current_data>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`include_current_data <include_current_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.include_current_data
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <include_current_data_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.include_current_data = True
+

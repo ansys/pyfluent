@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attributes.constant, results.graphics.pathline.<name>.style_attributes.constant, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.constant, results.graphics.particle_track.<name>.style_attributes.constant
+
+.. _constant_1:
+
+constant
+========
+
+.. _constant_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`constant <constant_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`constant <constant_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.constant_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <constant_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.constant = True
+

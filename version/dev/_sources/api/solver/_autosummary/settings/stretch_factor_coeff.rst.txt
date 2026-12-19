@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.stretch_factor_coeff, setup.models.species.partially_premixed_model_options.premix.flame_speed_model.stretch_factor_coeff
+
+.. _stretch_factor_coeff:
+
+stretch_factor_coeff
+====================
+
+.. _stretch_factor_coeff_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`premix <premix>`.\ :ref:`flame_speed_model <flame_speed_model>`.\ :ref:`stretch_factor_coeff <stretch_factor_coeff>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stretch_factor_coeff
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model.stretch_factor_coeff = 1.0
+

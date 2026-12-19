@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.energy_treatment, setup.models.species.partially_premixed_model_options.chemistry.energy_treatment
+
+.. _energy_treatment:
+
+energy_treatment
+================
+
+.. _energy_treatment_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`chemistry <chemistry>`.\ :ref:`energy_treatment <energy_treatment>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.energy_treatment
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.energy_treatment = "adia"  # one of: adia, non-adia
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.skjaeveland_wet_pc_pwr, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.skjaeveland_wet_pc_pwr, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.skjaeveland_wet_pc_pwr, setup.cell_zone_conditions.fluid.<name>.porous_zone.skjaeveland_wet_pc_pwr, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.skjaeveland_wet_pc_pwr, setup.physics.volumes.fluid.<name>.porous_zone.skjaeveland_wet_pc_pwr, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.skjaeveland_wet_pc_pwr, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.skjaeveland_wet_pc_pwr
+
+.. _skjaeveland_wet_pc_pwr:
+
+skjaeveland_wet_pc_pwr
+======================
+
+.. _skjaeveland_wet_pc_pwr_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`skjaeveland_wet_pc_pwr <skjaeveland_wet_pc_pwr>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`skjaeveland_wet_pc_pwr <skjaeveland_wet_pc_pwr>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`skjaeveland_wet_pc_pwr <skjaeveland_wet_pc_pwr>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`skjaeveland_wet_pc_pwr <skjaeveland_wet_pc_pwr>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.skjaeveland_wet_pc_pwr
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <skjaeveland_wet_pc_pwr_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.skjaeveland_wet_pc_pwr = 1.0
+

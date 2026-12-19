@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _enabled_59:
+
+enabled
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_59
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # option_name: one of: transfer-displacements, project-nodes
+   solver_session.settings.setup.mesh_interfaces.transfer_motion_across_interfaces(enabled=True, option_name="transfer-displacements")
+

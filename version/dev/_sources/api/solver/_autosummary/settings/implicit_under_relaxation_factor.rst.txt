@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage.<name>.implicit_under_relaxation_factor, solution.controls.advanced.expert.pseudo_time_method_usage.<name>.implicit_under_relaxation_factor
+
+.. _implicit_under_relaxation_factor:
+
+implicit_under_relaxation_factor
+================================
+
+.. _implicit_under_relaxation_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`.\ :ref:`pseudo_time_method_usage <pseudo_time_method_usage>`\ ``["name"]``.\ :ref:`implicit_under_relaxation_factor <implicit_under_relaxation_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.implicit_under_relaxation_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage["name"].implicit_under_relaxation_factor = 1.0
+

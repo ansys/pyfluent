@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.cross.activation_energy, setup.materials.fluid.<name>.viscosity.cross.activation_energy, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.activation_energy, setup.materials.fluid.<name>.viscosity.carreau.activation_energy, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.cross.activation_energy, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.cross.activation_energy, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.activation_energy, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.activation_energy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.cross.activation_energy, setup.materials.mixture.<name>.species.material.<name>.viscosity.cross.activation_energy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.activation_energy, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.activation_energy
+
+.. _activation_energy:
+
+activation_energy
+=================
+
+.. _activation_energy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`cross <cross>`.\ :ref:`activation_energy <activation_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`carreau <carreau>`.\ :ref:`activation_energy <activation_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`cross <cross>`.\ :ref:`activation_energy <activation_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`carreau <carreau>`.\ :ref:`activation_energy <activation_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`cross <cross>`.\ :ref:`activation_energy <activation_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`carreau <carreau>`.\ :ref:`activation_energy <activation_energy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.activation_energy
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <activation_energy_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.cross.activation_energy = 1.0
+

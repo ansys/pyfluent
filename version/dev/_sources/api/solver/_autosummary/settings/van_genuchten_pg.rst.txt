@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.van_genuchten_pg, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.van_genuchten_pg, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.van_genuchten_pg, setup.cell_zone_conditions.fluid.<name>.porous_zone.van_genuchten_pg, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.van_genuchten_pg, setup.physics.volumes.fluid.<name>.porous_zone.van_genuchten_pg, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.van_genuchten_pg, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.van_genuchten_pg
+
+.. _van_genuchten_pg:
+
+van_genuchten_pg
+================
+
+.. _van_genuchten_pg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`van_genuchten_pg <van_genuchten_pg>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`van_genuchten_pg <van_genuchten_pg>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`van_genuchten_pg <van_genuchten_pg>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`van_genuchten_pg <van_genuchten_pg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.van_genuchten_pg
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <van_genuchten_pg_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.van_genuchten_pg = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.fwh_options.far_field_sound_speed, setup.models.acoustics.fwh_options.far_field_sound_speed
+
+.. _far_field_sound_speed:
+
+far_field_sound_speed
+=====================
+
+.. _far_field_sound_speed_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`fwh_options <fwh_options>`.\ :ref:`far_field_sound_speed <far_field_sound_speed>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.far_field_sound_speed
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.fwh_options.far_field_sound_speed = 1.0
+

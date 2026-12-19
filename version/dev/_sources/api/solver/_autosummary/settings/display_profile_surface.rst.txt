@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.display_profile_surface, setup.profiles.display_profile_surface
+
+.. _display_profile_surface:
+
+display_profile_surface
+=======================
+
+.. _display_profile_surface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`display_profile_surface <display_profile_surface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_profile_surface
+
+.. rubric:: Arguments
+
+======================================   ===============
+
+Argument                                         Summary
+
+======================================   ===============
+:ref:`field_contour <field_contour>`     Field contour?.
+
+:ref:`field_variable <field_variable>`   Field variable.
+
+:ref:`profile_name <profile_name_4>`       Profile name.
+
+======================================   ===============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.display_profile_surface(profile_name="name", field_contour=True, field_variable="name")
+

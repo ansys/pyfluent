@@ -1,0 +1,81 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback, results.animations.playback, solver_session.settings.results.animations.playback.set_custom_frames, results.animations.playback.set_custom_frames, solver_session.settings.results.animations.playback.video, results.animations.playback.video, solver_session.settings.results.animations.playback.current_animation, results.animations.playback.current_animation
+
+.. _playback:
+
+playback
+========
+
+.. _playback_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.playback
+
+.. rubric:: Attributes
+
+============================================   =======================================================
+
+Attribute                                                                                      Summary
+
+============================================   =======================================================
+:ref:`current_animation <current_animation>`                               Animation sequence to play.
+
+:ref:`set_custom_frames <set_custom_frames>`   Custom frames start, end, skip frames for video export.
+
+:ref:`video <video_1>`                              Generate video output from the animation playback.
+
+============================================   =======================================================
+
+.. rubric:: Methods
+
+================================================   =====================================================================
+
+Method                                                                                                           Summary
+
+================================================   =====================================================================
+:ref:`delete <delete_13>`                                                                     Delete animation sequence.
+
+:ref:`play <play>`                                                                          Play the selected animation.
+
+:ref:`read_animation_file <read_animation_file>`             Read new animation from file or already-defined animations.
+
+:ref:`stored_view <stored_view>`                   Play the 3D animation sequence using the view stored in the sequence.
+
+:ref:`view_mode <view_mode>`                                             Play the 3D animation sequence in desired view.
+
+:ref:`write_animation <write_animation>`                                           Write animation sequence to the file.
+
+================================================   =====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.current_animation = "name"
+
+   solver_session.settings.results.animations.playback.delete(delete_all=True, name="name")
+
+   # player: one of: <<, <, <|, [], |>, >, >>
+   # playback_mode: one of: play-once, auto-repeat, auto-reverse
+   solver_session.settings.results.animations.playback.play(player="<<", start_frame=1, end_frame=1, increment=1, playback_mode="play-once", speed=1)
+
+   solver_session.settings.results.animations.playback.read_animation_file(animation_file_name="file-name")
+
+   solver_session.settings.results.animations.playback.stored_view(view=True)
+
+   # view_name: one of: stored-view, current-view, key-frames
+   solver_session.settings.results.animations.playback.view_mode(view_name="stored-view")
+
+   # format_name: one of: animation-frames, video, hardcopy-frames
+   solver_session.settings.results.animations.playback.write_animation(format_name="animation-frames")
+

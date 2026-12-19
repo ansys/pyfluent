@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>, solution.calculation_activity.case_modification.automatic_case_modification.<name>, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.active, solution.calculation_activity.case_modification.automatic_case_modification.<name>.active, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.name, solution.calculation_activity.case_modification.automatic_case_modification.<name>.name, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.python_cmd, solution.calculation_activity.case_modification.automatic_case_modification.<name>.python_cmd, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.command, solution.calculation_activity.case_modification.automatic_case_modification.<name>.command, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.ftselected, solution.calculation_activity.case_modification.automatic_case_modification.<name>.ftselected, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.count, solution.calculation_activity.case_modification.automatic_case_modification.<name>.count, solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.flowtime, solution.calculation_activity.case_modification.automatic_case_modification.<name>.flowtime
+
+.. _automatic_case_modification_item:
+
+automatic_case_modification_item
+================================
+
+.. _automatic_case_modification_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`automatic_case_modification <automatic_case_modification>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.automatic_case_modification_item
+
+.. rubric:: Attributes
+
+================================   ===================
+
+Attribute                                      Summary
+
+================================   ===================
+:ref:`active <active_1>`               'active' child.
+
+:ref:`command <command>`              'command' child.
+
+:ref:`count <count>`                    'count' child.
+
+:ref:`flowtime <flowtime>`           'flowtime' child.
+
+:ref:`ftselected <ftselected>`     'ftselected' child.
+
+:ref:`name <name_2>`                     'name' child.
+
+:ref:`python_cmd <python_cmd_1>`   'python_cmd' child.
+
+================================   ===================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].active = True
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].command = "name"
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].count = 1
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].flowtime = 1.0
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].ftselected = True
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].name = "name"
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].python_cmd = True
+

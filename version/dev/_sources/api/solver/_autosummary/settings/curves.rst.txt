@@ -1,0 +1,39 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves, solution.monitor.residual.curves, solver_session.settings.solution.monitor.report_plots.<name>.curves, solution.monitor.report_plots.<name>.curves, solver_session.settings.results.plot.solution_plot.curves, results.plot.solution_plot.curves, solver_session.settings.results.plot.plot.curves, results.plot.plot.curves, solver_session.settings.results.plot.plot_from_file.curves, results.plot.plot_from_file.curves, solver_session.settings.results.plot.plot_from_file_list.curves, results.plot.plot_from_file_list.curves, solver_session.settings.design.sensitivity_analysis.monitors.curves, design.sensitivity_analysis.monitors.curves
+
+.. _curves:
+
+curves
+======
+
+.. _curves_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot <plot_7>`.\ :ref:`curves <curves>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file <plot_from_file>`.\ :ref:`curves <curves>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file_list <plot_from_file_list>`.\ :ref:`curves <curves>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`.\ :ref:`curves <curves>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.curves
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <curves_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.monitor.residual.curves.get_object_names()
+   solver_session.settings.solution.monitor.residual.curves["name"]
+

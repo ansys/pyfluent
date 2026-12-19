@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.solar_load.sun_direction_vector_definition.direction_from_solar_calculator, setup.models.radiation.solar_load.sun_direction_vector_definition.direction_from_solar_calculator
+
+.. _direction_from_solar_calculator:
+
+direction_from_solar_calculator
+===============================
+
+.. _direction_from_solar_calculator_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`solar_load <solar_load>`.\ :ref:`sun_direction_vector_definition <sun_direction_vector_definition>`.\ :ref:`direction_from_solar_calculator <direction_from_solar_calculator>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_from_solar_calculator
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.solar_load.sun_direction_vector_definition.direction_from_solar_calculator = True
+

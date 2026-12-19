@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.enable_velocity_limiting, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.enable_velocity_limiting, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_and_vof_cutoffs, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_damping_strengths, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_damping_strengths, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_cutoff, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_cutoff, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_damping_strength, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_damping_strength, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.verbosity, solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.verbosity
+
+.. _velocity_limiting_treatment:
+
+velocity_limiting_treatment
+===========================
+
+.. _velocity_limiting_treatment_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`solution_stabilization <solution_stabilization_2>`.\ :ref:`velocity_limiting_treatment <velocity_limiting_treatment>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.velocity_limiting_treatment
+
+.. rubric:: Attributes
+
+==================================================================   =============================================================================
+
+Attribute                                                                                                                                  Summary
+
+==================================================================   =============================================================================
+:ref:`enable_velocity_limiting <enable_velocity_limiting>`                                                     Enable velocity limiting treatment.
+
+:ref:`set_damping_strength <set_damping_strength>`                                                                               Damping Strength.
+
+:ref:`set_damping_strengths <set_damping_strengths>`                                                                             Damping strength.
+
+:ref:`set_velocity_and_vof_cutoffs <set_velocity_and_vof_cutoffs>`                                                        Velocity and vof cutoff.
+
+:ref:`set_velocity_cutoff <set_velocity_cutoff>`                                                                           Max velocity magnitude.
+
+:ref:`verbosity <verbosity_16>`                                      Enable verbosity to print number of velocity limited cells during iterations.
+
+==================================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.enable_velocity_limiting = True
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_damping_strength = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.set_velocity_cutoff = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.velocity_limiting_treatment.verbosity = True
+

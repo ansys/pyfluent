@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.value, setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.value
+
+.. _value_3:
+
+value
+=====
+
+.. _value_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`sdr_prandtl_number <sdr_prandtl_number>`.\ :ref:`value <value_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number.value = 1.0
+

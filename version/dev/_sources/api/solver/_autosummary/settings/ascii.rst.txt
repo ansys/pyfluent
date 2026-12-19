@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.ascii, file.export.ascii
+
+.. _ascii:
+
+ascii
+=====
+
+.. _ascii_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`ascii <ascii>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ascii
+
+.. rubric:: Arguments
+
+============================================   ==============================================
+
+Argument                                                                              Summary
+
+============================================   ==============================================
+:ref:`delimiter <delimiter>`                             The delimiter separating the fields.
+
+:ref:`file_name <file_name_1>`                               The desired file name to export.
+
+:ref:`location <location>`                     The node or cell-center to export data values.
+
+:ref:`quantities <quantities>`                              The list of quantities to export.
+
+:ref:`surface_name_list <surface_name_list>`                      List of surfaces to export.
+
+============================================   ==============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # delimiter: one of: comma, space
+   # location: one of: cell-center, node
+   solver_session.settings.file.export.ascii(file_name="file-name", surface_name_list=["name"], delimiter="comma", quantities=["name"], location="cell-center")
+

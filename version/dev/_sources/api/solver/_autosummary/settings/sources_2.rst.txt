@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.enable, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.enable, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms
+
+.. _sources_2:
+
+sources
+=======
+
+.. _sources_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`wrapped_solid <wrapped_solid>`\ ``["name"]``.\ :ref:`regions <regions>`\ ``["name"]``.\ :ref:`sources <sources_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sources_2
+
+.. rubric:: Attributes
+
+=========================   ==========================================
+
+Attribute                                                      Summary
+
+=========================   ==========================================
+:ref:`enable <enable_21>`   Enable source terms for this solid region.
+
+:ref:`terms <terms_1>`                Collection of source term lists.
+
+=========================   ==========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].sources.enable = True
+

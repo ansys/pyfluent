@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _num_sub_stepping_coupling_itr:
+
+num_sub_stepping_coupling_itr
+=============================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.num_sub_stepping_coupling_itr
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.unsteady_statistics.sc_enable_sub_stepping_option_per_coupling_step(enable_sub_stepping=True, num_sub_stepping_coupling_itr=1)
+

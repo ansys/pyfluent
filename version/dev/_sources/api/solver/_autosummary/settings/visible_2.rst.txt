@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.axes.visible, results.graphics.windows.axes.visible
+
+.. _visible_2:
+
+visible
+=======
+
+.. _visible_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`axes <axes_3>`.\ :ref:`visible <visible_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.visible_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.axes.visible = True
+

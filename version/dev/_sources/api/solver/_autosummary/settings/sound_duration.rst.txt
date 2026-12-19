@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.ansys_sound_analysis.sound_duration, results.ansys_sound_analysis.sound_duration
+
+.. _sound_duration:
+
+sound_duration
+==============
+
+.. _sound_duration_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`ansys_sound_analysis <ansys_sound_analysis>`.\ :ref:`sound_duration <sound_duration>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sound_duration
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.ansys_sound_analysis.sound_duration = 1.0
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.extrude_face_zone_delta, mesh.modify_zones.extrude_face_zone_delta
+
+.. _extrude_face_zone_delta:
+
+extrude_face_zone_delta
+=======================
+
+.. _extrude_face_zone_delta_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`extrude_face_zone_delta <extrude_face_zone_delta>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.extrude_face_zone_delta
+
+.. rubric:: Arguments
+
+======================================   =============================================================================
+
+Argument                                                                                                       Summary
+
+======================================   =============================================================================
+:ref:`distance_delta <distance_delta>`   Extrudes a face zone by a fixed distance for delta-based face zone extrusion.
+
+:ref:`face_zone <face_zone>`                                                                            The zone name.
+
+======================================   =============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.extrude_face_zone_delta(face_zone="name", distance_delta=[1.0])
+

@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.dsmc.collision_scheme, solution.methods.dsmc.collision_scheme, solver_session.settings.solution.controls.dsmc.collision_scheme, solution.controls.dsmc.collision_scheme, solver_session.settings.solution.run_calculation.dsmc.collision_scheme, solution.run_calculation.dsmc.collision_scheme
+
+.. _collision_scheme:
+
+collision_scheme
+================
+
+.. _collision_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`dsmc <dsmc>`.\ :ref:`collision_scheme <collision_scheme>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`dsmc <dsmc>`.\ :ref:`collision_scheme <collision_scheme>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`dsmc <dsmc>`.\ :ref:`collision_scheme <collision_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.collision_scheme
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <collision_scheme_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.dsmc.collision_scheme = "no-time-counter"  # one of: no-time-counter, time-counter, majorant-collision-frequency, simplified-bernoulli-trial, collision-free
+

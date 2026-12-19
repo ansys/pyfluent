@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.partition_origin_vector.<index>, parallel.partition.set.partition_origin_vector.<index>
+
+.. _partition_origin_vector_item:
+
+partition_origin_vector_item
+============================
+
+.. _partition_origin_vector_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`partition_origin_vector <partition_origin_vector>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.partition_origin_vector_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.partition_origin_vector[0] = 1.0
+

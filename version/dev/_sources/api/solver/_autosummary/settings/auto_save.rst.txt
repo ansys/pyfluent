@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.auto_save, solution.calculation_activity.auto_save, solver_session.settings.solution.calculation_activity.auto_save.case_frequency, solution.calculation_activity.auto_save.case_frequency, solver_session.settings.solution.calculation_activity.auto_save.data_frequency, solution.calculation_activity.auto_save.data_frequency, solver_session.settings.solution.calculation_activity.auto_save.root_name, solution.calculation_activity.auto_save.root_name, solver_session.settings.solution.calculation_activity.auto_save.retain_most_recent_files, solution.calculation_activity.auto_save.retain_most_recent_files, solver_session.settings.solution.calculation_activity.auto_save.max_files, solution.calculation_activity.auto_save.max_files, solver_session.settings.solution.calculation_activity.auto_save.append_file_name_with, solution.calculation_activity.auto_save.append_file_name_with, solver_session.settings.solution.calculation_activity.auto_save.save_data_file_every, solution.calculation_activity.auto_save.save_data_file_every
+
+.. _auto_save:
+
+auto_save
+=========
+
+.. _auto_save_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`auto_save <auto_save>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auto_save
+
+.. rubric:: Attributes
+
+==========================================================   =====================================================================================================================================
+
+Attribute                                                                                                                                                                                  Summary
+
+==========================================================   =====================================================================================================================================
+:ref:`append_file_name_with <append_file_name_with>`         The suffix for auto-saved files. The file name can be appended by flow-time, time-step value or by user specified flags in file name.
+
+:ref:`case_frequency <case_frequency>`                                                                                                                       The preference for saving case files.
+
+:ref:`data_frequency <data_frequency>`                                                                                                 The iteration or time step increment for saving data files.
+
+:ref:`max_files <max_files>`                                                   The maximum number of data files to save. After the maximum is reached, a file will be deleted for each file saved.
+
+:ref:`retain_most_recent_files <retain_most_recent_files>`                                             After the maximum (as in max-files) is reached, a file will be deleted for each file saved.
+
+:ref:`root_name <root_name>`                                                        The root name for auto-saved files. The number of iterations or time steps will be appended to this root name.
+
+:ref:`save_data_file_every <save_data_file_every>`                                            The auto save frequency type to either time-step or crank-angle and set the corresponding frequency.
+
+==========================================================   =====================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.auto_save.case_frequency = "if-case-is-modified"  # one of: if-case-is-modified, each-time, if-mesh-is-modified
+   solver_session.settings.solution.calculation_activity.auto_save.data_frequency = 1.0
+   solver_session.settings.solution.calculation_activity.auto_save.max_files = 1
+   solver_session.settings.solution.calculation_activity.auto_save.retain_most_recent_files = True
+   solver_session.settings.solution.calculation_activity.auto_save.root_name = "file-name"
+

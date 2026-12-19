@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.point_surface.<name>.dynamic, results.surfaces.point_surface.<name>.dynamic
+
+.. _dynamic:
+
+dynamic
+=======
+
+.. _dynamic_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`point_surface <point_surface>`\ ``["name"]``.\ :ref:`dynamic <dynamic>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dynamic
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.point_surface["name"].dynamic = True
+

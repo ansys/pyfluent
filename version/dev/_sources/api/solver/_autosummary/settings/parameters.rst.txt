@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters, setup.models.radiation.s2s.viewfactor_settings.parameters, solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters.resolution, setup.models.radiation.s2s.viewfactor_settings.parameters.resolution, solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters.subdivide, setup.models.radiation.s2s.viewfactor_settings.parameters.subdivide, solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters.separation, setup.models.radiation.s2s.viewfactor_settings.parameters.separation
+
+.. _parameters:
+
+parameters
+==========
+
+.. _parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`s2s <s2s>`.\ :ref:`viewfactor_settings <viewfactor_settings>`.\ :ref:`parameters <parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters
+
+.. rubric:: Attributes
+
+==============================   ====================================================
+
+Attribute                                                                     Summary
+
+==============================   ====================================================
+:ref:`resolution <resolution>`                Resolution for view-factor calculation.
+
+:ref:`separation <separation>`   Normalized separation distance for hemi-cube method.
+
+:ref:`subdivide <subdivide>`             Number of subdivisions for hemi-cube method.
+
+==============================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters.resolution = 1
+   solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters.separation = 1.0
+   solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.parameters.subdivide = 1
+

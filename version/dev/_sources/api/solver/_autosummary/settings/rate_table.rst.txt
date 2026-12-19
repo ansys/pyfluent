@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.interp_method, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.interp_method, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.z_value, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.z_value, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.column_number, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.column_number, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_number, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_number, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.column_value, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.column_value, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_value, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_value, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.table_value, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.table_value, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.z_label, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.z_label, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.table_label, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.table_label
+
+.. _rate_table:
+
+rate_table
+==========
+
+.. _rate_table_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`one_equation <one_equation>`.\ :ref:`rate_table <rate_table>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rate_table
+
+.. rubric:: Attributes
+
+======================================   ================================
+
+Attribute                                                         Summary
+
+======================================   ================================
+:ref:`column_number <column_number_1>`   Number of columns in a 2D table.
+
+:ref:`column_value <column_value_1>`         Column values in a 2D table.
+
+:ref:`interp_method <interp_method>`                Interpolation method.
+
+:ref:`row_number <row_number_1>`            Number of rows in a 2D table.
+
+:ref:`row_value <row_value_1>`                  Row values in a 2D table.
+
+:ref:`table_label <table_label_1>`                Show table value label.
+
+:ref:`table_value <table_value_1>`            Table values in a 2D table.
+
+:ref:`z_label <z_label>`                                    Show z label.
+
+:ref:`z_value <z_value>`                           Z value in a 2D table.
+
+======================================   ================================
+
+.. rubric:: Methods
+
+==================================   ==========================
+
+Method                                                  Summary
+
+==================================   ==========================
+:ref:`print_table <print_table_2>`   2D table printing command.
+
+:ref:`read_table <read_table_2>`      2D table reading command.
+
+:ref:`write_table <write_table_2>`   2D table writting command.
+
+==================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.column_number = 1
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.column_value = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.interp_method = "bi-linear"  # one of: bi-linear, stair-floor, staricase-ceiling, corner-minimum
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_number = 1
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.row_value = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.table_label = "name"
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.table_value = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.z_label = "name"
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.z_value = 1.0
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.print_table()
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.read_table(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table.write_table(file_name="file-name")
+

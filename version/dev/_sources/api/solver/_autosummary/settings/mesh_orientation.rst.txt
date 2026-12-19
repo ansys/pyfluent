@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.solar_calculator.mesh_orientation, setup.models.radiation.solar_calculator.mesh_orientation, solver_session.settings.setup.models.radiation.solar_calculator.mesh_orientation.north_direction, setup.models.radiation.solar_calculator.mesh_orientation.north_direction, solver_session.settings.setup.models.radiation.solar_calculator.mesh_orientation.east_direction, setup.models.radiation.solar_calculator.mesh_orientation.east_direction
+
+.. _mesh_orientation:
+
+mesh_orientation
+================
+
+.. _mesh_orientation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`solar_calculator <solar_calculator>`.\ :ref:`mesh_orientation <mesh_orientation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mesh_orientation
+
+.. rubric:: Attributes
+
+========================================   ======================================
+
+Attribute                                                                 Summary
+
+========================================   ======================================
+:ref:`east_direction <east_direction>`      East-direction in global coordinates.
+
+:ref:`north_direction <north_direction>`   North-direction in global coordinates.
+
+========================================   ======================================
+

@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.p_v_controls.skewness_correction_itr_count, solution.controls.p_v_controls.skewness_correction_itr_count
+
+.. _skewness_correction_itr_count_1:
+
+skewness_correction_itr_count
+=============================
+
+.. deprecated:: Ansys Fluent 2024 R2
+
+.. _skewness_correction_itr_count_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`p_v_controls <p_v_controls>`.\ :ref:`skewness_correction_itr_count <skewness_correction_itr_count_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.skewness_correction_itr_count_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.p_v_controls.skewness_correction_itr_count = 1
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.intake_fan.<name>.momentum.fan_rotation_speed, setup.physics.boundaries.intake_fan.<name>.momentum.fan_rotation_speed, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.fan_rotation_speed, setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.fan_rotation_speed, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.fan_rotation_speed, setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.fan_rotation_speed, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.momentum.fan_rotation_speed, setup.boundary_conditions.intake_fan.<name>.momentum.fan_rotation_speed
+
+.. _fan_rotation_speed:
+
+fan_rotation_speed
+==================
+
+.. _fan_rotation_speed_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_rotation_speed <fan_rotation_speed>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`phase <phase_10>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_rotation_speed <fan_rotation_speed>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_34>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_rotation_speed <fan_rotation_speed>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_rotation_speed <fan_rotation_speed>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fan_rotation_speed
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fan_rotation_speed_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.intake_fan["name"].momentum.fan_rotation_speed = 1.0
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.scene_animation.play, results.animations.scene_animation.play
+
+.. _play_1:
+
+play
+====
+
+.. _play_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`scene_animation <scene_animation>`.\ :ref:`play <play_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.play_1
+
+.. rubric:: Arguments
+
+======================================   ===============
+
+Argument                                         Summary
+
+======================================   ===============
+:ref:`end_keyframe <end_keyframe>`         End keyframe.
+
+:ref:`increment <increment_2>`                Increment.
+
+:ref:`start_keyframe <start_keyframe>`   Start keyframe.
+
+======================================   ===============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.scene_animation.play(start_keyframe=1, end_keyframe=1, increment=1)
+

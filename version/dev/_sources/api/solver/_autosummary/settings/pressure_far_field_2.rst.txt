@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings.pressure_far_field, setup.boundary_conditions.settings.pressure_far_field, solver_session.settings.setup.boundary_conditions.settings.pressure_far_field.riemann_invariants_tangency_correction, setup.boundary_conditions.settings.pressure_far_field.riemann_invariants_tangency_correction, solver_session.settings.setup.boundary_conditions.settings.pressure_far_field.type, setup.boundary_conditions.settings.pressure_far_field.type
+
+.. _pressure_far_field_2:
+
+pressure_far_field
+==================
+
+.. _pressure_far_field_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`.\ :ref:`pressure_far_field <pressure_far_field_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_far_field_2
+
+.. rubric:: Attributes
+
+======================================================================================   ======================================================================
+
+Attribute                                                                                                                                               Summary
+
+======================================================================================   ======================================================================
+:ref:`riemann_invariants_tangency_correction <riemann_invariants_tangency_correction>`   Apply a local correction where the flow is tangential to the boundary.
+
+:ref:`type <type_13>`                                                                                               Pressure-far-field boundary-condition type.
+
+======================================================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.pressure_far_field.riemann_invariants_tangency_correction = True
+   solver_session.settings.setup.boundary_conditions.settings.pressure_far_field.type = "Riemann-invariants"  # one of: Riemann-invariants, Flux-based
+

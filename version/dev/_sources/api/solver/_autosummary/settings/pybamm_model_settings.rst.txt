@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.pybamm_model_settings, setup.models.battery.pybamm_model_settings, solver_session.settings.setup.models.battery.pybamm_model_settings.installation_folder, setup.models.battery.pybamm_model_settings.installation_folder, solver_session.settings.setup.models.battery.pybamm_model_settings.config_file, setup.models.battery.pybamm_model_settings.config_file, solver_session.settings.setup.models.battery.pybamm_model_settings.initial_soc, setup.models.battery.pybamm_model_settings.initial_soc, solver_session.settings.setup.models.battery.pybamm_model_settings.reference_capacity, setup.models.battery.pybamm_model_settings.reference_capacity, solver_session.settings.setup.models.battery.pybamm_model_settings.memory_num_per_cell, setup.models.battery.pybamm_model_settings.memory_num_per_cell, solver_session.settings.setup.models.battery.pybamm_model_settings.save_time_history_profile, setup.models.battery.pybamm_model_settings.save_time_history_profile, solver_session.settings.setup.models.battery.pybamm_model_settings.save_spatial_profile, setup.models.battery.pybamm_model_settings.save_spatial_profile, solver_session.settings.setup.models.battery.pybamm_model_settings.spatial_save_interval, setup.models.battery.pybamm_model_settings.spatial_save_interval
+
+.. _pybamm_model_settings:
+
+pybamm_model_settings
+=====================
+
+.. _pybamm_model_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`pybamm_model_settings <pybamm_model_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pybamm_model_settings
+
+.. rubric:: Attributes
+
+============================================================   =============================================================================
+
+Attribute                                                                                                                            Summary
+
+============================================================   =============================================================================
+:ref:`config_file <config_file>`                                                                      Path to the PyBaMM configuration file.
+
+:ref:`initial_soc <initial_soc_3>`                                                   Initial state of charge used for PyBaMM initialization.
+
+:ref:`installation_folder <installation_folder>`               Path to user-installed PyBaMM environment. Leave empty to use bundled PyBaMM.
+
+:ref:`memory_num_per_cell <memory_num_per_cell_1>`                                                        PyBaMM state memory size per cell.
+
+:ref:`reference_capacity <reference_capacity_1>`                                                         PyBaMM-reported reference capacity.
+
+:ref:`save_spatial_profile <save_spatial_profile>`                                        Enable spatial CSV snapshots from PyBaMM coupling.
+
+:ref:`save_time_history_profile <save_time_history_profile>`                            Enable time-history CSV output from PyBaMM coupling.
+
+:ref:`spatial_save_interval <spatial_save_interval>`                            Snapshot interval in seconds (0 means every committed step).
+
+============================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.pybamm_model_settings.config_file = "file-name"
+   solver_session.settings.setup.models.battery.pybamm_model_settings.initial_soc = 1.0
+   solver_session.settings.setup.models.battery.pybamm_model_settings.installation_folder = "name"
+   solver_session.settings.setup.models.battery.pybamm_model_settings.memory_num_per_cell = 1
+   solver_session.settings.setup.models.battery.pybamm_model_settings.reference_capacity = 1.0
+   solver_session.settings.setup.models.battery.pybamm_model_settings.save_spatial_profile = True
+   solver_session.settings.setup.models.battery.pybamm_model_settings.save_time_history_profile = True
+   solver_session.settings.setup.models.battery.pybamm_model_settings.spatial_save_interval = 1.0
+

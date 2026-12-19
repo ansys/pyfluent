@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.interfacial_artificial_viscosity.near_wall_treatment, solution.methods.multiphase_numerics.viscous_flow.interfacial_artificial_viscosity.near_wall_treatment
+
+.. _near_wall_treatment_1:
+
+near_wall_treatment
+===================
+
+.. _near_wall_treatment_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`viscous_flow <viscous_flow>`.\ :ref:`interfacial_artificial_viscosity <interfacial_artificial_viscosity>`.\ :ref:`near_wall_treatment <near_wall_treatment_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.near_wall_treatment_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.interfacial_artificial_viscosity.near_wall_treatment = True
+

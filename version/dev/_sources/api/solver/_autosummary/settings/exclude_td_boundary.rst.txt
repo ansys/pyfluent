@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.exclude_td_boundary, solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.exclude_td_boundary
+
+.. _exclude_td_boundary:
+
+exclude_td_boundary
+===================
+
+.. _exclude_td_boundary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`interphase_interactions <interphase_interactions>`.\ :ref:`turbulent_dispersion <turbulent_dispersion_1>`.\ :ref:`exclude_td_boundary <exclude_td_boundary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.exclude_td_boundary
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.exclude_td_boundary = True
+

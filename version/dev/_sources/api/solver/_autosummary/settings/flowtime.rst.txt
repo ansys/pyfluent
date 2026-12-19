@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.<name>.flowtime, solution.calculation_activity.case_modification.automatic_case_modification.<name>.flowtime
+
+.. _flowtime:
+
+flowtime
+========
+
+.. _flowtime_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`automatic_case_modification <automatic_case_modification>`\ ``["name"]``.\ :ref:`flowtime <flowtime>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flowtime
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"].flowtime = 1.0
+

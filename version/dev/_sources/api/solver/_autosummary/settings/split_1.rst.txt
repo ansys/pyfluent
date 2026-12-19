@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.axis.<name>.split, setup.physics.boundaries.axis.<name>.split, solver_session.settings.setup.physics.boundaries.degassing.<name>.split, setup.physics.boundaries.degassing.<name>.split, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.split, setup.physics.boundaries.exhaust_fan.<name>.split, solver_session.settings.setup.physics.boundaries.fan.<name>.split, setup.physics.boundaries.fan.<name>.split, solver_session.settings.setup.physics.boundaries.geometry.<name>.split, setup.physics.boundaries.geometry.<name>.split, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.split, setup.physics.boundaries.inlet_vent.<name>.split, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.split, setup.physics.boundaries.intake_fan.<name>.split, solver_session.settings.setup.physics.boundaries.interface.<name>.split, setup.physics.boundaries.interface.<name>.split, solver_session.settings.setup.physics.boundaries.interior.<name>.split, setup.physics.boundaries.interior.<name>.split, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.split, setup.physics.boundaries.mass_flow_inlet.<name>.split, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.split, setup.physics.boundaries.mass_flow_outlet.<name>.split, solver_session.settings.setup.physics.boundaries.network.<name>.split, setup.physics.boundaries.network.<name>.split, solver_session.settings.setup.physics.boundaries.network_end.<name>.split, setup.physics.boundaries.network_end.<name>.split, solver_session.settings.setup.physics.boundaries.outflow.<name>.split, setup.physics.boundaries.outflow.<name>.split, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.split, setup.physics.boundaries.outlet_vent.<name>.split, solver_session.settings.setup.physics.boundaries.overset.<name>.split, setup.physics.boundaries.overset.<name>.split, solver_session.settings.setup.physics.boundaries.periodic.<name>.split, setup.physics.boundaries.periodic.<name>.split, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.split, setup.physics.boundaries.porous_jump.<name>.split, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.split, setup.physics.boundaries.pressure_far_field.<name>.split, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.split, setup.physics.boundaries.pressure_inlet.<name>.split, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.split, setup.physics.boundaries.pressure_outlet.<name>.split, solver_session.settings.setup.physics.boundaries.radiator.<name>.split, setup.physics.boundaries.radiator.<name>.split, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.split, setup.physics.boundaries.rans_les_interface.<name>.split, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.split, setup.physics.boundaries.recirculation_inlet.<name>.split, solver_session.settings.setup.physics.boundaries.recirculation_outlet.<name>.split, setup.physics.boundaries.recirculation_outlet.<name>.split, solver_session.settings.setup.physics.boundaries.shadow.<name>.split, setup.physics.boundaries.shadow.<name>.split, solver_session.settings.setup.physics.boundaries.symmetry.<name>.split, setup.physics.boundaries.symmetry.<name>.split, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.split, setup.physics.boundaries.velocity_inlet.<name>.split, solver_session.settings.setup.physics.boundaries.wall.<name>.split, setup.physics.boundaries.wall.<name>.split
+
+.. _split_1:
+
+split
+=====
+
+.. _split_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interior <interior>`\ ``["name"]``.\ :ref:`split <split_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`split <split_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.split_1
+
+.. rubric:: Arguments
+
+==============================   =========================================================
+
+Argument                                                                           Summary
+
+==============================   =========================================================
+:ref:`locations <locations_4>`   Input location name which should be part of new boundary.
+
+:ref:`name <name_25>`                                             Input new boundary name.
+
+==============================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <split_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.axis["name"].split(name="name", locations=["name"])
+

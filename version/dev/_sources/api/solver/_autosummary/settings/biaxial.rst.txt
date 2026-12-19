@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.biaxial, setup.materials.solid.<name>.thermal_conductivity.biaxial, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.biaxial.planar_conductivity, setup.materials.solid.<name>.thermal_conductivity.biaxial.planar_conductivity, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.biaxial.transverse_conductivity, setup.materials.solid.<name>.thermal_conductivity.biaxial.transverse_conductivity
+
+.. _biaxial:
+
+biaxial
+=======
+
+.. _biaxial_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`.\ :ref:`biaxial <biaxial>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.biaxial
+
+.. rubric:: Attributes
+
+========================================================   ==================
+
+Attribute                                                             Summary
+
+========================================================   ==================
+:ref:`planar_conductivity <planar_conductivity>`           Property settings.
+
+:ref:`transverse_conductivity <transverse_conductivity>`   Property settings.
+
+========================================================   ==================
+

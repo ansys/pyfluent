@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.contour.<name>.options, results.graphics.contour.<name>.options, solver_session.settings.results.graphics.contour.<name>.options.filled, results.graphics.contour.<name>.options.filled, solver_session.settings.results.graphics.contour.<name>.options.node_values, results.graphics.contour.<name>.options.node_values, solver_session.settings.results.graphics.contour.<name>.options.boundary_values, results.graphics.contour.<name>.options.boundary_values, solver_session.settings.results.graphics.contour.<name>.options.contour_lines, results.graphics.contour.<name>.options.contour_lines
+
+.. _options_17:
+
+options
+=======
+
+.. _options_17_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`options <options_17>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_17
+
+.. rubric:: Attributes
+
+==========================================   ======================================================================================================
+
+Attribute                                                                                                                                   Summary
+
+==========================================   ======================================================================================================
+:ref:`boundary_values <boundary_values_1>`   Enabling overwrites the node values (on boundaries) with a simple average of the boundary face values.
+
+:ref:`contour_lines <contour_lines_1>`                                                                 Combines filled contours with line contours.
+
+:ref:`filled <filled_2>`                                                                         Toggles between filled contours and line contours.
+
+:ref:`node_values <node_values_1>`               Toggles between using scalar field values at nodes and at cell centers for computing the contours.
+
+==========================================   ======================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.contour["name"].options.boundary_values = True
+   solver_session.settings.results.graphics.contour["name"].options.contour_lines = True
+   solver_session.settings.results.graphics.contour["name"].options.filled = True
+   solver_session.settings.results.graphics.contour["name"].options.node_values = True
+

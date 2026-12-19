@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central, solution.methods.spatial_discretization_parameters.low_diffusion_central, solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central.diffusion_coefficient, solution.methods.spatial_discretization_parameters.low_diffusion_central.diffusion_coefficient, solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central.shield_bl_distance, solution.methods.spatial_discretization_parameters.low_diffusion_central.shield_bl_distance
+
+.. _low_diffusion_central:
+
+low_diffusion_central
+=====================
+
+.. _low_diffusion_central_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`spatial_discretization_parameters <spatial_discretization_parameters>`.\ :ref:`low_diffusion_central <low_diffusion_central>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.low_diffusion_central
+
+.. rubric:: Attributes
+
+====================================================   ======================================================
+
+Attribute                                                                                             Summary
+
+====================================================   ======================================================
+:ref:`diffusion_coefficient <diffusion_coefficient>`   The diffusion coefficient in the LDC advection scheme.
+
+:ref:`shield_bl_distance <shield_bl_distance>`            The shield bl distance in the LDC advection scheme.
+
+====================================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central.diffusion_coefficient = 1.0
+   solver_session.settings.solution.methods.spatial_discretization_parameters.low_diffusion_central.shield_bl_distance = 1.0
+

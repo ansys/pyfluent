@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_surface.<name>.volume_location, results.surfaces.iso_surface.<name>.volume_location, solver_session.settings.results.surfaces.iso_surface.<name>.volume_location.physics, results.surfaces.iso_surface.<name>.volume_location.physics, solver_session.settings.results.surfaces.iso_surface.<name>.volume_location.geometry, results.surfaces.iso_surface.<name>.volume_location.geometry, solver_session.settings.results.surfaces.iso_surface.<name>.volume_location.surfaces, results.surfaces.iso_surface.<name>.volume_location.surfaces
+
+.. _volume_location:
+
+volume_location
+===============
+
+.. _volume_location_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`volume_location <volume_location>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_location
+
+.. rubric:: Attributes
+
+============================   ===========================================================
+
+Attribute                                                                          Summary
+
+============================   ===========================================================
+:ref:`geometry <geometry_5>`       The geometry(s) that will be used to define the object.
+
+:ref:`physics <physics_2>`         The boundary(s) that will be used to define the object.
+
+:ref:`surfaces <surfaces_6>`   The user-surface(s) that will be used to define the object.
+
+============================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_surface["name"].volume_location.geometry = ["name"]
+   solver_session.settings.results.surfaces.iso_surface["name"].volume_location.physics = ["name"]
+   solver_session.settings.results.surfaces.iso_surface["name"].volume_location.surfaces = ["name"]
+

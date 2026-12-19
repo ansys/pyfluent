@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings, solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings, solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_default_of_operating_density_method, solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_default_of_operating_density_method, solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_default_of_volume_fraction_smoothing, solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_default_of_volume_fraction_smoothing, solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_variant_of_presto_for_cases_using_structured_mesh, solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_variant_of_presto_for_cases_using_structured_mesh
+
+.. _revert_to_pre_r20_1_default_settings:
+
+revert_to_pre_r20_1_default_settings
+====================================
+
+.. _revert_to_pre_r20_1_default_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`default_controls <default_controls>`.\ :ref:`revert_to_pre_r20_1_default_settings <revert_to_pre_r20_1_default_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.revert_to_pre_r20_1_default_settings
+
+.. rubric:: Attributes
+
+====================================================================================================================   ============================================================================
+
+Attribute                                                                                                                                                                                   Summary
+
+====================================================================================================================   ============================================================================
+:ref:`old_default_of_operating_density_method <old_default_of_operating_density_method>`                                                     Revert to the old default of operating density method.
+
+:ref:`old_default_of_volume_fraction_smoothing <old_default_of_volume_fraction_smoothing>`                             Revert to the old default of volume fraction smoothings for surface tension.
+
+:ref:`old_variant_of_presto_for_cases_using_structured_mesh <old_variant_of_presto_for_cases_using_structured_mesh>`           Revert to the old variant of PRESTO for cases using structured mesh.
+
+====================================================================================================================   ============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_default_of_operating_density_method = True
+   solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_default_of_volume_fraction_smoothing = True
+   solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_variant_of_presto_for_cases_using_structured_mesh = True
+

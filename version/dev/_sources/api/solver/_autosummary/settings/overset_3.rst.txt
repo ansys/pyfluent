@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.overset, solution.methods.overset, solver_session.settings.solution.methods.overset.high_order_pressure, solution.methods.overset.high_order_pressure, solver_session.settings.solution.methods.overset.interpolation_method, solution.methods.overset.interpolation_method, solver_session.settings.solution.methods.overset.orphan_cell_treatment, solution.methods.overset.orphan_cell_treatment, solver_session.settings.solution.methods.overset.expert, solution.methods.overset.expert
+
+.. _overset_3:
+
+overset
+=======
+
+.. _overset_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`overset <overset_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.overset_3
+
+.. rubric:: Attributes
+
+====================================================   =======================================================
+
+Attribute                                                                                              Summary
+
+====================================================   =======================================================
+:ref:`expert <expert_8>`                                                 Overset expert solver options object.
+
+:ref:`high_order_pressure <high_order_pressure>`       High order pressure extrapolation at overset interface.
+
+:ref:`interpolation_method <interpolation_method>`          The interpolation method for overset interface(s).
+
+:ref:`orphan_cell_treatment <orphan_cell_treatment>`                Enable solver to run with orphans present.
+
+====================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.overset.high_order_pressure = True
+   solver_session.settings.solution.methods.overset.interpolation_method = "inverse-distance"  # one of: inverse-distance, least-squares, hybrid
+   solver_session.settings.solution.methods.overset.orphan_cell_treatment = True
+

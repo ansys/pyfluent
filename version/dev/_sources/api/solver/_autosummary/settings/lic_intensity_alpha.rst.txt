@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.lic.<name>.lic_intensity_alpha, results.graphics.lic.<name>.lic_intensity_alpha, solver_session.settings.results.graphics.olic.<name>.lic_intensity_alpha, results.graphics.olic.<name>.lic_intensity_alpha
+
+.. _lic_intensity_alpha:
+
+lic_intensity_alpha
+===================
+
+.. _lic_intensity_alpha_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lic <lic>`\ ``["name"]``.\ :ref:`lic_intensity_alpha <lic_intensity_alpha>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`olic <olic>`\ ``["name"]``.\ :ref:`lic_intensity_alpha <lic_intensity_alpha>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lic_intensity_alpha
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <lic_intensity_alpha_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.lic["name"].lic_intensity_alpha = True
+

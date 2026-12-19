@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.user_defined.<name>.input_params, solution.report_definitions.user_defined.<name>.input_params
+
+.. _input_params:
+
+input_params
+============
+
+.. _input_params_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`user_defined <user_defined_21>`\ ``["name"]``.\ :ref:`input_params <input_params>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.input_params
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.user_defined["name"].input_params = ["name"]
+

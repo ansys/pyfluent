@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>.type.user_defined.function_name, mesh.geometry.<name>.type.user_defined.function_name
+
+.. _function_name:
+
+function_name
+=============
+
+.. _function_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`user_defined <user_defined>`.\ :ref:`function_name <function_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.function_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].type.user_defined.function_name = "name"
+

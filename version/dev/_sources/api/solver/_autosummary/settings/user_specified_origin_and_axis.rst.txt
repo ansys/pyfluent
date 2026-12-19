@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.injection.<name>.user_specified_origin_and_axis, solution.report_definitions.injection.<name>.user_specified_origin_and_axis
+
+.. _user_specified_origin_and_axis:
+
+user_specified_origin_and_axis
+==============================
+
+.. _user_specified_origin_and_axis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`injection <injection_2>`\ ``["name"]``.\ :ref:`user_specified_origin_and_axis <user_specified_origin_and_axis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_specified_origin_and_axis
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.injection["name"].user_specified_origin_and_axis = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phases.<name>.granular_props.friction_angle, setup.models.multiphase.phases.<name>.granular_props.friction_angle
+
+.. _friction_angle:
+
+friction_angle
+==============
+
+.. _friction_angle_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phases <phases>`\ ``["name"]``.\ :ref:`granular_props <granular_props>`.\ :ref:`friction_angle <friction_angle>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.friction_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phases["name"].granular_props.friction_angle = "name"
+

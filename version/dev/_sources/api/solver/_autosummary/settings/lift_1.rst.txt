@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.lift, solution.report_definitions.lift
+
+.. _lift_1:
+
+lift
+====
+
+.. _lift_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`lift <lift_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lift_1
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.report_definitions.lift.get_object_names()
+   solver_session.settings.solution.report_definitions.lift["name"]
+

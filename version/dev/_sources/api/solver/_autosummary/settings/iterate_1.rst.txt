@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.solve.iterate, parallel.multidomain.solve.iterate
+
+.. _iterate_1:
+
+iterate
+=======
+
+.. _iterate_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`solve <solve_1>`.\ :ref:`iterate <iterate_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iterate_1
+
+.. rubric:: Arguments
+
+==========================================================   ====================================================================
+
+Argument                                                                                                                  Summary
+
+==========================================================   ====================================================================
+:ref:`iter_count <iter_count_4>`                                           Sets the number of iterations for multidomain solving.
+
+:ref:`iter_per_time_step_count <iter_per_time_step_count>`   Sets the number of iterations per time step for multidomain solving.
+
+:ref:`time_steps_count <time_steps_count>`                                 Sets the number of time-steps for multidomain solving.
+
+==========================================================   ====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.solve.iterate(iter_count=1, time_steps_count=1, iter_per_time_step_count=1)
+

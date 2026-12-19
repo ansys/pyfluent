@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.import_.read, file.import_.read
+
+.. _read_1:
+
+read
+====
+
+.. _read_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`import_ <import_>`.\ :ref:`read <read_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_1
+
+.. rubric:: Arguments
+
+================================   ================================
+
+Argument                                                    Summary
+
+================================   ================================
+:ref:`file_name <file_name_1_2>`   The name of the file to be read.
+
+:ref:`file_type <file_type>`                         The file type.
+
+================================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # file_type: one of: mechanical-apdl-input, mechanical-apdl-result, abaqus-fil, abaqus-input, abaqus-odb, cfx-definition, cfx-result, cgns-mesh, cgns-mesh-data, import-fidap, import-fluent4-case, import-gambit, import-hypermesh, import-ensight, import-ideas-universal, lstc-input, lstc-state, import-marc-post, nastran-bulkdata, nastran-output2, partition-metis, partition-metis-zone, patran-neutral, plot3d-mesh, tecplot-mesh, gtm-files, import-ptc-mechanica, import-prebfc-structured
+   solver_session.settings.file.import_.read(file_type="mechanical-apdl-input", file_name="file-name")
+

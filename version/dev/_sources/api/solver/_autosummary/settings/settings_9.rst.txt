@@ -1,0 +1,74 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings, design.optimizer.settings, solver_session.settings.design.optimizer.settings.optimizer_type, design.optimizer.settings.optimizer_type, solver_session.settings.design.optimizer.settings.method, design.optimizer.settings.method, solver_session.settings.design.optimizer.settings.current_design_iteration, design.optimizer.settings.current_design_iteration, solver_session.settings.design.optimizer.settings.design_iterations, design.optimizer.settings.design_iterations, solver_session.settings.design.optimizer.settings.convergence_criteria, design.optimizer.settings.convergence_criteria, solver_session.settings.design.optimizer.settings.flow_iterations, design.optimizer.settings.flow_iterations, solver_session.settings.design.optimizer.settings.adjoint_iterations, design.optimizer.settings.adjoint_iterations, solver_session.settings.design.optimizer.settings.mesh_quality, design.optimizer.settings.mesh_quality, solver_session.settings.design.gradient_based.optimizer.settings, design.gradient_based.optimizer.settings, solver_session.settings.design.gradient_based.optimizer.settings.optimizer_type, design.gradient_based.optimizer.settings.optimizer_type, solver_session.settings.design.gradient_based.optimizer.settings.method, design.gradient_based.optimizer.settings.method, solver_session.settings.design.gradient_based.optimizer.settings.current_design_iteration, design.gradient_based.optimizer.settings.current_design_iteration, solver_session.settings.design.gradient_based.optimizer.settings.design_iterations, design.gradient_based.optimizer.settings.design_iterations, solver_session.settings.design.gradient_based.optimizer.settings.convergence_criteria, design.gradient_based.optimizer.settings.convergence_criteria, solver_session.settings.design.gradient_based.optimizer.settings.flow_iterations, design.gradient_based.optimizer.settings.flow_iterations, solver_session.settings.design.gradient_based.optimizer.settings.adjoint_iterations, design.gradient_based.optimizer.settings.adjoint_iterations, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality, design.gradient_based.optimizer.settings.mesh_quality
+
+.. _settings_9:
+
+settings
+========
+
+.. _settings_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_9
+
+.. rubric:: Attributes
+
+==========================================================   ==============================================
+
+Attribute                                                                                           Summary
+
+==========================================================   ==============================================
+:ref:`adjoint_iterations <adjoint_iterations_2>`                              Number of adjoint iterations.
+
+:ref:`convergence_criteria <convergence_criteria>`           Convergence criteria for optimization problem.
+
+:ref:`current_design_iteration <current_design_iteration>`                        Current design iteration.
+
+:ref:`design_iterations <design_iterations>`                                   Number of design iterations.
+
+:ref:`flow_iterations <flow_iterations_1>`                                       Number of flow iterations.
+
+:ref:`mesh_quality <mesh_quality>`                                                   Mesh quality settings.
+
+:ref:`method <method_30>`                                                   Optimizer search length method.
+
+:ref:`optimizer_type <optimizer_type>`                                                      Optimizer type.
+
+==========================================================   ==============================================
+
+.. rubric:: Methods
+
+==========================   ================================================
+
+Method                                                                Summary
+
+==========================   ================================================
+:ref:`default <default_7>`   Summarize results from gradient-based optimizer.
+
+==========================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <settings_9_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.settings.adjoint_iterations = 1
+   solver_session.settings.design.optimizer.settings.convergence_criteria = 1.0
+   solver_session.settings.design.optimizer.settings.current_design_iteration = 1
+   solver_session.settings.design.optimizer.settings.design_iterations = 1
+   solver_session.settings.design.optimizer.settings.flow_iterations = 1
+   solver_session.settings.design.optimizer.settings.method = "fixed-step-size"  # one of: fixed-step-size, adaptive-step-size, line-search
+   solver_session.settings.design.optimizer.settings.optimizer_type = "shape-opt"  # one of: shape-opt, topology-opt, turb-model-opt
+
+   solver_session.settings.design.optimizer.settings.default()
+

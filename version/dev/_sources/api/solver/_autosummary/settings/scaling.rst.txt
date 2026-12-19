@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value.scaling, solution.cell_registers.<name>.type.field_value.scaling
+
+.. _scaling:
+
+scaling
+=======
+
+.. _scaling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`scaling <scaling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scaling
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.scaling = "none"  # one of: none, scale-by-global-average, scale-by-zone-average, scale-by-global-maximum, scale-by-zone-maximum
+

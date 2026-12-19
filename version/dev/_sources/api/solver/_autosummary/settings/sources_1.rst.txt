@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.sources, setup.cell_zone_conditions.fluid.<name>.phase.<name>.sources, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.sources.enable, setup.cell_zone_conditions.fluid.<name>.phase.<name>.sources.enable, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.sources.terms, setup.cell_zone_conditions.fluid.<name>.phase.<name>.sources.terms, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.sources, setup.cell_zone_conditions.fluid.<name>.sources, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.sources.enable, setup.cell_zone_conditions.fluid.<name>.sources.enable, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.sources.terms, setup.cell_zone_conditions.fluid.<name>.sources.terms, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.sources, setup.cell_zone_conditions.solid.<name>.phase.<name>.sources, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.sources.enable, setup.cell_zone_conditions.solid.<name>.phase.<name>.sources.enable, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.sources.terms, setup.cell_zone_conditions.solid.<name>.phase.<name>.sources.terms, solver_session.settings.setup.cell_zone_conditions.solid.<name>.sources, setup.cell_zone_conditions.solid.<name>.sources, solver_session.settings.setup.cell_zone_conditions.solid.<name>.sources.enable, setup.cell_zone_conditions.solid.<name>.sources.enable, solver_session.settings.setup.cell_zone_conditions.solid.<name>.sources.terms, setup.cell_zone_conditions.solid.<name>.sources.terms, solver_session.settings.setup.physics.volumes.fluid.<name>.sources, setup.physics.volumes.fluid.<name>.sources, solver_session.settings.setup.physics.volumes.fluid.<name>.sources.enable, setup.physics.volumes.fluid.<name>.sources.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.sources.terms, setup.physics.volumes.fluid.<name>.sources.terms, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.sources, setup.physics.volumes.fluid.<name>.phase.<name>.sources, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.sources.enable, setup.physics.volumes.fluid.<name>.phase.<name>.sources.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.sources.terms, setup.physics.volumes.fluid.<name>.phase.<name>.sources.terms, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.sources, setup.physics.volumes.fluid.<name>.netm_solid_region.sources, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.sources.enable, setup.physics.volumes.fluid.<name>.netm_solid_region.sources.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.sources.terms, setup.physics.volumes.fluid.<name>.netm_solid_region.sources.terms, solver_session.settings.setup.physics.volumes.solid.<name>.sources, setup.physics.volumes.solid.<name>.sources, solver_session.settings.setup.physics.volumes.solid.<name>.sources.enable, setup.physics.volumes.solid.<name>.sources.enable, solver_session.settings.setup.physics.volumes.solid.<name>.sources.terms, setup.physics.volumes.solid.<name>.sources.terms, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.sources, setup.physics.volumes.solid.<name>.phase.<name>.sources, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.sources.enable, setup.physics.volumes.solid.<name>.phase.<name>.sources.enable, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.sources.terms, setup.physics.volumes.solid.<name>.phase.<name>.sources.terms, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.sources, setup.physics.volumes.solid.<name>.netm_solid_region.sources, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.sources.enable, setup.physics.volumes.solid.<name>.netm_solid_region.sources.enable, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.sources.terms, setup.physics.volumes.solid.<name>.netm_solid_region.sources.terms
+
+.. _sources_1:
+
+sources
+=======
+
+.. _sources_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`sources <sources_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`sources <sources_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sources_1
+
+.. rubric:: Attributes
+
+=========================   ============================
+
+Attribute                                        Summary
+
+=========================   ============================
+:ref:`enable <enable_18>`   Enable/disable source terms.
+
+:ref:`terms <terms>`                    List of sources.
+
+=========================   ============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <sources_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].sources.enable = True
+

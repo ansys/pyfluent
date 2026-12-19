@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.face_area_as_weights, parallel.partition.set.face_area_as_weights
+
+.. _face_area_as_weights:
+
+face_area_as_weights
+====================
+
+.. _face_area_as_weights_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`face_area_as_weights <face_area_as_weights>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.face_area_as_weights
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.face_area_as_weights = True
+

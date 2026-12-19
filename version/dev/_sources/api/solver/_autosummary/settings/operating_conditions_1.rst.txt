@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives.operating_conditions, design.optimizer.objectives.operating_conditions, solver_session.settings.design.optimizer.objectives.operating_conditions.count, design.optimizer.objectives.operating_conditions.count, solver_session.settings.design.optimizer.objectives.operating_conditions.parameters_count, design.optimizer.objectives.operating_conditions.parameters_count, solver_session.settings.design.optimizer.objectives.operating_conditions.parameters, design.optimizer.objectives.operating_conditions.parameters, solver_session.settings.design.optimizer.objectives.operating_conditions.conditions, design.optimizer.objectives.operating_conditions.conditions, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions, design.gradient_based.optimizer.objectives.operating_conditions, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions.count, design.gradient_based.optimizer.objectives.operating_conditions.count, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions.parameters_count, design.gradient_based.optimizer.objectives.operating_conditions.parameters_count, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions.parameters, design.gradient_based.optimizer.objectives.operating_conditions.parameters, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions.conditions, design.gradient_based.optimizer.objectives.operating_conditions.conditions
+
+.. _operating_conditions_1:
+
+operating_conditions
+====================
+
+.. _operating_conditions_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`operating_conditions <operating_conditions_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`operating_conditions <operating_conditions_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.operating_conditions_1
+
+.. rubric:: Attributes
+
+==========================================   ===============================
+
+Attribute                                                            Summary
+
+==========================================   ===============================
+:ref:`conditions <conditions_2>`                       Operating conditions.
+
+:ref:`count <count_1>`                       Number of operating conditions.
+
+:ref:`parameters <parameters_13>`             Operating condition parameter.
+
+:ref:`parameters_count <parameters_count>`       Number of input parameters.
+
+==========================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <operating_conditions_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.objectives.operating_conditions.count = 1
+   solver_session.settings.design.optimizer.objectives.operating_conditions.parameters_count = 1
+

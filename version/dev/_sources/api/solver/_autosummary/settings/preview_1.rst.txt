@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change.preview, design.design_tool.design_change.preview, solver_session.settings.design.design_tool.design_change.preview.show_preview, design.design_tool.design_change.preview.show_preview, solver_session.settings.design.design_tool.design_change.preview.surfaces, design.design_tool.design_change.preview.surfaces, solver_session.settings.design.design_tool.design_change.preview.scale, design.design_tool.design_change.preview.scale, solver_session.settings.design.design_tool.design_change.preview.transparency, design.design_tool.design_change.preview.transparency, solver_session.settings.design.design_tool.design_change.preview.displayed_meshes, design.design_tool.design_change.preview.displayed_meshes, solver_session.settings.design.parameterize_and_explore.design_change.preview, design.parameterize_and_explore.design_change.preview, solver_session.settings.design.parameterize_and_explore.design_change.preview.show_preview, design.parameterize_and_explore.design_change.preview.show_preview, solver_session.settings.design.parameterize_and_explore.design_change.preview.surfaces, design.parameterize_and_explore.design_change.preview.surfaces, solver_session.settings.design.parameterize_and_explore.design_change.preview.scale, design.parameterize_and_explore.design_change.preview.scale, solver_session.settings.design.parameterize_and_explore.design_change.preview.transparency, design.parameterize_and_explore.design_change.preview.transparency, solver_session.settings.design.parameterize_and_explore.design_change.preview.displayed_meshes, design.parameterize_and_explore.design_change.preview.displayed_meshes, solver_session.settings.design.gradient_based.design_tool.design_change.preview, design.gradient_based.design_tool.design_change.preview, solver_session.settings.design.gradient_based.design_tool.design_change.preview.show_preview, design.gradient_based.design_tool.design_change.preview.show_preview, solver_session.settings.design.gradient_based.design_tool.design_change.preview.surfaces, design.gradient_based.design_tool.design_change.preview.surfaces, solver_session.settings.design.gradient_based.design_tool.design_change.preview.scale, design.gradient_based.design_tool.design_change.preview.scale, solver_session.settings.design.gradient_based.design_tool.design_change.preview.transparency, design.gradient_based.design_tool.design_change.preview.transparency, solver_session.settings.design.gradient_based.design_tool.design_change.preview.displayed_meshes, design.gradient_based.design_tool.design_change.preview.displayed_meshes
+
+.. _preview_1:
+
+preview
+=======
+
+.. _preview_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`preview <preview_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`.\ :ref:`preview <preview_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`preview <preview_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.preview_1
+
+.. rubric:: Attributes
+
+==========================================   ==============================================
+
+Attribute                                                                           Summary
+
+==========================================   ==============================================
+:ref:`displayed_meshes <displayed_meshes>`                            Preview mesh options.
+
+:ref:`scale <scale_12>`                                         Deformation scaling factor.
+
+:ref:`show_preview <show_preview>`                             Show design change preview?.
+
+:ref:`surfaces <surfaces_23>`                Surfaces to display or to export as .stl file.
+
+:ref:`transparency <transparency_3>`                  Transparency of the previewed meshes.
+
+==========================================   ==============================================
+
+.. rubric:: Methods
+
+==============================   ===============================================
+
+Method                                                                   Summary
+
+==============================   ===============================================
+:ref:`display <display_20>`                            Select interior surfaces.
+
+:ref:`export_stl <export_stl>`   Export specified surfaces from as an .stl file.
+
+:ref:`interior <interior_3>`                           Select interior surfaces.
+
+:ref:`outline <outline_1>`                             Select boundary surfaces.
+
+==============================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <preview_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_change.preview.displayed_meshes = "both"  # one of: both, morphed, original
+   solver_session.settings.design.design_tool.design_change.preview.scale = 1.0
+   solver_session.settings.design.design_tool.design_change.preview.show_preview = True
+   solver_session.settings.design.design_tool.design_change.preview.surfaces = ["name"]
+   solver_session.settings.design.design_tool.design_change.preview.transparency = 1.0
+
+   solver_session.settings.design.design_tool.design_change.preview.display()
+
+   solver_session.settings.design.design_tool.design_change.preview.export_stl(file_name="file-name")
+
+   solver_session.settings.design.design_tool.design_change.preview.interior()
+
+   solver_session.settings.design.design_tool.design_change.preview.outline()
+

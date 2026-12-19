@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attributes.range_ribbon, results.graphics.pathline.<name>.style_attributes.range_ribbon, solver_session.settings.results.graphics.pathline.<name>.style_attributes.range_ribbon.minimum, results.graphics.pathline.<name>.style_attributes.range_ribbon.minimum, solver_session.settings.results.graphics.pathline.<name>.style_attributes.range_ribbon.maximun, results.graphics.pathline.<name>.style_attributes.range_ribbon.maximun, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.range_ribbon, results.graphics.particle_track.<name>.style_attributes.range_ribbon, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.range_ribbon.minimum, results.graphics.particle_track.<name>.style_attributes.range_ribbon.minimum, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.range_ribbon.maximun, results.graphics.particle_track.<name>.style_attributes.range_ribbon.maximun
+
+.. _range_ribbon:
+
+range_ribbon
+============
+
+.. _range_ribbon_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`range_ribbon <range_ribbon>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`range_ribbon <range_ribbon>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.range_ribbon
+
+.. rubric:: Attributes
+
+==========================   ========================
+
+Attribute                                     Summary
+
+==========================   ========================
+:ref:`maximun <maximun>`     Maximum for Twist Range.
+
+:ref:`minimum <minimum_8>`   Minimum for Twist Range.
+
+==========================   ========================
+
+.. rubric:: Methods
+
+===========================   ================================================
+
+Method                                                                 Summary
+
+===========================   ================================================
+:ref:`compute <compute_10>`   Update min-max for Twist Range for Ribbon Style.
+
+===========================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <range_ribbon_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.range_ribbon.maximun = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.range_ribbon.minimum = 1.0
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.range_ribbon.compute()
+

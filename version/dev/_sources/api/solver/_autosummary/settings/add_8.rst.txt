@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.compute_resources.add, solution.run_calculation.compute_resources.add
+
+.. _add_8:
+
+add
+===
+
+.. _add_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`compute_resources <compute_resources>`.\ :ref:`add <add_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_8
+
+.. rubric:: Arguments
+
+========================================   ============================
+
+Argument                                                        Summary
+
+========================================   ============================
+:ref:`default_cluster <default_cluster>`   As default compute resource.
+
+:ref:`name <name_45>`                                 Compute Resource.
+
+:ref:`url <url>`                                  Compute Resource URL.
+
+========================================   ============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.compute_resources.add(name="name", url="name", default_cluster=True)
+

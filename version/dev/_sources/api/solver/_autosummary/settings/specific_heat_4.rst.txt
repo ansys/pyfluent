@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.inert_particle.<name>.specific_heat, setup.materials.inert_particle.<name>.specific_heat, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.option, setup.materials.inert_particle.<name>.specific_heat.option, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.value, setup.materials.inert_particle.<name>.specific_heat.value, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.piecewise_linear, setup.materials.inert_particle.<name>.specific_heat.piecewise_linear, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.piecewise_polynomial, setup.materials.inert_particle.<name>.specific_heat.piecewise_polynomial, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.polynomial, setup.materials.inert_particle.<name>.specific_heat.polynomial, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.nasa_9_piecewise_polynomial, setup.materials.inert_particle.<name>.specific_heat.nasa_9_piecewise_polynomial, solver_session.settings.setup.materials.inert_particle.<name>.specific_heat.user_defined_function, setup.materials.inert_particle.<name>.specific_heat.user_defined_function, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat, setup.materials.droplet_particle.<name>.specific_heat, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.option, setup.materials.droplet_particle.<name>.specific_heat.option, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.value, setup.materials.droplet_particle.<name>.specific_heat.value, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.piecewise_linear, setup.materials.droplet_particle.<name>.specific_heat.piecewise_linear, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.piecewise_polynomial, setup.materials.droplet_particle.<name>.specific_heat.piecewise_polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.polynomial, setup.materials.droplet_particle.<name>.specific_heat.polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.nasa_9_piecewise_polynomial, setup.materials.droplet_particle.<name>.specific_heat.nasa_9_piecewise_polynomial, solver_session.settings.setup.materials.droplet_particle.<name>.specific_heat.user_defined_function, setup.materials.droplet_particle.<name>.specific_heat.user_defined_function, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat, setup.materials.combusting_particle.<name>.specific_heat, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.option, setup.materials.combusting_particle.<name>.specific_heat.option, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.value, setup.materials.combusting_particle.<name>.specific_heat.value, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.piecewise_linear, setup.materials.combusting_particle.<name>.specific_heat.piecewise_linear, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.piecewise_polynomial, setup.materials.combusting_particle.<name>.specific_heat.piecewise_polynomial, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.polynomial, setup.materials.combusting_particle.<name>.specific_heat.polynomial, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.nasa_9_piecewise_polynomial, setup.materials.combusting_particle.<name>.specific_heat.nasa_9_piecewise_polynomial, solver_session.settings.setup.materials.combusting_particle.<name>.specific_heat.user_defined_function, setup.materials.combusting_particle.<name>.specific_heat.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.piecewise_linear, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.piecewise_polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.nasa_9_piecewise_polynomial, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.nasa_9_piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.user_defined_function, setup.materials.particle_mixture.<name>.species.particle_species.<name>.specific_heat.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.option, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.value, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.piecewise_linear, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.piecewise_linear, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.piecewise_polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.nasa_9_piecewise_polynomial, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.nasa_9_piecewise_polynomial, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.user_defined_function, setup.materials.particle_mixture.<name>.species.material.<name>.specific_heat.user_defined_function
+
+.. _specific_heat_4:
+
+specific_heat
+=============
+
+.. _specific_heat_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.specific_heat_4
+
+.. rubric:: Attributes
+
+================================================================   ===========================================
+
+Attribute                                                                                              Summary
+
+================================================================   ===========================================
+:ref:`nasa_9_piecewise_polynomial <nasa_9_piecewise_polynomial>`   Property piecewise-polynomial coefficients.
+
+:ref:`option <option_47>`                                                            Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                                 Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`                 Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                             Property polynomial coefficients.
+
+:ref:`user_defined_function <user_defined_function_1>`                         User-defined property function.
+
+:ref:`value <value_25>`                                                 Constant or expression property value.
+
+================================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <specific_heat_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.inert_particle["name"].specific_heat.option = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].specific_heat.user_defined_function = "name"
+   solver_session.settings.setup.materials.inert_particle["name"].specific_heat.value = 1.0
+

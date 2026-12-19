@@ -1,0 +1,17 @@
+.. _ref_ansys_fluent_core_meshing:
+
+ansys.fluent.core.meshing
+=========================
+
+.. py:module:: ansys.fluent.core.meshing
+
+Choose a :ref:`meshing session <ref_ansys_fluent_core_meshing_session>` from ``ansys.fluent.core.meshing.session``. Use ``Meshing`` if you want to switch to solution mode in the same process, or ``PureMeshing`` if solving takes place in a separate process.
+
+Start with the :ref:`meshing workflows guide <ref_meshing_guide>` to generate a mesh using session methods. For details, see the :ref:`workflow objects <ref_ansys_fluent_core_meshing_meshing_workflow>` or the :doc:`workflow constructors <workflow_constructors>`.
+
+.. toctree::
+    :maxdepth: 2
+    :hidden:
+
+    session/session_contents
+

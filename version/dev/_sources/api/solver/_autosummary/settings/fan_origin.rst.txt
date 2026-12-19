@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.fan_zone.fan_origin, setup.cell_zone_conditions.fluid.<name>.phase.<name>.fan_zone.fan_origin, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.fan_zone.fan_origin, setup.cell_zone_conditions.fluid.<name>.fan_zone.fan_origin, solver_session.settings.setup.physics.volumes.fluid.<name>.fan_zone.fan_origin, setup.physics.volumes.fluid.<name>.fan_zone.fan_origin, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.fan_zone.fan_origin, setup.physics.volumes.fluid.<name>.phase.<name>.fan_zone.fan_origin, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.momentum.fan_origin, setup.physics.boundaries.intake_fan.<name>.momentum.fan_origin, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.fan_origin, setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.fan_origin, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.fan_origin, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.fan_origin, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.fan_origin, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.fan_origin, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.fan_origin, setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.fan_origin, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.momentum.fan_origin, setup.boundary_conditions.intake_fan.<name>.momentum.fan_origin, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.fan_origin, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.fan_origin, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.fan_origin, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.fan_origin
+
+.. _fan_origin:
+
+fan_origin
+==========
+
+.. _fan_origin_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`fan_zone <fan_zone>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`fan_zone <fan_zone>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`fan_zone <fan_zone>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`fan_zone <fan_zone>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`phase <phase_10>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_34>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_origin <fan_origin>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`fan_origin <fan_origin>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fan_origin
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fan_origin_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].fan_zone.fan_origin.list_properties(object_at=1)
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].fan_zone.fan_origin.resize(size=1)
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].fan_zone.fan_origin[0]
+

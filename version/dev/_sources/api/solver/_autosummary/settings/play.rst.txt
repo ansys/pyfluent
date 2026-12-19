@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.play, results.animations.playback.play
+
+.. _play:
+
+play
+====
+
+.. _play_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`play <play>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.play
+
+.. rubric:: Arguments
+
+====================================   =========================
+
+Argument                                                 Summary
+
+====================================   =========================
+:ref:`end_frame <end_frame_1>`               Start Frame Number.
+
+:ref:`increment <increment_1>`         Skip frame while playing.
+
+:ref:`playback_mode <playback_mode>`          The playback mode.
+
+:ref:`player <player>`                     The Player Operation.
+
+:ref:`speed <speed_2>`                     Animation play speed.
+
+:ref:`start_frame <start_frame_1>`           Start Frame Number.
+
+====================================   =========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # player: one of: <<, <, <|, [], |>, >, >>
+   # playback_mode: one of: play-once, auto-repeat, auto-reverse
+   solver_session.settings.results.animations.playback.play(player="<<", start_frame=1, end_frame=1, increment=1, playback_mode="play-once", speed=1)
+

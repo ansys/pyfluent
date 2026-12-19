@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.server.web_server.print_server_info, server.web_server.print_server_info
+
+.. _print_server_info:
+
+print_server_info
+=================
+
+.. _print_server_info_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`server <server>`.\ :ref:`web_server <web_server>`.\ :ref:`print_server_info <print_server_info>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_server_info
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.web_server.print_server_info()
+

@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.best_design, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.best_design, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.results_csv_path, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.results_csv_path, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.criteria, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.criteria
+
+.. _optimize_1:
+
+optimize
+========
+
+.. _optimize_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`optimize <optimize_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.optimize_1
+
+.. rubric:: Attributes
+
+==============================================   =======================
+
+Attribute                                                        Summary
+
+==============================================   =======================
+:ref:`algorithm <algorithm>`                     Optimization algorithm.
+
+:ref:`algorithm_settings <algorithm_settings>`        Optimize Settings.
+
+:ref:`best_design <best_design>`                            Best Design.
+
+:ref:`criteria <criteria_1>`                              Criteria List.
+
+:ref:`results_csv_path <results_csv_path>`             Results CSV Path.
+
+==============================================   =======================
+
+.. rubric:: Methods
+
+======================================================================================   =======================================
+
+Method                                                                                                                   Summary
+
+======================================================================================   =======================================
+:ref:`configure_algorithm_settings <configure_algorithm_settings>`                                 Configure Algorithm Settings.
+
+:ref:`export_omdb_in_optislang_postprocessor <export_omdb_in_optislang_postprocessor>`   Export OMDB in optiSLang Postprocessor.
+
+:ref:`export_optimization_results_to_csv <export_optimization_results_to_csv>`               Export Optimization Results to CSV.
+
+:ref:`new_optimization <new_optimization>`                                                                     New Optimization.
+
+:ref:`run_optimization <run_optimization>`                                                                     Run optimization.
+
+======================================================================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm = "AMOP"  # one of: AMOP, OCO
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.best_design = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.results_csv_path = "name"
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.configure_algorithm_settings()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.export_omdb_in_optislang_postprocessor()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.export_optimization_results_to_csv(filepath="name")
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.new_optimization()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.run_optimization()
+

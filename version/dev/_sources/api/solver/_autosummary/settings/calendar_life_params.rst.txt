@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params, setup.models.battery.advanced_models.life_model.calendar_life_params, solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.ref_temperature, setup.models.battery.advanced_models.life_model.calendar_life_params.ref_temperature, solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.pre_exp_fac, setup.models.battery.advanced_models.life_model.calendar_life_params.pre_exp_fac, solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.activation_e, setup.models.battery.advanced_models.life_model.calendar_life_params.activation_e, solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.exponent_value, setup.models.battery.advanced_models.life_model.calendar_life_params.exponent_value
+
+.. _calendar_life_params:
+
+calendar_life_params
+====================
+
+.. _calendar_life_params_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`life_model <life_model>`.\ :ref:`calendar_life_params <calendar_life_params>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calendar_life_params
+
+.. rubric:: Attributes
+
+========================================   =========================================================================
+
+Attribute                                                                                                    Summary
+
+========================================   =========================================================================
+:ref:`activation_e <activation_e>`                                         Activation energy in calendar life model.
+
+:ref:`exponent_value <exponent_value>`                                        Exponent value in calendar life model.
+
+:ref:`pre_exp_fac <pre_exp_fac>`                                      Pre-exponential factor in calendar life model.
+
+:ref:`ref_temperature <ref_temperature>`   Ref. temperature in calendar life model in empirical battery life model..
+
+========================================   =========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.activation_e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.exponent_value = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.pre_exp_fac = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.ref_temperature = 1.0
+

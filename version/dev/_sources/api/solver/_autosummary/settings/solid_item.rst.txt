@@ -1,0 +1,81 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>, setup.materials.solid.<name>, solver_session.settings.setup.materials.solid.<name>.name, setup.materials.solid.<name>.name, solver_session.settings.setup.materials.solid.<name>.chemical_formula, setup.materials.solid.<name>.chemical_formula, solver_session.settings.setup.materials.solid.<name>.density, setup.materials.solid.<name>.density, solver_session.settings.setup.materials.solid.<name>.specific_heat, setup.materials.solid.<name>.specific_heat, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity, setup.materials.solid.<name>.thermal_conductivity, solver_session.settings.setup.materials.solid.<name>.atomic_number, setup.materials.solid.<name>.atomic_number, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient, setup.materials.solid.<name>.absorption_coefficient, solver_session.settings.setup.materials.solid.<name>.scattering_coefficient, setup.materials.solid.<name>.scattering_coefficient, solver_session.settings.setup.materials.solid.<name>.scattering_phase_function, setup.materials.solid.<name>.scattering_phase_function, solver_session.settings.setup.materials.solid.<name>.refractive_index, setup.materials.solid.<name>.refractive_index, solver_session.settings.setup.materials.solid.<name>.electric_conductivity, setup.materials.solid.<name>.electric_conductivity, solver_session.settings.setup.materials.solid.<name>.dual_electric_conductivity, setup.materials.solid.<name>.dual_electric_conductivity, solver_session.settings.setup.materials.solid.<name>.lithium_diffusivity, setup.materials.solid.<name>.lithium_diffusivity, solver_session.settings.setup.materials.solid.<name>.magnetic_permeability, setup.materials.solid.<name>.magnetic_permeability, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus, setup.materials.solid.<name>.struct_youngs_modulus, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio, setup.materials.solid.<name>.struct_poisson_ratio, solver_session.settings.setup.materials.solid.<name>.struct_start_temperature, setup.materials.solid.<name>.struct_start_temperature, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion, setup.materials.solid.<name>.struct_thermal_expansion, solver_session.settings.setup.materials.solid.<name>.struct_damping_alpha, setup.materials.solid.<name>.struct_damping_alpha, solver_session.settings.setup.materials.solid.<name>.struct_damping_beta, setup.materials.solid.<name>.struct_damping_beta, solver_session.settings.setup.materials.solid.<name>.uds_diffusivity, setup.materials.solid.<name>.uds_diffusivity
+
+.. _solid_item:
+
+solid_item
+==========
+
+.. _solid_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solid_item
+
+.. rubric:: Attributes
+
+==============================================================   ==============================================
+
+Attribute                                                                                               Summary
+
+==============================================================   ==============================================
+:ref:`absorption_coefficient <absorption_coefficient>`               Material property: absorption-coefficient.
+
+:ref:`atomic_number <atomic_number>`                                          Material property: atomic-number.
+
+:ref:`chemical_formula <chemical_formula>`                                           Material chemical formula.
+
+:ref:`density <density_4>`                                                          Material property: density.
+
+:ref:`dual_electric_conductivity <dual_electric_conductivity>`   Material property: dual-electric-conductivity.
+
+:ref:`electric_conductivity <electric_conductivity_1>`                Material property: electric-conductivity.
+
+:ref:`lithium_diffusivity <lithium_diffusivity>`                        Material property: lithium-diffusivity.
+
+:ref:`magnetic_permeability <magnetic_permeability>`                  Material property: magnetic-permeability.
+
+:ref:`name <name_16>`                                                                            Material name.
+
+:ref:`refractive_index <refractive_index>`                                 Material property: refractive-index.
+
+:ref:`scattering_coefficient <scattering_coefficient>`               Material property: scattering-coefficient.
+
+:ref:`scattering_phase_function <scattering_phase_function>`      Material property: scattering-phase-function.
+
+:ref:`specific_heat <specific_heat_2>`                                        Material property: specific-heat.
+
+:ref:`struct_damping_alpha <struct_damping_alpha>`                     Material property: struct-damping-alpha.
+
+:ref:`struct_damping_beta <struct_damping_beta>`                        Material property: struct-damping-beta.
+
+:ref:`struct_poisson_ratio <struct_poisson_ratio>`                     Material property: struct-poisson-ratio.
+
+:ref:`struct_start_temperature <struct_start_temperature>`         Material property: struct-start-temperature.
+
+:ref:`struct_thermal_expansion <struct_thermal_expansion>`         Material property: struct-thermal-expansion.
+
+:ref:`struct_youngs_modulus <struct_youngs_modulus>`                  Material property: struct-youngs-modulus.
+
+:ref:`thermal_conductivity <thermal_conductivity_2>`                   Material property: thermal-conductivity.
+
+:ref:`uds_diffusivity <uds_diffusivity>`                                    Material property: uds-diffusivity.
+
+==============================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].chemical_formula = "name"
+   solver_session.settings.setup.materials.solid["name"].name = "name"
+

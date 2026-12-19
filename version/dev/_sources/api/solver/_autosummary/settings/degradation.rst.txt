@@ -1,0 +1,89 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced.degradation, setup.models.pemfc.advanced.degradation, solver_session.settings.setup.models.pemfc.advanced.degradation.enable, setup.models.pemfc.advanced.degradation.enable, solver_session.settings.setup.models.pemfc.advanced.degradation.material, setup.models.pemfc.advanced.degradation.material, solver_session.settings.setup.models.pemfc.advanced.degradation.mode, setup.models.pemfc.advanced.degradation.mode, solver_session.settings.setup.models.pemfc.advanced.degradation.init_value, setup.models.pemfc.advanced.degradation.init_value, solver_session.settings.setup.models.pemfc.advanced.degradation.time_step, setup.models.pemfc.advanced.degradation.time_step, solver_session.settings.setup.models.pemfc.advanced.degradation.stop_time, setup.models.pemfc.advanced.degradation.stop_time, solver_session.settings.setup.models.pemfc.advanced.degradation.semi_coupled, setup.models.pemfc.advanced.degradation.semi_coupled, solver_session.settings.setup.models.pemfc.advanced.degradation.membrane_temperature, setup.models.pemfc.advanced.degradation.membrane_temperature, solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_niter, setup.models.pemfc.advanced.degradation.coupled_niter, solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_time_step, setup.models.pemfc.advanced.degradation.coupled_time_step, solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_nsteps, setup.models.pemfc.advanced.degradation.coupled_nsteps, solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_ncoupled, setup.models.pemfc.advanced.degradation.coupled_ncoupled
+
+.. _degradation:
+
+degradation
+===========
+
+.. _degradation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`degradation <degradation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.degradation
+
+.. rubric:: Attributes
+
+==================================================   ==============================================================
+
+Attribute                                                                                                   Summary
+
+==================================================   ==============================================================
+:ref:`coupled_ncoupled <coupled_ncoupled>`                   Number of coupled degradation-solver iteration cycles.
+
+:ref:`coupled_niter <coupled_niter>`                            Number of steady-state iterations per coupled step.
+
+:ref:`coupled_nsteps <coupled_nsteps>`                           Number of degradation time steps per coupled step.
+
+:ref:`coupled_time_step <coupled_time_step>`                      Time step (s) for the coupled degradation solver.
+
+:ref:`enable <enable_16>`                                                                Enable-degradation-model?.
+
+:ref:`init_value <init_value>`                                                     Initial concentration (kmol/m3).
+
+:ref:`material <material_3>`                                                          Degradation mixture material.
+
+:ref:`membrane_temperature <membrane_temperature>`                    Temperature (K) for the degradation membrane.
+
+:ref:`mode <mode_1>`                                      Degradation solver mode. 0 for standalone, 1 for coupled.
+
+:ref:`semi_coupled <semi_coupled>`                   Enable one-way coupling for the standalone degradation solver.
+
+:ref:`stop_time <stop_time_1>`                                            Stop time (s) for the degradation solver.
+
+:ref:`time_step <time_step>`                                              Time step (s) for the degradation solver.
+
+==================================================   ==============================================================
+
+.. rubric:: Methods
+
+==================================================   ====================================
+
+Method                                                                            Summary
+
+==================================================   ====================================
+:ref:`coupled_calculate <coupled_calculate>`         Run coupled degradation calculation.
+
+:ref:`standalone_calculate <standalone_calculate>`               Degradation calculation.
+
+==================================================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_ncoupled = 1
+   solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_niter = 1
+   solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_nsteps = 1
+   solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_time_step = 1.0
+   solver_session.settings.setup.models.pemfc.advanced.degradation.enable = True
+   solver_session.settings.setup.models.pemfc.advanced.degradation.material = "name"
+   solver_session.settings.setup.models.pemfc.advanced.degradation.membrane_temperature = 1.0
+   solver_session.settings.setup.models.pemfc.advanced.degradation.mode = 1
+   solver_session.settings.setup.models.pemfc.advanced.degradation.semi_coupled = True
+   solver_session.settings.setup.models.pemfc.advanced.degradation.stop_time = 1.0
+   solver_session.settings.setup.models.pemfc.advanced.degradation.time_step = 1.0
+
+   solver_session.settings.setup.models.pemfc.advanced.degradation.coupled_calculate()
+
+   solver_session.settings.setup.models.pemfc.advanced.degradation.standalone_calculate()
+

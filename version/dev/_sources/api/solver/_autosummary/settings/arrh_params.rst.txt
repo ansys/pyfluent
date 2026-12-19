@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_a, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_a, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_e, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_e, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_b, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_b, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_t_ref, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_t_ref, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_phase, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_phase, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_t_k0, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_t_k0, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_priority_phase, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_priority_phase, solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_priority_species, setup.models.multiphase.phase_interaction.reactions_list.<index>.arrh_params.arrh_priority_species
+
+.. _arrh_params:
+
+arrh_params
+===========
+
+.. _arrh_params_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`reactions_list <reactions_list>`\ ``[0]``.\ :ref:`arrh_params <arrh_params>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.arrh_params
+
+.. rubric:: Attributes
+
+====================================================   ==================================================
+
+Attribute                                                                                         Summary
+
+====================================================   ==================================================
+:ref:`arrh_a <arrh_a>`                                                Arrhenius pre-exponential factor A.
+
+:ref:`arrh_b <arrh_b>`                                                  Arrhenius temperature exponent B.
+
+:ref:`arrh_e <arrh_e>`                                                     Arrhenius activation energy E.
+
+:ref:`arrh_phase <arrh_phase>`                         Phase whose temperature is used in Arrhenius rate.
+
+:ref:`arrh_priority_phase <arrh_priority_phase>`                  Phase of the priority reactant species.
+
+:ref:`arrh_priority_species <arrh_priority_species>`        Priority reactant species for Arrhenius rate.
+
+:ref:`arrh_t_k0 <arrh_t_k0>`                                              Arrhenius kick-off temperature.
+
+:ref:`arrh_t_ref <arrh_t_ref>`                                 Arrhenius normalization temperature T-ref.
+
+====================================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_a = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_b = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_e = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_phase = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_priority_phase = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_priority_species = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_t_k0 = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0].arrh_params.arrh_t_ref = 1.0
+

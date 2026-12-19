@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.on_location, results.graphics.pathline.<name>.on_location, solver_session.settings.results.graphics.pathline.<name>.on_location.physics, results.graphics.pathline.<name>.on_location.physics, solver_session.settings.results.graphics.pathline.<name>.on_location.geometry, results.graphics.pathline.<name>.on_location.geometry, solver_session.settings.results.graphics.pathline.<name>.on_location.surfaces, results.graphics.pathline.<name>.on_location.surfaces
+
+.. _on_location:
+
+on_location
+===========
+
+.. _on_location_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`on_location <on_location>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.on_location
+
+.. rubric:: Attributes
+
+=============================   =================
+
+Attribute                                 Summary
+
+=============================   =================
+:ref:`geometry <geometry_12>`   'geometry' child.
+
+:ref:`physics <physics_3>`       'physics' child.
+
+:ref:`surfaces <surfaces_9>`    'surfaces' child.
+
+=============================   =================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].on_location.geometry = ["name"]
+   solver_session.settings.results.graphics.pathline["name"].on_location.physics = ["name"]
+   solver_session.settings.results.graphics.pathline["name"].on_location.surfaces = ["name"]
+

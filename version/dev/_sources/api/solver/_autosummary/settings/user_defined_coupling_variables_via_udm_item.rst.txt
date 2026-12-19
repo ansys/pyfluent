@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.udm_index, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.udm_index, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.zone_names, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.zone_names, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.extensive, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.extensive, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.input, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.input, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.output, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.output, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.output_variable_name, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.output_variable_name, solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.input_variable_name, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.input_variable_name
+
+.. _user_defined_coupling_variables_via_udm_item:
+
+user_defined_coupling_variables_via_udm_item
+============================================
+
+.. _user_defined_coupling_variables_via_udm_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`user_defined_coupling_variables_via_udm <user_defined_coupling_variables_via_udm>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_coupling_variables_via_udm_item
+
+.. rubric:: Attributes
+
+==================================================   =============================================================================================================
+
+Attribute                                                                                                                                                  Summary
+
+==================================================   =============================================================================================================
+:ref:`extensive <extensive>`                                    Indicates whether the variable is extensive (e.g., total energy) or intensive (e.g., temperature).
+
+:ref:`input <input>`                                                                             Marks the variable as an input to Fluent from the coupled system.
+
+:ref:`input_variable_name <input_variable_name>`                                        Specifies the name of the input variable received from the coupled system.
+
+:ref:`output <output_1>`                                                                        Marks the variable as an output from Fluent to the coupled system.
+
+:ref:`output_variable_name <output_variable_name>`                                          Specifies the name for the output variable sent to the coupled system.
+
+:ref:`udm_index <udm_index>`                         Index for the user defined coupling variable. This index is used to identify the UDM in the fluent case file.
+
+:ref:`zone_names <zone_names_5>`                                                                             List of zones for the user defined coupling variable.
+
+==================================================   =============================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].extensive = True
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].input = True
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].input_variable_name = "name"
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].output = True
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].output_variable_name = "name"
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].udm_index = 1
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].zone_names = ["name"]
+

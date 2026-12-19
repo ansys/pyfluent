@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.water_corrosion_pre.input_parameters.temperature, setup.models.species.water_corrosion_pre.input_parameters.temperature
+
+.. _temperature_1:
+
+temperature
+===========
+
+.. _temperature_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`water_corrosion_pre <water_corrosion_pre>`.\ :ref:`input_parameters <input_parameters>`.\ :ref:`temperature <temperature_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.temperature_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.water_corrosion_pre.input_parameters.temperature = 1.0
+

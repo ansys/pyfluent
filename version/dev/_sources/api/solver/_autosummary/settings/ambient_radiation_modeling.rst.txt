@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.s2s.ambient_radiation_modeling, setup.models.radiation.s2s.ambient_radiation_modeling, solver_session.settings.setup.models.radiation.s2s.ambient_radiation_modeling.enable_ambient_radiation, setup.models.radiation.s2s.ambient_radiation_modeling.enable_ambient_radiation, solver_session.settings.setup.models.radiation.s2s.ambient_radiation_modeling.ambient_temperature, setup.models.radiation.s2s.ambient_radiation_modeling.ambient_temperature
+
+.. _ambient_radiation_modeling:
+
+ambient_radiation_modeling
+==========================
+
+.. _ambient_radiation_modeling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`s2s <s2s>`.\ :ref:`ambient_radiation_modeling <ambient_radiation_modeling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ambient_radiation_modeling
+
+.. rubric:: Attributes
+
+==========================================================   ==================================
+
+Attribute                                                                               Summary
+
+==========================================================   ==================================
+:ref:`ambient_temperature <ambient_temperature>`                     Ambient temperature value.
+
+:ref:`enable_ambient_radiation <enable_ambient_radiation>`   Enable Ambient Radiation Modeling.
+
+==========================================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.s2s.ambient_radiation_modeling.ambient_temperature = 1.0
+   solver_session.settings.setup.models.radiation.s2s.ambient_radiation_modeling.enable_ambient_radiation = True
+

@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.plot_from_file, results.plot.plot_from_file, solver_session.settings.results.plot.plot_from_file.axes, results.plot.plot_from_file.axes, solver_session.settings.results.plot.plot_from_file.curves, results.plot.plot_from_file.curves
+
+.. _plot_from_file:
+
+plot_from_file
+==============
+
+.. _plot_from_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file <plot_from_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_from_file
+
+.. rubric:: Attributes
+
+======================   ======================
+
+Attribute                               Summary
+
+======================   ======================
+:ref:`axes <axes>`             Axes-properties.
+
+:ref:`curves <curves>`   Parameters for curves.
+
+======================   ======================
+
+.. rubric:: Methods
+
+=====================   ====================
+
+Method                               Summary
+
+=====================   ====================
+:ref:`plot <plot_13>`   Plot data from file.
+
+=====================   ====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.plot_from_file.plot(file_name="file-name")
+

@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.pseudo_time_method.relaxation_bounds, solution.methods.pseudo_time_method.relaxation_bounds
+
+.. _relaxation_bounds:
+
+relaxation_bounds
+=================
+
+.. _relaxation_bounds_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`pseudo_time_method <pseudo_time_method>`.\ :ref:`relaxation_bounds <relaxation_bounds>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relaxation_bounds
+
+.. rubric:: Arguments
+
+================================================================================   ========================================================================================================================
+
+Argument                                                                                                                                                                                            Summary
+
+================================================================================   ========================================================================================================================
+:ref:`default_min_max_relaxation_limits <default_min_max_relaxation_limits>`       Toggles use of default minimum and maximum relaxation factor limits, balancing convergence rate and numerical stability.
+
+:ref:`maximum_allowed_effctive_relaxation <maximum_allowed_effctive_relaxation>`                                                Sets the highest allowed effective relaxation factor to prevent divergence.
+
+:ref:`minimum_allowed_effctive_relaxation <minimum_allowed_effctive_relaxation>`                                              Sets the lowest allowed effective relaxation factor to stabilize convergence.
+
+:ref:`relaxation_bounding_method <relaxation_bounding_method>`                                                              Specifies the strategy used to limit relaxation factor values during iteration.
+
+================================================================================   ========================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # relaxation_bounding_method: one of: unbounded, all-equations, flow-equations
+   solver_session.settings.solution.methods.pseudo_time_method.relaxation_bounds(relaxation_bounding_method="unbounded", default_min_max_relaxation_limits=True, minimum_allowed_effctive_relaxation=1.0, maximum_allowed_effctive_relaxation=1.0)
+

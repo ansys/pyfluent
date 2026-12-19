@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.transient_controls.fixed_periodic.fixed_periodic_type, solution.run_calculation.transient_controls.fixed_periodic.fixed_periodic_type
+
+.. _fixed_periodic_type:
+
+fixed_periodic_type
+===================
+
+.. _fixed_periodic_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`transient_controls <transient_controls>`.\ :ref:`fixed_periodic <fixed_periodic>`.\ :ref:`fixed_periodic_type <fixed_periodic_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fixed_periodic_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.transient_controls.fixed_periodic.fixed_periodic_type = "period"  # one of: period, frequency
+

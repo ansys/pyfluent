@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.axes.x.auto_range.max_auto, solution.monitor.residual.axes.x.auto_range.max_auto, solver_session.settings.solution.monitor.residual.axes.y.auto_range.max_auto, solution.monitor.residual.axes.y.auto_range.max_auto, solver_session.settings.solution.monitor.report_plots.<name>.axes.x.auto_range.max_auto, solution.monitor.report_plots.<name>.axes.x.auto_range.max_auto, solver_session.settings.solution.monitor.report_plots.<name>.axes.y.auto_range.max_auto, solution.monitor.report_plots.<name>.axes.y.auto_range.max_auto, solver_session.settings.results.plot.histogram.axes.x.auto_range.max_auto, results.plot.histogram.axes.x.auto_range.max_auto, solver_session.settings.results.plot.histogram.axes.y.auto_range.max_auto, results.plot.histogram.axes.y.auto_range.max_auto, solver_session.settings.results.plot.cumulative_plot.<name>.axes.x.auto_range.max_auto, results.plot.cumulative_plot.<name>.axes.x.auto_range.max_auto, solver_session.settings.results.plot.cumulative_plot.<name>.axes.y.auto_range.max_auto, results.plot.cumulative_plot.<name>.axes.y.auto_range.max_auto, solver_session.settings.results.plot.solution_plot.axes.x.auto_range.max_auto, results.plot.solution_plot.axes.x.auto_range.max_auto, solver_session.settings.results.plot.solution_plot.axes.y.auto_range.max_auto, results.plot.solution_plot.axes.y.auto_range.max_auto, solver_session.settings.results.plot.plot.axes.x.auto_range.max_auto, results.plot.plot.axes.x.auto_range.max_auto, solver_session.settings.results.plot.plot.axes.y.auto_range.max_auto, results.plot.plot.axes.y.auto_range.max_auto, solver_session.settings.results.plot.plot_from_file.axes.x.auto_range.max_auto, results.plot.plot_from_file.axes.x.auto_range.max_auto, solver_session.settings.results.plot.plot_from_file.axes.y.auto_range.max_auto, results.plot.plot_from_file.axes.y.auto_range.max_auto, solver_session.settings.results.plot.plot_from_file_list.axes.x.auto_range.max_auto, results.plot.plot_from_file_list.axes.x.auto_range.max_auto, solver_session.settings.results.plot.plot_from_file_list.axes.y.auto_range.max_auto, results.plot.plot_from_file_list.axes.y.auto_range.max_auto, solver_session.settings.results.plot.profile_data.axes.x.auto_range.max_auto, results.plot.profile_data.axes.x.auto_range.max_auto, solver_session.settings.results.plot.profile_data.axes.y.auto_range.max_auto, results.plot.profile_data.axes.y.auto_range.max_auto, solver_session.settings.results.plot.interpolated_data.axes.x.auto_range.max_auto, results.plot.interpolated_data.axes.x.auto_range.max_auto, solver_session.settings.results.plot.interpolated_data.axes.y.auto_range.max_auto, results.plot.interpolated_data.axes.y.auto_range.max_auto
+
+.. _max_auto:
+
+max_auto
+========
+
+.. _max_auto_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`auto_range <auto_range>`.\ :ref:`max_auto <max_auto>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_auto
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <max_auto_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.axes.x.auto_range.max_auto = True
+

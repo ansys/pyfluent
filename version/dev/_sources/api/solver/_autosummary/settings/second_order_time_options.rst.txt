@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.second_order_time_options, solution.methods.second_order_time_options, solver_session.settings.solution.methods.second_order_time_options.variable_time_step_formulation, solution.methods.second_order_time_options.variable_time_step_formulation, solver_session.settings.solution.methods.second_order_time_options.flexible_bso, solution.methods.second_order_time_options.flexible_bso, solver_session.settings.solution.methods.second_order_time_options.bounded_formulation, solution.methods.second_order_time_options.bounded_formulation
+
+.. _second_order_time_options:
+
+second_order_time_options
+=========================
+
+.. _second_order_time_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`second_order_time_options <second_order_time_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.second_order_time_options
+
+.. rubric:: Attributes
+
+======================================================================   =======================================================================================
+
+Attribute                                                                                                                                                Summary
+
+======================================================================   =======================================================================================
+:ref:`bounded_formulation <bounded_formulation>`                                                                       Bounded second-order formulation options.
+
+:ref:`flexible_bso <flexible_bso>`                                                                                        Flexible bounded second-order options.
+
+:ref:`variable_time_step_formulation <variable_time_step_formulation>`   Use variable rather than fixed time-step size formulation for transient discretization.
+
+======================================================================   =======================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.second_order_time_options.variable_time_step_formulation = True
+

@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.dsmc.time_step, solution.methods.dsmc.time_step, solver_session.settings.solution.controls.dsmc.time_step, solution.controls.dsmc.time_step, solver_session.settings.solution.run_calculation.dsmc.time_step, solution.run_calculation.dsmc.time_step
+
+.. _time_step_1:
+
+time_step
+=========
+
+.. _time_step_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`dsmc <dsmc>`.\ :ref:`time_step <time_step_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`dsmc <dsmc>`.\ :ref:`time_step <time_step_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`dsmc <dsmc>`.\ :ref:`time_step <time_step_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.time_step_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <time_step_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.dsmc.time_step = 1.0
+

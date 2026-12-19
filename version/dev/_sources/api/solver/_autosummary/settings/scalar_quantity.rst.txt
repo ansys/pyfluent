@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.scalar_quantity, setup.profiles.replicate_profile.field_entries.<index>.scalar_quantity, solver_session.settings.setup.profiles.orient_profile.field_entries.<index>.scalar_quantity, setup.profiles.orient_profile.field_entries.<index>.scalar_quantity
+
+.. _scalar_quantity:
+
+scalar_quantity
+===============
+
+.. _scalar_quantity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`replicate_profile <replicate_profile>`.\ :ref:`field_entries <field_entries>`\ ``[0]``.\ :ref:`scalar_quantity <scalar_quantity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`orient_profile <orient_profile>`.\ :ref:`field_entries <field_entries_1>`\ ``[0]``.\ :ref:`scalar_quantity <scalar_quantity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scalar_quantity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <scalar_quantity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].scalar_quantity = True
+

@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives.operating_conditions.conditions, design.optimizer.objectives.operating_conditions.conditions, solver_session.settings.design.gradient_based.optimizer.objectives.operating_conditions.conditions, design.gradient_based.optimizer.objectives.operating_conditions.conditions
+
+.. _conditions_2:
+
+conditions
+==========
+
+.. _conditions_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`operating_conditions <operating_conditions_1>`.\ :ref:`conditions <conditions_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`operating_conditions <operating_conditions_1>`.\ :ref:`conditions <conditions_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.conditions_2
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <conditions_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.objectives.operating_conditions.conditions.list_properties(object_at=1)
+
+   solver_session.settings.design.optimizer.objectives.operating_conditions.conditions.resize(size=1)
+
+   solver_session.settings.design.optimizer.objectives.operating_conditions.conditions[0]
+

@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.nita_expert_controls, solution.methods.nita_expert_controls, solver_session.settings.solution.methods.nita_expert_controls.verbosity, solution.methods.nita_expert_controls.verbosity, solver_session.settings.solution.methods.nita_expert_controls.skewness_neighbor_coupling, solution.methods.nita_expert_controls.skewness_neighbor_coupling, solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings, solution.methods.nita_expert_controls.hybrid_nita_settings
+
+.. _nita_expert_controls:
+
+nita_expert_controls
+====================
+
+.. _nita_expert_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`nita_expert_controls <nita_expert_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nita_expert_controls
+
+.. rubric:: Attributes
+
+================================================================   ===========================================================================
+
+Attribute                                                                                                                              Summary
+
+================================================================   ===========================================================================
+:ref:`hybrid_nita_settings <hybrid_nita_settings>`                 A hybrid NITA settings option for faster performance and better robustness.
+
+:ref:`skewness_neighbor_coupling <skewness_neighbor_coupling_1>`                                          Skewness neighbor coupling for NITA.
+
+:ref:`verbosity <verbosity_17>`                                                                                         NITA verbosity option.
+
+================================================================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.nita_expert_controls.skewness_neighbor_coupling = True
+   solver_session.settings.solution.methods.nita_expert_controls.verbosity = 1
+

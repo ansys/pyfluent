@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.replicate_profile, setup.profiles.replicate_profile, solver_session.settings.setup.profiles.replicate_profile.profile_name, setup.profiles.replicate_profile.profile_name, solver_session.settings.setup.profiles.replicate_profile.new_profile_name, setup.profiles.replicate_profile.new_profile_name, solver_session.settings.setup.profiles.replicate_profile.number_of_fields, setup.profiles.replicate_profile.number_of_fields, solver_session.settings.setup.profiles.replicate_profile.use_auto_fill, setup.profiles.replicate_profile.use_auto_fill, solver_session.settings.setup.profiles.replicate_profile.copy_to_360, setup.profiles.replicate_profile.copy_to_360, solver_session.settings.setup.profiles.replicate_profile.number_of_copies, setup.profiles.replicate_profile.number_of_copies, solver_session.settings.setup.profiles.replicate_profile.sectors_in_360, setup.profiles.replicate_profile.sectors_in_360, solver_session.settings.setup.profiles.replicate_profile.sectors_in_profile, setup.profiles.replicate_profile.sectors_in_profile, solver_session.settings.setup.profiles.replicate_profile.include_sector_tag, setup.profiles.replicate_profile.include_sector_tag, solver_session.settings.setup.profiles.replicate_profile.rotation_axis, setup.profiles.replicate_profile.rotation_axis, solver_session.settings.setup.profiles.replicate_profile.field_entries, setup.profiles.replicate_profile.field_entries
+
+.. _replicate_profile:
+
+replicate_profile
+=================
+
+.. _replicate_profile_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`replicate_profile <replicate_profile>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.replicate_profile
+
+.. rubric:: Attributes
+
+==============================================   ============================================
+
+Attribute                                                                             Summary
+
+==============================================   ============================================
+:ref:`copy_to_360 <copy_to_360>`                               Replicate to full 360 degrees.
+
+:ref:`field_entries <field_entries>`                   List of field entries for replication.
+
+:ref:`include_sector_tag <include_sector_tag>`                            Include sector tag.
+
+:ref:`new_profile_name <new_profile_name>`       Base name for the newly replicated profiles.
+
+:ref:`number_of_copies <number_of_copies>`                                  Number of copies.
+
+:ref:`number_of_fields <number_of_fields>`                            Count of field entries.
+
+:ref:`profile_name <profile_name_2>`               Name of the original profile to replicate.
+
+:ref:`rotation_axis <rotation_axis_1>`                                  Rotation axis vector.
+
+:ref:`sectors_in_360 <sectors_in_360>`                                  Total sectors in 360.
+
+:ref:`sectors_in_profile <sectors_in_profile>`                            Sectors in profile.
+
+:ref:`use_auto_fill <use_auto_fill>`                         Auto fill for profile replicate.
+
+==============================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.replicate_profile.copy_to_360 = True
+   solver_session.settings.setup.profiles.replicate_profile.include_sector_tag = True
+   solver_session.settings.setup.profiles.replicate_profile.new_profile_name = "name"
+   solver_session.settings.setup.profiles.replicate_profile.number_of_copies = 1
+   solver_session.settings.setup.profiles.replicate_profile.number_of_fields = 1
+   solver_session.settings.setup.profiles.replicate_profile.profile_name = "name"
+   solver_session.settings.setup.profiles.replicate_profile.rotation_axis = [1.0]
+   solver_session.settings.setup.profiles.replicate_profile.sectors_in_360 = 1
+   solver_session.settings.setup.profiles.replicate_profile.sectors_in_profile = 1
+   solver_session.settings.setup.profiles.replicate_profile.use_auto_fill = True
+

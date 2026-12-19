@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _gap_resolution:
+
+gap_resolution
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gap_resolution
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.overset(orphan_adaption=True, size_adaption=True, maximum_length_scale_ratio=1.0, gap_adaption=True, gap_resolution=1.0, coarsening=True)
+

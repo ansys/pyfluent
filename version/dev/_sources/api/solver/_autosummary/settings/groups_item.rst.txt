@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.model_topology.groups.<name>, setup.model_topology.groups.<name>, solver_session.settings.setup.model_topology.groups.<name>.name, setup.model_topology.groups.<name>.name, solver_session.settings.setup.model_topology.groups.<name>.components, setup.model_topology.groups.<name>.components
+
+.. _groups_item:
+
+groups_item
+===========
+
+.. _groups_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`model_topology <model_topology>`.\ :ref:`groups <groups>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.groups_item
+
+.. rubric:: Attributes
+
+================================   =====================
+
+Attribute                                        Summary
+
+================================   =====================
+:ref:`components <components_2>`   Input component name.
+
+:ref:`name <name_5>`                 Name of the object.
+
+================================   =====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.model_topology.groups["name"].components = ["name"]
+   solver_session.settings.setup.model_topology.groups["name"].name = "name"
+

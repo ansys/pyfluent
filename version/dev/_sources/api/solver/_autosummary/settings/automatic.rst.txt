@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.coloring.automatic, results.graphics.mesh.<name>.coloring.automatic, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.option, results.graphics.mesh.<name>.coloring.automatic.option, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.type, results.graphics.mesh.<name>.coloring.automatic.type, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.id, results.graphics.mesh.<name>.coloring.automatic.id, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.normal, results.graphics.mesh.<name>.coloring.automatic.normal, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.partition, results.graphics.mesh.<name>.coloring.automatic.partition, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.by_topological_body, results.graphics.mesh.<name>.coloring.automatic.by_topological_body, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.by_topological_face, results.graphics.mesh.<name>.coloring.automatic.by_topological_face, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.by_physics_volume, results.graphics.mesh.<name>.coloring.automatic.by_physics_volume, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.by_physics_boundary, results.graphics.mesh.<name>.coloring.automatic.by_physics_boundary
+
+.. _automatic:
+
+automatic
+=========
+
+.. _automatic_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`coloring <coloring>`.\ :ref:`automatic <automatic>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.automatic
+
+.. rubric:: Attributes
+
+================================================   ============================
+
+Attribute                                                               Summary
+
+================================================   ============================
+:ref:`by_physics_boundary <by_physics_boundary>`   'by_physics_boundary' child.
+
+:ref:`by_physics_volume <by_physics_volume>`         'by_physics_volume' child.
+
+:ref:`by_topological_body <by_topological_body>`   'by_topological_body' child.
+
+:ref:`by_topological_face <by_topological_face>`   'by_topological_face' child.
+
+:ref:`id <id>`                                                      'id' child.
+
+:ref:`normal <normal_4>`                                        'normal' child.
+
+:ref:`option <option_2>`                                        'option' child.
+
+:ref:`partition <partition>`                                 'partition' child.
+
+:ref:`type <type_25>`                                             'type' child.
+
+================================================   ============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.by_physics_boundary = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.by_physics_volume = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.by_topological_body = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.by_topological_face = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.id = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.normal = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.option = "name"
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.partition = True
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.type = True
+

@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry, setup.models.species.partially_premixed_model_options.chemistry, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.energy_treatment, setup.models.species.partially_premixed_model_options.chemistry.energy_treatment, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.state_relation, setup.models.species.partially_premixed_model_options.chemistry.state_relation, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options, setup.models.species.partially_premixed_model_options.chemistry.options, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.model_settings, setup.models.species.partially_premixed_model_options.chemistry.model_settings, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.flamelet_options, setup.models.species.partially_premixed_model_options.chemistry.flamelet_options, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.file_type, setup.models.species.partially_premixed_model_options.chemistry.file_type, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.flamelet_type, setup.models.species.partially_premixed_model_options.chemistry.flamelet_type, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.flamelet_solution_method, setup.models.species.partially_premixed_model_options.chemistry.flamelet_solution_method, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.premixed_model, setup.models.species.partially_premixed_model_options.chemistry.premixed_model
+
+.. _chemistry:
+
+chemistry
+=========
+
+.. _chemistry_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`chemistry <chemistry>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.chemistry
+
+.. rubric:: Attributes
+
+==========================================================   ============================
+
+Attribute                                                                         Summary
+
+==========================================================   ============================
+:ref:`energy_treatment <energy_treatment>`                             Energy Treatmeant.
+
+:ref:`file_type <file_type_3>`                                        Flamelet File Type.
+
+:ref:`flamelet_options <flamelet_options>`                    Import  or Create Flamelet.
+
+:ref:`flamelet_solution_method <flamelet_solution_method>`        Flamelet solution type.
+
+:ref:`flamelet_type <flamelet_type>`                                       Flamelet type.
+
+:ref:`model_settings <model_settings>`                       Model Settings for Pressure.
+
+:ref:`options <options_3>`                                                   PDF options.
+
+:ref:`premixed_model <premixed_model>`                          Pemixed Combustion Model.
+
+:ref:`state_relation <state_relation>`                                    State Relation.
+
+==========================================================   ============================
+
+.. rubric:: Methods
+
+==========================================================   =========================
+
+Method                                                                         Summary
+
+==========================================================   =========================
+:ref:`import_rif_flamelet <import_rif_flamelet>`              Import CFX-RIF Flamelet.
+
+:ref:`import_standard_flamelet <import_standard_flamelet>`   Import Standard Flamelet.
+
+:ref:`write_imported_flamelet <write_imported_flamelet>`        Write a flamelet file.
+
+==========================================================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.energy_treatment = "adia"  # one of: adia, non-adia
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.file_type = "standard-flamelet"  # one of: standard-flamelet, cfx-rif
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.flamelet_options = "create-flamelet"  # one of: create-flamelet, import-flamelet
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.flamelet_solution_method = "chemkin-1d"  # one of: chemkin-1d, c-space
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.flamelet_type = "premixed-flamelet"  # one of: premixed-flamelet, diffusion-flamelet
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.premixed_model = "c-eq"  # one of: c-eq, g-eq
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.state_relation = "equi"  # one of: equi, steady-diffusion, diesel-unsteady-flamelet, unsteady-flamelet, fgm
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.import_rif_flamelet(rif_prp_file="file-name", rif_flamelet_file="file-name")
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.import_standard_flamelet(standard_flamelet_file=["file-name"])
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.write_imported_flamelet(write_import_flamelet=True, write_flamelet_file="file-name")
+

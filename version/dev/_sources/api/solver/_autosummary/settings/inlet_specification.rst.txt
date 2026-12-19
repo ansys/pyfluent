@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.inlet_specification, setup.physics.boundaries.inlet_vent.<name>.inlet_specification, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.phase.<name>.inlet_specification, setup.physics.boundaries.inlet_vent.<name>.phase.<name>.inlet_specification, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.inlet_specification, setup.physics.boundaries.intake_fan.<name>.inlet_specification, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.phase.<name>.inlet_specification, setup.physics.boundaries.intake_fan.<name>.phase.<name>.inlet_specification, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.inlet_specification, setup.physics.boundaries.pressure_inlet.<name>.inlet_specification, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.phase.<name>.inlet_specification, setup.physics.boundaries.pressure_inlet.<name>.phase.<name>.inlet_specification, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.phase.<name>.inlet_specification, setup.boundary_conditions.inlet_vent.<name>.phase.<name>.inlet_specification, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.inlet_specification, setup.boundary_conditions.inlet_vent.<name>.inlet_specification, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.phase.<name>.inlet_specification, setup.boundary_conditions.intake_fan.<name>.phase.<name>.inlet_specification, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.inlet_specification, setup.boundary_conditions.intake_fan.<name>.inlet_specification, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.phase.<name>.inlet_specification, setup.boundary_conditions.pressure_inlet.<name>.phase.<name>.inlet_specification, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.inlet_specification, setup.boundary_conditions.pressure_inlet.<name>.inlet_specification
+
+.. _inlet_specification:
+
+inlet_specification
+===================
+
+.. _inlet_specification_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_9>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`phase <phase_10>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_inlet <pressure_inlet>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_inlet <pressure_inlet>`\ ``["name"]``.\ :ref:`phase <phase_22>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`inlet_vent <inlet_vent_1>`\ ``["name"]``.\ :ref:`phase <phase_33>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`inlet_vent <inlet_vent_1>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_34>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`inlet_specification <inlet_specification>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inlet_specification
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <inlet_specification_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.inlet_vent["name"].inlet_specification = "Total Pressure and Temperature"  # one of: Total Pressure and Temperature, Static Pressure and Temperature
+

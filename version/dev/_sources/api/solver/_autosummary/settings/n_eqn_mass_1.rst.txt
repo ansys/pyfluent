@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model.n_eqn_mass, setup.models.battery.advanced_models.particle_ejecta_model.n_eqn_mass
+
+.. _n_eqn_mass_1:
+
+n_eqn_mass
+==========
+
+.. _n_eqn_mass_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`particle_ejecta_model <particle_ejecta_model>`.\ :ref:`n_eqn_mass <n_eqn_mass_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.n_eqn_mass_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model.n_eqn_mass = [1.0]
+

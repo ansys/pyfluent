@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.radiation_interaction, setup.models.species.soot.radiation_interaction, solver_session.settings.setup.models.species.soot.radiation_interaction.radio_soot, setup.models.species.soot.radiation_interaction.radio_soot
+
+.. _radiation_interaction:
+
+radiation_interaction
+=====================
+
+.. _radiation_interaction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`radiation_interaction <radiation_interaction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.radiation_interaction
+
+.. rubric:: Attributes
+
+==============================   ====================================================
+
+Attribute                                                                     Summary
+
+==============================   ====================================================
+:ref:`radio_soot <radio_soot>`   Enable interaction between soot and radiation model.
+
+==============================   ====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.radiation_interaction.radio_soot = True
+

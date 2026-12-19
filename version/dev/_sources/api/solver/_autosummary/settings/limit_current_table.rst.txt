@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table, setup.models.battery.ntgk_model_settings.limit_current_table
+
+.. _limit_current_table:
+
+limit_current_table
+===================
+
+.. _limit_current_table_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`limit_current_table <limit_current_table>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.limit_current_table
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`print_table <print_table_3>`                       3D table-printing command.
+
+:ref:`read_table <read_table_3>`                          3D Reading table command.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+:ref:`write_table <write_table_3>`                        Writing 3D table command.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.print_table()
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.read_table(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.resize(size=1)
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.write_table(file_name="file-name")
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table[0]
+

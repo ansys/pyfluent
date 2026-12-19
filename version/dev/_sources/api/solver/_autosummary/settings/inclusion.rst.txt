@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _inclusion:
+
+inclusion
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inclusion
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: hexahedron, sphere, cylinder
+   # inclusion: one of: inside, outside
+   solver_session.settings.design.utilities.create_region_clip_surface(surface_name="name", type="hexahedron", inclusion="inside", input_coordinates=[1.0], surfaces=["name"])
+

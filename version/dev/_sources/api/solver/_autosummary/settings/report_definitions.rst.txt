@@ -1,0 +1,95 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions, solution.report_definitions, solver_session.settings.solution.report_definitions.mesh, solution.report_definitions.mesh, solver_session.settings.solution.report_definitions.surface, solution.report_definitions.surface, solver_session.settings.solution.report_definitions.volume, solution.report_definitions.volume, solver_session.settings.solution.report_definitions.force, solution.report_definitions.force, solver_session.settings.solution.report_definitions.lift, solution.report_definitions.lift, solver_session.settings.solution.report_definitions.drag, solution.report_definitions.drag, solver_session.settings.solution.report_definitions.moment, solution.report_definitions.moment, solver_session.settings.solution.report_definitions.time, solution.report_definitions.time, solver_session.settings.solution.report_definitions.flux, solution.report_definitions.flux, solver_session.settings.solution.report_definitions.vbm, solution.report_definitions.vbm, solver_session.settings.solution.report_definitions.injection, solution.report_definitions.injection, solver_session.settings.solution.report_definitions.user_defined, solution.report_definitions.user_defined, solver_session.settings.solution.report_definitions.aeromechanics, solution.report_definitions.aeromechanics, solver_session.settings.solution.report_definitions.icing, solution.report_definitions.icing, solver_session.settings.solution.report_definitions.expression, solution.report_definitions.expression, solver_session.settings.solution.report_definitions.single_valued_expression, solution.report_definitions.single_valued_expression, solver_session.settings.solution.report_definitions.custom, solution.report_definitions.custom
+
+.. _report_definitions:
+
+report_definitions
+==================
+
+.. _report_definitions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_definitions
+
+.. rubric:: Attributes
+
+==========================================================   ===================================================
+
+Attribute                                                                                                Summary
+
+==========================================================   ===================================================
+:ref:`aeromechanics <aeromechanics>`                         Create a new or edit an existing report definition.
+
+:ref:`custom <custom>`                                       Create a new or edit an existing report definition.
+
+:ref:`drag <drag_1>`                                                                 The report definition type.
+
+:ref:`expression <expression_7>`                             Create a new or edit an existing report definition.
+
+:ref:`flux <flux_1>`                                                                 The report definition type.
+
+:ref:`force <force>`                                                                 The report definition type.
+
+:ref:`icing <icing_4>`                                       Create a new or edit an existing report definition.
+
+:ref:`injection <injection_2>`                               Create a new or edit an existing report definition.
+
+:ref:`lift <lift_1>`                                                                 The report definition type.
+
+:ref:`mesh <mesh_1>`                                                                 The report definition type.
+
+:ref:`moment <moment>`                                                               The report definition type.
+
+:ref:`single_valued_expression <single_valued_expression>`                           The report definition type.
+
+:ref:`surface <surface_1>`                                                           The report definition type.
+
+:ref:`time <time_1>`                                         Create a new or edit an existing report definition.
+
+:ref:`user_defined <user_defined_21>`                                                The report definition type.
+
+:ref:`vbm <vbm>`                                                                     The report definition type.
+
+:ref:`volume <volume_3>`                                                             The report definition type.
+
+==========================================================   ===================================================
+
+.. rubric:: Methods
+
+================================   =====================================
+
+Method                                                           Summary
+
+================================   =====================================
+:ref:`compute <compute_3>`               Compute and view the net value.
+
+:ref:`copy <copy_2>`               Create a copy of a report definition.
+
+:ref:`delete <delete_11>`                      Delete specified objects.
+
+:ref:`delete_all <delete_all_5>`      Delete all the report definitions.
+
+================================   =====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.compute(report_defs=["name"])
+
+   solver_session.settings.solution.report_definitions.copy(copy_from="name", copy_to="name")
+
+   solver_session.settings.solution.report_definitions.delete(name_list=["name"])
+
+   solver_session.settings.solution.report_definitions.delete_all()
+

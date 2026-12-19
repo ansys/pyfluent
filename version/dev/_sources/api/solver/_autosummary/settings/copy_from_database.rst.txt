@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.copy_from_database, setup.materials.copy_from_database
+
+.. _copy_from_database:
+
+copy_from_database
+==================
+
+.. _copy_from_database_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`copy_from_database <copy_from_database>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.copy_from_database
+
+.. rubric:: Arguments
+
+==========================================   =================================================================================================
+
+Argument                                                                                                                               Summary
+
+==========================================   =================================================================================================
+:ref:`copy_by_formula <copy_by_formula_1>`   Deprecated placeholder kept for backward compatibility with the legacy `form?` argument; ignored.
+
+:ref:`database_type <database_type>`                                                                                        Material database.
+
+:ref:`material_names <material_names>`                                                               The material names to copy from database.
+
+:ref:`material_type <material_type>`                                                                      Material type to copy from database.
+
+:ref:`user_db_name <user_db_name_1>`                                                                               User-defined database name.
+
+==========================================   =================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # database_type: one of: fluent-database, granta-mds, user-defined
+   # material_type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.copy_from_database(database_type="fluent-database", user_db_name="data-file-name", material_type="all-type", copy_by_formula=True, material_names=["name"])
+

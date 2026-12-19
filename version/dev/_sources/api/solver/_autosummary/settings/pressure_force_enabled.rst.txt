@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.pressure_force_enabled, setup.models.discrete_phase.physical_models.particle_forces.pressure_force_enabled
+
+.. _pressure_force_enabled:
+
+pressure_force_enabled
+======================
+
+.. _pressure_force_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`particle_forces <particle_forces>`.\ :ref:`pressure_force_enabled <pressure_force_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_force_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.pressure_force_enabled = True
+

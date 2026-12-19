@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations, results.animations, solver_session.settings.results.animations.playback, results.animations.playback, solver_session.settings.results.animations.scene_animation, results.animations.scene_animation
+
+.. _animations:
+
+animations
+==========
+
+.. _animations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.animations
+
+.. rubric:: Attributes
+
+========================================   =====================================================
+
+Attribute                                                                                Summary
+
+========================================   =====================================================
+:ref:`playback <playback>`                 Control the playback settings of animation sequences.
+
+:ref:`scene_animation <scene_animation>`                       Keyframe animation option object.
+
+========================================   =====================================================
+

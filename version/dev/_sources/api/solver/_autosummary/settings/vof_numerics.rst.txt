@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.vof_numerics, solution.methods.vof_numerics, solver_session.settings.solution.methods.vof_numerics.high_order_rc, solution.methods.vof_numerics.high_order_rc, solver_session.settings.solution.methods.vof_numerics.high_order_rc_hybrid_treatment, solution.methods.vof_numerics.high_order_rc_hybrid_treatment, solver_session.settings.solution.methods.vof_numerics.force_treatment_of_unsteady_rc, solution.methods.vof_numerics.force_treatment_of_unsteady_rc, solver_session.settings.solution.methods.vof_numerics.unstructured_var_presto_scheme, solution.methods.vof_numerics.unstructured_var_presto_scheme, solver_session.settings.solution.methods.vof_numerics.new_framework_for_vof_specific_node_based_treatment, solution.methods.vof_numerics.new_framework_for_vof_specific_node_based_treatment
+
+.. _vof_numerics:
+
+vof_numerics
+============
+
+.. _vof_numerics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`vof_numerics <vof_numerics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vof_numerics
+
+.. rubric:: Attributes
+
+================================================================================================================   ===========================================================================
+
+Attribute                                                                                                                                                                              Summary
+
+================================================================================================================   ===========================================================================
+:ref:`force_treatment_of_unsteady_rc <force_treatment_of_unsteady_rc>`                                             Enable/disable use of forced treatment of unsteady terms in Rhie-Chow flux.
+
+:ref:`high_order_rc <high_order_rc>`                                                                                                 Use low order velocity interpolation in flux calculation.
+
+:ref:`high_order_rc_hybrid_treatment <high_order_rc_hybrid_treatment>`                                                   Enable/disable use of hybrid treatment for high order Rhie-Chow flux.
+
+:ref:`new_framework_for_vof_specific_node_based_treatment <new_framework_for_vof_specific_node_based_treatment>`          Enable/disable new framework for vof specific node based treatments.
+
+:ref:`unstructured_var_presto_scheme <unstructured_var_presto_scheme>`                                                   Enable/disable use of unstructured variant of PRESTO pressure scheme.
+
+================================================================================================================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.vof_numerics.force_treatment_of_unsteady_rc = True
+   solver_session.settings.solution.methods.vof_numerics.high_order_rc = True
+   solver_session.settings.solution.methods.vof_numerics.high_order_rc_hybrid_treatment = True
+   solver_session.settings.solution.methods.vof_numerics.new_framework_for_vof_specific_node_based_treatment = True
+   solver_session.settings.solution.methods.vof_numerics.unstructured_var_presto_scheme = True
+

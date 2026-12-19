@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions
+
+.. _auxiliary_fluid:
+
+auxiliary_fluid
+===============
+
+.. _auxiliary_fluid_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auxiliary_fluid
+
+.. rubric:: Attributes
+
+==========================================   ===============================================
+
+Attribute                                                                            Summary
+
+==========================================   ===============================================
+:ref:`inlet_conditions <inlet_conditions>`   The auxiliary fluid inlet condition parameters.
+
+:ref:`method <method_3>`                                The auxiliary fluid property method.
+
+==========================================   ===============================================
+

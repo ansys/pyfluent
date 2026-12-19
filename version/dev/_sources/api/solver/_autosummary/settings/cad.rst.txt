@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change.export.cad, design.design_tool.design_change.export.cad, solver_session.settings.design.parameterize_and_explore.design_change.export.cad, design.parameterize_and_explore.design_change.export.cad, solver_session.settings.design.gradient_based.design_tool.design_change.export.cad, design.gradient_based.design_tool.design_change.export.cad
+
+.. _cad:
+
+cad
+===
+
+.. _cad_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`.\ :ref:`cad <cad>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`.\ :ref:`cad <cad>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`export <export_2>`.\ :ref:`cad <cad>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cad
+
+.. rubric:: Arguments
+
+====================================================   =================================================================================================================
+
+Argument                                                                                                                                                         Summary
+
+====================================================   =================================================================================================================
+:ref:`base_cad <base_cad>`                                                                                                            Base CAD file that will be warped.
+
+:ref:`base_stl <base_stl>`                                                                                                 Base STL file matching the base CAD surfaces.
+
+:ref:`cad_feature_tolerance <cad_feature_tolerance>`                                                  CAD Feature Tolerance. Recommended 1/10 of minimum feature length.
+
+:ref:`detach_bodies <detach_bodies>`                                                          Detach original bodies before warp, which takes longer but is more robust.
+
+:ref:`new_body_suffix <new_body_suffix>`                                                                                      Suffix for the new bodies in the CAD file.
+
+:ref:`new_cad <new_cad>`                                                                                                    New CAD file containing the warped surfaces.
+
+:ref:`new_stl <new_stl>`                                                                                                    New STL file containing the warped surfaces.
+
+:ref:`remove_inputs <remove_inputs>`                   Remove inputs after warp. Keep the inputs to visualize and compare the resulting CAD from the input CAD and STLs.
+
+:ref:`units <units_3>`                                                                                                                            Units of the base CAD.
+
+====================================================   =================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <cad_access>` listed above.
+
+.. code-block:: python
+
+   # units: one of: mm, cm, m, in, ft
+   solver_session.settings.design.design_tool.design_change.export.cad(base_cad="file-name", base_stl="file-name", new_stl="file-name", new_cad="file-name", cad_feature_tolerance=1.0, units="mm", detach_bodies=True, remove_inputs=True, new_body_suffix="name")
+

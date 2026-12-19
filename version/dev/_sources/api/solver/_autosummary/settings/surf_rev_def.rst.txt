@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def, setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.origin, setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.origin, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.axis, setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.axis
+
+.. _surf_rev_def:
+
+surf_rev_def
+============
+
+.. _surf_rev_def_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`surf_rev_def <surf_rev_def>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surf_rev_def
+
+.. rubric:: Attributes
+
+========================   ===============
+
+Attribute                          Summary
+
+========================   ===============
+:ref:`axis <axis_8>`         'axis' child.
+
+:ref:`origin <origin_8>`   'origin' child.
+
+========================   ===============
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.surf_rev_def.axis = [1.0]
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.surf_rev_def.origin = [1.0]
+

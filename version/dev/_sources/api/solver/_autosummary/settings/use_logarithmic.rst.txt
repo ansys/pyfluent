@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.use_logarithmic, results.report.discrete_phase.histogram.reduction.setup_reduction.use_logarithmic
+
+.. _use_logarithmic:
+
+use_logarithmic
+===============
+
+.. _use_logarithmic_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`.\ :ref:`setup_reduction <setup_reduction>`.\ :ref:`use_logarithmic <use_logarithmic>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_logarithmic
+
+.. rubric:: Arguments
+
+================================   ====================================================================================
+
+Argument                                                                                                        Summary
+
+================================   ====================================================================================
+:ref:`enable_log <enable_log>`     Toggle the use of logarithmic scaling for a specific variable in the data reduction.
+
+:ref:`sample_var <sample_var_3>`     Pick a sample variable for which to use logarithmic scaling in the data reduction.
+
+================================   ====================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.use_logarithmic(sample_var="name", enable_log=True)
+

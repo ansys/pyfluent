@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.pressure_drop, design.observables.definitions.pressure_drop, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop, design.gradient_based.observables.definitions.pressure_drop
+
+.. _pressure_drop_1:
+
+pressure_drop
+=============
+
+.. _pressure_drop_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`pressure_drop <pressure_drop_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`pressure_drop <pressure_drop_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_drop_1
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <pressure_drop_1_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.design.observables.definitions.pressure_drop.get_object_names()
+   solver_session.settings.design.observables.definitions.pressure_drop["name"]
+

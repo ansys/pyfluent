@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.pack_builder.nci_face_list, setup.models.battery.tool_kits.pack_builder.nci_face_list
+
+.. _nci_face_list:
+
+nci_face_list
+=============
+
+.. _nci_face_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`pack_builder <pack_builder>`.\ :ref:`nci_face_list <nci_face_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nci_face_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.nci_face_list = ["name"]
+

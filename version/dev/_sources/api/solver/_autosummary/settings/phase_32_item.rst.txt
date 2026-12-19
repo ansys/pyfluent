@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>, setup.boundary_conditions.fan.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification, setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification, setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.discrete_phase, setup.boundary_conditions.fan.<name>.phase.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.geometry, setup.boundary_conditions.fan.<name>.phase.<name>.geometry
+
+.. _phase_32_item:
+
+phase_item
+==========
+
+.. _phase_32_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_32_item
+
+.. rubric:: Attributes
+
+==================================================================   ======================================================
+
+Attribute                                                                                                           Summary
+
+==================================================================   ======================================================
+:ref:`discrete_phase <discrete_phase_3>`                                                           Discrete Phase settings.
+
+:ref:`geometry <geometry_8>`                                         Allows to change geometry model variables or settings.
+
+:ref:`pressure_jump_specification <pressure_jump_specification>`                      Pressure jump specification settings.
+
+:ref:`swirl_velocity_specification <swirl_velocity_specification>`                   Swirl Velocity specification settings.
+
+==================================================================   ======================================================
+

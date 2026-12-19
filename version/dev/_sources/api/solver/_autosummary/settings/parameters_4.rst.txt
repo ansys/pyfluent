@@ -1,0 +1,115 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.parameters, setup.models.echemistry.electrolysis.parameters, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_mech, setup.models.echemistry.electrolysis.parameters.anode_mech, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jref, setup.models.echemistry.electrolysis.parameters.anode_jref, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jea, setup.models.echemistry.electrolysis.parameters.anode_jea, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_tref, setup.models.echemistry.electrolysis.parameters.anode_tref, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_cref, setup.models.echemistry.electrolysis.parameters.anode_cref, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_exp, setup.models.echemistry.electrolysis.parameters.anode_exp, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_ex_a, setup.models.echemistry.electrolysis.parameters.anode_ex_a, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_ex_c, setup.models.echemistry.electrolysis.parameters.anode_ex_c, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_mech, setup.models.echemistry.electrolysis.parameters.cathode_mech, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_jref, setup.models.echemistry.electrolysis.parameters.cathode_jref, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_jea, setup.models.echemistry.electrolysis.parameters.cathode_jea, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_tref, setup.models.echemistry.electrolysis.parameters.cathode_tref, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_cref, setup.models.echemistry.electrolysis.parameters.cathode_cref, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_exp, setup.models.echemistry.electrolysis.parameters.cathode_exp, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_ex_a, setup.models.echemistry.electrolysis.parameters.cathode_ex_a, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_ex_c, setup.models.echemistry.electrolysis.parameters.cathode_ex_c, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_stde, setup.models.echemistry.electrolysis.parameters.anode_stde, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_stde, setup.models.echemistry.electrolysis.parameters.cathode_stde, solver_session.settings.setup.models.echemistry.electrolysis.parameters.std_tem, setup.models.echemistry.electrolysis.parameters.std_tem, solver_session.settings.setup.models.echemistry.electrolysis.parameters.std_pre, setup.models.echemistry.electrolysis.parameters.std_pre, solver_session.settings.setup.models.echemistry.electrolysis.parameters.open_voltage, setup.models.echemistry.electrolysis.parameters.open_voltage, solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_entro, setup.models.echemistry.electrolysis.parameters.anode_entro, solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_entro, setup.models.echemistry.electrolysis.parameters.cathode_entro, solver_session.settings.setup.models.echemistry.electrolysis.parameters.evaporation_rate, setup.models.echemistry.electrolysis.parameters.evaporation_rate, solver_session.settings.setup.models.echemistry.electrolysis.parameters.condensation_rate, setup.models.echemistry.electrolysis.parameters.condensation_rate, solver_session.settings.setup.models.echemistry.electrolysis.parameters.osmoticdrag_coeff, setup.models.echemistry.electrolysis.parameters.osmoticdrag_coeff
+
+.. _parameters_4:
+
+parameters
+==========
+
+.. _parameters_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`parameters <parameters_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_4
+
+.. rubric:: Attributes
+
+============================================   ==========================================
+
+Attribute                                                                         Summary
+
+============================================   ==========================================
+:ref:`anode_cref <anode_cref>`                   Anode Reference Concentration (kmol/m3).
+
+:ref:`anode_entro <anode_entro>`                      Anode Reaction Entropy (j/kgmol-k).
+
+:ref:`anode_ex_a <anode_ex_a>`                             Anode Exchange Coefficient(a).
+
+:ref:`anode_ex_c <anode_ex_c>`                             Anode Exchange Coefficient(c).
+
+:ref:`anode_exp <anode_exp>`                                Anode Concentration Exponent.
+
+:ref:`anode_jea <anode_jea>`                             Anode Activation Energy (J/mol).
+
+:ref:`anode_jref <anode_jref>`                    Anode Reference Current Density (A/m2).
+
+:ref:`anode_mech <anode_mech>`                          Anode Electrochemistry Mechanism.
+
+:ref:`anode_stde <anode_stde>`                             Anode Half-Cell Potential (V).
+
+:ref:`anode_tref <anode_tref>`                           Anode Reference Temperature (K).
+
+:ref:`cathode_cref <cathode_cref>`             Cathode Reference Concentration (kmol/m3).
+
+:ref:`cathode_entro <cathode_entro>`                Cathode Reaction Entropy (j/kgmol-k).
+
+:ref:`cathode_ex_a <cathode_ex_a>`                       Cathode Exchange Coefficient(a).
+
+:ref:`cathode_ex_c <cathode_ex_c>`                       Cathode Exchange Coefficient(c).
+
+:ref:`cathode_exp <cathode_exp>`                          Cathode Concentration Exponent.
+
+:ref:`cathode_jea <cathode_jea>`                       Cathode Activation Energy (J/mol).
+
+:ref:`cathode_jref <cathode_jref>`              Cathode Reference Current Density (A/m2).
+
+:ref:`cathode_mech <cathode_mech>`                    Cathode Electrochemistry Mechanism.
+
+:ref:`cathode_stde <cathode_stde>`                       Cathode Half-Cell Potential (V).
+
+:ref:`cathode_tref <cathode_tref>`                     Cathode Reference Temperature (K).
+
+:ref:`condensation_rate <condensation_rate>`                     Condensation Rate (1/s).
+
+:ref:`evaporation_rate <evaporation_rate>`                         Vaporation Rate (1/s).
+
+:ref:`open_voltage <open_voltage>`                              Open-Circuit Voltage (V).
+
+:ref:`osmoticdrag_coeff <osmoticdrag_coeff>`                Modification to Osmotic Drag.
+
+:ref:`std_pre <std_pre>`                                    Standard State Pressure (Pa).
+
+:ref:`std_tem <std_tem>`                                  Standard State Temperature (K).
+
+============================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_cref = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_entro = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_ex_a = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_ex_c = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_exp = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jea = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jref = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_mech = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_stde = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_tref = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_cref = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_entro = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_ex_a = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_ex_c = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_exp = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_jea = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_jref = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_mech = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_stde = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.cathode_tref = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.condensation_rate = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.evaporation_rate = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.open_voltage = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.osmoticdrag_coeff = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.std_pre = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.std_tem = 1.0
+

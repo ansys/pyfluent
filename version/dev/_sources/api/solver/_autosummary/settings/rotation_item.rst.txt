@@ -1,0 +1,72 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>, design.design_tool.design_conditions.definitions.rotation.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>.name, design.design_tool.design_conditions.definitions.rotation.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>.surfaces, design.design_tool.design_conditions.definitions.rotation.<name>.surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>.location, design.design_tool.design_conditions.definitions.rotation.<name>.location, solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>.angle, design.design_tool.design_conditions.definitions.rotation.<name>.angle, solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>.origin, design.design_tool.design_conditions.definitions.rotation.<name>.origin, solver_session.settings.design.design_tool.design_conditions.definitions.rotation.<name>.axis, design.design_tool.design_conditions.definitions.rotation.<name>.axis, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.name, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.surfaces, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.location, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.location, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.angle, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.angle, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.origin, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.origin, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.axis, design.parameterize_and_explore.design_conditions.definitions.rotation.<name>.axis, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.surfaces, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.location, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.location, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.angle, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.angle, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.origin, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.origin, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.axis, design.gradient_based.design_tool.design_conditions.definitions.rotation.<name>.axis
+
+.. _rotation_item:
+
+rotation_item
+=============
+
+.. _rotation_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`rotation <rotation>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`rotation <rotation>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`rotation <rotation>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotation_item
+
+.. rubric:: Attributes
+
+============================   ==========================
+
+Attribute                                         Summary
+
+============================   ==========================
+:ref:`angle <angle_8>`         Prescribed rotation angle.
+
+:ref:`axis <axis_12>`               Rotation axis vector.
+
+:ref:`location <location_6>`                  The object.
+
+:ref:`name <name_5>`                  Name of the object.
+
+:ref:`origin <origin_12>`         Rotation origin vector.
+
+:ref:`surfaces <surfaces_1>`                     Surface.
+
+============================   ==========================
+
+.. rubric:: Methods
+
+==============================   ================================================================================
+
+Method                                                                                                    Summary
+
+==============================   ================================================================================
+:ref:`display <display_18>`                                                             Display design condition.
+
+:ref:`get_center <get_center>`   Set the origin fields to the coordinates of the center of the selected surfaces.
+
+==============================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <rotation_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.rotation["name"].axis = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.rotation["name"].name = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.rotation["name"].origin = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.rotation["name"].surfaces = ["name"]
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.rotation["name"].display()
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.rotation["name"].get_center()
+

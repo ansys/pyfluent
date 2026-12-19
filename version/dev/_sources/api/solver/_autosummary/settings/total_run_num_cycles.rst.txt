@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_run_num_cycles, setup.models.battery.tool_kits.standalone_echem_model.total_run_num_cycles
+
+.. _total_run_num_cycles:
+
+total_run_num_cycles
+====================
+
+.. _total_run_num_cycles_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`standalone_echem_model <standalone_echem_model>`.\ :ref:`total_run_num_cycles <total_run_num_cycles>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.total_run_num_cycles
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.total_run_num_cycles = 1.0
+

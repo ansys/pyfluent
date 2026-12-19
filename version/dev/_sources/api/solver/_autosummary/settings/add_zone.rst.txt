@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.advanced.contact_resis.add_zone, setup.models.echemistry.electrolysis.advanced.contact_resis.add_zone, solver_session.settings.setup.models.battery.advanced_models.contact_resistance.add_zone, setup.models.battery.advanced_models.contact_resistance.add_zone
+
+.. _add_zone:
+
+add_zone
+========
+
+.. _add_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`advanced <advanced_1>`.\ :ref:`contact_resis <contact_resis>`.\ :ref:`add_zone <add_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`contact_resistance <contact_resistance>`.\ :ref:`add_zone <add_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_zone
+
+.. rubric:: Arguments
+
+==============================   ================================
+
+Argument                                                  Summary
+
+==============================   ================================
+:ref:`value <value_16>`              Value in add-zone operation.
+
+:ref:`zone_name <zone_name_6>`   Zone name in add-zone operation.
+
+==============================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <add_zone_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.contact_resis.add_zone(zone_name="name", value=1.0)
+

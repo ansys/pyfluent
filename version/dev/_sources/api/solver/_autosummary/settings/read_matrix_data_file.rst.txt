@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.table_file_manager.read_matrix_data_file, file.table_file_manager.read_matrix_data_file
+
+.. _read_matrix_data_file:
+
+read_matrix_data_file
+=====================
+
+.. _read_matrix_data_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`table_file_manager <table_file_manager>`.\ :ref:`read_matrix_data_file <read_matrix_data_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_matrix_data_file
+
+.. rubric:: Arguments
+
+======================================   ===========================================
+
+Argument                                                                     Summary
+
+======================================   ===========================================
+:ref:`component_name <component_name>`   The component name to store matrix data in.
+
+:ref:`file_name <file_name_1_7>`                      Filename for matrix data file.
+
+======================================   ===========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.table_file_manager.read_matrix_data_file(file_name="data-file-name", component_name="name")
+

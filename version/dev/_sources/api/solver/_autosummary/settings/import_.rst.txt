@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.import_, file.import_, solver_session.settings.file.import_.create_zones_from_ccl, file.import_.create_zones_from_ccl
+
+.. _import_:
+
+import_
+=======
+
+.. _import__access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`import_ <import_>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_
+
+.. rubric:: Attributes
+
+====================================================   ================================================================
+
+Attribute                                                                                                       Summary
+
+====================================================   ================================================================
+:ref:`create_zones_from_ccl <create_zones_from_ccl>`   Specifies whether to create zones from the physics data objects.
+
+====================================================   ================================================================
+
+.. rubric:: Methods
+
+==========================================================   ========================================================
+
+Method                                                                                                        Summary
+
+==========================================================   ========================================================
+:ref:`chemkin_report_each_line <chemkin_report_each_line>`   Choose whether or not to report after reading each line.
+
+:ref:`import_fmu <import_fmu>`                                                                     Import a FMU file.
+
+:ref:`read <read_1>`                                                        Select the file type and import the file.
+
+==========================================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.import_.create_zones_from_ccl = True
+
+   solver_session.settings.file.import_.chemkin_report_each_line(report_each_line=True)
+
+   solver_session.settings.file.import_.import_fmu(file_name="file-name")
+
+   # file_type: one of: mechanical-apdl-input, mechanical-apdl-result, abaqus-fil, abaqus-input, abaqus-odb, cfx-definition, cfx-result, cgns-mesh, cgns-mesh-data, import-fidap, import-fluent4-case, import-gambit, import-hypermesh, import-ensight, import-ideas-universal, lstc-input, lstc-state, import-marc-post, nastran-bulkdata, nastran-output2, partition-metis, partition-metis-zone, patran-neutral, plot3d-mesh, tecplot-mesh, gtm-files, import-ptc-mechanica, import-prebfc-structured
+   solver_session.settings.file.import_.read(file_type="mechanical-apdl-input", file_name="file-name")
+

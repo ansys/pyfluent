@@ -1,0 +1,86 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt, mesh.adapt, solver_session.settings.mesh.adapt.refinement_criteria, mesh.adapt.refinement_criteria, solver_session.settings.mesh.adapt.coarsening_criteria, mesh.adapt.coarsening_criteria, solver_session.settings.mesh.adapt.manual_refinement_criteria, mesh.adapt.manual_refinement_criteria, solver_session.settings.mesh.adapt.manual_coarsening_criteria, mesh.adapt.manual_coarsening_criteria, solver_session.settings.mesh.adapt.set, mesh.adapt.set, solver_session.settings.mesh.adapt.profile, mesh.adapt.profile, solver_session.settings.mesh.adapt.free_hierarchy, mesh.adapt.free_hierarchy, solver_session.settings.mesh.adapt.manage_criteria, mesh.adapt.manage_criteria, solver_session.settings.mesh.adapt.predefined_criteria, mesh.adapt.predefined_criteria, solver_session.settings.mesh.adapt.multi_layer_refinement, mesh.adapt.multi_layer_refinement, solver_session.settings.mesh.adapt.geometry, mesh.adapt.geometry
+
+.. _adapt:
+
+adapt
+=====
+
+.. _adapt_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adapt
+
+.. rubric:: Attributes
+
+==============================================================   ==============================================
+
+Attribute                                                                                               Summary
+
+==============================================================   ==============================================
+:ref:`coarsening_criteria <coarsening_criteria>`                           Expression for coarsening criterion.
+
+:ref:`free_hierarchy <free_hierarchy>`                                           Delete the adaption hierarchy.
+
+:ref:`geometry <geometry_2>`                                                      The adaption geometry object.
+
+:ref:`manage_criteria <manage_criteria>`                               The adaption criteria management object.
+
+:ref:`manual_coarsening_criteria <manual_coarsening_criteria>`      Expression for manual coarsening criterion.
+
+:ref:`manual_refinement_criteria <manual_refinement_criteria>`      Expression for manual refinement criterion.
+
+:ref:`multi_layer_refinement <multi_layer_refinement>`           The multiple boundary layer refinement object.
+
+:ref:`predefined_criteria <predefined_criteria>`                                The predefined criteria object.
+
+:ref:`profile <profile>`                                                           The adaption profile object.
+
+:ref:`refinement_criteria <refinement_criteria>`                           Expression for refinement criterion.
+
+:ref:`set <set>`                                                                       The adaption set object.
+
+==============================================================   ==============================================
+
+.. rubric:: Methods
+
+======================================================   ============================================================
+
+Method                                                                                                        Summary
+
+======================================================   ============================================================
+:ref:`adapt_mesh <adapt_mesh>`                           Adapt the mesh based on set refinement/coarsening criterion.
+
+:ref:`display_adaption_cells <display_adaption_cells>`                Display cells marked for refinement/coarsening.
+
+:ref:`list_adaption_cells <list_adaption_cells>`           List the number of cells marked for refinement/coarsening.
+
+======================================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.coarsening_criteria = "name"
+   solver_session.settings.mesh.adapt.free_hierarchy = True
+   solver_session.settings.mesh.adapt.manual_coarsening_criteria = "name"
+   solver_session.settings.mesh.adapt.manual_refinement_criteria = "name"
+   solver_session.settings.mesh.adapt.profile = "name"
+   solver_session.settings.mesh.adapt.refinement_criteria = "name"
+
+   solver_session.settings.mesh.adapt.adapt_mesh()
+
+   solver_session.settings.mesh.adapt.display_adaption_cells()
+
+   solver_session.settings.mesh.adapt.list_adaption_cells()
+

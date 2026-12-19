@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _standard_flamelet_file:
+
+standard_flamelet_file
+======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.standard_flamelet_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.import_standard_flamelet(standard_flamelet_file=["file-name"])
+

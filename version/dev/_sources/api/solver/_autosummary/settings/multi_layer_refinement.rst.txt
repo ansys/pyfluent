@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.multi_layer_refinement, mesh.adapt.multi_layer_refinement, solver_session.settings.mesh.adapt.multi_layer_refinement.type, mesh.adapt.multi_layer_refinement.type, solver_session.settings.mesh.adapt.multi_layer_refinement.layer_count, mesh.adapt.multi_layer_refinement.layer_count, solver_session.settings.mesh.adapt.multi_layer_refinement.boundary_list, mesh.adapt.multi_layer_refinement.boundary_list
+
+.. _multi_layer_refinement:
+
+multi_layer_refinement
+======================
+
+.. _multi_layer_refinement_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`multi_layer_refinement <multi_layer_refinement>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multi_layer_refinement
+
+.. rubric:: Attributes
+
+======================================   ======================
+
+Attribute                                               Summary
+
+======================================   ======================
+:ref:`boundary_list <boundary_list_1>`   'boundary_list' child.
+
+:ref:`layer_count <layer_count_1>`                 Layer Count.
+
+:ref:`type <type_2>`                              'type' child.
+
+======================================   ======================
+
+.. rubric:: Methods
+
+================================   =============================================
+
+Method                                                                   Summary
+
+================================   =============================================
+:ref:`refine_mesh <refine_mesh>`   Refine the mesh for multiple boundary layers.
+
+================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.multi_layer_refinement.boundary_list = ["name"]
+   solver_session.settings.mesh.adapt.multi_layer_refinement.layer_count = 1
+
+   solver_session.settings.mesh.adapt.multi_layer_refinement.refine_mesh()
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ntgk_model_settings.internal_resistance_table.read_table, setup.models.battery.ntgk_model_settings.internal_resistance_table.read_table, solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table.read_table, setup.models.battery.ntgk_model_settings.limit_current_table.read_table, solver_session.settings.setup.models.battery.eload_condition.eload_settings.fast_charging_table.read_table, setup.models.battery.eload_condition.eload_settings.fast_charging_table.read_table
+
+.. _read_table_3:
+
+read_table
+==========
+
+.. _read_table_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`internal_resistance_table <internal_resistance_table>`.\ :ref:`read_table <read_table_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`limit_current_table <limit_current_table>`.\ :ref:`read_table <read_table_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`.\ :ref:`eload_settings <eload_settings>`.\ :ref:`fast_charging_table <fast_charging_table>`.\ :ref:`read_table <read_table_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_table_3
+
+.. rubric:: Arguments
+
+=================================   ==========================================
+
+Argument                                                               Summary
+
+=================================   ==========================================
+:ref:`file_name <file_name_1_26>`   File name in the 3D table-reading command.
+
+=================================   ==========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <read_table_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.internal_resistance_table.read_table(file_name="file-name")
+

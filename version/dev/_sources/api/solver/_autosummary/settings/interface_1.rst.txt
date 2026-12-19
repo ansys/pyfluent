@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.interface.<name>.interface, setup.physics.boundaries.interface.<name>.interface, solver_session.settings.setup.physics.boundaries.interface.<name>.interface.non_overlap_zone_name, setup.physics.boundaries.interface.<name>.interface.non_overlap_zone_name, solver_session.settings.setup.physics.boundaries.interface.<name>.phase.<name>.interface, setup.physics.boundaries.interface.<name>.phase.<name>.interface, solver_session.settings.setup.physics.boundaries.interface.<name>.phase.<name>.interface.non_overlap_zone_name, setup.physics.boundaries.interface.<name>.phase.<name>.interface.non_overlap_zone_name, solver_session.settings.setup.boundary_conditions.interface.<name>.phase.<name>.interface, setup.boundary_conditions.interface.<name>.phase.<name>.interface, solver_session.settings.setup.boundary_conditions.interface.<name>.phase.<name>.interface.non_overlap_zone_name, setup.boundary_conditions.interface.<name>.phase.<name>.interface.non_overlap_zone_name, solver_session.settings.setup.boundary_conditions.interface.<name>.interface, setup.boundary_conditions.interface.<name>.interface, solver_session.settings.setup.boundary_conditions.interface.<name>.interface.non_overlap_zone_name, setup.boundary_conditions.interface.<name>.interface.non_overlap_zone_name
+
+.. _interface_1:
+
+interface
+=========
+
+.. _interface_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`interface <interface_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`phase <phase_11>`\ ``["name"]``.\ :ref:`interface <interface_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interface <interface_2>`\ ``["name"]``.\ :ref:`phase <phase_35>`\ ``["name"]``.\ :ref:`interface <interface_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interface <interface_2>`\ ``["name"]``.\ :ref:`interface <interface_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interface_1
+
+.. rubric:: Attributes
+
+====================================================   ======================================================================
+
+Attribute                                                                                                             Summary
+
+====================================================   ======================================================================
+:ref:`non_overlap_zone_name <non_overlap_zone_name>`   Name of the non-overlapping zone associated with the interface thread.
+
+====================================================   ======================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <interface_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.interface["name"].interface.non_overlap_zone_name = "name"
+

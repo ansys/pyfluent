@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.tracking.advanced.immediate_tracking_of_spawned_particles_enabled, setup.models.discrete_phase.tracking.advanced.immediate_tracking_of_spawned_particles_enabled
+
+.. _immediate_tracking_of_spawned_particles_enabled:
+
+immediate_tracking_of_spawned_particles_enabled
+===============================================
+
+.. _immediate_tracking_of_spawned_particles_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`tracking <tracking>`.\ :ref:`advanced <advanced>`.\ :ref:`immediate_tracking_of_spawned_particles_enabled <immediate_tracking_of_spawned_particles_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.immediate_tracking_of_spawned_particles_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.tracking.advanced.immediate_tracking_of_spawned_particles_enabled = True
+

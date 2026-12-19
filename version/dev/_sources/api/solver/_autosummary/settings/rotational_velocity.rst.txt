@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.motion.constant_velocity.rotational_velocity, setup.reference_frames.<name>.motion.constant_velocity.rotational_velocity, solver_session.settings.setup.reference_frames.<name>.motion.constant_velocity.rotational_velocity.speed, setup.reference_frames.<name>.motion.constant_velocity.rotational_velocity.speed, solver_session.settings.setup.reference_frames.<name>.motion.constant_velocity.rotational_velocity.rotation_axis, setup.reference_frames.<name>.motion.constant_velocity.rotational_velocity.rotation_axis
+
+.. _rotational_velocity:
+
+rotational_velocity
+===================
+
+.. _rotational_velocity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`motion <motion_1>`.\ :ref:`constant_velocity <constant_velocity>`.\ :ref:`rotational_velocity <rotational_velocity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotational_velocity
+
+.. rubric:: Attributes
+
+====================================   =================================
+
+Attribute                                                        Summary
+
+====================================   =================================
+:ref:`rotation_axis <rotation_axis>`   The axis of the angular rotation.
+
+:ref:`speed <speed_1>`                                The angular speed.
+
+====================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].motion.constant_velocity.rotational_velocity.rotation_axis = [1.0]
+   solver_session.settings.setup.reference_frames["name"].motion.constant_velocity.rotational_velocity.speed = 1.0
+

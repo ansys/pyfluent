@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.vol, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.vol
+
+.. _vol:
+
+vol
+===
+
+.. _vol_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`parameter_estimation_tool <parameter_estimation_tool>`.\ :ref:`thermal_abuse_fitting <thermal_abuse_fitting>`.\ :ref:`vol <vol>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vol
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.vol = 1.0
+

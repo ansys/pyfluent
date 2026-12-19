@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.yplus_star.min_allowed, solution.cell_registers.<name>.type.yplus_star.min_allowed, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.min_allowed, solution.cell_registers.<name>.type.yplus_ystar.min_allowed
+
+.. _min_allowed_1:
+
+min_allowed
+===========
+
+.. _min_allowed_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_star <yplus_star>`.\ :ref:`min_allowed <min_allowed_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_ystar <yplus_ystar_1>`.\ :ref:`min_allowed <min_allowed_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_allowed_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <min_allowed_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.min_allowed = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.model, setup.models.acoustics.model
+
+.. _model_3:
+
+model
+=====
+
+.. _model_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`model <model_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.model = "off"  # one of: off, fwh, broad-band-noise, wave-equation, modal-analysis
+

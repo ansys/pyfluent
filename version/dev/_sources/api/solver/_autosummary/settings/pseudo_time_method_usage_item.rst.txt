@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage.<name>, solution.controls.advanced.expert.pseudo_time_method_usage.<name>, solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage.<name>.enable_pseudo_time_method, solution.controls.advanced.expert.pseudo_time_method_usage.<name>.enable_pseudo_time_method, solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage.<name>.pseudo_time_scale_factor, solution.controls.advanced.expert.pseudo_time_method_usage.<name>.pseudo_time_scale_factor, solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage.<name>.implicit_under_relaxation_factor, solution.controls.advanced.expert.pseudo_time_method_usage.<name>.implicit_under_relaxation_factor
+
+.. _pseudo_time_method_usage_item:
+
+pseudo_time_method_usage_item
+=============================
+
+.. _pseudo_time_method_usage_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`.\ :ref:`pseudo_time_method_usage <pseudo_time_method_usage>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pseudo_time_method_usage_item
+
+.. rubric:: Attributes
+
+==========================================================================   ==================================
+
+Attribute                                                                                               Summary
+
+==========================================================================   ==================================
+:ref:`enable_pseudo_time_method <enable_pseudo_time_method>`                 Enable/disable pseudo time method.
+
+:ref:`implicit_under_relaxation_factor <implicit_under_relaxation_factor>`    Implicit under-relaxation factor.
+
+:ref:`pseudo_time_scale_factor <pseudo_time_scale_factor>`                            Pseudo time scale factor.
+
+==========================================================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage["name"].enable_pseudo_time_method = True
+   solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage["name"].implicit_under_relaxation_factor = 1.0
+   solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage["name"].pseudo_time_scale_factor = 1.0
+

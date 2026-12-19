@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_from_phase, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_from_phase, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_from_phase_species, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_from_phase_species, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_to_phase, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_to_phase, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_to_phase_species, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_to_phase_species, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_method, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_method, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_constant_rate, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_constant_rate, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_boiling_group
+
+.. _mass_transfer_list_item:
+
+mass_transfer_list_item
+=======================
+
+.. _mass_transfer_list_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mass_transfer_list_item
+
+.. rubric:: Attributes
+
+====================================================   ========================================
+
+Attribute                                                                               Summary
+
+====================================================   ========================================
+:ref:`mt_boiling_group <mt_boiling_group>`                Eulerian boiling mass-transfer group.
+
+:ref:`mt_cav_group <mt_cav_group>`                     Group all cavitation related parameters.
+
+:ref:`mt_constant_rate <mt_constant_rate>`                                      Constant value.
+
+:ref:`mt_evap_cond_group <mt_evap_cond_group>`                  Evaporation condensation group.
+
+:ref:`mt_from_phase <mt_from_phase>`                              Mass transfer from-ph object.
+
+:ref:`mt_from_phase_species <mt_from_phase_species>`                              Species list.
+
+:ref:`mt_method <mt_method>`                                       Mass transfer method object.
+
+:ref:`mt_species_group <mt_species_group>`                         Species mass transfer group.
+
+:ref:`mt_to_phase <mt_to_phase>`                                    Mass transfer to-ph object.
+
+:ref:`mt_to_phase_species <mt_to_phase_species>`                                  Species list.
+
+:ref:`mt_udf <mt_udf>`                                                       Mass transfer udf.
+
+====================================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_constant_rate = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_from_phase = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_from_phase_species = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_method = "none"  # one of: none, boiling, constant-rate, cavitation, evaporation-condensation, species-mass-transfer, user-defined, population-balance
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_to_phase = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_to_phase_species = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_udf = "name"
+

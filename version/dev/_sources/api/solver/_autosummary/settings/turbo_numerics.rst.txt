@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.turbo_numerics, solution.methods.turbo_numerics, solver_session.settings.solution.methods.turbo_numerics.enable, solution.methods.turbo_numerics.enable, solver_session.settings.solution.methods.turbo_numerics.options, solution.methods.turbo_numerics.options
+
+.. _turbo_numerics:
+
+turbo_numerics
+==============
+
+.. _turbo_numerics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`turbo_numerics <turbo_numerics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbo_numerics
+
+.. rubric:: Attributes
+
+===========================   =====================================================
+
+Attribute                                                                   Summary
+
+===========================   =====================================================
+:ref:`enable <enable_41>`     Activate/deactivate turbomachinery-specific numerics.
+
+:ref:`options <options_10>`        Turbomachinery-specific numerics options object.
+
+===========================   =====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.turbo_numerics.enable = True
+

@@ -1,0 +1,102 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.performance, setup.turbomachinery.performance, solver_session.settings.setup.turbomachinery.performance.inlets, setup.turbomachinery.performance.inlets, solver_session.settings.setup.turbomachinery.performance.outlets, setup.turbomachinery.performance.outlets, solver_session.settings.setup.turbomachinery.performance.efficiency_type, setup.turbomachinery.performance.efficiency_type, solver_session.settings.setup.turbomachinery.performance.process, setup.turbomachinery.performance.process, solver_session.settings.setup.turbomachinery.performance.efficiency_ratio, setup.turbomachinery.performance.efficiency_ratio, solver_session.settings.setup.turbomachinery.performance.add_efficiency_expression, setup.turbomachinery.performance.add_efficiency_expression, solver_session.settings.setup.turbomachinery.performance.efficiency_expression_name, setup.turbomachinery.performance.efficiency_expression_name, solver_session.settings.setup.turbomachinery.performance.add_total_pressure_ratio_expression, setup.turbomachinery.performance.add_total_pressure_ratio_expression, solver_session.settings.setup.turbomachinery.performance.total_pressure_ratio_expression_name, setup.turbomachinery.performance.total_pressure_ratio_expression_name, solver_session.settings.setup.turbomachinery.performance.add_total_temperature_ratio_expression, setup.turbomachinery.performance.add_total_temperature_ratio_expression, solver_session.settings.setup.turbomachinery.performance.total_temperature_ratio_expression_name, setup.turbomachinery.performance.total_temperature_ratio_expression_name, solver_session.settings.setup.turbomachinery.performance.add_mass_flow_at_inlets_expression, setup.turbomachinery.performance.add_mass_flow_at_inlets_expression, solver_session.settings.setup.turbomachinery.performance.mass_flow_at_inlets_expression_name, setup.turbomachinery.performance.mass_flow_at_inlets_expression_name, solver_session.settings.setup.turbomachinery.performance.add_mass_flow_at_outlets_expression, setup.turbomachinery.performance.add_mass_flow_at_outlets_expression, solver_session.settings.setup.turbomachinery.performance.mass_flow_at_outlets_expression_name, setup.turbomachinery.performance.mass_flow_at_outlets_expression_name
+
+.. _performance:
+
+performance
+===========
+
+.. _performance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`performance <performance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.performance
+
+.. rubric:: Attributes
+
+========================================================================================   ====================================================================
+
+Attribute                                                                                                                                               Summary
+
+========================================================================================   ====================================================================
+:ref:`add_efficiency_expression <add_efficiency_expression>`                                            Enable/disable definition of expression for efficiency.
+
+:ref:`add_mass_flow_at_inlets_expression <add_mass_flow_at_inlets_expression>`                 Enable/disable definition of expression for mass flow at inlets.
+
+:ref:`add_mass_flow_at_outlets_expression <add_mass_flow_at_outlets_expression>`              Enable/disable definition of expression for mass flow at outlets.
+
+:ref:`add_total_pressure_ratio_expression <add_total_pressure_ratio_expression>`              Enable/disable definition of expression for total pressure ratio.
+
+:ref:`add_total_temperature_ratio_expression <add_total_temperature_ratio_expression>`     Enable/disable definition of expression for total temperature ratio.
+
+:ref:`efficiency_expression_name <efficiency_expression_name>`                                                       Name of the new expression for efficiency.
+
+:ref:`efficiency_ratio <efficiency_ratio>`                                                                                                    Efficiency ratio.
+
+:ref:`efficiency_type <efficiency_type>`                                                                                                       Efficiency type.
+
+:ref:`inlets <inlets>`                                                                                                                          Inlet surfaces.
+
+:ref:`mass_flow_at_inlets_expression_name <mass_flow_at_inlets_expression_name>`                            Name of the new expression for mass flow at inlets.
+
+:ref:`mass_flow_at_outlets_expression_name <mass_flow_at_outlets_expression_name>`                         Name of the new expression for mass flow at outlets.
+
+:ref:`outlets <outlets>`                                                                                                                       Outlet surfaces.
+
+:ref:`process <process>`                                                                                                                          Process type.
+
+:ref:`total_pressure_ratio_expression_name <total_pressure_ratio_expression_name>`                         Name of the new expression for total pressure ratio.
+
+:ref:`total_temperature_ratio_expression_name <total_temperature_ratio_expression_name>`                Name of the new expression for total temperature ratio.
+
+========================================================================================   ====================================================================
+
+.. rubric:: Methods
+
+==============================================   ========================================================
+
+Method                                                                                            Summary
+
+==============================================   ========================================================
+:ref:`define <define>`                                    Define named expressions for turbo performance.
+
+:ref:`define_expressions <define_expressions>`   Define expressions to evaluate turbomachine performance.
+
+==============================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.performance.add_efficiency_expression = True
+   solver_session.settings.setup.turbomachinery.performance.add_mass_flow_at_inlets_expression = True
+   solver_session.settings.setup.turbomachinery.performance.add_mass_flow_at_outlets_expression = True
+   solver_session.settings.setup.turbomachinery.performance.add_total_pressure_ratio_expression = True
+   solver_session.settings.setup.turbomachinery.performance.add_total_temperature_ratio_expression = True
+   solver_session.settings.setup.turbomachinery.performance.efficiency_expression_name = "name"
+   solver_session.settings.setup.turbomachinery.performance.efficiency_ratio = "total-to-total"  # one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.setup.turbomachinery.performance.efficiency_type = "isentropic"  # one of: isentropic, polytropic
+   solver_session.settings.setup.turbomachinery.performance.inlets = ["name"]
+   solver_session.settings.setup.turbomachinery.performance.mass_flow_at_inlets_expression_name = "name"
+   solver_session.settings.setup.turbomachinery.performance.mass_flow_at_outlets_expression_name = "name"
+   solver_session.settings.setup.turbomachinery.performance.outlets = ["name"]
+   solver_session.settings.setup.turbomachinery.performance.process = "expansion"  # one of: expansion, compression
+   solver_session.settings.setup.turbomachinery.performance.total_pressure_ratio_expression_name = "name"
+   solver_session.settings.setup.turbomachinery.performance.total_temperature_ratio_expression_name = "name"
+
+   solver_session.settings.setup.turbomachinery.performance.define()
+
+   # process: one of: expansion, compression
+   # type: one of: isentropic, polytropic
+   # ratio: one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.setup.turbomachinery.performance.define_expressions(inlets=["name"], outlets=["name"], process="expansion", add_eff=True, type="isentropic", ratio="total-to-total", name_eff="name", add_tpr=True, name_tpr="name", add_ttr=True, name_ttr="name", add_mfi=True, name_mfi="name", add_mfo=True, name_mfo="name")
+

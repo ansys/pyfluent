@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _stack_size:
+
+stack_size
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stack_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.interpreted_functions(file_name="file-name", cpp_cmd_name="name", stack_size=1, listing=True, use_contributed_cpp=True)
+

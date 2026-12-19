@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.min_parcel_count, setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.min_parcel_count
+
+.. _min_parcel_count:
+
+min_parcel_count
+================
+
+.. _min_parcel_count_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`parcel_count_control <parcel_count_control>`.\ :ref:`data_reduction <data_reduction>`.\ :ref:`min_parcel_count <min_parcel_count>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_parcel_count
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.min_parcel_count = 1
+

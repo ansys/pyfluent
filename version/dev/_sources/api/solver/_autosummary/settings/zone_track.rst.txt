@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.motion.zone_track, setup.reference_frames.<name>.motion.zone_track, solver_session.settings.setup.reference_frames.<name>.motion.zone_track.track_zone, setup.reference_frames.<name>.motion.zone_track.track_zone
+
+.. _zone_track:
+
+zone_track
+==========
+
+.. _zone_track_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`motion <motion_1>`.\ :ref:`zone_track <zone_track>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_track
+
+.. rubric:: Attributes
+
+==============================   ===================================================
+
+Attribute                                                                    Summary
+
+==============================   ===================================================
+:ref:`track_zone <track_zone>`   The zone you want to attach the reference frame to.
+
+==============================   ===================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].motion.zone_track.track_zone = "name"
+

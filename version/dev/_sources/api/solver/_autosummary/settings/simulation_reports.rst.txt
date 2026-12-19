@@ -1,0 +1,115 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports, results.report.simulation_reports, solver_session.settings.results.report.simulation_reports.database_directory, results.report.simulation_reports.database_directory, solver_session.settings.results.report.simulation_reports.install_location, results.report.simulation_reports.install_location, solver_session.settings.results.report.simulation_reports.static_directory, results.report.simulation_reports.static_directory
+
+.. _simulation_reports:
+
+simulation_reports
+==================
+
+.. _simulation_reports_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.simulation_reports
+
+.. rubric:: Attributes
+
+==============================================   ==============================================================
+
+Attribute                                                                                               Summary
+
+==============================================   ==============================================================
+:ref:`database_directory <database_directory>`   Directory where the simulation report database will be stored.
+
+:ref:`install_location <install_location>`                      Ansys Dynamic Reporting installation directory.
+
+:ref:`static_directory <static_directory>`           Directory for ADR static assets when running within Simba.
+
+==============================================   ==============================================================
+
+.. rubric:: Methods
+
+====================================================================================   =======================================================================================================
+
+Method                                                                                                                                                                                 Summary
+
+====================================================================================   =======================================================================================================
+:ref:`add_histogram_to_report <add_histogram_to_report>`                                                                                     Add a histogram to the current simulation report.
+
+:ref:`delete_simulation_report <delete_simulation_report>`                                                                                              Delete the provided simulation report.
+
+:ref:`duplicate_simulation_report <duplicate_simulation_report>`                                                                   Duplicate a report and all of its settings to a new report.
+
+:ref:`export_simulation_report_as_html <export_simulation_report_as_html>`                                                                      Export the provided simulation report as HTML.
+
+:ref:`export_simulation_report_as_pdf <export_simulation_report_as_pdf>`                                                                  Export the provided simulation report as a PDF file.
+
+:ref:`export_simulation_report_as_pptx <export_simulation_report_as_pptx>`                                                                Export the provided simulation report as a PPT file.
+
+:ref:`generate_simulation_report <generate_simulation_report>`                            Generate a new simulation report or regenerate an existing simulation report with the provided name.
+
+:ref:`list_simulation_reports <list_simulation_reports>`                                                                                                                List all report names.
+
+:ref:`read_simulation_report_template_file <read_simulation_report_template_file>`                                         Read a JSON template file with existing Simulation Report settings.
+
+:ref:`rename_simulation_report <rename_simulation_report>`                                                                                   Rename a report which has already been generated.
+
+:ref:`reset_report_to_defaults <reset_report_to_defaults>`                                                            Reset all report settings to default for the provided simulation report.
+
+:ref:`view_simulation_report <view_simulation_report>`                                 View a simulation report that has already been generated. In batch mode this will print the report URL.
+
+:ref:`view_simulation_report_in_browser <view_simulation_report_in_browser>`                             View a simulation report that has already been generated in your default web browser.
+
+:ref:`write_simulation_report_names_to_file <write_simulation_report_names_to_file>`                                         Write the list of currently generated report names to a txt file.
+
+:ref:`write_simulation_report_template_file <write_simulation_report_template_file>`                                     Write a JSON template file with this case Simulation Report settings.
+
+====================================================================================   =======================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.database_directory = "name"
+   solver_session.settings.results.report.simulation_reports.install_location = "name"
+   solver_session.settings.results.report.simulation_reports.static_directory = "name"
+
+   solver_session.settings.results.report.simulation_reports.add_histogram_to_report()
+
+   solver_session.settings.results.report.simulation_reports.delete_simulation_report(report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.duplicate_simulation_report(report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.export_simulation_report_as_html(report_name="name", register_with_project=True, output_dir="file-name")
+
+   solver_session.settings.results.report.simulation_reports.export_simulation_report_as_pdf(report_name="name", register_with_project=True, file_name="report.pdf")
+
+   solver_session.settings.results.report.simulation_reports.export_simulation_report_as_pptx(report_name="name", register_with_project=True, file_name="file-name")
+
+   solver_session.settings.results.report.simulation_reports.generate_simulation_report(report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.list_simulation_reports()
+
+   solver_session.settings.results.report.simulation_reports.read_simulation_report_template_file(file_name="file-name")
+
+   solver_session.settings.results.report.simulation_reports.rename_simulation_report(report_name="name", new_report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.reset_report_to_defaults(report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.view_simulation_report(report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.view_simulation_report_in_browser(report_name="name")
+
+   solver_session.settings.results.report.simulation_reports.write_simulation_report_names_to_file(register_with_project=True, file_name="file-name")
+
+   solver_session.settings.results.report.simulation_reports.write_simulation_report_template_file(register_with_project=True, file_name="file-name")
+

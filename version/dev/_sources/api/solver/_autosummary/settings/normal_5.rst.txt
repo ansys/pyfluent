@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.normal, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.normal, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal
+
+.. _normal_5:
+
+normal
+======
+
+.. _normal_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``.\ :ref:`normal <normal_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``.\ :ref:`normal <normal_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``.\ :ref:`normal <normal_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.normal_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <normal_5_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].normal = [1.0]
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.interior.<name>.interior, setup.physics.boundaries.interior.<name>.interior, solver_session.settings.setup.physics.boundaries.interior.<name>.interior.is_not_a_rans_les_interface, setup.physics.boundaries.interior.<name>.interior.is_not_a_rans_les_interface, solver_session.settings.setup.physics.boundaries.interior.<name>.phase.<name>.interior, setup.physics.boundaries.interior.<name>.phase.<name>.interior, solver_session.settings.setup.physics.boundaries.interior.<name>.phase.<name>.interior.is_not_a_rans_les_interface, setup.physics.boundaries.interior.<name>.phase.<name>.interior.is_not_a_rans_les_interface, solver_session.settings.setup.boundary_conditions.interior.<name>.phase.<name>.interior, setup.boundary_conditions.interior.<name>.phase.<name>.interior, solver_session.settings.setup.boundary_conditions.interior.<name>.phase.<name>.interior.is_not_a_rans_les_interface, setup.boundary_conditions.interior.<name>.phase.<name>.interior.is_not_a_rans_les_interface, solver_session.settings.setup.boundary_conditions.interior.<name>.interior, setup.boundary_conditions.interior.<name>.interior, solver_session.settings.setup.boundary_conditions.interior.<name>.interior.is_not_a_rans_les_interface, setup.boundary_conditions.interior.<name>.interior.is_not_a_rans_les_interface
+
+.. _interior_1:
+
+interior
+========
+
+.. _interior_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interior <interior>`\ ``["name"]``.\ :ref:`interior <interior_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interior <interior>`\ ``["name"]``.\ :ref:`phase <phase_12>`\ ``["name"]``.\ :ref:`interior <interior_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interior <interior_2>`\ ``["name"]``.\ :ref:`phase <phase_36>`\ ``["name"]``.\ :ref:`interior <interior_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interior <interior_2>`\ ``["name"]``.\ :ref:`interior <interior_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interior_1
+
+.. rubric:: Attributes
+
+================================================================   ============================================
+
+Attribute                                                                                               Summary
+
+================================================================   ============================================
+:ref:`is_not_a_rans_les_interface <is_not_a_rans_les_interface>`   This should never appear in the GUI nor TUI.
+
+================================================================   ============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <interior_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.interior["name"].interior.is_not_a_rans_les_interface = True
+

@@ -1,0 +1,23 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _add_mfo:
+
+add_mfo
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_mfo
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # process: one of: expansion, compression
+   # type: one of: isentropic, polytropic
+   # ratio: one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.setup.turbomachinery.performance.define_expressions(inlets=["name"], outlets=["name"], process="expansion", add_eff=True, type="isentropic", ratio="total-to-total", name_eff="name", add_tpr=True, name_tpr="name", add_ttr=True, name_ttr="name", add_mfi=True, name_mfi="name", add_mfo=True, name_mfo="name")
+

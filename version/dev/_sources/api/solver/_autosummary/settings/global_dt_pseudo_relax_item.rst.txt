@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.pseudo_time_explicit_relaxation_factor.global_dt_pseudo_relax.<name>, solution.controls.pseudo_time_explicit_relaxation_factor.global_dt_pseudo_relax.<name>
+
+.. _global_dt_pseudo_relax_item:
+
+global_dt_pseudo_relax_item
+===========================
+
+.. _global_dt_pseudo_relax_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`pseudo_time_explicit_relaxation_factor <pseudo_time_explicit_relaxation_factor>`.\ :ref:`global_dt_pseudo_relax <global_dt_pseudo_relax>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.global_dt_pseudo_relax_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.pseudo_time_explicit_relaxation_factor.global_dt_pseudo_relax["name"] = 1.0
+

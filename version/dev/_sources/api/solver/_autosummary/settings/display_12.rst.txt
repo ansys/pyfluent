@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.point_surface.<name>.display, results.surfaces.point_surface.<name>.display, solver_session.settings.results.surfaces.line_surface.<name>.display, results.surfaces.line_surface.<name>.display, solver_session.settings.results.surfaces.rake_surface.<name>.display, results.surfaces.rake_surface.<name>.display, solver_session.settings.results.surfaces.plane_surface.<name>.display, results.surfaces.plane_surface.<name>.display, solver_session.settings.results.surfaces.iso_surface.<name>.display, results.surfaces.iso_surface.<name>.display, solver_session.settings.results.surfaces.iso_clip.<name>.display, results.surfaces.iso_clip.<name>.display, solver_session.settings.results.surfaces.zone_surface.<name>.display, results.surfaces.zone_surface.<name>.display, solver_session.settings.results.surfaces.partition_surface.<name>.display, results.surfaces.partition_surface.<name>.display, solver_session.settings.results.surfaces.transform_surface.<name>.display, results.surfaces.transform_surface.<name>.display, solver_session.settings.results.surfaces.imprint_surface.<name>.display, results.surfaces.imprint_surface.<name>.display, solver_session.settings.results.surfaces.plane_slice.<name>.display, results.surfaces.plane_slice.<name>.display, solver_session.settings.results.surfaces.sphere_slice.<name>.display, results.surfaces.sphere_slice.<name>.display, solver_session.settings.results.surfaces.quadric_surface.<name>.display, results.surfaces.quadric_surface.<name>.display, solver_session.settings.results.surfaces.surface_cells.<name>.display, results.surfaces.surface_cells.<name>.display, solver_session.settings.results.surfaces.expression_volume.<name>.display, results.surfaces.expression_volume.<name>.display, solver_session.settings.results.surfaces.wrapped_body_surface.<name>.display, results.surfaces.wrapped_body_surface.<name>.display, solver_session.settings.results.surfaces.wrapped_part_surface.<name>.display, results.surfaces.wrapped_part_surface.<name>.display, solver_session.settings.results.surfaces.wrapped_solid_region_surface.<name>.display, results.surfaces.wrapped_solid_region_surface.<name>.display
+
+.. _display_12:
+
+display
+=======
+
+.. _display_12_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`point_surface <point_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`line_surface <line_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`rake_surface <rake_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`plane_surface <plane_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`zone_surface <zone_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`partition_surface <partition_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`transform_surface <transform_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`imprint_surface <imprint_surface>`\ ``["name"]``.\ :ref:`display <display_12>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_12
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <display_12_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.point_surface["name"].display()
+

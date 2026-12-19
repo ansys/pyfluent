@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.solver.time, setup.general.solver.time
+
+.. _time:
+
+time
+====
+
+.. _time_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`solver <solver>`.\ :ref:`time <time>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.time
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.solver.time = "steady"  # one of: steady, transient, unsteady-1st-order, unsteady-2nd-order, unsteady-2nd-order-bounded, explicit
+

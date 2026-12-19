@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.smoothing.diffusion_settings.smooth_from_ref, setup.dynamic_mesh.methods.smoothing.diffusion_settings.smooth_from_ref, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings.smooth_from_ref, setup.dynamic_mesh.methods.smoothing.linelast_settings.smooth_from_ref, solver_session.settings.setup.dynamic_mesh.methods.smoothing.radial_settings.smooth_from_ref, setup.dynamic_mesh.methods.smoothing.radial_settings.smooth_from_ref
+
+.. _smooth_from_ref:
+
+smooth_from_ref
+===============
+
+.. _smooth_from_ref_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`smoothing <smoothing_1>`.\ :ref:`diffusion_settings <diffusion_settings>`.\ :ref:`smooth_from_ref <smooth_from_ref>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`smoothing <smoothing_1>`.\ :ref:`linelast_settings <linelast_settings>`.\ :ref:`smooth_from_ref <smooth_from_ref>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`smoothing <smoothing_1>`.\ :ref:`radial_settings <radial_settings>`.\ :ref:`smooth_from_ref <smooth_from_ref>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smooth_from_ref
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <smooth_from_ref_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.diffusion_settings.smooth_from_ref = True
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.material.<name>.texture_transform, results.graphics.material.<name>.texture_transform, solver_session.settings.results.graphics.material.<name>.texture_transform.scale, results.graphics.material.<name>.texture_transform.scale, solver_session.settings.results.graphics.material.<name>.texture_transform.rotate, results.graphics.material.<name>.texture_transform.rotate
+
+.. _texture_transform:
+
+texture_transform
+=================
+
+.. _texture_transform_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``.\ :ref:`texture_transform <texture_transform>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.texture_transform
+
+.. rubric:: Attributes
+
+========================   ==========================================================================================================================
+
+Attribute                                                                                                                                     Summary
+
+========================   ==========================================================================================================================
+:ref:`rotate <rotate_1>`                                                                                     Controls the orientation of the texture.
+
+:ref:`scale <scale_10>`    Controls the scaling of the texture. A larger value increases the texture scaling, similarly to zooming in on the texture.
+
+========================   ==========================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material["name"].texture_transform.scale = 1.0
+

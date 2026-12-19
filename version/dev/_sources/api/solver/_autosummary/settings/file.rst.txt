@@ -1,0 +1,216 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file, file, solver_session.settings.file.single_precision_coordinates, file.single_precision_coordinates, solver_session.settings.file.binary_legacy_files, file.binary_legacy_files, solver_session.settings.file.cff_files, file.cff_files, solver_session.settings.file.auto_merge_zones, file.auto_merge_zones, solver_session.settings.file.convert_hanging_nodes_during_read, file.convert_hanging_nodes_during_read, solver_session.settings.file.async_optimize, file.async_optimize, solver_session.settings.file.write_pdat, file.write_pdat, solver_session.settings.file.export, file.export, solver_session.settings.file.import_, file.import_, solver_session.settings.file.parametric_project, file.parametric_project, solver_session.settings.file.project, file.project, solver_session.settings.file.cffio_options, file.cffio_options, solver_session.settings.file.batch_options, file.batch_options, solver_session.settings.file.interpolate, file.interpolate, solver_session.settings.file.table_file_manager, file.table_file_manager
+
+.. _file:
+
+file
+====
+
+.. _file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file
+
+.. rubric:: Attributes
+
+============================================================================   ================================================================================================
+
+Attribute                                                                                                                                                               Summary
+
+============================================================================   ================================================================================================
+:ref:`async_optimize <async_optimize>`                                                   Specifies whether to optimize file IO using scratch disks and asynchronous operations.
+
+:ref:`auto_merge_zones <auto_merge_zones>`                                                        Specifies whether to merge cell/face zones automatically during case reading.
+
+:ref:`batch_options <batch_options>`                                                                                                                         The batch options.
+
+:ref:`binary_legacy_files <binary_legacy_files>`                                                          Specifies whether to write binary or text format case and data files.
+
+:ref:`cff_files <cff_files>`                                                   Specifies whether to write ANSYS common fluids format (CFF) files or legacy case and data files.
+
+:ref:`cffio_options <cffio_options>`                                                                                                                           CFF I/O options.
+
+:ref:`convert_hanging_nodes_during_read <convert_hanging_nodes_during_read>`          Specifies whether meshes with hanging-nodes will be converted to polyhedra while reading.
+
+:ref:`export <export>`                                                                                                                                            Export files.
+
+:ref:`import_ <import_>`                                                                                                                                          Import files.
+
+:ref:`interpolate <interpolate>`                                                                                                                        The interpolate object.
+
+:ref:`parametric_project <parametric_project>`                                                                                          Parametric Project Management Commands.
+
+:ref:`project <project>`                                                                                                         Standalone Fluent Project management commands.
+
+:ref:`single_precision_coordinates <single_precision_coordinates>`                                            Specifies whether to write nodal coordinates in single precision.
+
+:ref:`table_file_manager <table_file_manager>`                                                                                                   The table file manager object.
+
+:ref:`write_pdat <write_pdat>`                                                                                                 Specifies whether to attempt to save pdat files.
+
+============================================================================   ================================================================================================
+
+.. rubric:: Methods
+
+====================================================   ===================================================================================================================================================
+
+Method                                                                                                                                                                                             Summary
+
+====================================================   ===================================================================================================================================================
+:ref:`beta_settings <beta_settings>`                                                                                                                      Enable access to beta features in the interface.
+
+:ref:`data_file_options <data_file_options>`                                                                                                            Set derived quantities to be written in data file.
+
+:ref:`define_macro <define_macro>`                                                                                                                                            Save input to a named macro.
+
+:ref:`execute_macro <execute_macro>`                                                                                                                                       Run a previously defined macro.
+
+:ref:`read <read>`                                                                                                       Read files of various types. The file type can be case, data, mesh, or case-data.
+
+:ref:`read_case <read_case>`                                                                                             Read files of various types. The file type can be case, data, mesh, or case-data.
+
+:ref:`read_case_data <read_case_data>`                                                                                   Read files of various types. The file type can be case, data, mesh, or case-data.
+
+:ref:`read_case_lightweight <read_case_lightweight>`                                                                     Read files of various types. The file type can be case, data, mesh, or case-data.
+
+:ref:`read_data <read_data>`                                                                                             Read files of various types. The file type can be case, data, mesh, or case-data.
+
+:ref:`read_field_functions <read_field_functions>`                                                                                                     Read custom field-function definitions from a file.
+
+:ref:`read_injections <read_injections>`                                                                                                                              Read all DPM injections from a file.
+
+:ref:`read_isat_table <read_isat_table>`                                                                        Loads an ISAT (In Situ Adaptive Tabulation) table for accelerating combustion simulations.
+
+:ref:`read_journal <read_journal>`                                                                                                                                                    Read a journal file.
+
+:ref:`read_macros <read_macros>`                                                                                                                                       Read macro definitions from a file.
+
+:ref:`read_mesh <read_mesh>`                                                                                             Read files of various types. The file type can be case, data, mesh, or case-data.
+
+:ref:`read_pdf <read_pdf>`                                                                                                       Reads a Probability Density Function (PDF) table for combustion modeling.
+
+:ref:`read_profile <read_profile>`                                                                                                       Read boundary profile data (\*.prof, \*.csv). Default is \*.prof.
+
+:ref:`read_settings <read_settings>`                                                                                                                 Read and set boundary conditions from specified file.
+
+:ref:`read_surface_mesh <read_surface_mesh>`                                                                                                                                          Read surface meshes.
+
+:ref:`replace_mesh <replace_mesh>`                                                                Load a new mesh into your existing Fluent case while preserving solver settings and boundary conditions.
+
+:ref:`show_configuration <show_configuration>`                                                                                                            Display current release and version information.
+
+:ref:`start_journal <start_journal>`                                                                                                                                  Start recording all input in a file.
+
+:ref:`start_python_journal <start_python_journal>`                                                                                                             Start recording all input in a python file.
+
+:ref:`start_transcript <start_transcript>`                                                                                                                     Start recording input and output in a file.
+
+:ref:`stop_journal <stop_journal>`                                                                                                                        Stop recording input and close the journal file.
+
+:ref:`stop_macro <stop_macro>`                                                                                                                                            Stop recording input to a macro.
+
+:ref:`stop_transcript <stop_transcript>`                                                                                                    Stop recording input and output and close the transcript file.
+
+:ref:`write <write>`                                                                                                          Write files of various types. The file type can be case, data, or case-data.
+
+:ref:`write_case <write_case>`                                                                               Write a case file. The case file contains the mesh, boundary conditions, and solver settings.
+
+:ref:`write_case_data <write_case_data>`               Write case and data file. The case file contains the mesh, boundary conditions, solver settings, and data file contains solution data for the case.
+
+:ref:`write_data <write_data>`                                                                                                   Write a data file. The data file contains the solution data for the case.
+
+:ref:`write_profile <write_profile>`                                                                Write surface data as a boundary profile file. To use \*.csv format specify filename with .csv suffix.
+
+====================================================   ===================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.async_optimize = True
+   solver_session.settings.file.auto_merge_zones = True
+   solver_session.settings.file.binary_legacy_files = True
+   solver_session.settings.file.cff_files = True
+   solver_session.settings.file.convert_hanging_nodes_during_read = True
+   solver_session.settings.file.interpolate = "name"
+   solver_session.settings.file.parametric_project = "name"
+   solver_session.settings.file.single_precision_coordinates = True
+   solver_session.settings.file.write_pdat = True
+
+   solver_session.settings.file.beta_settings(enable=True)
+
+   solver_session.settings.file.data_file_options(reset_defined_derived_quantities=True, derived_quantities=["name"])
+
+   solver_session.settings.file.define_macro(file_name="macro.scm")
+
+   solver_session.settings.file.execute_macro(macro_file_name="macro.scm")
+
+   # file_type: one of: case, case-data, data, mesh
+   solver_session.settings.file.read(file_type="case", file_name="file-name", pdf_file_name="report.pdf", lightweight_setup=True)
+
+   solver_session.settings.file.read_case(file_name="case.cas.h5", pdf_file_name="report.pdf")
+
+   solver_session.settings.file.read_case_data(file_name="data-file-name", pdf_file_name="report.pdf")
+
+   solver_session.settings.file.read_case_lightweight(file_name="case.cas.h5", pdf_file_name="report.pdf")
+
+   solver_session.settings.file.read_data(file_name="data-file-name")
+
+   solver_session.settings.file.read_field_functions(file_name="file-name")
+
+   solver_session.settings.file.read_injections(file_name="file-name")
+
+   solver_session.settings.file.read_isat_table(file_name="file-name")
+
+   solver_session.settings.file.read_journal(file_name_list=["journal.jou"])
+
+   solver_session.settings.file.read_macros(file_name="macro.scm")
+
+   solver_session.settings.file.read_mesh(file_name="mesh.msh.h5")
+
+   solver_session.settings.file.read_pdf(file_name="report.pdf")
+
+   solver_session.settings.file.read_profile(file_name="file-name")
+
+   solver_session.settings.file.read_settings(file_name="file-name")
+
+   # unit: one of: m, cm, mm, in, ft
+   solver_session.settings.file.read_surface_mesh(file_name="mesh.msh.h5", unit="m")
+
+   solver_session.settings.file.replace_mesh(file_name="mesh.msh.h5")
+
+   solver_session.settings.file.show_configuration()
+
+   solver_session.settings.file.start_journal(file_name="journal.jou")
+
+   solver_session.settings.file.start_python_journal(file_name="journal.jou")
+
+   solver_session.settings.file.start_transcript(file_name="file-name")
+
+   solver_session.settings.file.stop_journal()
+
+   solver_session.settings.file.stop_macro()
+
+   solver_session.settings.file.stop_transcript()
+
+   # file_type: one of: case, case-data, data
+   solver_session.settings.file.write(file_type="case", file_name="file-name")
+
+   solver_session.settings.file.write_case(file_name="case.cas.h5", register_with_project=True, write_in_new_simulation=True)
+
+   solver_session.settings.file.write_case_data(file_name="data-file-name", register_with_project=True, write_in_new_simulation=True)
+
+   solver_session.settings.file.write_data(file_name="data-file-name", register_with_project=True)
+
+   solver_session.settings.file.write_profile(file_name="file-name", write_merge_profiles=True, surfaces=["name"], quantities=["name"])
+

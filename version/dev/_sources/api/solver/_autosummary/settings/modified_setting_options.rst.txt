@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.modified_setting_options, results.report.modified_setting_options
+
+.. _modified_setting_options:
+
+modified_setting_options
+========================
+
+.. _modified_setting_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`modified_setting_options <modified_setting_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.modified_setting_options
+
+.. rubric:: Methods
+
+==============================================   =================================================================================================================
+
+Method                                                                                                                                                     Summary
+
+==============================================   =================================================================================================================
+:ref:`modified_setting <modified_setting>`       Specify which settings will be checked for non-default status for generating the Modified Settings Summary table.
+
+:ref:`write_user_setting <write_user_setting>`                                                Write the contents of the Modified Settings Summary table to a file.
+
+==============================================   =================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # setting_type: one of: model, cell, bc, reference-value, methods, control
+   solver_session.settings.results.report.modified_setting_options.modified_setting(setting_type=["model"])
+
+   solver_session.settings.results.report.modified_setting_options.write_user_setting(file_name="file-name")
+
+   solver_session.settings.results.report.modified_setting_options = "name"
+

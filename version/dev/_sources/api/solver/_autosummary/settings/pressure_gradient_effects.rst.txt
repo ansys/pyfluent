@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.near_wall_treatment.enhanced_wall_treatment_options.pressure_gradient_effects, setup.models.turbulence.near_wall_treatment.enhanced_wall_treatment_options.pressure_gradient_effects
+
+.. _pressure_gradient_effects:
+
+pressure_gradient_effects
+=========================
+
+.. _pressure_gradient_effects_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`near_wall_treatment <near_wall_treatment>`.\ :ref:`enhanced_wall_treatment_options <enhanced_wall_treatment_options>`.\ :ref:`pressure_gradient_effects <pressure_gradient_effects>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_gradient_effects
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.near_wall_treatment.enhanced_wall_treatment_options.pressure_gradient_effects = True
+

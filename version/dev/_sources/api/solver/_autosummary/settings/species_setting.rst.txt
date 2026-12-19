@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.hybrid_init_options.species_setting, solution.initialization.hybrid_init_options.species_setting, solver_session.settings.solution.initialization.hybrid_init_options.species_setting.user_specified_species, solution.initialization.hybrid_init_options.species_setting.user_specified_species, solver_session.settings.solution.initialization.hybrid_init_options.species_setting.species_fraction_mf, solution.initialization.hybrid_init_options.species_setting.species_fraction_mf, solver_session.settings.solution.initialization.hybrid_init_options.species_setting.species_fraction, solution.initialization.hybrid_init_options.species_setting.species_fraction
+
+.. _species_setting:
+
+species_setting
+===============
+
+.. _species_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`hybrid_init_options <hybrid_init_options>`.\ :ref:`species_setting <species_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_setting
+
+.. rubric:: Attributes
+
+======================================================   ==================================
+
+Attribute                                                                           Summary
+
+======================================================   ==================================
+:ref:`species_fraction <species_fraction>`               Configure species settings object.
+
+:ref:`species_fraction_mf <species_fraction_mf>`                Configure species settings.
+
+:ref:`user_specified_species <user_specified_species>`   Enable/Disable species parameters.
+
+======================================================   ==================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.hybrid_init_options.species_setting.user_specified_species = True
+

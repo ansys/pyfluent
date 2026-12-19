@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.database.copy_by_formula, setup.materials.database.copy_by_formula, solver_session.settings.setup.materials.copy_by_formula, setup.materials.copy_by_formula
+
+.. _copy_by_formula:
+
+copy_by_formula
+===============
+
+.. _copy_by_formula_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`database <database>`.\ :ref:`copy_by_formula <copy_by_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`copy_by_formula <copy_by_formula>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.copy_by_formula
+
+.. rubric:: Arguments
+
+================================   ==============================================================================
+
+Argument                                                                                                  Summary
+
+================================   ==============================================================================
+:ref:`formula <formula>`                                                  Material formula to copy from database.
+
+:ref:`new_formula <new_formula>`   Material with same chemical formula exist. Please select new chemical formula.
+
+:ref:`new_name <new_name_1>`                      Material with same name exist. Please select new material name.
+
+:ref:`type <type_6>`                                                         Material type to copy from database.
+
+================================   ==============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <copy_by_formula_access>` listed above.
+
+.. code-block:: python
+
+   # type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.database.copy_by_formula(type="all-type", formula="name", new_name="name", new_formula="name")
+

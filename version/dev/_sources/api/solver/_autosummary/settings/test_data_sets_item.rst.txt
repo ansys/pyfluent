@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.file_name, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.file_name, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.initial_alpha, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.initial_alpha, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.initial_temp, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.initial_temp, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.ambient_temp, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.ambient_temp, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.external_ht_coeff, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.external_ht_coeff, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.enclosure_temp, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.enclosure_temp, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.include_max_temp_enabled, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.include_max_temp_enabled, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.range_temp, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.range_temp
+
+.. _test_data_sets_item:
+
+test_data_sets_item
+===================
+
+.. _test_data_sets_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`parameter_estimation_tool <parameter_estimation_tool>`.\ :ref:`thermal_abuse_fitting <thermal_abuse_fitting>`.\ :ref:`test_data_sets <test_data_sets>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.test_data_sets_item
+
+.. rubric:: Attributes
+
+==========================================================   =======================================================================
+
+Attribute                                                                                                                    Summary
+
+==========================================================   =======================================================================
+:ref:`ambient_temp <ambient_temp_1>`                                         Ambient temperature in the thermal abuse model fitting.
+
+:ref:`enclosure_temp <enclosure_temp>`                       Enclosure temperature for radiation in the thermal abuse model fitting.
+
+:ref:`external_ht_coeff <external_ht_coeff>`                  External heat transfer coefficient in the thermal abuse model fitting.
+
+:ref:`file_name <file_name_1_31>`                                                Test filenames used in thermal abuse model fitting.
+
+:ref:`include_max_temp_enabled <include_max_temp_enabled>`                            Maximum temperature included in the data file.
+
+:ref:`initial_alpha <initial_alpha>`                                       Battery initial alpha in the thermal abuse model fitting.
+
+:ref:`initial_temp <initial_temp>`                                   Battery initial temperature in the thermal abuse model fitting.
+
+:ref:`range_temp <range_temp>`                                        Total temperature increase in the thermal abuse model fitting.
+
+==========================================================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].ambient_temp = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].enclosure_temp = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].external_ht_coeff = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].file_name = "file-name"
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].include_max_temp_enabled = True
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].initial_alpha = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].initial_temp = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].range_temp = 1.0
+

@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.use_gpu_memory, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.use_gpu_memory, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.number_of_modes, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.number_of_modes, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.manual_expert_controls, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.manual_expert_controls, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls, design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.expert_controls, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.use_gpu_memory, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.use_gpu_memory, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.number_of_modes, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.number_of_modes, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.manual_expert_controls, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.manual_expert_controls, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization.expert_controls
+
+.. _residual_minimization:
+
+residual_minimization
+=====================
+
+.. _residual_minimization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`current_scheme <current_scheme>`.\ :ref:`residual_minimization <residual_minimization>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`second_scheme <second_scheme>`.\ :ref:`residual_minimization <residual_minimization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.residual_minimization
+
+.. rubric:: Attributes
+
+======================================================   =============================================================================================================================================================
+
+Attribute                                                                                                                                                                                                      Summary
+
+======================================================   =============================================================================================================================================================
+:ref:`expert_controls <expert_controls>`                                                                                                                                 Residual minimization expert controls object.
+
+:ref:`manual_expert_controls <manual_expert_controls>`   Manually set expert residual minimization controls. When disabled, settings under expert controls will adaptively change according to other control settings.
+
+:ref:`number_of_modes <number_of_modes_1>`                                                                                                    Number of modes in the Krylov subspace used to approximate the solution.
+
+:ref:`use_gpu_memory <use_gpu_memory>`                                                                              Store residual minimization modes in GPU memory when enabled; otherwise, store them in CPU memory.
+
+======================================================   =============================================================================================================================================================
+
+.. rubric:: Methods
+
+==========================   =====================================================
+
+Method                                                                     Summary
+
+==========================   =====================================================
+:ref:`default <default_4>`   Set residual minimization scheme controls to default.
+
+==========================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <residual_minimization_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.manual_expert_controls = True
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.number_of_modes = 1
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.use_gpu_memory = True
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme.residual_minimization.default()
+

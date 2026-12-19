@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _file_name_46:
+
+file_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_name_46
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.specific_heat(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+

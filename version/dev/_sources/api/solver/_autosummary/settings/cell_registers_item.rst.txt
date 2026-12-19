@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>, solution.cell_registers.<name>, solver_session.settings.solution.cell_registers.<name>.name, solution.cell_registers.<name>.name, solver_session.settings.solution.cell_registers.<name>.python_name_1, solution.cell_registers.<name>.python_name_1, solver_session.settings.solution.cell_registers.<name>.type, solution.cell_registers.<name>.type, solver_session.settings.solution.cell_registers.<name>.display_options, solution.cell_registers.<name>.display_options
+
+.. _cell_registers_item:
+
+cell_registers_item
+===================
+
+.. _cell_registers_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_registers_item
+
+.. rubric:: Attributes
+
+========================================   ===========================================
+
+Attribute                                                                      Summary
+
+========================================   ===========================================
+:ref:`display_options <display_options>`   The display options for this cell register.
+
+:ref:`name <name_40>`                                 The name for this cell register.
+
+:ref:`python_name_1 <python_name_1>`                              'python_name' child.
+
+:ref:`type <type_23>`                                 The type for this cell register.
+
+========================================   ===========================================
+
+.. rubric:: Methods
+
+==========================================================   ==================================================
+
+Method                                                                                                  Summary
+
+==========================================================   ==================================================
+:ref:`apply_poor_mesh_numerics <apply_poor_mesh_numerics>`   Apply poor mesh numerics to cell register objects.
+
+:ref:`coarsen <coarsen_1>`                                                       Coarsen cell register objects.
+
+:ref:`create_volume_surface <create_volume_surface>`                                   Create a volume surface.
+
+:ref:`display <display_9>`                                                       Display cell register objects.
+
+:ref:`refine <refine_1>`                                                          Refine cell register objects.
+
+==========================================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].name = "name"
+   solver_session.settings.solution.cell_registers["name"].python_name_1 = "name"
+
+   solver_session.settings.solution.cell_registers["name"].apply_poor_mesh_numerics()
+
+   solver_session.settings.solution.cell_registers["name"].coarsen()
+
+   solver_session.settings.solution.cell_registers["name"].create_volume_surface()
+
+   solver_session.settings.solution.cell_registers["name"].display()
+
+   solver_session.settings.solution.cell_registers["name"].refine()
+

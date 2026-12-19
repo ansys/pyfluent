@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.modified_setting_options.modified_setting, results.report.modified_setting_options.modified_setting
+
+.. _modified_setting:
+
+modified_setting
+================
+
+.. _modified_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`modified_setting_options <modified_setting_options>`.\ :ref:`modified_setting <modified_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.modified_setting
+
+.. rubric:: Arguments
+
+==================================   =========================================================
+
+Argument                                                                               Summary
+
+==================================   =========================================================
+:ref:`setting_type <setting_type>`   The type of setting to be checked for non-default status.
+
+==================================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # setting_type: one of: model, cell, bc, reference-value, methods, control
+   solver_session.settings.results.report.modified_setting_options.modified_setting(setting_type=["model"])
+

@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_1, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_1, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_2, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_2
+
+.. _orthotropic_structure_te:
+
+orthotropic_structure_te
+========================
+
+.. _orthotropic_structure_te_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_thermal_expansion <struct_thermal_expansion>`.\ :ref:`orthotropic_structure_te <orthotropic_structure_te>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orthotropic_structure_te
+
+.. rubric:: Attributes
+
+================================================   ================================================
+
+Attribute                                                                                   Summary
+
+================================================   ================================================
+:ref:`thermal_expansion_0 <thermal_expansion_0>`   Orthotropic thermal expansion direction 0 value.
+
+:ref:`thermal_expansion_1 <thermal_expansion_1>`   Orthotropic thermal expansion direction 1 value.
+
+:ref:`thermal_expansion_2 <thermal_expansion_2>`   Orthotropic thermal expansion direction 2 value.
+
+================================================   ================================================
+

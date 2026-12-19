@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.iteration, parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.iteration
+
+.. _iteration:
+
+iteration
+=========
+
+.. _iteration_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`.\ :ref:`coupling <coupling>`.\ :ref:`single_session_coupling <single_session_coupling>`.\ :ref:`iteration <iteration>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iteration
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling.single_session_coupling.iteration = 1
+

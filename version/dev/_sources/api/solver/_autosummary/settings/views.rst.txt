@@ -1,0 +1,103 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views, results.graphics.views, solver_session.settings.results.graphics.views.camera, results.graphics.views.camera, solver_session.settings.results.graphics.views.display_states, results.graphics.views.display_states, solver_session.settings.results.graphics.views.rendering_options, results.graphics.views.rendering_options, solver_session.settings.results.graphics.views.mirror_planes, results.graphics.views.mirror_planes, solver_session.settings.results.graphics.views.mirror_zones, results.graphics.views.mirror_zones, solver_session.settings.results.graphics.views.view_sync, results.graphics.views.view_sync
+
+.. _views:
+
+views
+=====
+
+.. _views_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.views
+
+.. rubric:: Attributes
+
+============================================   ================================================================================
+
+Attribute                                                                                                               Summary
+
+============================================   ================================================================================
+:ref:`camera <camera>`                         Camera settings for adjusting the camera position, target, and other parameters.
+
+:ref:`display_states <display_states>`                                                                   Display state options.
+
+:ref:`mirror_planes <mirror_planes>`                                                          The mirror planes options object.
+
+:ref:`mirror_zones <mirror_zones>`                                                            Zones to mirror the domain about.
+
+:ref:`rendering_options <rendering_options>`                   Rendering features like antialiasing, shadows, and transparency.
+
+:ref:`view_sync <view_sync>`                                                          Settings related to view synchronization.
+
+============================================   ================================================================================
+
+.. rubric:: Methods
+
+====================================================   ======================================================================
+
+Method                                                                                                                Summary
+
+====================================================   ======================================================================
+:ref:`apply_mirror_planes <apply_mirror_planes>`                 Apply mirror planes for a symmetric or non-symmetric domain.
+
+:ref:`auto_scale <auto_scale_1>`                           Automatically scale the view to fit visible objects in the window.
+
+:ref:`delete_view <delete_view>`                                                                 Remove a view from the list.
+
+:ref:`last_view <last_view>`                                      Return to the camera position before the last manipulation.
+
+:ref:`list_views <list_views>`                                                               List predefined and saved views.
+
+:ref:`next_view <next_view>`                           Return to the camera position after the current position in the stack.
+
+:ref:`read_views <read_views>`                                                                   Read views from a view file.
+
+:ref:`reset_to_default_view <reset_to_default_view>`                                          Reset view to front and center.
+
+:ref:`restore_view <restore_view>`                                                                          Use a saved view.
+
+:ref:`save_view <save_view>`                                                          Save the current view to the view list.
+
+:ref:`write_views <write_views>`                                                         Write selected views to a view file.
+
+====================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.mirror_zones = ["name"]
+
+   solver_session.settings.results.graphics.views.apply_mirror_planes(mirror_planes=["name"])
+
+   solver_session.settings.results.graphics.views.auto_scale()
+
+   solver_session.settings.results.graphics.views.delete_view(view_name="name")
+
+   solver_session.settings.results.graphics.views.last_view()
+
+   solver_session.settings.results.graphics.views.list_views()
+
+   solver_session.settings.results.graphics.views.next_view()
+
+   solver_session.settings.results.graphics.views.read_views(file_name="file-name")
+
+   solver_session.settings.results.graphics.views.reset_to_default_view()
+
+   solver_session.settings.results.graphics.views.restore_view(view_name="name")
+
+   solver_session.settings.results.graphics.views.save_view(view_name="name")
+
+   solver_session.settings.results.graphics.views.write_views(file_name="file-name", view_list=["name"])
+

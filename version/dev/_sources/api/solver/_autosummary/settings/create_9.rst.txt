@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface.create, setup.mesh_interfaces.interface.create
+
+.. _create_9:
+
+create
+======
+
+.. _create_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`.\ :ref:`create <create_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_9
+
+.. rubric:: Arguments
+
+======================================================   ======================================================
+
+Argument                                                                                                Summary
+
+======================================================   ======================================================
+:ref:`ignore_area_difference <ignore_area_difference>`   Check if user want to create poorly matched interface.
+
+:ref:`matching <matching_1>`                                      Specifies whether mesh-interface is matching.
+
+:ref:`name <name_27>`                                                        The prefix for the mesh interface.
+
+:ref:`zones <zones_2>`                                            Boundary zones and/or cell zones for pairing.
+
+======================================================   ======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface.create(name="name", zones=["name"], matching=True, ignore_area_difference=True)
+

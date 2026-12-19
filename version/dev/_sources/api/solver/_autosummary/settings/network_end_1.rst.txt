@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end, setup.physics.boundaries.network_end.<name>.network_end, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.thermal_bc, setup.physics.boundaries.network_end.<name>.network_end.thermal_bc, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.temperature, setup.physics.boundaries.network_end.<name>.network_end.temperature, solver_session.settings.setup.physics.boundaries.network_end.<name>.network_end.q, setup.physics.boundaries.network_end.<name>.network_end.q, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.thermal_bc, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.thermal_bc, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.temperature, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.temperature, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end.q, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.thermal_bc, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.thermal_bc, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.temperature, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.temperature, solver_session.settings.setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q, setup.boundary_conditions.network_end.<name>.phase.<name>.network_end.q, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end, setup.boundary_conditions.network_end.<name>.network_end, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.thermal_bc, setup.boundary_conditions.network_end.<name>.network_end.thermal_bc, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.temperature, setup.boundary_conditions.network_end.<name>.network_end.temperature, solver_session.settings.setup.boundary_conditions.network_end.<name>.network_end.q, setup.boundary_conditions.network_end.<name>.network_end.q
+
+.. _network_end_1:
+
+network_end
+===========
+
+.. _network_end_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`network_end <network_end>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`network_end <network_end>`\ ``["name"]``.\ :ref:`phase <phase_16>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`network_end <network_end_2>`\ ``["name"]``.\ :ref:`phase <phase_40>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`network_end <network_end_2>`\ ``["name"]``.\ :ref:`network_end <network_end_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.network_end_1
+
+.. rubric:: Attributes
+
+==================================   ================
+
+Attribute                                     Summary
+
+==================================   ================
+:ref:`q <q>`                               Heat Flux.
+
+:ref:`temperature <temperature_3>`       Temperature.
+
+:ref:`thermal_bc <thermal_bc>`       Thermal BC Type.
+
+==================================   ================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <network_end_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.network_end["name"].network_end.thermal_bc = "temperature"  # one of: temperature, heat-flux
+

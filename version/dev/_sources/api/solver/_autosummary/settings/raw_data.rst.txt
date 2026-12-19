@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ntgk_model_settings.raw_data, setup.models.battery.ntgk_model_settings.raw_data
+
+.. _raw_data:
+
+raw_data
+========
+
+.. _raw_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`.\ :ref:`raw_data <raw_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.raw_data
+
+.. rubric:: Arguments
+
+====================================================   =============================================
+
+Argument                                                                                     Summary
+
+====================================================   =============================================
+:ref:`capacify_fade_enabled <capacify_fade_enabled>`   Enable capacity fade model in the NTGK model.
+
+:ref:`files <files>`                                       Discharging file names in the NTGK model.
+
+:ref:`import_files_enabled <import_files_enabled>`                Import raw data in the NTGK model.
+
+:ref:`number_of_files <number_of_files>`                          Total number of discharging files.
+
+====================================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.raw_data(import_files_enabled=True, number_of_files=1, files=["data-file-name"], capacify_fade_enabled=True)
+

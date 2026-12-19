@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions, setup.cell_zone_conditions.wrapped_solid.<name>.regions
+
+.. _regions:
+
+regions
+=======
+
+.. _regions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`wrapped_solid <wrapped_solid>`\ ``["name"]``.\ :ref:`regions <regions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.regions
+   :show-inheritance:
+
+.. rubric:: Methods
+
+========================================   ===============================================================================
+
+Method                                                                                                             Summary
+
+========================================   ===============================================================================
+:ref:`create_surface <create_surface_1>`              Create wrapped solid region surfaces for the selected solid regions.
+
+:ref:`display <display_3>`                           Display wrapped solid region surfaces for the selected solid regions.
+
+:ref:`recreate <recreate>`                 Recreate solid regions using either one region per part or one region per body.
+
+========================================   ===============================================================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions.create_surface(names=["name"])
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions.display(names=["name"])
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions.recreate(creation_method="name")
+
+   names = solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions.get_object_names()
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"]
+

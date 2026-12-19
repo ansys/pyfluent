@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.alternative_weights_at_boundary, solution.controls.gradient_options.green_gauss_node_based.alternative_weights_at_boundary
+
+.. _alternative_weights_at_boundary:
+
+alternative_weights_at_boundary
+===============================
+
+.. _alternative_weights_at_boundary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`gradient_options <gradient_options>`.\ :ref:`green_gauss_node_based <green_gauss_node_based>`.\ :ref:`alternative_weights_at_boundary <alternative_weights_at_boundary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.alternative_weights_at_boundary
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.gradient_options.green_gauss_node_based.alternative_weights_at_boundary = True
+

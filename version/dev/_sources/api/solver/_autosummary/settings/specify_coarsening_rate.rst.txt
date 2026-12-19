@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.amg.specify_coarsening_rate, solution.controls.contact_solution_controls.amg.specify_coarsening_rate, solver_session.settings.solution.controls.contact_solution_controls.amg.specify_coarsening_rate.specify_coarsening_rate, solution.controls.contact_solution_controls.amg.specify_coarsening_rate.specify_coarsening_rate, solver_session.settings.solution.controls.contact_solution_controls.amg.specify_coarsening_rate.coarsen_rate, solution.controls.contact_solution_controls.amg.specify_coarsening_rate.coarsen_rate
+
+.. _specify_coarsening_rate:
+
+specify_coarsening_rate
+=======================
+
+.. _specify_coarsening_rate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`amg <amg>`.\ :ref:`specify_coarsening_rate <specify_coarsening_rate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.specify_coarsening_rate
+
+.. rubric:: Attributes
+
+==========================================================   ===================================
+
+Attribute                                                                                Summary
+
+==========================================================   ===================================
+:ref:`coarsen_rate <coarsen_rate>`                                          AMG coarsening rate.
+
+:ref:`specify_coarsening_rate <specify_coarsening_rate_1>`   Enable/disable AMG coarsening rate.
+
+==========================================================   ===================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.amg.specify_coarsening_rate.coarsen_rate = 1
+   solver_session.settings.solution.controls.contact_solution_controls.amg.specify_coarsening_rate.specify_coarsening_rate = True
+

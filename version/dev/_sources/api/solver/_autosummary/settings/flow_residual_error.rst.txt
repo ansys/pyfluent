@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.automation.options.flow_residual_error, design.sensitivity_analysis.automation.options.flow_residual_error
+
+.. _flow_residual_error:
+
+flow_residual_error
+===================
+
+.. _flow_residual_error_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`automation <automation>`.\ :ref:`options <options_26>`.\ :ref:`flow_residual_error <flow_residual_error>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_residual_error
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.automation.options.flow_residual_error = True
+

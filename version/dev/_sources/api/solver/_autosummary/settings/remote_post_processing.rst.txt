@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing, solution.run_calculation.remote_compute.job_actions.remote_post_processing, solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings, solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings
+
+.. _remote_post_processing:
+
+remote_post_processing
+======================
+
+.. _remote_post_processing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`.\ :ref:`remote_post_processing <remote_post_processing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.remote_post_processing
+
+.. rubric:: Attributes
+
+====================================   ====================================
+
+Attribute                                                           Summary
+
+====================================   ====================================
+:ref:`job_settings <job_settings_1>`   Remote Post Processing Job Settings.
+
+====================================   ====================================
+
+.. rubric:: Methods
+
+==============================================================================   =====================================================
+
+Method                                                                                                                         Summary
+
+==============================================================================   =====================================================
+:ref:`get_list_of_associated_input_files <get_list_of_associated_input_files>`   Get list of associated input files for the given job.
+
+:ref:`get_list_of_case_files <get_list_of_case_files>`                                       Get list of case files for the given job.
+
+:ref:`get_list_of_data_files <get_list_of_data_files>`                                       Get list of data files for the given job.
+
+:ref:`get_list_of_generated_files <get_list_of_generated_files>`                        Get list of generated files for the given job.
+
+:ref:`submit_job <submit_job_1>`                                                   Submit job to remote cluster with current settings.
+
+==============================================================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_associated_input_files(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_case_files(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_data_files(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_generated_files(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.submit_job(project_id="name", job_id="name", input_case_file="name", input_data_file="name", list_of_associated_input_files=["name"], list_of_generated_files=["name"])
+

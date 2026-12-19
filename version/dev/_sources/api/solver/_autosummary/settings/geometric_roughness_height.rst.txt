@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height, setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height, solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.option, setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.option, solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.value, setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.value, solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.user_defined, setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.user_defined
+
+.. _geometric_roughness_height:
+
+geometric_roughness_height
+==========================
+
+.. _geometric_roughness_height_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition_sst <transition_sst>`.\ :ref:`roughness_correlation <roughness_correlation>`.\ :ref:`geometric_roughness_height <geometric_roughness_height>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometric_roughness_height
+
+.. rubric:: Attributes
+
+=====================================   ===============================================
+
+Attribute                                                                       Summary
+
+=====================================   ===============================================
+:ref:`option <option_18>`                        Option for geometric roughness height.
+
+:ref:`user_defined <user_defined_17>`   The name of the geometric roughness height UDF.
+
+:ref:`value <value_13>`                                     Geometric Roughness Height.
+
+=====================================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.option = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.user_defined = "name"
+   solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.geometric_roughness_height.value = 1.0
+

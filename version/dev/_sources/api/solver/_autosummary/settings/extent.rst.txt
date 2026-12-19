@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cartesian.extent, design.design_tool.region.cartesian.extent, solver_session.settings.design.design_tool.region.cartesian.extent.x, design.design_tool.region.cartesian.extent.x, solver_session.settings.design.design_tool.region.cartesian.extent.y, design.design_tool.region.cartesian.extent.y, solver_session.settings.design.design_tool.region.cartesian.extent.z, design.design_tool.region.cartesian.extent.z, solver_session.settings.design.parameterize_and_explore.region.cartesian.extent, design.parameterize_and_explore.region.cartesian.extent, solver_session.settings.design.parameterize_and_explore.region.cartesian.extent.x, design.parameterize_and_explore.region.cartesian.extent.x, solver_session.settings.design.parameterize_and_explore.region.cartesian.extent.y, design.parameterize_and_explore.region.cartesian.extent.y, solver_session.settings.design.parameterize_and_explore.region.cartesian.extent.z, design.parameterize_and_explore.region.cartesian.extent.z, solver_session.settings.design.gradient_based.design_tool.region.cartesian.extent, design.gradient_based.design_tool.region.cartesian.extent, solver_session.settings.design.gradient_based.design_tool.region.cartesian.extent.x, design.gradient_based.design_tool.region.cartesian.extent.x, solver_session.settings.design.gradient_based.design_tool.region.cartesian.extent.y, design.gradient_based.design_tool.region.cartesian.extent.y, solver_session.settings.design.gradient_based.design_tool.region.cartesian.extent.z, design.gradient_based.design_tool.region.cartesian.extent.z
+
+.. _extent:
+
+extent
+======
+
+.. _extent_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`extent <extent>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`extent <extent>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`extent <extent>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.extent
+
+.. rubric:: Attributes
+
+===============   =======================
+
+Attribute                         Summary
+
+===============   =======================
+:ref:`x <x_10>`   Design region X extent.
+
+:ref:`y <y_10>`   Design region Y extent.
+
+:ref:`z <z_9>`    Design region Z extent.
+
+===============   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <extent_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cartesian.extent.x = [1.0]
+   solver_session.settings.design.design_tool.region.cartesian.extent.y = [1.0]
+   solver_session.settings.design.design_tool.region.cartesian.extent.z = [1.0]
+

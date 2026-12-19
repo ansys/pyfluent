@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cartesian.conditions.boundary_continuity.specify_boundary.<name>.x_motion, design.design_tool.region.cartesian.conditions.boundary_continuity.specify_boundary.<name>.x_motion, solver_session.settings.design.design_tool.region.cylindrical.conditions.boundary_continuity.specify_boundary.<name>.x_motion, design.design_tool.region.cylindrical.conditions.boundary_continuity.specify_boundary.<name>.x_motion, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.boundary_continuity.specify_boundary.<name>.x_motion, design.parameterize_and_explore.region.cartesian.conditions.boundary_continuity.specify_boundary.<name>.x_motion, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.boundary_continuity.specify_boundary.<name>.x_motion, design.parameterize_and_explore.region.cylindrical.conditions.boundary_continuity.specify_boundary.<name>.x_motion, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.boundary_continuity.specify_boundary.<name>.x_motion, design.gradient_based.design_tool.region.cartesian.conditions.boundary_continuity.specify_boundary.<name>.x_motion, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.boundary_continuity.specify_boundary.<name>.x_motion, design.gradient_based.design_tool.region.cylindrical.conditions.boundary_continuity.specify_boundary.<name>.x_motion
+
+.. _x_motion:
+
+x_motion
+========
+
+.. _x_motion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`boundary_continuity <boundary_continuity>`.\ :ref:`specify_boundary <specify_boundary>`\ ``["name"]``.\ :ref:`x_motion <x_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`boundary_continuity <boundary_continuity>`.\ :ref:`specify_boundary <specify_boundary>`\ ``["name"]``.\ :ref:`x_motion <x_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`boundary_continuity <boundary_continuity>`.\ :ref:`specify_boundary <specify_boundary>`\ ``["name"]``.\ :ref:`x_motion <x_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`boundary_continuity <boundary_continuity>`.\ :ref:`specify_boundary <specify_boundary>`\ ``["name"]``.\ :ref:`x_motion <x_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`boundary_continuity <boundary_continuity>`.\ :ref:`specify_boundary <specify_boundary>`\ ``["name"]``.\ :ref:`x_motion <x_motion>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`boundary_continuity <boundary_continuity>`.\ :ref:`specify_boundary <specify_boundary>`\ ``["name"]``.\ :ref:`x_motion <x_motion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_motion
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <x_motion_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cartesian.conditions.boundary_continuity.specify_boundary["name"].x_motion = True
+

@@ -1,0 +1,80 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel, parallel, solver_session.settings.parallel.thread_number_control, parallel.thread_number_control, solver_session.settings.parallel.check_verbosity, parallel.check_verbosity, solver_session.settings.parallel.partition, parallel.partition, solver_session.settings.parallel.set, parallel.set, solver_session.settings.parallel.load_balance, parallel.load_balance, solver_session.settings.parallel.multidomain, parallel.multidomain, solver_session.settings.parallel.network, parallel.network, solver_session.settings.parallel.timer, parallel.timer
+
+.. _parallel:
+
+parallel
+========
+
+.. _parallel_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parallel
+
+.. rubric:: Attributes
+
+====================================================   ==============================================================================================
+
+Attribute                                                                                                                                     Summary
+
+====================================================   ==============================================================================================
+:ref:`check_verbosity <check_verbosity_1>`             Verbosity output of parallel check. Higher verbosity corresponds to more detailed information.
+
+:ref:`load_balance <load_balance>`                                                                       Access the parallel load balancing settings.
+
+:ref:`multidomain <multidomain>`                                                                                 The multidomain architecture object.
+
+:ref:`network <network_2>`                                                                                          The network configuration object.
+
+:ref:`partition <partition_3>`                                                                                           The partition domain object.
+
+:ref:`set <set_2>`                                                                                                           The parallel set object.
+
+:ref:`thread_number_control <thread_number_control>`                                                                           Thread number control.
+
+:ref:`timer <timer>`                                                                                              Access the parallel timer settings.
+
+====================================================   ==============================================================================================
+
+.. rubric:: Methods
+
+============================================   ==========================
+
+Method                                                            Summary
+
+============================================   ==========================
+:ref:`bandwidth <bandwidth>`                      Show network bandwidth.
+
+:ref:`check <check_2>`                                    Parallel check.
+
+:ref:`latency <latency>`                            Show network latency.
+
+:ref:`show_connectivity <show_connectivity>`   Show machine connectivity.
+
+============================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.check_verbosity = 1
+   solver_session.settings.parallel.timer = "name"
+
+   solver_session.settings.parallel.bandwidth()
+
+   solver_session.settings.parallel.check()
+
+   solver_session.settings.parallel.latency()
+
+   solver_session.settings.parallel.show_connectivity(compute_node=1)
+

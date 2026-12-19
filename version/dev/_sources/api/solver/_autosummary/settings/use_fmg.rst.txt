@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.solution_steering.use_fmg, solution.run_calculation.solution_steering.use_fmg
+
+.. _use_fmg:
+
+use_fmg
+=======
+
+.. _use_fmg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`solution_steering <solution_steering>`.\ :ref:`use_fmg <use_fmg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_fmg
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.solution_steering.use_fmg = True
+

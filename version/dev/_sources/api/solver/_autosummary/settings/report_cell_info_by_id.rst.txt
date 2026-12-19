@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.report_cell_info_by_id, solution.methods.stabilization_tools.diagnostics_tools.report_cell_info_by_id
+
+.. _report_cell_info_by_id:
+
+report_cell_info_by_id
+======================
+
+.. _report_cell_info_by_id_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`report_cell_info_by_id <report_cell_info_by_id>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_cell_info_by_id
+
+.. rubric:: Arguments
+
+============================   ===========================================
+
+Argument                                                           Summary
+
+============================   ===========================================
+:ref:`cell_ids <cell_ids_1>`   List of cell IDs to report information for.
+
+============================   ===========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.report_cell_info_by_id(cell_ids=[1])
+

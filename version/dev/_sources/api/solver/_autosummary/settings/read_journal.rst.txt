@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.read_journal, file.read_journal
+
+.. _read_journal:
+
+read_journal
+============
+
+.. _read_journal_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`read_journal <read_journal>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_journal
+
+.. rubric:: Arguments
+
+======================================   ==========================
+
+Argument                                                    Summary
+
+======================================   ==========================
+:ref:`file_name_list <file_name_list>`   The journal files to read.
+
+======================================   ==========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.read_journal(file_name_list=["journal.jou"])
+

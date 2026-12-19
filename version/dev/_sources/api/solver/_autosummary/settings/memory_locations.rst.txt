@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.memory.memory_locations, setup.user_defined.memory.memory_locations
+
+.. _memory_locations:
+
+memory_locations
+================
+
+.. _memory_locations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`memory <memory>`.\ :ref:`memory_locations <memory_locations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.memory_locations
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.memory.memory_locations = 1
+

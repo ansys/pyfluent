@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.repair_improve.repair_periodic, mesh.repair_improve.repair_periodic
+
+.. _repair_periodic:
+
+repair_periodic
+===============
+
+.. _repair_periodic_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`repair_improve <repair_improve>`.\ :ref:`repair_periodic <repair_periodic>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.repair_periodic
+
+.. rubric:: Arguments
+
+==========================================   ====================================================
+
+Argument                                                                                  Summary
+
+==========================================   ====================================================
+:ref:`angle_input <angle_input>`                            Desired angle of rotation in degrees.
+
+:ref:`periodic_input <periodic_input>`                                 Id/name of zone to repair.
+
+:ref:`repair_angle <repair_angle>`           Enable/disable repair of rotational periodic angles.
+
+:ref:`repair_periodic <repair_periodic_1>`            Enables repair of periodic zone mismatches.
+
+==========================================   ====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.repair_improve.repair_periodic(repair_angle=True, periodic_input="name", angle_input=1.0, repair_periodic=True)
+

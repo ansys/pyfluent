@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.sbes.les_subgrid_scale_model, setup.models.turbulence.sbes.les_subgrid_scale_model
+
+.. _les_subgrid_scale_model:
+
+les_subgrid_scale_model
+=======================
+
+.. _les_subgrid_scale_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`sbes <sbes>`.\ :ref:`les_subgrid_scale_model <les_subgrid_scale_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.les_subgrid_scale_model
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.sbes.les_subgrid_scale_model = "smagorinsky-lilly"  # one of: smagorinsky-lilly, dynamic-smagorinsky, wale, wmles-s-minus-omega
+

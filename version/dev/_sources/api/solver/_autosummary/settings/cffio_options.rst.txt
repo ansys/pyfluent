@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.cffio_options, file.cffio_options, solver_session.settings.file.cffio_options.io_mode, file.cffio_options.io_mode, solver_session.settings.file.cffio_options.compression_level, file.cffio_options.compression_level, solver_session.settings.file.cffio_options.single_precision_data, file.cffio_options.single_precision_data
+
+.. _cffio_options:
+
+cffio_options
+=============
+
+.. _cffio_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`cffio_options <cffio_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cffio_options
+
+.. rubric:: Attributes
+
+====================================================   =================================================================================================================
+
+Attribute                                                                                                                                                        Summary
+
+====================================================   =================================================================================================================
+:ref:`compression_level <compression_level>`           0 => no compression, 1 => best compression speed; least compression, 9 => best compression ratio, slowetst speed.
+
+:ref:`io_mode <io_mode>`                                                                                                                                   CFF I/O mode.
+
+:ref:`single_precision_data <single_precision_data>`              Specifies whether the double-precision solver saves single-precision data when writing CFF data files.
+
+====================================================   =================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.cffio_options.compression_level = 1
+   solver_session.settings.file.cffio_options.io_mode = "name"
+   solver_session.settings.file.cffio_options.single_precision_data = True
+

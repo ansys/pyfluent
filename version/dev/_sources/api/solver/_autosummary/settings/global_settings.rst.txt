@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.remeshing.parameters.global_settings, setup.dynamic_mesh.dynamic_zones.<name>.meshing.remeshing.parameters.global_settings, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.global_settings, setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.global_settings
+
+.. _global_settings:
+
+global_settings
+===============
+
+.. _global_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`remeshing <remeshing_1>`.\ :ref:`parameters <parameters_6>`.\ :ref:`global_settings <global_settings>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`smoothing <smoothing_2>`.\ :ref:`elements <elements>`.\ :ref:`global_settings <global_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.global_settings
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <global_settings_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.remeshing.parameters.global_settings = True
+

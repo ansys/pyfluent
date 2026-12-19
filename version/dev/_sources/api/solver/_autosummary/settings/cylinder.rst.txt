@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder, mesh.geometry.<name>.type.primitive.cylinder, solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder.axis, mesh.geometry.<name>.type.primitive.cylinder.axis, solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder.radius, mesh.geometry.<name>.type.primitive.cylinder.radius, solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder.length, mesh.geometry.<name>.type.primitive.cylinder.length, solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder.origin, mesh.geometry.<name>.type.primitive.cylinder.origin
+
+.. _cylinder:
+
+cylinder
+========
+
+.. _cylinder_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`primitive <primitive>`.\ :ref:`cylinder <cylinder>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cylinder
+
+.. rubric:: Attributes
+
+========================   ==================================
+
+Attribute                                             Summary
+
+========================   ==================================
+:ref:`axis <axis_2>`               The axis for the cylinder.
+
+:ref:`length <length_2>`         The length for the cylinder.
+
+:ref:`origin <origin_2>`   The origin point for the cylinder.
+
+:ref:`radius <radius_2>`          The radius of the cylinder.
+
+========================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].type.primitive.cylinder.axis = [1.0]
+   solver_session.settings.mesh.geometry["name"].type.primitive.cylinder.length = 1.0
+   solver_session.settings.mesh.geometry["name"].type.primitive.cylinder.origin = [1.0]
+   solver_session.settings.mesh.geometry["name"].type.primitive.cylinder.radius = 1.0
+

@@ -1,0 +1,142 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_polynomial, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_polynomial, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_piecewise_polynomial, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_piecewise_polynomial, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_piecewise_linear, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_piecewise_linear, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_rgp_data_set, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_rgp_data_set, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_options, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_options, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_options, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_options, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr_udf
+
+.. _mt_species_model_parameters:
+
+mt_species_model_parameters
+===========================
+
+.. _mt_species_model_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_species_group <mt_species_group>`.\ :ref:`mt_species_model_parameters <mt_species_model_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_species_model_parameters
+
+.. rubric:: Attributes
+
+============================================================================================================   ===========================================================
+
+Attribute                                                                                                                                                          Summary
+
+============================================================================================================   ===========================================================
+:ref:`mt_species_eq_ratio_mass_frac_corr <mt_species_eq_ratio_mass_frac_corr>`                                 Equilibrium Ratio molar concentration correlation settings.
+
+:ref:`mt_species_eq_ratio_mass_frac_corr_constant <mt_species_eq_ratio_mass_frac_corr_constant>`                           Equilibrium Ratio molar concentration constant.
+
+:ref:`mt_species_eq_ratio_mass_frac_corr_udf <mt_species_eq_ratio_mass_frac_corr_udf>`                                     Equilibrium Ratio molar concentration constant.
+
+:ref:`mt_species_eq_ratio_molar_conc_corr <mt_species_eq_ratio_molar_conc_corr>`                               Equilibrium Ratio molar concentration correlation settings.
+
+:ref:`mt_species_eq_ratio_molar_conc_corr_constant <mt_species_eq_ratio_molar_conc_corr_constant>`                         Equilibrium Ratio molar concentration constant.
+
+:ref:`mt_species_eq_ratio_molar_conc_corr_udf <mt_species_eq_ratio_molar_conc_corr_udf>`                                   Equilibrium Ratio molar concentration constant.
+
+:ref:`mt_species_eq_ratio_molar_frac_corr <mt_species_eq_ratio_molar_frac_corr>`                                    Equilibrium Ratio molar fraction correlation settings.
+
+:ref:`mt_species_eq_ratio_molar_frac_corr_constant <mt_species_eq_ratio_molar_frac_corr_constant>`                              Equilibrium Ratio molar fraction constant.
+
+:ref:`mt_species_eq_ratio_molar_frac_corr_udf <mt_species_eq_ratio_molar_frac_corr_udf>`                                        Equilibrium Ratio molar fraction constant.
+
+:ref:`mt_species_eq_ratio_options <mt_species_eq_ratio_options>`                                                                                Equilibrium Ratio Options.
+
+:ref:`mt_species_henry_molar_conc_corr <mt_species_henry_molar_conc_corr>`                                           Henry's Law molar concentration correlation settings.
+
+:ref:`mt_species_henry_molar_conc_corr_constant <mt_species_henry_molar_conc_corr_constant>`                                          Henry's Law molar fraction constant.
+
+:ref:`mt_species_henry_molar_conc_corr_udf <mt_species_henry_molar_conc_corr_udf>`                                                    Henry's Law molar fraction constant.
+
+:ref:`mt_species_henry_molar_conc_corr_vant_h0 <mt_species_henry_molar_conc_corr_vant_h0>`                                        Henry's Law molar fraction vant-hoff h0.
+
+:ref:`mt_species_henry_molar_conc_corr_vant_h0_constant <mt_species_henry_molar_conc_corr_vant_h0_constant>`                                            H0 constant class.
+
+:ref:`mt_species_henry_molar_conc_corr_vant_h0_udf <mt_species_henry_molar_conc_corr_vant_h0_udf>`                                                           H0 udf class.
+
+:ref:`mt_species_henry_molar_conc_corr_vant_h1 <mt_species_henry_molar_conc_corr_vant_h1>`                                        Henry's Law molar fraction vant-hoff h1.
+
+:ref:`mt_species_henry_molar_conc_corr_vant_h1_constant <mt_species_henry_molar_conc_corr_vant_h1_constant>`                                            H1 constant class.
+
+:ref:`mt_species_henry_molar_conc_corr_vant_h1_udf <mt_species_henry_molar_conc_corr_vant_h1_udf>`                                                           H1 udf class.
+
+:ref:`mt_species_henry_molar_frac_corr <mt_species_henry_molar_frac_corr>`                                                Henry's Law molar fraction correlation settings.
+
+:ref:`mt_species_henry_molar_frac_corr_constant <mt_species_henry_molar_frac_corr_constant>`                                          Henry's Law molar fraction constant.
+
+:ref:`mt_species_henry_molar_frac_corr_udf <mt_species_henry_molar_frac_corr_udf>`                                                    Henry's Law molar fraction constant.
+
+:ref:`mt_species_henry_molar_frac_corr_vant_h0 <mt_species_henry_molar_frac_corr_vant_h0>`                                        Henry's Law molar fraction vant-hoff h0.
+
+:ref:`mt_species_henry_molar_frac_corr_vant_h0_constant <mt_species_henry_molar_frac_corr_vant_h0_constant>`                                            H0 constant class.
+
+:ref:`mt_species_henry_molar_frac_corr_vant_h0_udf <mt_species_henry_molar_frac_corr_vant_h0_udf>`                                                           H0 udf class.
+
+:ref:`mt_species_henry_molar_frac_corr_vant_h1 <mt_species_henry_molar_frac_corr_vant_h1>`                                        Henry's Law molar fraction vant-hoff h1.
+
+:ref:`mt_species_henry_molar_frac_corr_vant_h1_constant <mt_species_henry_molar_frac_corr_vant_h1_constant>`                                            H1 constant class.
+
+:ref:`mt_species_henry_molar_frac_corr_vant_h1_udf <mt_species_henry_molar_frac_corr_vant_h1_udf>`                                                           H1 udf class.
+
+:ref:`mt_species_henry_options <mt_species_henry_options>`                                                                                        Henry's Law coefficient.
+
+:ref:`mt_species_raoult_sat_press <mt_species_raoult_sat_press>`                                                                         Raoult's Law saturation pressure.
+
+:ref:`mt_species_raoult_sat_press_constant <mt_species_raoult_sat_press_constant>`                                            Constant sat pressure species mass transfer.
+
+:ref:`mt_species_raoult_sat_press_piecewise_linear <mt_species_raoult_sat_press_piecewise_linear>`                    Piecewise-linear sat pressure species mass transfer.
+
+:ref:`mt_species_raoult_sat_press_piecewise_polynomial <mt_species_raoult_sat_press_piecewise_polynomial>`        Piecewise-polynomial sat-pressure species mass transfer.
+
+:ref:`mt_species_raoult_sat_press_polynomial <mt_species_raoult_sat_press_polynomial>`                                      Polynomial sat pressure species mass transfer.
+
+:ref:`mt_species_raoult_sat_press_rgp_data_set <mt_species_raoult_sat_press_rgp_data_set>`                                                              RGP table columns.
+
+:ref:`mt_species_raoult_sat_press_udf <mt_species_raoult_sat_press_udf>`                                                      Constant sat pressure species mass transfer.
+
+============================================================================================================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_mass_frac_corr_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_conc_corr_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_molar_frac_corr_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_eq_ratio_options = "Molar Fraction"  # one of: Molar Fraction, Molar Concentration, Mass Fraction
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr = "constant"  # one of: constant, vant-hoff, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0 = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h0_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1 = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_conc_corr_vant_h1_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr = "constant"  # one of: constant, vant-hoff, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0 = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h0_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1 = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_molar_frac_corr_vant_h1_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_henry_options = "Molar Fraction"  # one of: Molar Fraction, Molar Concentration
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press = "constant"  # one of: constant, rgp-table-sat, polynomial, piecewise-polynomial, piecewise-linear, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_rgp_data_set = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_species_group.mt_species_model_parameters.mt_species_raoult_sat_press_udf = "name"
+

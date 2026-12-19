@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.stabilization_mode, solution.methods.stabilization_tools.stabilization_mode
+
+.. _stabilization_mode:
+
+stabilization_mode
+==================
+
+.. _stabilization_mode_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`stabilization_mode <stabilization_mode>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stabilization_mode
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.stabilization_mode = "baseline"  # one of: baseline, low, medium, high
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _injections_1:
+
+injections
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injections_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.sampling_and_erosion.compute_erosion_accretion_rates(injections=["name"])
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _filepath_1:
+
+filepath
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.filepath_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies.import_design_table(filepath="name", delete_existing=True)
+

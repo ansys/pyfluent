@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_zone_list, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_zone_list, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_locations, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_locations, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_update, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_update, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_material, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_material, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_porosity, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_porosity, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_x, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_x, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_y, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_y, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_z, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_z, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_cp_function, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_cp_function, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_cp_udf, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_cp_udf, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_angle, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_angle, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_a, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_a, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_b, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_b, solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_c, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_c
+
+.. _cathode_pl_zone:
+
+cathode_pl_zone
+===============
+
+.. _cathode_pl_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`cathode <cathode>`.\ :ref:`cathode_pl_zone <cathode_pl_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_pl_zone
+
+.. rubric:: Attributes
+
+======================================================   ==============================================================
+
+Attribute                                                                                                       Summary
+
+======================================================   ==============================================================
+:ref:`cathode_pl_a <cathode_pl_a>`                                Cathode porous layer Leverett function coefficient a.
+
+:ref:`cathode_pl_angle <cathode_pl_angle>`                                          Cathode porous layer contact angle.
+
+:ref:`cathode_pl_b <cathode_pl_b>`                                Cathode porous layer Leverett function coefficient b.
+
+:ref:`cathode_pl_c <cathode_pl_c>`                                Cathode porous layer Leverett function coefficient c.
+
+:ref:`cathode_pl_cp_function <cathode_pl_cp_function>`                Cathode porous layer capillary pressure function.
+
+:ref:`cathode_pl_cp_udf <cathode_pl_cp_udf>`             Cathode porous layer capillary pressure user-defined function.
+
+:ref:`cathode_pl_kr_x <cathode_pl_kr_x>`                                 Cathode porous layer permeability x direction.
+
+:ref:`cathode_pl_kr_y <cathode_pl_kr_y>`                                 Cathode porous layer permeability y direction.
+
+:ref:`cathode_pl_kr_z <cathode_pl_kr_z>`                                 Cathode porous layer permeability z direction.
+
+:ref:`cathode_pl_locations <cathode_pl_locations>`                                                   The physics names.
+
+:ref:`cathode_pl_material <cathode_pl_material>`                                         Cathode porous layer material.
+
+:ref:`cathode_pl_porosity <cathode_pl_porosity>`                                         Cathode porous layer porosity.
+
+:ref:`cathode_pl_update <cathode_pl_update>`                                         Use Collective Boundary Condition.
+
+:ref:`cathode_pl_zone_list <cathode_pl_zone_list>`                                     Cathode porous layer cell zones.
+
+======================================================   ==============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_a = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_angle = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_b = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_c = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_cp_function = "leverett-function"  # one of: leverett-function, user-defined
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_cp_udf = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_x = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_y = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_kr_z = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_material = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_porosity = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_update = True
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_zone_list = ["name"]
+

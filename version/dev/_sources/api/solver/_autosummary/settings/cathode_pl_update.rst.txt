@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_update, setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_update
+
+.. _cathode_pl_update:
+
+cathode_pl_update
+=================
+
+.. _cathode_pl_update_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`cathode <cathode>`.\ :ref:`cathode_pl_zone <cathode_pl_zone>`.\ :ref:`cathode_pl_update <cathode_pl_update>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_pl_update
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.cathode.cathode_pl_zone.cathode_pl_update = True
+

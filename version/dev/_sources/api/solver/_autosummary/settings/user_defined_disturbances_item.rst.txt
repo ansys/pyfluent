@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.disturbance_type, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.disturbance_type, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.reference_frame, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.reference_frame, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.n360_ext, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.n360_ext, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.base_frequency, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.base_frequency, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.harmonics, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances.<name>.harmonics
+
+.. _user_defined_disturbances_item:
+
+user_defined_disturbances_item
+==============================
+
+.. _user_defined_disturbances_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`.\ :ref:`graphics <graphics>`.\ :ref:`frequency_setup <frequency_setup>`\ ``["name"]``.\ :ref:`user_defined_disturbances <user_defined_disturbances>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_disturbances_item
+
+.. rubric:: Attributes
+
+==========================================   =============================================================================================================================================================
+
+Attribute                                                                                                                                                                                          Summary
+
+==========================================   =============================================================================================================================================================
+:ref:`base_frequency <base_frequency_1>`     Base frequency in Hz. Editable for real-frequency type; shows computed flutter frequency for blade-flutter type; computed at creation for blade-passing type.
+
+:ref:`disturbance_type <disturbance_type>`                                                                                                                               Type of user-defined disturbance.
+
+:ref:`harmonics <harmonics_1>`                                              Space-separated list of harmonic indices (e.g., "1 2 3"). If empty, defaults to 1..N based on the number-of-harmonics setting.
+
+:ref:`n360_ext <n360_ext>`                                                                        Number of passages in 360 degrees for the source (reference frame) row. Required for blade-passing type.
+
+:ref:`reference_frame <reference_frame_8>`                                 Reference frame used to determine the disturbance source angular velocity. Required for blade-passing and real-frequency types.
+
+==========================================   =============================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances["name"].base_frequency = 1.0
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances["name"].disturbance_type = "blade-passing"  # one of: blade-passing, real-frequency, blade-flutter
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances["name"].harmonics = "name"
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances["name"].n360_ext = 1
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].user_defined_disturbances["name"].reference_frame = "name"
+

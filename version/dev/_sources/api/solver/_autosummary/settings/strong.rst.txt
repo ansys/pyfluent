@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.strong, setup.models.species.water_corrosion_pre.equilibrium_results.strong
+
+.. _strong:
+
+strong
+======
+
+.. _strong_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`water_corrosion_pre <water_corrosion_pre>`.\ :ref:`equilibrium_results <equilibrium_results>`.\ :ref:`strong <strong>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.strong
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.strong = [1.0]
+

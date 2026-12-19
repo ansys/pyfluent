@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives.manage_data.reload, design.design_tool.objectives.manage_data.reload, solver_session.settings.design.parameterize_and_explore.objectives.manage_data.reload, design.parameterize_and_explore.objectives.manage_data.reload, solver_session.settings.design.gradient_based.design_tool.objectives.manage_data.reload, design.gradient_based.design_tool.objectives.manage_data.reload
+
+.. _reload:
+
+reload
+======
+
+.. _reload_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`manage_data <manage_data>`.\ :ref:`reload <reload>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`.\ :ref:`manage_data <manage_data>`.\ :ref:`reload <reload>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`manage_data <manage_data>`.\ :ref:`reload <reload>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reload
+
+.. rubric:: Arguments
+
+==============================   =============================
+
+Argument                                               Summary
+
+==============================   =============================
+:ref:`file_list <file_list_1>`   Sensitivities list to reload.
+
+==============================   =============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <reload_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.manage_data.reload(file_list=["name"])
+

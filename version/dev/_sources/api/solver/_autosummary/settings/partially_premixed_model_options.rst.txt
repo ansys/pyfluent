@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options, setup.models.species.partially_premixed_model_options, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry, setup.models.species.partially_premixed_model_options.chemistry, solver_session.settings.setup.models.species.partially_premixed_model_options.boundary, setup.models.species.partially_premixed_model_options.boundary, solver_session.settings.setup.models.species.partially_premixed_model_options.control, setup.models.species.partially_premixed_model_options.control, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet, setup.models.species.partially_premixed_model_options.flamelet, solver_session.settings.setup.models.species.partially_premixed_model_options.table, setup.models.species.partially_premixed_model_options.table, solver_session.settings.setup.models.species.partially_premixed_model_options.premix, setup.models.species.partially_premixed_model_options.premix, solver_session.settings.setup.models.species.partially_premixed_model_options.property, setup.models.species.partially_premixed_model_options.property
+
+.. _partially_premixed_model_options:
+
+partially_premixed_model_options
+================================
+
+.. _partially_premixed_model_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.partially_premixed_model_options
+
+.. rubric:: Attributes
+
+============================   =======================
+
+Attribute                                      Summary
+
+============================   =======================
+:ref:`boundary <boundary>`       PDF Boundary Options.
+
+:ref:`chemistry <chemistry>`    PDF Chemistry Options.
+
+:ref:`control <control>`          PDF Control Options.
+
+:ref:`flamelet <flamelet>`       PDF Flamelet Options.
+
+:ref:`premix <premix>`             PDF Premix Options.
+
+:ref:`property <property>`     PDF Properties Options.
+
+:ref:`table <table>`                PDF Table Options.
+
+============================   =======================
+

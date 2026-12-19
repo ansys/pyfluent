@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture.driver_options.post_format, results.graphics.picture.driver_options.post_format
+
+.. _post_format:
+
+post_format
+===========
+
+.. _post_format_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`.\ :ref:`driver_options <driver_options>`.\ :ref:`post_format <post_format>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.post_format
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.driver_options.post_format = "fast-raster"  # one of: fast-raster, raster, rle-raster, vector
+

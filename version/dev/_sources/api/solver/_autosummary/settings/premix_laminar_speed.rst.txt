@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.premix_laminar_speed, setup.materials.fluid.<name>.premix_laminar_speed, solver_session.settings.setup.materials.fluid.<name>.premix_laminar_speed.option, setup.materials.fluid.<name>.premix_laminar_speed.option, solver_session.settings.setup.materials.fluid.<name>.premix_laminar_speed.value, setup.materials.fluid.<name>.premix_laminar_speed.value, solver_session.settings.setup.materials.fluid.<name>.premix_laminar_speed.user_defined_function, setup.materials.fluid.<name>.premix_laminar_speed.user_defined_function, solver_session.settings.setup.materials.fluid.<name>.premix_laminar_speed.combustion_mixture, setup.materials.fluid.<name>.premix_laminar_speed.combustion_mixture, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.user_defined_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.combustion_mixture, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_laminar_speed.combustion_mixture, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed, setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.option, setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.value, setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.user_defined_function, setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.combustion_mixture, setup.materials.mixture.<name>.species.material.<name>.premix_laminar_speed.combustion_mixture, solver_session.settings.setup.materials.mixture.<name>.premix_laminar_speed, setup.materials.mixture.<name>.premix_laminar_speed, solver_session.settings.setup.materials.mixture.<name>.premix_laminar_speed.option, setup.materials.mixture.<name>.premix_laminar_speed.option, solver_session.settings.setup.materials.mixture.<name>.premix_laminar_speed.value, setup.materials.mixture.<name>.premix_laminar_speed.value, solver_session.settings.setup.materials.mixture.<name>.premix_laminar_speed.user_defined_function, setup.materials.mixture.<name>.premix_laminar_speed.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.premix_laminar_speed.combustion_mixture, setup.materials.mixture.<name>.premix_laminar_speed.combustion_mixture
+
+.. _premix_laminar_speed:
+
+premix_laminar_speed
+====================
+
+.. _premix_laminar_speed_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`premix_laminar_speed <premix_laminar_speed>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`premix_laminar_speed <premix_laminar_speed>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`premix_laminar_speed <premix_laminar_speed>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`premix_laminar_speed <premix_laminar_speed>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.premix_laminar_speed
+
+.. rubric:: Attributes
+
+======================================================   ======================================
+
+Attribute                                                                               Summary
+
+======================================================   ======================================
+:ref:`combustion_mixture <combustion_mixture>`                              Combustion mixture.
+
+:ref:`option <option_47>`                                             Material property method.
+
+:ref:`user_defined_function <user_defined_function_1>`          User-defined property function.
+
+:ref:`value <value_25>`                                  Constant or expression property value.
+
+======================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <premix_laminar_speed_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].premix_laminar_speed.combustion_mixture = "methane-air"  # one of: methane-air, methanol-air, propane-air, isooctane-air, indolene-air
+   solver_session.settings.setup.materials.fluid["name"].premix_laminar_speed.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].premix_laminar_speed.user_defined_function = "name"
+   solver_session.settings.setup.materials.fluid["name"].premix_laminar_speed.value = 1.0
+

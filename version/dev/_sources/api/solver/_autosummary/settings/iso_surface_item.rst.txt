@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_surface.<name>, results.surfaces.iso_surface.<name>, solver_session.settings.results.surfaces.iso_surface.<name>.name, results.surfaces.iso_surface.<name>.name, solver_session.settings.results.surfaces.iso_surface.<name>.field, results.surfaces.iso_surface.<name>.field, solver_session.settings.results.surfaces.iso_surface.<name>.iso_values, results.surfaces.iso_surface.<name>.iso_values, solver_session.settings.results.surfaces.iso_surface.<name>.range, results.surfaces.iso_surface.<name>.range, solver_session.settings.results.surfaces.iso_surface.<name>.surfaces, results.surfaces.iso_surface.<name>.surfaces, solver_session.settings.results.surfaces.iso_surface.<name>.boundary_location, results.surfaces.iso_surface.<name>.boundary_location, solver_session.settings.results.surfaces.iso_surface.<name>.zones, results.surfaces.iso_surface.<name>.zones, solver_session.settings.results.surfaces.iso_surface.<name>.volume_location, results.surfaces.iso_surface.<name>.volume_location
+
+.. _iso_surface_item:
+
+iso_surface_item
+================
+
+.. _iso_surface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iso_surface_item
+
+.. rubric:: Attributes
+
+============================================   ===============================================================================================================
+
+Attribute                                                                                                                                              Summary
+
+============================================   ===============================================================================================================
+:ref:`boundary_location <boundary_location>`                                                                                             Help  utl locations .
+
+:ref:`field <field_2>`                                                                                                                     The field variable.
+
+:ref:`iso_values <iso_values>`                                                                                                                  The iso-value.
+
+:ref:`name <name_5>`                                                                                                                       Name of the object.
+
+:ref:`range <range_3>`                         Indicates minimum and maximum values of the selected field variable in the selected surfaces and/or cell zones.
+
+:ref:`surfaces <surfaces_11>`                                                                      The surface(s) that will be used to define the iso-surface.
+
+:ref:`volume_location <volume_location>`                                                                                                 Help  utl locations .
+
+:ref:`zones <zones_8>`                                                                           The cell zone(s) that will be used to define the iso-surface.
+
+============================================   ===============================================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_surface["name"].field = "name"
+   solver_session.settings.results.surfaces.iso_surface["name"].iso_values = [1.0]
+   solver_session.settings.results.surfaces.iso_surface["name"].name = "name"
+   solver_session.settings.results.surfaces.iso_surface["name"].surfaces = ["name"]
+   solver_session.settings.results.surfaces.iso_surface["name"].zones = ["name"]
+
+   solver_session.settings.results.surfaces.iso_surface["name"].display()
+

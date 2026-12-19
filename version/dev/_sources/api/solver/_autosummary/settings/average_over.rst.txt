@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.mesh.<name>.average_over, solution.report_definitions.mesh.<name>.average_over, solver_session.settings.solution.report_definitions.surface.<name>.average_over, solution.report_definitions.surface.<name>.average_over, solver_session.settings.solution.report_definitions.volume.<name>.average_over, solution.report_definitions.volume.<name>.average_over, solver_session.settings.solution.report_definitions.force.<name>.average_over, solution.report_definitions.force.<name>.average_over, solver_session.settings.solution.report_definitions.lift.<name>.average_over, solution.report_definitions.lift.<name>.average_over, solver_session.settings.solution.report_definitions.drag.<name>.average_over, solution.report_definitions.drag.<name>.average_over, solver_session.settings.solution.report_definitions.moment.<name>.average_over, solution.report_definitions.moment.<name>.average_over, solver_session.settings.solution.report_definitions.flux.<name>.average_over, solution.report_definitions.flux.<name>.average_over, solver_session.settings.solution.report_definitions.injection.<name>.average_over, solution.report_definitions.injection.<name>.average_over, solver_session.settings.solution.report_definitions.user_defined.<name>.average_over, solution.report_definitions.user_defined.<name>.average_over, solver_session.settings.solution.report_definitions.aeromechanics.<name>.average_over, solution.report_definitions.aeromechanics.<name>.average_over, solver_session.settings.solution.report_definitions.expression.<name>.average_over, solution.report_definitions.expression.<name>.average_over, solver_session.settings.solution.report_definitions.single_valued_expression.<name>.average_over, solution.report_definitions.single_valued_expression.<name>.average_over
+
+.. _average_over:
+
+average_over
+============
+
+.. _average_over_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`mesh <mesh_1>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`force <force>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`lift <lift_1>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`drag <drag_1>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`moment <moment>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`injection <injection_2>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`user_defined <user_defined_21>`\ ``["name"]``.\ :ref:`average_over <average_over>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.average_over
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <average_over_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.mesh["name"].average_over = 1
+

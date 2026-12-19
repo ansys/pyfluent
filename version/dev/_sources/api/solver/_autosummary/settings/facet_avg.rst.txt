@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.surface_integrals.facet_avg, results.report.surface_integrals.facet_avg
+
+.. _facet_avg:
+
+facet_avg
+=========
+
+.. _facet_avg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`surface_integrals <surface_integrals>`.\ :ref:`facet_avg <facet_avg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.facet_avg
+
+.. rubric:: Arguments
+
+======================================   ==================================================
+
+Argument                                                                            Summary
+
+======================================   ==================================================
+:ref:`append_data <append_data>`         Specifies whether to append data to existing file.
+
+:ref:`current_domain <current_domain>`                                          The domain.
+
+:ref:`cust_vec_func <cust_vec_func>`                                    The custom vectors.
+
+:ref:`file_name <file_name_27>`                      The name you want the file saved with.
+
+:ref:`locations <locations_6>`                                                  The object.
+
+:ref:`report_of <report_of>`                                                         Field.
+
+:ref:`surface_names <surface_names_4>`                                        The surfaces.
+
+:ref:`write_to_file <write_to_file_4>`                Specifies whether to write to a file.
+
+======================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.surface_integrals.facet_avg(surface_names=["name"], locations="name", cust_vec_func="name", report_of="name", current_domain="name", write_to_file=True, file_name="file-name", append_data=True)
+

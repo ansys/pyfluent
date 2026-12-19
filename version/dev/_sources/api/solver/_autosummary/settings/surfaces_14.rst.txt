@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _surfaces_14:
+
+surfaces
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_14
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # method: one of: yz-plane, zx-plane, xy-plane, point-and-normal
+   # normal_computation_method: one of: normal, compute-from-surface, compute-from-view-plane
+   solver_session.settings.results.surfaces.create_multiple_plane_surfaces(method="yz-plane", name_format="name", x=1.0, y=1.0, z=1.0, point=[1.0], normal_computation_method="normal", surface_aligned_normal="name", normal=[1.0], p0=[1.0], p1=[1.0], p2=[1.0], bounded=True, sample_points=True, edges=[1], surfaces=1, spacing=1.0)
+

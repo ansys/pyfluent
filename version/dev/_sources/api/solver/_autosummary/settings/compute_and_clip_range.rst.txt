@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.transient_post_processing.compute_and_clip_range, transient_post_processing.compute_and_clip_range
+
+.. _compute_and_clip_range:
+
+compute_and_clip_range
+======================
+
+.. _compute_and_clip_range_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`transient_post_processing <transient_post_processing>`.\ :ref:`compute_and_clip_range <compute_and_clip_range>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_and_clip_range
+
+.. rubric:: Arguments
+
+========================================================   =============================================================================
+
+Argument                                                                                                                         Summary
+
+========================================================   =============================================================================
+:ref:`compute_and_clip_range <compute_and_clip_range_1>`   Graphics object name to compute and clip range for transient post processing.
+
+========================================================   =============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.compute_and_clip_range(compute_and_clip_range="name")
+

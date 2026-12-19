@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _trans_input_file:
+
+trans_input_file
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.trans_input_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.import_chemkin(kinetics_input_file="file-name", thermodb_input_file="file-name", surf_mech=True, trans_prop=True, trans_input_file="file-name", surfchem_input_file="file-name", name="name")
+

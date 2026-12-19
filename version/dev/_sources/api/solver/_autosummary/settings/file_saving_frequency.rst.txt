@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.volume_heat_run, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.volume_heat_run, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.face_heat_run, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.face_heat_run, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.face_temperature_run, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.face_temperature_run, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.joule_heat_run, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.joule_heat_run
+
+.. _file_saving_frequency:
+
+file_saving_frequency
+=====================
+
+.. _file_saving_frequency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`file_saving_frequency <file_saving_frequency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_saving_frequency
+
+.. rubric:: Attributes
+
+==================================================   ================================================================
+
+Attribute                                                                                                     Summary
+
+==================================================   ================================================================
+:ref:`face_heat_run <face_heat_run>`                        Saving frequency for face heat run in the ROM simulation.
+
+:ref:`face_temperature_run <face_temperature_run>`   Saving frequency for face-temperature run in the ROM simulation.
+
+:ref:`joule_heat_run <joule_heat_run>`                  Saving frequency for Joule heating run in the ROM simulation.
+
+:ref:`volume_heat_run <volume_heat_run>`                  Saving frequency for volume heat run in the ROM simulation.
+
+==================================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.face_heat_run = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.face_temperature_run = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.joule_heat_run = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.file_saving_frequency.volume_heat_run = 1
+

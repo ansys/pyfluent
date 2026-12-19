@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.warped_face_gradient_correction, solution.methods.warped_face_gradient_correction, solver_session.settings.solution.methods.warped_face_gradient_correction.enable, solution.methods.warped_face_gradient_correction.enable, solver_session.settings.solution.methods.warped_face_gradient_correction.mode, solution.methods.warped_face_gradient_correction.mode, solver_session.settings.solution.methods.warped_face_gradient_correction.turbulence_options, solution.methods.warped_face_gradient_correction.turbulence_options
+
+.. _warped_face_gradient_correction:
+
+warped_face_gradient_correction
+===============================
+
+.. _warped_face_gradient_correction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`warped_face_gradient_correction <warped_face_gradient_correction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.warped_face_gradient_correction
+
+.. rubric:: Attributes
+
+==============================================   =======================================
+
+Attribute                                                                        Summary
+
+==============================================   =======================================
+:ref:`enable <enable_33>`                        Enable Warped-Face Gradient Correction.
+
+:ref:`mode <mode_2>`                                           Gradient Correction Mode.
+
+:ref:`turbulence_options <turbulence_options>`                                  Options:
+
+==============================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.warped_face_gradient_correction.enable = True
+   solver_session.settings.solution.methods.warped_face_gradient_correction.mode = "fast"  # one of: fast, memory-saving
+   solver_session.settings.solution.methods.warped_face_gradient_correction.turbulence_options = "legacy-computation"  # one of: legacy-computation, new-computations
+

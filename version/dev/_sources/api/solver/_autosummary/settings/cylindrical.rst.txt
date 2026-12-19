@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cylindrical, design.design_tool.region.cylindrical, solver_session.settings.design.design_tool.region.cylindrical.coordinate_system, design.design_tool.region.cylindrical.coordinate_system, solver_session.settings.design.design_tool.region.cylindrical.extent, design.design_tool.region.cylindrical.extent, solver_session.settings.design.design_tool.region.cylindrical.conditions, design.design_tool.region.cylindrical.conditions, solver_session.settings.design.parameterize_and_explore.region.cylindrical, design.parameterize_and_explore.region.cylindrical, solver_session.settings.design.parameterize_and_explore.region.cylindrical.coordinate_system, design.parameterize_and_explore.region.cylindrical.coordinate_system, solver_session.settings.design.parameterize_and_explore.region.cylindrical.extent, design.parameterize_and_explore.region.cylindrical.extent, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions, design.parameterize_and_explore.region.cylindrical.conditions, solver_session.settings.design.gradient_based.design_tool.region.cylindrical, design.gradient_based.design_tool.region.cylindrical, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.coordinate_system, design.gradient_based.design_tool.region.cylindrical.coordinate_system, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.extent, design.gradient_based.design_tool.region.cylindrical.extent, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions, design.gradient_based.design_tool.region.cylindrical.conditions
+
+.. _cylindrical:
+
+cylindrical
+===========
+
+.. _cylindrical_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cylindrical
+
+.. rubric:: Attributes
+
+==============================================   ==================================================
+
+Attribute                                                                                   Summary
+
+==============================================   ==================================================
+:ref:`conditions <conditions>`                                                   Region conditions.
+
+:ref:`coordinate_system <coordinate_system_2>`   Design tool cylindrical frame of reference object.
+
+:ref:`extent <extent_1>`                                         Cylindrical design region extents.
+
+==============================================   ==================================================
+

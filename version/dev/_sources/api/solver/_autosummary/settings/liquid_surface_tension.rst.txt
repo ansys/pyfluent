@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.liquid_surface_tension, setup.models.multiphase.liquid_surface_tension
+
+.. _liquid_surface_tension:
+
+liquid_surface_tension
+======================
+
+.. _liquid_surface_tension_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`liquid_surface_tension <liquid_surface_tension>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.liquid_surface_tension
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.liquid_surface_tension = 1.0
+

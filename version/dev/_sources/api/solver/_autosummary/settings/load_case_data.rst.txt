@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.load_case_data, parameter_workspace.parametric_studies.<name>.design_points.load_case_data
+
+.. _load_case_data:
+
+load_case_data
+==============
+
+.. _load_case_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`design_points <design_points>`.\ :ref:`load_case_data <load_case_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.load_case_data
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.load_case_data()
+

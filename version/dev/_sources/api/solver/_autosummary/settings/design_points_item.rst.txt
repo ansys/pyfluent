@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>, parameter_workspace.parametric_studies.<name>.design_points.<name>, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>.name, parameter_workspace.parametric_studies.<name>.design_points.<name>.name, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>.input_parameters, parameter_workspace.parametric_studies.<name>.design_points.<name>.input_parameters, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>.output_parameters, parameter_workspace.parametric_studies.<name>.design_points.<name>.output_parameters, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>.status, parameter_workspace.parametric_studies.<name>.design_points.<name>.status, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>.write_data, parameter_workspace.parametric_studies.<name>.design_points.<name>.write_data, solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.<name>.capture_simulation_report_data, parameter_workspace.parametric_studies.<name>.design_points.<name>.capture_simulation_report_data
+
+.. _design_points_item:
+
+design_points_item
+==================
+
+.. _design_points_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`design_points <design_points>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design_points_item
+
+.. rubric:: Attributes
+
+======================================================================   =======================================================
+
+Attribute                                                                                                                Summary
+
+======================================================================   =======================================================
+:ref:`capture_simulation_report_data <capture_simulation_report_data>`   Capture Simulation Report Data option for Design Point.
+
+:ref:`input_parameters <input_parameters_2>`                                             Input Parameter Values of Design Point.
+
+:ref:`name <name_5>`                                                                                         Name of the object.
+
+:ref:`output_parameters <output_parameters_1>`                                          Output Parameter Values of Design Point.
+
+:ref:`status <status_1>`                                                                                 Status of Design Point.
+
+:ref:`write_data <write_data_3>`                                                             Write Data option for Design Point.
+
+======================================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points["name"].capture_simulation_report_data = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points["name"].name = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points["name"].status = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points["name"].write_data = True
+

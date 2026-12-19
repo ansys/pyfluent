@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.function_hooks.cphi_mixing_model, setup.user_defined.function_hooks.cphi_mixing_model
+
+.. _cphi_mixing_model:
+
+cphi_mixing_model
+=================
+
+.. _cphi_mixing_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`function_hooks <function_hooks>`.\ :ref:`cphi_mixing_model <cphi_mixing_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cphi_mixing_model
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.function_hooks.cphi_mixing_model = "name"
+

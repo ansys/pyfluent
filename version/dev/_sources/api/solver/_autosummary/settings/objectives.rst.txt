@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives, design.design_tool.objectives, solver_session.settings.design.design_tool.objectives.include_current_data, design.design_tool.objectives.include_current_data, solver_session.settings.design.design_tool.objectives.definitions, design.design_tool.objectives.definitions, solver_session.settings.design.design_tool.objectives.freeform_scaling_scheme, design.design_tool.objectives.freeform_scaling_scheme, solver_session.settings.design.design_tool.objectives.manage_data, design.design_tool.objectives.manage_data, solver_session.settings.design.parameterize_and_explore.objectives, design.parameterize_and_explore.objectives, solver_session.settings.design.parameterize_and_explore.objectives.include_current_data, design.parameterize_and_explore.objectives.include_current_data, solver_session.settings.design.parameterize_and_explore.objectives.definitions, design.parameterize_and_explore.objectives.definitions, solver_session.settings.design.parameterize_and_explore.objectives.freeform_scaling_scheme, design.parameterize_and_explore.objectives.freeform_scaling_scheme, solver_session.settings.design.parameterize_and_explore.objectives.manage_data, design.parameterize_and_explore.objectives.manage_data, solver_session.settings.design.gradient_based.design_tool.objectives, design.gradient_based.design_tool.objectives, solver_session.settings.design.gradient_based.design_tool.objectives.include_current_data, design.gradient_based.design_tool.objectives.include_current_data, solver_session.settings.design.gradient_based.design_tool.objectives.definitions, design.gradient_based.design_tool.objectives.definitions, solver_session.settings.design.gradient_based.design_tool.objectives.freeform_scaling_scheme, design.gradient_based.design_tool.objectives.freeform_scaling_scheme, solver_session.settings.design.gradient_based.design_tool.objectives.manage_data, design.gradient_based.design_tool.objectives.manage_data
+
+.. _objectives:
+
+objectives
+==========
+
+.. _objectives_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.objectives
+
+.. rubric:: Attributes
+
+========================================================   =======================================================================================
+
+Attribute                                                                                                                                  Summary
+
+========================================================   =======================================================================================
+:ref:`definitions <definitions_1>`                                                                          Objectives used in design change tool.
+
+:ref:`freeform_scaling_scheme <freeform_scaling_scheme>`   Controls how the overall scaling factor for the design change magnitude is interpreted.
+
+:ref:`include_current_data <include_current_data>`                                                                 Include current objective data.
+
+:ref:`manage_data <manage_data>`                                                                                        Manage sensitivitity data.
+
+========================================================   =======================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <objectives_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.freeform_scaling_scheme = "objective-reference-change"  # one of: objective-reference-change, control-point-spacing
+   solver_session.settings.design.design_tool.objectives.include_current_data = True
+   solver_session.settings.design.design_tool.objectives.manage_data = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings.cell_averaged_postprocessing, setup.models.discrete_phase.general_settings.cell_averaged_postprocessing
+
+.. _cell_averaged_postprocessing:
+
+cell_averaged_postprocessing
+============================
+
+.. _cell_averaged_postprocessing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`.\ :ref:`cell_averaged_postprocessing <cell_averaged_postprocessing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_averaged_postprocessing
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.cell_averaged_postprocessing = "none"  # one of: none, mean, mean-and-rms
+

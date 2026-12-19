@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.one_to_one_pairing, setup.mesh_interfaces.one_to_one_pairing
+
+.. _one_to_one_pairing:
+
+one_to_one_pairing
+==================
+
+.. _one_to_one_pairing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`one_to_one_pairing <one_to_one_pairing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.one_to_one_pairing
+
+.. rubric:: Arguments
+
+==================================================   =======================================================================
+
+Argument                                                                                                             Summary
+
+==================================================   =======================================================================
+:ref:`delete_empty <delete_empty>`                   Delete empty interface interior zones from non-overlapping interfaces?.
+
+:ref:`one_to_one_interface <one_to_one_interface>`                    Use the default one-to-one interface creation method?.
+
+:ref:`proceed <proceed>`                                                                         Would you like to proceed?.
+
+==================================================   =======================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.one_to_one_pairing(one_to_one_interface=True, proceed=True, delete_empty=True)
+

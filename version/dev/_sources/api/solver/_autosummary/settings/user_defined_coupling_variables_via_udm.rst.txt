@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm, setup.models.system_coupling.user_defined_coupling_variables_via_udm
+
+.. _user_defined_coupling_variables_via_udm:
+
+user_defined_coupling_variables_via_udm
+=======================================
+
+.. _user_defined_coupling_variables_via_udm_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`user_defined_coupling_variables_via_udm <user_defined_coupling_variables_via_udm>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_defined_coupling_variables_via_udm
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.resize(size=1)
+
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0]
+

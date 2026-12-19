@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_settings.save_case_file_before_upload, solution.run_calculation.remote_compute.job_settings.save_case_file_before_upload
+
+.. _save_case_file_before_upload:
+
+save_case_file_before_upload
+============================
+
+.. _save_case_file_before_upload_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_settings <job_settings>`.\ :ref:`save_case_file_before_upload <save_case_file_before_upload>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.save_case_file_before_upload
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.save_case_file_before_upload = True
+

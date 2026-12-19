@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.linear_combination.<name>, design.observables.definitions.linear_combination.<name>, solver_session.settings.design.observables.definitions.linear_combination.<name>.name, design.observables.definitions.linear_combination.<name>.name, solver_session.settings.design.observables.definitions.linear_combination.<name>.constant, design.observables.definitions.linear_combination.<name>.constant, solver_session.settings.design.observables.definitions.linear_combination.<name>.combination_type, design.observables.definitions.linear_combination.<name>.combination_type, solver_session.settings.design.observables.definitions.linear_combination.<name>.entries, design.observables.definitions.linear_combination.<name>.entries, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>, design.gradient_based.observables.definitions.linear_combination.<name>, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.name, design.gradient_based.observables.definitions.linear_combination.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.constant, design.gradient_based.observables.definitions.linear_combination.<name>.constant, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.combination_type, design.gradient_based.observables.definitions.linear_combination.<name>.combination_type, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries, design.gradient_based.observables.definitions.linear_combination.<name>.entries
+
+.. _linear_combination_item:
+
+linear_combination_item
+=======================
+
+.. _linear_combination_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.linear_combination_item
+
+.. rubric:: Attributes
+
+==========================================   ================================================================
+
+Attribute                                                                                             Summary
+
+==========================================   ================================================================
+:ref:`combination_type <combination_type>`                                    The type of linear combination.
+
+:ref:`constant <constant_3>`                                         The constant for the linear combination.
+
+:ref:`entries <entries>`                     List of observables and coefficients for the linear combination.
+
+:ref:`name <name_5>`                                                                      Name of the object.
+
+==========================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <linear_combination_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].combination_type = "sum"  # one of: sum, product, average, mean-deviation, mean-variance, min, max
+   solver_session.settings.design.observables.definitions.linear_combination["name"].constant = 1.0
+   solver_session.settings.design.observables.definitions.linear_combination["name"].name = "name"
+

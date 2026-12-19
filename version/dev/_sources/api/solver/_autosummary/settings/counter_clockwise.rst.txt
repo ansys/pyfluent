@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _counter_clockwise:
+
+counter_clockwise
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.counter_clockwise
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.camera.roll(counter_clockwise=1.0)
+

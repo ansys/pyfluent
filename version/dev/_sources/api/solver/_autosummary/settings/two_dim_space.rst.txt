@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.solver.two_dim_space, setup.general.solver.two_dim_space
+
+.. _two_dim_space:
+
+two_dim_space
+=============
+
+.. _two_dim_space_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`solver <solver>`.\ :ref:`two_dim_space <two_dim_space>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.two_dim_space
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.solver.two_dim_space = "swirl"  # one of: swirl, axisymmetric, planar
+

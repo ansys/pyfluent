@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _simulation_name:
+
+simulation_name
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.simulation_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.simulation.set_as_current(simulation_name="name")
+

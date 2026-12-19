@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.diameter, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.diameter
+
+.. _diameter_1:
+
+diameter
+========
+
+.. _diameter_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`particle_size <particle_size>`.\ :ref:`diameter <diameter_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diameter_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.diameter = 1.0
+

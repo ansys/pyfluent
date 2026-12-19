@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _ray_npoints:
+
+ray_npoints
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ray_npoints
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.beams.copy(orig_beam_name="name", beam_name="name", ap_face_zone="name", beam_length=1.0, ray_npoints=1, x_beam_vector=1.0, y_beam_vector=1.0, z_beam_vector=1.0)
+

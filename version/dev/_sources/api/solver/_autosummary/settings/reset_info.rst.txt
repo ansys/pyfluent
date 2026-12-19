@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _reset_info:
+
+reset_info
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reset_info
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.grpc.write_or_reset_info(file_name="file-name", reset_info=True)
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface.display_interfaces, setup.mesh_interfaces.interface.display_interfaces
+
+.. _display_interfaces:
+
+display_interfaces
+==================
+
+.. _display_interfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`.\ :ref:`display_interfaces <display_interfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_interfaces
+
+.. rubric:: Arguments
+
+========================================   ============================
+
+Argument                                                        Summary
+
+========================================   ============================
+:ref:`interface_zones <interface_zones>`   Interface zones for display.
+
+========================================   ============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface.display_interfaces(interface_zones=["name"])
+

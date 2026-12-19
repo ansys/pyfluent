@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude, setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.option, setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.value, setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.profile_name, setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.field_name, setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.udf, setup.physics.boundaries.velocity_inlet.<name>.momentum.velocity_magnitude.udf, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.option, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.value, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.profile_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.field_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.udf, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.option, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.value, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.profile_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.field_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.udf, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.velocity_magnitude.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude, setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.option, setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.value, setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.profile_name, setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.field_name, setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.udf, setup.boundary_conditions.velocity_inlet.<name>.momentum.velocity_magnitude.udf
+
+.. _velocity_magnitude:
+
+velocity_magnitude
+==================
+
+.. _velocity_magnitude_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`velocity_magnitude <velocity_magnitude>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`velocity_magnitude <velocity_magnitude>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`velocity_magnitude <velocity_magnitude>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`velocity_magnitude <velocity_magnitude>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.velocity_magnitude
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <velocity_magnitude_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.velocity_magnitude.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.velocity_magnitude.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.velocity_magnitude.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.velocity_magnitude.udf = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.velocity_magnitude.value = 1.0
+

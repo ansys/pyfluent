@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>, setup.boundary_conditions.outflow.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.momentum, setup.boundary_conditions.outflow.<name>.phase.<name>.momentum, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.potential, setup.boundary_conditions.outflow.<name>.phase.<name>.potential, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.structure, setup.boundary_conditions.outflow.<name>.phase.<name>.structure, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.uds, setup.boundary_conditions.outflow.<name>.phase.<name>.uds, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.radiation, setup.boundary_conditions.outflow.<name>.phase.<name>.radiation, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.discrete_phase, setup.boundary_conditions.outflow.<name>.phase.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.geometry, setup.boundary_conditions.outflow.<name>.phase.<name>.geometry
+
+.. _phase_41_item:
+
+phase_item
+==========
+
+.. _phase_41_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outflow <outflow_1>`\ ``["name"]``.\ :ref:`phase <phase_41>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_41_item
+
+.. rubric:: Attributes
+
+========================================   =======================================================
+
+Attribute                                                                                  Summary
+
+========================================   =======================================================
+:ref:`discrete_phase <discrete_phase_5>`         Allows to change DPM model variables or settings.
+
+:ref:`geometry <geometry_8>`                Allows to change geometry model variables or settings.
+
+:ref:`momentum <momentum_6>`                Allows to change momentum model variables or settings.
+
+:ref:`potential <potential_1>`             Allows to change potential model variables or settings.
+
+:ref:`radiation <radiation_3>`                     Radiation settings for this boundary-condition.
+
+:ref:`structure <structure_1>`             Allows to change structure model variables or settings.
+
+:ref:`uds <uds_2>`                               Allows to change uds model variables or settings.
+
+========================================   =======================================================
+

@@ -1,0 +1,65 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model, design.optimizer.turbulence_model_design_tool.model, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.type, design.optimizer.turbulence_model_design_tool.model.type, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings, design.optimizer.turbulence_model_design_tool.model.settings, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training, design.optimizer.turbulence_model_design_tool.model.offline_training, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management, design.optimizer.turbulence_model_design_tool.model.management, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model, design.gradient_based.optimizer.turbulence_model_design_tool.model, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.type, design.gradient_based.optimizer.turbulence_model_design_tool.model.type, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.management, design.gradient_based.optimizer.turbulence_model_design_tool.model.management
+
+.. _model_10:
+
+model
+=====
+
+.. _model_10_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_10
+
+.. rubric:: Attributes
+
+==========================================   =================================================
+
+Attribute                                                                              Summary
+
+==========================================   =================================================
+:ref:`management <management>`                                              Manage the models.
+
+:ref:`offline_training <offline_training>`                            The training parameters.
+
+:ref:`settings <settings_10>`                Turbulence model variables modelization settings.
+
+:ref:`type <type_28>`                                                          The model type.
+
+==========================================   =================================================
+
+.. rubric:: Methods
+
+==========================   =======================================================
+
+Method                                                                       Summary
+
+==========================   =======================================================
+:ref:`default <default_8>`   Use the default model and training parameters settings.
+
+:ref:`unhook <unhook>`       Unhook the model related to turbulence model optimizer.
+
+==========================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <model_10_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management = "name"
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.type = "none"  # one of: none, radial-basis-function, polynomial, neural-network
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.default()
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.unhook()
+

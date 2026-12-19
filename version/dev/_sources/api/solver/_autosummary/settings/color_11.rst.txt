@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.vector_setting.color, results.graphics.particle_track.<name>.vector_setting.color
+
+.. _color_11:
+
+color
+=====
+
+.. _color_11_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`vector_setting <vector_setting>`.\ :ref:`color <color_11>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.color_11
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.color = "name"
+

@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.thermolysis_model, setup.materials.droplet_particle.<name>.thermolysis_model, solver_session.settings.setup.materials.droplet_particle.<name>.thermolysis_model.option, setup.materials.droplet_particle.<name>.thermolysis_model.option, solver_session.settings.setup.materials.droplet_particle.<name>.thermolysis_model.single_rate, setup.materials.droplet_particle.<name>.thermolysis_model.single_rate, solver_session.settings.setup.materials.droplet_particle.<name>.thermolysis_model.secondary_rate, setup.materials.droplet_particle.<name>.thermolysis_model.secondary_rate, solver_session.settings.setup.materials.droplet_particle.<name>.thermolysis_model.value, setup.materials.droplet_particle.<name>.thermolysis_model.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.single_rate, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.single_rate, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.secondary_rate, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.secondary_rate, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.thermolysis_model.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model, setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.option, setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.single_rate, setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.single_rate, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.secondary_rate, setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.secondary_rate, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.value, setup.materials.particle_mixture.<name>.species.material.<name>.thermolysis_model.value
+
+.. _thermolysis_model:
+
+thermolysis_model
+=================
+
+.. _thermolysis_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`thermolysis_model <thermolysis_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`thermolysis_model <thermolysis_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`thermolysis_model <thermolysis_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermolysis_model
+
+.. rubric:: Attributes
+
+======================================   ======================================
+
+Attribute                                                               Summary
+
+======================================   ======================================
+:ref:`option <option_47>`                             Material property method.
+
+:ref:`secondary_rate <secondary_rate>`           Secondary rate model settings.
+
+:ref:`single_rate <single_rate>`                    Single rate model settings.
+
+:ref:`value <value_25>`                  Constant or expression property value.
+
+======================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <thermolysis_model_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].thermolysis_model.option = "name"
+   solver_session.settings.setup.materials.droplet_particle["name"].thermolysis_model.value = 1.0
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings, setup.models.discrete_phase.general_settings, solver_session.settings.setup.models.discrete_phase.general_settings.interaction, setup.models.discrete_phase.general_settings.interaction, solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking, setup.models.discrete_phase.general_settings.unsteady_tracking, solver_session.settings.setup.models.discrete_phase.general_settings.cell_averaged_postprocessing, setup.models.discrete_phase.general_settings.cell_averaged_postprocessing
+
+.. _general_settings:
+
+general_settings
+================
+
+.. _general_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.general_settings
+
+.. rubric:: Attributes
+
+==================================================================   ==========================================================================================================================
+
+Attribute                                                                                                                                                                               Summary
+
+==================================================================   ==========================================================================================================================
+:ref:`cell_averaged_postprocessing <cell_averaged_postprocessing>`   Controls calculation of cell-based DPM statistics for post-processing (e.g. contour plots of cell-averaged DPM variables).
+
+:ref:`interaction <interaction>`                                                         Configures how particles interact with the continuous phase. One-way coupling means the fluid affects 
+
+:ref:`unsteady_tracking <unsteady_tracking>`                                                Configures particle tracking that advances particle in sync with the transient motion of the fluid.
+
+==================================================================   ==========================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.cell_averaged_postprocessing = "none"  # one of: none, mean, mean-and-rms
+

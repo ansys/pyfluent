@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _merge_iterations:
+
+merge_iterations
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.merge_iterations
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.merge_clusters(merge_iterations=1)
+

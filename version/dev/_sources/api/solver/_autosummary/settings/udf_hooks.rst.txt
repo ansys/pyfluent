@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.udf_hooks, setup.models.battery.advanced_models.udf_hooks, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.ntgk_model_parameter, setup.models.battery.advanced_models.udf_hooks.ntgk_model_parameter, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.ecm_model_parameter, setup.models.battery.advanced_models.udf_hooks.ecm_model_parameter, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.user_defined_echem_model, setup.models.battery.advanced_models.udf_hooks.user_defined_echem_model, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_bv_rate, setup.models.battery.advanced_models.udf_hooks.p2d_bv_rate, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_postprocessing, setup.models.battery.advanced_models.udf_hooks.p2d_postprocessing, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_porosity_p, setup.models.battery.advanced_models.udf_hooks.p2d_porosity_p, solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_porosity_n, setup.models.battery.advanced_models.udf_hooks.p2d_porosity_n
+
+.. _udf_hooks:
+
+udf_hooks
+=========
+
+.. _udf_hooks_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`udf_hooks <udf_hooks>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.udf_hooks
+
+.. rubric:: Attributes
+
+==========================================================   =================================================
+
+Attribute                                                                                              Summary
+
+==========================================================   =================================================
+:ref:`ecm_model_parameter <ecm_model_parameter>`                   UDF function name for ecm-model parameters.
+
+:ref:`ntgk_model_parameter <ntgk_model_parameter>`                UDF function name for ntgk-model parameters.
+
+:ref:`p2d_bv_rate <p2d_bv_rate>`                             UDF function for Butler-Volmer rate in p2d model.
+
+:ref:`p2d_porosity_n <p2d_porosity_n>`                           UDF function for anode porosity in p2d model.
+
+:ref:`p2d_porosity_p <p2d_porosity_p>`                         UDF function for cathode porosity in p2d model.
+
+:ref:`p2d_postprocessing <p2d_postprocessing>`                   UDF function for postprocessing in p2d model.
+
+:ref:`user_defined_echem_model <user_defined_echem_model>`          UDF function for user-defined echem model.
+
+==========================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.ecm_model_parameter = "name"
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.ntgk_model_parameter = "name"
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_bv_rate = "name"
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_porosity_n = "name"
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_porosity_p = "name"
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_postprocessing = "name"
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.user_defined_echem_model = "name"
+

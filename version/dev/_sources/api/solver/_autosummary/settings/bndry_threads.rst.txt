@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _bndry_threads:
+
+bndry_threads
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bndry_threads
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # loads: one of: force, pressure, temperature, heat-flux, heat-transfer-coef
+   solver_session.settings.file.export.nastran(file_name="file-name", bndry_threads=["name"], surfaces=["name"], structural_analysis=True, write_loads=True, loads=["force"], quantities=["name"])
+

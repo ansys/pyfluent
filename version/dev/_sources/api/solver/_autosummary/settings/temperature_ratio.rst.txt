@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model.temperature_ratio, setup.models.battery.advanced_models.particle_ejecta_model.temperature_ratio
+
+.. _temperature_ratio:
+
+temperature_ratio
+=================
+
+.. _temperature_ratio_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`particle_ejecta_model <particle_ejecta_model>`.\ :ref:`temperature_ratio <temperature_ratio>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.temperature_ratio
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model.temperature_ratio = 1.0
+

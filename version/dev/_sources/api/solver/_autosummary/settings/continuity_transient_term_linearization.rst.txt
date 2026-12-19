@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.continuity_transient_term_linearization, solution.controls.advanced.continuity_transient_term_linearization, solver_session.settings.solution.controls.advanced.continuity_transient_term_linearization.linearize, solution.controls.advanced.continuity_transient_term_linearization.linearize, solver_session.settings.solution.controls.advanced.continuity_transient_term_linearization.threshold, solution.controls.advanced.continuity_transient_term_linearization.threshold
+
+.. _continuity_transient_term_linearization:
+
+continuity_transient_term_linearization
+=======================================
+
+.. _continuity_transient_term_linearization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`continuity_transient_term_linearization <continuity_transient_term_linearization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.continuity_transient_term_linearization
+
+.. rubric:: Attributes
+
+==============================   ==================================================
+
+Attribute                                                                   Summary
+
+==============================   ==================================================
+:ref:`linearize <linearize>`     Activate continuity transient term linearization?.
+
+:ref:`threshold <threshold_3>`                          Relative density threshold.
+
+==============================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.continuity_transient_term_linearization.linearize = True
+   solver_session.settings.solution.controls.advanced.continuity_transient_term_linearization.threshold = 1.0
+

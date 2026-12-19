@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.titles, results.graphics.colors.titles, solver_session.settings.results.graphics.colors.titles.left_top, results.graphics.colors.titles.left_top, solver_session.settings.results.graphics.colors.titles.left_bottom, results.graphics.colors.titles.left_bottom, solver_session.settings.results.graphics.colors.titles.right_top, results.graphics.colors.titles.right_top, solver_session.settings.results.graphics.colors.titles.right_middle, results.graphics.colors.titles.right_middle, solver_session.settings.results.graphics.colors.titles.right_bottom, results.graphics.colors.titles.right_bottom
+
+.. _titles:
+
+titles
+======
+
+.. _titles_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`titles <titles>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.titles
+
+.. rubric:: Attributes
+
+==================================   =================================================
+
+Attribute                                                                      Summary
+
+==================================   =================================================
+:ref:`left_bottom <left_bottom>`      The title text for left bottom in title segment.
+
+:ref:`left_top <left_top>`               The title text for left top in title segment.
+
+:ref:`right_bottom <right_bottom>`   The title text for right bottom in title segment.
+
+:ref:`right_middle <right_middle>`   The title text for right middle in title segment.
+
+:ref:`right_top <right_top>`            The title text for right top in title segment.
+
+==================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.titles.left_bottom = "name"
+   solver_session.settings.results.graphics.colors.titles.left_top = "name"
+   solver_session.settings.results.graphics.colors.titles.right_bottom = "name"
+   solver_session.settings.results.graphics.colors.titles.right_middle = "name"
+   solver_session.settings.results.graphics.colors.titles.right_top = "name"
+

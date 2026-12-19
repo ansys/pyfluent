@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.turbo_description.rows.<name>.rotational_speed, setup.turbomachinery.turbo_description.rows.<name>.rotational_speed
+
+.. _rotational_speed:
+
+rotational_speed
+================
+
+.. _rotational_speed_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_description <turbo_description>`.\ :ref:`rows <rows_1>`\ ``["name"]``.\ :ref:`rotational_speed <rotational_speed>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotational_speed
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.turbo_description.rows["name"].rotational_speed = 1.0
+

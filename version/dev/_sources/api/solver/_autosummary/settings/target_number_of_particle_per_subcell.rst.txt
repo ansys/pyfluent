@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.dsmc.target_number_of_particle_per_subcell, solution.methods.dsmc.target_number_of_particle_per_subcell, solver_session.settings.solution.controls.dsmc.target_number_of_particle_per_subcell, solution.controls.dsmc.target_number_of_particle_per_subcell, solver_session.settings.solution.run_calculation.dsmc.target_number_of_particle_per_subcell, solution.run_calculation.dsmc.target_number_of_particle_per_subcell
+
+.. _target_number_of_particle_per_subcell:
+
+target_number_of_particle_per_subcell
+=====================================
+
+.. _target_number_of_particle_per_subcell_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`dsmc <dsmc>`.\ :ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`dsmc <dsmc>`.\ :ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`dsmc <dsmc>`.\ :ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.target_number_of_particle_per_subcell
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <target_number_of_particle_per_subcell_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.dsmc.target_number_of_particle_per_subcell = 1
+

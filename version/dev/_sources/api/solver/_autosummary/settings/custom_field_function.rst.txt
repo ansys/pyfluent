@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _custom_field_function:
+
+custom_field_function
+=====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.custom_field_function
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.custom_field_functions.create(name="name", custom_field_function="name")
+

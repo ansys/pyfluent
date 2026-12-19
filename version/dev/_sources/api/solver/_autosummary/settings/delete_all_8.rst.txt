@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _delete_all_8:
+
+delete_all
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_all_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.delete(delete_all=True, name="name")
+

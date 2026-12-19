@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.hybrid_init_options.general_settings, solution.initialization.hybrid_init_options.general_settings, solver_session.settings.solution.initialization.hybrid_init_options.general_settings.iter_count, solution.initialization.hybrid_init_options.general_settings.iter_count, solver_session.settings.solution.initialization.hybrid_init_options.general_settings.explicit_urf, solution.initialization.hybrid_init_options.general_settings.explicit_urf, solver_session.settings.solution.initialization.hybrid_init_options.general_settings.initialization_options, solution.initialization.hybrid_init_options.general_settings.initialization_options
+
+.. _general_settings_1:
+
+general_settings
+================
+
+.. _general_settings_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`hybrid_init_options <hybrid_init_options>`.\ :ref:`general_settings <general_settings_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.general_settings_1
+
+.. rubric:: Attributes
+
+======================================================   ===========================================
+
+Attribute                                                                                    Summary
+
+======================================================   ===========================================
+:ref:`explicit_urf <explicit_urf>`                                Explicit URF for scalar equations.
+
+:ref:`initialization_options <initialization_options>`   Initialization options for the hybrid case.
+
+:ref:`iter_count <iter_count_1>`                                           The number of iterations.
+
+======================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.hybrid_init_options.general_settings.explicit_urf = [1.0]
+   solver_session.settings.solution.initialization.hybrid_init_options.general_settings.iter_count = 1
+

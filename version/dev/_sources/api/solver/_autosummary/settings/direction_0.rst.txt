@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, setup.materials.fluid.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic.direction_0, setup.materials.solid.<name>.thermal_conductivity.orthotropic.direction_0, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic.direction_0, setup.materials.solid.<name>.electric_conductivity.orthotropic.direction_0, solver_session.settings.setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, setup.materials.solid.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, setup.materials.mixture.<name>.species.volumetric_species.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, setup.materials.mixture.<name>.species.material.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, solver_session.settings.setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0, setup.materials.mixture.<name>.uds_diffusivity.uds_diffusivities.<name>.orthotropic.direction_0
+
+.. _direction_0:
+
+direction_0
+===========
+
+.. _direction_0_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`orthotropic <orthotropic>`.\ :ref:`direction_0 <direction_0>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`.\ :ref:`orthotropic <orthotropic_1>`.\ :ref:`direction_0 <direction_0>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`electric_conductivity <electric_conductivity_1>`.\ :ref:`orthotropic <orthotropic_1>`.\ :ref:`direction_0 <direction_0>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`orthotropic <orthotropic>`.\ :ref:`direction_0 <direction_0>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`orthotropic <orthotropic>`.\ :ref:`direction_0 <direction_0>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`orthotropic <orthotropic>`.\ :ref:`direction_0 <direction_0>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`uds_diffusivity <uds_diffusivity>`.\ :ref:`uds_diffusivities <uds_diffusivities>`\ ``["name"]``.\ :ref:`orthotropic <orthotropic>`.\ :ref:`direction_0 <direction_0>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_0
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <direction_0_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].uds_diffusivity.uds_diffusivities["name"].orthotropic.direction_0 = [1.0]
+

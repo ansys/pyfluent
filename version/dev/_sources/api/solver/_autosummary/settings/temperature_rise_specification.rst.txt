@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.temperature_rise_specification, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.temperature_rise_specification, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.temperature_rise_specification, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.temperature_rise_specification, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.temperature_rise_specification, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.temperature_rise_specification, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.temperature_rise_specification, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.temperature_rise_specification
+
+.. _temperature_rise_specification:
+
+temperature_rise_specification
+==============================
+
+.. _temperature_rise_specification_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`temperature_rise_specification <temperature_rise_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`phase <phase_26>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`temperature_rise_specification <temperature_rise_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`phase <phase_50>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`temperature_rise_specification <temperature_rise_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`temperature_rise_specification <temperature_rise_specification>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.temperature_rise_specification
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <temperature_rise_specification_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.temperature_rise_specification = "Temperature Rise"  # one of: Temperature Rise, Heat Source, Convection
+

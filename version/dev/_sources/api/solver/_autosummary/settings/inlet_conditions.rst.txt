@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.mass_flow_rate, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.mass_flow_rate, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.heat_rejection, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.heat_rejection, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_temperature, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_temperature, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.initial_temperature, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.initial_temperature, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_pressure, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_pressure, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_quality, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.inlet_quality, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.pressure_drop, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.inlet_conditions.pressure_drop
+
+.. _inlet_conditions:
+
+inlet_conditions
+================
+
+.. _inlet_conditions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`inlet_conditions <inlet_conditions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inlet_conditions
+
+.. rubric:: Attributes
+
+================================================   ========================================================================
+
+Attribute                                                                                                           Summary
+
+================================================   ========================================================================
+:ref:`heat_rejection <heat_rejection>`                                The total heat rejected by the auxiliary fluid value.
+
+:ref:`initial_temperature <initial_temperature>`                             The auxiliary fluid initial temperature value.
+
+:ref:`inlet_pressure <inlet_pressure>`                                            The auxiliary fluid inlet pressure value.
+
+:ref:`inlet_quality <inlet_quality>`               The auxiliary fluid inlet vapour quality value (0 = liquid, 1 = vapour).
+
+:ref:`inlet_temperature <inlet_temperature>`                                   The auxiliary fluid inlet temperature value.
+
+:ref:`mass_flow_rate <mass_flow_rate>`                                      The total auxiliary fluid mass flow rate value.
+
+:ref:`pressure_drop <pressure_drop>`                     The auxiliary fluid pressure drop across the heat exchanger value.
+
+================================================   ========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.inlet_conditions.inlet_pressure = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.inlet_conditions.inlet_quality = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.inlet_conditions.pressure_drop = 1.0
+

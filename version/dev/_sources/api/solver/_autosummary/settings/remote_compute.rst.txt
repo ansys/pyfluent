@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute, solution.run_calculation.remote_compute, solver_session.settings.solution.run_calculation.remote_compute.job_settings, solution.run_calculation.remote_compute.job_settings, solver_session.settings.solution.run_calculation.remote_compute.job_actions, solution.run_calculation.remote_compute.job_actions
+
+.. _remote_compute:
+
+remote_compute
+==============
+
+.. _remote_compute_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.remote_compute
+
+.. rubric:: Attributes
+
+==================================   ====================
+
+Attribute                                         Summary
+
+==================================   ====================
+:ref:`job_actions <job_actions>`      Remote Job Actions.
+
+:ref:`job_settings <job_settings>`   Remote Job Settings.
+
+==================================   ====================
+
+.. rubric:: Methods
+
+============================================================================   ============================================
+
+Method                                                                                                              Summary
+
+============================================================================   ============================================
+:ref:`get_details_of_last_submitted_job <get_details_of_last_submitted_job>`           Get details of a last submitted job.
+
+:ref:`get_properties_of_job <get_properties_of_job>`                           Get properties of a job from remote cluster.
+
+:ref:`get_status_of_job <get_status_of_job>`                                       Get status of a job from remote cluster.
+
+:ref:`submit_job <submit_job>`                                                                Submit job to remote cluster.
+
+:ref:`view_jobs <view_jobs>`                                                                 View jobs from remote cluster.
+
+============================================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.get_details_of_last_submitted_job()
+
+   solver_session.settings.solution.run_calculation.remote_compute.get_properties_of_job(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.get_status_of_job(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.submit_job(use_modified_case=True, use_data=True, use_modified_data=True)
+
+   # status: one of: all, pending, running, evaluated, failed, aborted, prolog, timeout
+   solver_session.settings.solution.run_calculation.remote_compute.view_jobs(status="all")
+

@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _verbosity_option:
+
+verbosity_option
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.verbosity_option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # verbosity_option: one of: basic, detailed, expert
+   solver_session.settings.results.report.multiphase_summary(verbosity_option="basic")
+
