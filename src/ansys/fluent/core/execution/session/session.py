@@ -48,7 +48,9 @@ from typing_extensions import Unpack
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._types import PathType
 from ansys.fluent.core.execution import using
+from ansys.fluent.core.execution.docker import ComposeBasedLauncher
 from ansys.fluent.core.execution.launcher.launch_options import Dimension, FluentMode
+from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
 from ansys.fluent.core.fields.field_data.abstract_field_data import (
     AbstractFieldData,
     FieldDataSource,
@@ -448,20 +450,29 @@ class BaseSession:
         """Gets and returns the fluent version."""
         return FluentVersion(self.scheme.version)
 
-    def _exit_compose_service(self):
-        args = self._launcher_args or {}
-        compose_config = args.get("compose_config")
-        is_compose = False
-        if compose_config is not None:
-            is_compose = getattr(compose_config, "is_compose", None)
-            if not isinstance(is_compose, bool):
-                raise TypeError(
-                    "launcher_args['compose_config'] must expose a boolean is_compose"
-                )
+    def _exit_compose_service(self) -> None:
+        connection = self._fluent_connection
+        if connection is None or self._launcher_args is None:
+            return
 
-        container = self._fluent_connection._container
-        if is_compose:
-            container.stop()
+        compose_config = self._launcher_args.get("compose_config")
+        if compose_config is None:
+            return
+        if not isinstance(compose_config, ComposeConfig):
+            logger.warning(
+                "Ignoring invalid launcher_args['compose_config'] of type %s.",
+                type(compose_config).__name__,
+            )
+            return
+
+        if compose_config.is_compose:
+            container = connection._container
+            if isinstance(container, ComposeBasedLauncher):
+                container.stop()
+            else:
+                logger.warning(
+                    "Cannot stop Compose service: no Compose container is attached."
+                )
 
     def wait_process_finished(self, wait: float | int | bool = 100):
         """Returns ``True`` if local Fluent processes have finished, ``False`` if they

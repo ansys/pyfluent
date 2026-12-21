@@ -60,8 +60,10 @@ from ansys.fluent.core.diagnostics.exceptions import (
     PyFluentDeprecationWarning,
 )
 from ansys.fluent.core.execution import session
+from ansys.fluent.core.execution.docker import ComposeBasedLauncher
 from ansys.fluent.core.execution.docker.utils import get_grpc_launcher_args_for_gh_runs
 from ansys.fluent.core.execution.launcher.error_handler import LaunchFluentError
+from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
 from ansys.fluent.core.execution.session.session import BaseSession
 from ansys.fluent.core.meshing.session.base_meshing import BaseMeshing
 from ansys.fluent.core.services.streaming_services.events_streaming import (
@@ -93,12 +95,40 @@ def test_switch_to_meshing_rejects_inactive_solver():
         Solver.switch_to_meshing(solver)
 
 
-def test_exit_compose_service_rejects_invalid_compose_config():
+@pytest.mark.parametrize("exit_method", ["exit", "force_exit"])
+def test_exit_continues_with_invalid_compose_config(mocker, caplog, exit_method):
+    container = mocker.Mock(spec=ComposeBasedLauncher)
+    connection = mocker.Mock(_container=container)
     session = object.__new__(BaseSession)
-    session._launcher_args = {"compose_config": object()}
+    session._fluent_connection = connection
+    session._launcher_args = {"compose_config": mocker.Mock(is_compose="true")}
 
-    with pytest.raises(TypeError, match="must expose a boolean is_compose"):
-        session._exit_compose_service()
+    getattr(session, exit_method)()
+
+    getattr(connection, exit_method).assert_called_once_with()
+    container.stop.assert_not_called()
+    assert "Ignoring invalid launcher_args['compose_config']" in caplog.text
+
+
+@pytest.mark.parametrize("use_compose", [True, False, None])
+def test_exit_stops_container_only_for_enabled_compose(mocker, use_compose):
+    container = mocker.Mock(spec=ComposeBasedLauncher)
+    connection = mocker.Mock(_container=container)
+    session = object.__new__(BaseSession)
+    session._fluent_connection = connection
+    session._launcher_args = (
+        None
+        if use_compose is None
+        else {"compose_config": ComposeConfig(use_compose, False)}
+    )
+
+    session.exit()
+
+    connection.exit.assert_called_once_with()
+    if use_compose:
+        container.stop.assert_called_once_with()
+    else:
+        container.stop.assert_not_called()
 
 
 class MockSettingsServicer(settings_pb2_grpc.SettingsServicer):

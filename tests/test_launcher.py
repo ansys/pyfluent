@@ -1354,14 +1354,22 @@ def test_create_fluent_connection_rejects_invalid_slurm_job_id():
         )
 
 
-def test_warning_for_deprecated_compose_env_vars(monkeypatch):
-    monkeypatch.setattr(pyfluent.config, "use_docker_compose", True)
-    with pytest.warns(PyFluentDeprecationWarning):
-        ComposeConfig()
+@pytest.mark.parametrize("flag", ["use_docker_compose", "use_podman_compose"])
+@pytest.mark.parametrize("invalid", ["true", 0])
+def test_compose_config_rejects_non_boolean_flags(flag, invalid):
+    with pytest.raises(TypeError, match=rf"{flag} must be a bool or None"):
+        ComposeConfig(**{flag: invalid})
 
-    monkeypatch.setattr(pyfluent.config, "use_podman_compose", True)
+
+@pytest.mark.parametrize("flag", ["use_docker_compose", "use_podman_compose"])
+def test_warning_for_deprecated_compose_env_vars(monkeypatch, flag):
+    monkeypatch.setattr(pyfluent.config, "use_docker_compose", False)
+    monkeypatch.setattr(pyfluent.config, "use_podman_compose", False)
+    monkeypatch.setattr(pyfluent.config, flag, True)
+
     with pytest.warns(PyFluentDeprecationWarning):
-        ComposeConfig()
+        assert ComposeConfig().is_compose is True
+    assert ComposeConfig(**{flag: False}).is_compose is False
 
 
 @pytest.mark.standalone
