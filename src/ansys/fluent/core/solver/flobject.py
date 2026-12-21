@@ -2310,7 +2310,6 @@ class NamedObject(
                         self.__class__,
                         child_cls,
                         self,
-                    ),
                 )
             raise KeyError(
                 allowed_name_error_message(
