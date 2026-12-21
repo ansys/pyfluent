@@ -42,11 +42,46 @@ from ansys.fluent.core.solver.flobject import (
     _allowed_value_constants,
     _build_fluent_path,
     _NamedObjectCommandBase,
+    _set_method_values,
+    _StaticStringAllowedValuesMixin,
     get_cls,
     to_python_name,
 )
 from ansys.fluent.core.utils.fix_doc import fix_settings_doc
 from ansys.fluent.core.utils.fluent_version import get_version_for_file_name
+
+# Explicit constant and setter names by dotted Fluent schema path and allowed value.
+_CRITERIA_ALLOWED_VALUE_NAMES = {
+    ">=": "GREATER_THAN_OR_EQUAL",
+    "<=": "LESS_THAN_OR_EQUAL",
+}
+_CUSTOM_ALLOWED_VALUE_NAMES: dict[str, dict[str, str]] = {
+    "results.animations.playback.play.player": {
+        "<<": "REWIND",
+        "<": "STEP_BACK",
+        "<|": "PREVIOUS_TRACK",
+        "[]": "STOP",
+        "|>": "PLAY",
+        ">": "STEP_FORWARD",
+        ">>": "FAST_FORWARD",
+    },
+    (
+        "parametric-studies.child-object-type.optislang-capabilities.optimize.criteria."
+        "add-constraint.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+    (
+        "parametric-studies.child-object-type.optislang-capabilities.optimize.criteria."
+        "child-object-type.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+    (
+        "parameter-workspace.parametric-studies.child-object-type.optislang-capabilities."
+        "optimize.criteria.add-constraint.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+    (
+        "parameter-workspace.parametric-studies.child-object-type.optislang-capabilities."
+        "optimize.criteria.child-object-type.criteria"
+    ): _CRITERIA_ALLOWED_VALUE_NAMES,
+}
 
 
 def _construct_bases(original_bases, child_object_name):
@@ -166,15 +201,24 @@ def _populate_data(cls, api_tree: dict, version: str) -> dict:
     else:
         data["child_object_type"] = None
     data["allowed_values"] = getattr(cls, "_static_allowed_values", [])
+    data["set_methods"] = getattr(cls, "_set_methods", {})
     setting_name = to_python_name(cls.fluent_name)
     setting_path = _build_fluent_path(cls.fluent_name, cls._parent_class)
     if cls._parent_class is None:
         setting_path = cls.fluent_name
+    custom_names = _CUSTOM_ALLOWED_VALUE_NAMES.get(setting_path, {})
+    data["allowed_value_names"] = {
+        value: custom_names[value]
+        for value in data["allowed_values"]
+        if value in custom_names
+    }
     data["allowed_value_constants"] = _allowed_value_constants(
-        data["allowed_values"], setting_name, setting_path
+        data["allowed_values"], setting_name, data["allowed_value_names"]
     )
-    data["custom_allowed_value_names"] = getattr(cls, "_custom_allowed_value_names", {})
-    data["set_methods"] = getattr(cls, "_set_methods", {})
+    if data["allowed_value_names"] and issubclass(cls, _StaticStringAllowedValuesMixin):
+        data["set_methods"] = _set_method_values(
+            data["allowed_values"], setting_name, data["allowed_value_names"]
+        )
     data["has_migration_adapter"] = getattr(cls, "_has_migration_adapter", False)
     return data
 
@@ -407,10 +451,9 @@ def _write_optional_attrs(s, s_stub, data):
     for name, value in data["allowed_value_constants"].items():
         s.write(f"    {name} = _FlStringConstant({value!r})\n")
         s_stub.write(f"    {name}: Final[str] = {value!r}\n")
-    if data["custom_allowed_value_names"]:
-        s.write(
-            f"    _custom_allowed_value_names = {data['custom_allowed_value_names']!r}\n"
-        )
+    if data["allowed_value_names"]:
+        s.write(f"    _allowed_value_names = {data['allowed_value_names']!r}\n")
+        s_stub.write("    _allowed_value_names: dict[str, str]\n")
     if data["allowed_values"]:
         s.write(f"    _static_allowed_values = {data['allowed_values']!r}\n")
         s_stub.write("    _static_allowed_values: list[str]\n")
