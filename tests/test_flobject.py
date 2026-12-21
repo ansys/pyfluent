@@ -1348,6 +1348,153 @@ def test_setting_setter_exclusions(mocker):
     )
 
 
+_PLAYER_PATH = "results.animations.playback.play.player"
+
+
+def _allowed_value_proxy(mocker, state, allowed_values):
+    proxy = mocker.Mock()
+    proxy.get_var.return_value = state
+    proxy.get_attrs.side_effect = lambda path, attrs, recursive=False: {
+        attr: allowed_values if attr == "allowed-values" else True for attr in attrs
+    }
+    return proxy
+
+
+def _get_cls_at_path(path, allowed_values):
+    parts = path.split(".")
+    parent = None
+    for name in parts[:-1]:
+        parent = type(
+            name,
+            (),
+            {
+                "fluent_name": name,
+                "_parent_class": parent,
+                "exposure_level": ExposureLevel.STABLE,
+            },
+        )
+    cls, _ = flobject.get_cls(
+        parts[-1],
+        {
+            "type": "string",
+            "has_allowed_values": True,
+            "allowed_values": allowed_values,
+        },
+        parent=parent,
+        version="271",
+    )
+    return cls
+
+
+def _generate_class(cls):
+    generated, stub = io.StringIO(), io.StringIO()
+    settingsgen._write_optional_attrs(
+        generated, stub, settingsgen._populate_data(cls, {}, "271")
+    )
+    namespace = {"flobject": flobject, "_FlStringConstant": flobject._FlStringConstant}
+    exec(
+        "class Generated(flobject.String, flobject._StaticStringAllowedValuesMixin):\n"
+        f"    fluent_name = {cls.fluent_name!r}\n"
+        "    _version = '271'\n" + generated.getvalue(),
+        namespace,
+    )
+    return namespace["Generated"], generated.getvalue(), stub.getvalue()
+
+
+def test_generated_player_uses_custom_allowed_value_names(mocker):
+    names = settingsgen._CUSTOM_ALLOWED_VALUE_NAMES[_PLAYER_PATH]
+    values = list(names)
+    runtime_cls = _get_cls_at_path(_PLAYER_PATH, values)
+    assert runtime_cls._allowed_value_names == {}
+    assert not hasattr(runtime_cls, "PLAY")
+    assert "play" not in runtime_cls._set_methods
+
+    cls, generated, stub = _generate_class(runtime_cls)
+    assert f"_allowed_value_names = {names!r}" in generated
+    for value, name in names.items():
+        assert f"{name} = _FlStringConstant({value!r})" in generated
+        assert f"{name}: Final[str] = {value!r}" in stub
+        assert f"def {name.lower()}(self) -> None" in stub
+    assert cls._set_methods == {name.lower(): value for value, name in names.items()}
+
+    proxy = _allowed_value_proxy(mocker, "<<", values)
+    setting = cls("player")
+    setting.set_flproxy(proxy)
+    assert setting.get() == cls.REWIND
+    assert setting.get().is_active()
+    for value, name in names.items():
+        for state in (name, name.lower(), value):
+            setting.set_state(state)
+            proxy.set_var.assert_called_with("player", value)
+        getattr(setting.set, name.lower())()
+        proxy.set_var.assert_called_with("player", value)
+    setting.set_state("unknown")
+    proxy.set_var.assert_called_with("player", "unknown")
+
+
+def test_custom_allowed_value_names_are_scoped_to_full_path(mocker):
+    cls, generated, _ = _generate_class(
+        _get_cls_at_path("other.play.player", ["|>", "automatic"])
+    )
+    assert "_allowed_value_names" not in generated
+    assert not hasattr(cls, "PLAY")
+    assert cls._set_methods["automatic"] == "automatic"
+    proxy = _allowed_value_proxy(mocker, "|>", ["|>", "automatic"])
+    setting = cls("player")
+    setting.set_flproxy(proxy)
+    setting.set_state("PLAY")
+    proxy.set_var.assert_called_with("player", "PLAY")
+
+
+@pytest.mark.parametrize(
+    "prefix", ["parametric-studies", "parameter-workspace.parametric-studies"]
+)
+@pytest.mark.parametrize("node", ["add-constraint", "child-object-type"])
+def test_criteria_custom_names_use_full_fluent_path(prefix, node):
+    path = (
+        f"{prefix}.child-object-type.optislang-capabilities.optimize.criteria"
+        f".{node}.criteria"
+    )
+    cls, _, _ = _generate_class(_get_cls_at_path(path, [">=", "<="]))
+    assert cls.GREATER_THAN_OR_EQUAL == ">="
+    assert cls.LESS_THAN_OR_EQUAL == "<="
+    assert cls._set_methods == {
+        "greater_than_or_equal": ">=",
+        "less_than_or_equal": "<=",
+    }
+
+
+def test_raw_allowed_value_takes_precedence_over_custom_name(mocker, monkeypatch):
+    monkeypatch.setitem(
+        settingsgen._CUSTOM_ALLOWED_VALUE_NAMES, "x.pattern", {"----": "SOLID"}
+    )
+    values = ["----", "solid", "...."]
+    cls, _, _ = _generate_class(_get_cls_at_path("x.pattern", values))
+    assert str(cls.SOLID) == "----"
+    assert cls._set_methods == {"____": "...."}
+    proxy = _allowed_value_proxy(mocker, "----", values)
+    setting = cls("pattern")
+    setting.set_flproxy(proxy)
+    setting.set_state("solid")
+    proxy.set_var.assert_called_with("pattern", "solid")
+    setting.set_state("SOLID")
+    proxy.set_var.assert_called_with("pattern", "----")
+
+
+@pytest.mark.parametrize(
+    "values, names, match",
+    [
+        (["<<", "rewind"], {"<<": "REWIND"}, "both map to the constant name 'REWIND'"),
+        (["rewind", "<<"], {"<<": "REWIND"}, "both map to the constant name 'REWIND'"),
+        (["a", "b"], {"a": "SAME", "b": "SAME"}, "constant name"),
+        (["a"], {"a": "not valid"}, "Invalid constant name"),
+    ],
+)
+def test_invalid_custom_allowed_value_names_raise(values, names, match):
+    with pytest.raises(ValueError, match=match):
+        flobject._allowed_value_constants(values, "node", names)
+
+
 def test_set_uses_precomputed_set_methods():
     cls, _ = flobject.get_cls(
         "node",
