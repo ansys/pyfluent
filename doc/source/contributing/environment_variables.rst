@@ -67,6 +67,8 @@ control the behavior of PyFluent within the same Python process. Please see the 
       - Enables force exit while exiting a Fluent session and specifies the timeout in seconds.
     * - PYFLUENT_USE_RUNTIME_PYTHON_CLASSES
       - Uses runtime Python classes for settings API.
+    * - PYFLUENT_DISABLE_WATCHDOG
+      - Set to ``1`` to disable the watchdog.
     * - PYFLUENT_WATCHDOG_DEBUG
       - Enables debugging for the PyFluent watchdog process.
     * - PYFLUENT_WATCHDOG_EXCEPTION_ON_ERROR
