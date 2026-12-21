@@ -2305,11 +2305,11 @@ class NamedObject(
                 child_cls = self.__class__.child_object_type
                 # TODO: alias
                 return WildcardPath(
-                        self.flproxy,
-                        self.path + "/" + name,
-                        self.__class__,
-                        child_cls,
-                        self,
+                    self.flproxy,
+                    self.path + "/" + name,
+                    self.__class__,
+                    child_cls,
+                    self,
                 )
             raise KeyError(
                 allowed_name_error_message(
