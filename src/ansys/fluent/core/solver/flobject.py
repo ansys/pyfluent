@@ -2304,7 +2304,7 @@ class NamedObject(
             if self.flproxy.has_wildcard(name):
                 child_cls = self.__class__.child_object_type
                 # TODO: alias
-                    WildcardPath(
+                return WildcardPath(
                         self.flproxy,
                         self.path + "/" + name,
                         self.__class__,
