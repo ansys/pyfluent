@@ -121,7 +121,7 @@ iteration progress, solution initialization, and data loading.
 
 The script performs the following:
 
-1. Configures two contour plots for temperature and velocity magnitude using PyFluent's Graphics interface.
+1. Configures two contour plots and a residual monitor using PyFluent-Visualization.
 
 2. Registers a callback to refresh these contour plots every 5 iterations during the solver run using the ITERATION_ENDED event.
 
@@ -132,16 +132,19 @@ The script performs the following:
 It highlights how to build an interactive, event-driven simulation monitoring workflow by seamlessly
 combining Fluent’s event hooks with real-time visualization updates.
 
-The ``execute_in_event_loop_threadsafe`` helper shown below uses standard ``asyncio`` utility code.
-It is included here because event callbacks may run on a worker thread,
-and UI refresh work should be scheduled onto the active event loop thread.
+The example requires PyFluent-Visualization and assumes that ``solver_session``
+has an initialized solution or data, a surface named ``symmetry``, and a
+residual monitor. It also assumes that ``meshing_session`` is available for
+the meshing case-load callback.
+
+The helper schedules visualization refreshes thread-safely on the visualization
+thread. Run the setup with its event loop running, and keep the loop responsive
+while Fluent operations execute.
 
 .. note::
   Keep callbacks lightweight; long-running or CPU-heavy callback logic can block
   event processing and may interfere with timely communication with the Fluent
   server over gRPC.
-  Scheduled UI refresh callbacks run only while the selected event loop is
-  running.
 
 .. code-block:: python
 
@@ -149,70 +152,53 @@ and UI refresh work should be scheduled onto the active event loop thread.
   >>> from functools import partial
   >>> from ansys.fluent.core import MeshingEvent, SolverEvent
   >>> from ansys.fluent.core import CaseLoadedEventInfo, DataLoadedEventInfo, SolutionInitializedEventInfo, IterationEndedEventInfo
-  >>> from ansys.fluent.visualization.matplotlib import matplot_windows_manager
-  >>> from ansys.fluent.visualization.pyvista import pyvista_windows_manager
-  >>> from ansys.fluent.visualization import Graphics
+  >>> from ansys.fluent.visualization import Contour, GraphicsWindow, Monitor, config
   >>>
-  >>> def _get_loop() -> asyncio.AbstractEventLoop:
-  >>>     # Prefer the currently running loop in this thread.
-  >>>     try:
-  >>>         return asyncio.get_running_loop()
-  >>>     except RuntimeError:
-  >>>         # Fall back to this thread's current loop if one was set.
-  >>>         try:
-  >>>             return asyncio.get_event_loop()
-  >>>         except RuntimeError:
-  >>>             # Last resort for examples: create and set a loop for this thread.
-  >>>             # In applications, prefer passing an explicitly running UI loop.
-  >>>             loop = asyncio.new_event_loop()
-  >>>             asyncio.set_event_loop(loop)
-  >>>             return loop
+  >>> config.interactive = True
+  >>> loop = asyncio.get_running_loop()
   >>>
   >>> def execute_in_event_loop_threadsafe(f):
   >>>
   >>>     def cb(*args, **kwargs):
-  >>>         # Resolve loop at callback invocation time rather than decorator
-  >>>         # definition time, so import-time loop state does not get captured.
-  >>>         loop = _get_loop()
-  >>>         # Package callback arguments for thread-safe scheduling.
   >>>         par = partial(f, *args, **kwargs)
-  >>>         # Enqueue work onto the loop from any worker thread.
   >>>         loop.call_soon_threadsafe(par)
   >>>
   >>>     return cb
   >>>
-  >>> graphics = Graphics(session=solver_session)
+  >>> contour1 = Contour(solver=solver_session, field="temperature", surfaces=["symmetry"])
+  >>> contour2 = Contour(solver=solver_session, field="velocity-magnitude", surfaces=["symmetry"])
+  >>> contour_window = GraphicsWindow()
+  >>> contour_window.add_graphics(contour1, position=(0, 0))
+  >>> contour_window.add_graphics(contour2, position=(0, 1))
+  >>> contour_window.show()
   >>>
-  >>> contour1 = graphics.Contours["contour-1"]
-  >>> contour1.field.set_state("temperature")
-  >>> contour1.surfaces_list.set_state(["symmetry"])
-  >>>
-  >>> contour2 = graphics.Contours["contour-2"]
-  >>> contour2.field.set_state("velocity-magnitude")
-  >>> contour2.surfaces_list.set_state(["symmetry"])
+  >>> residual = Monitor(solver=solver_session, monitor_set_name="residual")
+  >>> residual_window = GraphicsWindow()
+  >>> residual_window.add_plot(residual)
+  >>> residual_window.show()
   >>> 
   >>> @execute_in_event_loop_threadsafe
-  >>> def auto_refersh_call_back_iteration(session, event_info: IterationEndedEventInfo):
-  >>>   if event_info.index % 5 == 0:
-  >>>       pyvista_windows_manager.refresh_windows(session.id, ["contour-1", "contour-2"])
-  >>>       matplot_windows_manager.refresh_windows("", ["residual"])
+  >>> def auto_refresh_callback_iteration(session, event_info: IterationEndedEventInfo):
+  >>>     if event_info.index % 5 == 0:
+  >>>         contour_window.refresh(session.id)
+  >>>         residual_window.refresh(session.id)
   >>>
-  >>> callback_itr_id = solver_session.events.register_callback(SolverEvent.ITERATION_ENDED, auto_refersh_call_back_iteration)
+  >>> callback_itr_id = solver_session.events.register_callback(SolverEvent.ITERATION_ENDED, auto_refresh_callback_iteration)
   >>>
   >>> @execute_in_event_loop_threadsafe
   >>> def initialize_call_back(session, event_info: SolutionInitializedEventInfo | DataLoadedEventInfo):
-  >>>     pyvista_windows_manager.refresh_windows(session.id, ["contour-1", "contour-2"])
-  >>>     matplot_windows_manager.refresh_windows("", ["residual"])
+  >>>     contour_window.refresh(session.id)
+  >>>     residual_window.refresh(session.id)
   >>>
   >>> callback_init_id = solver_session.events.register_callback(SolverEvent.SOLUTION_INITIALIZED, initialize_call_back)
   >>>
   >>> callback_data_read_id = solver_session.events.register_callback(SolverEvent.DATA_LOADED, initialize_call_back)
   >>>
   >>> def on_case_loaded(session, event_info: CaseLoadedEventInfo):
-  >>>     print("Case loaded. Index = ", event_info.index)
+  >>>     print("Case loaded:", event_info.case_file_name)
   >>>
   >>> def on_case_loaded_with_args(session, event_info: CaseLoadedEventInfo, x, y):
-  >>>     print(f"Case loaded with {x}, {y}. Index = ", event_info.index)
+  >>>     print(f"Case loaded with {x}, {y}: {event_info.case_file_name}")
   >>>
   >>> callback = meshing_session.events.register_callback(MeshingEvent.CASE_LOADED, on_case_loaded)
   >>>
