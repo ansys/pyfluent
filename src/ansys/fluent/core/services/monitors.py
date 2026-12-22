@@ -21,7 +21,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Low-level access to Fluent monitor metadata and gRPC streams.
+"""High-level monitor wrappers.
 
 Use :ref:`MonitorsManager <ref_monitor_manager>` for buffered samples and
 callbacks on ``solver_session.monitors``. The gRPC backends are:
@@ -52,18 +52,6 @@ class Monitor(AbstractMonitor):
         dict
             Dictionary keyed by set name, or ``{}`` if Fluent reports no sets.
             Values describe the sets, not their streamed samples.
-
-        Notes
-        -----
-        Each set can contain ``name``, ``title``, axis labels (``xlabel`` and
-        ``ylabel``), a list of series names (``monitors``), ``frequency``,
-        ``type``, ``axis``, and nested unit metadata (``unitinfo`` with keys
-        such as ``name``, ``unit``, ``factor``, and ``offset``).
-
-        Protobuf default-valued fields can be omitted. ``frequency`` is
-        serialized as a decimal string. The v1 backend preserves the legacy
-        keys ``xlabel``, ``ylabel``, and ``unitinfo``, but enum values can differ
-        (for example, ``"Iteration"`` in v0 and ``"XAXIS_TYPE_ITERATION"`` in v1).
 
         Examples
         --------

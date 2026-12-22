@@ -33,12 +33,17 @@ SKIP_FILES = {
     "workflow",
 }
 
+MONITOR_STREAMING_MODULE = (
+    "ansys.fluent.core.services.streaming_services.monitor_streaming"
+)
+
 # Modules documented on standalone pages that are reachable through
 # cross-references from docstrings but kept out of the API reference toctree.
 HIDDEN_MODULES = (
     "ansys.fluent.core.workflow",
     "ansys.fluent.core.services.events",
     "ansys.fluent.core.services.monitors",
+    MONITOR_STREAMING_MODULE,
     "ansys.fluent.core.services.health_check",
     "ansys.fluent.core.services.application_runtime",
     "ansys.fluent.core.services.scheme_interpreter",
@@ -73,6 +78,8 @@ def _write_common_options(rst_file, module_name):
         "    :special-members: __init__, __new__\n"
         "    :autosummary:\n"
     )
+    if module_name == MONITOR_STREAMING_MODULE:
+        rst_file.write("    :inherited-members:\n")
 
 
 def _write_api_page(rst_file, module_name):
@@ -131,6 +138,8 @@ def _write_hidden_pages():
         output_path = output_directory / f"{module_name.replace('.', '_')}.rst"
         with output_path.open("w", encoding="utf8") as rst_file:
             rst_file.write(":orphan:\n\n")
+            if module_name == MONITOR_STREAMING_MODULE:
+                rst_file.write(".. _ref_monitor_manager:\n\n")
             _write_api_page(rst_file, module_name)
 
 
@@ -266,8 +275,7 @@ def _write_api_index():
             "Choose a :ref:`solver session <ref_ansys_fluent_core_solver_session>`, "
             "such as ``Solver`` for a standard calculation or ``PrePost`` for setup "
             "and postprocessing. Use its :ref:`settings root <ref_root>` to configure "
-            "the case and :ref:`MonitorsManager <ref_monitor_manager>` to read "
-            "streamed samples. See the :ref:`solver settings guide <ref_solver_settings_guide>` "
+            "the case. See the :ref:`solver settings guide <ref_solver_settings_guide>` "
             "for examples.\n\n"
             ".. toctree::\n"
             "    :maxdepth: 2\n"
@@ -278,19 +286,6 @@ def _write_api_index():
                 rst_file.write(f"    {child.name}/{child.name}_contents\n")
             else:
                 rst_file.write(f"    {child.stem}\n")
-        rst_file.write("    monitor_manager\n")
-
-
-def _write_monitor_manager_page():
-    (API_DIR / "monitor_manager.rst").write_text(
-        ".. _ref_monitor_manager:\n\n"
-        "MonitorsManager\n"
-        "===============\n\n"
-        ".. autoclass:: ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager\n"
-        "    :members:\n"
-        "    :inherited-members:\n",
-        encoding="utf8",
-    )
 
 
 def generate():
@@ -308,7 +303,6 @@ def generate():
     _write_api_index()
     _generate_package_tree(SOURCE_PACKAGE)
     _write_hidden_pages()
-    _write_monitor_manager_page()
 
 
 if __name__ == "__main__":

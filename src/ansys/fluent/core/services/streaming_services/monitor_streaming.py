@@ -91,9 +91,7 @@ class MonitorsManager(StreamingService):
         with self._lock:
             return list(self._data_frames)
 
-    def get_monitor_set_prop(
-        self, monitor_set_name: str, property: str
-    ) -> str | int | list[str] | dict[str, str | float] | None:
+    def get_monitor_set_prop(self, monitor_set_name: str, property: str) -> str:
         """Get monitor set property.
 
         Parameters
@@ -101,7 +99,7 @@ class MonitorsManager(StreamingService):
         monitor_set_name : str
             Name of the monitor.
         property : str
-            Metadata key, such as ``title``, ``xlabel``, or ``ylabel``.
+            Property of the monitor set. It can be ``title``, ``xlabel``, or ``ylabel``.
 
         Returns
         -------
