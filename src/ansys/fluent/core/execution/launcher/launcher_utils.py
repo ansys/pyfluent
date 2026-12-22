@@ -378,7 +378,9 @@ def _validate_lightweight_with_case_data(
 
 
 def _build_case_data_arguments(
-    case_file_name: None | str, case_data_file_name: None | str
+    case_file_name: None | str,
+    case_data_file_name: None | str,
+    cwd: str | os.PathLike[str] | None = None,
 ) -> str:
     """Build Fluent commandline case and data file arguments.
 
@@ -387,9 +389,10 @@ def _build_case_data_arguments(
     case_file_name : None | str
         Path to the case file.
     case_data_file_name : None | str
-        Path to the case-data file. Must be provided together with
-        ``case_file_name``; a data file on its own is not a valid Fluent CLI
-        input.
+        Path to the case-data file. When provided on its own, this is the case
+        file path and Fluent locates the matching data file.
+    cwd : str | os.PathLike[str] | None
+        Working directory used to resolve relative file paths.
 
     Returns
     -------
@@ -399,15 +402,44 @@ def _build_case_data_arguments(
     Raises
     ------
     InvalidArgument
-        If ``case_data_file_name`` is provided without ``case_file_name``.
+        If the data file cannot be found.
+
     """
-    if case_data_file_name and not case_file_name:
-        raise InvalidArgument(
-            "'case_data_file_name' requires 'case_file_name' to also be provided."
-        )
     fluent_case_data_arg = ""
     if case_file_name:
+        if case_data_file_name:
+            data_path = Path(case_data_file_name)
+            if cwd and not data_path.is_absolute():
+                data_path = Path(cwd) / data_path
+            if not data_path.is_file():
+                raise InvalidArgument(
+                    f"Data file '{case_data_file_name}' does not exist."
+                )
         fluent_case_data_arg += f' -case "{str(case_file_name)}"'
-    if case_data_file_name:
-        fluent_case_data_arg += f' -data "{str(case_data_file_name)}"'
+        if case_data_file_name:
+            fluent_case_data_arg += f' -data "{str(case_data_file_name)}"'
+    elif case_data_file_name:
+        case_path = Path(case_data_file_name)
+        case_name = case_path.name
+        matching_data_name = None
+        for case_suffix, data_suffix in (
+            (".cas.h5", ".dat.h5"),
+            (".cas.gz", ".dat.gz"),
+            (".cas", ".dat"),
+        ):
+            if case_name.lower().endswith(case_suffix):
+                matching_data_name = case_name[: -len(case_suffix)] + data_suffix
+                break
+        if matching_data_name is None:
+            raise InvalidArgument(
+                f"Cannot determine the matching data file for case "
+                f"'{case_data_file_name}'. Provide case_file_name and "
+                "case_data_file_name explicitly."
+            )
+        data_path = case_path.with_name(matching_data_name)
+        if cwd and not data_path.is_absolute():
+            data_path = Path(cwd) / data_path
+        if not data_path.is_file():
+            raise InvalidArgument(f"Data file '{data_path}' does not exist.")
+        fluent_case_data_arg = f' -case "{str(case_data_file_name)}" -data'
     return fluent_case_data_arg
