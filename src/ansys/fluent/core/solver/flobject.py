@@ -87,7 +87,7 @@ from typing import (
 import warnings
 import weakref
 
-from ansys.fluent.core._tools.settings.state_types import ValueT
+from ansys.fluent.core._tools.object_model.object_model_types import ValueT
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,

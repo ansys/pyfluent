@@ -26,7 +26,7 @@
 from abc import ABC, abstractmethod
 from typing import Any
 
-from ansys.fluent.core._tools.settings.state_types import ValueT
+from ansys.fluent.core._tools.object_model.object_model_types import ValueT
 
 
 class AbstractObjectModel(ABC):
