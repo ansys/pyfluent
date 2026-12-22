@@ -1472,14 +1472,39 @@ def test_error_for_selecting_both_compose_sources():
         pyfluent.launch_fluent(use_docker_compose=True, use_podman_compose=True)
 
 
-def test_warning_for_deprecated_compose_env_vars(monkeypatch):
-    monkeypatch.setattr(pyfluent.config, "use_docker_compose", True)
-    with pytest.warns(PyFluentDeprecationWarning):
-        ComposeConfig()
+def test_create_fluent_connection_rejects_invalid_slurm_job_id():
+    from ansys.fluent.core.execution.launcher.pim_launcher import (
+        create_fluent_connection,
+    )
 
-    monkeypatch.setattr(pyfluent.config, "use_podman_compose", True)
+    with pytest.raises(TypeError, match="must be a str or None"):
+        create_fluent_connection(
+            ip="127.0.0.1",
+            port=50000,
+            password="password",
+            channel=None,
+            cleanup_on_exit=True,
+            instance=None,
+            launcher_args={"slurm_job_id": 1},
+        )
+
+
+@pytest.mark.parametrize("flag", ["use_docker_compose", "use_podman_compose"])
+@pytest.mark.parametrize("invalid", ["true", 0])
+def test_compose_config_rejects_non_boolean_flags(flag, invalid):
+    with pytest.raises(TypeError, match=rf"{flag} must be a bool or None"):
+        ComposeConfig(**{flag: invalid})
+
+
+@pytest.mark.parametrize("flag", ["use_docker_compose", "use_podman_compose"])
+def test_warning_for_deprecated_compose_env_vars(monkeypatch, flag):
+    monkeypatch.setattr(pyfluent.config, "use_docker_compose", False)
+    monkeypatch.setattr(pyfluent.config, "use_podman_compose", False)
+    monkeypatch.setattr(pyfluent.config, flag, True)
+
     with pytest.warns(PyFluentDeprecationWarning):
-        ComposeConfig()
+        assert ComposeConfig().is_compose is True
+    assert ComposeConfig(**{flag: False}).is_compose is False
 
 
 @pytest.mark.standalone

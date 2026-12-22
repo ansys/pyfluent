@@ -60,8 +60,10 @@ from ansys.fluent.core.diagnostics.exceptions import (
     PyFluentDeprecationWarning,
 )
 from ansys.fluent.core.execution import session
+from ansys.fluent.core.execution.docker import ComposeBasedLauncher
 from ansys.fluent.core.execution.docker.utils import get_grpc_launcher_args_for_gh_runs
 from ansys.fluent.core.execution.launcher.error_handler import LaunchFluentError
+from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
 from ansys.fluent.core.execution.session.session import BaseSession
 from ansys.fluent.core.meshing.session.base_meshing import BaseMeshing
 from ansys.fluent.core.services.streaming_services.events_streaming import (
@@ -74,6 +76,59 @@ from ansys.fluent.core.solver.session.solver import Solver
 from ansys.fluent.core.utils.execution import timeout_loop
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 from ansys.fluent.core.utils.networking import get_free_port
+
+
+def test_read_case_lightweight_requires_launcher_args(mocker):
+    solver = mocker.Mock(_launcher_args=None)
+
+    with pytest.raises(RuntimeError, match="launcher arguments are unavailable"):
+        Solver.read_case_lightweight(solver, "case.cas.h5")
+
+    solver.settings.file.read.assert_not_called()
+
+
+def test_switch_to_meshing_rejects_inactive_solver():
+    solver = object.__new__(Solver)
+    solver._fluent_connection = None
+
+    with pytest.raises(RuntimeError, match="inactive solver session"):
+        Solver.switch_to_meshing(solver)
+
+
+@pytest.mark.parametrize("exit_method", ["exit", "force_exit"])
+def test_exit_continues_with_invalid_compose_config(mocker, caplog, exit_method):
+    container = mocker.Mock(spec=ComposeBasedLauncher)
+    connection = mocker.Mock(_container=container)
+    session = object.__new__(BaseSession)
+    session._fluent_connection = connection
+    session._launcher_args = {"compose_config": mocker.Mock(is_compose="true")}
+
+    getattr(session, exit_method)()
+
+    getattr(connection, exit_method).assert_called_once_with()
+    container.stop.assert_not_called()
+    assert "Ignoring invalid launcher_args['compose_config']" in caplog.text
+
+
+@pytest.mark.parametrize("use_compose", [True, False, None])
+def test_exit_stops_container_only_for_enabled_compose(mocker, use_compose):
+    container = mocker.Mock(spec=ComposeBasedLauncher)
+    connection = mocker.Mock(_container=container)
+    session = object.__new__(BaseSession)
+    session._fluent_connection = connection
+    session._launcher_args = (
+        None
+        if use_compose is None
+        else {"compose_config": ComposeConfig(use_compose, False)}
+    )
+
+    session.exit()
+
+    connection.exit.assert_called_once_with()
+    if use_compose:
+        container.stop.assert_called_once_with()
+    else:
+        container.stop.assert_not_called()
 
 
 class MockSettingsServicer(settings_pb2_grpc.SettingsServicer):

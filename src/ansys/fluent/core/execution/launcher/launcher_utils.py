@@ -50,13 +50,26 @@ logger = logging.getLogger("pyfluent.launcher")
 
 
 class ComposeConfig:
-    """Configuration for Docker or Podman Compose usage in PyFluent."""
+    """Configuration for Docker or Podman Compose usage in PyFluent.
+
+    A flag set to ``None`` falls back to its corresponding environment setting.
+    Passing anything other than a ``bool`` or ``None`` for either flag raises
+    :class:`TypeError`.
+    """
 
     def __init__(
         self,
         use_docker_compose: bool | None = None,
         use_podman_compose: bool | None = None,
     ):
+        flags: dict[str, object] = {
+            "use_docker_compose": use_docker_compose,
+            "use_podman_compose": use_podman_compose,
+        }
+        for name, value in flags.items():
+            if value is not None and not isinstance(value, bool):
+                raise TypeError(f"{name} must be a bool or None")
+
         from ansys.fluent.core.module_config import config
 
         self._env_docker = config.use_docker_compose
