@@ -72,11 +72,7 @@ class MonitorService(StreamingService, ServiceProtocol):  # type: ignore
         )
 
     def get_monitors_info(self) -> dict:
-        """Get monitors information (v1 proto).
-
-        See :meth:`~ansys.fluent.core.services.monitors.Monitor.get_monitors_info`
-                for the dictionary format.
-        """
+        """Get monitors information (v1 proto)."""
         monitors_info = {}
         request = monitor_pb2.GetMonitorsRequest()
         response = self._stub.GetMonitors(request, metadata=self._metadata)
