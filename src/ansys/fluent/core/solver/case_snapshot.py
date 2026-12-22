@@ -45,7 +45,7 @@ if TYPE_CHECKING:
 
 __all__ = ["CaseSnapshot"]
 
-logger = logging.getLogger("pyfluent.networking")
+logger: logging.Logger = logging.getLogger("pyfluent.networking")
 
 _CASE_SUFFIXES = (".cas.h5", ".cas.gz", ".cas")
 _WRITE_SUFFIX = ".cas.h5"
@@ -81,7 +81,7 @@ class CaseSnapshot:
     _closed: bool
     _cleanup: weakref.finalize | None
 
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
+    def __init__(self, *args: object, **kwargs: object) -> None:
         """Reject direct construction.
 
         Raises
