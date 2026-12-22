@@ -620,12 +620,21 @@ def start_fluent_container(
                 f"Waiting for Fluent container for up to {start_timeout} seconds..."
             )
 
-            success = timeout_loop(
-                lambda: host_server_info_file.stat().st_mtime > last_mtime,
-                start_timeout,
+            from ansys.fluent.core.execution.session.session import (
+                _parse_server_info_file,
             )
 
-            if not success:
+            def read_server_info():
+                if host_server_info_file.stat().st_mtime <= last_mtime:
+                    return None
+                try:
+                    return _parse_server_info_file(str(host_server_info_file))
+                except (IndexError, ValueError):
+                    return None
+
+            server_info = timeout_loop(read_server_info, start_timeout)
+
+            if not server_info:
                 try:
                     container.stop()
                 except Exception as stop_ex:
@@ -640,12 +649,7 @@ def start_fluent_container(
                         " The container was stopped."
                     )
             else:
-                from ansys.fluent.core.execution.session.session import (
-                    _parse_server_info_file,
-                )
-
-                _, _, password = _parse_server_info_file(str(host_server_info_file))
-
+                _, _, password = server_info
                 return port, password, container
     except Exception as ex:
         logger.error(f"Exception caught - {type(ex).__name__}: {ex}")
