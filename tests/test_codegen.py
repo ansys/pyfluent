@@ -1016,6 +1016,39 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     assert proxy.value == "__class__"
 
 
+def test_settings_codegen_uses_mapped_names(monkeypatch, tmp_path):
+    monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
+    static_info = {
+        "type": "string",
+        "has_allowed_values": True,
+        "allowed_values": ["----", "....", "-.-.", "center"],
+    }
+    for name in reversed(("results", "plot", "histogram", "curves", "line", "pattern")):
+        static_info = {"type": "group", "children": {name: static_info}}
+    settingsgen.generate("271", {StaticInfoType.SETTINGS: static_info})
+    directory = tmp_path / "v271" / "solver"
+    stub = (directory / "settings.pyi").read_text(encoding="utf-8")
+    spec = importlib.util.spec_from_file_location(
+        "test_generated_pattern_settings", directory / "settings.py"
+    )
+    generated = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generated)
+    cls = generated.root
+    for name in ("results", "plot", "histogram", "curves", "line", "pattern"):
+        cls = cls._child_classes[name]
+    assert cls.SOLID == "----"
+    assert cls.DOTTED == "...."
+    assert cls.DASH_DOT == "-.-."
+    assert cls.CENTER == "center"
+    assert cls._set_methods == {
+        "solid": "----",
+        "dotted": "....",
+        "dash_dot": "-.-.",
+        "center": "center",
+    }
+    assert "def dash_dot(self) -> None" in stub
+
+
 def _prepare_settings_rstgen(monkeypatch, root):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "doc"))
     settings_rstgen = importlib.import_module("settings_rstgen")
