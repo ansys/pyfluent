@@ -34,6 +34,15 @@ import sys
 
 import pytest
 
+from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
+from ansys.fluent.core.execution.session.session import BaseSession
+from ansys.fluent.core.meshing.session.meshing import Meshing
+from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
+from ansys.fluent.core.services.streaming_services.events_streaming import SolverEvent
+from ansys.fluent.core.solver.session.solver import Solver
+from ansys.fluent.core.solver.session.solver_lite import SolverLite
+from ansys.fluent.core.utils.fluent_version import FluentVersion
+
 
 def _run(source: str) -> str:
     """Run ``source`` in a fresh interpreter and return its stripped output."""
@@ -79,3 +88,54 @@ def test_user_applied_checker_reports_violations():
         "    print(type(exc).__name__)"
     )
     assert _run(source) == "BeartypeCallHintParamViolation"
+
+
+def test_base_session_accepts_event_class_with_runtime_checking(mocker):
+    beartype = pytest.importorskip("beartype").beartype
+    build_session = mocker.patch.object(BaseSession, "_build_from_fluent_connection")
+    session = object.__new__(BaseSession)
+    connection = mocker.Mock(spec=FluentConnection)
+    scheme = mocker.Mock(spec=SchemeInterpreter)
+
+    beartype(BaseSession.__init__)(session, connection, scheme, event_type=SolverEvent)
+
+    build_session.assert_called_once_with(
+        session, connection, scheme, None, SolverEvent, None, None
+    )
+
+
+def test_solver_lite_constructs_with_runtime_checking(mocker):
+    beartype = pytest.importorskip("beartype").beartype
+    init_solver = mocker.patch.object(
+        Solver, "__init__", autospec=True, return_value=None
+    )
+    session = object.__new__(SolverLite)
+    connection = mocker.Mock(spec=FluentConnection)
+    scheme = mocker.Mock(spec=SchemeInterpreter)
+
+    beartype(SolverLite.__init__)(session, connection, scheme)
+
+    init_solver.assert_called_once_with(
+        session,
+        fluent_connection=connection,
+        scheme_eval=scheme,
+        start_transcript=True,
+        launcher_args=None,
+    )
+
+
+def test_switch_to_meshing_works_with_runtime_checking(mocker):
+    beartype = pytest.importorskip("beartype").beartype
+    solver = object.__new__(Solver)
+    solver._fluent_connection = mocker.Mock(spec=FluentConnection, finalizer_cbs=[])
+    solver._file_transfer_service = None
+    solver._settings = mocker.Mock()
+    solver.scheme = mocker.Mock(
+        spec=SchemeInterpreter, version=FluentVersion.v252.value
+    )
+    meshing = object.__new__(Meshing)
+    mocker.patch(
+        "ansys.fluent.core.meshing.session.meshing.Meshing", return_value=meshing
+    )
+
+    assert beartype(Solver.switch_to_meshing)(solver) is meshing

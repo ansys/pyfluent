@@ -85,6 +85,7 @@ Modeling Species Transport and Gaseous Combustion
 import os
 
 import ansys.fluent.core as pyfluent
+from ansys.units import VariableCatalog
 
 solver_session = pyfluent.launch_fluent(dimension=2)
 print(solver_session.get_fluent_version())
@@ -172,7 +173,9 @@ solver_session.settings.setup.general.solver.two_dim_space.allowed_values()
 
 # %%
 
-solver_session.settings.setup.general.solver.two_dim_space.set_state("axisymmetric")
+solver_session.settings.setup.general.solver.two_dim_space.set_state(
+    solver_session.settings.setup.general.solver.two_dim_space.AXISYMMETRIC
+)
 
 # %%
 # Models
@@ -194,7 +197,7 @@ species.model.option.allowed_values()
 
 # %%
 
-species.model.option.set_state("species-transport")
+species.model.option.set_state(species.model.option.SPECIES_TRANSPORT)
 
 # %%
 # Inspect the species model settings.
@@ -263,7 +266,8 @@ else:
 # *The symmetry zone must be converted to an axis to prevent numerical difficulties where the radius reduces to zero.*
 
 solver_session.settings.setup.boundary_conditions.set_zone_type(
-    zone_list=["symmetry-5"], new_type="axis"
+    zone_list=["symmetry-5"],
+    new_type=solver_session.settings.setup.boundary_conditions.set_zone_type.new_type.AXIS,
 )
 
 # %%
@@ -293,7 +297,7 @@ solver_session.settings.setup.boundary_conditions.velocity_inlet[
 air_inlet = VelocityInlet(solver_session, name="air-inlet")
 air_inlet.momentum.velocity_magnitude.set_state(0.5)
 air_inlet.turbulence.turbulence_specification.set_state(
-    "Intensity and Hydraulic Diameter"
+    air_inlet.turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
 )
 air_inlet.turbulence.turbulent_intensity.set_state(0.1)
 air_inlet.turbulence.hydraulic_diameter.set_state(0.44)
@@ -332,7 +336,7 @@ solver_session.settings.setup.boundary_conditions.velocity_inlet[
 fuel_inlet = VelocityInlet(solver_session, name="fuel-inlet")
 fuel_inlet.momentum.velocity_magnitude.set_state(80)
 fuel_inlet.turbulence.turbulence_specification.set_state(
-    "Intensity and Hydraulic Diameter"
+    fuel_inlet.turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
 )
 fuel_inlet.turbulence.turbulent_intensity.set_state(0.1)
 fuel_inlet.turbulence.hydraulic_diameter.set_state(0.01)
@@ -363,7 +367,7 @@ fuel_inlet.print_state()
 pressure_outlet = PressureOutlet(solver_session, name="pressure-outlet-9")
 pressure_outlet.momentum.gauge_pressure.set_state(0)
 pressure_outlet.turbulence.turbulence_specification.set_state(
-    "Intensity and Hydraulic Diameter"
+    pressure_outlet.turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
 )
 pressure_outlet.turbulence.backflow_turbulent_intensity.set_state(0.1)
 pressure_outlet.turbulence.backflow_hydraulic_diameter.set_state(0.45)
@@ -390,7 +394,9 @@ solver_session.settings.setup.boundary_conditions.wall["wall-7"].rename("outer-w
 # * Temperature: 300 K
 
 outer_wall = WallBoundary(solver_session, name="outer-wall")
-outer_wall.thermal.thermal_condition.set_state("Temperature")
+outer_wall.thermal.thermal_condition.set_state(
+    outer_wall.thermal.thermal_condition.TEMPERATURE
+)
 outer_wall.thermal.temperature.set_state(300)
 
 # %%
@@ -413,7 +419,7 @@ solver_session.settings.setup.boundary_conditions.wall["wall-2"].rename("nozzle"
 # * Heat flux: 0 :math:`W/m^2`
 
 nozzle = WallBoundary(solver_session, name="nozzle")
-nozzle.thermal.thermal_condition.set_state("Heat Flux")
+nozzle.thermal.thermal_condition.set_state(nozzle.thermal.thermal_condition.HEAT_FLUX)
 nozzle.thermal.heat_flux.set_state(0)
 
 # %%
@@ -484,7 +490,7 @@ solver_session.settings.results.report.fluxes.get_heat_transfer_sensible(zones="
 # Display filled contours of temperature and save the image to a file.
 
 contour1 = Contour(solver_session, new_instance_name="contour-temp")
-contour1.field.set_state("temperature")
+contour1.field.set_state(VariableCatalog.TEMPERATURE)
 contour1.surfaces_list.set_state(contour1.surfaces_list.allowed_values())
 contour1.colorings.banded.set_state(True)
 contour1.display()

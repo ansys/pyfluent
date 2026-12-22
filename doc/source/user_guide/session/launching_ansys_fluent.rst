@@ -617,7 +617,8 @@ Launch Fluent in container mode via PyFluent:
   >>> from ansys.fluent.core import examples, launch_fluent
   >>> solver_session = launch_fluent(start_container=True, use_docker_compose=True)
   >>> case_file_name = examples.download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
-  >>> solver_session.settings.file.read(file_name=case_file_name, file_type="case")
+  >>> read_file = solver_session.settings.file.read
+  >>> read_file(file_name=case_file_name, file_type=read_file.file_type.CASE)
   >>> solver_session.exit()
 
 

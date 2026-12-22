@@ -41,6 +41,7 @@ A simple example
 .. code:: python
 
   >>> from ansys.fluent.core import FluentVersion, Meshing, examples
+  >>> from ansys.units import VariableCatalog
   >>> meshing_session = Meshing.from_install(product_version=FluentVersion.v251)
   >>> watertight = meshing_session.watertight()
   >>> watertight.import_geometry.file_name.set_state(examples.download_file("mixing_elbow.pmdb","pyfluent/mixing_elbow"))
@@ -48,12 +49,25 @@ A simple example
   >>> watertight.create_volume_mesh()
   >>> solver_session = meshing_session.switch_to_solver()
   >>> setup, solution = solver_session.settings.setup, solver_session.settings.solution
-  >>> setup.boundary_conditions.set_zone_type(zone_list=["cold-inlet", "hot-inlet"], new_type="velocity-inlet")
-  >>> setup.boundary_conditions.set_zone_type(zone_list=["outlet"], new_type="pressure-outlet")
-  >>> setup.cell_zone_conditions.set_zone_type(zone_list="elbow-fluid", new_type="fluid")
+  >>> boundary_conditions = setup.boundary_conditions
+  >>> boundary_conditions.set_zone_type(
+  ...     zone_list=["cold-inlet", "hot-inlet"],
+  ...     new_type=boundary_conditions.set_zone_type.new_type.VELOCITY_INLET,
+  ... )
+  >>> boundary_conditions.set_zone_type(
+  ...     zone_list=["outlet"],
+  ...     new_type=boundary_conditions.set_zone_type.new_type.PRESSURE_OUTLET,
+  ... )
+  >>> cell_zone_conditions = setup.cell_zone_conditions
+  >>> cell_zone_conditions.set_zone_type(
+  ...     zone_list="elbow-fluid",
+  ...     new_type=cell_zone_conditions.set_zone_type.new_type.FLUID,
+  ... )
   >>> solution.initialization.hybrid_initialize()
   >>> solution.run_calculation.iterate(iter_count=100)
-  >>> velocity_data = solver_session.fields.field_data.get_vector_field_data(field_name="velocity", surfaces=["cold-inlet"])
+  >>> velocity_data = solver_session.fields.field_data.get_vector_field_data(
+  ...     field_name=VariableCatalog.VELOCITY, surfaces=["cold-inlet"]
+  ... )
 
 
 Key features

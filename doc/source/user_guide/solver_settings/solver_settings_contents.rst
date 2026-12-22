@@ -180,7 +180,7 @@ and emits a warning. Indexed assignment remains supported.
 
   >>> from ansys.fluent.core.solver import Energy, VelocityInlet, Viscous
   >>> viscous = Viscous(settings_source=solver_session)
-  >>> viscous.model.set_state('laminar')
+  >>> viscous.model.set_state(viscous.model.LAMINAR)
   >>> energy = Energy(settings_source=solver_session)
   >>> energy.enabled.set_state(False)
   >>> inlet1 = VelocityInlet(settings_source=solver_session, name="inlet1")
@@ -292,8 +292,12 @@ for that object or returns ``None`` otherwise.
 For single-string settings with static allowed values, ``get()`` returns the
 current value as a string-like constant when one is available. The ``set``
 object provides methods for static values currently allowed by Fluent. For
-example, in Fluent 2027 R1 or later, with the turbulence model active and
-``laminar`` currently allowed:
+reference, use the generated setting constant when setting a value; string values
+remain accepted. For example, ``model.set_state(model.LAMINAR)`` sets the
+laminar model.
+
+In Fluent 2027 R1 or later, with the turbulence model active and ``laminar``
+currently allowed:
 
 .. code-block:: python
 
@@ -363,7 +367,8 @@ in a single solver session:
   >>> from pprint import pprint
   >>> import_file_name = download_file("mixing_elbow.msh.h5", "pyfluent/mixing_elbow")
   >>> solver_session = Solver.from_install()
-  >>> solver_session.settings.file.read(file_type="case", file_name=import_file_name)
+  >>> read_file = solver_session.settings.file.read
+  >>> read_file(file_type=read_file.file_type.CASE, file_name=import_file_name)
   Fast-loading...
   ...Done
   >>> viscous = Viscous(settings_source=solver_session)
@@ -403,8 +408,9 @@ reports the first inactive object:
 .. code-block:: python
 
    model = solver.settings.setup.models.turbulence.model
-   solver.settings.file.read(file_type="case", file_name=case_file_name)
-   model.set_state("inviscid")
+   read_file = solver.settings.file.read
+   read_file(file_type=read_file.file_type.CASE, file_name=case_file_name)
+   model.set_state(model.INVISCID)
 
 While a setting or any of its ancestors is inactive:
 

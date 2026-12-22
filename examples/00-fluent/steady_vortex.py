@@ -27,6 +27,37 @@ Simulation of Steady Vortex in a Stirred Tank
 ==============================================
 """
 
+# sphinx_gallery_capture_repr = ('_repr_html_', '__repr__')
+# sphinx_gallery_thumbnail_path = '_static/steady_vortex/steady_vortex_setup.png'
+import os
+
+import imageio.v2 as imageio
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import Dimension, FluentMode, Precision
+from ansys.fluent.core.examples import download_file
+from ansys.fluent.core.solver import (  # noqa: E402
+    LIC,
+    CellRegister,
+    CellZoneCondition,
+    Contour,
+    General,
+    Graphics,
+    Initialization,
+    IsoClip,
+    IsoSurface,
+    Materials,
+    Mesh,
+    Methods,
+    Models,
+    NamedExpression,
+    PlaneSurface,
+    RunCalculation,
+    Scene,
+    WallBoundary,
+)
+from ansys.units import VariableCatalog
+
 # %%
 #
 # Introduction
@@ -76,35 +107,6 @@ Simulation of Steady Vortex in a Stirred Tank
 # ansys-fluent-core
 # imageio
 
-# sphinx_gallery_capture_repr = ('_repr_html_', '__repr__')
-# sphinx_gallery_thumbnail_path = '_static/steady_vortex/steady_vortex_setup.png'
-import os
-
-import imageio.v2 as imageio
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import Dimension, FluentMode, Precision
-from ansys.fluent.core.examples import download_file
-from ansys.fluent.core.solver import (  # noqa: E402
-    LIC,
-    CellRegister,
-    CellZoneCondition,
-    Contour,
-    General,
-    Graphics,
-    Initialization,
-    IsoClip,
-    IsoSurface,
-    Materials,
-    Mesh,
-    Methods,
-    Models,
-    NamedExpression,
-    PlaneSurface,
-    RunCalculation,
-    Scene,
-    WallBoundary,
-)
 
 # %%
 # Launch Fluent
@@ -156,7 +158,7 @@ solver_session.settings.file.read_case(file_name=vortex_mesh)
 
 # Create a middle plane to display the mesh
 y_mid_plane = PlaneSurface(solver_session, new_instance_name="y_mid_plane")
-y_mid_plane.method.set_state("zx-plane")
+y_mid_plane.method.set_state(y_mid_plane.method.ZX_PLANE)
 y_mid_plane.y.set_state(0)
 y_mid_plane.display()
 
@@ -176,7 +178,7 @@ graphics.views.restore_view(view_name="top")
 graphics.views.auto_scale()
 graphics.picture.x_resolution.set_state(600)
 graphics.picture.y_resolution.set_state(600)
-graphics.picture.color_mode.set_state("mono")
+graphics.picture.color_mode.set_state(graphics.picture.color_mode.MONO)
 graphics.picture.save_picture(file_name="mesh.png")
 
 # %%
@@ -203,7 +205,9 @@ general_settings.operating_conditions.gravity.components.set_state([0.0, 0.0, -g
 # Copy water liquid materials from the Fluent database.
 
 materials = Materials(solver_session)
-materials.database.copy_by_name(type="fluid", name="water-liquid")
+materials.database.copy_by_name(
+    type=materials.database.copy_by_name.type.FLUID, name="water-liquid"
+)
 
 # %%
 # Define Named Expression for Agitation Speed
@@ -234,7 +238,9 @@ fluid_cell_zone.reference_frame.mrf_omega.value.set_state("stirring_speed")
 # Define the rotating wall boundary condition for the shaft.
 
 wall_boundary = WallBoundary(solver_session, name="shaft_tank")
-wall_boundary.momentum.wall_motion.set_state("Moving Wall")
+wall_boundary.momentum.wall_motion.set_state(
+    wall_boundary.momentum.wall_motion.MOVING_WALL
+)
 wall_boundary.momentum.relative.set_state(False)
 wall_boundary.momentum.rotating.set_state(True)
 wall_boundary.momentum.rotation_axis_direction.set_state([0, 0, 1])
@@ -246,8 +252,10 @@ wall_boundary.momentum.rotation_speed.set_state("stirring_speed")
 #
 # Enable the VOF multiphase model and update the curvature correction setting for the viscous model.
 model_setup = Models(solver_session)
-model_setup.multiphase.model.set_state("vof")
-model_setup.multiphase.vof_parameters.vof_formulation.set_state("implicit")
+model_setup.multiphase.model.set_state(model_setup.multiphase.model.VOF)
+model_setup.multiphase.vof_parameters.vof_formulation.set_state(
+    model_setup.multiphase.vof_parameters.vof_formulation.IMPLICIT
+)
 model_setup.multiphase.vof_parameters.vof_cutoff.set_state(1e-06)
 model_setup.multiphase.advanced_formulation.implicit_body_force.set_state(True)
 
@@ -265,7 +273,9 @@ solution_methods.multiphase_numerics.solution_stabilization.execute_advanced_sta
 solver_session.tui.define.phases.set_domain_properties.change_phases_names(
     "water", "air"
 )
-general_settings.solver.time.set_state("steady")  # steady solver
+general_settings.solver.time.set_state(
+    general_settings.solver.time.STEADY
+)  # steady solver
 
 # %%
 # Define Initial Conditions
@@ -282,7 +292,9 @@ general_settings.solver.time.set_state("steady")  # steady solver
 #   values to ensure cells across the entire tank diameter are included.
 
 solution_initialization = Initialization(solver_session)
-solution_initialization.reference_frame.set_state("absolute")
+solution_initialization.reference_frame.set_state(
+    solution_initialization.reference_frame.ABSOLUTE
+)
 solution_initialization.defaults["k"] = 0.001
 solution_initialization.localized_turb_init.enabled.set_state(False)
 
@@ -310,7 +322,7 @@ solution_initialization.patch.calculate_patch(
     cell_zones=[],
     registers=["liquid_patch"],
     variable="mp",
-    reference_frame="Relative to Cell Zone",
+    reference_frame=solution_initialization.patch.calculate_patch.reference_frame.RELATIVE_TO_CELL_ZONE,
     use_custom_field_function=False,
     value=1,
 )
@@ -372,14 +384,16 @@ dry_wall_comp_mesh.surfaces_list()
 wet_wall_comp_mesh = Mesh(solver_session, new_instance_name="wetwall")
 wet_wall_comp_mesh.surfaces_list.set_state(["wet_wall"])
 wet_wall_comp_mesh.surfaces_list()
-wet_wall_comp_mesh.coloring.option.set_state("manual")
+wet_wall_comp_mesh.coloring.option.set_state(wet_wall_comp_mesh.coloring.option.MANUAL)
 wet_wall_comp_mesh.coloring.manual.faces.set_state("pastel cyan")
 
 # liquid level
 liquidlevel_comp_mesh = Mesh(solver_session, new_instance_name="liquidlevel")
 liquidlevel_comp_mesh.surfaces_list.set_state(["freesurface"])
 liquidlevel_comp_mesh.surfaces_list()
-liquidlevel_comp_mesh.coloring.option.set_state("manual")
+liquidlevel_comp_mesh.coloring.option.set_state(
+    liquidlevel_comp_mesh.coloring.option.MANUAL
+)
 liquidlevel_comp_mesh.coloring.manual.faces.set_state("pastel cyan")
 
 
@@ -434,7 +448,7 @@ solver_session.settings.results.scene["scene-1"] = {
 # Contour plot on Y-Mid plane
 solver_session.settings.results.surfaces.iso_surface.create(name="ymid")
 y_mid_iso_surface = IsoSurface(solver_session, name="ymid")
-y_mid_iso_surface.field.set_state("y-coordinate")
+y_mid_iso_surface.field.set_state(VariableCatalog.POSITION_Y)
 y_mid_iso_surface.iso_values.set_state([0])
 
 volume_fraction_contour = Contour(solver_session, new_instance_name="contour-1")
@@ -445,7 +459,7 @@ volume_fraction_contour.display()
 
 graphics.views.restore_view(view_name="top")
 graphics.views.auto_scale()
-graphics.picture.color_mode.set_state("color")
+graphics.picture.color_mode.set_state(graphics.picture.color_mode.COLOR)
 graphics.picture.use_window_resolution.set_state(False)
 graphics.picture.x_resolution.set_state(600)
 graphics.picture.y_resolution.set_state(600)
@@ -496,8 +510,10 @@ run_calculation.calculate()
 
 lic_visualization = LIC(solver_session, new_instance_name="lic-1")
 lic_visualization.surfaces_list.set_state(y_mid_plane.name())
-lic_visualization.field.set_state("velocity-magnitude")
-lic_visualization.lic_image_filter.set_state("Strong Sharpen")
+lic_visualization.field.set_state(VariableCatalog.VELOCITY_MAGNITUDE)
+lic_visualization.lic_image_filter.set_state(
+    lic_visualization.lic_image_filter.STRONG_SHARPEN
+)
 lic_visualization.lic_intensity_factor.set_state(10)
 lic_visualization.texture_size.set_state(10)
 lic_visualization.display()

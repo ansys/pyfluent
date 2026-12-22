@@ -31,7 +31,7 @@ Setting up and querying the model
     ['inviscid', 'laminar', 'k-omega', ...]  # plus additional models
     >>> viscous.options.corner_flow_correction.is_active()
     True
-    >>> viscous.model.set_state('k-epsilon')
+    >>> viscous.model.set_state(viscous.model.K_EPSILON)
     >>> viscous.options.corner_flow_correction.is_active()
     False
     >>> viscous.k_epsilon_model.get_state()
@@ -46,6 +46,6 @@ Setting up and querying the model
     True
     >>> viscous.options.production_kato_launder_enabled.get_state()
     False
-    >>> viscous.k_epsilon_model.set_state("realizable")
+    >>> viscous.k_epsilon_model.set_state(viscous.k_epsilon_model.REALIZABLE)
     >>> viscous.options.production_kato_launder_enabled.is_active()
     False

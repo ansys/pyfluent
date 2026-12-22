@@ -135,7 +135,7 @@ for idx1, coldVel in np.ndenumerate(coldVelArr):
         hot_inlet.momentum.velocity.value.set_state(hotVel)
 
         solver_session.settings.solution.initialization.initialization_type.set_state(
-            "standard"
+            solver_session.settings.solution.initialization.initialization_type.STANDARD
         )
         solver_session.settings.solution.initialization.standard_initialize()
         solver_session.settings.solution.run_calculation.iterate(iter_count=200)

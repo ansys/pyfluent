@@ -73,7 +73,7 @@ general = pyfluent.solver.General(settings_source=solver_session)
 # Aliasing reused objects:
 general_solver = general.solver
 
-general_solver.two_dim_space.set_state("swirl")
+general_solver.two_dim_space.set_state(general_solver.two_dim_space.SWIRL)
 general.operating_conditions.gravity.set_state({"enable": True, "components": [-9.81]})
 
 # %%
@@ -82,7 +82,7 @@ general.operating_conditions.gravity.set_state({"enable": True, "components": [-
 # The energy model is enabled together with solidification and melting.
 
 viscous = pyfluent.solver.Viscous(settings_source=solver_session)
-viscous.model.set_state("laminar")
+viscous.model.set_state(viscous.model.LAMINAR)
 solver_session.tui.define.models.solidification_melting(
     "yes", "constant", "100000", "yes", "no"
 )
@@ -92,7 +92,9 @@ solver_session.tui.define.models.solidification_melting(
 # ~~~~~~~~~~~~~~~~~~~
 
 materials = pyfluent.solver.Materials(settings_source=solver_session)
-materials.database.copy_by_name(type="fluid", name="air", new_name="liquid-metal")
+materials.database.copy_by_name(
+    type=materials.database.copy_by_name.type.FLUID, name="air", new_name="liquid-metal"
+)
 materials.fluid["liquid-metal"] = {
     "density": {
         "polynomial": {"coefficients": [8000, -0.1], "function_of": "temperature"},
@@ -118,7 +120,9 @@ inlet.thermal.temperature.value.set_state(1300)
 
 outlet = pyfluent.solver.VelocityInlet(settings_source=solver_session, name="outlet")
 outlet_momentum = outlet.momentum
-outlet_momentum.velocity_specification_method.set_state("Components")
+outlet_momentum.velocity_specification_method.set_state(
+    outlet_momentum.velocity_specification_method.COMPONENTS
+)
 outlet_momentum.swirl_angular_velocity.set_state(1)
 outlet_momentum.velocity_components.set_state([0.001, 0, 0])
 outlet.thermal.temperature.value.set_state(500)
@@ -189,7 +193,7 @@ calculate_patch = initialization.patch.calculate_patch
 calculate_patch(
     cell_zones=["fluid"],
     variable="x-pull-velocity",
-    reference_frame="Relative to Cell Zone",
+    reference_frame=calculate_patch.reference_frame.RELATIVE_TO_CELL_ZONE,
     use_custom_field_function=True,
     custom_field_function_name="omegar",
     value=0.001,
@@ -197,7 +201,7 @@ calculate_patch(
 calculate_patch(
     cell_zones=["fluid"],
     variable="z-pull-velocity",
-    reference_frame="Relative to Cell Zone",
+    reference_frame=calculate_patch.reference_frame.RELATIVE_TO_CELL_ZONE,
     use_custom_field_function=True,
     custom_field_function_name="omegar",
 )
@@ -219,7 +223,7 @@ run_calculation.iterate(iter_count=20)
 # raises the original error. The script then reduces the time step, increases
 # the under-relaxation and solves again from the steady solution.
 
-general_solver.time.set_state("unsteady-1st-order")
+general_solver.time.set_state(general_solver.time.UNSTEADY_1ST_ORDER)
 controls.equations.set_state({"flow": True, "w-swirl": True})
 controls.under_relaxation.set_state({"delh": 0.1})
 
