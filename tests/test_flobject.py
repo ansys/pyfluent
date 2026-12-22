@@ -1359,6 +1359,8 @@ def test_mapped_allowed_values_have_constants_and_setters(setting_path, mocker):
                 "/.\\\\",
                 "/* ",
                 "/. ",
+                "/ ",
+                "*/",
             ],
             {
                 "TRIANGLE_UP": "/\\",
@@ -1368,6 +1370,8 @@ def test_mapped_allowed_values_have_constants_and_setters(setting_path, mocker):
                 "TRIANGLE_UP_DOUBLE": "/\\\\",
                 "SLASH_STAR_PADDED": "/* ",
                 "SLASH_DOT_PADDED": "/. ",
+                "SLASH_PADDED": "/ ",
+                "STAR_SLASH": "*/",
             },
         ),
         (
