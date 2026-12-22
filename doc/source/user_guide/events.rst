@@ -137,18 +137,14 @@ has an initialized solution or data, a surface named ``symmetry``, and a
 residual monitor. It also assumes that ``meshing_session`` is available for
 the meshing case-load callback.
 
-Run the setup on the visualization thread while its ``asyncio`` event loop is
-running, for example in an asynchronous notebook cell. Event callbacks may run
-on a worker thread, so the helper schedules refreshes on that event loop.
-Long-running Fluent operations should run outside the event loop thread, for
-example using ``asyncio.to_thread``, so scheduled refreshes can run.
+The helper schedules visualization refreshes thread-safely on the visualization
+thread. Run the setup with its event loop running, and keep the loop responsive
+while Fluent operations execute.
 
 .. note::
   Keep callbacks lightweight; long-running or CPU-heavy callback logic can block
   event processing and may interfere with timely communication with the Fluent
   server over gRPC.
-  Scheduled UI refresh callbacks run only while the captured event loop is
-  running.
 
 .. code-block:: python
 
