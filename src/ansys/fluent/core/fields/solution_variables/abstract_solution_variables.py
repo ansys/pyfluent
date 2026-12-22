@@ -24,9 +24,11 @@
 """Abstract contracts for Fluent solution-variable services."""
 
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
+import numpy.typing as npt
 
 __all__ = (
     "AbstractData",
@@ -106,7 +108,9 @@ class AbstractSolutionVariableData(ABC):
     def set_data(
         self,
         variable_name: str,
-        zone_names_to_data: dict[str, np.ndarray],
+        zone_names_to_data: Mapping[
+            str, npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64]
+        ],
         domain_name: str | None = "mixture",
     ) -> None:
         """Set SVAR data on zones.
@@ -115,8 +119,9 @@ class AbstractSolutionVariableData(ABC):
         ----------
         variable_name : str
             Name of the solution variable.
-        zone_names_to_data: Dict[str, np.array]
-            Dictionary containing zone names for solution variable data.
+        zone_names_to_data : mapping of str to numpy.ndarray
+            Arrays keyed by zone name. Supported dtypes are ``int32``, ``int64``,
+            ``float32``, and ``float64``.
         domain_name : str, optional
             Domain name. The default is ``mixture``.
 
@@ -144,6 +149,8 @@ class AbstractData(ABC):
 
     @property
     @abstractmethod
-    def data(self) -> dict[str, np.ndarray]:
+    def data(
+        self,
+    ) -> dict[str, npt.NDArray[np.int32 | np.int64 | np.float32 | np.float64]]:
         """Solution variable data."""
         pass

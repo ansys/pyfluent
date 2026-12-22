@@ -46,6 +46,7 @@ from ansys.fluent.core.fields.field_data._field_data_interfaces import (
     _SurfaceIds,
     _VectorFields,
 )
+from ansys.fluent.core.fields.field_data.data_types import PathlinesData, SurfaceData
 from ansys.fluent.core.fields.field_data.live_field_data import (
     CellElementType,
     ZoneType,
@@ -539,6 +540,36 @@ def test_fields_is_active_accepts_variable_descriptor() -> None:
     assert fields.is_active("temperature")
     assert fields.is_active(VariableCatalog.TEMPERATURE)
     assert not fields.is_active(VariableCatalog.VELOCITY)
+
+
+@pytest.mark.parametrize("flatten_connectivity", [False, True])
+def test_field_response_connectivity_shape(flatten_connectivity: bool) -> None:
+    vertices = np.zeros((3, 3), dtype=np.float32)
+    indices = np.array([3, 0, 1, 2], dtype=np.uint32)
+    connectivity = indices if flatten_connectivity else [indices[1:]]
+    surface = SurfaceData(
+        {
+            SurfaceDataType.Vertices: vertices,
+            SurfaceDataType.FacesConnectivity: connectivity,
+        }
+    )
+    pathlines = PathlinesData(
+        {"vertices": vertices, "lines": connectivity, "pressure": vertices[:, 0]}
+    )
+
+    assert surface.connectivity is connectivity
+    assert pathlines.lines is connectivity
+    assert surface.vertices is vertices
+    assert pathlines.vertices is vertices
+    assert pathlines.particle_time is None
+
+
+def test_field_response_rejects_structured_data_for_non_connectivity_fields() -> None:
+    structured = [np.zeros((3, 3), dtype=np.float32)]
+    with pytest.raises(TypeError, match="Only face connectivity"):
+        SurfaceData({SurfaceDataType.Vertices: structured})
+    with pytest.raises(TypeError, match="Only pathline connectivity"):
+        PathlinesData({"pressure": structured})
 
 
 def test_scalar_fields_is_active_rejects_vector_descriptor() -> None:

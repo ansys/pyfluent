@@ -48,7 +48,7 @@ class FieldDataBase(AbstractFieldData):
         self,
         service,
         chunk_parser,
-    ):
+    ) -> None:
         """__init__ method of FieldData class."""
         self._service = service
         self._chunk_parser = chunk_parser
@@ -72,7 +72,7 @@ class FieldDataBase(AbstractFieldData):
         """
         return self._service.get_scalar_field_range(field, node_value, surface_ids)
 
-    def get_scalar_fields_info(self) -> dict[str, dict]:
+    def get_scalar_fields_info(self) -> dict[str, dict[str, str]]:
         """Get fields information (field name, domain, and section).
 
         Returns
@@ -81,7 +81,7 @@ class FieldDataBase(AbstractFieldData):
         """
         return self._service.get_scalar_fields_info()
 
-    def get_vector_fields_info(self) -> dict[str, dict]:
+    def get_vector_fields_info(self) -> dict[str, dict[str, str]]:
         """Get vector fields information (vector components).
 
         Returns
@@ -90,7 +90,7 @@ class FieldDataBase(AbstractFieldData):
         """
         return self._service.get_vector_fields_info()
 
-    def get_surfaces_info(self) -> dict[str, dict]:
+    def get_surfaces_info(self) -> dict[str, dict[str, str | int | list[int]]]:
         """Get surfaces information (surface name, ID, and type).
 
         Returns
@@ -297,7 +297,7 @@ class FieldDataV261(FieldDataBase):
         service,
         chunk_parser,
         application_runtime_service,
-    ):
+    ) -> None:
         """__init__ method of FieldDataV261 class."""
         super().__init__(service, chunk_parser)
         self._application_runtime_service = application_runtime_service
@@ -314,7 +314,7 @@ class FieldDataV251(FieldDataBase):
         service,
         chunk_parser,
         scheme_interpreter_service,
-    ):
+    ) -> None:
         """__init__ method of FieldDataV251 class."""
         super().__init__(service, chunk_parser)
         self._scheme_interpreter_service = scheme_interpreter_service
@@ -331,7 +331,7 @@ class FieldData(FieldDataBase):
         self,
         service,
         chunk_parser,
-    ):
+    ) -> None:
         """__init__ method of FieldData class."""
         super().__init__(service, chunk_parser)
         self.is_data_valid = self._service.is_solution_data_available
