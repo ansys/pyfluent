@@ -1346,6 +1346,27 @@ def test_mapped_allowed_values_have_constants_and_setters(setting_path, mocker):
             {"BEST_LOWERCASE": "best", "BEST_TITLE_CASE": "Best"},
         ),
         (
+            "setup.profiles.set-preference-profile-point-cloud-data.profile-point-marker",
+            [
+                "/\\",
+                "/*\\",
+                "/.\\",
+                "/\\ ",
+                "/*\\ ",
+                "/.\\ ",
+                "/\\\\",
+                "/*\\\\",
+                "/.\\\\",
+            ],
+            {
+                "TRIANGLE_UP": "/\\",
+                "TRIANGLE_UP_STAR": "/*\\",
+                "TRIANGLE_UP_DOT": "/.\\",
+                "TRIANGLE_UP_PADDED": "/\\ ",
+                "TRIANGLE_UP_DOUBLE": "/\\\\",
+            },
+        ),
+        (
             "results.plot.histogram.curves.marker.symbol",
             [
                 "",
@@ -1391,8 +1412,11 @@ def test_mapped_allowed_values_have_constants_and_setters(setting_path, mocker):
         ),
     ],
 )
-def test_real_static_allowed_values_have_unique_names(setting_path, values, expected):
-    cls = _get_cls_at_path(setting_path, values)
+@pytest.mark.parametrize("version", ["261", "271"])
+def test_real_static_allowed_values_have_unique_names(
+    setting_path, values, expected, version
+):
+    cls = _get_cls_at_path(setting_path, values, version=version)
     assert len(cls._set_methods) == len(values)
     for name, value in expected.items():
         assert getattr(cls, name) == value
@@ -1449,7 +1473,7 @@ def _allowed_value_proxy(mocker, state, allowed_values):
     return proxy
 
 
-def _get_cls_at_path(path, allowed_values):
+def _get_cls_at_path(path, allowed_values, version="271"):
     parts = path.split(".")
     parent = None
     for name in parts[:-1]:
@@ -1470,7 +1494,7 @@ def _get_cls_at_path(path, allowed_values):
             "allowed_values": allowed_values,
         },
         parent=parent,
-        version="271",
+        version=version,
     )
     return cls
 
