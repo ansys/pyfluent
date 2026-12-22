@@ -191,11 +191,13 @@ class StandaloneLauncher:
             Indicates whether to start streaming the Fluent transcript in the client. Defaults to True;
             streaming can be controlled via `transcript.start()` and `transcript.stop()` methods on the session object.
         case_file_name : :class:`os.PathLike` or str, optional
-            Name of the case file to read into the Fluent session. Defaults to None.
+            Path to an existing case file to read without data. Mutually exclusive
+            with ``case_data_file_name``. Defaults to None.
         case_data_file_name : :class:`os.PathLike` or str, optional
-            If provided without ``case_file_name``, the case at this path and its
-            matching data file are read into the Fluent session. If both arguments
-            are provided, they specify the case and data file paths, respectively.
+            Path to an existing case file to read with its data file. The data
+            file must be in the same directory and share the same name, except
+            for the .dat extension instead of .cas. Both files must exist.
+            Mutually exclusive with ``case_file_name``.
         lightweight_mode : bool, optional
             If True, runs in lightweight mode where mesh settings are read into a background solver session,
             replacing it once complete. This parameter is only applicable when `case_file_name` is provided; defaults to False.
@@ -241,6 +243,12 @@ class StandaloneLauncher:
             "case_data_file_name"
         ):
             raise InvalidArgument("Case and data file cannot be read in meshing mode.")
+
+        case_data_arguments = _build_case_data_arguments(
+            self.argvals.get("case_file_name"),
+            self.argvals.get("case_data_file_name"),
+            self.argvals.get("cwd"),
+        )
 
         # Validate lightweight_mode + journal_file_names combination
         should_disable, warning_msg = _validate_lightweight_with_journal(
@@ -294,11 +302,7 @@ class StandaloneLauncher:
         if not (
             self.argvals.get("lightweight_mode") and self.argvals.get("case_file_name")
         ):
-            self._launch_string += _build_case_data_arguments(
-                self.argvals.get("case_file_name"),
-                self.argvals.get("case_data_file_name"),
-                self.argvals.get("cwd"),
-            )
+            self._launch_string += case_data_arguments
 
         self._launch_string += _build_journal_argument(
             self.argvals.get("topy"), self.argvals.get("journal_file_names")

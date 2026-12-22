@@ -177,7 +177,9 @@ class LaunchFluentArgsNoContainer(LauncherArgsBase, TypedDict, total=False):
     case_file_name: str | None
     """If provided, the case file at ``case_file_name`` is read into the Fluent session."""
     case_data_file_name: str | None
-    """If provided, the case and data files at ``case_data_file_name`` are read into the Fluent session."""
+    """Path to the case file to read with its co-located, same-name data file.
+    Mutually exclusive with ``case_file_name``.
+    """
     lightweight_mode: bool | None
     """Whether to run in lightweight mode. In lightweight mode, the lightweight settings are read into the
     current Fluent solver session. The mesh is read into a background Fluent solver session which will
@@ -458,11 +460,13 @@ def launch_fluent(
        ``FluentWindowsGraphicsDriver.AUTO`` in Windows and
        ``FluentLinuxGraphicsDriver.AUTO`` in Linux.
     case_file_name : :class:`os.PathLike` or str, optional
-        If provided, the case file at ``case_file_name`` is read into the Fluent session.
+        Path to an existing case file to read without data. Mutually exclusive
+        with ``case_data_file_name``.
     case_data_file_name : :class:`os.PathLike` or str, optional
-        If provided without ``case_file_name``, the case at this path and its
-        matching data file are read into the Fluent session. If both arguments
-        are provided, they specify the case and data file paths, respectively.
+        Path to an existing case file to read with its data file. The data file
+        must be in the same directory and share the same name, except for the
+        .dat extension instead of .cas. Both files must exist. Mutually exclusive
+        with ``case_file_name``.
     lightweight_mode : bool, optional
         Whether to run in lightweight mode. In lightweight mode, the lightweight settings are read into the
         current Fluent solver session. The mesh is read into a background Fluent solver session which will

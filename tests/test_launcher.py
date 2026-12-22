@@ -516,13 +516,11 @@ def test_case_data_load():
         "mixing_elbow.cas.h5",
         "pyfluent/mixing_elbow",
     )
-    data_name = download_file(
+    download_file(
         "mixing_elbow.dat.h5",
         "pyfluent/mixing_elbow",
     )
-    session = pyfluent.launch_fluent(
-        case_file_name=case_name, case_data_file_name=data_name
-    )
+    session = pyfluent.launch_fluent(case_data_file_name=case_name)
 
     # Case loaded
     assert session.setup.boundary_conditions.is_active()
@@ -809,29 +807,48 @@ def test_build_case_data_arguments_none_none():
     assert _build_case_data_arguments(None, None) == ""
 
 
-def test_build_case_data_arguments_case_only():
-    """Test with case_file_name='case.cas', case_data_file_name=None."""
-    assert _build_case_data_arguments("case.cas", None) == ' -case "case.cas"'
-
-
-def test_build_case_data_arguments_case_data_only(tmp_path):
-    """Test that Fluent locates the data file for a lone case-data file name."""
-    case_path = tmp_path / "case.cas.h5"
+@pytest.mark.parametrize("path_type", [str, Path])
+def test_build_case_data_arguments_case_only(tmp_path, path_type):
+    case_path = tmp_path / "case.cas"
     case_path.touch()
-    (tmp_path / "case.dat.h5").touch()
+    assert _build_case_data_arguments(path_type(case_path), None) == (
+        f' -case "{case_path}"'
+    )
+
+
+@pytest.mark.parametrize("suffix", [".h5", ".gz", ""])
+@pytest.mark.parametrize("path_type", [str, Path])
+def test_build_case_data_arguments_case_data_only(tmp_path, suffix, path_type):
+    """Test that Fluent locates the data file for a lone case-data file name."""
+    case_path = tmp_path / f"case.cas{suffix}"
+    case_path.touch()
+    (tmp_path / f"case.dat{suffix}").touch()
     assert (
-        _build_case_data_arguments(None, str(case_path))
+        _build_case_data_arguments(None, path_type(case_path))
         == f' -case "{case_path}" -data'
     )
 
 
-def test_build_case_data_arguments_relative_case_path_uses_cwd(tmp_path):
+@pytest.mark.parametrize("read_data", [False, True])
+def test_build_case_data_arguments_relative_case_path_uses_cwd(tmp_path, read_data):
     """Relative case paths are checked from Fluent's configured working directory."""
     (tmp_path / "case.cas.h5").touch()
     (tmp_path / "case.dat.h5").touch()
-    assert _build_case_data_arguments(None, "case.cas.h5", tmp_path) == (
-        ' -case "case.cas.h5" -data'
-    )
+    arguments = (None, "case.cas.h5") if read_data else ("case.cas.h5", None)
+    expected = ' -case "case.cas.h5"' + (" -data" if read_data else "")
+    assert _build_case_data_arguments(*arguments, cwd=tmp_path) == expected
+
+
+@pytest.mark.parametrize("read_data", [False, True])
+def test_build_case_data_arguments_relative_path_uses_current_directory(
+    monkeypatch, tmp_path, read_data
+):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "case.cas.h5").touch()
+    (tmp_path / "case.dat.h5").touch()
+    arguments = (None, "case.cas.h5") if read_data else ("case.cas.h5", None)
+    expected = ' -case "case.cas.h5"' + (" -data" if read_data else "")
+    assert _build_case_data_arguments(*arguments) == expected
 
 
 def test_build_case_data_arguments_case_data_only_missing_data(tmp_path):
@@ -842,61 +859,119 @@ def test_build_case_data_arguments_case_data_only_missing_data(tmp_path):
         _build_case_data_arguments(None, str(case_path))
 
 
-def test_build_case_data_arguments_both_strings(tmp_path):
-    """Test with case_file_name='case.cas', case_data_file_name='data.dat'."""
+@pytest.mark.parametrize("path_type", [str, Path])
+def test_build_case_data_arguments_both_raise(tmp_path, path_type):
     case_path = tmp_path / "case.cas"
     data_path = tmp_path / "different_location" / "data.dat"
-    data_path.parent.mkdir()
+    with pytest.raises(InvalidArgument, match="cannot both be provided") as error:
+        _build_case_data_arguments(path_type(case_path), path_type(data_path))
+    message = str(error.value)
+    assert "Use case_file_name to read only a case file" in message
+    assert "use case_data_file_name with the case file path" in message
+    assert "same directory" in message
+    assert "same file name" in message
+
+
+@pytest.mark.parametrize("read_data", [False, True])
+@pytest.mark.parametrize("is_directory", [False, True])
+def test_build_case_data_arguments_missing_case(tmp_path, read_data, is_directory):
+    case_path = tmp_path / "case.cas.h5"
+    if is_directory:
+        case_path.mkdir()
+    (tmp_path / "case.dat.h5").touch()
+    arguments = (None, str(case_path)) if read_data else (str(case_path), None)
+    with pytest.raises(InvalidArgument, match="Case file .* does not exist"):
+        _build_case_data_arguments(*arguments)
+
+
+def test_build_case_data_arguments_unknown_case_suffix(tmp_path):
+    case_path = tmp_path / "case.txt"
+    case_path.touch()
+    with pytest.raises(InvalidArgument, match="must specify a .cas"):
+        _build_case_data_arguments(None, str(case_path))
+
+
+@pytest.mark.parametrize(
+    "misplaced_data", [Path("other.dat.h5"), Path("other") / "case.dat.h5"]
+)
+def test_build_case_data_arguments_requires_matching_data(tmp_path, misplaced_data):
+    case_path = tmp_path / "case.cas.h5"
+    case_path.touch()
+    data_path = tmp_path / misplaced_data
+    data_path.parent.mkdir(exist_ok=True)
     data_path.touch()
-    assert (
-        _build_case_data_arguments(str(case_path), str(data_path))
-        == f' -case "{case_path}" -data "{data_path}"'
-    )
-
-
-def test_build_case_data_arguments_missing_explicit_data_file(tmp_path):
-    """A missing explicitly supplied data file fails before Fluent is launched."""
-    data_path = tmp_path / "missing.dat"
     with pytest.raises(InvalidArgument, match="Data file .* does not exist"):
-        _build_case_data_arguments("case.cas", str(data_path))
+        _build_case_data_arguments(None, str(case_path))
 
 
-def test_build_case_data_arguments_case_path():
-    """Test with Path object for case_file_name."""
-    assert _build_case_data_arguments(Path("case.cas"), None) == ' -case "case.cas"'
-
-
-def test_build_case_data_arguments_both_paths(tmp_path):
-    """Test with Path objects for both arguments."""
-    data_path = tmp_path / "data.dat"
-    data_path.touch()
-    assert (
-        _build_case_data_arguments(Path("case.cas"), data_path)
-        == f' -case "case.cas" -data "{data_path}"'
-    )
-
-
-def test_build_case_data_arguments_relative_data_path_uses_cwd(tmp_path):
-    """Relative explicit data paths are checked from Fluent's working directory."""
-    (tmp_path / "data.dat").touch()
-    assert _build_case_data_arguments("case.cas", "data.dat", tmp_path) == (
-        ' -case "case.cas" -data "data.dat"'
-    )
-
-
-def test_standalone_case_data_only_dry_run(monkeypatch, tmp_path):
-    """A lone case-data file name is passed to Fluent for paired case/data loading."""
+@pytest.mark.parametrize("read_data", [False, True])
+def test_standalone_case_data_only_dry_run(monkeypatch, tmp_path, read_data):
+    """Case-only and paired case/data loading use the documented Fluent arguments."""
     monkeypatch.setattr(pyfluent.config, "launch_fluent_container", False)
     case_path = tmp_path / "mixing_elbow.cas.h5"
     case_path.touch()
     (tmp_path / "mixing_elbow.dat.h5").touch()
+    arguments = (
+        {"case_data_file_name": str(case_path)}
+        if read_data
+        else {"case_file_name": str(case_path)}
+    )
     launch_string, _ = pyfluent.launch_fluent(
         fluent_path=r"\x\y\z\fluent.exe",
         dry_run=True,
         ui_mode="no_gui",
-        case_data_file_name=str(case_path),
+        **arguments,
     )
-    assert f'-case "{case_path}" -data' in launch_string
+    assert f'-case "{case_path}"' in launch_string
+    assert (" -data" in launch_string) is read_data
+
+
+def test_standalone_lightweight_case_only_defers_reading(monkeypatch, tmp_path):
+    monkeypatch.setattr(pyfluent.config, "launch_fluent_container", False)
+    case_path = tmp_path / "case.cas.h5"
+    case_path.touch()
+    launch_string, _ = pyfluent.launch_fluent(
+        fluent_path=r"\x\y\z\fluent.exe",
+        dry_run=True,
+        ui_mode="no_gui",
+        case_file_name=str(case_path),
+        lightweight_mode=True,
+    )
+    assert " -case " not in launch_string
+    assert " -data" not in launch_string
+
+
+@pytest.mark.parametrize("lightweight_mode", [False, True])
+@pytest.mark.parametrize("scenario", ["both", "missing_case", "missing_data"])
+def test_standalone_invalid_case_files_fail_before_launch(
+    monkeypatch, tmp_path, mocker, lightweight_mode, scenario
+):
+    monkeypatch.setattr(pyfluent.config, "launch_fluent_container", False)
+    popen = mocker.patch(
+        "ansys.fluent.core.execution.launcher.standalone_launcher.subprocess.Popen"
+    )
+    case_path = tmp_path / "case.cas.h5"
+    if scenario == "missing_data":
+        case_path.touch()
+        arguments = {"case_data_file_name": str(case_path)}
+        match = "Data file .* does not exist"
+    elif scenario == "both":
+        arguments = {
+            "case_file_name": str(case_path),
+            "case_data_file_name": str(case_path),
+        }
+        match = "cannot both be provided"
+    else:
+        arguments = {"case_file_name": str(case_path)}
+        match = "Case file .* does not exist"
+    with pytest.raises(InvalidArgument, match=match):
+        pyfluent.launch_fluent(
+            fluent_path=r"\x\y\z\fluent.exe",
+            ui_mode="no_gui",
+            lightweight_mode=lightweight_mode,
+            **arguments,
+        )
+    popen.assert_not_called()
 
 
 @pytest.mark.parametrize(
@@ -1261,7 +1336,7 @@ def test_standalone_lightweight_with_case_data_downgrades_and_emits_cli(
     monkeypatch, tmp_path
 ):
     """lightweight_mode + case_data_file_name should warn, disable lightweight, and
-    still emit ``-case "<case>" -data "<data>"`` on the CLI."""
+    still emit ``-case "<case>" -data`` on the CLI."""
     monkeypatch.setattr(pyfluent.config, "launch_fluent_container", False)
     fluent_path = r"\x\y\z\fluent.exe"
     case = tmp_path / "mixing_elbow.cas.h5"
@@ -1273,12 +1348,10 @@ def test_standalone_lightweight_with_case_data_downgrades_and_emits_cli(
             fluent_path=fluent_path,
             dry_run=True,
             ui_mode="no_gui",
-            case_file_name=str(case),
-            case_data_file_name=str(data),
+            case_data_file_name=str(case),
             lightweight_mode=True,
         )
-    assert f'-case "{case}"' in launch_string
-    assert f'-data "{data}"' in launch_string
+    assert f'-case "{case}" -data' in launch_string
 
 
 def test_standalone_meshing_with_case_data_raises(monkeypatch):
