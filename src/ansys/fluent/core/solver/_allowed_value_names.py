@@ -74,6 +74,8 @@ _MARKER_NAMES = {
     "/\\ ": "TRIANGLE_UP_PADDED",
     "/*\\ ": "TRIANGLE_UP_PADDED_STAR",
     "/.\\ ": "TRIANGLE_UP_PADDED_DOT",
+    "/* ": "SLASH_STAR_PADDED",
+    "/. ": "SLASH_DOT_PADDED",
     "\\/": "TRIANGLE_DOWN",
     "\\*/": "TRIANGLE_DOWN_STAR",
     "\\./": "TRIANGLE_DOWN_DOT",
