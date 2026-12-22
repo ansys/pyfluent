@@ -119,4 +119,4 @@ jobs:
 
       # The full test suite takes too long on Windows runners.
       - name: Run Fluent 27.2 settings API tests
-        run: python -m pytest --fluent-version=27.2 -n auto tests\test_settings_api.py
+        run: python -m pytest --fluent-version=27.2 tests\test_settings_api.py

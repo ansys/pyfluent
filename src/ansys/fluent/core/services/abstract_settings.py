@@ -23,9 +23,8 @@
 """Abstract settings wrapper."""
 
 from abc import ABC, abstractmethod
-from typing import Any
 
-from ansys.fluent.core._tools.settings.state_types import StateType
+from ansys.fluent.core._tools.settings.state_types import StateType, ValueT
 
 
 class AbstractSettings(ABC):
@@ -72,7 +71,7 @@ class AbstractSettings(ABC):
         pass
 
     @abstractmethod
-    def get_static_info(self) -> dict[str, Any]:
+    def get_static_info(self) -> dict[str, ValueT]:
         """Get static-info for settings.
 
         Raises
@@ -83,12 +82,12 @@ class AbstractSettings(ABC):
         pass
 
     @abstractmethod
-    def execute_cmd(self, path: str, command: str, **kwds) -> StateType:
+    def execute_cmd(self, path: str, command: str, **kwds: ValueT) -> StateType:
         """Execute a given command with the provided keyword arguments."""
         pass
 
     @abstractmethod
-    def execute_query(self, path: str, query: str, **kwds) -> StateType:
+    def execute_query(self, path: str, query: str, **kwds: ValueT) -> StateType:
         """Execute a given query with the provided keyword arguments."""
         pass
 
@@ -103,6 +102,12 @@ class AbstractSettings(ABC):
     def is_interactive_mode(self) -> bool:
         """Checks whether commands can be executed interactively."""
         pass
+
+    def get_command_confirmation_prompt(
+        self, path: str, command: str, **kwds: ValueT
+    ) -> str | None:
+        """Return the prompt to confirm a command in interactive mode, if any."""
+        return None
 
     @abstractmethod
     def is_wildcard(self, input: str | None = None) -> bool:

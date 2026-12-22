@@ -247,7 +247,7 @@ class InvalidQuantityType(TypeError):
 
     def __init__(
         self,
-        quantity,
+        quantity: object,
     ) -> None:
         """Initialize InvalidQuantityType."""
         super().__init__(
@@ -291,8 +291,8 @@ class UnhandledQuantity(RuntimeError):
 
 
 def get_si_unit_for_fluent_quantity(
-    quantity: str | None, unit_table: dict | None = None
-):
+    quantity: str | None, unit_table: dict[str, str] | None = None
+) -> str | None:
     """Get the SI unit for the given Fluent quantity.
 
     Raises

@@ -707,7 +707,6 @@ class P1(String):
     P1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'P1'
     _python_name = 'P1'
 
@@ -716,7 +715,6 @@ class P4(String):
     P4 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'P4'
     _python_name = 'P4'
 
@@ -734,7 +732,6 @@ class N1(NamedObject[N1_item], _NonCreatableNamedObjectMixin[N1_item]):
     N1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'N1'
     _python_name = 'N1'
     child_names = ['P4']
@@ -748,7 +745,6 @@ class A1(String):
     A1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'A1'
     _python_name = 'A1'
 
@@ -762,7 +758,6 @@ class C1(Command):
             A1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'C1'
     _python_name = 'C1'
     argument_names = ['A1']
@@ -780,7 +775,6 @@ class Q1(Query):
             A1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'Q1'
     _python_name = 'Q1'
     argument_names = ['A1']
@@ -793,7 +787,6 @@ class root(Group):
     'root' object.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = ''
     _python_name = 'root'
     child_names = ['G1', 'P1', 'N1']

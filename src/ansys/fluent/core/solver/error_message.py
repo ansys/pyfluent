@@ -26,7 +26,11 @@
 from collections.abc import Iterable
 import difflib
 from functools import partial
-from typing import Any
+from typing import TypeGuard
+
+
+def _all_strings(items: Iterable[object]) -> TypeGuard[Iterable[str]]:
+    return all(isinstance(item, str) for item in items)
 
 
 def closest_allowed_names(trial_name: str, allowed_names: Iterable[str]) -> list[str]:
@@ -36,9 +40,9 @@ def closest_allowed_names(trial_name: str, allowed_names: Iterable[str]) -> list
 
 
 def allowed_name_error_message(
-    allowed_values: Iterable[Any] | None = None,
+    allowed_values: Iterable[object] | None = None,
     context: str | None = None,
-    trial_name: Any | None = None,
+    trial_name: object | None = None,
     message: str | None = None,
 ) -> str:
     """Provide an error message with the closest names matching the 'trial_name' from
@@ -48,7 +52,7 @@ def allowed_name_error_message(
     message += ".\n"
     if allowed_values:
         matches = None
-        if all(isinstance(item, str) for item in allowed_values) and allowed_values:
+        if isinstance(trial_name, str) and _all_strings(allowed_values):
             matches = closest_allowed_names(trial_name, allowed_values)
         if matches:
             message += f"The most similar names are: {', '.join(matches)}"

@@ -42,7 +42,7 @@ from typing import TYPE_CHECKING, Literal, overload
 
 from ansys.fluent.core.execution import using
 
-logger = logging.getLogger("pyfluent.general")
+logger: logging.Logger = logging.getLogger("pyfluent.general")
 
 try:
     from ansys.fluent.core.generated.solver.settings_builtin import *  # noqa: F401, F403
