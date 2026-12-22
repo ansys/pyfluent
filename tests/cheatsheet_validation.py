@@ -27,6 +27,7 @@ from pathlib import Path
 import re
 from uuid import uuid4
 
+from packaging.specifiers import SpecifierSet
 from packaging.version import Version
 import pytest
 
@@ -41,6 +42,7 @@ CHEATSHEET = (
     / "cheatsheet"
     / "cheat_sheet.qmd"
 )
+OLDER_CHEATSHEET = CHEATSHEET.with_name("cheat_sheet_24R2_25R2.qmd")
 
 # Section order is checked so added or moved blocks require explicit review.
 SECTIONS = (
@@ -67,13 +69,14 @@ class Block:
     section: str
     line: int
     source: str
+    path: Path = CHEATSHEET
 
     def compile(self, source=None):
         source = self.source if source is None else source
-        return compile("\n" * (self.line - 1) + source, str(CHEATSHEET), "exec")
+        return compile("\n" * (self.line - 1) + source, str(self.path), "exec")
 
 
-def extract_blocks(text):
+def extract_blocks(text, path=CHEATSHEET):
     """Extract fenced Python blocks, preserving their source locations."""
     lines = text.splitlines(keepends=True)
     blocks = []
@@ -85,7 +88,7 @@ def extract_blocks(text):
             if re.fullmatch(rf"\s*{re.escape(fence[0])}{{{len(fence)},}}\s*", line):
                 if start is not None:
                     blocks.append(
-                        Block(section, start + 1, "".join(lines[start:index]))
+                        Block(section, start + 1, "".join(lines[start:index]), path)
                     )
                 start = None
                 fence = None
@@ -107,12 +110,12 @@ def extract_blocks(text):
     return blocks
 
 
-def checked_blocks():
-    blocks = extract_blocks(CHEATSHEET.read_text(encoding="utf-8"))
+def checked_blocks(cheatsheet=CHEATSHEET):
+    blocks = extract_blocks(cheatsheet.read_text(encoding="utf-8"), cheatsheet)
     sections = tuple(block.section for block in blocks)
     if sections != SECTIONS:
         raise AssertionError(
-            f"Cheat sheet blocks changed; update execution setup.\n"
+            f"Cheat sheet blocks changed in {cheatsheet}; update execution setup.\n"
             f"Expected: {SECTIONS}\nFound: {sections}"
         )
     return blocks
@@ -161,7 +164,7 @@ def execute_block(block, namespace, case, created_files, replacements):
 
 
 @pytest.fixture(scope="module")
-def cheatsheet_context(tmp_path_factory, request):
+def cheatsheet_context(tmp_path_factory, request, cheatsheet, fluent_version_spec):
     """Share sessions and documented state between the ordered examples."""
     monkeypatch = pytest.MonkeyPatch()
     monkeypatch.setattr(
@@ -183,9 +186,15 @@ def cheatsheet_context(tmp_path_factory, request):
                 kwargs["product_version"] = request.config.getoption("--fluent-version")
             session = _factory(*args, **kwargs)
             sessions.append(session)
+            actual_version = Version(session.get_fluent_version().value)
             version = request.config.getoption("--fluent-version")
             if version:
-                assert Version(session.get_fluent_version().value) == Version(version)
+                assert actual_version == Version(version)
+            if actual_version not in SpecifierSet(fluent_version_spec):
+                pytest.skip(
+                    f"{cheatsheet.name} requires Fluent {fluent_version_spec}; "
+                    f"launched {actual_version}"
+                )
             if _is_solver:
                 properties = session.connection_properties
                 namespace.update(

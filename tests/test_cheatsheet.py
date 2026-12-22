@@ -20,22 +20,46 @@
 # SOFTWARE.
 
 import cheatsheet_validation
-from cheatsheet_validation import Block, checked_blocks, extract_blocks
+from cheatsheet_validation import (
+    CHEATSHEET,
+    OLDER_CHEATSHEET,
+    Block,
+    checked_blocks,
+    extract_blocks,
+)
 import pytest
 
 cheatsheet_context = cheatsheet_validation.cheatsheet_context
 
 
-def test_cheatsheet_blocks_are_classified_and_valid_python():
-    for block in checked_blocks():
+@pytest.mark.parametrize("cheatsheet", [CHEATSHEET, OLDER_CHEATSHEET])
+def test_cheatsheet_blocks_are_classified_and_valid_python(cheatsheet):
+    for block in checked_blocks(cheatsheet):
         block.compile()
 
 
-@pytest.mark.fluent_version(">=26.1")
-def test_cheatsheet_examples(cheatsheet_context, request):
+@pytest.mark.parametrize(
+    "cheatsheet, fluent_version_spec",
+    [
+        pytest.param(
+            CHEATSHEET,
+            ">=26.1",
+            marks=pytest.mark.fluent_version(">=26.1"),
+            id="26R1-and-later",
+        ),
+        pytest.param(
+            OLDER_CHEATSHEET,
+            ">=24.2,<=25.2",
+            marks=pytest.mark.fluent_version(">=24.2,<=25.2"),
+            id="24R2-to-25R2",
+        ),
+    ],
+    scope="module",
+)
+def test_cheatsheet_examples(cheatsheet, cheatsheet_context, request):
     """Run the documented blocks in order with their shared Fluent sessions."""
     namespace, case, created_files, replacements = cheatsheet_context
-    for block in cheatsheet_validation.checked_blocks():
+    for block in cheatsheet_validation.checked_blocks(cheatsheet):
         if block.section == "Watertight geometry workflow":
             replacements["<geometry_file>"] = [
                 request.getfixturevalue("mixing_elbow_geometry_filename")
@@ -45,20 +69,26 @@ def test_cheatsheet_examples(cheatsheet_context, request):
         )
 
 
-def test_cheatsheet_examples_run_in_order(mocker):
+@pytest.mark.parametrize("cheatsheet", [CHEATSHEET, OLDER_CHEATSHEET])
+def test_cheatsheet_examples_run_in_order(mocker, cheatsheet):
     blocks = [
         Block("Quick Start", 1, ""),
         Block("Watertight geometry workflow", 1, ""),
         Block("Solution", 1, ""),
     ]
-    mocker.patch.object(cheatsheet_validation, "checked_blocks", return_value=blocks)
+    checked = mocker.patch.object(
+        cheatsheet_validation, "checked_blocks", return_value=blocks
+    )
     execute = mocker.patch.object(cheatsheet_validation, "execute_block")
     request = mocker.Mock()
     request.getfixturevalue.return_value = "geometry.pmdb"
     namespace, case, created_files, replacements = {}, "case", [], {}
 
-    test_cheatsheet_examples((namespace, case, created_files, replacements), request)
+    test_cheatsheet_examples(
+        cheatsheet, (namespace, case, created_files, replacements), request
+    )
 
+    checked.assert_called_once_with(cheatsheet)
     assert [call.args[0] for call in execute.call_args_list] == blocks
     for call in execute.call_args_list:
         assert call.args[1:] == (namespace, case, created_files, replacements)
@@ -108,10 +138,55 @@ def test_unknown_placeholder_is_rejected():
         cheatsheet_validation.substitute_placeholders(block, {})
 
 
-def test_new_python_block_requires_execution_setup(monkeypatch, tmp_path):
-    source = cheatsheet_validation.CHEATSHEET.read_text(encoding="utf-8")
+@pytest.mark.parametrize("cheatsheet", [CHEATSHEET, OLDER_CHEATSHEET])
+def test_new_python_block_requires_execution_setup(cheatsheet, tmp_path):
+    source = cheatsheet.read_text(encoding="utf-8")
     updated = tmp_path / "cheat_sheet.qmd"
     updated.write_text(source + "\n## New example\n```python\npass\n```\n")
-    monkeypatch.setattr(cheatsheet_validation, "CHEATSHEET", updated)
     with pytest.raises(AssertionError, match="blocks changed"):
-        checked_blocks()
+        checked_blocks(updated)
+
+
+def test_errors_point_to_the_selected_cheatsheet(tmp_path):
+    path = tmp_path / "older.qmd"
+    block = extract_blocks(
+        "## Example\n```python\nraise RuntimeError('example')\n```\n", path
+    )[0]
+    with pytest.raises(RuntimeError, match="example") as exc:
+        exec(block.compile())
+    traceback = exc.value.__traceback__
+    while traceback.tb_next:
+        traceback = traceback.tb_next
+    assert traceback.tb_frame.f_code.co_filename == str(path)
+    assert traceback.tb_lineno == 3
+
+
+@pytest.mark.parametrize(
+    "requested_version, error",
+    [(None, pytest.skip.Exception), ("25.2", AssertionError)],
+)
+def test_wrong_fluent_version_is_not_used(
+    mocker, monkeypatch, tmp_path, requested_version, error
+):
+    pyfluent = cheatsheet_validation.pyfluent
+    session = mocker.Mock()
+    session.get_fluent_version.return_value.value = "26.1.0"
+    mocker.patch.object(pyfluent.Solver, "from_install", return_value=session)
+    monkeypatch.setattr(pyfluent.config, "launch_fluent_container", False)
+    mocker.patch.object(
+        cheatsheet_validation.examples, "download_file", return_value="case.cas.h5"
+    )
+    request = mocker.Mock()
+    request.config.getoption.return_value = requested_version
+    tmp_path_factory = mocker.Mock()
+    tmp_path_factory.mktemp.return_value = tmp_path
+    context = cheatsheet_context.__wrapped__(
+        tmp_path_factory, request, OLDER_CHEATSHEET, ">=24.2,<=25.2"
+    )
+    try:
+        next(context)
+        with pytest.raises(error):
+            pyfluent.Solver.from_install()
+    finally:
+        context.close()
+    session.exit.assert_called_once_with()

@@ -229,7 +229,7 @@ if os.getenv("PYFLUENT_DOC_SKIP_CHEATSHEET") != "1":
     html_theme_options["cheatsheet"] = {
         "file": "cheatsheet/cheat_sheet.qmd",
         "pages": ["index", "getting_started/index", "user_guide/index"],
-        "title": "PyFluent cheat sheet",
+        "title": "PyFluent cheat sheet (Fluent 26R1 and later)",
         "version": __version__,
     }
 
@@ -372,12 +372,33 @@ def _show_settings_class_python_name(app, doctree):
             name_node.children = [nodes.Text(python_name)]
 
 
+def _build_older_fluent_cheatsheet(app):
+    """Build the older-version PDF with the same theme tooling as the main one."""
+    from ansys_sphinx_theme.cheatsheet import build_quarto_cheatsheet
+
+    cheatsheet = app.config.html_theme_options.get("cheatsheet")
+    if not cheatsheet:
+        return
+    # The theme builds one sheet at a time; keep its main sidebar configuration.
+    app.config.html_theme_options["cheatsheet"] = {
+        **cheatsheet,
+        "file": "cheatsheet/cheat_sheet_24R2_25R2.qmd",
+    }
+    try:
+        build_quarto_cheatsheet(app)
+    finally:
+        app.config.html_theme_options["cheatsheet"] = cheatsheet
+
+
 def setup(app):
     """Setup function for Sphinx builder."""
+    if "cheatsheet" in app.config.html_theme_options:
+        app.tags.add("cheatsheets")
     app.connect("autodoc-skip-member", skip)
     app.connect("autodoc-process-bases", _process_autodoc_bases)
     app.connect("autodoc-process-signature", _drop_settings_class_signature, priority=0)
     app.connect("doctree-read", _show_settings_class_python_name)
+    app.connect("builder-inited", _build_older_fluent_cheatsheet, priority=600)
 
 
 # PyAnsys tags configuration
