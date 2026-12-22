@@ -894,6 +894,8 @@ class Base:
     fluent_name
     """
 
+    exposure_level = ExposureLevel.STABLE
+
     def __init__(self, name: str | None = None, parent: "Base | None" = None):
         """__init__ of Base class."""
         self._parent: Base | None
