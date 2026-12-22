@@ -268,7 +268,7 @@ controls.under_relaxation.set_state({"mp": 1})
 # -------------------
 initialize = Initialization(solver)
 
-initialize.initialization_type.set_state("standard")
+initialize.initialization_type.set_state(initialize.initialization_type.STANDARD)
 initialize.defaults.set_state(
     {
         "temperature": 333.15,  # K
@@ -319,7 +319,9 @@ graphics.picture.save_picture(file_name="Electrolysis_Modeling_3.png")
 #    :alt: Volume Fraction Contour
 
 # save case and data file
-solver.settings.file.write(file_type="case-data", file_name="electrolysis")
+solver.settings.file.write(
+    file_type=solver.settings.file.write.file_type.CASE_DATA, file_name="electrolysis"
+)
 
 # %%
 # Close session

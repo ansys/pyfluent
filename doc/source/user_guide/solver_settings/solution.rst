@@ -16,7 +16,7 @@ Steady or transient solution model
   'steady'
   >>> solver_time.allowed_values()
   ['steady', 'unsteady-1st-order']
-  >>> solver_time.set_state("unsteady-1st-order")
+  >>> solver_time.set_state(solver_time.UNSTEADY_1ST_ORDER)
 
 
 Pressure-based or density-based solver
@@ -30,7 +30,7 @@ Pressure-based or density-based solver
   'pressure-based'
   >>> solver_type.allowed_values()
   ['pressure-based', 'density-based-implicit', 'density-based-explicit']
-  >>> solver_session.settings.setup.general.solver.type.set_state("density-based-explicit")
+  >>> solver_type.set_state(solver_type.DENSITY_BASED_EXPLICIT)
   >>> solver_type.get_state()
   'density-based-explicit'
 
@@ -49,7 +49,7 @@ Velocity coupling scheme and gradient options
   >>> gradient_scheme = methods.gradient_scheme
   >>> gradient_scheme.allowed_values()
   ['green-gauss-node-based', 'green-gauss-cell-based', 'least-square-cell-based']
-  >>> gradient_scheme.set_state("green-gauss-node-based")
+  >>> gradient_scheme.set_state(gradient_scheme.GREEN_GAUSS_NODE_BASED)
 
 
 Solution controls 
@@ -79,13 +79,16 @@ Create a report definition
 .. code:: python
 
   >>> from ansys.fluent.core.solver import ReportDefinitions
+  >>> from ansys.units import VariableCatalog
   >>> rep_defs = ReportDefinitions(settings_source=solver_session)
   >>> surface_report_definitions = rep_defs.surface
   >>> defn_name = "outlet-temp-avg"
   >>> surface_report_definitions[defn_name] = {}
   >>> outlet_temperature = surface_report_definitions[defn_name]
-  >>> outlet_temperature.report_type.set_state("surface-massavg")
-  >>> outlet_temperature.field.set_state("temperature")
+  >>> outlet_temperature.report_type.set_state(
+  ...     outlet_temperature.report_type.SURFACE_MASSAVG
+  ... )
+  >>> outlet_temperature.field.set_state(VariableCatalog.TEMPERATURE)
 
 
 Initialize and solve 

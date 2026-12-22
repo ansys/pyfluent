@@ -85,9 +85,10 @@ Examples
 
 .. code-block:: python
 
+    from ansys.units import VariableCatalog
     from ansys.fluent.core import ScalarFieldDataRequest
     data = solver_session.fields.field_data.get_field_data(
-        ScalarFieldDataRequest(field_name="pressure", surfaces=["inlet"])
+        ScalarFieldDataRequest(field_name=VariableCatalog.PRESSURE, surfaces=["inlet"])
     )
 
 **Extracting and modifying temperature in a cell zone:**

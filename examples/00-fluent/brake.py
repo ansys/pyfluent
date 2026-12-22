@@ -85,7 +85,9 @@ session.settings.file.read_case(file_name=import_filename)
 # Define models and material
 # --------------------------
 session.settings.setup.models.energy.set_state({"enabled": True})
-session.settings.setup.general.solver.time.set_state("unsteady-2nd-order-bounded")
+session.settings.setup.general.solver.time.set_state(
+    session.settings.setup.general.solver.time.UNSTEADY_2ND_ORDER_BOUNDED
+)
 session.tui.define.materials.copy("solid", "steel")
 
 #########################################
@@ -158,7 +160,9 @@ session.tui.define.boundary_conditions.set.wall(
 # ----------
 # Initialize with 300 K temperature
 
-session.settings.solution.initialization.initialization_type.set_state("standard")
+session.settings.solution.initialization.initialization_type.set_state(
+    session.settings.solution.initialization.initialization_type.STANDARD
+)
 session.settings.solution.initialization.standard_initialize()
 
 ###############################################################################################
@@ -172,7 +176,11 @@ session.settings.solution.initialization.standard_initialize()
 session.settings.solution.report_definitions.volume["max-pad-temperature"] = {}
 session.settings.solution.report_definitions.volume[
     "max-pad-temperature"
-].report_type.set_state("volume-max")
+].report_type.set_state(
+    session.settings.solution.report_definitions.volume[
+        "max-pad-temperature"
+    ].report_type.VOLUME_MAX
+)
 session.settings.solution.report_definitions.volume["max-pad-temperature"] = {
     "field": "temperature",
     "cell_zones": ["geom-1-innerpad", "geom-1-outerpad"],
@@ -181,7 +189,11 @@ session.settings.solution.report_definitions.volume["max-pad-temperature"] = {
 session.settings.solution.report_definitions.volume["max-disc-temperature"] = {}
 session.settings.solution.report_definitions.volume[
     "max-disc-temperature"
-].report_type.set_state("volume-max")
+].report_type.set_state(
+    session.settings.solution.report_definitions.volume[
+        "max-disc-temperature"
+    ].report_type.VOLUME_MAX
+)
 session.settings.solution.report_definitions.volume["max-disc-temperature"] = {
     "field": "temperature",
     "cell_zones": ["disc1", "disc2"],
@@ -298,7 +310,10 @@ session.settings.solution.run_calculation.dual_time_iterate(
 # Save simulation data
 # --------------------
 # Write case and data files
-session.settings.file.write(file_type="case-data", file_name="brake-final.cas.h5")
+session.settings.file.write(
+    file_type=session.settings.file.write.file_type.CASE_DATA,
+    file_name="brake-final.cas.h5",
+)
 
 ###############################################
 # Post processing with PyVista (3D visualization)

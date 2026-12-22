@@ -75,7 +75,7 @@ is found on relevant items:
 	'k-omega'
   >>> viscous_model.allowed_values()
 	['inviscid', 'laminar', 'k-omega', ...]  # plus additional models
-  >>> viscous_model.set_state("laminar")
+  >>> viscous_model.set_state(viscous_model.LAMINAR)
   >>> viscous_model.get_state()
     'laminar'
 
@@ -99,6 +99,7 @@ that of the ``settings`` objects:
 .. code:: python
 
   >>> field_data = fields.field_data
+  >>> from ansys.units import VariableCatalog
   >>> batch = field_data.new_batch()
   >>> add_scalar_fields = batch.add_scalar_fields_request
   >>> allowed_field_names = add_scalar_fields.field_name.allowed_values()
@@ -110,7 +111,10 @@ that of the ``settings`` objects:
    'aspect-ratio']
   >>> add_scalar_fields.surfaces.allowed_values()
   ['cold-inlet', 'hot-inlet', 'outlet', 'symmetry-xyplane', 'wall-elbow', 'wall-inlet']
-  >>> add_scalar_fields(field_name='absolute-pressure', surfaces=['cold-inlet', 'hot-inlet', 'outlet', 'symmetry-xyplane', 'wall-elbow', 'wall-inlet'])
+  >>> add_scalar_fields(
+  ...     field_name=VariableCatalog.ABSOLUTE_PRESSURE,
+  ...     surfaces=['cold-inlet', 'hot-inlet', 'outlet', 'symmetry-xyplane', 'wall-elbow', 'wall-inlet'],
+  ... )
   >>> pressure_fields = batch.get_fields()
   >>> solver_session.fields.reduction.sum_if(
   >>>     expression="AbsolutePressure",
@@ -205,12 +209,12 @@ within its intended scope:
   >>> case_file = download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
   >>> with using(solver_session_1):
   ...     ReadCase()(file_name=case_file)
-  ...     Viscous().model.set_state("laminar")
+  ...     Viscous().model.set_state(Viscous().model.LAMINAR)
   ...     print(Viscous().model())
   laminar
   >>> with using(solver_session_2):
   ...     ReadCase()(file_name=case_file)
-  ...     Viscous().model.set_state("k-omega")
+  ...     Viscous().model.set_state(Viscous().model.K_OMEGA)
   ...     print(Viscous().model())
   k-omega
 

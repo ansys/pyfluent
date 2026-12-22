@@ -161,11 +161,13 @@ graphics.picture.save_picture(file_name="fsi_1way_2.png")
 # Linear Elasticity Structural model is chosen
 
 setup = Setup(solver)
-setup.models.structure.model.set_state("linear-elasticity")
+setup.models.structure.model.set_state(setup.models.structure.model.LINEAR_ELASTICITY)
 
 # Copy materials from the database and assign to solid zone
 
-setup.materials.database.copy_by_name(type="solid", name="steel")
+setup.materials.database.copy_by_name(
+    type=setup.materials.database.copy_by_name.type.SOLID, name="steel"
+)
 setup.cell_zone_conditions.solid["solid"] = {"general": {"material": "steel"}}
 
 # %%

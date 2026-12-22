@@ -27,6 +27,26 @@ Conjugate Heat Transfer
 -----------------------
 """
 
+# sphinx_gallery_thumbnail_path = '_static/cht_xy_pressure.png'
+import csv
+import os
+from pathlib import Path
+import platform
+
+import matplotlib.pyplot as plt
+import pyvista as pv
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
+from ansys.fluent.visualization import (
+    Contour,
+    GraphicsWindow,
+    Mesh,
+    Vector,
+    XYPlot,
+)
+from ansys.units import VariableCatalog
+
 #######################################################################################
 # Objective
 # =====================================================================================
@@ -54,24 +74,6 @@ Conjugate Heat Transfer
 # Import required libraries/modules
 # =================================
 
-# sphinx_gallery_thumbnail_path = '_static/cht_xy_pressure.png'
-import csv
-import os
-from pathlib import Path
-import platform
-
-import matplotlib.pyplot as plt
-import pyvista as pv
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
-from ansys.fluent.visualization import (
-    Contour,
-    GraphicsWindow,
-    Mesh,
-    Vector,
-    XYPlot,
-)
 
 filenames = {
     "Windows": "cht_fin_htc_new.scdoc",
@@ -530,7 +532,9 @@ solver_session.settings.setup.general.units.set_units(
     quantity="temperature", units_name="C", scale_factor=1.0, offset=273.15
 )
 solver_session.settings.setup.models.energy.enabled.set_state(True)
-solver_session.settings.setup.models.viscous.model.set_state("laminar")
+solver_session.settings.setup.models.viscous.model.set_state(
+    solver_session.settings.setup.models.viscous.model.LAMINAR
+)
 
 #############################################################################
 # Change a few material properties of default Air
@@ -558,7 +562,8 @@ solver_session.settings.setup.materials.solid["aluminum"].set_state(al_dict)
 # ==================================================================
 
 solver_session.settings.setup.materials.database.copy_by_name(
-    type="solid", name="copper"
+    type=solver_session.settings.setup.materials.database.copy_by_name.type.SOLID,
+    name="copper",
 )
 cu_dict = solver_session.settings.setup.materials.solid["copper"].get_state()
 cu_dict["density"]["value"] = 8978.0
@@ -609,7 +614,11 @@ solver_session.settings.setup.boundary_conditions.pressure_outlet[
 
 solver_session.settings.setup.boundary_conditions.wall[
     "wall-inner-tube-1"
-].thermal.thermal_condition.set_state("Convection")
+].thermal.thermal_condition.set_state(
+    solver_session.settings.setup.boundary_conditions.wall[
+        "wall-inner-tube-1"
+    ].thermal.thermal_condition.CONVECTION
+)
 solver_session.settings.setup.boundary_conditions.wall[
     "wall-inner-tube-1"
 ].thermal.heat_transfer_coeff.set_state(1050.0)
@@ -636,10 +645,14 @@ solver_session.settings.solution.methods.high_order_term_relaxation.enable.set_s
 solver_session.settings.solution.report_definitions.surface["outlet-enthalpy-flow"] = {}
 solver_session.settings.solution.report_definitions.surface[
     "outlet-enthalpy-flow"
-].report_type.set_state("surface-flowrate")
+].report_type.set_state(
+    solver_session.settings.solution.report_definitions.surface[
+        "outlet-enthalpy-flow"
+    ].report_type.SURFACE_FLOWRATE
+)
 solver_session.settings.solution.report_definitions.surface[
     "outlet-enthalpy-flow"
-].field.set_state("enthalpy")
+].field.set_state(VariableCatalog.ENTHALPY)
 solver_session.settings.solution.report_definitions.surface[
     "outlet-enthalpy-flow"
 ].surface_names.set_state(["outlet"])
@@ -647,10 +660,14 @@ solver_session.settings.solution.report_definitions.surface[
 solver_session.settings.solution.report_definitions.surface["avg-pressure-inlet"] = {}
 solver_session.settings.solution.report_definitions.surface[
     "avg-pressure-inlet"
-].report_type.set_state("surface-areaavg")
+].report_type.set_state(
+    solver_session.settings.solution.report_definitions.surface[
+        "avg-pressure-inlet"
+    ].report_type.SURFACE_AREAAVG
+)
 solver_session.settings.solution.report_definitions.surface[
     "avg-pressure-inlet"
-].field.set_state("pressure")
+].field.set_state(VariableCatalog.PRESSURE)
 solver_session.settings.solution.report_definitions.surface[
     "avg-pressure-inlet"
 ].surface_names.set_state(["inlet"])
@@ -658,10 +675,14 @@ solver_session.settings.solution.report_definitions.surface[
 solver_session.settings.solution.report_definitions.volume["max-vel-louvers4"] = {}
 solver_session.settings.solution.report_definitions.volume[
     "max-vel-louvers4"
-].report_type.set_state("volume-max")
+].report_type.set_state(
+    solver_session.settings.solution.report_definitions.volume[
+        "max-vel-louvers4"
+    ].report_type.VOLUME_MAX
+)
 solver_session.settings.solution.report_definitions.volume[
     "max-vel-louvers4"
-].field.set_state(("velocity-magnitude"))
+].field.set_state((VariableCatalog.VELOCITY_MAGNITUDE))
 solver_session.settings.solution.report_definitions.volume[
     "max-vel-louvers4"
 ].cell_zones.set_state(["fluid-tet-4"])
@@ -669,10 +690,14 @@ solver_session.settings.solution.report_definitions.volume[
 solver_session.settings.solution.report_definitions.surface["wall-shear-int"] = {}
 solver_session.settings.solution.report_definitions.surface[
     "wall-shear-int"
-].report_type.set_state("surface-integral")
+].report_type.set_state(
+    solver_session.settings.solution.report_definitions.surface[
+        "wall-shear-int"
+    ].report_type.SURFACE_INTEGRAL
+)
 solver_session.settings.solution.report_definitions.surface[
     "wall-shear-int"
-].field.set_state(("wall-shear"))
+].field.set_state(VariableCatalog.WALL_SHEAR_STRESS)
 solver_session.settings.solution.report_definitions.surface[
     "wall-shear-int"
 ].surface_names.set_state(
@@ -735,18 +760,25 @@ solver_session.settings.solution.monitor.report_files["wall-shear-int-file"] = {
 # Hybrid Initialization; Slit Interior between Solid Zones; Save Case
 # ===================================================================
 
-solver_session.settings.solution.initialization.initialization_type.set_state("hybrid")
+solver_session.settings.solution.initialization.initialization_type.set_state(
+    solver_session.settings.solution.initialization.initialization_type.HYBRID
+)
 solver_session.settings.solution.initialization.hybrid_initialize()
 
 solver_session.settings.setup.boundary_conditions.slit_interior_between_diff_solids()
-solver_session.settings.file.write(file_type="case", file_name="hx-fin-2mm.cas.h5")
+solver_session.settings.file.write(
+    file_type=solver_session.settings.file.write.file_type.CASE,
+    file_name="hx-fin-2mm.cas.h5",
+)
 
 #############################################################################
 # Set Aggressive Length Scale Method; Run Calculation & Save Data
 # ===============================================================
 
 solver_session.settings.solution.run_calculation.pseudo_time_settings.time_step_method.time_step_method.set_state(
-    ("automatic")
+    (
+        solver_session.settings.solution.run_calculation.pseudo_time_settings.time_step_method.time_step_method.AUTOMATIC
+    )
 )
 solver_session.settings.solution.run_calculation.pseudo_time_settings.time_step_method.length_scale_methods.set_state(
     ("aggressive")
@@ -754,7 +786,10 @@ solver_session.settings.solution.run_calculation.pseudo_time_settings.time_step_
 
 solver_session.settings.solution.run_calculation.iterate(iter_count=250)
 
-solver_session.settings.file.write(file_type="case-data", file_name="hx-fin-2mm.dat.h5")
+solver_session.settings.file.write(
+    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
+    file_name="hx-fin-2mm.dat.h5",
+)
 
 #############################################################################
 # Post-Processing Mass Balance Report
@@ -872,7 +907,7 @@ p.add_scalar_bar(
 
 solver_session.settings.results.surfaces.iso_surface["x=0.012826"] = {}
 solver_session.settings.results.surfaces.iso_surface["x=0.012826"].field.set_state(
-    ("x-coordinate")
+    VariableCatalog.POSITION_X
 )
 solver_session.settings.results.surfaces.iso_surface["x=0.012826"] = {
     "iso_values": [0.012826]

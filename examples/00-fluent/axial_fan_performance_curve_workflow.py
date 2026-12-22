@@ -9,6 +9,15 @@ Axial Fan Performance Curve Workflow
 ========================================================
 """
 
+import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
+from ansys.units import VariableCatalog
+
 # %%
 # Contributors: Mustafa Kaddoura, Achilleas Krikas
 
@@ -40,13 +49,6 @@ Axial Fan Performance Curve Workflow
 # Import required libraries and download required files
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-import os
-
-import matplotlib.pyplot as plt
-import numpy as np
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
 
 # Download the example mesh file
 import_file_name = examples.download_file(
@@ -106,10 +108,14 @@ solver.settings.setup.named_expressions["rotational_speed"].input_parameter.set_
 # Set the solver type to pressure-based, and analysis type to steady state, and activate gravity in the negative x-direction.
 
 # General: Solver Type: Pressure-Based
-solver.settings.setup.general.solver.type.set_state("pressure-based")
+solver.settings.setup.general.solver.type.set_state(
+    solver.settings.setup.general.solver.type.PRESSURE_BASED
+)
 
 # General: Time: Steady State
-solver.settings.setup.general.solver.time.set_state("steady")
+solver.settings.setup.general.solver.time.set_state(
+    solver.settings.setup.general.solver.time.STEADY
+)
 
 # General: activate gravity
 solver.settings.setup.general.operating_conditions.gravity.enable.set_state(True)
@@ -124,8 +130,8 @@ solver.settings.setup.general.operating_conditions.gravity.components.set_state(
 # Activate curvature correction, production Kato-Launder, and production limiter options.
 
 viscous = solver.settings.setup.models.viscous
-viscous.model.set_state("k-omega")
-viscous.k_omega_model.set_state("sst")
+viscous.model.set_state(viscous.model.K_OMEGA)
+viscous.k_omega_model.set_state(viscous.k_omega_model.SST)
 
 solver.settings.setup.models.viscous.options.curvature_correction.enabled.set_state(
     True
@@ -173,20 +179,28 @@ solver.settings.setup.cell_zone_conditions.fluid[
 boundary_conditions = solver.settings.setup.boundary_conditions
 
 # Boundary conditions: 'inlet' boundary: type: Pressure Inlet
-boundary_conditions.set_zone_type(new_type="pressure-inlet", zone_list=["inlet"])
+boundary_conditions.set_zone_type(
+    new_type=boundary_conditions.set_zone_type.new_type.PRESSURE_INLET,
+    zone_list=["inlet"],
+)
 inlet = solver.settings.setup.boundary_conditions.pressure_inlet["inlet"]
 inlet.momentum.gauge_total_pressure.value.set_state(0)
-inlet.turbulence.turbulence_specification.set_state("Intensity and Viscosity Ratio")
+inlet.turbulence.turbulence_specification.set_state(
+    inlet.turbulence.turbulence_specification.INTENSITY_AND_VISCOSITY_RATIO
+)
 inlet.turbulence.turbulent_intensity.set_state(0.05)
 inlet.turbulence.turbulent_viscosity_ratio.set_state(10)
 
 # Boundary conditions: 'pressure-outlet' boundary: type: Pressure Outlet
 boundary_conditions.set_zone_type(
-    new_type="pressure-outlet", zone_list=["pressure-outlet"]
+    new_type=boundary_conditions.set_zone_type.new_type.PRESSURE_OUTLET,
+    zone_list=["pressure-outlet"],
 )
 outlet = solver.settings.setup.boundary_conditions.pressure_outlet["pressure-outlet"]
 outlet.momentum.gauge_pressure.value.set_state("pressure_outlet")
-outlet.turbulence.turbulence_specification.set_state("Intensity and Viscosity Ratio")
+outlet.turbulence.turbulence_specification.set_state(
+    outlet.turbulence.turbulence_specification.INTENSITY_AND_VISCOSITY_RATIO
+)
 outlet.turbulence.turbulent_intensity.set_state(0.05)
 outlet.turbulence.turbulent_viscosity_ratio.set_state(10)
 
@@ -263,7 +277,7 @@ solver.settings.solution.report_definitions.surface["p_total_in"] = {
     "report_type": "surface-areaavg"
 }
 solver.settings.solution.report_definitions.surface["p_total_in"].field.set_state(
-    ("total-pressure")
+    (VariableCatalog.TOTAL_PRESSURE)
 )
 solver.settings.solution.report_definitions.surface[
     "p_total_in"
@@ -294,7 +308,13 @@ solver.settings.solution.report_definitions.moment.create(name="torque")
 solver.settings.solution.report_definitions.moment["torque"] = {"report_type": "moment"}
 solver.settings.solution.report_definitions.moment[
     "torque"
-].report_output_type.set_state(("Moment"))
+].report_output_type.set_state(
+    (
+        solver.settings.solution.report_definitions.moment[
+            "torque"
+        ].report_output_type.MOMENT
+    )
+)
 solver.settings.solution.report_definitions.moment["torque"].zones.set_state(
     ["fan-walls"]
 )
