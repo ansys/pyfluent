@@ -29,4 +29,4 @@ with string keys and ``ValueT`` values.
 
 from typing import Sequence
 
-ValueT = None | bool | int | float | str | Sequence["ValueT"] | dict[str, "ValueT"]
+ValueT = bool | int | float | str | Sequence["ValueT"] | dict[str, "ValueT"]
