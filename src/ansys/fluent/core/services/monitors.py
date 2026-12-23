@@ -23,8 +23,8 @@
 
 """High-level monitor wrappers.
 
-This module owns the business-logic layer on top of the Monitor gRPC
-service. The grpc service implementation lives in:
+Use :ref:`MonitorsManager <ref_monitor_manager>` for buffered samples and
+callbacks on ``solver_session.monitors``. The gRPC backends are:
 
 * ``ansys.fluent.core._grpc_services.monitor_service`` (v1 proto API)
 * ``ansys.fluent.core._grpc_services.monitor_service_v0`` (v0 proto API)
@@ -50,16 +50,30 @@ class Monitor(AbstractMonitor):
         Returns
         -------
         dict
-            Dictionary containing the monitors information.
+            Dictionary keyed by set name, or ``{}`` if Fluent reports no sets.
+            Values describe the sets, not their streamed samples.
+
+        Examples
+        --------
+        A residual set might be reported as:
+
+        .. code-block:: python
+
+            {"residual": {"name": "residual", "monitors": ["continuity"]}}
         """
         return self.service.get_monitors_info()
 
     def begin_streaming(self, request, started_evt, id, stream_begin_method):
-        """Begin streaming from Fluent."""
+        """Return a generator of raw protobuf responses.
+
+        Iterating the generator opens the named RPC (normally
+        ``"BeginStreaming"``) and sets ``started_evt``. Use the same stream
+        ``id`` and method name to end the stream.
+        """
         return self.service.begin_streaming(
             request, started_evt, id=id, stream_begin_method=stream_begin_method
         )
 
     def end_streaming(self, id, stream_begin_method) -> None:
-        """End streaming from Fluent."""
+        """Cancel and remove the stream registered under the given ID and method."""
         self.service.end_streaming(id, stream_begin_method)
