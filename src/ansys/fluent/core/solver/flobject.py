@@ -109,6 +109,7 @@ import ansys.units
 from ansys.units import VariableDescriptor
 
 from . import _docstrings
+from ._allowed_value_names import _CUSTOM_ALLOWED_VALUE_NAMES
 from .error_message import allowed_name_error_message, allowed_values_error
 from .flunits import UnhandledQuantity, get_si_unit_for_fluent_quantity
 from .settings_external import expand_api_file_argument
@@ -674,26 +675,8 @@ def _to_set_method_name(fluent_name: str) -> str:
     return name
 
 
-# These settings have distinct allowed values that normalize to the same
-# setter name. Refer to their allowed-values lists to see the conflicts.
-_EXCLUDED_ALLOWED_VALUE_SETTINGS = frozenset(
-    [
-        "pattern",
-        "bitrate_scale",
-        # Codegen gives these settings explicit names (see settingsgen).
-        "player",
-        "criteria",
-        # below are till 26R1, not required 27R1 onwards.
-        "profile_point_marker",
-        "symbol",
-        "marker_symbol",
-    ]
-)
-
-
 def _allowed_value_constants(
     values: list[str],
-    setting_name: str,
     custom_names: dict[str, str] | None = None,
 ) -> dict[str, str]:
     """Map constant names to allowed values for a setting.
@@ -704,19 +687,13 @@ def _allowed_value_constants(
     custom_names = custom_names or {}
     for value in values:
         custom_name = custom_names.get(value)
-        if custom_name is None and setting_name in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
-            continue
         name = custom_name if custom_name is not None else to_constant_name(value)
         if custom_name is not None and (
             not name.isidentifier() or keyword.iskeyword(name)
         ):
             raise ValueError(f"Invalid constant name {name!r} for {value!r}.")
         existing = constants.get(name)
-        if (
-            existing is not None
-            and existing != value
-            and (custom_name is not None or existing in custom_names)
-        ):
+        if existing is not None and existing != value:
             raise ValueError(
                 f"Allowed values {existing!r} and {value!r} both map to the "
                 f"constant name '{name}'."
@@ -727,35 +704,26 @@ def _allowed_value_constants(
 
 def _set_method_values(
     values: list[str],
-    setting_name: str = "",
     custom_names: dict[str, str] | None = None,
 ) -> dict[str, str]:
     """Map generated setter names to allowed values.
 
-    Omit ambiguous setters only for explicitly excluded settings.
-
     Raises
     ------
     ValueError
-        If distinct values map to the same setter name for a non-exempt setting.
+        If distinct values map to the same setter name.
     """
     methods = {}
-    ambiguous_names = set()
     custom_names = custom_names or {}
     for value in values:
         name_source = custom_names.get(value, value)
         name = _to_set_method_name(name_source)
         existing = methods.setdefault(name, value)
         if existing != value:
-            if setting_name in _EXCLUDED_ALLOWED_VALUE_SETTINGS:
-                ambiguous_names.add(name)
-                continue
             raise ValueError(
                 f"Allowed values {existing!r} and {value!r} both map to the "
                 f"setter name '{name}'."
             )
-    for name in ambiguous_names:
-        del methods[name]
     return methods
 
 
@@ -3703,12 +3671,18 @@ def _set_generated_allowed_values(cls, info: dict):
     allowed_values = info.get("allowed_values", [])
     if not allowed_values:
         return
-    setting_name = to_python_name(cls.fluent_name)
-    for name, value in _allowed_value_constants(allowed_values, setting_name).items():
+    setting_path = _build_fluent_path(cls.fluent_name, cls._parent_class)
+    custom_names = _CUSTOM_ALLOWED_VALUE_NAMES.get(setting_path, {})
+    cls._allowed_value_names = {
+        value: custom_names[value] for value in allowed_values if value in custom_names
+    }
+    if issubclass(cls, _StaticStringAllowedValuesMixin):
+        cls._set_methods = _set_method_values(allowed_values, cls._allowed_value_names)
+    for name, value in _allowed_value_constants(
+        allowed_values, cls._allowed_value_names
+    ).items():
         setattr(cls, name, _FlStringConstant(value))
     cls._static_allowed_values = allowed_values
-    if issubclass(cls, _StaticStringAllowedValuesMixin):
-        cls._set_methods = _set_method_values(allowed_values, setting_name=setting_name)
 
 
 def _set_generated_migration_adapter(cls, info: dict):

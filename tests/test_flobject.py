@@ -43,6 +43,7 @@ from ansys.fluent.core.examples import download_file
 from ansys.fluent.core.services.interceptors import TracingInterceptor
 from ansys.fluent.core.services.settings import BaseSettings
 from ansys.fluent.core.solver import flobject
+from ansys.fluent.core.solver._allowed_value_names import _CUSTOM_ALLOWED_VALUE_NAMES
 from ansys.fluent.core.solver.flobject import (
     InactiveObjectError,
     _gethash,
@@ -1318,69 +1319,189 @@ def test_colliding_set_method_names_raise_at_build_time(allowed_values):
         )
 
 
-def test_setting_setter_exclusions(mocker):
-    proxy = mocker.Mock()
-    for setting_name, allowed_values, ambiguous_name, expected_methods in (
-        ("pattern", ["----", "....", "-.-.", "solid"], "____", {"solid": "solid"}),
-        ("bitrate-scale", ["k", "K", "other"], "k", {"other": "other"}),
-    ):
-        info = {
-            "type": "string",
-            "has_allowed_values": True,
-            "allowed_values": allowed_values,
-        }
-        cls, _ = flobject.get_cls(setting_name, info, version="271")
-        assert cls._static_allowed_values == allowed_values
-        assert cls._set_methods == expected_methods
-        assert all(
-            flobject.to_constant_name(value) not in cls.__dict__
-            for value in allowed_values
-        )
-        data = settingsgen._populate_data(cls, {}, "271")
-        generated, stub = io.StringIO(), io.StringIO()
-        settingsgen._write_optional_attrs(generated, stub, data)
-        assert "_FlStringConstant" not in generated.getvalue()
-        assert "Final[str]" not in stub.getvalue()
-        assert repr(allowed_values) in generated.getvalue()
-
-        proxy.get_attrs.side_effect = (
-            lambda path, attrs, recursive=False, values=allowed_values: {
-                attr: values if attr == "allowed-values" else True for attr in attrs
-            }
-        )
+@pytest.mark.parametrize(
+    "setting_path",
+    [
+        "results.plot.histogram.curves.line.pattern",
+        "results.animations.playback.video.advance-quality.bitrate-scale",
+        "setup.profiles.set-preference-profile-point-cloud-data.profile-point-marker",
+        "results.plot.histogram.curves.marker.symbol",
+        "results.graphics.views.rendering-options.marker-symbol",
+    ],
+)
+def test_mapped_allowed_values_have_constants_and_setters(setting_path, mocker):
+    setting_name = setting_path.rsplit(".", 1)[-1]
+    names = _CUSTOM_ALLOWED_VALUE_NAMES[setting_path]
+    values = list(names)
+    runtime_cls = _get_cls_at_path(setting_path, values)
+    generated_cls, generated, stub = _generate_class(runtime_cls)
+    for cls in (runtime_cls, generated_cls):
+        proxy = _allowed_value_proxy(mocker, values[0], values)
         setting = cls(setting_name)
         setting.set_flproxy(proxy)
-        proxy.get_var.return_value = allowed_values[0]
-        assert setting.get() == allowed_values[0]
-        assert ambiguous_name not in dir(setting.set)
-        with pytest.raises(AttributeError, match="has no method"):
-            getattr(setting.set, ambiguous_name)
-        for value in allowed_values:
-            setting.set_state(value)
+        for value, name in names.items():
+            assert getattr(cls, name) == value
+            proxy.get_var.return_value = value
+            assert setting.get() == value
+            assert setting.get().is_active()
+            getattr(setting.set, name.lower())()
             proxy.set_var.assert_called_with(setting_name, value)
-        with pytest.raises(ValueError, match="both map to the setter name"):
-            flobject.get_cls("other_setting", info, version="271")
+    for value, name in names.items():
+        assert f"{name} = _FlStringConstant({value!r})" in generated
+        assert f"def {name.lower()}(self) -> None" in stub
 
-    normal, _ = flobject.get_cls(
-        "other_setting",
-        {"type": "string", "has_allowed_values": True, "allowed_values": ["solid"]},
-        version="271",
-    )
-    assert str(normal.SOLID) == "solid"
-    generated, stub = io.StringIO(), io.StringIO()
-    settingsgen._write_optional_attrs(
-        generated, stub, settingsgen._populate_data(normal, {}, "271")
-    )
-    assert "SOLID = _FlStringConstant('solid')" in generated.getvalue()
-    assert "SOLID: Final[str] = 'solid'" in stub.getvalue()
 
-    assert flobject._set_method_values(["----", "..", "----"], "pattern") == {
-        "____": "----",
-        "__": "..",
-    }
-    assert (
-        flobject._set_method_values(["-.-.", "....", "----", "-.-."], "pattern") == {}
-    )
+@pytest.mark.parametrize(
+    "setting_path, values, expected",
+    [
+        (
+            "results.plot.histogram.curves.line.pattern",
+            [
+                "",
+                "----",
+                "- -",
+                "....",
+                "-.-.",
+                "-..-..",
+                "-...",
+                "-- -- ",
+                "center",
+                "phantom",
+            ],
+            {
+                "EMPTY_STRING": "",
+                "DASH_DOT": "-.-.",
+                "DASH_DOT_DOT": "-..-..",
+                "CENTER": "center",
+            },
+        ),
+        (
+            "results.animations.playback.video.advance-quality.bitrate-scale",
+            ["best", "high", "medium", "low", "Best", "High", "Medium", "Low"],
+            {"BEST_LOWERCASE": "best", "BEST_TITLE_CASE": "Best"},
+        ),
+        (
+            "setup.profiles.set-preference-profile-point-cloud-data.profile-point-marker",
+            [
+                "/\\",
+                "/*\\",
+                "/.\\",
+                "/\\ ",
+                "/*\\ ",
+                "/.\\ ",
+                "/\\\\",
+                "/*\\\\",
+                "/.\\\\",
+                "/* ",
+                "/. ",
+                "/ ",
+                "*/",
+            ],
+            {
+                "TRIANGLE_UP": "/\\",
+                "TRIANGLE_UP_STAR": "/*\\",
+                "TRIANGLE_UP_DOT": "/.\\",
+                "TRIANGLE_UP_PADDED": "/\\ ",
+                "TRIANGLE_UP_DOUBLE": "/\\\\",
+                "SLASH_STAR_PADDED": "/* ",
+                "SLASH_DOT_PADDED": "/. ",
+                "SLASH_PADDED": "/ ",
+                "STAR_SLASH": "*/",
+            },
+        ),
+        (
+            "results.plot.histogram.curves.marker.symbol",
+            [
+                "",
+                "@",
+                "*",
+                "x",
+                "+",
+                ".",
+                "o",
+                "(*)",
+                "(.)",
+                "(+)",
+                "(x)",
+                "(o)",
+                "[]",
+                "[*]",
+                "[.]",
+                "[x]",
+                "<>",
+                "<*>",
+                "<.>",
+                "<+>",
+                "/\\\\",
+                "/*\\\\",
+                "/.\\\\",
+                "|>",
+                "|*>",
+                "|.>",
+                "<|",
+                "<*|",
+                "<.|",
+                "\\\\/",
+                "\\\\*/",
+                "\\\\./",
+                "/\\ ",
+                "/*\\ ",
+                "/.\\ ",
+                "\\/",
+                "\\*/",
+                "\\./",
+            ],
+            {"EMPTY_STRING": "", "TRIANGLE_RIGHT": "|>", "CIRCLE_STAR": "(*)"},
+        ),
+    ],
+)
+@pytest.mark.parametrize("version", ["261", "271"])
+def test_real_static_allowed_values_have_unique_names(
+    setting_path, values, expected, version
+):
+    cls = _get_cls_at_path(setting_path, values, version=version)
+    assert len(cls._set_methods) == len(values)
+    for name, value in expected.items():
+        assert getattr(cls, name) == value
+        assert cls._set_methods[name.lower()] == value
+
+
+@pytest.mark.parametrize(
+    "setting_name", ["pattern", "bitrate-scale", "player", "criteria", "symbol"]
+)
+def test_unmapped_conflicts_raise_even_for_previously_excluded_settings(setting_name):
+    with pytest.raises(ValueError, match="both map to the setter name"):
+        flobject.get_cls(
+            setting_name,
+            {
+                "type": "string",
+                "has_allowed_values": True,
+                "allowed_values": ["a-b", "a_b"],
+            },
+            version="271",
+        )
+
+
+@pytest.mark.parametrize(
+    "setting_name, values",
+    [
+        ("pattern", ["----", "...."]),
+        ("bitrate-scale", ["best", "Best"]),
+        ("profile-point-marker", ["@", "*"]),
+        ("symbol", ["@", "*"]),
+        ("marker-symbol", ["@", "*"]),
+    ],
+)
+def test_other_paths_do_not_inherit_mappings(setting_name, values):
+    with pytest.raises(ValueError, match="both map to the setter name"):
+        _get_cls_at_path(f"other.{setting_name}", values)
+
+
+@pytest.mark.parametrize("setting_path", _CUSTOM_ALLOWED_VALUE_NAMES)
+def test_all_mapped_paths_resolve_custom_names(setting_path):
+    names = _CUSTOM_ALLOWED_VALUE_NAMES[setting_path]
+    cls = _get_cls_at_path(setting_path, list(names))
+    assert cls._allowed_value_names == names
 
 
 _PLAYER_PATH = "results.animations.playback.play.player"
@@ -1395,7 +1516,7 @@ def _allowed_value_proxy(mocker, state, allowed_values):
     return proxy
 
 
-def _get_cls_at_path(path, allowed_values):
+def _get_cls_at_path(path, allowed_values, version="271"):
     parts = path.split(".")
     parent = None
     for name in parts[:-1]:
@@ -1416,7 +1537,7 @@ def _get_cls_at_path(path, allowed_values):
             "allowed_values": allowed_values,
         },
         parent=parent,
-        version="271",
+        version=version,
     )
     return cls
 
@@ -1437,12 +1558,12 @@ def _generate_class(cls):
 
 
 def test_generated_player_uses_custom_allowed_value_names(mocker):
-    names = settingsgen._CUSTOM_ALLOWED_VALUE_NAMES[_PLAYER_PATH]
+    names = _CUSTOM_ALLOWED_VALUE_NAMES[_PLAYER_PATH]
     values = list(names)
     runtime_cls = _get_cls_at_path(_PLAYER_PATH, values)
-    assert runtime_cls._allowed_value_names == {}
-    assert not hasattr(runtime_cls, "PLAY")
-    assert "play" not in runtime_cls._set_methods
+    assert runtime_cls._allowed_value_names == names
+    assert runtime_cls.PLAY == "|>"
+    assert runtime_cls._set_methods["play"] == "|>"
 
     cls, generated, stub = _generate_class(runtime_cls)
     assert f"_allowed_value_names = {names!r}" in generated
@@ -1499,23 +1620,6 @@ def test_criteria_custom_names_use_full_fluent_path(prefix, node):
     }
 
 
-def test_raw_allowed_value_takes_precedence_over_custom_name(mocker, monkeypatch):
-    monkeypatch.setitem(
-        settingsgen._CUSTOM_ALLOWED_VALUE_NAMES, "x.pattern", {"----": "SOLID"}
-    )
-    values = ["----", "solid", "...."]
-    cls, _, _ = _generate_class(_get_cls_at_path("x.pattern", values))
-    assert str(cls.SOLID) == "----"
-    assert cls._set_methods == {"____": "...."}
-    proxy = _allowed_value_proxy(mocker, "----", values)
-    setting = cls("pattern")
-    setting.set_flproxy(proxy)
-    setting.set_state("solid")
-    proxy.set_var.assert_called_with("pattern", "solid")
-    setting.set_state("SOLID")
-    proxy.set_var.assert_called_with("pattern", "----")
-
-
 @pytest.mark.parametrize(
     "values, names, match",
     [
@@ -1527,7 +1631,12 @@ def test_raw_allowed_value_takes_precedence_over_custom_name(mocker, monkeypatch
 )
 def test_invalid_custom_allowed_value_names_raise(values, names, match):
     with pytest.raises(ValueError, match=match):
-        flobject._allowed_value_constants(values, "node", names)
+        flobject._allowed_value_constants(values, names)
+
+
+def test_unmapped_constant_collisions_raise():
+    with pytest.raises(ValueError, match="both map to the constant name"):
+        flobject._allowed_value_constants(["a-b", "a_b"])
 
 
 def test_set_uses_precomputed_set_methods():
