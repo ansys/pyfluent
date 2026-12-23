@@ -34,6 +34,7 @@ Inheritance
         └── SolverLite
 """
 
+from collections.abc import Mapping
 import logging
 import threading
 from typing import TYPE_CHECKING, Any, cast
@@ -41,11 +42,11 @@ import warnings
 import weakref
 
 import ansys.fluent.core as pyfluent
+from ansys.fluent.core._tools.settings.state_types import DictStateType
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.diagnostics.exceptions import (
-    BetaFeaturesNotEnabled,
     DeprecatedSettingWarning,
     PyFluentDeprecationWarning,
 )
@@ -55,9 +56,13 @@ from ansys.fluent.core.execution.session._shared import (
 )
 from ansys.fluent.core.execution.session.session import BaseSession
 from ansys.fluent.core.fields.field_data.live_field_data import ZoneInfo, ZoneType
+from ansys.fluent.core.fields.reduction import Reduction
 from ansys.fluent.core.module_config import config
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
 from ansys.fluent.core.services.streaming_services.events_streaming import SolverEvent
+from ansys.fluent.core.services.streaming_services.monitor_streaming import (
+    MonitorsManager,
+)
 from ansys.fluent.core.solver import flobject
 from ansys.fluent.core.solver.flobject import (
     Group,
@@ -79,10 +84,11 @@ if TYPE_CHECKING:
     )
     import ansys.fluent.core.generated.v261.solver.settings as settings_root
     from ansys.fluent.core.generated.v261.solver.tui import main_menu
+    from ansys.fluent.core.meshing.session.meshing import Meshing
 
 
-tui_logger = logging.getLogger("pyfluent.tui")
-datamodel_logger = logging.getLogger("pyfluent.datamodel")
+tui_logger: logging.Logger = logging.getLogger("pyfluent.tui")
+datamodel_logger: logging.Logger = logging.getLogger("pyfluent.datamodel")
 
 
 def _set_state_safe(obj: SettingsBase, state: StateType):
@@ -141,12 +147,12 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
 
     def __init__(
         self,
-        fluent_connection,
+        fluent_connection: "FluentConnection",
         scheme_eval: SchemeInterpreter,
         file_transfer_service: "FileTransferStrategy | None" = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
-    ):
+        launcher_args: Mapping[str, object] | None = None,
+    ) -> None:
         """Solver session.
 
         Parameters
@@ -222,7 +228,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         fluent_connection: "FluentConnection",
         scheme_eval: SchemeInterpreter,
         file_transfer_service: "FileTransferStrategy | None" = None,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ):
         self._tui_service = self._datamodel_service_tui
         self._se_service = self._datamodel_service_se
@@ -242,8 +248,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         )
 
         #: Manage Fluent's solution monitors.
-        self.monitors = fluent_connection._service_factory._get_monitors_manager(
-            fluent_connection._id
+        self.monitors: MonitorsManager = (
+            fluent_connection._service_factory._get_monitors_manager(
+                fluent_connection._id
+            )
         )
         if not config.disable_monitor_refresh_on_init:
             self.events.register_callback(
@@ -292,7 +300,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         ]
 
     @property
-    def reduction(self):
+    def reduction(self) -> Reduction:
         """``Reduction`` handle."""
         warnings.warn(
             "reduction is deprecated. Use fields.reduction instead.",
@@ -379,10 +387,12 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             self._preferences = _make_datamodel_module(self, "preferences")
         return cast("preferences_root", self._preferences)
 
-    def _start_bg_session_and_sync(self, launcher_args):
+    def _start_bg_session_and_sync(self, launcher_args: dict[str, object]) -> None:
         """Start a background session and sync it with the current session."""
         try:
-            bg_session = pyfluent.launch_fluent(**launcher_args)
+            # launch_fluent validates this dynamic kwargs mapping at runtime;
+            # its Unpack[TypedDict] overload cannot accept Mapping[str, object].
+            bg_session = pyfluent.launch_fluent(**cast("dict[str, Any]", launcher_args))
         except Exception as ex:
             raise RuntimeError("Unable to read mesh") from ex
         state = self.settings.get_state()
@@ -406,14 +416,23 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             if thread.is_alive():
                 thread.join()
 
-    def read_case_lightweight(self, file_name: str):
+    def read_case_lightweight(self, file_name: str) -> None:
         """Read a case file using light IO mode.
 
         Parameters
         ----------
         file_name : str
             Case file name
+
+        Raises
+        ------
+        RuntimeError
+            If the launch arguments needed to start the background solver are
+            unavailable.
         """
+
+        if self._launcher_args is None:
+            raise RuntimeError("launcher arguments are unavailable")
 
         self.settings.file.read(
             file_type="case", file_name=file_name, lightweight_setup=True
@@ -427,15 +446,17 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
             )
         )
 
-    def get_state(self) -> StateT:
-        """Get the state of the object."""
+    # The solver settings root is a group, so its state is dictionary-shaped.
+    def get_state(self) -> DictStateType:
+        """Return the current state of the solver settings as a dictionary."""
         return self.settings.get_state()
 
-    def set_state(self, state: StateT | None = None, **kwargs):
+    def set_state(self, state: StateT | None = None, **kwargs: StateType) -> None:
         """Set the state of the object."""
         self.settings.set_state(state, **kwargs)
 
-    def __call__(self):
+    def __call__(self) -> DictStateType:
+        """Return the current settings state, like :meth:`get_state`."""
         return self.get_state()
 
     if not TYPE_CHECKING:
@@ -466,7 +487,7 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
                     return getattr(settings, item)
                 raise
 
-    def __dir__(self):
+    def __dir__(self) -> list[str]:
         dir_list = set(super().__dir__()) - {
             "svar_data",
             "svar_info",
@@ -474,7 +495,9 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         }
         return sorted(dir_list)
 
-    def switch_to_meshing(self):
+    # A runtime import of Meshing here would create a circular dependency.
+    @no_runtime_type_check
+    def switch_to_meshing(self) -> "Meshing":
         """Switch to meshing mode and return a meshing session object. Deactivate this
         object's public interface and streaming services.
 
@@ -487,6 +510,12 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         RuntimeError
             If Fluent version is less than 25.2.
         """
+        fluent_connection = self._fluent_connection
+        if fluent_connection is None:
+            raise RuntimeError(
+                "Cannot switch to meshing from an inactive solver session"
+            )
+
         from ansys.fluent.core.utils.fluent_version import FluentVersion
 
         fluent_version = self.get_fluent_version()
@@ -499,10 +528,10 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         from ansys.fluent.core.meshing.session.meshing import Meshing
 
         self.settings.switch_to_meshing_mode()
-        for cb in self._fluent_connection.finalizer_cbs:
+        for cb in fluent_connection.finalizer_cbs:
             cb()
         meshing_session = Meshing(
-            fluent_connection=self._fluent_connection,
+            fluent_connection=fluent_connection,
             scheme_eval=self.scheme,
             file_transfer_service=self._file_transfer_service,
         )

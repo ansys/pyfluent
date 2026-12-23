@@ -37,6 +37,7 @@ from ansys.fluent.core.codegen import StaticInfoType, walk_api
 from ansys.fluent.core.solver import _docstrings
 from ansys.fluent.core.solver.flobject import (
     _NAMED_OBJECT_COMMANDS,
+    ExposureLevel,
     ListObject,
     NamedObject,
     _allowed_value_constants,
@@ -313,7 +314,8 @@ def _write_scalar_attrs(s, s_stub, python_name, data):
         s.write(f"    _deprecated_version = {deprecated!r}\n")
         s_stub.write("    _deprecated_version: str\n")
     exposure_level = data["exposure_level"]
-    s.write(f"    exposure_level = ExposureLevel.{exposure_level.name}\n")
+    if exposure_level is not ExposureLevel.STABLE:
+        s.write(f"    exposure_level = ExposureLevel.{exposure_level.name}\n")
     s_stub.write("    exposure_level: ExposureLevel\n")
     s.write(f"    fluent_name = {data['fluent_name']!r}\n")
     # _python_name preserves the original non-suffixed name of the class.

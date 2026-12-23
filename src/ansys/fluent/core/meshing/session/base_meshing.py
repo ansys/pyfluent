@@ -33,10 +33,11 @@ solving run as separate processes; ``Meshing`` additionally exposes
 :meth:`~ansys.fluent.core.meshing.session.meshing.Meshing.switch_to_solver`.
 """
 
+from collections.abc import Mapping
 import functools
 import logging
 import os
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from ansys.fluent.core._data_model_cache import DataModelCache, NameKey
 from ansys.fluent.core._type_checking import no_runtime_type_check
@@ -126,7 +127,7 @@ class BaseMeshing(BaseSession):
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ):
         """BaseMeshing session.
 

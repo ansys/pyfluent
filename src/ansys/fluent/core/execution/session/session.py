@@ -27,7 +27,11 @@
 exposed by :mod:`ansys.fluent.core.execution.session`.
 """
 
-from collections.abc import Callable
+# The checker follows resilient's lazy Solver import and PIM's type-only imports.
+# Those edges are not runtime import cycles.
+# pyright: reportImportCycles=false
+
+from collections.abc import Callable, Mapping
 from enum import Enum
 from functools import cached_property
 import json
@@ -44,7 +48,9 @@ from typing_extensions import Unpack
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._types import PathType
 from ansys.fluent.core.execution import using
+from ansys.fluent.core.execution.docker import ComposeBasedLauncher
 from ansys.fluent.core.execution.launcher.launch_options import Dimension, FluentMode
+from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
 from ansys.fluent.core.fields.field_data.abstract_field_data import (
     AbstractFieldData,
     FieldDataSource,
@@ -203,7 +209,7 @@ class BaseSession:
         scheme_eval: SchemeInterpreter,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
         event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ):
@@ -255,10 +261,10 @@ class BaseSession:
         file_transfer_service: FileTransferStrategy | None = None,
         event_type: type[Enum] | None = None,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
     ):
         """Build a BaseSession object from fluent_connection object."""
-        self._fluent_connection = fluent_connection
+        self._fluent_connection: FluentConnection | None = fluent_connection
         # Stores the backup of the fluent connection for later reference.
         self._fluent_connection_backup = self._fluent_connection
         self._file_transfer_service = file_transfer_service
@@ -385,7 +391,7 @@ class BaseSession:
         server_info_file_name: str,
         file_transfer_service: FileTransferStrategy | None = None,
         start_transcript: bool = True,
-        launcher_args: dict[str, Any] | None = None,
+        launcher_args: Mapping[str, object] | None = None,
         **connection_kwargs,
     ):
         """Create a Session instance from server-info file.
@@ -444,13 +450,29 @@ class BaseSession:
         """Gets and returns the fluent version."""
         return FluentVersion(self.scheme.version)
 
-    def _exit_compose_service(self):
-        args = self._launcher_args or {}
-        compose_config = args.get("compose_config", None)
+    def _exit_compose_service(self) -> None:
+        connection = self._fluent_connection
+        if connection is None or self._launcher_args is None:
+            return
 
-        container = self._fluent_connection._container
-        if compose_config and compose_config.is_compose:
-            container.stop()
+        compose_config = self._launcher_args.get("compose_config")
+        if compose_config is None:
+            return
+        if not isinstance(compose_config, ComposeConfig):
+            logger.warning(
+                "Ignoring invalid launcher_args['compose_config'] of type %s.",
+                type(compose_config).__name__,
+            )
+            return
+
+        if compose_config.is_compose:
+            container = connection._container
+            if isinstance(container, ComposeBasedLauncher):
+                container.stop()
+            else:
+                logger.warning(
+                    "Cannot stop Compose service: no Compose container is attached."
+                )
 
     def wait_process_finished(self, wait: float | int | bool = 100):
         """Returns ``True`` if local Fluent processes have finished, ``False`` if they
@@ -681,9 +703,13 @@ class BaseSession:
             Indicates whether to start streaming the Fluent transcript in the client. Defaults to True;
             streaming can be controlled via `transcript.start()` and `transcript.stop()` methods on the session object.
         case_file_name : :class:`os.PathLike` or str, optional
-            Name of the case file to read into the Fluent session. Defaults to None.
+            Path to an existing case file to read without data. Mutually exclusive
+            with ``case_data_file_name``. Defaults to None.
         case_data_file_name : :class:`os.PathLike` or str, optional
-            Name of the case data file. If both case and data files are provided, they are read into the session.
+            Path to an existing case file to read with its data file. The data
+            file must be in the same directory and share the same name, except
+            for the .dat extension instead of .cas. Both files must exist.
+            Mutually exclusive with ``case_file_name``.
         lightweight_mode : bool, optional
             If True, runs in lightweight mode where mesh settings are read into a background solver session,
             replacing it once complete. This parameter is only applicable when `case_file_name` is provided; defaults to False.
