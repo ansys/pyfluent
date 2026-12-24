@@ -18,8 +18,11 @@ rather than any Fluent-specific hook or hard-coded path. Specifically:
 * Plain values keep working as before.
 """
 
+from types import SimpleNamespace
+
 import pytest
 
+from ansys.fluent.core.diagnostics.exceptions import PyFluentDeprecationWarning
 from ansys.fluent.core.offline.expressions import ExpressionBuilder
 from ansys.fluent.core.offline.expressions._ast import Quantity
 from ansys.fluent.core.solver.flobject import (
@@ -39,6 +42,8 @@ from ansys.fluent.core.solver.flobject import (
     _render_settings_expression_list,
     _settings_expression_to_scheme,
 )
+from ansys.units import Quantity as UnitsQuantity
+from ansys.units import UnitRegistry
 from ansys.units import VariableCatalog as V
 
 # --------------------------------------------------------------------------- #
@@ -592,6 +597,51 @@ def test_expression_object_rendered_at_whitelisted_path(definition_leaf, pressur
     # An expression object is rendered to its string via the protocol.
     _textual_set_state(definition_leaf, pressure_expr)
     assert definition_leaf.captured == "AreaAve(AbsolutePressure,['inlet1'])"
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        (2.0 * UnitRegistry().m, "2.0 [m]"),
+        (UnitsQuantity(3, "cm"), "3.0 [cm]"),
+        (UnitsQuantity(-1.5, "m s^-1"), "-1.5 [m s^-1]"),
+        (UnitsQuantity(0, ""), "0.0"),
+    ],
+)
+def test_units_quantity_definition(definition_leaf, value, expected):
+    _textual_set_state(definition_leaf, value)
+    assert definition_leaf.captured == expected
+
+
+def test_units_quantity_rejected_outside_definition():
+    leaf = _make_textual_leaf(["setup", "name"])
+    with pytest.raises(TypeError):
+        _textual_set_state(leaf, UnitsQuantity(2, "m"))
+    assert leaf.captured is None
+
+
+@pytest.mark.parametrize("value", [float("inf"), float("nan")])
+def test_nonfinite_quantity_definition(definition_leaf, value):
+    with pytest.raises(ValueError, match="finite"):
+        _textual_set_state(definition_leaf, UnitsQuantity(value, "m"))
+    assert definition_leaf.captured is None
+
+
+@pytest.mark.parametrize("allowed", [None, []])
+def test_quantity_assignment_does_not_hide_errors(definition_leaf, allowed):
+    definition_leaf.allowed_values = lambda: allowed
+    definition_leaf.set_state = lambda value: _textual_set_state(definition_leaf, value)
+    parent = SimpleNamespace(definition=definition_leaf)
+    _textual_set_state(definition_leaf, ExpressionBuilder().quantity(1.0, "m"))
+    with pytest.warns(PyFluentDeprecationWarning):
+        Group.__setattr__(parent, "definition", 2.0 * UnitRegistry().m)
+    assert definition_leaf.captured == "2.0 [m]"
+    with (
+        pytest.warns(PyFluentDeprecationWarning),
+        pytest.raises(TypeError, match="scalar"),
+    ):
+        Group.__setattr__(parent, "definition", UnitsQuantity([1, 2], "m"))
+    assert definition_leaf.captured == "2.0 [m]"
 
 
 def test_string_still_accepted_at_whitelisted_path(definition_leaf):

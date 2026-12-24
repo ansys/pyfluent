@@ -60,6 +60,8 @@ import hashlib
 import importlib
 import keyword
 import logging
+import math
+import numbers
 import os
 import os.path
 import pickle
@@ -1377,7 +1379,8 @@ class Textual(Property):
         ----------
         state
             Either ``str``, ``VariableDescriptor``, or -- at whitelisted paths
-            (see :data:`EXPRESSION_DEFINITION_PATHS`) -- any object implementing
+            (see :data:`EXPRESSION_DEFINITION_PATHS`) -- a scalar
+            ``ansys.units.Quantity`` or any object implementing
             the settings-expression protocol (``__settings_str__``) -- for
             example an ``Expr`` produced by the expression builder. Such an
             expression object is rendered to its string form before being
@@ -1390,6 +1393,17 @@ class Textual(Property):
         TypeError
             If state is not a string.
         """
+        if isinstance(
+            state, ansys.units.Quantity
+        ) and _matches_expression_definition_path(self):
+            value = state.value
+            if not isinstance(value, numbers.Real):
+                raise TypeError("Expression definitions require a scalar quantity.")
+            if not math.isfinite(value):
+                raise ValueError("Expression definitions require a finite quantity.")
+            units = str(state.units)
+            state = f"{value} [{units}]" if units else str(value)
+
         # Expression-object support: an object implementing the
         # settings-expression protocol is rendered to its string form when this
         # leaf is a recognised expression-definition slot.  The cheap duck-type
@@ -2022,8 +2036,7 @@ class Group(SettingsBase[DictStateType]):
                 allowed = attr.allowed_values()
                 if allowed and value not in allowed:
                     raise allowed_values_error(name, value, allowed) from ex
-            else:
-                raise
+            raise
 
 
 class WildcardPath(Group):

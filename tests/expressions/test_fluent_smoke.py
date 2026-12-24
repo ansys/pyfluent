@@ -15,7 +15,18 @@ from typing import Any
 import pytest
 
 from ansys.fluent.core.offline.expressions import ExpressionBuilder, parse
+from ansys.units import UnitRegistry
 from ansys.units import VariableCatalog as V
+
+
+@pytest.mark.fluent_version(">=25.1")
+def test_named_expression_quantity_round_trip(static_mixer_case_session: Any):
+    named = static_mixer_case_session.setup.named_expressions.create()
+    named.definition.set_state(ExpressionBuilder().quantity(1.0, "m"))
+    assert named.definition() == "1.0 [m]"
+
+    named.definition.set_state(2.0 * UnitRegistry().m)
+    assert named.definition() == "2.0 [m]"
 
 
 @pytest.mark.fluent_version(">=25.1")
