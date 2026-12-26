@@ -231,9 +231,14 @@ class DataFile:
         y_comp = self.get_face_scalar_field_data(phase_name, "SV_V", surface_id)
         z_comp = self.get_face_scalar_field_data(phase_name, "SV_W", surface_id)
 
-        vector_data = np.array([])
-        for a, b, c in zip(x_comp, y_comp, z_comp):
-            vector_data = np.append(vector_data, [a, b, c])
+        # Preserve zip's shortest input and the original float64 promotion.
+        components = (x_comp, y_comp, z_comp)
+        n_faces = min(map(len, components))
+        vector_data = np.empty(
+            3 * n_faces, dtype=np.result_type(np.float64, *components)
+        )
+        for i, component in enumerate(components):
+            vector_data[i::3] = component[:n_faces].reshape(-1)
 
         return vector_data
 
