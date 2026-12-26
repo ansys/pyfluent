@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.material, results.graphics.material
+
+.. _material_9:
+
+material
+========
+
+.. _material_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_9
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==================   ====================
+
+Method                            Summary
+
+==================   ====================
+:ref:`new <new_3>`   Create new material.
+
+==================   ====================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material.new(name="name", base_mat_name="name")
+
+   names = solver_session.settings.results.graphics.material.get_object_names()
+   solver_session.settings.results.graphics.material["name"]
+

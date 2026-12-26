@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.viscosity, setup.materials.mixture.<name>.viscosity, solver_session.settings.setup.materials.mixture.<name>.viscosity.option, setup.materials.mixture.<name>.viscosity.option, solver_session.settings.setup.materials.mixture.<name>.viscosity.value, setup.materials.mixture.<name>.viscosity.value, solver_session.settings.setup.materials.mixture.<name>.viscosity.piecewise_linear, setup.materials.mixture.<name>.viscosity.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.viscosity.piecewise_polynomial, setup.materials.mixture.<name>.viscosity.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.viscosity.polynomial, setup.materials.mixture.<name>.viscosity.polynomial, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law, setup.materials.mixture.<name>.viscosity.power_law, solver_session.settings.setup.materials.mixture.<name>.viscosity.sutherland, setup.materials.mixture.<name>.viscosity.sutherland, solver_session.settings.setup.materials.mixture.<name>.viscosity.user_defined_function, setup.materials.mixture.<name>.viscosity.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.viscosity.real_gas_nist_mixture, setup.materials.mixture.<name>.viscosity.real_gas_nist_mixture
+
+.. _viscosity_1:
+
+viscosity
+=========
+
+.. _viscosity_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`viscosity <viscosity_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.viscosity_1
+
+.. rubric:: Attributes
+
+======================================================   ===========================================
+
+Attribute                                                                                    Summary
+
+======================================================   ===========================================
+:ref:`option <option_47>`                                                  Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                       Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`       Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                   Property polynomial coefficients.
+
+:ref:`power_law <power_law>`                                           Power law viscosity settings.
+
+:ref:`real_gas_nist_mixture <real_gas_nist_mixture>`           NIST real gas mixture model settings.
+
+:ref:`sutherland <sutherland>`                                        Sutherland viscosity settings.
+
+:ref:`user_defined_function <user_defined_function_1>`               User-defined property function.
+
+:ref:`value <value_25>`                                       Constant or expression property value.
+
+======================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].viscosity.option = "name"
+   solver_session.settings.setup.materials.mixture["name"].viscosity.user_defined_function = "name"
+   solver_session.settings.setup.materials.mixture["name"].viscosity.value = 1.0
+

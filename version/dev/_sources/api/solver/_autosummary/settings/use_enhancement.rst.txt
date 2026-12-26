@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.stretched_mesh_enhancement.use_enhancement, parallel.partition.set.stretched_mesh_enhancement.use_enhancement
+
+.. _use_enhancement:
+
+use_enhancement
+===============
+
+.. _use_enhancement_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`stretched_mesh_enhancement <stretched_mesh_enhancement>`.\ :ref:`use_enhancement <use_enhancement>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_enhancement
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.stretched_mesh_enhancement.use_enhancement = True
+

@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.volumes.<name>.clip_sphere_options.settings, results.graphics.volumes.<name>.clip_sphere_options.settings
+
+.. _settings_8:
+
+settings
+========
+
+.. _settings_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`volumes <volumes_4>`\ ``["name"]``.\ :ref:`clip_sphere_options <clip_sphere_options>`.\ :ref:`settings <settings_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_8
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings.list_properties(object_at=1)
+
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings.resize(size=1)
+
+   solver_session.settings.results.graphics.volumes["name"].clip_sphere_options.settings[0]
+

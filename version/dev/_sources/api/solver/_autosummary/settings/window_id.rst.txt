@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.solution_animations.<name>.window_id, solution.calculation_activity.solution_animations.<name>.window_id
+
+.. _window_id:
+
+window_id
+=========
+
+.. _window_id_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`solution_animations <solution_animations>`\ ``["name"]``.\ :ref:`window_id <window_id>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.window_id
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].window_id = 1
+

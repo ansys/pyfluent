@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup, parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.process_count, parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.process_count, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.host_name, parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.host_name
+
+.. _helper_session_setup:
+
+helper_session_setup
+====================
+
+.. _helper_session_setup_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`.\ :ref:`helper_session_setup <helper_session_setup>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.helper_session_setup
+
+.. rubric:: Attributes
+
+====================================   =================================================
+
+Attribute                                                                        Summary
+
+====================================   =================================================
+:ref:`host_name <host_name>`                   Define the host names for helper session.
+
+:ref:`process_count <process_count>`   Define the number of processes in helper session.
+
+====================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.host_name = "name"
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.process_count = 1
+

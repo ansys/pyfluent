@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _displacement_name_2:
+
+displacement_name
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.displacement_name_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_active_displacement(group_name="name", displacement_name="name")
+

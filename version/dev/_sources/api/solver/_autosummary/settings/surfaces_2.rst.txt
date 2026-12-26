@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _surfaces_2:
+
+surfaces
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # loads: one of: force, pressure, temperature, heat-flux, heat-transfer-coef
+   solver_session.settings.file.export.ideas(file_name="file-name", surfaces=["name"], structural_analysis=True, write_loads=True, loads=["force"], quantities=["name"])
+

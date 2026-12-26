@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.geometry.<name>, setup.boundary_conditions.geometry.<name>, solver_session.settings.setup.boundary_conditions.geometry.<name>.name, setup.boundary_conditions.geometry.<name>.name, solver_session.settings.setup.boundary_conditions.geometry.<name>.phase, setup.boundary_conditions.geometry.<name>.phase, solver_session.settings.setup.boundary_conditions.geometry.<name>.adjacent_zone, setup.boundary_conditions.geometry.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.geometry.<name>.shadow_zone, setup.boundary_conditions.geometry.<name>.shadow_zone, solver_session.settings.setup.boundary_conditions.geometry.<name>.geometry, setup.boundary_conditions.geometry.<name>.geometry
+
+.. _geometry_10_item:
+
+geometry_item
+=============
+
+.. _geometry_10_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`geometry <geometry_10>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometry_10_item
+
+.. rubric:: Attributes
+
+====================================   =============================================================
+
+Attribute                                                                                    Summary
+
+====================================   =============================================================
+:ref:`adjacent_zone <adjacent_zone>`             Displays the adjacent cell zone for this face zone.
+
+:ref:`geometry <geometry_8>`                  Allows to change geometry model variables or settings.
+
+:ref:`name <name_5>`                                                             Name of the object.
+
+:ref:`phase <phase_30>`                Provides an object description for phase-specific conditions.
+
+:ref:`shadow_zone <shadow_zone_1>`              Displays the coupled shadow zone for this wall zone.
+
+====================================   =============================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.geometry["name"].adjacent_zone = "name"
+   solver_session.settings.setup.boundary_conditions.geometry["name"].name = "name"
+   solver_session.settings.setup.boundary_conditions.geometry["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.boundary_conditions.geometry["name"].create_surface()
+
+   solver_session.settings.setup.boundary_conditions.geometry["name"].display()
+

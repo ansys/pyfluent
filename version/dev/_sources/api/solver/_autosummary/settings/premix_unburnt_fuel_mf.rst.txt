@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.premix_unburnt_fuel_mf, setup.materials.fluid.<name>.premix_unburnt_fuel_mf, solver_session.settings.setup.materials.fluid.<name>.premix_unburnt_fuel_mf.option, setup.materials.fluid.<name>.premix_unburnt_fuel_mf.option, solver_session.settings.setup.materials.fluid.<name>.premix_unburnt_fuel_mf.value, setup.materials.fluid.<name>.premix_unburnt_fuel_mf.value, solver_session.settings.setup.materials.fluid.<name>.premix_unburnt_fuel_mf.user_defined_function, setup.materials.fluid.<name>.premix_unburnt_fuel_mf.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf.user_defined_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.premix_unburnt_fuel_mf.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf.option, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf.value, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf.user_defined_function, setup.materials.mixture.<name>.species.material.<name>.premix_unburnt_fuel_mf.user_defined_function
+
+.. _premix_unburnt_fuel_mf:
+
+premix_unburnt_fuel_mf
+======================
+
+.. _premix_unburnt_fuel_mf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`premix_unburnt_fuel_mf <premix_unburnt_fuel_mf>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`premix_unburnt_fuel_mf <premix_unburnt_fuel_mf>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`premix_unburnt_fuel_mf <premix_unburnt_fuel_mf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.premix_unburnt_fuel_mf
+
+.. rubric:: Attributes
+
+======================================================   ======================================
+
+Attribute                                                                               Summary
+
+======================================================   ======================================
+:ref:`option <option_47>`                                             Material property method.
+
+:ref:`user_defined_function <user_defined_function_1>`          User-defined property function.
+
+:ref:`value <value_25>`                                  Constant or expression property value.
+
+======================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <premix_unburnt_fuel_mf_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].premix_unburnt_fuel_mf.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].premix_unburnt_fuel_mf.user_defined_function = "name"
+   solver_session.settings.setup.materials.fluid["name"].premix_unburnt_fuel_mf.value = 1.0
+

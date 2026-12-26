@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives.definitions.<name>.weight, design.design_tool.objectives.definitions.<name>.weight, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.weight, design.parameterize_and_explore.objectives.definitions.<name>.weight, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.weight, design.gradient_based.design_tool.objectives.definitions.<name>.weight
+
+.. _weight_6:
+
+weight
+======
+
+.. _weight_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``.\ :ref:`weight <weight_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``.\ :ref:`weight <weight_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``.\ :ref:`weight <weight_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.weight_6
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <weight_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.definitions["name"].weight = 1.0
+

@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames, setup.reference_frames
+
+.. _reference_frames:
+
+reference_frames
+================
+
+.. _reference_frames_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reference_frames
+   :show-inheritance:
+
+.. rubric:: Methods
+
+====================================   ========================
+
+Method                                                  Summary
+
+====================================   ========================
+:ref:`display_frame <display_frame>`   Display Reference Frame.
+
+:ref:`hide_frame <hide_frame>`            Hide Reference Frame.
+
+====================================   ========================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames.display_frame(name="name")
+
+   solver_session.settings.setup.reference_frames.hide_frame(name="name")
+
+   names = solver_session.settings.setup.reference_frames.get_object_names()
+   solver_session.settings.setup.reference_frames["name"]
+

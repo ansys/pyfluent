@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training, design.optimizer.turbulence_model_design_tool.model.offline_training, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.max_epochs, design.optimizer.turbulence_model_design_tool.model.offline_training.max_epochs, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, design.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, design.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.initialize_neural_network, design.optimizer.turbulence_model_design_tool.model.offline_training.initialize_neural_network, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.manage_data, design.optimizer.turbulence_model_design_tool.model.offline_training.manage_data, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.max_epochs, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.max_epochs, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.initialize_neural_network, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.initialize_neural_network, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.manage_data, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.manage_data
+
+.. _offline_training:
+
+offline_training
+================
+
+.. _offline_training_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.offline_training
+
+.. rubric:: Attributes
+
+============================================================   ==================================================
+
+Attribute                                                                                                 Summary
+
+============================================================   ==================================================
+:ref:`initialize_neural_network <initialize_neural_network>`   Initialize the neural network during the training.
+
+:ref:`learning_rate <learning_rate>`                                                               Learning rate.
+
+:ref:`manage_data <manage_data_1>`                                                       The training parameters.
+
+:ref:`max_epochs <max_epochs>`                                                                    Maximum epochs.
+
+:ref:`mini_batch_size <mini_batch_size>`                                                         Mini batch size.
+
+============================================================   ==================================================
+
+.. rubric:: Methods
+
+================================================   =============================================================
+
+Method                                                                                                   Summary
+
+================================================   =============================================================
+:ref:`apply_trained_model <apply_trained_model>`   Adopt the trained neural network for the turbulence modeling.
+
+:ref:`default <default_9>`                                                  Use the default training parameters.
+
+:ref:`train <train>`                                            Train the design variables using neural network.
+
+================================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <offline_training_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.initialize_neural_network = True
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate = 1.0
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.max_epochs = 1
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size = 1
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.apply_trained_model(update_design_variables=True)
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.default()
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.train()
+

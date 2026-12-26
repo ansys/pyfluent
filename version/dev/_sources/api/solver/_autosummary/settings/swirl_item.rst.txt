@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.swirl.<name>, design.observables.definitions.swirl.<name>, solver_session.settings.design.observables.definitions.swirl.<name>.name, design.observables.definitions.swirl.<name>.name, solver_session.settings.design.observables.definitions.swirl.<name>.fluid_zones, design.observables.definitions.swirl.<name>.fluid_zones, solver_session.settings.design.observables.definitions.swirl.<name>.location, design.observables.definitions.swirl.<name>.location, solver_session.settings.design.observables.definitions.swirl.<name>.center, design.observables.definitions.swirl.<name>.center, solver_session.settings.design.observables.definitions.swirl.<name>.axis, design.observables.definitions.swirl.<name>.axis, solver_session.settings.design.observables.definitions.swirl.<name>.normalized, design.observables.definitions.swirl.<name>.normalized, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>, design.gradient_based.observables.definitions.swirl.<name>, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.name, design.gradient_based.observables.definitions.swirl.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.fluid_zones, design.gradient_based.observables.definitions.swirl.<name>.fluid_zones, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.location, design.gradient_based.observables.definitions.swirl.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.center, design.gradient_based.observables.definitions.swirl.<name>.center, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.axis, design.gradient_based.observables.definitions.swirl.<name>.axis, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.normalized, design.gradient_based.observables.definitions.swirl.<name>.normalized
+
+.. _swirl_item:
+
+swirl_item
+==========
+
+.. _swirl_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`swirl <swirl>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`swirl <swirl>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.swirl_item
+
+.. rubric:: Attributes
+
+================================   =========================
+
+Attribute                                            Summary
+
+================================   =========================
+:ref:`axis <axis_10>`                Rotation axis location.
+
+:ref:`center <center_3>`           Rotation center location.
+
+:ref:`fluid_zones <fluid_zones>`       Fluid zone name list.
+
+:ref:`location <location_4>`                     The object.
+
+:ref:`name <name_5>`                     Name of the object.
+
+:ref:`normalized <normalized_2>`           Normalized swirl.
+
+================================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <swirl_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.swirl["name"].axis = [1.0]
+   solver_session.settings.design.observables.definitions.swirl["name"].center = [1.0]
+   solver_session.settings.design.observables.definitions.swirl["name"].fluid_zones = ["name"]
+   solver_session.settings.design.observables.definitions.swirl["name"].name = "name"
+   solver_session.settings.design.observables.definitions.swirl["name"].normalized = True
+

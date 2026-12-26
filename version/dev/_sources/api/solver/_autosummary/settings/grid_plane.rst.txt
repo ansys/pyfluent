@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.display_states.<name>.grid_plane, results.graphics.views.display_states.<name>.grid_plane
+
+.. _grid_plane:
+
+grid_plane
+==========
+
+.. _grid_plane_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`display_states <display_states>`\ ``["name"]``.\ :ref:`grid_plane <grid_plane>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.grid_plane
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.display_states["name"].grid_plane = "enable"  # one of: enable, disable, dont-save
+

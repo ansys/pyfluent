@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.life_model.enabled, setup.models.battery.advanced_models.life_model.enabled
+
+.. _enabled_38:
+
+enabled
+=======
+
+.. _enabled_38_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`life_model <life_model>`.\ :ref:`enabled <enabled_38>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_38
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.life_model.enabled = True
+

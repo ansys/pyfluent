@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.customize_inputs, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.customize_inputs, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.scale_factor, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.scale_factor, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.inertial_coefficient, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.inertial_coefficient, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.viscous_coefficient, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.viscous_coefficient, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.relative_velocity_formulation, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model.decelerated_flow.relative_velocity_formulation
+
+.. _decelerated_flow:
+
+decelerated_flow
+================
+
+.. _decelerated_flow_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_modeling <flow_modeling>`.\ :ref:`reduced_order_model <reduced_order_model>`.\ :ref:`decelerated_flow <decelerated_flow>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.decelerated_flow
+
+.. rubric:: Attributes
+
+====================================================================   ===================================================================================================
+
+Attribute                                                                                                                                                          Summary
+
+====================================================================   ===================================================================================================
+:ref:`customize_inputs <customize_inputs>`                             Enable manual specification of inertial and viscous coefficients instead of using the scale factor.
+
+:ref:`inertial_coefficient <inertial_coefficient>`                                                         Inertial resistance coefficient for the decelerated flow model.
+
+:ref:`relative_velocity_formulation <relative_velocity_formulation>`                                  Enable relative velocity formulation for the decelerated flow model.
+
+:ref:`scale_factor <scale_factor_2>`                                                                    Scale factor applied to decelerate the flow inside the gap region.
+
+:ref:`viscous_coefficient <viscous_coefficient>`                                                            Viscous resistance coefficient for the decelerated flow model.
+
+====================================================================   ===================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.decelerated_flow.customize_inputs = True
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.decelerated_flow.inertial_coefficient = 1.0
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.decelerated_flow.relative_velocity_formulation = True
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.decelerated_flow.scale_factor = 1.0
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.reduced_order_model.decelerated_flow.viscous_coefficient = 1.0
+

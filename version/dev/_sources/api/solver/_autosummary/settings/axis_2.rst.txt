@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>.type.primitive.cylinder.axis, mesh.geometry.<name>.type.primitive.cylinder.axis
+
+.. _axis_2:
+
+axis
+====
+
+.. _axis_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`primitive <primitive>`.\ :ref:`cylinder <cylinder>`.\ :ref:`axis <axis_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].type.primitive.cylinder.axis = [1.0]
+

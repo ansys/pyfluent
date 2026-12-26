@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.imbalance.options.convergence_criterion, solution.monitor.imbalance.options.convergence_criterion
+
+.. _convergence_criterion:
+
+convergence_criterion
+=====================
+
+.. _convergence_criterion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`imbalance <imbalance>`.\ :ref:`options <options_14>`.\ :ref:`convergence_criterion <convergence_criterion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convergence_criterion
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.imbalance.options.convergence_criterion = "absolute"  # one of: absolute, relative
+

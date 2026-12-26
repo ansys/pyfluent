@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification, solution.calculation_activity.case_modification.automatic_case_modification
+
+.. _automatic_case_modification:
+
+automatic_case_modification
+===========================
+
+.. _automatic_case_modification_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`automatic_case_modification <automatic_case_modification>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.automatic_case_modification
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==========================   ===========================================
+
+Method                                                           Summary
+
+==========================   ===========================================
+:ref:`add_edit <add_edit>`            Define a single case modification.
+
+:ref:`disable <disable_1>`   Disable a single defined case modification.
+
+:ref:`enable <enable_51>`     Enable a single defined case modification.
+
+==========================   ===========================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # mod_execution_option: one of: Time Steps, Flow Time
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.add_edit(mod_name="name", mod_exists=True, mod_active=True, mod_execution_option="Time Steps", mod_iterations=1, mod_timesteps=1, mod_flowtime=1.0, mod_python=True, mod_command="name")
+
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.disable(mod_name="name")
+
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.enable(mod_name="name")
+
+   names = solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.get_object_names()
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification["name"]
+

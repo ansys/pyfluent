@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.ntgk_model_settings, setup.models.battery.ntgk_model_settings, solver_session.settings.setup.models.battery.ntgk_model_settings.initial_dod, setup.models.battery.ntgk_model_settings.initial_dod, solver_session.settings.setup.models.battery.ntgk_model_settings.ref_capacity, setup.models.battery.ntgk_model_settings.ref_capacity, solver_session.settings.setup.models.battery.ntgk_model_settings.data_type, setup.models.battery.ntgk_model_settings.data_type, solver_session.settings.setup.models.battery.ntgk_model_settings.poly_u_function, setup.models.battery.ntgk_model_settings.poly_u_function, solver_session.settings.setup.models.battery.ntgk_model_settings.poly_y_function, setup.models.battery.ntgk_model_settings.poly_y_function, solver_session.settings.setup.models.battery.ntgk_model_settings.poly_t_dependence, setup.models.battery.ntgk_model_settings.poly_t_dependence, solver_session.settings.setup.models.battery.ntgk_model_settings.u_table, setup.models.battery.ntgk_model_settings.u_table, solver_session.settings.setup.models.battery.ntgk_model_settings.y_table, setup.models.battery.ntgk_model_settings.y_table, solver_session.settings.setup.models.battery.ntgk_model_settings.internal_resistance_table, setup.models.battery.ntgk_model_settings.internal_resistance_table, solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_enabled, setup.models.battery.ntgk_model_settings.limit_current_enabled, solver_session.settings.setup.models.battery.ntgk_model_settings.provide_utable_enabled, setup.models.battery.ntgk_model_settings.provide_utable_enabled, solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_table, setup.models.battery.ntgk_model_settings.limit_current_table, solver_session.settings.setup.models.battery.ntgk_model_settings.monitor_names, setup.models.battery.ntgk_model_settings.monitor_names
+
+.. _ntgk_model_settings:
+
+ntgk_model_settings
+===================
+
+.. _ntgk_model_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`ntgk_model_settings <ntgk_model_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ntgk_model_settings
+
+.. rubric:: Attributes
+
+============================================================   =====================================================
+
+Attribute                                                                                                    Summary
+
+============================================================   =====================================================
+:ref:`data_type <data_type>`                                                            Data type in the NTGK model.
+
+:ref:`initial_dod <initial_dod>`                                                                        Initial DOD.
+
+:ref:`internal_resistance_table <internal_resistance_table>`            Internal resistance table in the NTGK model.
+
+:ref:`limit_current_enabled <limit_current_enabled>`                      Enable limiting current in the NTGK model.
+
+:ref:`limit_current_table <limit_current_table>`                              Current limit table in the NTGK model.
+
+:ref:`monitor_names <monitor_names>`                           Pick temperature report definition in the NTGK model.
+
+:ref:`poly_t_dependence <poly_t_dependence>`                                    List t-polynomial in the NTGK model.
+
+:ref:`poly_u_function <poly_u_function>`                                                 List u value in polynomial.
+
+:ref:`poly_y_function <poly_y_function>`                                        List Y-polynomial in the NTGK model.
+
+:ref:`provide_utable_enabled <provide_utable_enabled>`                          Providing U-table in the NTGK model.
+
+:ref:`ref_capacity <ref_capacity>`                                             Reference capacity in the NTGK model.
+
+:ref:`u_table <u_table>`                                                             U-table data in the NTGK model.
+
+:ref:`y_table <y_table>`                                                             Y-table data in the NTGK model.
+
+============================================================   =====================================================
+
+.. rubric:: Methods
+
+==========================   ==========================================
+
+Method                                                          Summary
+
+==========================   ==========================================
+:ref:`raw_data <raw_data>`   Specify U and Y parameters using raw data.
+
+==========================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.data_type = "polynomial"  # one of: polynomial, table, raw-data, internal-resistance
+   solver_session.settings.setup.models.battery.ntgk_model_settings.initial_dod = 1.0
+   solver_session.settings.setup.models.battery.ntgk_model_settings.limit_current_enabled = True
+   solver_session.settings.setup.models.battery.ntgk_model_settings.monitor_names = ["name"]
+   solver_session.settings.setup.models.battery.ntgk_model_settings.poly_t_dependence = [1.0]
+   solver_session.settings.setup.models.battery.ntgk_model_settings.poly_u_function = [1.0]
+   solver_session.settings.setup.models.battery.ntgk_model_settings.poly_y_function = [1.0]
+   solver_session.settings.setup.models.battery.ntgk_model_settings.provide_utable_enabled = True
+   solver_session.settings.setup.models.battery.ntgk_model_settings.ref_capacity = 1.0
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.raw_data(import_files_enabled=True, number_of_files=1, files=["data-file-name"], capacify_fade_enabled=True)
+

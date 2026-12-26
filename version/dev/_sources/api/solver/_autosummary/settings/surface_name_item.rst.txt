@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.by_surface.surface_name.<name>, results.graphics.colors.by_surface.surface_name.<name>, solver_session.settings.results.graphics.colors.by_surface.surface_name.<name>.color, results.graphics.colors.by_surface.surface_name.<name>.color, solver_session.settings.results.graphics.colors.by_surface.surface_name.<name>.material, results.graphics.colors.by_surface.surface_name.<name>.material
+
+.. _surface_name_item:
+
+surface_name_item
+=================
+
+.. _surface_name_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`by_surface <by_surface>`.\ :ref:`surface_name <surface_name>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_name_item
+
+.. rubric:: Attributes
+
+=============================   ===================================
+
+Attribute                                                   Summary
+
+=============================   ===================================
+:ref:`color <color_14>`                  The color for the surface.
+
+:ref:`material <material_11>`   The material color for the surface.
+
+=============================   ===================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.by_surface.surface_name["name"].color = "name"
+   solver_session.settings.results.graphics.colors.by_surface.surface_name["name"].material = "name"
+

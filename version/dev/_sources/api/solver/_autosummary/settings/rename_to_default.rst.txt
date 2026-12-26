@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.rename_to_default, setup.boundary_conditions.rename_to_default
+
+.. _rename_to_default:
+
+rename_to_default
+=================
+
+.. _rename_to_default_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`rename_to_default <rename_to_default>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rename_to_default
+
+.. rubric:: Arguments
+
+==============================   ==============================================
+
+Argument                                                                Summary
+
+==============================   ==============================================
+:ref:`abbrev <abbrev>`           Specifies whether to provide abbreviate types.
+
+:ref:`exclude <exclude>`             Specifies whether to exclude custom names.
+
+:ref:`zone_name <zone_name_9>`                                  Zone name list.
+
+==============================   ==============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.rename_to_default(zone_name=["name"], abbrev=True, exclude=True)
+

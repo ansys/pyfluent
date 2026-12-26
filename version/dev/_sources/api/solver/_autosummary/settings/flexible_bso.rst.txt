@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.second_order_time_options.flexible_bso, solution.methods.second_order_time_options.flexible_bso, solver_session.settings.solution.methods.second_order_time_options.flexible_bso.allow_first_order_time, solution.methods.second_order_time_options.flexible_bso.allow_first_order_time
+
+.. _flexible_bso:
+
+flexible_bso
+============
+
+.. _flexible_bso_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`second_order_time_options <second_order_time_options>`.\ :ref:`flexible_bso <flexible_bso>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flexible_bso
+
+.. rubric:: Attributes
+
+======================================================   ========================================================================================
+
+Attribute                                                                                                                                 Summary
+
+======================================================   ========================================================================================
+:ref:`allow_first_order_time <allow_first_order_time>`   Allow first order time formulation for energy, species and population balance equations.
+
+======================================================   ========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.second_order_time_options.flexible_bso.allow_first_order_time = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface.<name>.use_local_edge_length_factor, setup.mesh_interfaces.interface.<name>.use_local_edge_length_factor
+
+.. _use_local_edge_length_factor:
+
+use_local_edge_length_factor
+============================
+
+.. _use_local_edge_length_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`\ ``["name"]``.\ :ref:`use_local_edge_length_factor <use_local_edge_length_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_local_edge_length_factor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface["name"].use_local_edge_length_factor = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content.graphics.delete, setup.turbomachinery.spectral_content.graphics.delete
+
+.. _delete_9:
+
+delete
+======
+
+.. _delete_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`.\ :ref:`graphics <graphics>`.\ :ref:`delete <delete_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.delete()
+

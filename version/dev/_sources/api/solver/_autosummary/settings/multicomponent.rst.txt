@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.multicomponent, setup.materials.mixture.<name>.mass_diffusivity.multicomponent
+
+.. _multicomponent:
+
+multicomponent
+==============
+
+.. _multicomponent_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`mass_diffusivity <mass_diffusivity>`.\ :ref:`multicomponent <multicomponent>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multicomponent
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.multicomponent.get_object_names()
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.multicomponent["name"]
+

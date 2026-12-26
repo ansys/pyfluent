@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.max_supheat_chf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.max_supheat_chf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.crit_liq_vof, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.crit_liq_vof, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.max_supheat_mhf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.max_supheat_mhf
+
+.. _mt_evap_cond_sbm_boil_model_exp_opt:
+
+mt_evap_cond_sbm_boil_model_exp_opt
+===================================
+
+.. _mt_evap_cond_sbm_boil_model_exp_opt_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`.\ :ref:`boil_adv_settings <boil_adv_settings>`.\ :ref:`mt_evap_cond_sbm_boil_model_exp_opt <mt_evap_cond_sbm_boil_model_exp_opt>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_evap_cond_sbm_boil_model_exp_opt
+
+.. rubric:: Attributes
+
+==============================================================   ===================================================================
+
+Attribute                                                                                                                    Summary
+
+==============================================================   ===================================================================
+:ref:`crit_liq_vof <crit_liq_vof>`                                                                                     Crit liq vof.
+
+:ref:`max_supheat_chf <max_supheat_chf>`                                                     Maximum superheat for nucleate boiling.
+
+:ref:`max_supheat_mhf <max_supheat_mhf>`                         Maximum superheat at MHF point (must exceed Maximum Superheat CHF).
+
+:ref:`min_sup_heat <min_sup_heat>`                                                  Minimum superheat for onset of nucleate boiling.
+
+:ref:`min_sup_heat_constant <min_sup_heat_constant>`                                                     Minimum superheat constant.
+
+:ref:`min_sup_heat_udf <min_sup_heat_udf>`                                                                    Minimum superheat udf.
+
+:ref:`wall_liq_wet_frac <wall_liq_wet_frac>`                                                  Wall area fraction covered by liquids.
+
+:ref:`wall_liq_wet_frac_constant <wall_liq_wet_frac_constant>`                                        Wall liquid fraction constant.
+
+:ref:`wall_liq_wet_frac_udf <wall_liq_wet_frac_udf>`                                                       Wall liquid fraction udf.
+
+==============================================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.crit_liq_vof = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.max_supheat_chf = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.max_supheat_mhf = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.min_sup_heat_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_boil_model_exp_opt.wall_liq_wet_frac_udf = "name"
+

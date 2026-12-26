@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion, solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.enable_dynamic_strength, solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.enable_dynamic_strength, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.set_dynamic_strength_exponent, solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.set_dynamic_strength_exponent, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.set_maximum_dynamic_strength, solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.set_maximum_dynamic_strength
+
+.. _anti_diffusion_1:
+
+anti_diffusion
+==============
+
+.. _anti_diffusion_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`advanced_stability_controls <advanced_stability_controls>`.\ :ref:`anti_diffusion <anti_diffusion_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anti_diffusion_1
+
+.. rubric:: Attributes
+
+====================================================================   ===========================================================================================
+
+Attribute                                                                                                                                                  Summary
+
+====================================================================   ===========================================================================================
+:ref:`enable_dynamic_strength <enable_dynamic_strength>`               Enable dynamic strength to reduce compression in the tangential direction to the interface.
+
+:ref:`set_dynamic_strength_exponent <set_dynamic_strength_exponent>`                                                Cosine exponent in dynamic strength treatment.
+
+:ref:`set_maximum_dynamic_strength <set_maximum_dynamic_strength>`                                               Maximum value of dynamic anti-diffusion strength.
+
+====================================================================   ===========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.enable_dynamic_strength = True
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.set_dynamic_strength_exponent = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.anti_diffusion.set_maximum_dynamic_strength = 1.0
+

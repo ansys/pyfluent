@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain.enabled, setup.models.discrete_phase.parallel.hybrid.dpm_domain.enabled
+
+.. _enabled_19:
+
+enabled
+=======
+
+.. _enabled_19_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`parallel <parallel_1>`.\ :ref:`hybrid <hybrid>`.\ :ref:`dpm_domain <dpm_domain>`.\ :ref:`enabled <enabled_19>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_19
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain.enabled = True
+

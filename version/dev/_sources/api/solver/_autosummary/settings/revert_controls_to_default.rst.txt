@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.advanced_options.revert_controls_to_default, setup.gap_model.advanced_options.revert_controls_to_default
+
+.. _revert_controls_to_default:
+
+revert_controls_to_default
+==========================
+
+.. _revert_controls_to_default_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`advanced_options <advanced_options>`.\ :ref:`revert_controls_to_default <revert_controls_to_default>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.revert_controls_to_default
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.advanced_options.revert_controls_to_default()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.transient_controls.time_step_size_for_acoustic_export, solution.run_calculation.transient_controls.time_step_size_for_acoustic_export
+
+.. _time_step_size_for_acoustic_export:
+
+time_step_size_for_acoustic_export
+==================================
+
+.. _time_step_size_for_acoustic_export_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`transient_controls <transient_controls>`.\ :ref:`time_step_size_for_acoustic_export <time_step_size_for_acoustic_export>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.time_step_size_for_acoustic_export
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.transient_controls.time_step_size_for_acoustic_export = 1.0
+

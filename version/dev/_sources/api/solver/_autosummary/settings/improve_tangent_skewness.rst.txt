@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.improve_tangent_skewness, solution.methods.poor_mesh_numerics.improve_tangent_skewness
+
+.. _improve_tangent_skewness:
+
+improve_tangent_skewness
+========================
+
+.. _improve_tangent_skewness_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`improve_tangent_skewness <improve_tangent_skewness>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.improve_tangent_skewness
+
+.. rubric:: Arguments
+
+========================================================================   =========================================================================================================================
+
+Argument                                                                                                                                                                                     Summary
+
+========================================================================   =========================================================================================================================
+:ref:`improve_tangent_skewness_method <improve_tangent_skewness_method>`                                                                                        Tangent skewness improvement method.
+
+:ref:`skewness_delta_factor <skewness_delta_factor>`                                                                                          Delta factor for tangent skewness quality improvement.
+
+:ref:`skewness_gamma_factor <skewness_gamma_factor>`                                                                                          Gamma factor for tangent skewness quality improvement.
+
+:ref:`skewness_neighbors <skewness_neighbors>`                                                                                Verbosity level for tangent skewness quality-based poor mesh numerics.
+
+:ref:`skewness_reported_cells <skewness_reported_cells>`                   Number of poor quality cells to be reported at each partition core for tangent skewness quality-based poor mesh numerics.
+
+:ref:`skewness_threshold <skewness_threshold_1>`                                                                                    Threshold for tangent skewness quality-based poor mesh numerics.
+
+:ref:`skewness_verbosity_level <skewness_verbosity_level>`                                                                    Verbosity level for tangent skewness quality-based poor mesh numerics.
+
+========================================================================   =========================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # improve_tangent_skewness_method: one of: off, face-based, cell-based, boundary-stack
+   solver_session.settings.solution.methods.poor_mesh_numerics.improve_tangent_skewness(improve_tangent_skewness_method="off", skewness_threshold=1.0, skewness_delta_factor=1.0, skewness_gamma_factor=1.0, skewness_verbosity_level=1, skewness_neighbors=True, skewness_reported_cells=1)
+

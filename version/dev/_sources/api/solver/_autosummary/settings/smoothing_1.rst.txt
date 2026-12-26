@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.smoothing, setup.dynamic_mesh.methods.smoothing, solver_session.settings.setup.dynamic_mesh.methods.smoothing.enabled, setup.dynamic_mesh.methods.smoothing.enabled, solver_session.settings.setup.dynamic_mesh.methods.smoothing.method, setup.dynamic_mesh.methods.smoothing.method, solver_session.settings.setup.dynamic_mesh.methods.smoothing.spring_settings, setup.dynamic_mesh.methods.smoothing.spring_settings, solver_session.settings.setup.dynamic_mesh.methods.smoothing.diffusion_settings, setup.dynamic_mesh.methods.smoothing.diffusion_settings, solver_session.settings.setup.dynamic_mesh.methods.smoothing.linelast_settings, setup.dynamic_mesh.methods.smoothing.linelast_settings, solver_session.settings.setup.dynamic_mesh.methods.smoothing.radial_settings, setup.dynamic_mesh.methods.smoothing.radial_settings
+
+.. _smoothing_1:
+
+smoothing
+=========
+
+.. _smoothing_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`smoothing <smoothing_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smoothing_1
+
+.. rubric:: Attributes
+
+==============================================   ====================================================
+
+Attribute                                                                                     Summary
+
+==============================================   ====================================================
+:ref:`diffusion_settings <diffusion_settings>`                            'diffusion_settings' child.
+
+:ref:`enabled <enabled_61>`                                       Enable smoothing of dynamic meshes.
+
+:ref:`linelast_settings <linelast_settings>`                               'linelast_settings' child.
+
+:ref:`method <method_11>`                        The smoothing method used by the dynamic mesh model.
+
+:ref:`radial_settings <radial_settings>`                                     'radial_settings' child.
+
+:ref:`spring_settings <spring_settings>`                                     'spring_settings' child.
+
+==============================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.enabled = True
+   solver_session.settings.setup.dynamic_mesh.methods.smoothing.method = "spring"  # one of: spring, diffusion, linelast, radial
+

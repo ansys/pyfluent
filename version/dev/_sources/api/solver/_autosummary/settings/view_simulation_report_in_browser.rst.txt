@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports.view_simulation_report_in_browser, results.report.simulation_reports.view_simulation_report_in_browser
+
+.. _view_simulation_report_in_browser:
+
+view_simulation_report_in_browser
+=================================
+
+.. _view_simulation_report_in_browser_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`.\ :ref:`view_simulation_report_in_browser <view_simulation_report_in_browser>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.view_simulation_report_in_browser
+
+.. rubric:: Arguments
+
+==================================   =============================================================
+
+Argument                                                                                   Summary
+
+==================================   =============================================================
+:ref:`report_name <report_name_2>`   Simulation report to be displayed in the default web browser.
+
+==================================   =============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.view_simulation_report_in_browser(report_name="name")
+

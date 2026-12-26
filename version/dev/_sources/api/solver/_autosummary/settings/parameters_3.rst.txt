@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters, setup.models.species.partially_premixed_model_options.table.parameters, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_progress_variable, setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_progress_variable, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_pdf, setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_pdf, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_progress_variable_variance, setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_progress_variable_variance, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_mixture_fraction_variance, setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_mixture_fraction_variance, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.initial_grid_points, setup.models.species.partially_premixed_model_options.table.parameters.initial_grid_points, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_grid_points, setup.models.species.partially_premixed_model_options.table.parameters.maximum_grid_points, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_change_value_ratio, setup.models.species.partially_premixed_model_options.table.parameters.maximum_change_value_ratio, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_change_slope_ratio, setup.models.species.partially_premixed_model_options.table.parameters.maximum_change_slope_ratio, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_species, setup.models.species.partially_premixed_model_options.table.parameters.maximum_species, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.mean_enthalpy_points, setup.models.species.partially_premixed_model_options.table.parameters.mean_enthalpy_points, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.minimum_temperature, setup.models.species.partially_premixed_model_options.table.parameters.minimum_temperature, solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.automatic_grid_refinement, setup.models.species.partially_premixed_model_options.table.parameters.automatic_grid_refinement
+
+.. _parameters_3:
+
+parameters
+==========
+
+.. _parameters_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`table <table>`.\ :ref:`parameters <parameters_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_3
+
+.. rubric:: Attributes
+
+====================================================================================================   ============================================
+
+Attribute                                                                                                                                   Summary
+
+====================================================================================================   ============================================
+:ref:`automatic_grid_refinement <automatic_grid_refinement>`                                              Enable/disable Automated Grid Refinement.
+
+:ref:`initial_grid_points <initial_grid_points>`                                                                     Initial Number of Grid Points.
+
+:ref:`maximum_change_slope_ratio <maximum_change_slope_ratio>`                                                       Maximum Change in Slope Ratio.
+
+:ref:`maximum_change_value_ratio <maximum_change_value_ratio>`                                                       Maximum Change in Value Ratio.
+
+:ref:`maximum_grid_points <maximum_grid_points>`                                                                     Maximum Number of Grid Points.
+
+:ref:`maximum_species <maximum_species>`                                                                                 Maximum Number of Species.
+
+:ref:`mean_enthalpy_points <mean_enthalpy_points>`                                                                  Number of Mean Enthalpy Points.
+
+:ref:`minimum_temperature <minimum_temperature>`                                                                               Minimum Temperature.
+
+:ref:`number_grid_points_mixture_fraction_variance <number_grid_points_mixture_fraction_variance>`      Number of Mixture Fraction Variance Points.
+
+:ref:`number_grid_points_pdf <number_grid_points_pdf>`                                                      Number of Mean Mixture Fraction Points.
+
+:ref:`number_grid_points_progress_variable <number_grid_points_progress_variable_1>`                       Number of Mean Progress Variable Points.
+
+:ref:`number_grid_points_progress_variable_variance <number_grid_points_progress_variable_variance>`   Number of Progress Variable Variance Points.
+
+====================================================================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.automatic_grid_refinement = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.initial_grid_points = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_change_slope_ratio = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_change_value_ratio = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_grid_points = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.maximum_species = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.mean_enthalpy_points = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.minimum_temperature = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_mixture_fraction_variance = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_pdf = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_progress_variable = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.parameters.number_grid_points_progress_variable_variance = 1
+

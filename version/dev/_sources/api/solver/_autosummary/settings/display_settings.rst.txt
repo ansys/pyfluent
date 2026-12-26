@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.options.display_settings, design.design_tool.design_conditions.options.display_settings, solver_session.settings.design.design_tool.design_conditions.options.display_settings.auto_display, design.design_tool.design_conditions.options.display_settings.auto_display, solver_session.settings.design.design_tool.design_conditions.options.display_settings.schematic, design.design_tool.design_conditions.options.display_settings.schematic, solver_session.settings.design.design_tool.design_conditions.options.display_settings.constrained_nodes, design.design_tool.design_conditions.options.display_settings.constrained_nodes, solver_session.settings.design.design_tool.design_conditions.options.display_settings.surfaces_inside_region_only, design.design_tool.design_conditions.options.display_settings.surfaces_inside_region_only, solver_session.settings.design.parameterize_and_explore.design_conditions.options.display_settings, design.parameterize_and_explore.design_conditions.options.display_settings, solver_session.settings.design.parameterize_and_explore.design_conditions.options.display_settings.auto_display, design.parameterize_and_explore.design_conditions.options.display_settings.auto_display, solver_session.settings.design.parameterize_and_explore.design_conditions.options.display_settings.schematic, design.parameterize_and_explore.design_conditions.options.display_settings.schematic, solver_session.settings.design.parameterize_and_explore.design_conditions.options.display_settings.constrained_nodes, design.parameterize_and_explore.design_conditions.options.display_settings.constrained_nodes, solver_session.settings.design.parameterize_and_explore.design_conditions.options.display_settings.surfaces_inside_region_only, design.parameterize_and_explore.design_conditions.options.display_settings.surfaces_inside_region_only, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.display_settings, design.gradient_based.design_tool.design_conditions.options.display_settings, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.display_settings.auto_display, design.gradient_based.design_tool.design_conditions.options.display_settings.auto_display, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.display_settings.schematic, design.gradient_based.design_tool.design_conditions.options.display_settings.schematic, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.display_settings.constrained_nodes, design.gradient_based.design_tool.design_conditions.options.display_settings.constrained_nodes, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.display_settings.surfaces_inside_region_only, design.gradient_based.design_tool.design_conditions.options.display_settings.surfaces_inside_region_only
+
+.. _display_settings:
+
+display_settings
+================
+
+.. _display_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`options <options_27>`.\ :ref:`display_settings <display_settings>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`options <options_27>`.\ :ref:`display_settings <display_settings>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`options <options_27>`.\ :ref:`display_settings <display_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_settings
+
+.. rubric:: Attributes
+
+================================================================   =======================================================================
+
+Attribute                                                                                                                          Summary
+
+================================================================   =======================================================================
+:ref:`auto_display <auto_display_1>`                               Automatically updates the display as the design conditions are changed.
+
+:ref:`constrained_nodes <constrained_nodes>`                               Display the constrained nodes of the selected design condition.
+
+:ref:`schematic <schematic>`                                                        Display the settings of the selected design condition.
+
+:ref:`surfaces_inside_region_only <surfaces_inside_region_only>`                     Display the surfaces inside the morphing region only.
+
+================================================================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <display_settings_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.options.display_settings.auto_display = True
+   solver_session.settings.design.design_tool.design_conditions.options.display_settings.constrained_nodes = True
+   solver_session.settings.design.design_tool.design_conditions.options.display_settings.schematic = True
+   solver_session.settings.design.design_tool.design_conditions.options.display_settings.surfaces_inside_region_only = True
+

@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls, solution.controls.advanced.multi_grid.fas_mg_controls, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters, solution.controls.advanced.multi_grid.fas_mg_controls.fixed_cycle_parameters, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.coarsening_parameters, solution.controls.advanced.multi_grid.fas_mg_controls.coarsening_parameters, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor, solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.options, solution.controls.advanced.multi_grid.fas_mg_controls.options
+
+.. _fas_mg_controls:
+
+fas_mg_controls
+===============
+
+.. _fas_mg_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`fas_mg_controls <fas_mg_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fas_mg_controls
+
+.. rubric:: Attributes
+
+========================================================   ============================================
+
+Attribute                                                                                       Summary
+
+========================================================   ============================================
+:ref:`coarsening_parameters <coarsening_parameters_3>`      FAS multigrid coarsening parameters object.
+
+:ref:`fixed_cycle_parameters <fixed_cycle_parameters_3>`   FAS multigrid fixed cycle parameters object.
+
+:ref:`options <options_12>`                                               FAS multigrid options object.
+
+:ref:`relaxation_factor <relaxation_factor_5>`                  FAS multigrid relaxation factor object.
+
+========================================================   ============================================
+

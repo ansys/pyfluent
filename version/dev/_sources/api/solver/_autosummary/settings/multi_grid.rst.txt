@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid, solution.controls.advanced.multi_grid, solver_session.settings.solution.controls.advanced.multi_grid.mg_controls, solution.controls.advanced.multi_grid.mg_controls, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls, solution.controls.advanced.multi_grid.amg_controls, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls, solution.controls.advanced.multi_grid.fas_mg_controls, solver_session.settings.solution.controls.advanced.multi_grid.amg_gpgpu_options, solution.controls.advanced.multi_grid.amg_gpgpu_options
+
+.. _multi_grid:
+
+multi_grid
+==========
+
+.. _multi_grid_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multi_grid
+
+.. rubric:: Attributes
+
+============================================   ==============================
+
+Attribute                                                             Summary
+
+============================================   ==============================
+:ref:`amg_controls <amg_controls>`                       AMG controls object.
+
+:ref:`amg_gpgpu_options <amg_gpgpu_options>`        AMG GPGPU options object.
+
+:ref:`fas_mg_controls <fas_mg_controls>`       FAS multigrid controls object.
+
+:ref:`mg_controls <mg_controls_1>`                Multi-grid controls object.
+
+============================================   ==============================
+

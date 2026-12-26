@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.les.coefficients, setup.models.turbulence.les.coefficients, solver_session.settings.setup.models.turbulence.les.coefficients.cs, setup.models.turbulence.les.coefficients.cs, solver_session.settings.setup.models.turbulence.les.coefficients.cwale, setup.models.turbulence.les.coefficients.cwale, solver_session.settings.setup.models.turbulence.les.coefficients.cvreman, setup.models.turbulence.les.coefficients.cvreman, solver_session.settings.setup.models.turbulence.les.coefficients.csigma, setup.models.turbulence.les.coefficients.csigma, solver_session.settings.setup.models.turbulence.les.coefficients.cw1, setup.models.turbulence.les.coefficients.cw1, solver_session.settings.setup.models.turbulence.les.coefficients.cw2, setup.models.turbulence.les.coefficients.cw2
+
+.. _coefficients_6:
+
+coefficients
+============
+
+.. _coefficients_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`les <les>`.\ :ref:`coefficients <coefficients_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coefficients_6
+
+.. rubric:: Attributes
+
+========================   ===============================
+
+Attribute                                          Summary
+
+========================   ===============================
+:ref:`cs <cs>`                   The model coefficient Cs.
+
+:ref:`csigma <csigma>`           The Sigma Model constant.
+
+:ref:`cvreman <cvreman>`        The Vreman Model constant.
+
+:ref:`cw1 <cw1>`           The Wall Model coefficient Cw1.
+
+:ref:`cw2 <cw2_1>`         The Wall Model coefficient Cw2.
+
+:ref:`cwale <cwale>`          The model coefficient Cwale.
+
+========================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.les.coefficients.cs = 1.0
+   solver_session.settings.setup.models.turbulence.les.coefficients.csigma = 1.0
+   solver_session.settings.setup.models.turbulence.les.coefficients.cvreman = 1.0
+   solver_session.settings.setup.models.turbulence.les.coefficients.cw1 = 1.0
+   solver_session.settings.setup.models.turbulence.les.coefficients.cw2 = 1.0
+   solver_session.settings.setup.models.turbulence.les.coefficients.cwale = 1.0
+

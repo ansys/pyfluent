@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.swelling_model.orientation_udf_name, setup.models.battery.advanced_models.swelling_model.orientation_udf_name
+
+.. _orientation_udf_name:
+
+orientation_udf_name
+====================
+
+.. _orientation_udf_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`swelling_model <swelling_model_1>`.\ :ref:`orientation_udf_name <orientation_udf_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orientation_udf_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.orientation_udf_name = "name"
+

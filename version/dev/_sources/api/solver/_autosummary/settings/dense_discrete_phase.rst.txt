@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.hybrid_models.dense_discrete_phase, setup.models.multiphase.hybrid_models.dense_discrete_phase
+
+.. _dense_discrete_phase:
+
+dense_discrete_phase
+====================
+
+.. _dense_discrete_phase_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`hybrid_models <hybrid_models>`.\ :ref:`dense_discrete_phase <dense_discrete_phase>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dense_discrete_phase
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.hybrid_models.dense_discrete_phase = True
+

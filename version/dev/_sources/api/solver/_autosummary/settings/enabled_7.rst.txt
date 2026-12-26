@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.enabled, setup.models.turbulence.transition_sst.roughness_correlation.enabled
+
+.. _enabled_7:
+
+enabled
+=======
+
+.. _enabled_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition_sst <transition_sst>`.\ :ref:`roughness_correlation <roughness_correlation>`.\ :ref:`enabled <enabled_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_7
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition_sst.roughness_correlation.enabled = True
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.sources, setup.models.acoustics.sources
+
+.. _sources:
+
+sources
+=======
+
+.. _sources_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`sources <sources>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sources
+
+.. rubric:: Arguments
+
+==================================   ===============================================
+
+Argument                                                                     Summary
+
+==================================   ===============================================
+:ref:`source_zones <source_zones>`   Source zones for FW-H model or for data export.
+
+==================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.sources(source_zones=[1])
+

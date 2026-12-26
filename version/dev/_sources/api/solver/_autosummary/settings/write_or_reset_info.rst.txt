@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.server.grpc.write_or_reset_info, server.grpc.write_or_reset_info
+
+.. _write_or_reset_info:
+
+write_or_reset_info
+===================
+
+.. _write_or_reset_info_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`server <server>`.\ :ref:`grpc <grpc>`.\ :ref:`write_or_reset_info <write_or_reset_info>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_or_reset_info
+
+.. rubric:: Arguments
+
+===============================   ==========================================================
+
+Argument                                                                             Summary
+
+===============================   ==========================================================
+:ref:`file_name <file_name_11>`   Name of the file which will store gRPC server information.
+
+:ref:`reset_info <reset_info>`                                            Reset server info.
+
+===============================   ==========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.grpc.write_or_reset_info(file_name="file-name", reset_info=True)
+

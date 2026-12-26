@@ -1,0 +1,10 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _edit_distribution:
+
+edit_distribution
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.edit_distribution
+

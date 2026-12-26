@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.yplus_star, solution.cell_registers.<name>.type.yplus_star, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.option, solution.cell_registers.<name>.type.yplus_star.option, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.range, solution.cell_registers.<name>.type.yplus_star.range, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.min_allowed, solution.cell_registers.<name>.type.yplus_star.min_allowed, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.max_allowed, solution.cell_registers.<name>.type.yplus_star.max_allowed, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.wall_zones, solution.cell_registers.<name>.type.yplus_star.wall_zones, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.locations, solution.cell_registers.<name>.type.yplus_star.locations, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.phase, solution.cell_registers.<name>.type.yplus_star.phase
+
+.. _yplus_star:
+
+yplus_star
+==========
+
+.. _yplus_star_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_star <yplus_star>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.yplus_star
+
+.. rubric:: Attributes
+
+==================================   =======================================================
+
+Attribute                                                                            Summary
+
+==================================   =======================================================
+:ref:`locations <locations_5>`                                            'locations' child.
+
+:ref:`max_allowed <max_allowed_1>`    Maximum value for cell marking based on Yplus / Ystar.
+
+:ref:`min_allowed <min_allowed_1>`    Minimum value for cell marking based on Yplus / Ystar.
+
+:ref:`option <option_70>`              Specifies whether marking is based on Yplus or Ystar.
+
+:ref:`phase <phase_56>`                           The material phase for this cell register.
+
+:ref:`range <range_2>`                                                        'range' child.
+
+:ref:`wall_zones <wall_zones_1>`     The list of boundary face zones for this cell register.
+
+==================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.max_allowed = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.min_allowed = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.option = "yplus"  # one of: yplus, ystar
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.phase = 1
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.wall_zones = ["name"]
+

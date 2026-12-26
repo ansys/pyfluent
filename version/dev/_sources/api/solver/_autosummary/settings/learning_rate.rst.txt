@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, design.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate
+
+.. _learning_rate:
+
+learning_rate
+=============
+
+.. _learning_rate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`.\ :ref:`learning_rate <learning_rate>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`.\ :ref:`learning_rate <learning_rate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.learning_rate
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <learning_rate_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.learning_rate = 1.0
+

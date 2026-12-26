@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.linear_combination.<name>.entries.<index>.observable, design.observables.definitions.linear_combination.<name>.entries.<index>.observable, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.observable, design.gradient_based.observables.definitions.linear_combination.<name>.entries.<index>.observable
+
+.. _observable:
+
+observable
+==========
+
+.. _observable_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`entries <entries>`\ ``[0]``.\ :ref:`observable <observable>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`entries <entries>`\ ``[0]``.\ :ref:`observable <observable>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.observable
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <observable_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].entries[0].observable = "name"
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _job_id:
+
+job_id
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.job_id
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.get_properties_of_job(project_id="name", job_id="name")
+

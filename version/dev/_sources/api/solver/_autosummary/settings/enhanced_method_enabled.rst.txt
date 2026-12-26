@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.enhanced_method_enabled, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.enhanced_method_enabled
+
+.. _enhanced_method_enabled:
+
+enhanced_method_enabled
+=======================
+
+.. _enhanced_method_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`high_res_tracking <high_res_tracking>`.\ :ref:`particle_relocation <particle_relocation>`.\ :ref:`enhanced_method_enabled <enhanced_method_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enhanced_method_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.enhanced_method_enabled = True
+

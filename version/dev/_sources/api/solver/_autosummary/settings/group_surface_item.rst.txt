@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.group_surface.<name>, results.surfaces.group_surface.<name>, solver_session.settings.results.surfaces.group_surface.<name>.name, results.surfaces.group_surface.<name>.name, solver_session.settings.results.surfaces.group_surface.<name>.surfaces, results.surfaces.group_surface.<name>.surfaces
+
+.. _group_surface_item:
+
+group_surface_item
+==================
+
+.. _group_surface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`group_surface <group_surface>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.group_surface_item
+
+.. rubric:: Attributes
+
+=============================   ===============================
+
+Attribute                                               Summary
+
+=============================   ===============================
+:ref:`name <name_48>`           The name for the group surface.
+
+:ref:`surfaces <surfaces_13>`                     The surfaces.
+
+=============================   ===============================
+
+.. rubric:: Methods
+
+===========================   ====================
+
+Method                                     Summary
+
+===========================   ====================
+:ref:`display <display_13>`   Display the surface.
+
+===========================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.group_surface["name"].name = "name"
+   solver_session.settings.results.surfaces.group_surface["name"].surfaces = ["name"]
+
+   solver_session.settings.results.surfaces.group_surface["name"].display()
+

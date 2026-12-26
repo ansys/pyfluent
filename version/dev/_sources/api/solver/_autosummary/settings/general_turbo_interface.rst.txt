@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface, setup.turbomachinery.models.general_turbo_interface, solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert, setup.turbomachinery.models.general_turbo_interface.expert, solver_session.settings.setup.turbomachinery.models.general_turbo_interface.mixing_plane_model, setup.turbomachinery.models.general_turbo_interface.mixing_plane_model
+
+.. _general_turbo_interface:
+
+general_turbo_interface
+=======================
+
+.. _general_turbo_interface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.general_turbo_interface
+
+.. rubric:: Attributes
+
+==============================================   =================================================
+
+Attribute                                                                                  Summary
+
+==============================================   =================================================
+:ref:`expert <expert_6>`                         Configure expert parameters for turbo interfaces.
+
+:ref:`mixing_plane_model <mixing_plane_model>`         The expert parameters for turbo interfaces.
+
+==============================================   =================================================
+

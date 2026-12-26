@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.anisotropic_adaption.target, mesh.anisotropic_adaption.target, solver_session.settings.mesh.anisotropic_adaption.target.target_type, mesh.anisotropic_adaption.target.target_type, solver_session.settings.mesh.anisotropic_adaption.target.number_of_cells, mesh.anisotropic_adaption.target.number_of_cells, solver_session.settings.mesh.anisotropic_adaption.target.factor_of_cells, mesh.anisotropic_adaption.target.factor_of_cells
+
+.. _target:
+
+target
+======
+
+.. _target_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`anisotropic_adaption <anisotropic_adaption>`.\ :ref:`target <target>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.target
+
+.. rubric:: Attributes
+
+========================================   ===================================================================
+
+Attribute                                                                                              Summary
+
+========================================   ===================================================================
+:ref:`factor_of_cells <factor_of_cells>`   Sets the refinement factor relative to the current number of cells.
+
+:ref:`number_of_cells <number_of_cells>`                  The target number of cells for anisotropic adaption.
+
+:ref:`target_type <target_type>`                   Sets the target adoption strategy for anisotropic adaption.
+
+========================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.anisotropic_adaption.target.factor_of_cells = 1.0
+   solver_session.settings.mesh.anisotropic_adaption.target.number_of_cells = 1.0
+   solver_session.settings.mesh.anisotropic_adaption.target.target_type = "name"
+

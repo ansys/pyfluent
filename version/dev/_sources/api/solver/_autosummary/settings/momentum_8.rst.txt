@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum, setup.physics.boundaries.pressure_far_field.<name>.momentum, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.gauge_pressure, setup.physics.boundaries.pressure_far_field.<name>.momentum.gauge_pressure, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.mach_number, setup.physics.boundaries.pressure_far_field.<name>.momentum.mach_number, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.coordinate_system, setup.physics.boundaries.pressure_far_field.<name>.momentum.coordinate_system, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_far_field.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.axis_direction, setup.physics.boundaries.pressure_far_field.<name>.momentum.axis_direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.axis_origin, setup.physics.boundaries.pressure_far_field.<name>.momentum.axis_origin, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.gauge_pressure, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.gauge_pressure, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.mach_number, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.mach_number, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.coordinate_system, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.coordinate_system, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.axis_direction, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.axis_direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.axis_origin, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.axis_origin, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.gauge_pressure, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.gauge_pressure, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.mach_number, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.mach_number, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.coordinate_system, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.coordinate_system, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.axis_direction, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.axis_direction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.axis_origin, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.axis_origin, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum, setup.boundary_conditions.pressure_far_field.<name>.momentum, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.gauge_pressure, setup.boundary_conditions.pressure_far_field.<name>.momentum.gauge_pressure, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.mach_number, setup.boundary_conditions.pressure_far_field.<name>.momentum.mach_number, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.coordinate_system, setup.boundary_conditions.pressure_far_field.<name>.momentum.coordinate_system, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_far_field.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.axis_direction, setup.boundary_conditions.pressure_far_field.<name>.momentum.axis_direction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.axis_origin, setup.boundary_conditions.pressure_far_field.<name>.momentum.axis_origin
+
+.. _momentum_8:
+
+momentum
+========
+
+.. _momentum_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_far_field <pressure_far_field>`\ ``["name"]``.\ :ref:`momentum <momentum_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_far_field <pressure_far_field>`\ ``["name"]``.\ :ref:`phase <phase_21>`\ ``["name"]``.\ :ref:`momentum <momentum_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`pressure_far_field <pressure_far_field_1>`\ ``["name"]``.\ :ref:`phase <phase_45>`\ ``["name"]``.\ :ref:`momentum <momentum_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`pressure_far_field <pressure_far_field_1>`\ ``["name"]``.\ :ref:`momentum <momentum_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.momentum_8
+
+.. rubric:: Attributes
+
+============================================   ==========================
+
+Attribute                                                         Summary
+
+============================================   ==========================
+:ref:`axis_direction <axis_direction_2>`       Axis direction components.
+
+:ref:`axis_origin <axis_origin_2>`                Axis origin components.
+
+:ref:`coordinate_system <coordinate_system>`           Coordinate System.
+
+:ref:`flow_direction <flow_direction>`         Flow direction components.
+
+:ref:`gauge_pressure <gauge_pressure>`                    Gauge Pressure.
+
+:ref:`mach_number <mach_number>`                             Mach Number.
+
+============================================   ==========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <momentum_8_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.pressure_far_field["name"].momentum.coordinate_system = "Cartesian (X, Y, Z)"  # one of: Cartesian (X, Y, Z), Cylindrical (Radial, Tangential, Axial), Local Cylindrical (Radial, Tangential, Axial)
+

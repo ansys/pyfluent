@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.parallel.hybrid, setup.models.discrete_phase.parallel.hybrid, solver_session.settings.setup.models.discrete_phase.parallel.hybrid.ordered_accumulation, setup.models.discrete_phase.parallel.hybrid.ordered_accumulation, solver_session.settings.setup.models.discrete_phase.parallel.hybrid.dpm_domain, setup.models.discrete_phase.parallel.hybrid.dpm_domain
+
+.. _hybrid:
+
+hybrid
+======
+
+.. _hybrid_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`parallel <parallel_1>`.\ :ref:`hybrid <hybrid>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.hybrid
+
+.. rubric:: Attributes
+
+==================================================   ==============================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                   Summary
+
+==================================================   ==============================================================================================================================================================================================================
+:ref:`dpm_domain <dpm_domain>`                                                                                                                                                  Configures the secondary DPM domain that can optionally be used in hybrid tracking.
+
+:ref:`ordered_accumulation <ordered_accumulation>`   Ensures deterministic accumulation order of DPM source terms. Use to avoid small run-to-run variations from ~%multi-thread parallelism; enforces deterministic source accumulation at slight performance cost.
+
+==================================================   ==============================================================================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.parallel.hybrid.ordered_accumulation = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.smooth.max_smoothing_iterations, parallel.partition.set.smooth.max_smoothing_iterations
+
+.. _max_smoothing_iterations:
+
+max_smoothing_iterations
+========================
+
+.. _max_smoothing_iterations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`smooth <smooth_1>`.\ :ref:`max_smoothing_iterations <max_smoothing_iterations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_smoothing_iterations
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.smooth.max_smoothing_iterations = 1
+

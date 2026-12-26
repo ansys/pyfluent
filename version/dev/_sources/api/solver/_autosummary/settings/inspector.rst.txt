@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector, solution.methods.stabilization_tools.diagnostics_tools.inspector, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.enable, solution.methods.stabilization_tools.diagnostics_tools.inspector.enable, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.type_menu, solution.methods.stabilization_tools.diagnostics_tools.inspector.type_menu, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.write, solution.methods.stabilization_tools.diagnostics_tools.inspector.write, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.retain, solution.methods.stabilization_tools.diagnostics_tools.inspector.retain
+
+.. _inspector:
+
+inspector
+=========
+
+.. _inspector_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`inspector <inspector>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inspector
+
+.. rubric:: Attributes
+
+============================   =======================================================
+
+Attribute                                                                      Summary
+
+============================   =======================================================
+:ref:`enable <enable_44>`                                Enable inspector diagnostics.
+
+:ref:`outlier <outlier>`         Configure outlier detection method and its constants.
+
+:ref:`retain <retain>`           Retain outlier field and update it during simulation.
+
+:ref:`type_menu <type_menu>`                                          Inspection type.
+
+:ref:`write <write_1>`         Write inspection diagnostics analysis output to a file.
+
+============================   =======================================================
+
+.. rubric:: Methods
+
+==============================   ===========================================================================================================
+
+Method                                                                                                                               Summary
+
+==============================   ===========================================================================================================
+:ref:`inspection <inspection>`   Run inspection based on the selected type: grid quality, case settings, velocity, or temperature anomalies.
+
+==============================   ===========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.enable = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.retain = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.write = True
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.inspection(grid_rfname="name", case_rfname="name", vel_rfname="name", temp_rfname="name")
+

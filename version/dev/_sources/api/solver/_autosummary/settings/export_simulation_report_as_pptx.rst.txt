@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports.export_simulation_report_as_pptx, results.report.simulation_reports.export_simulation_report_as_pptx
+
+.. _export_simulation_report_as_pptx:
+
+export_simulation_report_as_pptx
+================================
+
+.. _export_simulation_report_as_pptx_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`.\ :ref:`export_simulation_report_as_pptx <export_simulation_report_as_pptx>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_simulation_report_as_pptx
+
+.. rubric:: Arguments
+
+======================================================   ========================================================================================================================================================
+
+Argument                                                                                                                                                                                                  Summary
+
+======================================================   ========================================================================================================================================================
+:ref:`file_name <file_name_38>`                          File name to export the simulation report as a PPTX file. If saving with an active Fluent project, provide only a file name; otherwise include the path.
+
+:ref:`register_with_project <register_with_project_1>`                                                                                                                                    Register With Project?.
+
+:ref:`report_name <report_name_5>`                                                                                                                               Simulation report to be exported as a PPTX file.
+
+======================================================   ========================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.export_simulation_report_as_pptx(report_name="name", register_with_project=True, file_name="file-name")
+

@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone, setup.models.echemistry.electrolysis.electrolyte.mem_zone, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_zone_list, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_zone_list, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_locations, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_locations, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_update, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_update, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_material, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_material, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_porosity, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_porosity, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_x, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_x, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_y, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_y, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_z, setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_z
+
+.. _mem_zone:
+
+mem_zone
+========
+
+.. _mem_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`electrolyte <electrolyte>`.\ :ref:`mem_zone <mem_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mem_zone
+
+.. rubric:: Attributes
+
+====================================   ==================================
+
+Attribute                                                         Summary
+
+====================================   ==================================
+:ref:`mem_kr_x <mem_kr_x>`             Membrane permeability x direction.
+
+:ref:`mem_kr_y <mem_kr_y>`             Membrane permeability y direction.
+
+:ref:`mem_kr_z <mem_kr_z>`             Membrane permeability z direction.
+
+:ref:`mem_locations <mem_locations>`                   The physics names.
+
+:ref:`mem_material <mem_material>`                  Electrolyte material.
+
+:ref:`mem_porosity <mem_porosity>`                     Membrane porosity.
+
+:ref:`mem_update <mem_update>`         Use Collective Boundary Condition.
+
+:ref:`mem_zone_list <mem_zone_list>`              Electrolyte cell zones.
+
+====================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_x = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_y = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_kr_z = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_material = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_porosity = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_update = True
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_zone.mem_zone_list = ["name"]
+

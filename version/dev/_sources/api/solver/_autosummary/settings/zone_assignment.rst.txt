@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment, setup.models.echemistry.lithium_battery.zone_assignment, solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.positive_electrode_zone, setup.models.echemistry.lithium_battery.zone_assignment.positive_electrode_zone, solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.positive_electrode_locations, setup.models.echemistry.lithium_battery.zone_assignment.positive_electrode_locations, solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_zone, setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_zone, solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_locations, setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_locations, solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.negative_electrode_zone, setup.models.echemistry.lithium_battery.zone_assignment.negative_electrode_zone, solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.negative_electrode_locations, setup.models.echemistry.lithium_battery.zone_assignment.negative_electrode_locations
+
+.. _zone_assignment:
+
+zone_assignment
+===============
+
+.. _zone_assignment_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`zone_assignment <zone_assignment>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_assignment
+
+.. rubric:: Attributes
+
+==================================================================   =========================
+
+Attribute                                                                              Summary
+
+==================================================================   =========================
+:ref:`electrolyte_locations <electrolyte_locations>`                        The physics names.
+
+:ref:`electrolyte_zone <electrolyte_zone>`                                  Electrolyte zones.
+
+:ref:`negative_electrode_locations <negative_electrode_locations>`          The physics names.
+
+:ref:`negative_electrode_zone <negative_electrode_zone>`             Negative electrode zones.
+
+:ref:`positive_electrode_locations <positive_electrode_locations>`          The physics names.
+
+:ref:`positive_electrode_zone <positive_electrode_zone>`             Positive electrode zones.
+
+==================================================================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.electrolyte_zone = ["name"]
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.negative_electrode_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.negative_electrode_zone = ["name"]
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.positive_electrode_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.lithium_battery.zone_assignment.positive_electrode_zone = ["name"]
+

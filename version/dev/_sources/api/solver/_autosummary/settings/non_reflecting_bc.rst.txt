@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.non_reflecting_bc, setup.boundary_conditions.non_reflecting_bc, solver_session.settings.setup.boundary_conditions.non_reflecting_bc.general_nrbc, setup.boundary_conditions.non_reflecting_bc.general_nrbc, solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc
+
+.. _non_reflecting_bc:
+
+non_reflecting_bc
+=================
+
+.. _non_reflecting_bc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`non_reflecting_bc <non_reflecting_bc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.non_reflecting_bc
+
+.. rubric:: Attributes
+
+================================================   ===================================
+
+Attribute                                                                      Summary
+
+================================================   ===================================
+:ref:`general_nrbc <general_nrbc>`                                         The object.
+
+:ref:`turbo_specific_nrbc <turbo_specific_nrbc>`   The turbo-specific n.r.b.c. object.
+
+================================================   ===================================
+

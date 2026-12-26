@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.icemcfd_for_icepak, file.export.icemcfd_for_icepak
+
+.. _icemcfd_for_icepak:
+
+icemcfd_for_icepak
+==================
+
+.. _icemcfd_for_icepak_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`icemcfd_for_icepak <icemcfd_for_icepak>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.icemcfd_for_icepak
+
+.. rubric:: Arguments
+
+==============================   ================================
+
+Argument                                                  Summary
+
+==============================   ================================
+:ref:`file_name <file_name_1>`   The desired file name to export.
+
+==============================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.icemcfd_for_icepak(file_name="file-name")
+

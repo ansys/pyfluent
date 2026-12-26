@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.units_settings.units.<name>, setup.general.units_settings.units.<name>, solver_session.settings.setup.general.units_settings.units.<name>.unit_name, setup.general.units_settings.units.<name>.unit_name, solver_session.settings.setup.general.units_settings.units.<name>.scale_factor, setup.general.units_settings.units.<name>.scale_factor, solver_session.settings.setup.general.units_settings.units.<name>.offset, setup.general.units_settings.units.<name>.offset
+
+.. _units_item:
+
+units_item
+==========
+
+.. _units_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`units_settings <units_settings>`.\ :ref:`units <units>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.units_item
+
+.. rubric:: Attributes
+
+==================================   ==============
+
+Attribute                                   Summary
+
+==================================   ==============
+:ref:`offset <offset_5>`             Offset Factor.
+
+:ref:`scale_factor <scale_factor>`    Scale Factor.
+
+:ref:`unit_name <unit_name>`           Units Names.
+
+==================================   ==============
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.units_settings.units["name"].offset = 1.0
+   solver_session.settings.setup.general.units_settings.units["name"].scale_factor = 1.0
+   solver_session.settings.setup.general.units_settings.units["name"].unit_name = "name"
+

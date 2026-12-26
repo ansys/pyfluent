@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.contour.<name>.coloring.smooth, results.graphics.contour.<name>.coloring.smooth, solver_session.settings.results.graphics.contour.<name>.colorings.smooth, results.graphics.contour.<name>.colorings.smooth
+
+.. _smooth:
+
+smooth
+======
+
+.. _smooth_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`coloring <coloring_1>`.\ :ref:`smooth <smooth>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`colorings <colorings>`.\ :ref:`smooth <smooth>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smooth
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <smooth_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.contour["name"].coloring.smooth = True
+

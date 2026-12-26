@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.video.format, results.animations.playback.video.format
+
+.. _format_2:
+
+format
+======
+
+.. _format_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`video <video_1>`.\ :ref:`format <format_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.format_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.video.format = "mp4"  # one of: mp4, flv, avi, mov, mpeg
+

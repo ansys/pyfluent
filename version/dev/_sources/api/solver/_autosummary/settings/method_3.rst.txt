@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method.option, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method.option, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method.specific_heat, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method.specific_heat, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method.user_defined_function, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid.method.user_defined_function
+
+.. _method_3:
+
+method
+======
+
+.. _method_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`auxiliary_fluid <auxiliary_fluid>`.\ :ref:`method <method_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method_3
+
+.. rubric:: Attributes
+
+====================================================   ==============================================================================================
+
+Attribute                                                                                                                                     Summary
+
+====================================================   ==============================================================================================
+:ref:`option <option_24>`                                                                                        The auxiliary fluid property method.
+
+:ref:`specific_heat <specific_heat>`                                               The auxiliary fluid specific heat at constant pressure (Cp) value.
+
+:ref:`user_defined_function <user_defined_function>`   The UDF function providing auxiliary fluid enthalpy as a function of temperature and pressure.
+
+====================================================   ==============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.method.option = "name"
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.method.specific_heat = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.auxiliary_fluid.method.user_defined_function = "name"
+

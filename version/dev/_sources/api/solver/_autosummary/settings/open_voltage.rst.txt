@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.parameters.open_voltage, setup.models.echemistry.electrolysis.parameters.open_voltage, solver_session.settings.setup.models.pemfc.parameters.open_voltage, setup.models.pemfc.parameters.open_voltage
+
+.. _open_voltage:
+
+open_voltage
+============
+
+.. _open_voltage_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`parameters <parameters_4>`.\ :ref:`open_voltage <open_voltage>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`.\ :ref:`open_voltage <open_voltage>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open_voltage
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <open_voltage_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.open_voltage = 1.0
+

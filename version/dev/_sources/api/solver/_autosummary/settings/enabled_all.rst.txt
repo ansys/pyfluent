@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _enabled_all:
+
+enabled_all
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_all
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.flux_scaling(enabled_all=True, disabled_all=True, interface_name="name", scale=True)
+

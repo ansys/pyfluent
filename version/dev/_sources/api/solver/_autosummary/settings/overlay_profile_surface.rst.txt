@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.overlay_profile_surface, setup.profiles.overlay_profile_surface
+
+.. _overlay_profile_surface:
+
+overlay_profile_surface
+=======================
+
+.. _overlay_profile_surface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`overlay_profile_surface <overlay_profile_surface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.overlay_profile_surface
+
+.. rubric:: Arguments
+
+========================================   ========================
+
+Argument                                                    Summary
+
+========================================   ========================
+:ref:`field_contour <field_contour>`                Field contour?.
+
+:ref:`filed_variable <filed_variable>`              Field variable.
+
+:ref:`graphics_object <graphics_object>`           Graphics Object.
+
+:ref:`overlay <overlay_1>`                 Overlay profile surface.
+
+:ref:`profile_name <profile_name_4>`                  Profile name.
+
+========================================   ========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.overlay_profile_surface(overlay=True, profile_name="name", graphics_object="name", field_contour=True, filed_variable="name")
+

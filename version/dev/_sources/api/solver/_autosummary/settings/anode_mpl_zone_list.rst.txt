@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.anode.anode_mpl_zone.anode_mpl_zone_list, setup.models.pemfc.anode.anode_mpl_zone.anode_mpl_zone_list
+
+.. _anode_mpl_zone_list:
+
+anode_mpl_zone_list
+===================
+
+.. _anode_mpl_zone_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`anode <anode_1>`.\ :ref:`anode_mpl_zone <anode_mpl_zone>`.\ :ref:`anode_mpl_zone_list <anode_mpl_zone_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_mpl_zone_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.anode.anode_mpl_zone.anode_mpl_zone_list = ["name"]
+

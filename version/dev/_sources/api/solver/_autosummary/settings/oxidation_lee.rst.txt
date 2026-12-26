@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.oxidation_models.oxidation_lee, setup.models.species.soot.oxidation_models.oxidation_lee
+
+.. _oxidation_lee:
+
+oxidation_lee
+=============
+
+.. _oxidation_lee_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`oxidation_models <oxidation_models>`.\ :ref:`oxidation_lee <oxidation_lee>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.oxidation_lee
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.oxidation_models.oxidation_lee = True
+

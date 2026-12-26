@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cartesian.extent.z, design.design_tool.region.cartesian.extent.z, solver_session.settings.design.parameterize_and_explore.region.cartesian.extent.z, design.parameterize_and_explore.region.cartesian.extent.z, solver_session.settings.design.gradient_based.design_tool.region.cartesian.extent.z, design.gradient_based.design_tool.region.cartesian.extent.z
+
+.. _z_9:
+
+z
+=
+
+.. _z_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`extent <extent>`.\ :ref:`z <z_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`extent <extent>`.\ :ref:`z <z_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`extent <extent>`.\ :ref:`z <z_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.z_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <z_9_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cartesian.extent.z = [1.0]
+

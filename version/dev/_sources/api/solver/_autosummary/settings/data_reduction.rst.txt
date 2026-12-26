@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction, setup.models.discrete_phase.numerics.parcel_count_control.data_reduction, solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.across_injections_enabled, setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.across_injections_enabled, solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.min_parcel_count, setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.min_parcel_count
+
+.. _data_reduction:
+
+data_reduction
+==============
+
+.. _data_reduction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`parcel_count_control <parcel_count_control>`.\ :ref:`data_reduction <data_reduction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.data_reduction
+
+.. rubric:: Attributes
+
+============================================================   ===============================================================================
+
+Attribute                                                                                                                              Summary
+
+============================================================   ===============================================================================
+:ref:`across_injections_enabled <across_injections_enabled>`   Allows merging parcels from different injections if they use the same material.
+
+:ref:`min_parcel_count <min_parcel_count>`                       Sets the minimum number of parcels required above which reduction is applied.
+
+============================================================   ===============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.across_injections_enabled = True
+   solver_session.settings.setup.models.discrete_phase.numerics.parcel_count_control.data_reduction.min_parcel_count = 1
+

@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content, setup.turbomachinery.spectral_content, solver_session.settings.setup.turbomachinery.spectral_content.graphics, setup.turbomachinery.spectral_content.graphics
+
+.. _spectral_content:
+
+spectral_content
+================
+
+.. _spectral_content_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.spectral_content
+
+.. rubric:: Attributes
+
+==========================   ====================================================================================================================================================
+
+Attribute                                                                                                                                                                 Summary
+
+==========================   ====================================================================================================================================================
+:ref:`graphics <graphics>`   Graphics (post-processing) spectral content. Defines the Fourier coefficient data used for spectral post-processing of unsteady turbomachinery flow.
+
+==========================   ====================================================================================================================================================
+
+.. rubric:: Methods
+
+================================   ===================================================
+
+Method                                                                         Summary
+
+================================   ===================================================
+:ref:`delete_all <delete_all_3>`   Delete both graphics and phaselag spectral content.
+
+================================   ===================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.spectral_content.delete_all()
+

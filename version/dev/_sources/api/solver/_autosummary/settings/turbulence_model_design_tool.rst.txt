@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool, design.optimizer.turbulence_model_design_tool, solver_session.settings.design.optimizer.turbulence_model_design_tool.design_region, design.optimizer.turbulence_model_design_tool.design_region, solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables, design.optimizer.turbulence_model_design_tool.design_variables, solver_session.settings.design.optimizer.turbulence_model_design_tool.model, design.optimizer.turbulence_model_design_tool.model, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool, design.gradient_based.optimizer.turbulence_model_design_tool, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_region, design.gradient_based.optimizer.turbulence_model_design_tool.design_region, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model, design.gradient_based.optimizer.turbulence_model_design_tool.model
+
+.. _turbulence_model_design_tool:
+
+turbulence_model_design_tool
+============================
+
+.. _turbulence_model_design_tool_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence_model_design_tool
+
+.. rubric:: Attributes
+
+==========================================   ===============================================
+
+Attribute                                                                            Summary
+
+==========================================   ===============================================
+:ref:`design_region <design_region>`         Design zones for turbulence model optimization.
+
+:ref:`design_variables <design_variables>`       Turbulence model design variables settings.
+
+:ref:`model <model_10>`                                             Model management object.
+
+==========================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <turbulence_model_design_tool_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.design_region = ["name"]
+

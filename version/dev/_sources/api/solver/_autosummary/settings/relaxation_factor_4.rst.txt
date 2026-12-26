@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.relaxation_factor, solution.controls.relaxation_factor
+
+.. _relaxation_factor_4:
+
+relaxation_factor
+=================
+
+.. _relaxation_factor_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`relaxation_factor <relaxation_factor_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relaxation_factor_4
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.controls.relaxation_factor.get_object_names()
+   solver_session.settings.solution.controls.relaxation_factor["name"]
+

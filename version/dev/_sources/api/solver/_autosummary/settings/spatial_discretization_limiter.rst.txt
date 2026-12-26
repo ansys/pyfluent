@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter, solution.controls.advanced.expert.spatial_discretization_limiter, solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.limiter_type, solution.controls.advanced.expert.spatial_discretization_limiter.limiter_type, solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.cell_to_limiting, solution.controls.advanced.expert.spatial_discretization_limiter.cell_to_limiting, solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.limiter_filter, solution.controls.advanced.expert.spatial_discretization_limiter.limiter_filter
+
+.. _spatial_discretization_limiter:
+
+spatial_discretization_limiter
+==============================
+
+.. _spatial_discretization_limiter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`.\ :ref:`spatial_discretization_limiter <spatial_discretization_limiter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.spatial_discretization_limiter
+
+.. rubric:: Attributes
+
+==========================================   ========================
+
+Attribute                                                     Summary
+
+==========================================   ========================
+:ref:`cell_to_limiting <cell_to_limiting>`   Slope-limiter direction.
+
+:ref:`limiter_filter <limiter_filter>`        Enable limiter filter?.
+
+:ref:`limiter_type <limiter_type>`                Slope-limiter type.
+
+==========================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.cell_to_limiting = "cell-to-face"  # one of: cell-to-face, cell-to-cell, cell-to-node
+   solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.limiter_filter = True
+   solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.limiter_type = "default"  # one of: default, multi-dimensional, differentiable
+

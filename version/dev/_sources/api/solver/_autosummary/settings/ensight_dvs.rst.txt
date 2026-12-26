@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.ensight_dvs, file.export.ensight_dvs
+
+.. _ensight_dvs:
+
+ensight_dvs
+===========
+
+.. _ensight_dvs_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`ensight_dvs <ensight_dvs>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ensight_dvs
+
+.. rubric:: Arguments
+
+====================================   ==============================================================
+
+Argument                                                                                      Summary
+
+====================================   ==============================================================
+:ref:`cell_centered <cell_centered>`            Specifies whether export the cell center data values.
+
+:ref:`cell_zones <cell_zones>`                                                   Cell zone name list.
+
+:ref:`file_name <file_name_1>`                                       The desired file name to export.
+
+:ref:`quantities <quantities>`                                      The list of quantities to export.
+
+:ref:`scope <scope>`                   The scope of the export (volume, surface, surface-and-volume).
+
+:ref:`surfaces <surfaces_1>`                                                                 Surface.
+
+====================================   ==============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # scope: one of: surface-select, volume-select, surface-and-volume-select
+   solver_session.settings.file.export.ensight_dvs(file_name="file-name", scope="surface-select", cell_zones=["name"], surfaces=["name"], cell_centered=True, quantities=["name"])
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.icing.fensapice_drop_cproptype, setup.physics.boundaries.velocity_inlet.<name>.icing.fensapice_drop_cproptype, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.icing.fensapice_drop_cproptype, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.icing.fensapice_drop_cproptype, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.icing.fensapice_drop_cproptype, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.icing.fensapice_drop_cproptype, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.icing.fensapice_drop_cproptype, setup.boundary_conditions.velocity_inlet.<name>.icing.fensapice_drop_cproptype
+
+.. _fensapice_drop_cproptype_1:
+
+fensapice_drop_cproptype
+========================
+
+.. _fensapice_drop_cproptype_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`icing <icing_3>`.\ :ref:`fensapice_drop_cproptype <fensapice_drop_cproptype_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`icing <icing_3>`.\ :ref:`fensapice_drop_cproptype <fensapice_drop_cproptype_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`icing <icing_3>`.\ :ref:`fensapice_drop_cproptype <fensapice_drop_cproptype_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`icing <icing_3>`.\ :ref:`fensapice_drop_cproptype <fensapice_drop_cproptype_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fensapice_drop_cproptype_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fensapice_drop_cproptype_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].icing.fensapice_drop_cproptype = 1
+

@@ -1,0 +1,86 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>, design.design_tool.design_conditions.definitions.scaling.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.name, design.design_tool.design_conditions.definitions.scaling.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.surfaces, design.design_tool.design_conditions.definitions.scaling.<name>.surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.location, design.design_tool.design_conditions.definitions.scaling.<name>.location, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.scaling_type, design.design_tool.design_conditions.definitions.scaling.<name>.scaling_type, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.factor, design.design_tool.design_conditions.definitions.scaling.<name>.factor, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, design.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.origin, design.design_tool.design_conditions.definitions.scaling.<name>.origin, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.normal, design.design_tool.design_conditions.definitions.scaling.<name>.normal, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis, design.design_tool.design_conditions.definitions.scaling.<name>.axis, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_1, design.design_tool.design_conditions.definitions.scaling.<name>.axis_1, solver_session.settings.design.design_tool.design_conditions.definitions.scaling.<name>.axis_2, design.design_tool.design_conditions.definitions.scaling.<name>.axis_2, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.name, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.surfaces, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.location, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.location, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.scaling_type, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.scaling_type, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.factor, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.factor, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_factor, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.origin, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.origin, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.normal, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.normal, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_1, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_1, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_2, design.parameterize_and_explore.design_conditions.definitions.scaling.<name>.axis_2, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.surfaces, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.location, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.location, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.scaling_type, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.scaling_type, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.factor, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.factor, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_factor, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.origin, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.origin, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.normal, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.normal, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_1, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_1, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_2, design.gradient_based.design_tool.design_conditions.definitions.scaling.<name>.axis_2
+
+.. _scaling_1_item:
+
+scaling_item
+============
+
+.. _scaling_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`scaling <scaling_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`scaling <scaling_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`scaling <scaling_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scaling_1_item
+
+.. rubric:: Attributes
+
+==================================   ======================================================
+
+Attribute                                                                           Summary
+
+==================================   ======================================================
+:ref:`axis <axis_12>`                                                 Rotation axis vector.
+
+:ref:`axis_1 <axis_1_1>`                                            General scaling axis 1.
+
+:ref:`axis_2 <axis_2_1>`                                            General scaling axis 2.
+
+:ref:`axis_factor <axis_factor>`     Prescribed scaling factor for the various axis object.
+
+:ref:`factor <factor_3>`                                         Prescribed scaling factor.
+
+:ref:`location <location_6>`                                                    The object.
+
+:ref:`name <name_5>`                                                    Name of the object.
+
+:ref:`normal <normal_6>`                                 Scaling in-plane normal direction.
+
+:ref:`origin <origin_13>`                                       Scaling origin coordinates.
+
+:ref:`scaling_type <scaling_type>`                             Scaling transformation type.
+
+:ref:`surfaces <surfaces_1>`                                                       Surface.
+
+==================================   ======================================================
+
+.. rubric:: Methods
+
+==============================   ================================================================================
+
+Method                                                                                                    Summary
+
+==============================   ================================================================================
+:ref:`display <display_18>`                                                             Display design condition.
+
+:ref:`get_center <get_center>`   Set the origin fields to the coordinates of the center of the selected surfaces.
+
+==============================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <scaling_1_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].axis = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].axis_1 = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].axis_2 = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].name = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].normal = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].origin = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].scaling_type = "radial"  # one of: radial, in-plane, axial, general
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].surfaces = ["name"]
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].display()
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.scaling["name"].get_center()
+

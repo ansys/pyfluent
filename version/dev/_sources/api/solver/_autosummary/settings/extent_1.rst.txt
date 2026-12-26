@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cylindrical.extent, design.design_tool.region.cylindrical.extent, solver_session.settings.design.design_tool.region.cylindrical.extent.theta, design.design_tool.region.cylindrical.extent.theta, solver_session.settings.design.design_tool.region.cylindrical.extent.radial, design.design_tool.region.cylindrical.extent.radial, solver_session.settings.design.design_tool.region.cylindrical.extent.axial, design.design_tool.region.cylindrical.extent.axial, solver_session.settings.design.parameterize_and_explore.region.cylindrical.extent, design.parameterize_and_explore.region.cylindrical.extent, solver_session.settings.design.parameterize_and_explore.region.cylindrical.extent.theta, design.parameterize_and_explore.region.cylindrical.extent.theta, solver_session.settings.design.parameterize_and_explore.region.cylindrical.extent.radial, design.parameterize_and_explore.region.cylindrical.extent.radial, solver_session.settings.design.parameterize_and_explore.region.cylindrical.extent.axial, design.parameterize_and_explore.region.cylindrical.extent.axial, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.extent, design.gradient_based.design_tool.region.cylindrical.extent, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.extent.theta, design.gradient_based.design_tool.region.cylindrical.extent.theta, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.extent.radial, design.gradient_based.design_tool.region.cylindrical.extent.radial, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.extent.axial, design.gradient_based.design_tool.region.cylindrical.extent.axial
+
+.. _extent_1:
+
+extent
+======
+
+.. _extent_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`extent <extent_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`extent <extent_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`extent <extent_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.extent_1
+
+.. rubric:: Attributes
+
+========================   ============================
+
+Attribute                                       Summary
+
+========================   ============================
+:ref:`axial <axial_1>`      Design region axial extent.
+
+:ref:`radial <radial_2>`   Design region radial extent.
+
+:ref:`theta <theta_3>`      Design region theta extent.
+
+========================   ============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <extent_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cylindrical.extent.axial = [1.0]
+   solver_session.settings.design.design_tool.region.cylindrical.extent.radial = [1.0]
+   solver_session.settings.design.design_tool.region.cylindrical.extent.theta = [1.0]
+

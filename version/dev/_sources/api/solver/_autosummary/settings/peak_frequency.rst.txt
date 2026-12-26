@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency, setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.option, setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.value, setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.profile_name, setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.field_name, setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.udf, setup.physics.boundaries.velocity_inlet.<name>.multiphase.peak_frequency.udf, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.option, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.value, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.profile_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.field_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.udf, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.option, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.value, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.profile_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.field_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.udf, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.peak_frequency.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency, setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.option, setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.value, setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.profile_name, setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.field_name, setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.udf, setup.boundary_conditions.velocity_inlet.<name>.multiphase.peak_frequency.udf
+
+.. _peak_frequency:
+
+peak_frequency
+==============
+
+.. _peak_frequency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`peak_frequency <peak_frequency>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`peak_frequency <peak_frequency>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`peak_frequency <peak_frequency>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`peak_frequency <peak_frequency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.peak_frequency
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <peak_frequency_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.peak_frequency.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.peak_frequency.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.peak_frequency.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.peak_frequency.udf = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.peak_frequency.value = 1.0
+

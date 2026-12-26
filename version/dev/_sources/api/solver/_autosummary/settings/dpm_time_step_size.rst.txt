@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.dpm_time_step_size, setup.models.discrete_phase.general_settings.unsteady_tracking.dpm_time_step_size
+
+.. _dpm_time_step_size:
+
+dpm_time_step_size
+==================
+
+.. _dpm_time_step_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`.\ :ref:`unsteady_tracking <unsteady_tracking>`.\ :ref:`dpm_time_step_size <dpm_time_step_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dpm_time_step_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.dpm_time_step_size = 1.0
+

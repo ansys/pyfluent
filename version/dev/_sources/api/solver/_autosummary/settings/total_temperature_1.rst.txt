@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.option, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.option, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.value, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.value, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.profile_name, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.profile_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.field_name, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.field_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.udf, setup.physics.boundaries.mass_flow_inlet.<name>.thermal.total_temperature.udf, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.option, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.option, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.value, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.value, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.profile_name, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.profile_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.field_name, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.field_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.udf, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.udf, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.option, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.option, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.value, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.value, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.profile_name, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.profile_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.field_name, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.field_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.udf, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.thermal.total_temperature.udf, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.option, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.option, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.value, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.value, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.profile_name, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.profile_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.field_name, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.field_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.udf, setup.boundary_conditions.mass_flow_inlet.<name>.thermal.total_temperature.udf
+
+.. _total_temperature_1:
+
+total_temperature
+=================
+
+.. _total_temperature_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`.\ :ref:`total_temperature <total_temperature_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`.\ :ref:`total_temperature <total_temperature_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`.\ :ref:`total_temperature <total_temperature_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`thermal <thermal_3>`.\ :ref:`total_temperature <total_temperature_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.total_temperature_1
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <total_temperature_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].thermal.total_temperature.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].thermal.total_temperature.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].thermal.total_temperature.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].thermal.total_temperature.udf = "name"
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].thermal.total_temperature.value = 1.0
+

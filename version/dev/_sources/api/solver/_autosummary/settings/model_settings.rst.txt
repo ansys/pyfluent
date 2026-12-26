@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.model_settings, setup.models.species.partially_premixed_model_options.chemistry.model_settings, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.model_settings.operating_pressure, setup.models.species.partially_premixed_model_options.chemistry.model_settings.operating_pressure, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.model_settings.equilibrium_operating_pressure, setup.models.species.partially_premixed_model_options.chemistry.model_settings.equilibrium_operating_pressure
+
+.. _model_settings:
+
+model_settings
+==============
+
+.. _model_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`chemistry <chemistry>`.\ :ref:`model_settings <model_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_settings
+
+.. rubric:: Attributes
+
+======================================================================   =========
+
+Attribute                                                                  Summary
+
+======================================================================   =========
+:ref:`equilibrium_operating_pressure <equilibrium_operating_pressure>`   Pressure.
+
+:ref:`operating_pressure <operating_pressure_1>`                         Pressure.
+
+======================================================================   =========
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.model_settings.equilibrium_operating_pressure = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.model_settings.operating_pressure = 1.0
+

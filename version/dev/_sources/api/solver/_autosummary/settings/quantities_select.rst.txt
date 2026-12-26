@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _quantities_select:
+
+quantities_select
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.quantities_select
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # scope: one of: surface-select, volume-select, surface-and-volume-select, all-surface-and-volume-select
+   # quantities_select: one of: default, custom
+   solver_session.settings.file.export.visualize_output_options(scope="surface-select", cell_zones=["name"], surfaces=["name"], quantities_select="default", cell_centered=True, quantities=["name"])
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _z_scale:
+
+z_scale
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.z_scale
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.scale(x_scale=1.0, y_scale=1.0, z_scale=1.0)
+

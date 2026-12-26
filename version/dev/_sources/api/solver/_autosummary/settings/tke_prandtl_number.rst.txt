@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number, solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.option, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.option, solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.value, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.value, solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.user_defined, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.user_defined, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.option, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.option, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.value, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.value, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.user_defined, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.user_defined
+
+.. _tke_prandtl_number:
+
+tke_prandtl_number
+==================
+
+.. _tke_prandtl_number_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`tke_prandtl_number <tke_prandtl_number>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_epsilon <k_epsilon>`.\ :ref:`coefficients <coefficients_5>`.\ :ref:`tke_prandtl_number <tke_prandtl_number>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tke_prandtl_number
+
+.. rubric:: Attributes
+
+====================================   =============================================
+
+Attribute                                                                    Summary
+
+====================================   =============================================
+:ref:`option <option_5>`                                  TKE Prandtl number option.
+
+:ref:`user_defined <user_defined_2>`   User-Defined Function for TKE Prandtl number.
+
+:ref:`value <value_2>`                        Constant value for TKE Prandtl number.
+
+====================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <tke_prandtl_number_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.option = "constant"  # one of: constant, user-defined
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.user_defined = "name"
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.value = 1.0
+

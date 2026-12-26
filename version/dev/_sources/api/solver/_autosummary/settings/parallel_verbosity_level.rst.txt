@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.parallel.expert.parallel_verbosity_level, setup.models.discrete_phase.parallel.expert.parallel_verbosity_level
+
+.. _parallel_verbosity_level:
+
+parallel_verbosity_level
+========================
+
+.. _parallel_verbosity_level_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`parallel <parallel_1>`.\ :ref:`expert <expert_3>`.\ :ref:`parallel_verbosity_level <parallel_verbosity_level>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parallel_verbosity_level
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.parallel.expert.parallel_verbosity_level = 1
+

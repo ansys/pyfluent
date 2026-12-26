@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis, setup.reference_frames.<name>.initial_state.orientation.first_axis, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_from, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_from, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to, setup.reference_frames.<name>.initial_state.orientation.first_axis.axis_to
+
+.. _first_axis:
+
+first_axis
+==========
+
+.. _first_axis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`.\ :ref:`first_axis <first_axis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.first_axis
+
+.. rubric:: Attributes
+
+============================   =============================
+
+Attribute                                            Summary
+
+============================   =============================
+:ref:`axis_from <axis_from>`   The initial state properties.
+
+:ref:`axis_to <axis_to>`       The initial state properties.
+
+============================   =============================
+

@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _surface_name_list:
+
+surface_name_list
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_name_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # delimiter: one of: comma, space
+   # location: one of: cell-center, node
+   solver_session.settings.file.export.ascii(file_name="file-name", surface_name_list=["name"], delimiter="comma", quantities=["name"], location="cell-center")
+

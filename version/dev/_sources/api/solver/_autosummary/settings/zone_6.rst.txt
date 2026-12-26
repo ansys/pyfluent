@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.interpolated_data.zone, results.plot.interpolated_data.zone
+
+.. _zone_6:
+
+zone
+====
+
+.. _zone_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`interpolated_data <interpolated_data>`.\ :ref:`zone <zone_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_6
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.interpolated_data.zone = "name"
+

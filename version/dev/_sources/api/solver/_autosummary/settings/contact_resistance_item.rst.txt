@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.contact_resistance.<index>, setup.models.battery.advanced_models.contact_resistance.<index>, solver_session.settings.setup.models.battery.advanced_models.contact_resistance.<index>.zone_name, setup.models.battery.advanced_models.contact_resistance.<index>.zone_name, solver_session.settings.setup.models.battery.advanced_models.contact_resistance.<index>.value, setup.models.battery.advanced_models.contact_resistance.<index>.value
+
+.. _contact_resistance_item:
+
+contact_resistance_item
+=======================
+
+.. _contact_resistance_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`contact_resistance <contact_resistance>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.contact_resistance_item
+
+.. rubric:: Attributes
+
+==============================   =====================================
+
+Attribute                                                      Summary
+
+==============================   =====================================
+:ref:`value <value_17>`              Value in thread-real-pair object.
+
+:ref:`zone_name <zone_name_7>`   Zone name in thread-real-pair object.
+
+==============================   =====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance[0].value = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance[0].zone_name = "name"
+

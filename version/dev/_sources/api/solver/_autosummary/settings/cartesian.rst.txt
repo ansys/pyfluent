@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cartesian, design.design_tool.region.cartesian, solver_session.settings.design.design_tool.region.cartesian.extent, design.design_tool.region.cartesian.extent, solver_session.settings.design.design_tool.region.cartesian.conditions, design.design_tool.region.cartesian.conditions, solver_session.settings.design.parameterize_and_explore.region.cartesian, design.parameterize_and_explore.region.cartesian, solver_session.settings.design.parameterize_and_explore.region.cartesian.extent, design.parameterize_and_explore.region.cartesian.extent, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions, design.parameterize_and_explore.region.cartesian.conditions, solver_session.settings.design.gradient_based.design_tool.region.cartesian, design.gradient_based.design_tool.region.cartesian, solver_session.settings.design.gradient_based.design_tool.region.cartesian.extent, design.gradient_based.design_tool.region.cartesian.extent, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions, design.gradient_based.design_tool.region.cartesian.conditions
+
+.. _cartesian:
+
+cartesian
+=========
+
+.. _cartesian_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cartesian
+
+.. rubric:: Attributes
+
+==============================   ================================
+
+Attribute                                                 Summary
+
+==============================   ================================
+:ref:`conditions <conditions>`                 Region conditions.
+
+:ref:`extent <extent>`           Cartesian design region extents.
+
+==============================   ================================
+

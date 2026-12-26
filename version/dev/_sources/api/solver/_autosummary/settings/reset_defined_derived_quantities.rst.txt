@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _reset_defined_derived_quantities:
+
+reset_defined_derived_quantities
+================================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reset_defined_derived_quantities
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.data_file_options(reset_defined_derived_quantities=True, derived_quantities=["name"])
+

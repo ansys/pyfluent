@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.linear_combination.<name>.combination_type, design.observables.definitions.linear_combination.<name>.combination_type, solver_session.settings.design.gradient_based.observables.definitions.linear_combination.<name>.combination_type, design.gradient_based.observables.definitions.linear_combination.<name>.combination_type
+
+.. _combination_type:
+
+combination_type
+================
+
+.. _combination_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`combination_type <combination_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`linear_combination <linear_combination>`\ ``["name"]``.\ :ref:`combination_type <combination_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.combination_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <combination_type_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.linear_combination["name"].combination_type = "sum"  # one of: sum, product, average, mean-deviation, mean-variance, min, max
+

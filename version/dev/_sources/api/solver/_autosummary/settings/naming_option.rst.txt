@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.auto_options.naming_option, setup.mesh_interfaces.auto_options.naming_option
+
+.. _naming_option:
+
+naming_option
+=============
+
+.. _naming_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`auto_options <auto_options>`.\ :ref:`naming_option <naming_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.naming_option
+
+.. rubric:: Arguments
+
+======================================================================================   ====================================================================
+
+Argument                                                                                                                                              Summary
+
+======================================================================================   ====================================================================
+:ref:`change_all_one_to_one_interfaces_names <change_all_one_to_one_interfaces_names>`   Apply the new naming option to existing one-to-one mesh interfaces?.
+
+:ref:`option <option_56>`                                                                                                 (0) basic:           name-prefix:##
+
+======================================================================================   ====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # option: one of: basic, name-based, ID-based, adjacency-based
+   solver_session.settings.setup.mesh_interfaces.auto_options.naming_option(option="basic", change_all_one_to_one_interfaces_names=True)
+

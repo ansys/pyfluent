@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.vector_setting, results.graphics.particle_track.<name>.vector_setting, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.style, results.graphics.particle_track.<name>.vector_setting.style, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.vector_of, results.graphics.particle_track.<name>.vector_setting.vector_of, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.variable_length, results.graphics.particle_track.<name>.vector_setting.variable_length, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.vector_length, results.graphics.particle_track.<name>.vector_setting.vector_length, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.constant_length, results.graphics.particle_track.<name>.vector_setting.constant_length, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.scale, results.graphics.particle_track.<name>.vector_setting.scale, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.length_to_head_ratio, results.graphics.particle_track.<name>.vector_setting.length_to_head_ratio, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.constant_color, results.graphics.particle_track.<name>.vector_setting.constant_color, solver_session.settings.results.graphics.particle_track.<name>.vector_setting.color, results.graphics.particle_track.<name>.vector_setting.color
+
+.. _vector_setting:
+
+vector_setting
+==============
+
+.. _vector_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`vector_setting <vector_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vector_setting
+
+.. rubric:: Attributes
+
+====================================================   ====================================
+
+Attribute                                                                           Summary
+
+====================================================   ====================================
+:ref:`color <color_11>`                                                          The Color.
+
+:ref:`constant_color <constant_color_1>`                     Enable Constant Color Setting.
+
+:ref:`constant_length <constant_length_1>`                            Length of the vector.
+
+:ref:`length_to_head_ratio <length_to_head_ratio_1>`    Length to head ratio of the vector.
+
+:ref:`scale <scale_6>`                                                               Scale.
+
+:ref:`style <style_5>`                                                       'style' child.
+
+:ref:`variable_length <variable_length_1>`             The variable length based on Vector.
+
+:ref:`vector_length <vector_length_1>`                    Specifies whether Contant-length.
+
+:ref:`vector_of <vector_of_1>`                                     The category of Vectors.
+
+====================================================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.color = "name"
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.constant_color = True
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.constant_length = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.length_to_head_ratio = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.scale = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.style = "name"
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.variable_length = "name"
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.vector_length = True
+   solver_session.settings.results.graphics.particle_track["name"].vector_setting.vector_of = "name"
+

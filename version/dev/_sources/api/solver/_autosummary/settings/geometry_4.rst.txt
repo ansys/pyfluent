@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.dimensions, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.dimensions
+
+.. _geometry_4:
+
+geometry
+========
+
+.. _geometry_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometry_4
+
+.. rubric:: Attributes
+
+========================================   ===================================================
+
+Attribute                                                                              Summary
+
+========================================   ===================================================
+:ref:`dimensions <dimensions>`                Check the auto-computed dimensions of this core.
+
+:ref:`flow_directions <flow_directions>`            Flow directions for a heat exchanger core.
+
+:ref:`layout <layout>`                     Tube bank pass and row/column counts for this core.
+
+========================================   ===================================================
+

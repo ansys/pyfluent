@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.options, setup.models.echemistry.electrolysis.options, solver_session.settings.setup.models.echemistry.electrolysis.options.phases, setup.models.echemistry.electrolysis.options.phases, solver_session.settings.setup.models.echemistry.electrolysis.options.device_type, setup.models.echemistry.electrolysis.options.device_type, solver_session.settings.setup.models.echemistry.electrolysis.options.mea_model, setup.models.echemistry.electrolysis.options.mea_model, solver_session.settings.setup.models.echemistry.electrolysis.options.source_enabled, setup.models.echemistry.electrolysis.options.source_enabled, solver_session.settings.setup.models.echemistry.electrolysis.options.butlervolmer_rate, setup.models.echemistry.electrolysis.options.butlervolmer_rate, solver_session.settings.setup.models.echemistry.electrolysis.options.multidiff_enabled, setup.models.echemistry.electrolysis.options.multidiff_enabled, solver_session.settings.setup.models.echemistry.electrolysis.options.halfcell_voltage, setup.models.echemistry.electrolysis.options.halfcell_voltage, solver_session.settings.setup.models.echemistry.electrolysis.options.osmotic_drag, setup.models.echemistry.electrolysis.options.osmotic_drag, solver_session.settings.setup.models.echemistry.electrolysis.options.capillary_pressure, setup.models.echemistry.electrolysis.options.capillary_pressure, solver_session.settings.setup.models.echemistry.electrolysis.options.reaction_heat, setup.models.echemistry.electrolysis.options.reaction_heat, solver_session.settings.setup.models.echemistry.electrolysis.options.phase_change, setup.models.echemistry.electrolysis.options.phase_change, solver_session.settings.setup.models.echemistry.electrolysis.options.water_content, setup.models.echemistry.electrolysis.options.water_content, solver_session.settings.setup.models.echemistry.electrolysis.options.flow_separator, setup.models.echemistry.electrolysis.options.flow_separator, solver_session.settings.setup.models.echemistry.electrolysis.options.bc_type, setup.models.echemistry.electrolysis.options.bc_type, solver_session.settings.setup.models.echemistry.electrolysis.options.tot_voltage, setup.models.echemistry.electrolysis.options.tot_voltage, solver_session.settings.setup.models.echemistry.electrolysis.options.tot_current, setup.models.echemistry.electrolysis.options.tot_current
+
+.. _options_5:
+
+options
+=======
+
+.. _options_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`options <options_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_5
+
+.. rubric:: Attributes
+
+==============================================   ===============================================================
+
+Attribute                                                                                                Summary
+
+==============================================   ===============================================================
+:ref:`bc_type <bc_type>`                                                               Electrical boundary type.
+
+:ref:`butlervolmer_rate <butlervolmer_rate>`                                             Use Butler-Volmer Rate.
+
+:ref:`capillary_pressure <capillary_pressure>`                                Include Capillary Pressure Effect.
+
+:ref:`device_type <device_type>`                                                                    Device type.
+
+:ref:`flow_separator <flow_separator>`           Block convective flow through the membrane (electrolyte) zones.
+
+:ref:`halfcell_voltage <halfcell_voltage>`                                           Enable Half-Cell Potential.
+
+:ref:`mea_model <mea_model>`                                                          MEA layer modeling method.
+
+:ref:`multidiff_enabled <multidiff_enabled>`                                   Enable Multi-Component Diffusion.
+
+:ref:`osmotic_drag <osmotic_drag>`                                                  Include Osmotic Drag Effect.
+
+:ref:`phase_change <phase_change>`                                                   Include Water Phase Change.
+
+:ref:`phases <phases_1>`                                                             Single phase or multiphase.
+
+:ref:`reaction_heat <reaction_heat>`                                                      Include Reaction Heat.
+
+:ref:`source_enabled <source_enabled>`                                         Include Electrochemistry Sources.
+
+:ref:`tot_current <tot_current>`                                                         Total Cell Current (A).
+
+:ref:`tot_voltage <tot_voltage>`                                                         Total Cell Voltage (V).
+
+:ref:`water_content <water_content>`                                   Include Water Content Transport Equation.
+
+==============================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.options.bc_type = "Set up in BC panel"  # one of: Set up in BC panel, Total voltage, Total current
+   solver_session.settings.setup.models.echemistry.electrolysis.options.butlervolmer_rate = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.capillary_pressure = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.device_type = "PEM electrolysis"  # one of: PEM electrolysis, AEM electrolysis, H2 pump, PEM Fuel Cell, High temperature PEM electrolysis, SOFC, SOEC, Customized
+   solver_session.settings.setup.models.echemistry.electrolysis.options.flow_separator = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.halfcell_voltage = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.mea_model = "Resolved"  # one of: Resolved, Unresolved 0D, Unresolved 1D
+   solver_session.settings.setup.models.echemistry.electrolysis.options.multidiff_enabled = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.osmotic_drag = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.phase_change = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.phases = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.reaction_heat = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.source_enabled = True
+   solver_session.settings.setup.models.echemistry.electrolysis.options.tot_current = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.options.tot_voltage = 1.0
+   solver_session.settings.setup.models.echemistry.electrolysis.options.water_content = True
+

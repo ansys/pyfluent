@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.edc_options.edc_constant_coefficient_options, setup.models.species.edc_options.edc_constant_coefficient_options, solver_session.settings.setup.models.species.edc_options.edc_constant_coefficient_options.volume_fraction_constant, setup.models.species.edc_options.edc_constant_coefficient_options.volume_fraction_constant, solver_session.settings.setup.models.species.edc_options.edc_constant_coefficient_options.time_scale_constant, setup.models.species.edc_options.edc_constant_coefficient_options.time_scale_constant
+
+.. _edc_constant_coefficient_options:
+
+edc_constant_coefficient_options
+================================
+
+.. _edc_constant_coefficient_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`edc_options <edc_options>`.\ :ref:`edc_constant_coefficient_options <edc_constant_coefficient_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.edc_constant_coefficient_options
+
+.. rubric:: Attributes
+
+==========================================================   =============================
+
+Attribute                                                                          Summary
+
+==========================================================   =============================
+:ref:`time_scale_constant <time_scale_constant>`                  The time scale constant.
+
+:ref:`volume_fraction_constant <volume_fraction_constant>`   The Volume fraction constant.
+
+==========================================================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.edc_options.edc_constant_coefficient_options.time_scale_constant = 1.0
+   solver_session.settings.setup.models.species.edc_options.edc_constant_coefficient_options.volume_fraction_constant = 1.0
+

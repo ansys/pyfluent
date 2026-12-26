@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.scale, results.graphics.windows.scale, solver_session.settings.results.graphics.windows.scale.border, results.graphics.windows.scale.border, solver_session.settings.results.graphics.windows.scale.bottom, results.graphics.windows.scale.bottom, solver_session.settings.results.graphics.windows.scale.clear, results.graphics.windows.scale.clear, solver_session.settings.results.graphics.windows.scale.format, results.graphics.windows.scale.format, solver_session.settings.results.graphics.windows.scale.font_size, results.graphics.windows.scale.font_size, solver_session.settings.results.graphics.windows.scale.left, results.graphics.windows.scale.left, solver_session.settings.results.graphics.windows.scale.margin, results.graphics.windows.scale.margin, solver_session.settings.results.graphics.windows.scale.right, results.graphics.windows.scale.right, solver_session.settings.results.graphics.windows.scale.top, results.graphics.windows.scale.top, solver_session.settings.results.graphics.windows.scale.visible, results.graphics.windows.scale.visible
+
+.. _scale_9:
+
+scale
+=====
+
+.. _scale_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`scale <scale_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scale_9
+
+.. rubric:: Attributes
+
+==============================   =================================================================
+
+Attribute                                                                                  Summary
+
+==============================   =================================================================
+:ref:`border <border_2>`         Enable/disable drawing of a border around the color scale window.
+
+:ref:`bottom <bottom_2>`                            The bottom boundary of the color scale window.
+
+:ref:`clear <clear_2>`                                       The transparency of the scale window.
+
+:ref:`font_size <font_size_1>`                            The font size of the color scale window.
+
+:ref:`format <format_1>`                 The number format of the color scale window (e.g. %0.2e).
+
+:ref:`left <left_2>`                                  The left boundary of the color scale window.
+
+:ref:`margin <margin>`                                       The margin of the color scale window.
+
+:ref:`right <right_5>`                               The right boundary of the color scale window.
+
+:ref:`top <top_2>`                                     The top boundary of the color scale window.
+
+:ref:`visible <visible_4>`                    Enable/disable visibility of the color scale window.
+
+==============================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.scale.border = True
+   solver_session.settings.results.graphics.windows.scale.bottom = 1.0
+   solver_session.settings.results.graphics.windows.scale.clear = True
+   solver_session.settings.results.graphics.windows.scale.font_size = 1.0
+   solver_session.settings.results.graphics.windows.scale.format = "name"
+   solver_session.settings.results.graphics.windows.scale.left = 1.0
+   solver_session.settings.results.graphics.windows.scale.margin = 1.0
+   solver_session.settings.results.graphics.windows.scale.right = 1.0
+   solver_session.settings.results.graphics.windows.scale.top = 1.0
+   solver_session.settings.results.graphics.windows.scale.visible = True
+

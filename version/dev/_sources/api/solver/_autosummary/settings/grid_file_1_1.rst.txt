@@ -1,0 +1,10 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _grid_file_1_1:
+
+grid_file
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.grid_file_1_1
+

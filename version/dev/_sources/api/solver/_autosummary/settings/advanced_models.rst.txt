@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models, setup.models.battery.advanced_models, solver_session.settings.setup.models.battery.advanced_models.contact_resistance, setup.models.battery.advanced_models.contact_resistance, solver_session.settings.setup.models.battery.advanced_models.contact_resistance_locations, setup.models.battery.advanced_models.contact_resistance_locations, solver_session.settings.setup.models.battery.advanced_models.orthotropic_k, setup.models.battery.advanced_models.orthotropic_k, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model, setup.models.battery.advanced_models.thermal_abuse_model, solver_session.settings.setup.models.battery.advanced_models.capacity_fade_model, setup.models.battery.advanced_models.capacity_fade_model, solver_session.settings.setup.models.battery.advanced_models.life_model, setup.models.battery.advanced_models.life_model, solver_session.settings.setup.models.battery.advanced_models.swelling_model, setup.models.battery.advanced_models.swelling_model, solver_session.settings.setup.models.battery.advanced_models.venting_model, setup.models.battery.advanced_models.venting_model, solver_session.settings.setup.models.battery.advanced_models.particle_ejecta_model, setup.models.battery.advanced_models.particle_ejecta_model, solver_session.settings.setup.models.battery.advanced_models.udf_hooks, setup.models.battery.advanced_models.udf_hooks
+
+.. _advanced_models:
+
+advanced_models
+===============
+
+.. _advanced_models_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advanced_models
+
+.. rubric:: Attributes
+
+==================================================================   =======================================================
+
+Attribute                                                                                                            Summary
+
+==================================================================   =======================================================
+:ref:`capacity_fade_model <capacity_fade_model>`                                                        Capacity fade model.
+
+:ref:`contact_resistance <contact_resistance>`                                                   Contact resistance regions.
+
+:ref:`contact_resistance_locations <contact_resistance_locations>`                               Contact resistance regions.
+
+:ref:`life_model <life_model>`                                                                 Empirical battery life model.
+
+:ref:`orthotropic_k <orthotropic_k>`                                 Parameters related to orthotropic thermal conductivity.
+
+:ref:`particle_ejecta_model <particle_ejecta_model>`                                         Particle ejecta model settings.
+
+:ref:`swelling_model <swelling_model_1>`                                          Battery swelling model related parameters.
+
+:ref:`thermal_abuse_model <thermal_abuse_model>`                                     Thermal abuse model related parameters.
+
+:ref:`udf_hooks <udf_hooks>`                                                             Hook up battery model related UDFs.
+
+:ref:`venting_model <venting_model>`                                                                 Venting model settings.
+
+==================================================================   =======================================================
+

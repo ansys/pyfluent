@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings, setup.boundary_conditions.settings, solver_session.settings.setup.boundary_conditions.settings.degassing_verbosity, setup.boundary_conditions.settings.degassing_verbosity, solver_session.settings.setup.boundary_conditions.settings.mass_flow, setup.boundary_conditions.settings.mass_flow, solver_session.settings.setup.boundary_conditions.settings.pressure_outlet, setup.boundary_conditions.settings.pressure_outlet, solver_session.settings.setup.boundary_conditions.settings.pressure_far_field, setup.boundary_conditions.settings.pressure_far_field, solver_session.settings.setup.boundary_conditions.settings.physical_velocity_porous_formulation, setup.boundary_conditions.settings.physical_velocity_porous_formulation, solver_session.settings.setup.boundary_conditions.settings.target_mass_flow_rate_settings, setup.boundary_conditions.settings.target_mass_flow_rate_settings, solver_session.settings.setup.boundary_conditions.settings.advanced, setup.boundary_conditions.settings.advanced, solver_session.settings.setup.boundary_conditions.settings.periodic_conditions, setup.boundary_conditions.settings.periodic_conditions
+
+.. _settings_1:
+
+settings
+========
+
+.. _settings_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_1
+
+.. rubric:: Attributes
+
+==================================================================================   ======================================================================================================
+
+Attribute                                                                                                                                                                           Summary
+
+==================================================================================   ======================================================================================================
+:ref:`advanced <advanced_3>`                                                                                                                         Control settings while doing BC setup.
+
+:ref:`degassing_verbosity <degassing_verbosity>`                                     The verbosity level of the total mass flow rate at the degassing boundary. The acceptable values are:.
+
+:ref:`mass_flow <mass_flow>`                                                                                                                         Method for setting the mass flow rate.
+
+:ref:`periodic_conditions <periodic_conditions>`                                                                                                   The periodic boundary conditions object.
+
+:ref:`physical_velocity_porous_formulation <physical_velocity_porous_formulation>`                     Enables the physical velocity (rather than superficial velocity) porous formulation.
+
+:ref:`pressure_far_field <pressure_far_field_2>`                                                                                              Presure-far-field boundary-condition options.
+
+:ref:`pressure_outlet <pressure_outlet_2>`                                                                                     Pressure specification method on pressure-outlet boundaries.
+
+:ref:`target_mass_flow_rate_settings <target_mass_flow_rate_settings>`                                                                          The targeted mass flow rate setting object.
+
+==================================================================================   ======================================================================================================
+
+.. rubric:: Methods
+
+============================================================   =================================================
+
+Method                                                                                                   Summary
+
+============================================================   =================================================
+:ref:`detect_boundary_advection <detect_boundary_advection>`   Detect and set boundary advection at solid walls.
+
+============================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.degassing_verbosity = 1
+   solver_session.settings.setup.boundary_conditions.settings.mass_flow = True
+   solver_session.settings.setup.boundary_conditions.settings.physical_velocity_porous_formulation = True
+
+   solver_session.settings.setup.boundary_conditions.settings.detect_boundary_advection()
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _height_3:
+
+height
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.height_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.aspect_ratio(width=1.0, height=1.0)
+

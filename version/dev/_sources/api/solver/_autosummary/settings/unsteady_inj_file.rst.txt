@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file, setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file.start_at_flow_time_in_unsteady_inj_file, setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file.start_at_flow_time_in_unsteady_inj_file, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file.interval_to_repeat_in_unsteady_inj_file, setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file.interval_to_repeat_in_unsteady_inj_file
+
+.. _unsteady_inj_file:
+
+unsteady_inj_file
+=================
+
+.. _unsteady_inj_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`unsteady_inj_file <unsteady_inj_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unsteady_inj_file
+
+.. rubric:: Attributes
+
+========================================================================================   ========================
+
+Attribute                                                                                                   Summary
+
+========================================================================================   ========================
+:ref:`interval_to_repeat_in_unsteady_inj_file <interval_to_repeat_in_unsteady_inj_file>`   Repeat Interval in File.
+
+:ref:`start_at_flow_time_in_unsteady_inj_file <start_at_flow_time_in_unsteady_inj_file>`   Start Flow-time in File.
+
+========================================================================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.unsteady_inj_file.interval_to_repeat_in_unsteady_inj_file = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.unsteady_inj_file.start_at_flow_time_in_unsteady_inj_file = 1.0
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega, setup.models.turbulence.k_omega, solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction, setup.models.turbulence.k_omega.k_omega_low_re_correction, solver_session.settings.setup.models.turbulence.k_omega.k_omega_shear_correction, setup.models.turbulence.k_omega.k_omega_shear_correction, solver_session.settings.setup.models.turbulence.k_omega.coefficients, setup.models.turbulence.k_omega.coefficients
+
+.. _k_omega:
+
+k_omega
+=======
+
+.. _k_omega_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.k_omega
+
+.. rubric:: Attributes
+
+============================================================   ========================================================
+
+Attribute                                                                                                       Summary
+
+============================================================   ========================================================
+:ref:`coefficients <coefficients_4>`                                                                Coefficients group.
+
+:ref:`k_omega_low_re_correction <k_omega_low_re_correction>`                               Low-Re Corrections settings.
+
+:ref:`k_omega_shear_correction <k_omega_shear_correction>`     Enable/disable the k-omega shear-flow correction option.
+
+============================================================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.k_omega_shear_correction = True
+

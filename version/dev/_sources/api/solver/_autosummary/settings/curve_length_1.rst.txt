@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.plot_direction.curve_length, results.plot.xy_plot.<name>.plot_direction.curve_length, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.curve_length.option, results.plot.xy_plot.<name>.plot_direction.curve_length.option, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.curve_length.default, results.plot.xy_plot.<name>.plot_direction.curve_length.default, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.curve_length.reverse, results.plot.xy_plot.<name>.plot_direction.curve_length.reverse
+
+.. _curve_length_1:
+
+curve_length
+============
+
+.. _curve_length_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`plot_direction <plot_direction_1>`.\ :ref:`curve_length <curve_length_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.curve_length_1
+
+.. rubric:: Attributes
+
+==========================   ================
+
+Attribute                             Summary
+
+==========================   ================
+:ref:`default <default>`     'default' child.
+
+:ref:`option <option_2>`      'option' child.
+
+:ref:`reverse <reverse_2>`   'reverse' child.
+
+==========================   ================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].plot_direction.curve_length.default = True
+   solver_session.settings.results.plot.xy_plot["name"].plot_direction.curve_length.option = "name"
+   solver_session.settings.results.plot.xy_plot["name"].plot_direction.curve_length.reverse = True
+

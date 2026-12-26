@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.list_profiles, setup.profiles.list_profiles
+
+.. _list_profiles:
+
+list_profiles
+=============
+
+.. _list_profiles_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`list_profiles <list_profiles>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_profiles
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.list_profiles()
+

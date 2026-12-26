@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives.definitions.<name>, design.design_tool.objectives.definitions.<name>, solver_session.settings.design.design_tool.objectives.definitions.<name>.observable, design.design_tool.objectives.definitions.<name>.observable, solver_session.settings.design.design_tool.objectives.definitions.<name>.value, design.design_tool.objectives.definitions.<name>.value, solver_session.settings.design.design_tool.objectives.definitions.<name>.step_direction, design.design_tool.objectives.definitions.<name>.step_direction, solver_session.settings.design.design_tool.objectives.definitions.<name>.target_change, design.design_tool.objectives.definitions.<name>.target_change, solver_session.settings.design.design_tool.objectives.definitions.<name>.change_as_percentage, design.design_tool.objectives.definitions.<name>.change_as_percentage, solver_session.settings.design.design_tool.objectives.definitions.<name>.weight, design.design_tool.objectives.definitions.<name>.weight, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>, design.parameterize_and_explore.objectives.definitions.<name>, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.observable, design.parameterize_and_explore.objectives.definitions.<name>.observable, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.value, design.parameterize_and_explore.objectives.definitions.<name>.value, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.step_direction, design.parameterize_and_explore.objectives.definitions.<name>.step_direction, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.target_change, design.parameterize_and_explore.objectives.definitions.<name>.target_change, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.change_as_percentage, design.parameterize_and_explore.objectives.definitions.<name>.change_as_percentage, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.weight, design.parameterize_and_explore.objectives.definitions.<name>.weight, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>, design.gradient_based.design_tool.objectives.definitions.<name>, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.observable, design.gradient_based.design_tool.objectives.definitions.<name>.observable, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.value, design.gradient_based.design_tool.objectives.definitions.<name>.value, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.step_direction, design.gradient_based.design_tool.objectives.definitions.<name>.step_direction, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.target_change, design.gradient_based.design_tool.objectives.definitions.<name>.target_change, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.change_as_percentage, design.gradient_based.design_tool.objectives.definitions.<name>.change_as_percentage, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.weight, design.gradient_based.design_tool.objectives.definitions.<name>.weight
+
+.. _definitions_1_item:
+
+definitions_item
+================
+
+.. _definitions_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.definitions_1_item
+
+.. rubric:: Attributes
+
+==================================================   ===============================================================
+
+Attribute                                                                                                    Summary
+
+==================================================   ===============================================================
+:ref:`change_as_percentage <change_as_percentage>`                       Changes target change amount as percentage.
+
+:ref:`observable <observable_3>`                                                                    Observable name.
+
+:ref:`step_direction <step_direction>`                                                      Design change direction.
+
+:ref:`target_change <target_change>`                                                           Target change amount.
+
+:ref:`value <value_40>`                                                                             Objective value.
+
+:ref:`weight <weight_6>`                             Weight associated with the objective for multiobjective design.
+
+==================================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <definitions_1_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.definitions["name"].change_as_percentage = True
+   solver_session.settings.design.design_tool.objectives.definitions["name"].observable = "name"
+   solver_session.settings.design.design_tool.objectives.definitions["name"].step_direction = "target-change-in-value"  # one of: target-change-in-value, increase-value, decrease-value, none
+   solver_session.settings.design.design_tool.objectives.definitions["name"].target_change = 1.0
+   solver_session.settings.design.design_tool.objectives.definitions["name"].value = 1.0
+   solver_session.settings.design.design_tool.objectives.definitions["name"].weight = 1.0
+

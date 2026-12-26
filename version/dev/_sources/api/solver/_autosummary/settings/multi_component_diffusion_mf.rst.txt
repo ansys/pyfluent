@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.options.multi_component_diffusion_mf, setup.models.species.options.multi_component_diffusion_mf
+
+.. _multi_component_diffusion_mf:
+
+multi_component_diffusion_mf
+============================
+
+.. _multi_component_diffusion_mf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`options <options_2>`.\ :ref:`multi_component_diffusion_mf <multi_component_diffusion_mf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multi_component_diffusion_mf
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.models.species.options.multi_component_diffusion_mf.get_object_names()
+   solver_session.settings.setup.models.species.options.multi_component_diffusion_mf["name"]
+

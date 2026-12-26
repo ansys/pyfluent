@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.vbm.<name>.vbm_rotor_name, solution.report_definitions.vbm.<name>.vbm_rotor_name
+
+.. _vbm_rotor_name:
+
+vbm_rotor_name
+==============
+
+.. _vbm_rotor_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`vbm <vbm>`\ ``["name"]``.\ :ref:`vbm_rotor_name <vbm_rotor_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vbm_rotor_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.vbm["name"].vbm_rotor_name = "name"
+

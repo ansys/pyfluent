@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cylindrical.coordinate_system, design.design_tool.region.cylindrical.coordinate_system, solver_session.settings.design.design_tool.region.cylindrical.coordinate_system.origin, design.design_tool.region.cylindrical.coordinate_system.origin, solver_session.settings.design.design_tool.region.cylindrical.coordinate_system.axis, design.design_tool.region.cylindrical.coordinate_system.axis, solver_session.settings.design.design_tool.region.cylindrical.coordinate_system.radial, design.design_tool.region.cylindrical.coordinate_system.radial, solver_session.settings.design.parameterize_and_explore.region.cylindrical.coordinate_system, design.parameterize_and_explore.region.cylindrical.coordinate_system, solver_session.settings.design.parameterize_and_explore.region.cylindrical.coordinate_system.origin, design.parameterize_and_explore.region.cylindrical.coordinate_system.origin, solver_session.settings.design.parameterize_and_explore.region.cylindrical.coordinate_system.axis, design.parameterize_and_explore.region.cylindrical.coordinate_system.axis, solver_session.settings.design.parameterize_and_explore.region.cylindrical.coordinate_system.radial, design.parameterize_and_explore.region.cylindrical.coordinate_system.radial, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.coordinate_system, design.gradient_based.design_tool.region.cylindrical.coordinate_system, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.coordinate_system.origin, design.gradient_based.design_tool.region.cylindrical.coordinate_system.origin, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.coordinate_system.axis, design.gradient_based.design_tool.region.cylindrical.coordinate_system.axis, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.coordinate_system.radial, design.gradient_based.design_tool.region.cylindrical.coordinate_system.radial
+
+.. _coordinate_system_2:
+
+coordinate_system
+=================
+
+.. _coordinate_system_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`coordinate_system <coordinate_system_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`coordinate_system <coordinate_system_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`coordinate_system <coordinate_system_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coordinate_system_2
+
+.. rubric:: Attributes
+
+=========================   ============================================
+
+Attribute                                                        Summary
+
+=========================   ============================================
+:ref:`axis <axis_11>`         Cylindrical design region axis definition.
+
+:ref:`origin <origin_11>`   Cylindrical design region origin definition.
+
+:ref:`radial <radial_1>`    Cylindrical design region radial definition.
+
+=========================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <coordinate_system_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cylindrical.coordinate_system.axis = [1.0]
+   solver_session.settings.design.design_tool.region.cylindrical.coordinate_system.origin = [1.0]
+   solver_session.settings.design.design_tool.region.cylindrical.coordinate_system.radial = [1.0]
+

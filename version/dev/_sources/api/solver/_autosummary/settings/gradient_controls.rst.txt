@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.methods.gradient_controls, solution.controls.contact_solution_controls.methods.gradient_controls, solver_session.settings.solution.controls.contact_solution_controls.methods.gradient_controls.gradient_controls, solution.controls.contact_solution_controls.methods.gradient_controls.gradient_controls, solver_session.settings.solution.controls.contact_solution_controls.methods.gradient_controls.specify_gradient_method, solution.controls.contact_solution_controls.methods.gradient_controls.specify_gradient_method
+
+.. _gradient_controls:
+
+gradient_controls
+=================
+
+.. _gradient_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`methods <methods_3>`.\ :ref:`gradient_controls <gradient_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gradient_controls
+
+.. rubric:: Attributes
+
+========================================================   =================================================================
+
+Attribute                                                                                                            Summary
+
+========================================================   =================================================================
+:ref:`gradient_controls <gradient_controls_1>`             Enable/disable gradient method for solver stability and accuracy.
+
+:ref:`specify_gradient_method <specify_gradient_method>`                  Gradient method for solver stability and accuracy.
+
+========================================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.methods.gradient_controls.gradient_controls = True
+   solver_session.settings.solution.controls.contact_solution_controls.methods.gradient_controls.specify_gradient_method = 1
+

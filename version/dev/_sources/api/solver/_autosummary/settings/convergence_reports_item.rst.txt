@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>, solution.monitor.convergence_conditions.convergence_reports.<name>, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.name, solution.monitor.convergence_conditions.convergence_reports.<name>.name, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.previous_values_to_consider, solution.monitor.convergence_conditions.convergence_reports.<name>.previous_values_to_consider, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.initial_values_to_ignore, solution.monitor.convergence_conditions.convergence_reports.<name>.initial_values_to_ignore, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.iteration_at_creation_or_edit, solution.monitor.convergence_conditions.convergence_reports.<name>.iteration_at_creation_or_edit, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.stop_criterion, solution.monitor.convergence_conditions.convergence_reports.<name>.stop_criterion, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.report_defs, solution.monitor.convergence_conditions.convergence_reports.<name>.report_defs, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.print, solution.monitor.convergence_conditions.convergence_reports.<name>.print, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.plot, solution.monitor.convergence_conditions.convergence_reports.<name>.plot, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.cov, solution.monitor.convergence_conditions.convergence_reports.<name>.cov, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.active, solution.monitor.convergence_conditions.convergence_reports.<name>.active, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.x_label, solution.monitor.convergence_conditions.convergence_reports.<name>.x_label, solver_session.settings.solution.monitor.convergence_conditions.convergence_reports.<name>.previous_values, solution.monitor.convergence_conditions.convergence_reports.<name>.previous_values
+
+.. _convergence_reports_item:
+
+convergence_reports_item
+========================
+
+.. _convergence_reports_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`convergence_conditions <convergence_conditions>`.\ :ref:`convergence_reports <convergence_reports>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convergence_reports_item
+
+.. rubric:: Attributes
+
+====================================================================   ===========================================
+
+Attribute                                                                                                  Summary
+
+====================================================================   ===========================================
+:ref:`active <active_1>`                                                                           'active' child.
+
+:ref:`cov <cov>`                                                                                      'cov' child.
+
+:ref:`initial_values_to_ignore <initial_values_to_ignore>`                       'initial_values_to_ignore' child.
+
+:ref:`iteration_at_creation_or_edit <iteration_at_creation_or_edit>`        'iteration_at_creation_or_edit' child.
+
+:ref:`name <name_2>`                                                                                 'name' child.
+
+:ref:`plot <plot_4>`                                                                                 'plot' child.
+
+:ref:`previous_values <previous_values>`                                                  'previous_values' child.
+
+:ref:`previous_values_to_consider <previous_values_to_consider>`       How often convergence checks are performed.
+
+:ref:`print <print_4>`                                                                              'print' child.
+
+:ref:`report_defs <report_defs_2>`                                                            'report_defs' child.
+
+:ref:`stop_criterion <stop_criterion>`                                                     'stop_criterion' child.
+
+:ref:`x_label <x_label>`                                                                          'x_label' child.
+
+====================================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].active = True
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].cov = True
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].initial_values_to_ignore = 1
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].iteration_at_creation_or_edit = 1
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].name = "name"
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].plot = True
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].previous_values = ["name"]
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].previous_values_to_consider = 1
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].print = True
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].report_defs = "name"
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].stop_criterion = 1.0
+   solver_session.settings.solution.monitor.convergence_conditions.convergence_reports["name"].x_label = "iteration"  # one of: iteration, time-step, flow-time, solid-time
+

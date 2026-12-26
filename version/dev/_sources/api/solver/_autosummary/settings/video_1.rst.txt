@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.video, results.animations.playback.video, solver_session.settings.results.animations.playback.video.fps, results.animations.playback.video.fps, solver_session.settings.results.animations.playback.video.format, results.animations.playback.video.format, solver_session.settings.results.animations.playback.video.quality, results.animations.playback.video.quality, solver_session.settings.results.animations.playback.video.name, results.animations.playback.video.name, solver_session.settings.results.animations.playback.video.use_original_resolution, results.animations.playback.video.use_original_resolution, solver_session.settings.results.animations.playback.video.scale, results.animations.playback.video.scale, solver_session.settings.results.animations.playback.video.set_standard_resolution, results.animations.playback.video.set_standard_resolution, solver_session.settings.results.animations.playback.video.width, results.animations.playback.video.width, solver_session.settings.results.animations.playback.video.height, results.animations.playback.video.height, solver_session.settings.results.animations.playback.video.advance_quality, results.animations.playback.video.advance_quality
+
+.. _video_1:
+
+video
+=====
+
+.. _video_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`video <video_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.video_1
+
+.. rubric:: Attributes
+
+========================================================   ================================================
+
+Attribute                                                                                           Summary
+
+========================================================   ================================================
+:ref:`advance_quality <advance_quality>`                                           Advance Quality setting.
+
+:ref:`format <format_2>`                                                   Format for exporting video file.
+
+:ref:`fps <fps>`                                           The Frame Per Sec(FPS) for exporting video file.
+
+:ref:`height <height_4>`                                               The height for exporting video file.
+
+:ref:`name <name_52>`                                                            Exporting video file name.
+
+:ref:`quality <quality_3>`                                                Quality for exporting video file.
+
+:ref:`scale <scale_11>`                                        Scale by which video resolution will expand.
+
+:ref:`set_standard_resolution <set_standard_resolution>`                  From pre-defined resolution list.
+
+:ref:`use_original_resolution <use_original_resolution>`                        Enable original resolution.
+
+:ref:`width <width_5>`                                                  The width for exporting video file.
+
+========================================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.video.format = "mp4"  # one of: mp4, flv, avi, mov, mpeg
+   solver_session.settings.results.animations.playback.video.fps = 1
+   solver_session.settings.results.animations.playback.video.height = 1
+   solver_session.settings.results.animations.playback.video.name = "name"
+   solver_session.settings.results.animations.playback.video.quality = "best"  # one of: best, high, medium, low
+   solver_session.settings.results.animations.playback.video.scale = "50%"  # one of: 50%, 100%, 150%, 200%, 300%, 400%
+   solver_session.settings.results.animations.playback.video.set_standard_resolution = "4K (3840x2160)"  # one of: 4K (3840x2160), 2K QHD (2560x1440), WUXGA (1920x1200), 1080p FHD (1920x1080), 720p HD (1280x720), 480p SD (854x480)
+   solver_session.settings.results.animations.playback.video.use_original_resolution = True
+   solver_session.settings.results.animations.playback.video.width = 1
+

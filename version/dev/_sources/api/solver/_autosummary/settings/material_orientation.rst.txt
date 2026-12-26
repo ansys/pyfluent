@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation, setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation.cursys, setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation.cursys, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation.cursys_name, setup.cell_zone_conditions.solid.<name>.phase.<name>.material_orientation.cursys_name, solver_session.settings.setup.cell_zone_conditions.solid.<name>.material_orientation, setup.cell_zone_conditions.solid.<name>.material_orientation, solver_session.settings.setup.cell_zone_conditions.solid.<name>.material_orientation.cursys, setup.cell_zone_conditions.solid.<name>.material_orientation.cursys, solver_session.settings.setup.cell_zone_conditions.solid.<name>.material_orientation.cursys_name, setup.cell_zone_conditions.solid.<name>.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation, setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation.cursys, setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation.cursys, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation.cursys_name, setup.physics.volumes.fluid.<name>.netm_solid_region.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.solid.<name>.material_orientation, setup.physics.volumes.solid.<name>.material_orientation, solver_session.settings.setup.physics.volumes.solid.<name>.material_orientation.cursys, setup.physics.volumes.solid.<name>.material_orientation.cursys, solver_session.settings.setup.physics.volumes.solid.<name>.material_orientation.cursys_name, setup.physics.volumes.solid.<name>.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.material_orientation, setup.physics.volumes.solid.<name>.phase.<name>.material_orientation, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.material_orientation.cursys, setup.physics.volumes.solid.<name>.phase.<name>.material_orientation.cursys, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.material_orientation.cursys_name, setup.physics.volumes.solid.<name>.phase.<name>.material_orientation.cursys_name, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation, setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation.cursys, setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation.cursys, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation.cursys_name, setup.physics.volumes.solid.<name>.netm_solid_region.material_orientation.cursys_name
+
+.. _material_orientation:
+
+material_orientation
+====================
+
+.. _material_orientation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`material_orientation <material_orientation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`material_orientation <material_orientation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`material_orientation <material_orientation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_orientation
+
+.. rubric:: Attributes
+
+================================   =================================================================================================================
+
+Attribute                                                                                                                                    Summary
+
+================================   =================================================================================================================
+:ref:`cursys <cursys>`             Assigns a curvilinear coordinate system to the cell zone, which can be used to define local material orientation.
+
+:ref:`cursys_name <cursys_name>`                                                                                                  Coordinate System.
+
+================================   =================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <material_orientation_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].material_orientation.cursys = True
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].phase["name"].material_orientation.cursys_name = "name"
+

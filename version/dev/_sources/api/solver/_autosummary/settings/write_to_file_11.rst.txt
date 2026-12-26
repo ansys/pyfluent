@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions.write_to_file, parameter_workspace.parameters.output_parameters.report_definitions.write_to_file, solver_session.settings.parameter_workspace.parameters.output_parameters.named_expressions.write_to_file, parameter_workspace.parameters.output_parameters.named_expressions.write_to_file
+
+.. _write_to_file_11:
+
+write_to_file
+=============
+
+.. _write_to_file_11_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`output_parameters <output_parameters>`.\ :ref:`report_definitions <report_definitions_1>`.\ :ref:`write_to_file <write_to_file_11>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`output_parameters <output_parameters>`.\ :ref:`named_expressions <named_expressions_1>`.\ :ref:`write_to_file <write_to_file_11>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_to_file_11
+
+.. rubric:: Arguments
+
+==================================   ========================================
+
+Argument                                                              Summary
+
+==================================   ========================================
+:ref:`append_data <append_data_2>`   Yes if you want to append data to file .
+
+:ref:`file_name <file_name_49>`                                    File name.
+
+:ref:`param_name <param_name>`                                Parameter name.
+
+==================================   ========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <write_to_file_11_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions.write_to_file(param_name="name", file_name="file-name", append_data=True)
+

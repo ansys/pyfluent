@@ -1,0 +1,115 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.options, setup.models.pemfc.options, solver_session.settings.setup.models.pemfc.options.joule_heat, setup.models.pemfc.options.joule_heat, solver_session.settings.setup.models.pemfc.options.reaction_heat, setup.models.pemfc.options.reaction_heat, solver_session.settings.setup.models.pemfc.options.electrochemistry, setup.models.pemfc.options.electrochemistry, solver_session.settings.setup.models.pemfc.options.butlervolmer, setup.models.pemfc.options.butlervolmer, solver_session.settings.setup.models.pemfc.options.multidiff, setup.models.pemfc.options.multidiff, solver_session.settings.setup.models.pemfc.options.anisotropic, setup.models.pemfc.options.anisotropic, solver_session.settings.setup.models.pemfc.options.pconductivity, setup.models.pemfc.options.pconductivity, solver_session.settings.setup.models.pemfc.options.halfcell, setup.models.pemfc.options.halfcell, solver_session.settings.setup.models.pemfc.options.particlemodel, setup.models.pemfc.options.particlemodel, solver_session.settings.setup.models.pemfc.options.liquid_phase, setup.models.pemfc.options.liquid_phase, solver_session.settings.setup.models.pemfc.options.liquid_pressure, setup.models.pemfc.options.liquid_pressure, solver_session.settings.setup.models.pemfc.options.liquid_in_channel, setup.models.pemfc.options.liquid_in_channel, solver_session.settings.setup.models.pemfc.options.dynamic_head, setup.models.pemfc.options.dynamic_head, solver_session.settings.setup.models.pemfc.options.knudsen_diffusion, setup.models.pemfc.options.knudsen_diffusion, solver_session.settings.setup.models.pemfc.options.temp_jref, setup.models.pemfc.options.temp_jref, solver_session.settings.setup.models.pemfc.options.n2_crossover, setup.models.pemfc.options.n2_crossover, solver_session.settings.setup.models.pemfc.options.ice_phase, setup.models.pemfc.options.ice_phase, solver_session.settings.setup.models.pemfc.options.dissolved_urf, setup.models.pemfc.options.dissolved_urf, solver_session.settings.setup.models.pemfc.options.osmotic_urf, setup.models.pemfc.options.osmotic_urf, solver_session.settings.setup.models.pemfc.options.phasechange_urf, setup.models.pemfc.options.phasechange_urf, solver_session.settings.setup.models.pemfc.options.liquidremoval_urf, setup.models.pemfc.options.liquidremoval_urf, solver_session.settings.setup.models.pemfc.options.auto_amg, setup.models.pemfc.options.auto_amg, solver_session.settings.setup.models.pemfc.options.wdiff_model, setup.models.pemfc.options.wdiff_model, solver_session.settings.setup.models.pemfc.options.bc_type, setup.models.pemfc.options.bc_type, solver_session.settings.setup.models.pemfc.options.tot_voltage, setup.models.pemfc.options.tot_voltage, solver_session.settings.setup.models.pemfc.options.tot_current, setup.models.pemfc.options.tot_current
+
+.. _options_7:
+
+options
+=======
+
+.. _options_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`options <options_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_7
+
+.. rubric:: Attributes
+
+============================================   =============================================================
+
+Attribute                                                                                            Summary
+
+============================================   =============================================================
+:ref:`anisotropic <anisotropic_1>`                    Enable Anisotropic E-Conductivity in Porous Electrode.
+
+:ref:`auto_amg <auto_amg>`                                       Enable Automatic F-Cycle for All Equations.
+
+:ref:`bc_type <bc_type_1>`                                                         Electrical boundary type.
+
+:ref:`butlervolmer <butlervolmer>`                                                   Use Butler-Volmer Rate.
+
+:ref:`dissolved_urf <dissolved_urf>`                       Dissolved<->Liquid/Vapor Source Under-Relaxation.
+
+:ref:`dynamic_head <dynamic_head>`             Include Dynamic Head in Liquid Flux at GDL/Channel Interface.
+
+:ref:`electrochemistry <electrochemistry_1>`                                       Enable Electrochemistry?.
+
+:ref:`halfcell <halfcell>`                                                       Enable Half-Cell Potential.
+
+:ref:`ice_phase <ice_phase>`                                                               Enable Ice Phase.
+
+:ref:`joule_heat <joule_heat>`                                                       Include Joule Heating?.
+
+:ref:`knudsen_diffusion <knudsen_diffusion>`                                       Enable Knudsen Diffusion.
+
+:ref:`liquid_in_channel <liquid_in_channel>`                                     Compute Liquid in Channels.
+
+:ref:`liquid_phase <liquid_phase>`                                                      Enable Liquid Phase.
+
+:ref:`liquid_pressure <liquid_pressure>`                                              Solve Liquid Pressure.
+
+:ref:`liquidremoval_urf <liquidremoval_urf>`                            GDL Liquid Removal Under-Relaxation.
+
+:ref:`multidiff <multidiff>`                                               Enable Multi-Component Diffusion.
+
+:ref:`n2_crossover <n2_crossover>`                                                      Enable N2 Crossover.
+
+:ref:`osmotic_urf <osmotic_urf>`                                       Osmotic Drag Source Under-Relaxation.
+
+:ref:`particlemodel <particlemodel>`                                          Enable Cathode Particle Model.
+
+:ref:`pconductivity <pconductivity>`                                 Enable Effective P-Conductivity in MEA.
+
+:ref:`phasechange_urf <phasechange_urf>`                             Liquid<->Vapor Source Under-Relaxation.
+
+:ref:`reaction_heat <reaction_heat_1>`                                            Include Reaction Heating?.
+
+:ref:`temp_jref <temp_jref>`                                                 Use Temperature Dependent Jref.
+
+:ref:`tot_current <tot_current>`                                                     Total Cell Current (A).
+
+:ref:`tot_voltage <tot_voltage>`                                                     Total Cell Voltage (V).
+
+:ref:`wdiff_model <wdiff_model>`                                            Dissolved Water Diffusion Model.
+
+============================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.options.anisotropic = True
+   solver_session.settings.setup.models.pemfc.options.auto_amg = True
+   solver_session.settings.setup.models.pemfc.options.bc_type = "Set Up in B.C Panels"  # one of: Set Up in B.C Panels, Total Voltage, Total Current
+   solver_session.settings.setup.models.pemfc.options.butlervolmer = True
+   solver_session.settings.setup.models.pemfc.options.dissolved_urf = 1.0
+   solver_session.settings.setup.models.pemfc.options.dynamic_head = True
+   solver_session.settings.setup.models.pemfc.options.electrochemistry = True
+   solver_session.settings.setup.models.pemfc.options.halfcell = True
+   solver_session.settings.setup.models.pemfc.options.ice_phase = True
+   solver_session.settings.setup.models.pemfc.options.joule_heat = True
+   solver_session.settings.setup.models.pemfc.options.knudsen_diffusion = True
+   solver_session.settings.setup.models.pemfc.options.liquid_in_channel = True
+   solver_session.settings.setup.models.pemfc.options.liquid_phase = True
+   solver_session.settings.setup.models.pemfc.options.liquid_pressure = True
+   solver_session.settings.setup.models.pemfc.options.liquidremoval_urf = 1.0
+   solver_session.settings.setup.models.pemfc.options.multidiff = True
+   solver_session.settings.setup.models.pemfc.options.n2_crossover = True
+   solver_session.settings.setup.models.pemfc.options.osmotic_urf = 1.0
+   solver_session.settings.setup.models.pemfc.options.particlemodel = True
+   solver_session.settings.setup.models.pemfc.options.pconductivity = True
+   solver_session.settings.setup.models.pemfc.options.phasechange_urf = 1.0
+   solver_session.settings.setup.models.pemfc.options.reaction_heat = True
+   solver_session.settings.setup.models.pemfc.options.temp_jref = True
+   solver_session.settings.setup.models.pemfc.options.tot_current = 1.0
+   solver_session.settings.setup.models.pemfc.options.tot_voltage = 1.0
+   solver_session.settings.setup.models.pemfc.options.wdiff_model = "Wu"  # one of: Wu, Wang
+

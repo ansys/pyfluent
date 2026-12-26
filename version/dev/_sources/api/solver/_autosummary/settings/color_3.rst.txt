@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.display_options.color, solution.cell_registers.<name>.display_options.color
+
+.. _color_3:
+
+color
+=====
+
+.. _color_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`display_options <display_options>`.\ :ref:`color <color_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.color_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].display_options.color = "name"
+

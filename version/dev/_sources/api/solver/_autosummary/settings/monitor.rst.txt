@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor, solution.monitor, solver_session.settings.solution.monitor.residual, solution.monitor.residual, solver_session.settings.solution.monitor.imbalance, solution.monitor.imbalance, solver_session.settings.solution.monitor.report_files, solution.monitor.report_files, solver_session.settings.solution.monitor.report_plots, solution.monitor.report_plots, solver_session.settings.solution.monitor.convergence_conditions, solution.monitor.convergence_conditions
+
+.. _monitor:
+
+monitor
+=======
+
+.. _monitor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.monitor
+
+.. rubric:: Attributes
+
+======================================================   ================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                         Summary
+
+======================================================   ================================================================================================================================================================================
+:ref:`convergence_conditions <convergence_conditions>`   Available options that allow you to set convergence conditions on the solution based on the values from report definitions. For example, surface, volume, lift, drag, and so on.
+
+:ref:`imbalance <imbalance>`                                                                                                                                                                                 Global imbalance monitoring.
+
+:ref:`report_files <report_files>`                                                                                                                                                             Available options related to report files.
+
+:ref:`report_plots <report_plots>`                                                                                                                                                             Available options related to report plots.
+
+:ref:`residual <residual>`                                                                                                                                          Options for controlling residual information that the solver reports.
+
+======================================================   ================================================================================================================================================================================
+

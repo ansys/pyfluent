@@ -1,0 +1,77 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.point_surface.<name>, results.surfaces.point_surface.<name>, solver_session.settings.results.surfaces.point_surface.<name>.name, results.surfaces.point_surface.<name>.name, solver_session.settings.results.surfaces.point_surface.<name>.reference_frame, results.surfaces.point_surface.<name>.reference_frame, solver_session.settings.results.surfaces.point_surface.<name>.coordinate, results.surfaces.point_surface.<name>.coordinate, solver_session.settings.results.surfaces.point_surface.<name>.point, results.surfaces.point_surface.<name>.point, solver_session.settings.results.surfaces.point_surface.<name>.r, results.surfaces.point_surface.<name>.r, solver_session.settings.results.surfaces.point_surface.<name>.theta, results.surfaces.point_surface.<name>.theta, solver_session.settings.results.surfaces.point_surface.<name>.z, results.surfaces.point_surface.<name>.z, solver_session.settings.results.surfaces.point_surface.<name>.snap_method, results.surfaces.point_surface.<name>.snap_method, solver_session.settings.results.surfaces.point_surface.<name>.dynamic, results.surfaces.point_surface.<name>.dynamic
+
+.. _point_surface_item:
+
+point_surface_item
+==================
+
+.. _point_surface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`point_surface <point_surface>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.point_surface_item
+
+.. rubric:: Attributes
+
+===========================================   ============================================================
+
+Attribute                                                                                          Summary
+
+===========================================   ============================================================
+:ref:`coordinate <coordinate>`                                                     The co-ordinate-system.
+
+:ref:`dynamic <dynamic>`                                                                   The point type.
+
+:ref:`name <name_5>`                                                                   Name of the object.
+
+:ref:`point <point_3>`                                                   The XYZ coordinates of the point.
+
+:ref:`r <r_1>`                                                                                 Value of r.
+
+:ref:`reference_frame <reference_frame_13>`                                           The reference frame.
+
+:ref:`snap_method <snap_method>`              The method to snap the point to nearest node or cell center.
+
+:ref:`theta <theta_1>`                                                                     Value of theta.
+
+:ref:`z <z_7>`                                                                                 Value of z.
+
+===========================================   ============================================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.point_surface["name"].coordinate = "cartesian"  # one of: cartesian, cylindrical
+   solver_session.settings.results.surfaces.point_surface["name"].dynamic = True
+   solver_session.settings.results.surfaces.point_surface["name"].name = "name"
+   solver_session.settings.results.surfaces.point_surface["name"].point = [1.0]
+   solver_session.settings.results.surfaces.point_surface["name"].r = 1.0
+   solver_session.settings.results.surfaces.point_surface["name"].reference_frame = "name"
+   solver_session.settings.results.surfaces.point_surface["name"].snap_method = "node"  # one of: node, cellcenter, off
+   solver_session.settings.results.surfaces.point_surface["name"].theta = 1.0
+   solver_session.settings.results.surfaces.point_surface["name"].z = 1.0
+
+   solver_session.settings.results.surfaces.point_surface["name"].display()
+

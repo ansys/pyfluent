@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta, solution.controls.advanced.fast_transient_settings.runge_kutta, solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.two_stage, solution.controls.advanced.fast_transient_settings.runge_kutta.two_stage, solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.ten_stage, solution.controls.advanced.fast_transient_settings.runge_kutta.ten_stage, solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.default_multi_stage, solution.controls.advanced.fast_transient_settings.runge_kutta.default_multi_stage
+
+.. _runge_kutta:
+
+runge_kutta
+===========
+
+.. _runge_kutta_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`fast_transient_settings <fast_transient_settings>`.\ :ref:`runge_kutta <runge_kutta>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.runge_kutta
+
+.. rubric:: Attributes
+
+================================================   ======================================================
+
+Attribute                                                                                         Summary
+
+================================================   ======================================================
+:ref:`default_multi_stage <default_multi_stage>`   Enable/disable default multi-stage Runge-Kutta scheme.
+
+:ref:`ten_stage <ten_stage>`                       Enable/disable optimized ten-stage Runge-Kutta scheme.
+
+:ref:`two_stage <two_stage>`                                 Enable/disable two-stage Runge-Kutta scheme.
+
+================================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.default_multi_stage = True
+   solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.ten_stage = True
+   solver_session.settings.solution.controls.advanced.fast_transient_settings.runge_kutta.two_stage = True
+

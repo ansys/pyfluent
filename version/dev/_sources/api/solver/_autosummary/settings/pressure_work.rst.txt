@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.energy.pressure_work, setup.models.energy.pressure_work
+
+.. _pressure_work:
+
+pressure_work
+=============
+
+.. _pressure_work_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`energy <energy>`.\ :ref:`pressure_work <pressure_work>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_work
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.energy.pressure_work = True
+

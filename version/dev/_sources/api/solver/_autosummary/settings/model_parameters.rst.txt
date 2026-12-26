@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.model_parameters, setup.models.sofc.model_parameters, solver_session.settings.setup.models.sofc.model_parameters.options, setup.models.sofc.model_parameters.options, solver_session.settings.setup.models.sofc.model_parameters.individual_bc_enabled, setup.models.sofc.model_parameters.individual_bc_enabled, solver_session.settings.setup.models.sofc.model_parameters.converg_voltage_enabled, setup.models.sofc.model_parameters.converg_voltage_enabled, solver_session.settings.setup.models.sofc.model_parameters.system_voltage, setup.models.sofc.model_parameters.system_voltage, solver_session.settings.setup.models.sofc.model_parameters.system_current, setup.models.sofc.model_parameters.system_current, solver_session.settings.setup.models.sofc.model_parameters.leakage_current_density, setup.models.sofc.model_parameters.leakage_current_density, solver_session.settings.setup.models.sofc.model_parameters.electrolyte_thickness, setup.models.sofc.model_parameters.electrolyte_thickness, solver_session.settings.setup.models.sofc.model_parameters.electrolyte_resistivity, setup.models.sofc.model_parameters.electrolyte_resistivity, solver_session.settings.setup.models.sofc.model_parameters.current_urf, setup.models.sofc.model_parameters.current_urf, solver_session.settings.setup.models.sofc.model_parameters.fcycle_amg_enabled, setup.models.sofc.model_parameters.fcycle_amg_enabled
+
+.. _model_parameters:
+
+model_parameters
+================
+
+.. _model_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`model_parameters <model_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_parameters
+
+.. rubric:: Attributes
+
+========================================================   ===============================================================
+
+Attribute                                                                                                          Summary
+
+========================================================   ===============================================================
+:ref:`converg_voltage_enabled <converg_voltage_enabled>`                 Enable/disable input of specified system voltage.
+
+:ref:`current_urf <current_urf_1>`                                                        Current under-relaxation factor.
+
+:ref:`electrolyte_resistivity <electrolyte_resistivity>`                                          Electrolyte resistivity.
+
+:ref:`electrolyte_thickness <electrolyte_thickness_1>`                                              Electrolyte thickness.
+
+:ref:`fcycle_amg_enabled <fcycle_amg_enabled>`                                            Apply F-Cycle for all equations.
+
+:ref:`individual_bc_enabled <individual_bc_enabled>`       Electrical boundary condition in Boundary Conditions task page.
+
+:ref:`leakage_current_density <leakage_current_density>`                                          Leakage current density.
+
+:ref:`options <options_6>`                                                                     The model options settings.
+
+:ref:`system_current <system_current>`                                                               Total system current.
+
+:ref:`system_voltage <system_voltage>`                                                               Total system voltage.
+
+========================================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.model_parameters.converg_voltage_enabled = True
+   solver_session.settings.setup.models.sofc.model_parameters.current_urf = 1.0
+   solver_session.settings.setup.models.sofc.model_parameters.electrolyte_resistivity = 1.0
+   solver_session.settings.setup.models.sofc.model_parameters.electrolyte_thickness = 1.0
+   solver_session.settings.setup.models.sofc.model_parameters.fcycle_amg_enabled = True
+   solver_session.settings.setup.models.sofc.model_parameters.individual_bc_enabled = True
+   solver_session.settings.setup.models.sofc.model_parameters.leakage_current_density = 1.0
+   solver_session.settings.setup.models.sofc.model_parameters.system_current = 1.0
+   solver_session.settings.setup.models.sofc.model_parameters.system_voltage = 1.0
+

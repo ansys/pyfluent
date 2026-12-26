@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone, setup.models.echemistry.electrolysis.anode.anode_cc_zone, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_zone_list, setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_zone_list, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_locations, setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_locations, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_update, setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_update, solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_material, setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_material, solver_session.settings.setup.models.pemfc.anode.anode_cc_zone, setup.models.pemfc.anode.anode_cc_zone, solver_session.settings.setup.models.pemfc.anode.anode_cc_zone.anode_cc_zone_list, setup.models.pemfc.anode.anode_cc_zone.anode_cc_zone_list, solver_session.settings.setup.models.pemfc.anode.anode_cc_zone.anode_cc_locations, setup.models.pemfc.anode.anode_cc_zone.anode_cc_locations, solver_session.settings.setup.models.pemfc.anode.anode_cc_zone.anode_cc_update, setup.models.pemfc.anode.anode_cc_zone.anode_cc_update, solver_session.settings.setup.models.pemfc.anode.anode_cc_zone.anode_cc_material, setup.models.pemfc.anode.anode_cc_zone.anode_cc_material
+
+.. _anode_cc_zone:
+
+anode_cc_zone
+=============
+
+.. _anode_cc_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`anode <anode>`.\ :ref:`anode_cc_zone <anode_cc_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`anode <anode_1>`.\ :ref:`anode_cc_zone <anode_cc_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_cc_zone
+
+.. rubric:: Attributes
+
+==============================================   ===================================
+
+Attribute                                                                    Summary
+
+==============================================   ===================================
+:ref:`anode_cc_locations <anode_cc_locations>`                    The physics names.
+
+:ref:`anode_cc_material <anode_cc_material>`       Anode current collector material.
+
+:ref:`anode_cc_update <anode_cc_update>`          Use Collective Boundary Condition.
+
+:ref:`anode_cc_zone_list <anode_cc_zone_list>`   Anode current collector cell zones.
+
+==============================================   ===================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <anode_cc_zone_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_locations = ["name"]
+   solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_material = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_update = True
+   solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cc_zone.anode_cc_zone_list = ["name"]
+

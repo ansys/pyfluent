@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.multiphase.volume_frac_spec_method, setup.physics.boundaries.exhaust_fan.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.multiphase.volume_frac_spec_method, setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.multiphase.volume_frac_spec_method, setup.physics.boundaries.outlet_vent.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.phase.<name>.multiphase.volume_frac_spec_method, setup.physics.boundaries.outlet_vent.<name>.phase.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.multiphase.volume_frac_spec_method, setup.physics.boundaries.pressure_outlet.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.multiphase.volume_frac_spec_method, setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.multiphase.volume_frac_spec_method, setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.multiphase.volume_frac_spec_method, setup.boundary_conditions.exhaust_fan.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.phase.<name>.multiphase.volume_frac_spec_method, setup.boundary_conditions.outlet_vent.<name>.phase.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.multiphase.volume_frac_spec_method, setup.boundary_conditions.outlet_vent.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.multiphase.volume_frac_spec_method, setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.multiphase.volume_frac_spec_method, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.multiphase.volume_frac_spec_method, setup.boundary_conditions.pressure_outlet.<name>.multiphase.volume_frac_spec_method
+
+.. _volume_frac_spec_method_1:
+
+volume_frac_spec_method
+=======================
+
+.. _volume_frac_spec_method_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`phase <phase_7>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_18>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_outlet <pressure_outlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_outlet <pressure_outlet>`\ ``["name"]``.\ :ref:`phase <phase_23>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_31>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outlet_vent <outlet_vent_1>`\ ``["name"]``.\ :ref:`phase <phase_42>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outlet_vent <outlet_vent_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_4>`.\ :ref:`volume_frac_spec_method <volume_frac_spec_method_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_frac_spec_method_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <volume_frac_spec_method_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].multiphase.volume_frac_spec_method = "Backflow Volume Fraction"  # one of: Backflow Volume Fraction, From Neighboring Cell
+

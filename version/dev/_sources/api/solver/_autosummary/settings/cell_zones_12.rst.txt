@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _cell_zones_12:
+
+cell_zones
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_zones_12
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # reference_frame: one of: Relative to Cell Zone, Absolute
+   solver_session.settings.solution.initialization.patch.calculate_patch(domain="name", cell_zones=["name"], volumes="name", registers=["name"], variable="name", reference_frame="Relative to Cell Zone", use_custom_field_function=True, custom_field_function_name="name", value=1.0)
+

@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.selection, design.observables.selection, solver_session.settings.design.observables.selection.adjoint_observable, design.observables.selection.adjoint_observable, solver_session.settings.design.gradient_based.observables.selection, design.gradient_based.observables.selection, solver_session.settings.design.gradient_based.observables.selection.adjoint_observable, design.gradient_based.observables.selection.adjoint_observable
+
+.. _selection:
+
+selection
+=========
+
+.. _selection_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`selection <selection>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`selection <selection>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.selection
+
+.. rubric:: Attributes
+
+==============================================   ===========================================
+
+Attribute                                                                            Summary
+
+==============================================   ===========================================
+:ref:`adjoint_observable <adjoint_observable>`   The observable used for adjoint evaluation.
+
+==============================================   ===========================================
+
+.. rubric:: Methods
+
+======================================   =============================
+
+Method                                                         Summary
+
+======================================   =============================
+:ref:`evaluate <evaluate>`               Evaluate selected observable.
+
+:ref:`write_to_file <write_to_file_9>`       Write observable to file.
+
+======================================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <selection_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.selection.adjoint_observable = "name"
+
+   solver_session.settings.design.observables.selection.evaluate()
+
+   solver_session.settings.design.observables.selection.write_to_file(file_name="file-name", append_data=True)
+

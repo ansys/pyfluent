@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _repair_angle:
+
+repair_angle
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.repair_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.repair_improve.repair_periodic(repair_angle=True, periodic_input="name", angle_input=1.0, repair_periodic=True)
+

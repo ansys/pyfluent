@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _code_name:
+
+code_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.code_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # code_name: one of: none, GTpower, WAVE
+   solver_session.settings.setup.user_defined.oned_coupling(code_name="none", input_file_name="file-name")
+

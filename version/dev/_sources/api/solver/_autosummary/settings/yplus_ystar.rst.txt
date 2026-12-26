@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.boundary_layer.yplus_ystar, mesh.adapt.predefined_criteria.boundary_layer.yplus_ystar
+
+.. _yplus_ystar:
+
+yplus_ystar
+===========
+
+.. _yplus_ystar_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`boundary_layer <boundary_layer>`.\ :ref:`yplus_ystar <yplus_ystar>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.yplus_ystar
+
+.. rubric:: Arguments
+
+================================   ====================================
+
+Argument                                                        Summary
+
+================================   ====================================
+:ref:`max_allowed <max_allowed>`   The range maximum for Yplus / Ystar.
+
+:ref:`min_allowed <min_allowed>`   The range minimum for Yplus / Ystar.
+
+:ref:`type <type_1>`                                              Type.
+
+:ref:`wall_zones <wall_zones>`            Wall zones for Yplus / Ystar.
+
+================================   ====================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: yplus, ystar
+   solver_session.settings.mesh.adapt.predefined_criteria.boundary_layer.yplus_ystar(type="yplus", wall_zones=["name"], min_allowed=1.0, max_allowed=1.0)
+

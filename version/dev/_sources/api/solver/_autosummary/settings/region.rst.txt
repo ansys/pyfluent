@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region, design.design_tool.region, solver_session.settings.design.design_tool.region.modifiable_zones, design.design_tool.region.modifiable_zones, solver_session.settings.design.design_tool.region.modifiable_location, design.design_tool.region.modifiable_location, solver_session.settings.design.design_tool.region.region_type, design.design_tool.region.region_type, solver_session.settings.design.design_tool.region.show_bounding_region, design.design_tool.region.show_bounding_region, solver_session.settings.design.design_tool.region.auto_display, design.design_tool.region.auto_display, solver_session.settings.design.design_tool.region.cartesian, design.design_tool.region.cartesian, solver_session.settings.design.design_tool.region.cylindrical, design.design_tool.region.cylindrical, solver_session.settings.design.parameterize_and_explore.region, design.parameterize_and_explore.region, solver_session.settings.design.parameterize_and_explore.region.modifiable_zones, design.parameterize_and_explore.region.modifiable_zones, solver_session.settings.design.parameterize_and_explore.region.modifiable_location, design.parameterize_and_explore.region.modifiable_location, solver_session.settings.design.parameterize_and_explore.region.region_type, design.parameterize_and_explore.region.region_type, solver_session.settings.design.parameterize_and_explore.region.show_bounding_region, design.parameterize_and_explore.region.show_bounding_region, solver_session.settings.design.parameterize_and_explore.region.auto_display, design.parameterize_and_explore.region.auto_display, solver_session.settings.design.parameterize_and_explore.region.cartesian, design.parameterize_and_explore.region.cartesian, solver_session.settings.design.parameterize_and_explore.region.cylindrical, design.parameterize_and_explore.region.cylindrical, solver_session.settings.design.gradient_based.design_tool.region, design.gradient_based.design_tool.region, solver_session.settings.design.gradient_based.design_tool.region.modifiable_zones, design.gradient_based.design_tool.region.modifiable_zones, solver_session.settings.design.gradient_based.design_tool.region.modifiable_location, design.gradient_based.design_tool.region.modifiable_location, solver_session.settings.design.gradient_based.design_tool.region.region_type, design.gradient_based.design_tool.region.region_type, solver_session.settings.design.gradient_based.design_tool.region.show_bounding_region, design.gradient_based.design_tool.region.show_bounding_region, solver_session.settings.design.gradient_based.design_tool.region.auto_display, design.gradient_based.design_tool.region.auto_display, solver_session.settings.design.gradient_based.design_tool.region.cartesian, design.gradient_based.design_tool.region.cartesian, solver_session.settings.design.gradient_based.design_tool.region.cylindrical, design.gradient_based.design_tool.region.cylindrical
+
+.. _region:
+
+region
+======
+
+.. _region_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.region
+
+.. rubric:: Attributes
+
+==================================================   ====================================
+
+Attribute                                                                         Summary
+
+==================================================   ====================================
+:ref:`auto_display <auto_display>`                          Auto-display bounding region.
+
+:ref:`cartesian <cartesian>`                         Design tool cartesian region object.
+
+:ref:`cylindrical <cylindrical>`                     Design tool cartesian region object.
+
+:ref:`modifiable_location <modifiable_location>`                 Modifiable design zones.
+
+:ref:`modifiable_zones <modifiable_zones>`                       Modifiable design zones.
+
+:ref:`region_type <region_type>`                                      Design region type.
+
+:ref:`show_bounding_region <show_bounding_region>`                  Show bounding region.
+
+==================================================   ====================================
+
+.. rubric:: Methods
+
+======================================   ==================================
+
+Method                                                              Summary
+
+======================================   ==================================
+:ref:`get_bounds <get_bounds>`           Get bounds based on selects zones.
+
+:ref:`larger_region <larger_region>`         Enlarge current region extent.
+
+:ref:`smaller_region <smaller_region>`        Shrink current region extent.
+
+======================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <region_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.auto_display = True
+   solver_session.settings.design.design_tool.region.modifiable_location = ["name"]
+   solver_session.settings.design.design_tool.region.modifiable_zones = ["name"]
+   solver_session.settings.design.design_tool.region.region_type = "cartesian"  # one of: cartesian, cylindrical
+   solver_session.settings.design.design_tool.region.show_bounding_region = True
+
+   solver_session.settings.design.design_tool.region.get_bounds(bounded_zones=["name"], bounded_location=["name"], comfortable_region=True, automatic_coordinate=True)
+
+   solver_session.settings.design.design_tool.region.larger_region()
+
+   solver_session.settings.design.design_tool.region.smaller_region()
+

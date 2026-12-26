@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.scalars.diffusion_long, setup.user_defined.scalars.diffusion_long
+
+.. _diffusion_long:
+
+diffusion_long
+==============
+
+.. _diffusion_long_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`scalars <scalars>`.\ :ref:`diffusion_long <diffusion_long>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diffusion_long
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.scalars.diffusion_long = True
+

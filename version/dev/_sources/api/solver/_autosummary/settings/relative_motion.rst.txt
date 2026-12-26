@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion, setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.enabled, setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.enabled, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.relative_zone, setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.relative_zone, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.relative_physics_region, setup.dynamic_mesh.dynamic_zones.<name>.motion.relative_motion.relative_physics_region
+
+.. _relative_motion:
+
+relative_motion
+===============
+
+.. _relative_motion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`relative_motion <relative_motion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relative_motion
+
+.. rubric:: Attributes
+
+========================================================   =================
+
+Attribute                                                            Summary
+
+========================================================   =================
+:ref:`enabled <enabled_64>`                                 'enabled' child.
+
+:ref:`relative_physics_region <relative_physics_region>`   The physics name.
+
+:ref:`relative_zone <relative_zone>`                          The zone name.
+
+========================================================   =================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.relative_motion.enabled = True
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.relative_motion.relative_physics_region = "name"
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.relative_motion.relative_zone = "name"
+

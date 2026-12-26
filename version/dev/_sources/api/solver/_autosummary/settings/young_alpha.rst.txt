@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_alpha, setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_alpha
+
+.. _young_alpha:
+
+young_alpha
+===========
+
+.. _young_alpha_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`wet_steam_settings <wet_steam_settings>`.\ :ref:`droplet_growth_rate <droplet_growth_rate>`.\ :ref:`young_alpha <young_alpha>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.young_alpha
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_alpha = 1.0
+

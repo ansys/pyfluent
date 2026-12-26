@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.smooth_elements, setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.smooth_elements
+
+.. _smooth_elements:
+
+smooth_elements
+===============
+
+.. _smooth_elements_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`smoothing <smoothing_2>`.\ :ref:`elements <elements>`.\ :ref:`smooth_elements <smooth_elements>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smooth_elements
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.smoothing.elements.smooth_elements = "tet-in-tet"  # one of: tet-in-tet, tet-in-mixed, tri-in-tri, tri-in-mixed, all
+

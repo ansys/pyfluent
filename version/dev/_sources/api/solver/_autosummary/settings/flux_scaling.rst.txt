@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.flux_scaling, setup.turbomachinery.models.general_turbo_interface.expert.flux_scaling
+
+.. _flux_scaling:
+
+flux_scaling
+============
+
+.. _flux_scaling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`general_turbo_interface <general_turbo_interface>`.\ :ref:`expert <expert_6>`.\ :ref:`flux_scaling <flux_scaling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flux_scaling
+
+.. rubric:: Arguments
+
+========================================   ==========================================================
+
+Argument                                                                                      Summary
+
+========================================   ==========================================================
+:ref:`disabled_all <disabled_all>`                       Disable flux scaling for all the interfaces.
+
+:ref:`enabled_all <enabled_all>`                          Enable flux scaling for all the interfaces.
+
+:ref:`interface_name <interface_name_2>`   Define the turbo interface to enable/disable flux scaling.
+
+:ref:`scale <scale_3>`                        Enable or disable flux scaling for the turbo interface.
+
+========================================   ==========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.flux_scaling(enabled_all=True, disabled_all=True, interface_name="name", scale=True)
+

@@ -1,0 +1,129 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods, solution.methods, solver_session.settings.solution.methods.axisymmetric, solution.methods.axisymmetric, solver_session.settings.solution.methods.p_v_coupling, solution.methods.p_v_coupling, solver_session.settings.solution.methods.spatial_discretization, solution.methods.spatial_discretization, solver_session.settings.solution.methods.spatial_discretization_parameters, solution.methods.spatial_discretization_parameters, solver_session.settings.solution.methods.pseudo_time_method, solution.methods.pseudo_time_method, solver_session.settings.solution.methods.transient_formulation, solution.methods.transient_formulation, solver_session.settings.solution.methods.accelerated_non_iterative_time_marching, solution.methods.accelerated_non_iterative_time_marching, solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes, solution.methods.convergence_acceleration_for_stretched_meshes, solver_session.settings.solution.methods.divergence_prevention, solution.methods.divergence_prevention, solver_session.settings.solution.methods.expert, solution.methods.expert, solver_session.settings.solution.methods.frozen_flux, solution.methods.frozen_flux, solver_session.settings.solution.methods.high_order_term_relaxation, solution.methods.high_order_term_relaxation, solver_session.settings.solution.methods.multiphase_numerics, solution.methods.multiphase_numerics, solver_session.settings.solution.methods.nb_gradient_improved_symmetry_periodic, solution.methods.nb_gradient_improved_symmetry_periodic, solver_session.settings.solution.methods.nb_gradient_boundary_option, solution.methods.nb_gradient_boundary_option, solver_session.settings.solution.methods.nita, solution.methods.nita, solver_session.settings.solution.methods.nita_expert_controls, solution.methods.nita_expert_controls, solver_session.settings.solution.methods.overset, solution.methods.overset, solver_session.settings.solution.methods.phase_based_vof_discretization, solution.methods.phase_based_vof_discretization, solver_session.settings.solution.methods.reduced_rank_extrapolation, solution.methods.reduced_rank_extrapolation, solver_session.settings.solution.methods.reduced_rank_extrapolation_options, solution.methods.reduced_rank_extrapolation_options, solver_session.settings.solution.methods.use_limiter_in_time, solution.methods.use_limiter_in_time, solver_session.settings.solution.methods.vof_numerics, solution.methods.vof_numerics, solver_session.settings.solution.methods.warped_face_gradient_correction, solution.methods.warped_face_gradient_correction, solver_session.settings.solution.methods.high_speed_numerics, solution.methods.high_speed_numerics, solver_session.settings.solution.methods.species_disc_together, solution.methods.species_disc_together, solver_session.settings.solution.methods.poor_mesh_robustness, solution.methods.poor_mesh_robustness, solver_session.settings.solution.methods.poor_mesh_numerics, solution.methods.poor_mesh_numerics, solver_session.settings.solution.methods.turbo_numerics, solution.methods.turbo_numerics, solver_session.settings.solution.methods.second_order_time_options, solution.methods.second_order_time_options, solver_session.settings.solution.methods.moving_mesh_numerics, solution.methods.moving_mesh_numerics, solver_session.settings.solution.methods.stabilization_tools, solution.methods.stabilization_tools, solver_session.settings.solution.methods.dsmc, solution.methods.dsmc
+
+.. _methods_2:
+
+methods
+=======
+
+.. _methods_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.methods_2
+
+.. rubric:: Attributes
+
+====================================================================================================   =========================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                Summary
+
+====================================================================================================   =========================================================================================================================================================
+:ref:`accelerated_non_iterative_time_marching <accelerated_non_iterative_time_marching>`                                                                                                                 Enable/disable accelerated non-iterative time marching.
+
+:ref:`axisymmetric <axisymmetric>`                                                                                                                                                                                                          Axisymmetric object.
+
+:ref:`convergence_acceleration_for_stretched_meshes <convergence_acceleration_for_stretched_meshes>`   Enable convergence acceleration for stretched meshes to improve the convergence of the implicit density based solver on meshes with high cell stretching.
+
+:ref:`divergence_prevention <divergence_prevention>`                                                                                                                                                                           The divergence prevention object.
+
+:ref:`dsmc <dsmc>`                                                                                                                                                                                    Enable/disable Direct Simulation Monte Carlo (DSMC) model.
+
+:ref:`expert <expert_7>`                                                                                                                                                                                                                          Expert object.
+
+:ref:`frozen_flux <frozen_flux>`                                                                                                                                                                     Enable/disable frozen flux formulation for transient flows.
+
+:ref:`high_order_term_relaxation <high_order_term_relaxation>`                                                                                                                                                                       High Order Relaxation Menu.
+
+:ref:`high_speed_numerics <high_speed_numerics>`                                                                                                                                                                                     High-speed-numerics object.
+
+:ref:`moving_mesh_numerics <moving_mesh_numerics>`                                                                                                                                                   Transient options for sliding, moving, and/or dynamic mesh.
+
+:ref:`multiphase_numerics <multiphase_numerics>`                                                                                                                                                                         The multiphase numerics options object.
+
+:ref:`nb_gradient_boundary_option <nb_gradient_boundary_option>`                                                                                                                                                                                   Ggnb options.
+
+:ref:`nb_gradient_improved_symmetry_periodic <nb_gradient_improved_symmetry_periodic>`                                                                                          Enable improved symmetry and periodic boundary formulations for the GGNB scheme.
+
+:ref:`nita <nita>`                                                                                                                                                                                   Enable/disable Use of Noniterative Time Advancement Scheme.
+
+:ref:`nita_expert_controls <nita_expert_controls>`                                                                                                                                                                              The NITA expert controls object.
+
+:ref:`overset <overset_3>`                                                                                                                                                                                                        Overset solver options object.
+
+:ref:`p_v_coupling <p_v_coupling>`                                                                                                                                                                                        The pressure velocity coupling scheme.
+
+:ref:`phase_based_vof_discretization <phase_based_vof_discretization>`                                                                                                                                                           Phase-based vof discretization.
+
+:ref:`poor_mesh_numerics <poor_mesh_numerics>`                                                                                                                                                                                    The poor mesh numerics object.
+
+:ref:`poor_mesh_robustness <poor_mesh_robustness>`                                                                                                                                                                              The poor mesh robustness object.
+
+:ref:`pseudo_time_method <pseudo_time_method>`                                                                                                                                                                                    The pseudo time method object.
+
+:ref:`reduced_rank_extrapolation <reduced_rank_extrapolation>`                                                                                                                     Enable/disable Reduced Rank Extrapolation method to accelerate solution time.
+
+:ref:`reduced_rank_extrapolation_options <reduced_rank_extrapolation_options>`                                                                                                                                               Reduced Rank Extrapolation options.
+
+:ref:`second_order_time_options <second_order_time_options>`                                                                                                                                                          Options for second-order time formulation.
+
+:ref:`spatial_discretization <spatial_discretization>`                                                                                                                                                                           Spatial Discretization Schemes.
+
+:ref:`spatial_discretization_parameters <spatial_discretization_parameters>`                                                                                                                                            Spatial discretization parameters group.
+
+:ref:`species_disc_together <species_disc_together>`                                                                                                                                                    Enable/disable Set all species discretizations together.
+
+:ref:`stabilization_tools <stabilization_tools>`                                                                                                                                       Solver stabilization tools for robust convergence on poor quality meshes.
+
+:ref:`transient_formulation <transient_formulation>`                                                                                                                                                                                      Transient formulation.
+
+:ref:`turbo_numerics <turbo_numerics>`                                                                                                                                                                                  Turbomachinery-specific numerics object.
+
+:ref:`use_limiter_in_time <use_limiter_in_time>`                                                                                                                  Use a limiter in the time discretization to reduce local over- or undershoots of the solution.
+
+:ref:`vof_numerics <vof_numerics>`                                                                                                                                                                                                          VOF numeric options.
+
+:ref:`warped_face_gradient_correction <warped_face_gradient_correction>`                                                                                                                                                 Warped-face-gradient-correction object.
+
+====================================================================================================   =========================================================================================================================================================
+
+.. rubric:: Methods
+
+========================================================================   =======================================
+
+Method                                                                                                     Summary
+
+========================================================================   =======================================
+:ref:`set_optimized_les_numerics <set_optimized_les_numerics>`                         Set optimized LES numerics.
+
+:ref:`set_solution_methods_to_default <set_solution_methods_to_default>`   Set solution methods to default values.
+
+========================================================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.accelerated_non_iterative_time_marching = True
+   solver_session.settings.solution.methods.frozen_flux = True
+   solver_session.settings.solution.methods.moving_mesh_numerics = True
+   solver_session.settings.solution.methods.nb_gradient_improved_symmetry_periodic = True
+   solver_session.settings.solution.methods.nita = True
+   solver_session.settings.solution.methods.reduced_rank_extrapolation = True
+   solver_session.settings.solution.methods.species_disc_together = True
+   solver_session.settings.solution.methods.transient_formulation = "explicit"  # one of: explicit, unsteady-1st-order, unsteady-2nd-order, unsteady-2nd-order-bounded
+   solver_session.settings.solution.methods.use_limiter_in_time = True
+
+   solver_session.settings.solution.methods.set_optimized_les_numerics()
+
+   solver_session.settings.solution.methods.set_solution_methods_to_default()
+

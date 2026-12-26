@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.rendering_options.driver, results.graphics.views.rendering_options.driver
+
+.. _driver:
+
+driver
+======
+
+.. _driver_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`rendering_options <rendering_options>`.\ :ref:`driver <driver>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.driver
+
+.. rubric:: Arguments
+
+================================   ====================
+
+Argument                                        Summary
+
+================================   ====================
+:ref:`driver_name <driver_name>`   New graphics driver.
+
+================================   ====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.rendering_options.driver(driver_name="name")
+

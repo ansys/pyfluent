@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef, setup.models.battery.p2d_model_settings.anode_entropic_coef, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.option, setup.models.battery.p2d_model_settings.anode_entropic_coef.option, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.value, setup.models.battery.p2d_model_settings.anode_entropic_coef.value, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.piecewise_linear, setup.models.battery.p2d_model_settings.anode_entropic_coef.piecewise_linear, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.polynomial, setup.models.battery.p2d_model_settings.anode_entropic_coef.polynomial, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.user_defined, setup.models.battery.p2d_model_settings.anode_entropic_coef.user_defined
+
+.. _anode_entropic_coef:
+
+anode_entropic_coef
+===================
+
+.. _anode_entropic_coef_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_entropic_coef <anode_entropic_coef>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_entropic_coef
+
+.. rubric:: Attributes
+
+==========================================   ===============================================
+
+Attribute                                                                            Summary
+
+==========================================   ===============================================
+:ref:`option <option_42>`                                           Method for the property.
+
+:ref:`piecewise_linear <piecewise_linear>`   Data-points for piecewise linear interpolation.
+
+:ref:`polynomial <polynomial>`                    Coefficients for interpolation polynomial.
+
+:ref:`user_defined <user_defined_20>`                 UDF name for the user-defined profile.
+
+:ref:`value <value_15>`                                      Constant value for the profile.
+
+==========================================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.option = "constant"  # one of: constant, polynomial, piecewise-linear, user-defined
+   solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.user_defined = "name"
+   solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.value = 1.0
+

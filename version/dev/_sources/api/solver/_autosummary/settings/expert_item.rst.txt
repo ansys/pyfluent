@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>, solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.species_1, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.species_1, solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.species_2, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.species_2, solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.coefficient_1, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.coefficient_1, solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.coefficient_2, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.<index>.coefficient_2
+
+.. _expert_item:
+
+expert_item
+===========
+
+.. _expert_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`energy <energy>`.\ :ref:`two_temperature <two_temperature>`.\ :ref:`translational_vibrational_energy_relaxation <translational_vibrational_energy_relaxation>`.\ :ref:`expert <expert>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_item
+
+.. rubric:: Attributes
+
+====================================   ===============================================================================
+
+Attribute                                                                                                      Summary
+
+====================================   ===============================================================================
+:ref:`coefficient_1 <coefficient_1>`    The first coefficient for the translational-vibrational relaxation time model.
+
+:ref:`coefficient_2 <coefficient_2>`   The second coefficient for the translational-vibrational relaxation time model.
+
+:ref:`species_1 <species_1>`                The first species for the translational-vibrational relaxation time model.
+
+:ref:`species_2 <species_2>`               The second species for the translational-vibrational relaxation time model.
+
+====================================   ===============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert[0].coefficient_1 = 1.0
+   solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert[0].coefficient_2 = 1.0
+   solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert[0].species_1 = "name"
+   solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert[0].species_2 = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.replicate_profile.field_entries.<index>.vector_compute_from, setup.profiles.replicate_profile.field_entries.<index>.vector_compute_from
+
+.. _vector_compute_from:
+
+vector_compute_from
+===================
+
+.. _vector_compute_from_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`replicate_profile <replicate_profile>`.\ :ref:`field_entries <field_entries>`\ ``[0]``.\ :ref:`vector_compute_from <vector_compute_from>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vector_compute_from
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.replicate_profile.field_entries[0].vector_compute_from = ["name"]
+

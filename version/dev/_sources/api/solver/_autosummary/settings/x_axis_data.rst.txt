@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.x_axis_data, results.plot.xy_plot.<name>.x_axis_data, solver_session.settings.results.plot.xy_plot.<name>.x_axis_data.option, results.plot.xy_plot.<name>.x_axis_data.option, solver_session.settings.results.plot.xy_plot.<name>.x_axis_data.x_axis_direction, results.plot.xy_plot.<name>.x_axis_data.x_axis_direction, solver_session.settings.results.plot.xy_plot.<name>.x_axis_data.x_axis_function, results.plot.xy_plot.<name>.x_axis_data.x_axis_function
+
+.. _x_axis_data:
+
+x_axis_data
+===========
+
+.. _x_axis_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`x_axis_data <x_axis_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_axis_data
+
+.. rubric:: Attributes
+
+==========================================   =====================================
+
+Attribute                                                                  Summary
+
+==========================================   =====================================
+:ref:`option <option_85>`                                          'option' child.
+
+:ref:`x_axis_direction <x_axis_direction>`           Specifies the Plot Direction.
+
+:ref:`x_axis_function <x_axis_function_2>`   Selection for X Axis Field functions.
+
+==========================================   =====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].x_axis_data.option = "Direction Vector"  # one of: Direction Vector, Curve Length, Field Function
+   solver_session.settings.results.plot.xy_plot["name"].x_axis_data.x_axis_function = "name"
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.cycle_type, solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.cycle_type, solver_session.settings.solution.controls.advanced.multi_grid.mg_controls.<name>.cycle_type, solution.controls.advanced.multi_grid.mg_controls.<name>.cycle_type
+
+.. _cycle_type:
+
+cycle_type
+==========
+
+.. _cycle_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`mg_controls <mg_controls>`\ ``["name"]``.\ :ref:`cycle_type <cycle_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`mg_controls <mg_controls_1>`\ ``["name"]``.\ :ref:`cycle_type <cycle_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cycle_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <cycle_type_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls["name"].cycle_type = "flexible-cycle"  # one of: flexible-cycle, v-cycle, w-cycle, f-cycle
+

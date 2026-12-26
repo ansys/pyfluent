@@ -1,0 +1,94 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.drag.<name>, solution.report_definitions.drag.<name>, solver_session.settings.solution.report_definitions.drag.<name>.name, solution.report_definitions.drag.<name>.name, solver_session.settings.solution.report_definitions.drag.<name>.report_type, solution.report_definitions.drag.<name>.report_type, solver_session.settings.solution.report_definitions.drag.<name>.force_vector, solution.report_definitions.drag.<name>.force_vector, solver_session.settings.solution.report_definitions.drag.<name>.reference_frame, solution.report_definitions.drag.<name>.reference_frame, solver_session.settings.solution.report_definitions.drag.<name>.zones, solution.report_definitions.drag.<name>.zones, solver_session.settings.solution.report_definitions.drag.<name>.locations, solution.report_definitions.drag.<name>.locations, solver_session.settings.solution.report_definitions.drag.<name>.per_selection, solution.report_definitions.drag.<name>.per_selection, solver_session.settings.solution.report_definitions.drag.<name>.average_over, solution.report_definitions.drag.<name>.average_over, solver_session.settings.solution.report_definitions.drag.<name>.retain_instantaneous_values, solution.report_definitions.drag.<name>.retain_instantaneous_values, solver_session.settings.solution.report_definitions.drag.<name>.report_output_type, solution.report_definitions.drag.<name>.report_output_type, solver_session.settings.solution.report_definitions.drag.<name>.output_parameter, solution.report_definitions.drag.<name>.output_parameter, solver_session.settings.solution.report_definitions.drag.<name>.create_report_file, solution.report_definitions.drag.<name>.create_report_file, solver_session.settings.solution.report_definitions.drag.<name>.create_report_plot, solution.report_definitions.drag.<name>.create_report_plot, solver_session.settings.solution.report_definitions.drag.<name>.print_to_console, solution.report_definitions.drag.<name>.print_to_console, solver_session.settings.solution.report_definitions.drag.<name>.frequency, solution.report_definitions.drag.<name>.frequency
+
+.. _drag_1_item:
+
+drag_item
+=========
+
+.. _drag_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`drag <drag_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.drag_1_item
+
+.. rubric:: Attributes
+
+================================================================   ===========================================================================
+
+Attribute                                                                                                                              Summary
+
+================================================================   ===========================================================================
+:ref:`average_over <average_over>`                                                                                       'average_over' child.
+
+:ref:`create_report_file <create_report_file>`                                                Create a new file set for the report definition.
+
+:ref:`create_report_plot <create_report_plot>`                                                Create a new plot set for the report definition.
+
+:ref:`force_vector <force_vector>`                                                                                       'force_vector' child.
+
+:ref:`frequency <frequency_4>`                                                                         Frequency of report definition updates.
+
+:ref:`locations <locations_5>`                                                                                              'locations' child.
+
+:ref:`name <name_5>`                                                                                                       Name of the object.
+
+:ref:`output_parameter <output_parameter_1>`                                Option to make report definition available as an output parameter.
+
+:ref:`per_selection <per_selection>`                                                                                    'per_selection' child.
+
+:ref:`print_to_console <print_to_console>`                         Enable printing of report definition values to the console during solution.
+
+:ref:`reference_frame <reference_frame_10>`                                                                           'reference_frame' child.
+
+:ref:`report_output_type <report_output_type>`                                                                     'report_output_type' child.
+
+:ref:`report_type <report_type>`                                    The report type; the list may vary on the selected report definition type.
+
+:ref:`retain_instantaneous_values <retain_instantaneous_values>`                                          'retain_instantaneous_values' child.
+
+:ref:`zones <zones_6>`                                                                                                          'zones' child.
+
+================================================================   ===========================================================================
+
+.. rubric:: Methods
+
+========================================================   ==================================================================
+
+Method                                                                                                                Summary
+
+========================================================   ==================================================================
+:ref:`create_output_parameter <create_output_parameter>`   Option to make report definition available as an output parameter.
+
+========================================================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.drag["name"].average_over = 1
+   solver_session.settings.solution.report_definitions.drag["name"].create_report_file = True
+   solver_session.settings.solution.report_definitions.drag["name"].create_report_plot = True
+   solver_session.settings.solution.report_definitions.drag["name"].force_vector = [1.0]
+   solver_session.settings.solution.report_definitions.drag["name"].frequency = 1
+   solver_session.settings.solution.report_definitions.drag["name"].name = "name"
+   solver_session.settings.solution.report_definitions.drag["name"].output_parameter = True
+   solver_session.settings.solution.report_definitions.drag["name"].per_selection = True
+   solver_session.settings.solution.report_definitions.drag["name"].print_to_console = True
+   solver_session.settings.solution.report_definitions.drag["name"].reference_frame = "name"
+   solver_session.settings.solution.report_definitions.drag["name"].report_output_type = "Lift Coefficient"  # one of: Lift Coefficient, Lift Force, Drag Coefficient, Drag Force, Moment Coefficient, Moment
+   solver_session.settings.solution.report_definitions.drag["name"].report_type = "expression"  # one of: expression, user-defined, surface-area, surface-areaavg, surface-vectbasedflux, surface-vectflux, surface-vectwtavg, surface-facetavg, surface-facetmax, surface-facetmin, surface-flowrate, surface-integral, surface-massflowrate, surface-massavg, surface-stddev, surface-sum, surface-areawtui, surface-masswtui, surface-vertexavg, surface-vertexmax, surface-vertexmin, surface-volumeflowrate, volume-mass, volume-massavg, volume-massintegral, volume-max, volume-min, volume-zonevol, volume-average, volume-integral, volume-sum, volume-twopisum, flux-massflow, flux-heattransfer, flux-heattransfersensible, flux-radheattransfer, flux-pressurework, flux-viscouswork, flux-filmmassflow, flux-filmheattransfer, flux-electriccurrent, dpm-mass-source, dpm-enthalpy-source, dpm-sensible-enthalpy-source, cell-count, face-count, aerodamping, aerodamping-icm, modal-force, generalized-force, drag, lift, moment, force, injection-injected-mass, injection-domain-mass, injection-in-fluid-mass, injection-in-film-mass, injection-escaped-mass, injection-evaporated-mass, injection-penetration-length, injection-spray-half-angle, vbm-thrust, vbm-power, vbm-torque, vbm-roll-moment, vbm-pitch-moment, vbm-xp-force, vbm-yp-force, icing-mass-of-ice, icing-mass-of-water-impinged, icing-energy-of-conduction, icing-energy-of-ice-formation, icing-energy-of-water-impinged, icing-particles-droplets-collection-eff, icing-particles-crystals-collection-eff
+   solver_session.settings.solution.report_definitions.drag["name"].retain_instantaneous_values = True
+   solver_session.settings.solution.report_definitions.drag["name"].zones = ["name"]
+
+   solver_session.settings.solution.report_definitions.drag["name"].create_output_parameter()
+

@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.automatic_initialization, solution.calculation_activity.case_modification.automatic_initialization
+
+.. _automatic_initialization:
+
+automatic_initialization
+========================
+
+.. _automatic_initialization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`automatic_initialization <automatic_initialization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.automatic_initialization
+
+.. rubric:: Arguments
+
+==================================================   =======================================================
+
+Argument                                                                                             Summary
+
+==================================================   =======================================================
+:ref:`data_file_name <data_file_name>`                                         Data file name to initialize.
+
+:ref:`data_file_name2 <data_file_name2>`                                       Data file name to initialize.
+
+:ref:`init_from_solution <init_from_solution>`       If no solution data exists, how to initialize the case.
+
+:ref:`initialization_type <initialization_type_1>`                                      Initialization Type.
+
+==================================================   =======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # initialization_type: one of: init-from-case, init-from-data-file, init-from-solution
+   # init_from_solution: one of: init-from-case, init-from-data-file
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_initialization(initialization_type="init-from-case", data_file_name="data-file-name", init_from_solution="init-from-case", data_file_name2="data-file-name")
+

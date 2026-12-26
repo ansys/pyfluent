@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes, solution.methods.convergence_acceleration_for_stretched_meshes, solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes.enable, solution.methods.convergence_acceleration_for_stretched_meshes.enable, solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes.convergence_acceleration_type, solution.methods.convergence_acceleration_for_stretched_meshes.convergence_acceleration_type, solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier, solution.methods.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier
+
+.. _convergence_acceleration_for_stretched_meshes:
+
+convergence_acceleration_for_stretched_meshes
+=============================================
+
+.. _convergence_acceleration_for_stretched_meshes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`convergence_acceleration_for_stretched_meshes <convergence_acceleration_for_stretched_meshes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convergence_acceleration_for_stretched_meshes
+
+.. rubric:: Attributes
+
+======================================================================   =========================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                  Summary
+
+======================================================================   =========================================================================================================================================================
+:ref:`casm_cutoff_multiplier <casm_cutoff_multiplier_1>`                                                                                                                                                CASM cut-off multiplier :.
+
+:ref:`convergence_acceleration_type <convergence_acceleration_type_1>`                                                                                      Type of formulation for convergence acceleration for stretched meshes.
+
+:ref:`enable <enable_28>`                                                Enable convergence acceleration for stretched meshes to improve the convergence of the implicit density based solver on meshes with high cell stretching.
+
+======================================================================   =========================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier = 1.0
+   solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes.convergence_acceleration_type = "casm"  # one of: casm, enhanced-casm
+   solver_session.settings.solution.methods.convergence_acceleration_for_stretched_meshes.enable = True
+

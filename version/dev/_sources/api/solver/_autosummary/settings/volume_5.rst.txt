@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.volume_integrals.volume, results.report.volume_integrals.volume
+
+.. _volume_5:
+
+volume
+======
+
+.. _volume_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`volume_integrals <volume_integrals>`.\ :ref:`volume <volume_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_5
+
+.. rubric:: Arguments
+
+======================================   ==================================================
+
+Argument                                                                            Summary
+
+======================================   ==================================================
+:ref:`append_data <append_data>`         Specifies whether to append data to existing file.
+
+:ref:`cell_function <cell_function_1>`                                               Field.
+
+:ref:`cell_zones <cell_zones_14>`                                           Volume id/name.
+
+:ref:`current_domain <current_domain>`                                          The domain.
+
+:ref:`file_name <file_name_27>`                      The name you want the file saved with.
+
+:ref:`locations <locations>`                                                    The object.
+
+:ref:`write_to_file <write_to_file_4>`                Specifies whether to write to a file.
+
+======================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.volume_integrals.volume(cell_zones=["name"], locations="name", cell_function="name", current_domain="name", write_to_file=True, file_name="file-name", append_data=True)
+

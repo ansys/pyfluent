@@ -1,0 +1,103 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.advanced_options, setup.gap_model.advanced_options, solver_session.settings.setup.gap_model.advanced_options.expert, setup.gap_model.advanced_options.expert, solver_session.settings.setup.gap_model.advanced_options.alternative_marking, setup.gap_model.advanced_options.alternative_marking, solver_session.settings.setup.gap_model.advanced_options.cell_check_distance_factor, setup.gap_model.advanced_options.cell_check_distance_factor, solver_session.settings.setup.gap_model.advanced_options.flow_blocking_stabilization_parameters, setup.gap_model.advanced_options.flow_blocking_stabilization_parameters, solver_session.settings.setup.gap_model.advanced_options.precise_gap_marking, setup.gap_model.advanced_options.precise_gap_marking, solver_session.settings.setup.gap_model.advanced_options.render_flow_modeling_gaps, setup.gap_model.advanced_options.render_flow_modeling_gaps, solver_session.settings.setup.gap_model.advanced_options.reduce_gap_regions, setup.gap_model.advanced_options.reduce_gap_regions, solver_session.settings.setup.gap_model.advanced_options.fill_data_in_gap_regions, setup.gap_model.advanced_options.fill_data_in_gap_regions, solver_session.settings.setup.gap_model.advanced_options.enhanced_data_interpolation, setup.gap_model.advanced_options.enhanced_data_interpolation, solver_session.settings.setup.gap_model.advanced_options.sponge_layer, setup.gap_model.advanced_options.sponge_layer, solver_session.settings.setup.gap_model.advanced_options.solution_stabilization, setup.gap_model.advanced_options.solution_stabilization, solver_session.settings.setup.gap_model.advanced_options.include_coupled_walls, setup.gap_model.advanced_options.include_coupled_walls, solver_session.settings.setup.gap_model.advanced_options.check_cfl_condition, setup.gap_model.advanced_options.check_cfl_condition, solver_session.settings.setup.gap_model.advanced_options.extend_gap_regions, setup.gap_model.advanced_options.extend_gap_regions, solver_session.settings.setup.gap_model.advanced_options.verbosity, setup.gap_model.advanced_options.verbosity, solver_session.settings.setup.gap_model.advanced_options.render_gap_interface, setup.gap_model.advanced_options.render_gap_interface
+
+.. _advanced_options:
+
+advanced_options
+================
+
+.. _advanced_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`advanced_options <advanced_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advanced_options
+
+.. rubric:: Attributes
+
+======================================================================================   ==================================================================================
+
+Attribute                                                                                                                                                           Summary
+
+======================================================================================   ==================================================================================
+:ref:`alternative_marking <alternative_marking>`                                                                   Mark gap regions using an alternative marking algorithm.
+
+:ref:`cell_check_distance_factor <cell_check_distance_factor>`                                                                           Value of the cell distance factor.
+
+:ref:`check_cfl_condition <check_cfl_condition>`                                                                               Check time step size for better convergence.
+
+:ref:`enhanced_data_interpolation <enhanced_data_interpolation>`                                   Use enhanced data interpolation for updating information in gap regions.
+
+:ref:`expert <expert_5>`                                                                 Enable expert options that expose additional low-level controls for the gap model.
+
+:ref:`extend_gap_regions <extend_gap_regions>`                                                                                   Extend gap regions for better convergence.
+
+:ref:`fill_data_in_gap_regions <fill_data_in_gap_regions>`                                                            Interpolate solution data into the whole gap regions.
+
+:ref:`flow_blocking_stabilization_parameters <flow_blocking_stabilization_parameters>`     Adjust stabilization settings for the sponge layer used for blocked gap regions.
+
+:ref:`include_coupled_walls <include_coupled_walls>`                                        Allow face zones that are coupled walls to participate in gap region detection.
+
+:ref:`precise_gap_marking <precise_gap_marking>`                                                            Mark cells in gap regions using more accurate search algorithm.
+
+:ref:`reduce_gap_regions <reduce_gap_regions>`                                                         Using a more restrictive algorithm for marking cells in gap regions.
+
+:ref:`render_flow_modeling_gaps <render_flow_modeling_gaps>`                                                                Render solution inside flow modeling gap cells.
+
+:ref:`render_gap_interface <render_gap_interface>`                                                                                   Enable rendering on the gap interface.
+
+:ref:`solution_stabilization <solution_stabilization_1>`                                            Solution stabilization level for gap model: none, low, medium, or high.
+
+:ref:`sponge_layer <sponge_layer_1>`                                                                                            Advanced settings for the gap sponge layer.
+
+:ref:`verbosity <verbosity_15>`                                                                             Verbosity level for gap model solver output: 0=silent, 1=basic.
+
+======================================================================================   ==================================================================================
+
+.. rubric:: Methods
+
+==============================================================   ====================================================================
+
+Method                                                                                                                        Summary
+
+==============================================================   ====================================================================
+:ref:`clear_gap_regions <clear_gap_regions>`                                          Clear gap model solution information and marks.
+
+:ref:`revert_controls_to_default <revert_controls_to_default>`   Revert gap stabilization and any related solver settings to default.
+
+:ref:`update_gap_regions <update_gap_regions>`                                 Update gap regions and gap model solution information.
+
+==============================================================   ====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.advanced_options.alternative_marking = True
+   solver_session.settings.setup.gap_model.advanced_options.cell_check_distance_factor = 1.0
+   solver_session.settings.setup.gap_model.advanced_options.check_cfl_condition = True
+   solver_session.settings.setup.gap_model.advanced_options.enhanced_data_interpolation = True
+   solver_session.settings.setup.gap_model.advanced_options.expert = True
+   solver_session.settings.setup.gap_model.advanced_options.fill_data_in_gap_regions = True
+   solver_session.settings.setup.gap_model.advanced_options.include_coupled_walls = True
+   solver_session.settings.setup.gap_model.advanced_options.precise_gap_marking = True
+   solver_session.settings.setup.gap_model.advanced_options.reduce_gap_regions = True
+   solver_session.settings.setup.gap_model.advanced_options.render_flow_modeling_gaps = True
+   solver_session.settings.setup.gap_model.advanced_options.render_gap_interface = True
+   solver_session.settings.setup.gap_model.advanced_options.solution_stabilization = "none"  # one of: none, low, medium, high
+   solver_session.settings.setup.gap_model.advanced_options.verbosity = 1
+
+   solver_session.settings.setup.gap_model.advanced_options.clear_gap_regions()
+
+   solver_session.settings.setup.gap_model.advanced_options.revert_controls_to_default()
+
+   solver_session.settings.setup.gap_model.advanced_options.update_gap_regions()
+

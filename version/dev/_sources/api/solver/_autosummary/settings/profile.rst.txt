@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.profile, mesh.adapt.profile
+
+.. _profile:
+
+profile
+=======
+
+.. _profile_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`profile <profile>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profile
+
+.. rubric:: Methods
+
+========================   ==================================
+
+Method                                                Summary
+
+========================   ==================================
+:ref:`clear <clear>`       Clear adaption profiling counters.
+
+:ref:`disable <disable>`          Disable adaption profiling.
+
+:ref:`enable <enable_2>`           Enable adaption profiling.
+
+:ref:`print <print>`        Print adaption profiling results.
+
+========================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.profile.clear()
+
+   solver_session.settings.mesh.adapt.profile.disable()
+
+   solver_session.settings.mesh.adapt.profile.enable()
+
+   solver_session.settings.mesh.adapt.profile.print()
+
+   solver_session.settings.mesh.adapt.profile = "name"
+

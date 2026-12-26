@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cnw_sub, setup.models.turbulence.geko.auxiliary_constants.cnw_sub
+
+.. _cnw_sub:
+
+cnw_sub
+=======
+
+.. _cnw_sub_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`geko <geko>`.\ :ref:`auxiliary_constants <auxiliary_constants>`.\ :ref:`cnw_sub <cnw_sub>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cnw_sub
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cnw_sub = 1.0
+

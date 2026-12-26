@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change, design.design_tool.design_change, solver_session.settings.design.design_tool.design_change.parameters, design.design_tool.design_change.parameters, solver_session.settings.design.design_tool.design_change.results, design.design_tool.design_change.results, solver_session.settings.design.design_tool.design_change.export, design.design_tool.design_change.export, solver_session.settings.design.design_tool.design_change.preview, design.design_tool.design_change.preview, solver_session.settings.design.design_tool.design_change.history, design.design_tool.design_change.history, solver_session.settings.design.parameterize_and_explore.design_change, design.parameterize_and_explore.design_change, solver_session.settings.design.parameterize_and_explore.design_change.parameters, design.parameterize_and_explore.design_change.parameters, solver_session.settings.design.parameterize_and_explore.design_change.results, design.parameterize_and_explore.design_change.results, solver_session.settings.design.parameterize_and_explore.design_change.export, design.parameterize_and_explore.design_change.export, solver_session.settings.design.parameterize_and_explore.design_change.preview, design.parameterize_and_explore.design_change.preview, solver_session.settings.design.parameterize_and_explore.design_change.history, design.parameterize_and_explore.design_change.history, solver_session.settings.design.gradient_based.design_tool.design_change, design.gradient_based.design_tool.design_change, solver_session.settings.design.gradient_based.design_tool.design_change.parameters, design.gradient_based.design_tool.design_change.parameters, solver_session.settings.design.gradient_based.design_tool.design_change.results, design.gradient_based.design_tool.design_change.results, solver_session.settings.design.gradient_based.design_tool.design_change.export, design.gradient_based.design_tool.design_change.export, solver_session.settings.design.gradient_based.design_tool.design_change.preview, design.gradient_based.design_tool.design_change.preview, solver_session.settings.design.gradient_based.design_tool.design_change.history, design.gradient_based.design_tool.design_change.history
+
+.. _design_change:
+
+design_change
+=============
+
+.. _design_change_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design_change
+
+.. rubric:: Attributes
+
+=================================   ===========================
+
+Attribute                                               Summary
+
+=================================   ===========================
+:ref:`export <export_2>`             Design tool export object.
+
+:ref:`history <history>`            Design tool history object.
+
+:ref:`parameters <parameters_12>`      Design change parameter.
+
+:ref:`preview <preview_1>`           Design tool export object.
+
+:ref:`results <results_1>`          Design results information.
+
+=================================   ===========================
+
+.. rubric:: Methods
+
+========================================================   ====================================================
+
+Method                                                                                                  Summary
+
+========================================================   ====================================================
+:ref:`calculate_design_change <calculate_design_change>`                              Calculates design change.
+
+:ref:`check <check_1>`                                                                       Design tool check.
+
+:ref:`modify <modify_1>`                                   Apply the computed optimal displacement to the mesh.
+
+:ref:`print_expected_changes <print_expected_changes>`                                  Print expected changes.
+
+:ref:`remesh <remesh>`                                                                                  Remesh.
+
+:ref:`revert <revert>`                                                           Revert to the unmodified mesh.
+
+========================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <design_change_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_change.export = "name"
+
+   solver_session.settings.design.design_tool.design_change.calculate_design_change()
+
+   solver_session.settings.design.design_tool.design_change.check()
+
+   solver_session.settings.design.design_tool.design_change.modify()
+
+   solver_session.settings.design.design_tool.design_change.print_expected_changes()
+
+   solver_session.settings.design.design_tool.design_change.remesh()
+
+   solver_session.settings.design.design_tool.design_change.revert()
+

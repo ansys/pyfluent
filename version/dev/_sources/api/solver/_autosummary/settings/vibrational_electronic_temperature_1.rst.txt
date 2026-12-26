@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature, setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.option, setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.value, setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.profile_name, setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.field_name, setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.udf, setup.physics.boundaries.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.udf, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.option, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.value, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.profile_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.field_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.udf, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.option, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.value, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.profile_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.field_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.udf, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.thermal.vibrational_electronic_temperature.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature, setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.option, setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.value, setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.profile_name, setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.field_name, setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.udf, setup.boundary_conditions.velocity_inlet.<name>.thermal.vibrational_electronic_temperature.udf
+
+.. _vibrational_electronic_temperature_1:
+
+vibrational_electronic_temperature
+==================================
+
+.. _vibrational_electronic_temperature_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`thermal <thermal_6>`.\ :ref:`vibrational_electronic_temperature <vibrational_electronic_temperature_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`thermal <thermal_6>`.\ :ref:`vibrational_electronic_temperature <vibrational_electronic_temperature_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`thermal <thermal_6>`.\ :ref:`vibrational_electronic_temperature <vibrational_electronic_temperature_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`thermal <thermal_6>`.\ :ref:`vibrational_electronic_temperature <vibrational_electronic_temperature_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vibrational_electronic_temperature_1
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <vibrational_electronic_temperature_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].thermal.vibrational_electronic_temperature.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].thermal.vibrational_electronic_temperature.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].thermal.vibrational_electronic_temperature.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].thermal.vibrational_electronic_temperature.udf = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].thermal.vibrational_electronic_temperature.value = 1.0
+

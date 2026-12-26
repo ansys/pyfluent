@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.style_attribute.marker_size, results.graphics.particle_track.<name>.style_attribute.marker_size
+
+.. _marker_size_3:
+
+marker_size
+===========
+
+.. _marker_size_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute_1>`.\ :ref:`marker_size <marker_size_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.marker_size_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.marker_size = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.fluid_solid_rebalance_after_read_case, parallel.partition.set.fluid_solid_rebalance_after_read_case
+
+.. _fluid_solid_rebalance_after_read_case:
+
+fluid_solid_rebalance_after_read_case
+=====================================
+
+.. _fluid_solid_rebalance_after_read_case_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`fluid_solid_rebalance_after_read_case <fluid_solid_rebalance_after_read_case>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fluid_solid_rebalance_after_read_case
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.fluid_solid_rebalance_after_read_case = True
+

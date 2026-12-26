@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.periodic.<name>.periodic.per_angle, setup.physics.boundaries.periodic.<name>.periodic.per_angle, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.per_angle, setup.physics.boundaries.periodic.<name>.phase.<name>.periodic.per_angle, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.per_angle, setup.boundary_conditions.periodic.<name>.phase.<name>.periodic.per_angle, solver_session.settings.setup.boundary_conditions.periodic.<name>.periodic.per_angle, setup.boundary_conditions.periodic.<name>.periodic.per_angle
+
+.. _per_angle:
+
+per_angle
+=========
+
+.. _per_angle_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`per_angle <per_angle>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`phase <phase_19>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`per_angle <per_angle>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`phase <phase_43>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`per_angle <per_angle>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`periodic <periodic_1>`.\ :ref:`per_angle <per_angle>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.per_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <per_angle_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].periodic.per_angle = 1.0
+

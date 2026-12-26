@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange, setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange.option, setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange.option, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange.const_htc, setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange.const_htc, solver_session.settings.setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange.const_nu, setup.models.discrete_phase.injections.<name>.physical_models.heat_exchange.const_nu
+
+.. _heat_exchange:
+
+heat_exchange
+=============
+
+.. _heat_exchange_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`physical_models <physical_models_1>`.\ :ref:`heat_exchange <heat_exchange>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.heat_exchange
+
+.. rubric:: Attributes
+
+============================   ===============================
+
+Attribute                                              Summary
+
+============================   ===============================
+:ref:`const_htc <const_htc>`   The heat transfer coefficient:.
+
+:ref:`const_nu <const_nu>`                 The Nusselt number.
+
+:ref:`option <option_39>`      The heat transfer coefficient:.
+
+============================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.heat_exchange.const_htc = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.heat_exchange.const_nu = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].physical_models.heat_exchange.option = "name"
+

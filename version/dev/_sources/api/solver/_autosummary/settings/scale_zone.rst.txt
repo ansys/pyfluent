@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.scale_zone, mesh.modify_zones.scale_zone
+
+.. _scale_zone:
+
+scale_zone
+==========
+
+.. _scale_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`scale_zone <scale_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scale_zone
+
+.. rubric:: Arguments
+
+==============================   ============================================
+
+Argument                                                              Summary
+
+==============================   ============================================
+:ref:`scale <scale_1>`           Scale factors for each coordinate direction.
+
+:ref:`zone_names <zone_names>`                    Scale specified cell zones.
+
+==============================   ============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.scale_zone(zone_names=["name"], scale=[1.0])
+

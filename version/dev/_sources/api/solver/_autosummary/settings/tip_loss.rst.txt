@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.tip_loss, setup.models.virtual_blade_model.rotor.<name>.general.tip_loss, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.model_tip_loss, setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.model_tip_loss, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.tip_loss_function, setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.tip_loss_function, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.tip_loss_limit, setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.tip_loss_limit, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.prandtl_tuning_coefficient, setup.models.virtual_blade_model.rotor.<name>.general.tip_loss.prandtl_tuning_coefficient
+
+.. _tip_loss:
+
+tip_loss
+========
+
+.. _tip_loss_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``.\ :ref:`general <general_1>`.\ :ref:`tip_loss <tip_loss>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tip_loss
+
+.. rubric:: Attributes
+
+==============================================================   ==========================================================
+
+Attribute                                                                                                           Summary
+
+==============================================================   ==========================================================
+:ref:`model_tip_loss <model_tip_loss>`                                                                     Tip Loss Model:.
+
+:ref:`prandtl_tuning_coefficient <prandtl_tuning_coefficient>`   The tuning coefficient in modified prandtl tip loss model.
+
+:ref:`tip_loss_function <tip_loss_function>`                                                               Tip Loss Model:.
+
+:ref:`tip_loss_limit <tip_loss_limit>`                               Tip Loss Limit (%R) if using Quadratic tip loss model.
+
+==============================================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.tip_loss.model_tip_loss = "Quadratic"  # one of: Quadratic, Prandtl
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.tip_loss.prandtl_tuning_coefficient = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.tip_loss.tip_loss_function = "Quadratic"  # one of: Quadratic, Prandtl
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.tip_loss.tip_loss_limit = 1.0
+

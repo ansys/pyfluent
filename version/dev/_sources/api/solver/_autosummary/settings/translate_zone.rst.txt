@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.translate_zone, mesh.modify_zones.translate_zone
+
+.. _translate_zone:
+
+translate_zone
+==============
+
+.. _translate_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`translate_zone <translate_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.translate_zone
+
+.. rubric:: Arguments
+
+================================   ===============================================================
+
+Argument                                                                                   Summary
+
+================================   ===============================================================
+:ref:`offset <offset_3>`           Specifies the translation offset vector for translating a zone.
+
+:ref:`zone_names <zone_names_2>`                                   Translate specified cell zones.
+
+================================   ===============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.translate_zone(zone_names=["name"], offset=[1.0])
+

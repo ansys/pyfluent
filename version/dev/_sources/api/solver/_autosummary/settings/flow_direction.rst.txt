@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.momentum.flow_direction, setup.physics.boundaries.exhaust_fan.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.momentum.flow_direction, setup.physics.boundaries.inlet_vent.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.inlet_vent.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.momentum.flow_direction, setup.physics.boundaries.intake_fan.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.intake_fan.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.flow_direction, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.momentum.flow_direction, setup.physics.boundaries.outlet_vent.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.outlet_vent.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_far_field.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_inlet.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_inlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_outlet.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.flow_direction, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.flow_direction, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.flow_direction, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.flow_direction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.flow_direction, setup.physics.boundaries.velocity_inlet.<name>.momentum.flow_direction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.flow_direction, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.momentum.flow_direction, setup.boundary_conditions.exhaust_fan.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.inlet_vent.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.momentum.flow_direction, setup.boundary_conditions.inlet_vent.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.intake_fan.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.momentum.flow_direction, setup.boundary_conditions.intake_fan.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.flow_direction, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.outlet_vent.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.momentum.flow_direction, setup.boundary_conditions.outlet_vent.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_far_field.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_inlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_inlet.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.momentum.flow_direction, setup.boundary_conditions.pressure_outlet.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.flow_direction, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.flow_direction, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.flow_direction, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.flow_direction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.flow_direction, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.flow_direction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.flow_direction, setup.boundary_conditions.velocity_inlet.<name>.momentum.flow_direction
+
+.. _flow_direction:
+
+flow_direction
+==============
+
+.. _flow_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`phase <phase_7>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`momentum <momentum_2>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_9>`\ ``["name"]``.\ :ref:`momentum <momentum_2>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`phase <phase_10>`\ ``["name"]``.\ :ref:`momentum <momentum_3>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`momentum <momentum_7>`.\ :ref:`flow_direction <flow_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_18>`\ ``["name"]``.\ :ref:`momentum <momentum_7>`.\ :ref:`flow_direction <flow_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_direction
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <flow_direction_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].momentum.flow_direction.list_properties(object_at=1)
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].momentum.flow_direction.resize(size=1)
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].momentum.flow_direction[0]
+

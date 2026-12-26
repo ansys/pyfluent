@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.option, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.option, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.value, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.value, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.profile_name, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.profile_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.field_name, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.field_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.udf, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.udf, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.option, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.option, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.value, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.value, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.profile_name, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.profile_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.field_name, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.field_name, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.udf, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.udf, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.option, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.option, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.value, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.value, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.profile_name, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.profile_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.field_name, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.field_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.udf, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.supersonic_gauge_pressure.udf, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.option, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.option, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.value, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.value, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.profile_name, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.profile_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.field_name, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.field_name, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.udf, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.supersonic_gauge_pressure.udf
+
+.. _supersonic_gauge_pressure:
+
+supersonic_gauge_pressure
+=========================
+
+.. _supersonic_gauge_pressure_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`supersonic_gauge_pressure <supersonic_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`supersonic_gauge_pressure <supersonic_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`supersonic_gauge_pressure <supersonic_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`supersonic_gauge_pressure <supersonic_gauge_pressure>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.supersonic_gauge_pressure
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <supersonic_gauge_pressure_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.supersonic_gauge_pressure.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.supersonic_gauge_pressure.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.supersonic_gauge_pressure.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.supersonic_gauge_pressure.udf = "name"
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.supersonic_gauge_pressure.value = 1.0
+

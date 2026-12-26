@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac_udf, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc_constant, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc_constant, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc_udf, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc_udf
+
+.. _mt_evap_cond_sbm_nuchf_par:
+
+mt_evap_cond_sbm_nuchf_par
+==========================
+
+.. _mt_evap_cond_sbm_nuchf_par_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`.\ :ref:`boil_adv_settings <boil_adv_settings>`.\ :ref:`mt_evap_cond_sbm_nuchf_par <mt_evap_cond_sbm_nuchf_par>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_evap_cond_sbm_nuchf_par
+
+.. rubric:: Attributes
+
+============================================================   ====================================================
+
+Attribute                                                                                                   Summary
+
+============================================================   ====================================================
+:ref:`nuc_boil_sup_fac <nuc_boil_sup_fac>`                     Boiling suppression factor due to forced convection.
+
+:ref:`nuc_boil_sup_fac_constant <nuc_boil_sup_fac_constant>`                   Boiling suppression factor constant.
+
+:ref:`nuc_boil_sup_fac_udf <nuc_boil_sup_fac_udf>`                                  Boiling suppression factor udf.
+
+:ref:`nuc_hflux_mult <nuc_hflux_mult>`                                       Nucleate boiling heat flux multiplier.
+
+:ref:`nuc_hflux_mult_constant <nuc_hflux_mult_constant>`            Nucleate boiling heat flux multiplier constant.
+
+:ref:`nuc_hflux_mult_udf <nuc_hflux_mult_udf>`                           Nucleate boiling heat flux multiplier udf.
+
+:ref:`nuc_htc <nuc_htc>`                                                 Nucleate boiling heat transfer coefficent.
+
+:ref:`nuc_htc_constant <nuc_htc_constant>`                      Nucleate boiling heat transfer coefficent constant.
+
+:ref:`nuc_htc_udf <nuc_htc_udf>`                                     Nucleate boiling heat transfer coefficent udf.
+
+============================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_boil_sup_fac_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_hflux_mult_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc_constant = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.boil_adv_settings.mt_evap_cond_sbm_nuchf_par.nuc_htc_udf = "name"
+

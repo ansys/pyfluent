@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.multiphase_turbulence, setup.models.turbulence.multiphase_turbulence, solver_session.settings.setup.models.turbulence.multiphase_turbulence.multiphase_options, setup.models.turbulence.multiphase_turbulence.multiphase_options, solver_session.settings.setup.models.turbulence.multiphase_turbulence.turbulence_multiphase_models, setup.models.turbulence.multiphase_turbulence.turbulence_multiphase_models, solver_session.settings.setup.models.turbulence.multiphase_turbulence.rsm_multiphase_models, setup.models.turbulence.multiphase_turbulence.rsm_multiphase_models, solver_session.settings.setup.models.turbulence.multiphase_turbulence.subgrid_turbulence_contribution_aiad, setup.models.turbulence.multiphase_turbulence.subgrid_turbulence_contribution_aiad
+
+.. _multiphase_turbulence:
+
+multiphase_turbulence
+=====================
+
+.. _multiphase_turbulence_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`multiphase_turbulence <multiphase_turbulence>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiphase_turbulence
+
+.. rubric:: Attributes
+
+==================================================================================   ======================================================================
+
+Attribute                                                                                                                                           Summary
+
+==================================================================================   ======================================================================
+:ref:`multiphase_options <multiphase_options>`                                                                         Multiphase turbulence model options.
+
+:ref:`rsm_multiphase_models <rsm_multiphase_models>`                                                                              The RSM multiphase model.
+
+:ref:`subgrid_turbulence_contribution_aiad <subgrid_turbulence_contribution_aiad>`   Enable/disable the Subgrid Turbulence Contribution for the AIAD model.
+
+:ref:`turbulence_multiphase_models <turbulence_multiphase_models>`                                                             Turbulence multiphase model.
+
+==================================================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.multiphase_turbulence.rsm_multiphase_models = "mixture"  # one of: mixture, dispersed
+   solver_session.settings.setup.models.turbulence.multiphase_turbulence.subgrid_turbulence_contribution_aiad = True
+   solver_session.settings.setup.models.turbulence.multiphase_turbulence.turbulence_multiphase_models = "mixture"  # one of: mixture, dispersed, per-phase
+

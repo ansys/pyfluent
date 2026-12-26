@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution, solution, solver_session.settings.solution.methods, solution.methods, solver_session.settings.solution.controls, solution.controls, solver_session.settings.solution.report_definitions, solution.report_definitions, solver_session.settings.solution.monitor, solution.monitor, solver_session.settings.solution.cell_registers, solution.cell_registers, solver_session.settings.solution.initialization, solution.initialization, solver_session.settings.solution.calculation_activity, solution.calculation_activity, solver_session.settings.solution.run_calculation, solution.run_calculation
+
+.. _solution:
+
+solution
+========
+
+.. _solution_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution
+
+.. rubric:: Attributes
+
+==================================================   =====================================================================================================================================================================================================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                                                                                                                                                          Summary
+
+==================================================   =====================================================================================================================================================================================================================================================================================================================================================================================================
+:ref:`calculation_activity <calculation_activity>`                                                                                                                                                                                                                                                                                                               Manages additional solution-time activities like animations and mesh quality diagnostics.
+
+:ref:`cell_registers <cell_registers>`                                                                                                                                                                                                                                                                                                                               Provides access to cell registers used to store and operate on subsets of mesh cells.
+
+:ref:`controls <controls_1>`                                                                                                                                                                                                                                                                                                                                                                                                     Solution controls object.
+
+:ref:`initialization <initialization_1>`                                                                                                                                                                                                                                                                                                                                                                                   Solution initialization object.
+
+:ref:`methods <methods_2>`                                                                                                                                                                                                                                                                                                                                                                                                    The solution methods object.
+
+:ref:`monitor <monitor>`                             Provides access to common settings to monitor the convergence dynamically during the solution process by checking residuals, statistics, force values, surface integrals, and volume integrals. You can print reports of or display plots of lift, drag and moment coefficients, surface integrations and residuals for the solution variables. For unsteady flows you can also monitor elapsed time.
+
+:ref:`report_definitions <report_definitions>`                                                                                                                  Provides access to create an object that specifies a certain quantity or set of values to be computed at the end of a solver timestep or iteration. You can then choose to have multiple report definitions printed to the console written to a single file or plotted in the same window.
+
+:ref:`run_calculation <run_calculation>`                                                                                                                                                                                                                                                                                                                                                                                           Run-calculation object.
+
+==================================================   =====================================================================================================================================================================================================================================================================================================================================================================================================
+

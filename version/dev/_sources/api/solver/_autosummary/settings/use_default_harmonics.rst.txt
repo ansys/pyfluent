@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _use_default_harmonics:
+
+use_default_harmonics
+=====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_default_harmonics
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # frequency_selection_algorithm: one of: nearest-neighbours, extended-neighbours, user-selected
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.extra_settings(relaxation=1.0, initialization_cycles=1, use_default_harmonics=True, number_of_harmonics=1, frequency_selection_algorithm="nearest-neighbours", recreate=True)
+

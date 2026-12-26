@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _name_32:
+
+name
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_32
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.turbo_interface_delete(delete_all_intf=True, name=["name"])
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_values.yplus, setup.reference_values.yplus
+
+.. _yplus:
+
+yplus
+=====
+
+.. _yplus_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_values <reference_values>`.\ :ref:`yplus <yplus>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.yplus
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_values.yplus = 1.0
+

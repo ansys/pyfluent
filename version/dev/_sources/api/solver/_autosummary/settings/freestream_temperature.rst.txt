@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.freestream_temperature, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.freestream_temperature, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.freestream_temperature, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.freestream_temperature, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.freestream_temperature, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.freestream_temperature, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.freestream_temperature, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.freestream_temperature
+
+.. _freestream_temperature:
+
+freestream_temperature
+======================
+
+.. _freestream_temperature_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`freestream_temperature <freestream_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`phase <phase_26>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`freestream_temperature <freestream_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`phase <phase_50>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`freestream_temperature <freestream_temperature>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`freestream_temperature <freestream_temperature>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.freestream_temperature
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <freestream_temperature_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].recirculation_inlet.freestream_temperature = 1.0
+

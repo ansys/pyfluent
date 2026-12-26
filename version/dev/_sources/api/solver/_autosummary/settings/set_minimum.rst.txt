@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.set_minimum, results.report.discrete_phase.histogram.reduction.setup_reduction.set_minimum
+
+.. _set_minimum:
+
+set_minimum
+===========
+
+.. _set_minimum_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`.\ :ref:`setup_reduction <setup_reduction>`.\ :ref:`set_minimum <set_minimum>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_minimum
+
+.. rubric:: Arguments
+
+================================   ==============================================================================================
+
+Argument                                                                                                                  Summary
+
+================================   ==============================================================================================
+:ref:`min_val <min_val>`           The minimum value of the range to be considered for a specific variable in the data reduction.
+
+:ref:`sample_var <sample_var_1>`                                  Pick a sample variable for setting the histogram minimum value.
+
+================================   ==============================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.set_minimum(sample_var="name", min_val=1.0)
+

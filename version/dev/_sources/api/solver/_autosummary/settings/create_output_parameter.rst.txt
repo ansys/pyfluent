@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.mesh.<name>.create_output_parameter, solution.report_definitions.mesh.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.surface.<name>.create_output_parameter, solution.report_definitions.surface.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.volume.<name>.create_output_parameter, solution.report_definitions.volume.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.force.<name>.create_output_parameter, solution.report_definitions.force.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.lift.<name>.create_output_parameter, solution.report_definitions.lift.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.drag.<name>.create_output_parameter, solution.report_definitions.drag.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.moment.<name>.create_output_parameter, solution.report_definitions.moment.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.time.<name>.create_output_parameter, solution.report_definitions.time.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.flux.<name>.create_output_parameter, solution.report_definitions.flux.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.vbm.<name>.create_output_parameter, solution.report_definitions.vbm.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.injection.<name>.create_output_parameter, solution.report_definitions.injection.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.user_defined.<name>.create_output_parameter, solution.report_definitions.user_defined.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.aeromechanics.<name>.create_output_parameter, solution.report_definitions.aeromechanics.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.icing.<name>.create_output_parameter, solution.report_definitions.icing.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.expression.<name>.create_output_parameter, solution.report_definitions.expression.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.single_valued_expression.<name>.create_output_parameter, solution.report_definitions.single_valued_expression.<name>.create_output_parameter, solver_session.settings.solution.report_definitions.custom.<name>.create_output_parameter, solution.report_definitions.custom.<name>.create_output_parameter
+
+.. _create_output_parameter:
+
+create_output_parameter
+=======================
+
+.. deprecated:: Ansys Fluent 2024 R2
+
+.. _create_output_parameter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`mesh <mesh_1>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`force <force>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`lift <lift_1>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`drag <drag_1>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`moment <moment>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`time <time_1>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`vbm <vbm>`\ ``["name"]``.\ :ref:`create_output_parameter <create_output_parameter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_output_parameter
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <create_output_parameter_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.mesh["name"].create_output_parameter()
+

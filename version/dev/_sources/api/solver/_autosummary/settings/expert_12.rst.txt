@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.acoustics_wave_eqn_controls.expert, solution.controls.acoustics_wave_eqn_controls.expert, solver_session.settings.solution.controls.acoustics_wave_eqn_controls.expert.under_relaxation_factor, solution.controls.acoustics_wave_eqn_controls.expert.under_relaxation_factor, solver_session.settings.solution.controls.acoustics_wave_eqn_controls.expert.explicit_relaxation_factor, solution.controls.acoustics_wave_eqn_controls.expert.explicit_relaxation_factor
+
+.. _expert_12:
+
+expert
+======
+
+.. _expert_12_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`acoustics_wave_eqn_controls <acoustics_wave_eqn_controls>`.\ :ref:`expert <expert_12>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_12
+
+.. rubric:: Attributes
+
+==============================================================   ============================================
+
+Attribute                                                                                             Summary
+
+==============================================================   ============================================
+:ref:`explicit_relaxation_factor <explicit_relaxation_factor>`   Explicit relaxation factor to be applied to.
+
+:ref:`under_relaxation_factor <under_relaxation_factor_2>`            Under-relaxation factor to be used in .
+
+==============================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.acoustics_wave_eqn_controls.expert.explicit_relaxation_factor = 1.0
+   solver_session.settings.solution.controls.acoustics_wave_eqn_controls.expert.under_relaxation_factor = 1.0
+

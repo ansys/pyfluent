@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.create_manually, setup.mesh_interfaces.create_manually
+
+.. _create_manually:
+
+create_manually
+===============
+
+.. _create_manually_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`create_manually <create_manually>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_manually
+
+.. rubric:: Arguments
+
+======================================================   ======================================================
+
+Argument                                                                                                Summary
+
+======================================================   ======================================================
+:ref:`ignore_area_difference <ignore_area_difference>`   Check if user want to create poorly matched interface.
+
+:ref:`matching <matching_1>`                                      Specifies whether mesh-interface is matching.
+
+:ref:`name <name_26>`                                                      The prefix for mesh interface names.
+
+:ref:`zone_list_1 <zone_list_1>`                               The boundary zones belonging to the first group.
+
+:ref:`zone_list_2 <zone_list_2>`                              The boundary zones belonging to the second group.
+
+======================================================   ======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.create_manually(name="name", zone_list_1=["name"], zone_list_2=["name"], matching=True, ignore_area_difference=True)
+

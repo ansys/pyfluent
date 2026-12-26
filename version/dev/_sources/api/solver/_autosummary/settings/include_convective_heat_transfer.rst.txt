@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.include_convective_heat_transfer, setup.models.discrete_phase.physical_models.wall_film.include_convective_heat_transfer
+
+.. _include_convective_heat_transfer:
+
+include_convective_heat_transfer
+================================
+
+.. deprecated:: Ansys Fluent 2024 R2
+
+.. _include_convective_heat_transfer_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`wall_film <wall_film>`.\ :ref:`include_convective_heat_transfer <include_convective_heat_transfer>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.include_convective_heat_transfer
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.include_convective_heat_transfer = True
+

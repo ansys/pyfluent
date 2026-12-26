@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_clip.<name>.surfaces, results.surfaces.iso_clip.<name>.surfaces
+
+.. _surfaces_12:
+
+surfaces
+========
+
+.. _surfaces_12_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``.\ :ref:`surfaces <surfaces_12>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_12
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_clip["name"].surfaces = ["name"]
+

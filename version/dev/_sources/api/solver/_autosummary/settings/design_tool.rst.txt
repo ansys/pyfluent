@@ -1,0 +1,39 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool, design.design_tool, solver_session.settings.design.design_tool.objectives, design.design_tool.objectives, solver_session.settings.design.design_tool.morpher, design.design_tool.morpher, solver_session.settings.design.design_tool.region, design.design_tool.region, solver_session.settings.design.design_tool.design_conditions, design.design_tool.design_conditions, solver_session.settings.design.design_tool.design_change, design.design_tool.design_change, solver_session.settings.design.gradient_based.design_tool, design.gradient_based.design_tool, solver_session.settings.design.gradient_based.design_tool.objectives, design.gradient_based.design_tool.objectives, solver_session.settings.design.gradient_based.design_tool.morpher, design.gradient_based.design_tool.morpher, solver_session.settings.design.gradient_based.design_tool.region, design.gradient_based.design_tool.region, solver_session.settings.design.gradient_based.design_tool.design_conditions, design.gradient_based.design_tool.design_conditions, solver_session.settings.design.gradient_based.design_tool.design_change, design.gradient_based.design_tool.design_change
+
+.. _design_tool:
+
+design_tool
+===========
+
+.. _design_tool_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design_tool
+
+.. rubric:: Attributes
+
+============================================   ==========================================
+
+Attribute                                                                         Summary
+
+============================================   ==========================================
+:ref:`design_change <design_change>`                                Design change object.
+
+:ref:`design_conditions <design_conditions>`                    Design conditions object.
+
+:ref:`morpher <morpher>`                                     Design tool morphing object.
+
+:ref:`objectives <objectives>`                 Objectives used in the design change tool.
+
+:ref:`region <region>`                                         Design tool region object.
+
+============================================   ==========================================
+

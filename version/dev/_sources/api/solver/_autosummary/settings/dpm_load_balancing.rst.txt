@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.dpm_load_balancing, parallel.partition.set.dpm_load_balancing, solver_session.settings.parallel.partition.set.dpm_load_balancing.load_balancing, parallel.partition.set.dpm_load_balancing.load_balancing, solver_session.settings.parallel.partition.set.dpm_load_balancing.threshold, parallel.partition.set.dpm_load_balancing.threshold, solver_session.settings.parallel.partition.set.dpm_load_balancing.interval, parallel.partition.set.dpm_load_balancing.interval
+
+.. _dpm_load_balancing:
+
+dpm_load_balancing
+==================
+
+.. _dpm_load_balancing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`dpm_load_balancing <dpm_load_balancing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dpm_load_balancing
+
+.. rubric:: Attributes
+
+======================================   ========================================
+
+Attribute                                                                 Summary
+
+======================================   ========================================
+:ref:`interval <interval_1>`                     Load balancing interval for DPM.
+
+:ref:`load_balancing <load_balancing>`   Enable automatic load balancing for DPM.
+
+:ref:`threshold <threshold_5>`                  Load balancing threshold for DPM.
+
+======================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.dpm_load_balancing.interval = 1
+   solver_session.settings.parallel.partition.set.dpm_load_balancing.load_balancing = True
+   solver_session.settings.parallel.partition.set.dpm_load_balancing.threshold = 1.0
+

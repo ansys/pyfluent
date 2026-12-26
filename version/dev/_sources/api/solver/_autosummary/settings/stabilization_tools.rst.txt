@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools, solution.methods.stabilization_tools, solver_session.settings.solution.methods.stabilization_tools.enable, solution.methods.stabilization_tools.enable, solver_session.settings.solution.methods.stabilization_tools.distorted_mesh_handling, solution.methods.stabilization_tools.distorted_mesh_handling, solver_session.settings.solution.methods.stabilization_tools.stabilization_mode, solution.methods.stabilization_tools.stabilization_mode, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools, solution.methods.stabilization_tools.diagnostics_tools, solver_session.settings.solution.methods.stabilization_tools.contingency_tools, solution.methods.stabilization_tools.contingency_tools
+
+.. _stabilization_tools:
+
+stabilization_tools
+===================
+
+.. _stabilization_tools_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stabilization_tools
+
+.. rubric:: Attributes
+
+========================================================   =============================================================================
+
+Attribute                                                                                                                        Summary
+
+========================================================   =============================================================================
+:ref:`contingency_tools <contingency_tools>`                                      Contingency tools for reactive robustness adjustments.
+
+:ref:`diagnostics_tools <diagnostics_tools>`                Configure diagnostics tools for monitoring and inspecting simulation health.
+
+:ref:`distorted_mesh_handling <distorted_mesh_handling>`   Enable/disable distorted mesh handling for highly skewed or degenerate cells.
+
+:ref:`enable <enable_42>`                                              Enable/disable solver stabilization tools for robust convergence.
+
+:ref:`stabilization_mode <stabilization_mode>`                                      Solver stabilization mode: baseline/low/medium/high.
+
+========================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.enable = True
+   solver_session.settings.solution.methods.stabilization_tools.stabilization_mode = "baseline"  # one of: baseline, low, medium, high
+

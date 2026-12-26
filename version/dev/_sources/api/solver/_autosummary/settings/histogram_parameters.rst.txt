@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters, results.report.discrete_phase.histogram.histogram_parameters, solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters.number_of_bins, results.report.discrete_phase.histogram.histogram_parameters.number_of_bins, solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters.minimum_val, results.report.discrete_phase.histogram.histogram_parameters.minimum_val, solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters.maximum_val, results.report.discrete_phase.histogram.histogram_parameters.maximum_val
+
+.. _histogram_parameters:
+
+histogram_parameters
+====================
+
+.. _histogram_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`histogram_parameters <histogram_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.histogram_parameters
+
+.. rubric:: Attributes
+
+======================================   ===================================================================================
+
+Attribute                                                                                                            Summary
+
+======================================   ===================================================================================
+:ref:`maximum_val <maximum_val>`         The maximum value of the abscissa (histogram variable axis) for the histogram plot.
+
+:ref:`minimum_val <minimum_val>`         The minimum value of the abscissa (histogram variable axis) for the histogram plot.
+
+:ref:`number_of_bins <number_of_bins>`                                                                   The number of bins.
+
+======================================   ===================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters.maximum_val = 1.0
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters.minimum_val = 1.0
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_parameters.number_of_bins = 1
+

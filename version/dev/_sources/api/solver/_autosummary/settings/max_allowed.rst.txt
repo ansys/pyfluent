@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _max_allowed:
+
+max_allowed
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_allowed
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: yplus, ystar
+   solver_session.settings.mesh.adapt.predefined_criteria.boundary_layer.yplus_ystar(type="yplus", wall_zones=["name"], min_allowed=1.0, max_allowed=1.0)
+

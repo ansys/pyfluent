@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.coupled_parameters.coarsening_parameters.aggressive_coarsening, solution.controls.advanced.multi_grid.amg_controls.coupled_parameters.coarsening_parameters.aggressive_coarsening
+
+.. _aggressive_coarsening_1:
+
+aggressive_coarsening
+=====================
+
+.. _aggressive_coarsening_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`amg_controls <amg_controls>`.\ :ref:`coupled_parameters <coupled_parameters>`.\ :ref:`coarsening_parameters <coarsening_parameters_2>`.\ :ref:`aggressive_coarsening <aggressive_coarsening_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.aggressive_coarsening_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.coupled_parameters.coarsening_parameters.aggressive_coarsening = True
+

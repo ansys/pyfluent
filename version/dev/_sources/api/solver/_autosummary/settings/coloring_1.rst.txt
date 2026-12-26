@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.contour.<name>.coloring, results.graphics.contour.<name>.coloring, solver_session.settings.results.graphics.contour.<name>.coloring.option, results.graphics.contour.<name>.coloring.option, solver_session.settings.results.graphics.contour.<name>.coloring.smooth, results.graphics.contour.<name>.coloring.smooth, solver_session.settings.results.graphics.contour.<name>.coloring.banded, results.graphics.contour.<name>.coloring.banded
+
+.. _coloring_1:
+
+coloring
+========
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _coloring_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`coloring <coloring_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coloring_1
+
+.. rubric:: Attributes
+
+=========================   =================================================================================
+
+Attribute                                                                                             Summary
+
+=========================   =================================================================================
+:ref:`banded <banded>`      The contour coloring features distinct color bands corresponding to the colormap.
+
+:ref:`option <option_76>`                                                  Specifies how the contours appear.
+
+:ref:`smooth <smooth>`                               The contours feature a smooth transition between colors.
+
+=========================   =================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.contour["name"].coloring.banded = "name"
+   solver_session.settings.results.graphics.contour["name"].coloring.option = "name"
+   solver_session.settings.results.graphics.contour["name"].coloring.smooth = True
+

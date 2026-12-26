@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.options.capillary_pressure, setup.models.echemistry.electrolysis.options.capillary_pressure
+
+.. _capillary_pressure:
+
+capillary_pressure
+==================
+
+.. _capillary_pressure_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`options <options_5>`.\ :ref:`capillary_pressure <capillary_pressure>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.capillary_pressure
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.options.capillary_pressure = True
+

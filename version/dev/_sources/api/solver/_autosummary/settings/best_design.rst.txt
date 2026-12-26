@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.best_design, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.best_design
+
+.. _best_design:
+
+best_design
+===========
+
+.. _best_design_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`optimize <optimize_1>`.\ :ref:`best_design <best_design>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.best_design
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.best_design = "name"
+

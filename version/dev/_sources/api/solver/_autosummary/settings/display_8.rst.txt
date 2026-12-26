@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface.display, setup.mesh_interfaces.interface.display, solver_session.settings.setup.mesh_interfaces.display, setup.mesh_interfaces.display
+
+.. _display_8:
+
+display
+=======
+
+.. _display_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`.\ :ref:`display <display_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`display <display_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_8
+
+.. rubric:: Arguments
+
+======================   ==========================
+
+Argument                                    Summary
+
+======================   ==========================
+:ref:`zones <zones_3>`   Zone-name to be displayed.
+
+======================   ==========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <display_8_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface.display(zones=["name"])
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.mean_variance.<name>, design.observables.definitions.mean_variance.<name>, solver_session.settings.design.observables.definitions.mean_variance.<name>.name, design.observables.definitions.mean_variance.<name>.name, solver_session.settings.design.observables.definitions.mean_variance.<name>.observable_list, design.observables.definitions.mean_variance.<name>.observable_list, solver_session.settings.design.gradient_based.observables.definitions.mean_variance.<name>, design.gradient_based.observables.definitions.mean_variance.<name>, solver_session.settings.design.gradient_based.observables.definitions.mean_variance.<name>.name, design.gradient_based.observables.definitions.mean_variance.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.mean_variance.<name>.observable_list, design.gradient_based.observables.definitions.mean_variance.<name>.observable_list
+
+.. _mean_variance_item:
+
+mean_variance_item
+==================
+
+.. _mean_variance_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`mean_variance <mean_variance>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`mean_variance <mean_variance>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mean_variance_item
+
+.. rubric:: Attributes
+
+========================================   ====================
+
+Attribute                                               Summary
+
+========================================   ====================
+:ref:`name <name_5>`                        Name of the object.
+
+:ref:`observable_list <observable_list>`   List of observables.
+
+========================================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <mean_variance_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.mean_variance["name"].name = "name"
+   solver_session.settings.design.observables.definitions.mean_variance["name"].observable_list = ["name"]
+

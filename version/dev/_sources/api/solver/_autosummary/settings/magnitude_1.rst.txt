@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.angular_velocity.magnitude, setup.models.discrete_phase.injections.<name>.initial_values.angular_velocity.magnitude
+
+.. _magnitude_1:
+
+magnitude
+=========
+
+.. _magnitude_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`angular_velocity <angular_velocity>`.\ :ref:`magnitude <magnitude_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.magnitude_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.angular_velocity.magnitude = 1.0
+

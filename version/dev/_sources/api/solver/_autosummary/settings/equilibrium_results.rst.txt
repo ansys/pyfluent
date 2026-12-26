@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results, setup.models.species.water_corrosion_pre.equilibrium_results, solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.option, setup.models.species.water_corrosion_pre.equilibrium_results.option, solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.strong, setup.models.species.water_corrosion_pre.equilibrium_results.strong, solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.co2, setup.models.species.water_corrosion_pre.equilibrium_results.co2, solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.h2s, setup.models.species.water_corrosion_pre.equilibrium_results.h2s, solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.mixed, setup.models.species.water_corrosion_pre.equilibrium_results.mixed
+
+.. _equilibrium_results:
+
+equilibrium_results
+===================
+
+.. _equilibrium_results_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`water_corrosion_pre <water_corrosion_pre>`.\ :ref:`equilibrium_results <equilibrium_results>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.equilibrium_results
+
+.. rubric:: Attributes
+
+=========================   ========================================
+
+Attribute                                                    Summary
+
+=========================   ========================================
+:ref:`co2 <co2>`            Display equilibrium calculation results.
+
+:ref:`h2s <h2s>`            Display equilibrium calculation results.
+
+:ref:`mixed <mixed>`        Display equilibrium calculation results.
+
+:ref:`option <option_29>`                               Report type.
+
+:ref:`strong <strong>`      Display equilibrium calculation results.
+
+=========================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.co2 = [1.0]
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.h2s = [1.0]
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.mixed = [1.0]
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.option = "molar-concentration"  # one of: molar-concentration, mass-fraction, molar-fraction
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.strong = [1.0]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.set.time_out, parallel.set.time_out
+
+.. _time_out:
+
+time_out
+========
+
+.. _time_out_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`set <set_2>`.\ :ref:`time_out <time_out>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.time_out
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.set.time_out = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.motion.volume_track.track_volume, setup.reference_frames.<name>.motion.volume_track.track_volume
+
+.. _track_volume:
+
+track_volume
+============
+
+.. _track_volume_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`motion <motion_1>`.\ :ref:`volume_track <volume_track>`.\ :ref:`track_volume <track_volume>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.track_volume
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].motion.volume_track.track_volume = "name"
+

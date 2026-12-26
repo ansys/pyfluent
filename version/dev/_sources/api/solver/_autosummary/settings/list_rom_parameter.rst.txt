@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.list_rom_parameter, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.list_rom_parameter
+
+.. _list_rom_parameter:
+
+list_rom_parameter
+==================
+
+.. _list_rom_parameter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`list_rom_parameter <list_rom_parameter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_rom_parameter
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.list_rom_parameter()
+

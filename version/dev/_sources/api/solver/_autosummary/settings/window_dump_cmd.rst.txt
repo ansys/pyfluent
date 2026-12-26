@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture.driver_options.window_dump_cmd, results.graphics.picture.driver_options.window_dump_cmd
+
+.. _window_dump_cmd:
+
+window_dump_cmd
+===============
+
+.. _window_dump_cmd_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`.\ :ref:`driver_options <driver_options>`.\ :ref:`window_dump_cmd <window_dump_cmd>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.window_dump_cmd
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.driver_options.window_dump_cmd = "name"
+

@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.adjacent_zone, setup.cell_zone_conditions.fluid.<name>.adjacent_zone, solver_session.settings.setup.cell_zone_conditions.solid.<name>.adjacent_zone, setup.cell_zone_conditions.solid.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.axis.<name>.adjacent_zone, setup.boundary_conditions.axis.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.degassing.<name>.adjacent_zone, setup.boundary_conditions.degassing.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.adjacent_zone, setup.boundary_conditions.exhaust_fan.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.fan.<name>.adjacent_zone, setup.boundary_conditions.fan.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.geometry.<name>.adjacent_zone, setup.boundary_conditions.geometry.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.adjacent_zone, setup.boundary_conditions.inlet_vent.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.adjacent_zone, setup.boundary_conditions.intake_fan.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.interface.<name>.adjacent_zone, setup.boundary_conditions.interface.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.interior.<name>.adjacent_zone, setup.boundary_conditions.interior.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.adjacent_zone, setup.boundary_conditions.mass_flow_inlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.adjacent_zone, setup.boundary_conditions.mass_flow_outlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.network.<name>.adjacent_zone, setup.boundary_conditions.network.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.network_end.<name>.adjacent_zone, setup.boundary_conditions.network_end.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.outflow.<name>.adjacent_zone, setup.boundary_conditions.outflow.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.adjacent_zone, setup.boundary_conditions.outlet_vent.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.overset.<name>.adjacent_zone, setup.boundary_conditions.overset.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.periodic.<name>.adjacent_zone, setup.boundary_conditions.periodic.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.adjacent_zone, setup.boundary_conditions.porous_jump.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.adjacent_zone, setup.boundary_conditions.pressure_far_field.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.adjacent_zone, setup.boundary_conditions.pressure_inlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.adjacent_zone, setup.boundary_conditions.pressure_outlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.radiator.<name>.adjacent_zone, setup.boundary_conditions.radiator.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.adjacent_zone, setup.boundary_conditions.rans_les_interface.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.adjacent_zone, setup.boundary_conditions.recirculation_inlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.recirculation_outlet.<name>.adjacent_zone, setup.boundary_conditions.recirculation_outlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.shadow.<name>.adjacent_zone, setup.boundary_conditions.shadow.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.symmetry.<name>.adjacent_zone, setup.boundary_conditions.symmetry.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.adjacent_zone, setup.boundary_conditions.velocity_inlet.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.wall.<name>.adjacent_zone, setup.boundary_conditions.wall.<name>.adjacent_zone
+
+.. _adjacent_zone:
+
+adjacent_zone
+=============
+
+.. _adjacent_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`axis <axis_7>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`degassing <degassing_1>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`geometry <geometry_10>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`inlet_vent <inlet_vent_1>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`interface <interface_2>`\ ``["name"]``.\ :ref:`adjacent_zone <adjacent_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adjacent_zone
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <adjacent_zone_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].adjacent_zone = "name"
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _merge_surfaces:
+
+merge_surfaces
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.merge_surfaces
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_change.export.stl_surfaces(surfaces=["name"], file_name="file-name", merge_surfaces=True)
+

@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient, setup.materials.fluid.<name>.absorption_coefficient, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.option, setup.materials.fluid.<name>.absorption_coefficient.option, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.value, setup.materials.fluid.<name>.absorption_coefficient.value, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.piecewise_linear, setup.materials.fluid.<name>.absorption_coefficient.piecewise_linear, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.piecewise_polynomial, setup.materials.fluid.<name>.absorption_coefficient.piecewise_polynomial, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.polynomial, setup.materials.fluid.<name>.absorption_coefficient.polynomial, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.fluid.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.user_defined_function, setup.materials.fluid.<name>.absorption_coefficient.user_defined_function, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient, setup.materials.solid.<name>.absorption_coefficient, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.option, setup.materials.solid.<name>.absorption_coefficient.option, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.value, setup.materials.solid.<name>.absorption_coefficient.value, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.piecewise_linear, setup.materials.solid.<name>.absorption_coefficient.piecewise_linear, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.piecewise_polynomial, setup.materials.solid.<name>.absorption_coefficient.piecewise_polynomial, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.polynomial, setup.materials.solid.<name>.absorption_coefficient.polynomial, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.solid.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.user_defined_function, setup.materials.solid.<name>.absorption_coefficient.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.piecewise_linear, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.piecewise_polynomial, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.polynomial, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.polynomial, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.user_defined_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.option, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.value, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.piecewise_linear, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.piecewise_linear, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.piecewise_polynomial, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.piecewise_polynomial, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.polynomial, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.polynomial, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.user_defined_function, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.user_defined_function
+
+.. _absorption_coefficient:
+
+absorption_coefficient
+======================
+
+.. _absorption_coefficient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.absorption_coefficient
+
+.. rubric:: Attributes
+
+======================================================   ===========================================
+
+Attribute                                                                                    Summary
+
+======================================================   ===========================================
+:ref:`gray_band_coefficients <gray_band_coefficients>`               Gray band coefficient settings.
+
+:ref:`option <option_47>`                                                  Material property method.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                       Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`       Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                   Property polynomial coefficients.
+
+:ref:`user_defined_function <user_defined_function_1>`               User-defined property function.
+
+:ref:`value <value_25>`                                       Constant or expression property value.
+
+======================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <absorption_coefficient_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].absorption_coefficient.gray_band_coefficients = [1.0]
+   solver_session.settings.setup.materials.fluid["name"].absorption_coefficient.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].absorption_coefficient.user_defined_function = "name"
+   solver_session.settings.setup.materials.fluid["name"].absorption_coefficient.value = 1.0
+

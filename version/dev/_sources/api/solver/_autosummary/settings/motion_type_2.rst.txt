@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.motion.motion_type, setup.reference_frames.<name>.motion.motion_type
+
+.. _motion_type_2:
+
+motion_type
+===========
+
+.. _motion_type_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`motion <motion_1>`.\ :ref:`motion_type <motion_type_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.motion_type_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].motion.motion_type = "no-motion"  # one of: no-motion, constant-velocity, volume-track, zone-track, motion-definition
+

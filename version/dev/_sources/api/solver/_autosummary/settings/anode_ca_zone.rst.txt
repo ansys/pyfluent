@@ -1,0 +1,109 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.anode.anode_ca_zone, setup.models.pemfc.anode.anode_ca_zone, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_zone_list, setup.models.pemfc.anode.anode_ca_zone.anode_ca_zone_list, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_locations, setup.models.pemfc.anode.anode_ca_zone.anode_ca_locations, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_update, setup.models.pemfc.anode.anode_ca_zone.anode_ca_update, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_material, setup.models.pemfc.anode.anode_ca_zone.anode_ca_material, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_porosity, setup.models.pemfc.anode.anode_ca_zone.anode_ca_porosity, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_permeability, setup.models.pemfc.anode.anode_ca_zone.anode_ca_permeability, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_sv_ratio, setup.models.pemfc.anode.anode_ca_zone.anode_ca_sv_ratio, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_alpha, setup.models.pemfc.anode.anode_ca_zone.anode_ca_alpha, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_beta, setup.models.pemfc.anode.anode_ca_zone.anode_ca_beta, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_ion_vof, setup.models.pemfc.anode.anode_ca_zone.anode_ca_ion_vof, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_act, setup.models.pemfc.anode.anode_ca_zone.anode_ca_act, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_tortuosity, setup.models.pemfc.anode.anode_ca_zone.anode_ca_tortuosity, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_jref_act, setup.models.pemfc.anode.anode_ca_zone.anode_ca_jref_act, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_jref_t, setup.models.pemfc.anode.anode_ca_zone.anode_ca_jref_t, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_angle, setup.models.pemfc.anode.anode_ca_zone.anode_ca_angle, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_angle_hi, setup.models.pemfc.anode.anode_ca_zone.anode_ca_angle_hi, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_brugg_coeff, setup.models.pemfc.anode.anode_ca_zone.anode_ca_brugg_coeff, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_fraction, setup.models.pemfc.anode.anode_ca_zone.anode_ca_fraction, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_a, setup.models.pemfc.anode.anode_ca_zone.anode_ca_a, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_b, setup.models.pemfc.anode.anode_ca_zone.anode_ca_b, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_c, setup.models.pemfc.anode.anode_ca_zone.anode_ca_c, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_condensation, setup.models.pemfc.anode.anode_ca_zone.anode_ca_condensation, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_evaporation, setup.models.pemfc.anode.anode_ca_zone.anode_ca_evaporation, solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_poresize, setup.models.pemfc.anode.anode_ca_zone.anode_ca_poresize
+
+.. _anode_ca_zone:
+
+anode_ca_zone
+=============
+
+.. _anode_ca_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`anode <anode_1>`.\ :ref:`anode_ca_zone <anode_ca_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_ca_zone
+
+.. rubric:: Attributes
+
+====================================================   ========================================
+
+Attribute                                                                               Summary
+
+====================================================   ========================================
+:ref:`anode_ca_a <anode_ca_a>`                                            TPB Js Coefficient_a.
+
+:ref:`anode_ca_act <anode_ca_act>`                     Activation Energy for P-Conductivity(k).
+
+:ref:`anode_ca_alpha <anode_ca_alpha>`                                P-Conduction Coefficient.
+
+:ref:`anode_ca_angle <anode_ca_angle>`                     H-phobic Contact Angle (>90 degree).
+
+:ref:`anode_ca_angle_hi <anode_ca_angle_hi>`               H-philic Contact Angle (<90 degree).
+
+:ref:`anode_ca_b <anode_ca_b>`                                            TPB Js Coefficient_b.
+
+:ref:`anode_ca_beta <anode_ca_beta>`                                     P-Conduction Exponent.
+
+:ref:`anode_ca_brugg_coeff <anode_ca_brugg_coeff>`                       Bruggeman Coefficient.
+
+:ref:`anode_ca_c <anode_ca_c>`                                            TPB Js Coefficient_c.
+
+:ref:`anode_ca_condensation <anode_ca_condensation>`   Condensation Rate Constant for Catalyst.
+
+:ref:`anode_ca_evaporation <anode_ca_evaporation>`      Evaporation Rate Constant for Catalyst.
+
+:ref:`anode_ca_fraction <anode_ca_fraction>`                            H-philic Pore Fraction.
+
+:ref:`anode_ca_ion_vof <anode_ca_ion_vof>`                             Ionomer Volume Fraction.
+
+:ref:`anode_ca_jref_act <anode_ca_jref_act>`               Activation Energy for J_ref(j/kmol).
+
+:ref:`anode_ca_jref_t <anode_ca_jref_t>`                   Reference Temperature for J_ref (k).
+
+:ref:`anode_ca_locations <anode_ca_locations>`                               The physics names.
+
+:ref:`anode_ca_material <anode_ca_material>`                     Anode catalyst layer material.
+
+:ref:`anode_ca_permeability <anode_ca_permeability>`                Absolute Permeability (m2).
+
+:ref:`anode_ca_poresize <anode_ca_poresize>`                        Pore Size [m] for Catalyst.
+
+:ref:`anode_ca_porosity <anode_ca_porosity>`                                          Porosity.
+
+:ref:`anode_ca_sv_ratio <anode_ca_sv_ratio>`                     Surface-to-Volume Ratio (1/m).
+
+:ref:`anode_ca_tortuosity <anode_ca_tortuosity>`                            Ionomer Tortuosity.
+
+:ref:`anode_ca_update <anode_ca_update>`                     Use Collective Boundary Condition.
+
+:ref:`anode_ca_zone_list <anode_ca_zone_list>`                 Anode catalyst layer cell zones.
+
+====================================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_a = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_act = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_alpha = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_angle = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_angle_hi = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_b = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_beta = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_brugg_coeff = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_c = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_condensation = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_evaporation = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_fraction = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_ion_vof = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_jref_act = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_jref_t = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_locations = ["name"]
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_material = "name"
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_permeability = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_poresize = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_porosity = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_sv_ratio = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_tortuosity = 1.0
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_update = True
+   solver_session.settings.setup.models.pemfc.anode.anode_ca_zone.anode_ca_zone_list = ["name"]
+

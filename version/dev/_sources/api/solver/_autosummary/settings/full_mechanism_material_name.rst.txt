@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters.dimension_reduction_mixture_options.full_mechanism_material_name, setup.models.species.integration_parameters.dimension_reduction_mixture_options.full_mechanism_material_name
+
+.. _full_mechanism_material_name:
+
+full_mechanism_material_name
+============================
+
+.. _full_mechanism_material_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`.\ :ref:`dimension_reduction_mixture_options <dimension_reduction_mixture_options>`.\ :ref:`full_mechanism_material_name <full_mechanism_material_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.full_mechanism_material_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.dimension_reduction_mixture_options.full_mechanism_material_name = "name"
+

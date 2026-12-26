@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attributes.range_ribbon.maximun, results.graphics.pathline.<name>.style_attributes.range_ribbon.maximun, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.range_ribbon.maximun, results.graphics.particle_track.<name>.style_attributes.range_ribbon.maximun
+
+.. _maximun:
+
+maximun
+=======
+
+.. _maximun_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`range_ribbon <range_ribbon>`.\ :ref:`maximun <maximun>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`.\ :ref:`range_ribbon <range_ribbon>`.\ :ref:`maximun <maximun>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.maximun
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <maximun_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.range_ribbon.maximun = 1.0
+

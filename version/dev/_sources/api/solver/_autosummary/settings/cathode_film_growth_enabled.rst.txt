@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.cathode_film_growth_enabled, setup.models.echemistry.lithium_battery.aging_model.cathode_film_growth_enabled
+
+.. _cathode_film_growth_enabled:
+
+cathode_film_growth_enabled
+===========================
+
+.. _cathode_film_growth_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`aging_model <aging_model>`.\ :ref:`cathode_film_growth_enabled <cathode_film_growth_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_film_growth_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.aging_model.cathode_film_growth_enabled = True
+

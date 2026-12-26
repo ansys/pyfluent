@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.inert_model.inert_stream_composition.composition_options, setup.models.species.inert_model.inert_stream_composition.composition_options
+
+.. _composition_options:
+
+composition_options
+===================
+
+.. _composition_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`inert_model <inert_model>`.\ :ref:`inert_stream_composition <inert_stream_composition>`.\ :ref:`composition_options <composition_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.composition_options
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.inert_model.inert_stream_composition.composition_options = "H/C-ratio"  # one of: H/C-ratio, User-specified
+

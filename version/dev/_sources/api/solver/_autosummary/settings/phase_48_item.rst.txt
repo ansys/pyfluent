@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>, setup.boundary_conditions.radiator.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.discrete_phase, setup.boundary_conditions.radiator.<name>.phase.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.geometry, setup.boundary_conditions.radiator.<name>.phase.<name>.geometry
+
+.. _phase_48_item:
+
+phase_item
+==========
+
+.. _phase_48_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`radiator <radiator_2>`\ ``["name"]``.\ :ref:`phase <phase_48>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_48_item
+
+.. rubric:: Attributes
+
+========================================   ======================================================
+
+Attribute                                                                                 Summary
+
+========================================   ======================================================
+:ref:`discrete_phase <discrete_phase_3>`                                 Discrete Phase settings.
+
+:ref:`geometry <geometry_8>`               Allows to change geometry model variables or settings.
+
+:ref:`radiator <radiator_1>`               Allows to change radiator model variables or settings.
+
+========================================   ======================================================
+

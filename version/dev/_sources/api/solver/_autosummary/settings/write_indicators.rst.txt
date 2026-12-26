@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _write_indicators:
+
+write_indicators
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_indicators
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.ansys_sound_analysis.write_files(filename_prefix="name", write_wav=True, write_out_signal=True, write_indicators=True)
+

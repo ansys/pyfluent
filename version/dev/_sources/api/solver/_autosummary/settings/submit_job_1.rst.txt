@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.submit_job, solution.run_calculation.remote_compute.job_actions.remote_post_processing.submit_job
+
+.. _submit_job_1:
+
+submit_job
+==========
+
+.. _submit_job_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`.\ :ref:`remote_post_processing <remote_post_processing>`.\ :ref:`submit_job <submit_job_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.submit_job_1
+
+.. rubric:: Arguments
+
+======================================================================   ============================================================================
+
+Argument                                                                                                                                      Summary
+
+======================================================================   ============================================================================
+:ref:`input_case_file <input_case_file>`                                                                   Name of input case file (.cas or .cas.h5).
+
+:ref:`input_data_file <input_data_file>`                                                                   Name of input data file (.dat or .dat.h5).
+
+:ref:`job_id <job_id>`                                                                                                                        Job ID.
+
+:ref:`list_of_associated_input_files <list_of_associated_input_files>`                                               Names of associated input files.
+
+:ref:`list_of_generated_files <list_of_generated_files>`                 Names of generated files from the calculation to be used in post-processing.
+
+:ref:`project_id <project_id>`                                                                                                            Project ID.
+
+======================================================================   ============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.submit_job(project_id="name", job_id="name", input_case_file="name", input_data_file="name", list_of_associated_input_files=["name"], list_of_generated_files=["name"])
+

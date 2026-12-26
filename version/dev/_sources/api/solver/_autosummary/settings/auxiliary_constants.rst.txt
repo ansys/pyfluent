@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.geko.auxiliary_constants, setup.models.turbulence.geko.auxiliary_constants, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.creal, setup.models.turbulence.geko.auxiliary_constants.creal, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cnw_sub, setup.models.turbulence.geko.auxiliary_constants.cnw_sub, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cjet_aux, setup.models.turbulence.geko.auxiliary_constants.cjet_aux, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cbf_lam, setup.models.turbulence.geko.auxiliary_constants.cbf_lam, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cbf_tur, setup.models.turbulence.geko.auxiliary_constants.cbf_tur, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.beta_star_inf, setup.models.turbulence.geko.auxiliary_constants.beta_star_inf, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.comega2, setup.models.turbulence.geko.auxiliary_constants.comega2, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.tke_prandtl_number, setup.models.turbulence.geko.auxiliary_constants.tke_prandtl_number, solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.sdr_prandtl_number, setup.models.turbulence.geko.auxiliary_constants.sdr_prandtl_number
+
+.. _auxiliary_constants:
+
+auxiliary_constants
+===================
+
+.. _auxiliary_constants_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`geko <geko>`.\ :ref:`auxiliary_constants <auxiliary_constants>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.auxiliary_constants
+
+.. rubric:: Attributes
+
+================================================   ======================================
+
+Attribute                                                                         Summary
+
+================================================   ======================================
+:ref:`beta_star_inf <beta_star_inf_1>`             The GEKO model coefficient Beta\*_inf.
+
+:ref:`cbf_lam <cbf_lam>`                              The GEKO model coefficient CBF_LAM.
+
+:ref:`cbf_tur <cbf_tur>`                              The GEKO model coefficient CBF_TUR.
+
+:ref:`cjet_aux <cjet_aux>`                           The GEKO model coefficient CJET_AUX.
+
+:ref:`cnw_sub <cnw_sub>`                              The GEKO model coefficient CNW_SUB.
+
+:ref:`comega2 <comega2>`                              The GEKO model coefficient Comega2.
+
+:ref:`creal <creal>`                                    The GEKO model coefficient CREAL.
+
+:ref:`sdr_prandtl_number <sdr_prandtl_number_2>`       The GEKO model SDR Prandtl number.
+
+:ref:`tke_prandtl_number <tke_prandtl_number_2>`       The GEKO model TKE Prandtl number.
+
+================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.beta_star_inf = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cbf_lam = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cbf_tur = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cjet_aux = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.cnw_sub = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.comega2 = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.creal = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.sdr_prandtl_number = 1.0
+   solver_session.settings.setup.models.turbulence.geko.auxiliary_constants.tke_prandtl_number = 1.0
+

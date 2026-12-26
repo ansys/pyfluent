@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives.observables.evaluation, design.optimizer.objectives.observables.evaluation, solver_session.settings.design.optimizer.objectives.observables.evaluation.method, design.optimizer.objectives.observables.evaluation.method, solver_session.settings.design.optimizer.objectives.observables.evaluation.frequency, design.optimizer.objectives.observables.evaluation.frequency, solver_session.settings.design.optimizer.objectives.observables.evaluation.sampling_after, design.optimizer.objectives.observables.evaluation.sampling_after, solver_session.settings.design.gradient_based.optimizer.objectives.observables.evaluation, design.gradient_based.optimizer.objectives.observables.evaluation, solver_session.settings.design.gradient_based.optimizer.objectives.observables.evaluation.method, design.gradient_based.optimizer.objectives.observables.evaluation.method, solver_session.settings.design.gradient_based.optimizer.objectives.observables.evaluation.frequency, design.gradient_based.optimizer.objectives.observables.evaluation.frequency, solver_session.settings.design.gradient_based.optimizer.objectives.observables.evaluation.sampling_after, design.gradient_based.optimizer.objectives.observables.evaluation.sampling_after
+
+.. _evaluation:
+
+evaluation
+==========
+
+.. _evaluation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`observables <observables_1>`.\ :ref:`evaluation <evaluation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`observables <observables_1>`.\ :ref:`evaluation <evaluation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.evaluation
+
+.. rubric:: Attributes
+
+======================================   ================================
+
+Attribute                                                         Summary
+
+======================================   ================================
+:ref:`frequency <frequency_12>`          Observable evaluation frequency.
+
+:ref:`method <method_29>`                   Observable evaluation method.
+
+:ref:`sampling_after <sampling_after>`       Observable evaluation after.
+
+======================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <evaluation_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.objectives.observables.evaluation.frequency = 1
+   solver_session.settings.design.optimizer.objectives.observables.evaluation.method = "instantaneous"  # one of: instantaneous, averaged
+   solver_session.settings.design.optimizer.objectives.observables.evaluation.sampling_after = 1
+

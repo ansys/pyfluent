@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.ideas, file.export.ideas
+
+.. _ideas:
+
+ideas
+=====
+
+.. _ideas_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`ideas <ideas>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ideas
+
+.. rubric:: Arguments
+
+================================================   =============================================
+
+Argument                                                                                 Summary
+
+================================================   =============================================
+:ref:`file_name <file_name_1>`                                  The desired file name to export.
+
+:ref:`loads <loads>`                                        The structural loads type to export.
+
+:ref:`quantities <quantities>`                                 The list of quantities to export.
+
+:ref:`structural_analysis <structural_analysis>`   Specifies whether structural analysis or not.
+
+:ref:`surfaces <surfaces_2>`                                         List of surfaces to export.
+
+:ref:`write_loads <write_loads>`                               Specifies whether to write loads.
+
+================================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # loads: one of: force, pressure, temperature, heat-flux, heat-transfer-coef
+   solver_session.settings.file.export.ideas(file_name="file-name", surfaces=["name"], structural_analysis=True, write_loads=True, loads=["force"], quantities=["name"])
+

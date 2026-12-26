@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.udf_functions.library_name, setup.user_defined.udf_functions.library_name
+
+.. _library_name:
+
+library_name
+============
+
+.. _library_name_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`udf_functions <udf_functions>`.\ :ref:`library_name <library_name>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.library_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.udf_functions.library_name = "name"
+

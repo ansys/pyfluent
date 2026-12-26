@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.sutherland.c2, setup.materials.fluid.<name>.viscosity.sutherland.c2, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.sutherland.c2, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.sutherland.c2, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.sutherland.c2, setup.materials.mixture.<name>.species.material.<name>.viscosity.sutherland.c2, solver_session.settings.setup.materials.mixture.<name>.viscosity.sutherland.c2, setup.materials.mixture.<name>.viscosity.sutherland.c2
+
+.. _c2:
+
+c2
+==
+
+.. _c2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`sutherland <sutherland>`.\ :ref:`c2 <c2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`sutherland <sutherland>`.\ :ref:`c2 <c2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`sutherland <sutherland>`.\ :ref:`c2 <c2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`viscosity <viscosity_1>`.\ :ref:`sutherland <sutherland>`.\ :ref:`c2 <c2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.c2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <c2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.sutherland.c2 = 1.0
+

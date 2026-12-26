@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.enable_in_tui, parameter_workspace.parameters.enable_in_tui
+
+.. _enable_in_tui:
+
+enable_in_tui
+=============
+
+.. _enable_in_tui_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`enable_in_tui <enable_in_tui>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_in_tui
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.enable_in_tui = True
+

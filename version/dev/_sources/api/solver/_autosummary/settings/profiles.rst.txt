@@ -1,0 +1,112 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles, setup.profiles, solver_session.settings.setup.profiles.update_interval, setup.profiles.update_interval, solver_session.settings.setup.profiles.extrapolation_tolerance_factor, setup.profiles.extrapolation_tolerance_factor, solver_session.settings.setup.profiles.circumferential_averaged_profile_enhanced_bands_check, setup.profiles.circumferential_averaged_profile_enhanced_bands_check, solver_session.settings.setup.profiles.replicate_profile, setup.profiles.replicate_profile, solver_session.settings.setup.profiles.orient_profile, setup.profiles.orient_profile
+
+.. _profiles:
+
+profiles
+========
+
+.. _profiles_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profiles
+
+.. rubric:: Attributes
+
+====================================================================================================================   ============================================================================
+
+Attribute                                                                                                                                                                                   Summary
+
+====================================================================================================================   ============================================================================
+:ref:`circumferential_averaged_profile_enhanced_bands_check <circumferential_averaged_profile_enhanced_bands_check>`   Enhamced viability check for circumferential averaged profile band creation.
+
+:ref:`extrapolation_tolerance_factor <extrapolation_tolerance_factor>`                                                                                              Extrapolation tolerance factor.
+
+:ref:`orient_profile <orient_profile>`                                                                                                           User-configurable settings for orienting profiles.
+
+:ref:`replicate_profile <replicate_profile>`                                                                                                   User-configurable settings for replicating profiles.
+
+:ref:`update_interval <update_interval_2>`                                                                                                                         Dynamic profile update interval.
+
+====================================================================================================================   ============================================================================
+
+.. rubric:: Methods
+
+========================================================================================   =================================================
+
+Method                                                                                                                               Summary
+
+========================================================================================   =================================================
+:ref:`delete <delete_10>`                                                                                            Delete-profile-command.
+
+:ref:`delete_all <delete_all_4>`                                                                                         Delete-all-command.
+
+:ref:`display_profile_point_cloud_data <display_profile_point_cloud_data>`                         Display Profile Point cloud data Command.
+
+:ref:`display_profile_surface <display_profile_surface>`                                    Display Profile Surface/field rendering command.
+
+:ref:`link_profile_to_reference_frame <link_profile_to_reference_frame>`                                   Linke profile to reference frame.
+
+:ref:`list_profile_fields <list_profile_fields>`                                                                List-profile-fields-command.
+
+:ref:`list_profile_parameters <list_profile_parameters>`                                                    List-profile-parameters-command.
+
+:ref:`list_profile_parameters_with_value <list_profile_parameters_with_value>`                   List-profile-parameters-with-value-command.
+
+:ref:`list_profiles <list_profiles>`                                                                                  List-profiles-command.
+
+:ref:`overlay_profile_point_cloud_data <overlay_profile_point_cloud_data>`                 Overlay Display Profile Point cloud data Command.
+
+:ref:`overlay_profile_surface <overlay_profile_surface>`                                            Overlay Display Profile Surface Command.
+
+:ref:`set_preference_profile_point_cloud_data <set_preference_profile_point_cloud_data>`                   Profile Point attributes command.
+
+:ref:`unlink_profile_from_reference_frame <unlink_profile_from_reference_frame>`                           Linke profile to reference frame.
+
+========================================================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.circumferential_averaged_profile_enhanced_bands_check = True
+   solver_session.settings.setup.profiles.extrapolation_tolerance_factor = 1.0
+   solver_session.settings.setup.profiles.update_interval = 1
+
+   solver_session.settings.setup.profiles.delete(profile_name="name")
+
+   solver_session.settings.setup.profiles.delete_all()
+
+   solver_session.settings.setup.profiles.display_profile_point_cloud_data(profile_name="name", field_contour=True, field_variable="name")
+
+   solver_session.settings.setup.profiles.display_profile_surface(profile_name="name", field_contour=True, field_variable="name")
+
+   solver_session.settings.setup.profiles.link_profile_to_reference_frame(profile_name="name", reference_frame_name="name")
+
+   solver_session.settings.setup.profiles.list_profile_fields(profile_name="name")
+
+   solver_session.settings.setup.profiles.list_profile_parameters(profile_name="name")
+
+   solver_session.settings.setup.profiles.list_profile_parameters_with_value(profile_name="name")
+
+   solver_session.settings.setup.profiles.list_profiles()
+
+   solver_session.settings.setup.profiles.overlay_profile_point_cloud_data(overlay=True, profile_name="name", graphics_object="name", display_contour=True, field_variable="name")
+
+   solver_session.settings.setup.profiles.overlay_profile_surface(overlay=True, profile_name="name", graphics_object="name", field_contour=True, filed_variable="name")
+
+   # profile_point_marker_color: one of: background, black, blue, cyan, dark blue, dark gray, dark green, dark red, foreground, green, light blue, light gray, light green, light red, light yellow, magenta, maroon, orange, pink, red, tan, white, yellow
+   solver_session.settings.setup.profiles.set_preference_profile_point_cloud_data(profile_point_marker="name", profile_point_marker_size=1.0, profile_point_marker_color="background")
+
+   solver_session.settings.setup.profiles.unlink_profile_from_reference_frame(profile_name="name")
+

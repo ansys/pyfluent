@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.transform_surface.<name>, results.surfaces.transform_surface.<name>, solver_session.settings.results.surfaces.transform_surface.<name>.name, results.surfaces.transform_surface.<name>.name, solver_session.settings.results.surfaces.transform_surface.<name>.surface, results.surfaces.transform_surface.<name>.surface, solver_session.settings.results.surfaces.transform_surface.<name>.from_location, results.surfaces.transform_surface.<name>.from_location, solver_session.settings.results.surfaces.transform_surface.<name>.center_of_rotation, results.surfaces.transform_surface.<name>.center_of_rotation, solver_session.settings.results.surfaces.transform_surface.<name>.angle_of_rotation, results.surfaces.transform_surface.<name>.angle_of_rotation, solver_session.settings.results.surfaces.transform_surface.<name>.translation_distance, results.surfaces.transform_surface.<name>.translation_distance, solver_session.settings.results.surfaces.transform_surface.<name>.iso_distance, results.surfaces.transform_surface.<name>.iso_distance
+
+.. _transform_surface_item:
+
+transform_surface_item
+======================
+
+.. _transform_surface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`transform_surface <transform_surface>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transform_surface_item
+
+.. rubric:: Attributes
+
+==================================================   ===================================================================================================
+
+Attribute                                                                                                                                        Summary
+
+==================================================   ===================================================================================================
+:ref:`angle_of_rotation <angle_of_rotation>`                                               The angles about XYZ axes by which the surface(s) is rotated.
+
+:ref:`center_of_rotation <center_of_rotation_1>`                                     The XYZ coordinates of point about which the surface(s) is rotated.
+
+:ref:`from_location <from_location>`                                                                                               Help  utl locations .
+
+:ref:`iso_distance <iso_distance>`                   The value to create a surface positioned at a constant normal distance around the original surface.
+
+:ref:`name <name_5>`                                                                                                                 Name of the object.
+
+:ref:`surface <surface_2>`                                                                                             The surface(s) to be transformed.
+
+:ref:`translation_distance <translation_distance>`                                                                        The XYZ translation distances.
+
+==================================================   ===================================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.transform_surface["name"].angle_of_rotation = [1.0]
+   solver_session.settings.results.surfaces.transform_surface["name"].center_of_rotation = [1.0]
+   solver_session.settings.results.surfaces.transform_surface["name"].iso_distance = 1.0
+   solver_session.settings.results.surfaces.transform_surface["name"].name = "name"
+   solver_session.settings.results.surfaces.transform_surface["name"].surface = ["name"]
+   solver_session.settings.results.surfaces.transform_surface["name"].translation_distance = [1.0]
+
+   solver_session.settings.results.surfaces.transform_surface["name"].display()
+

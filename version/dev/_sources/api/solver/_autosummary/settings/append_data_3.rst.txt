@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _append_data_3:
+
+append_data
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.append_data_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.write_all_to_file(file_name="file-name", append_data=True)
+

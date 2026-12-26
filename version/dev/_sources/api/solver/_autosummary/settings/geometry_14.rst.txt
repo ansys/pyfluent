@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.geometry, design.geometry, solver_session.settings.design.geometry.enabled, design.geometry.enabled
+
+.. _geometry_14:
+
+geometry
+========
+
+.. deprecated:: Ansys Fluent 2027 R1
+
+.. _geometry_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`geometry <geometry_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometry_14
+
+.. rubric:: Attributes
+
+===========================   ================================
+
+Attribute                                              Summary
+
+===========================   ================================
+:ref:`enabled <enabled_84>`   Toggle to enable adjoint module.
+
+===========================   ================================
+
+.. rubric:: Methods
+
+=========================   ====================================================================================
+
+Method                                                                                                   Summary
+
+=========================   ====================================================================================
+:ref:`enable <enable_54>`   Enables and loads adjoint module. Deprecated: use 'Enabled' boolean setting instead.
+
+=========================   ====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.geometry.enabled = True
+
+   solver_session.settings.design.geometry.enable()
+

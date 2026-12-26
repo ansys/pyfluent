@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.eutectic_mf, setup.materials.fluid.<name>.eutectic_mf, solver_session.settings.setup.materials.fluid.<name>.eutectic_mf.option, setup.materials.fluid.<name>.eutectic_mf.option, solver_session.settings.setup.materials.fluid.<name>.eutectic_mf.value, setup.materials.fluid.<name>.eutectic_mf.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.eutectic_mf, setup.materials.mixture.<name>.species.volumetric_species.<name>.eutectic_mf, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.eutectic_mf.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.eutectic_mf.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.eutectic_mf.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.eutectic_mf.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.eutectic_mf, setup.materials.mixture.<name>.species.material.<name>.eutectic_mf, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.eutectic_mf.option, setup.materials.mixture.<name>.species.material.<name>.eutectic_mf.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.eutectic_mf.value, setup.materials.mixture.<name>.species.material.<name>.eutectic_mf.value
+
+.. _eutectic_mf:
+
+eutectic_mf
+===========
+
+.. _eutectic_mf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`eutectic_mf <eutectic_mf>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`eutectic_mf <eutectic_mf>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`eutectic_mf <eutectic_mf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.eutectic_mf
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <eutectic_mf_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].eutectic_mf.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].eutectic_mf.value = 1.0
+

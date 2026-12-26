@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.surface_mesh.delete, mesh.surface_mesh.delete
+
+.. _delete_3:
+
+delete
+======
+
+.. _delete_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`surface_mesh <surface_mesh>`.\ :ref:`delete <delete_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_3
+
+.. rubric:: Arguments
+
+========================   ================================
+
+Argument                                            Summary
+
+========================   ================================
+:ref:`surface <surface>`   The surface mesh name to delete.
+
+========================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.surface_mesh.delete(surface="name")
+

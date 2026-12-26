@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short, setup.models.battery.advanced_models.thermal_abuse_model.internal_short, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.enabled, setup.models.battery.advanced_models.thermal_abuse_model.internal_short.enabled, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.h, setup.models.battery.advanced_models.thermal_abuse_model.internal_short.h, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.a, setup.models.battery.advanced_models.thermal_abuse_model.internal_short.a, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.e, setup.models.battery.advanced_models.thermal_abuse_model.internal_short.e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.trigger_t, setup.models.battery.advanced_models.thermal_abuse_model.internal_short.trigger_t, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.e0, setup.models.battery.advanced_models.thermal_abuse_model.internal_short.e0
+
+.. _internal_short:
+
+internal_short
+==============
+
+.. _internal_short_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`internal_short <internal_short>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.internal_short
+
+.. rubric:: Attributes
+
+============================   =========================================================
+
+Attribute                                                                        Summary
+
+============================   =========================================================
+:ref:`a <a_1>`                                   A value in the internal short reaction.
+
+:ref:`e <e_1>`                                   E value in the internal short reaction.
+
+:ref:`e0 <e0_1>`                                E0 value in the internal short reaction.
+
+:ref:`enabled <enabled_36>`                                       Enable short reaction.
+
+:ref:`h <h>`                                     H value in the internal short reaction.
+
+:ref:`trigger_t <trigger_t>`   Trigger temperature value in the internal short reaction.
+
+============================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.a = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.e0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.enabled = True
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.h = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short.trigger_t = 1.0
+

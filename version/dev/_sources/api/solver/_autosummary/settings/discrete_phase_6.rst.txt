@@ -1,0 +1,85 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase, results.report.discrete_phase, solver_session.settings.results.report.discrete_phase.histogram, results.report.discrete_phase.histogram, solver_session.settings.results.report.discrete_phase.sampling_and_erosion, results.report.discrete_phase.sampling_and_erosion, solver_session.settings.results.report.discrete_phase.per_injection_zone_summaries_enabled, results.report.discrete_phase.per_injection_zone_summaries_enabled, solver_session.settings.results.report.discrete_phase.zone_types_to_calc_exchange_data_on, results.report.discrete_phase.zone_types_to_calc_exchange_data_on, solver_session.settings.results.report.discrete_phase.exch_details_in_dpm_summ_rep_enabled, results.report.discrete_phase.exch_details_in_dpm_summ_rep_enabled, solver_session.settings.results.report.discrete_phase.injection_diameter_statistics, results.report.discrete_phase.injection_diameter_statistics
+
+.. _discrete_phase_6:
+
+discrete_phase
+==============
+
+.. _discrete_phase_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.discrete_phase_6
+
+.. rubric:: Attributes
+
+==================================================================================   ================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                     Summary
+
+==================================================================================   ================================================================================================================================================
+:ref:`exch_details_in_dpm_summ_rep_enabled <exch_details_in_dpm_summ_rep_enabled>`                                                              Specifies whether to print per-zone exchange details in DPM extended summary reports.
+
+:ref:`histogram <histogram_1>`                                                                                                                                         Configure how particle data is reduced for histogram analysis.
+
+:ref:`injection_diameter_statistics <injection_diameter_statistics>`                 Configure and manipulate (e.g., print or reset) particle diameter statistics (dv_10, dv_50, dv_90 etc.) for injections using size distributions.
+
+:ref:`per_injection_zone_summaries_enabled <per_injection_zone_summaries_enabled>`                                                             Specifies whether to enable or disable the per-injection per-zone DPM summary reports.
+
+:ref:`sampling_and_erosion <sampling_and_erosion>`                                                                                                                         Configure sampling of particle trajectory data for output.
+
+:ref:`zone_types_to_calc_exchange_data_on <zone_types_to_calc_exchange_data_on>`                                                       Whether, and for which zone types (Lagr. wall film or cell zones [for free-stream particles]).
+
+==================================================================================   ================================================================================================================================================
+
+.. rubric:: Methods
+
+==========================================================================   =============================================================================
+
+Method                                                                                                                                             Summary
+
+==========================================================================   =============================================================================
+:ref:`extended_summary <extended_summary>`                                   Print extended discrete phase summary report of particle fates, with options.
+
+:ref:`particle_summary <particle_summary>`                                                                 Print summary report for all current particles.
+
+:ref:`per_injection_zone_summaries <per_injection_zone_summaries>`                                      Enable per-injection per-zone DPM summary reports.
+
+:ref:`print_injection_table_statistics <print_injection_table_statistics>`                          Print tabulated particle size distribution statistics.
+
+:ref:`reset_accumulated_statistics <reset_accumulated_statistics>`                                     Reset all accumulated particle diameter statistics.
+
+:ref:`summary <summary_1>`                                                                          Print discrete phase summary report of particle fates.
+
+==========================================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.exch_details_in_dpm_summ_rep_enabled = True
+   solver_session.settings.results.report.discrete_phase.per_injection_zone_summaries_enabled = True
+   solver_session.settings.results.report.discrete_phase.zone_types_to_calc_exchange_data_on = "none"  # one of: none, lagr-wall-film-zones, cell-zones, all-zones
+
+   solver_session.settings.results.report.discrete_phase.extended_summary(write_to_file=True, file_name="file-name", include_in_domain_particles=True, pick_injection=True, injection="name")
+
+   solver_session.settings.results.report.discrete_phase.particle_summary(injection_names=["name"])
+
+   solver_session.settings.results.report.discrete_phase.per_injection_zone_summaries(enable=True)
+
+   solver_session.settings.results.report.discrete_phase.print_injection_table_statistics()
+
+   solver_session.settings.results.report.discrete_phase.reset_accumulated_statistics()
+
+   solver_session.settings.results.report.discrete_phase.summary()
+

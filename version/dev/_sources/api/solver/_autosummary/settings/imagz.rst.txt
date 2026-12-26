@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.option, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.option, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.value, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.value, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.profile_name, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.profile_name, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.field_name, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.field_name, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.udf, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.imagz.udf
+
+.. _imagz:
+
+imagz
+=====
+
+.. _imagz_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_properties <perdisp_properties>`\ ``["name"]``.\ :ref:`imagz <imagz>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.imagz
+
+.. rubric:: Attributes
+
+==================================   ==========================================================
+
+Attribute                                                                               Summary
+
+==================================   ==========================================================
+:ref:`field_name <field_name>`                                           The name of the field.
+
+:ref:`option <option_62>`                     How the imaginary Z displacement will be defined.
+
+:ref:`profile_name <profile_name>`                                     The name of the profile.
+
+:ref:`udf <udf_8>`                      The user-defined function for imaginary Z displacement.
+
+:ref:`value <value_33>`              Constant value or expression for imaginary Z displacement.
+
+==================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].imagz.field_name = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].imagz.option = "value"  # one of: value, profile, udf
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].imagz.profile_name = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].imagz.udf = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].imagz.value = 1.0
+

@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _interrupt_at_1:
+
+interrupt_at
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interrupt_at_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # interrupt_at: one of: end of design iteration, now
+   solver_session.settings.design.optimizer.calculation.interrupt(interrupt_at="end of design iteration")
+

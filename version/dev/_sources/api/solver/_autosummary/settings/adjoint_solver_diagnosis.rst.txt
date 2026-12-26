@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.expert.diagnosis.adjoint_solver_diagnosis, design.utilities.expert.diagnosis.adjoint_solver_diagnosis, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.adjoint_solver_diagnosis, design.gradient_based.utilities.expert.diagnosis.adjoint_solver_diagnosis
+
+.. _adjoint_solver_diagnosis:
+
+adjoint_solver_diagnosis
+========================
+
+.. _adjoint_solver_diagnosis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`adjoint_solver_diagnosis <adjoint_solver_diagnosis>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`.\ :ref:`adjoint_solver_diagnosis <adjoint_solver_diagnosis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adjoint_solver_diagnosis
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <adjoint_solver_diagnosis_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.expert.diagnosis.adjoint_solver_diagnosis = True
+

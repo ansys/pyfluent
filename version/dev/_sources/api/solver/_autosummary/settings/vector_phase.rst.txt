@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.lic.<name>.vector_phase, results.graphics.lic.<name>.vector_phase, solver_session.settings.results.graphics.olic.<name>.vector_phase, results.graphics.olic.<name>.vector_phase
+
+.. _vector_phase:
+
+vector_phase
+============
+
+.. _vector_phase_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lic <lic>`\ ``["name"]``.\ :ref:`vector_phase <vector_phase>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`olic <olic>`\ ``["name"]``.\ :ref:`vector_phase <vector_phase>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vector_phase
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <vector_phase_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.lic["name"].vector_phase = "name"
+

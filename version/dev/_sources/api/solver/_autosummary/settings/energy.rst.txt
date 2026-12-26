@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.energy, setup.models.energy, solver_session.settings.setup.models.energy.enabled, setup.models.energy.enabled, solver_session.settings.setup.models.energy.viscous_work, setup.models.energy.viscous_work, solver_session.settings.setup.models.energy.pressure_work, setup.models.energy.pressure_work, solver_session.settings.setup.models.energy.kinetic_energy, setup.models.energy.kinetic_energy, solver_session.settings.setup.models.energy.inlet_diffusion, setup.models.energy.inlet_diffusion, solver_session.settings.setup.models.energy.two_temperature, setup.models.energy.two_temperature
+
+.. _energy:
+
+energy
+======
+
+.. _energy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`energy <energy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.energy
+
+.. rubric:: Attributes
+
+========================================   ====================================================================================================================================
+
+Attribute                                                                                                                                                               Summary
+
+========================================   ====================================================================================================================================
+:ref:`enabled <enabled_1>`                                                                                                                   Enable the energy transport model.
+
+:ref:`inlet_diffusion <inlet_diffusion>`   Include diffusion at inlets in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+
+:ref:`kinetic_energy <kinetic_energy>`          Include kinetic energy in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+
+:ref:`pressure_work <pressure_work>`             Include pressure work in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+
+:ref:`two_temperature <two_temperature>`                                                                                                   Define two-temperature model object.
+
+:ref:`viscous_work <viscous_work>`                Include viscous work in energy equation. This is only applicable for compressible flows and when the energy model is enabled.
+
+========================================   ====================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.energy.enabled = True
+   solver_session.settings.setup.models.energy.inlet_diffusion = True
+   solver_session.settings.setup.models.energy.kinetic_energy = True
+   solver_session.settings.setup.models.energy.pressure_work = True
+   solver_session.settings.setup.models.energy.viscous_work = True
+

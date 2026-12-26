@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.boundary, solution.cell_registers.<name>.type.boundary, solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option, solution.cell_registers.<name>.type.boundary.distance_option, solver_session.settings.solution.cell_registers.<name>.type.boundary.boundary_list, solution.cell_registers.<name>.type.boundary.boundary_list, solver_session.settings.solution.cell_registers.<name>.type.boundary.locations, solution.cell_registers.<name>.type.boundary.locations
+
+.. _boundary_4:
+
+boundary
+========
+
+.. _boundary_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`boundary <boundary_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boundary_4
+
+.. rubric:: Attributes
+
+========================================   =======================================================
+
+Attribute                                                                                  Summary
+
+========================================   =======================================================
+:ref:`boundary_list <boundary_list_3>`     The list of boundary face zones for this cell register.
+
+:ref:`distance_option <distance_option>`                                      The distance method.
+
+:ref:`locations <locations_5>`                                                  'locations' child.
+
+========================================   =======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.boundary.boundary_list = ["name"]
+

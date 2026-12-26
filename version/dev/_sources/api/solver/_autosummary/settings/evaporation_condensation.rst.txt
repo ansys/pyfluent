@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_from_min_limit, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_from_min_limit, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_from_max_limit, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_from_max_limit, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_to_min_limit, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_to_min_limit, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_to_max_limit, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_to_max_limit, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.ia_norm_min_limit, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.ia_norm_min_limit, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.max_rel_humidity, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.max_rel_humidity
+
+.. _evaporation_condensation:
+
+evaporation_condensation
+========================
+
+.. _evaporation_condensation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`heat_mass_transfer <heat_mass_transfer_1>`.\ :ref:`evaporation_condensation <evaporation_condensation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.evaporation_condensation
+
+.. rubric:: Attributes
+
+==============================================   ==============================================================================
+
+Attribute                                                                                                               Summary
+
+==============================================   ==============================================================================
+:ref:`ia_norm_min_limit <ia_norm_min_limit>`     Minimum normalized area density below which mass transfer rate is set to zero.
+
+:ref:`max_rel_humidity <max_rel_humidity>`                       Maximum value of relative humidity to limit condensation rate.
+
+:ref:`vof_from_max_limit <vof_from_max_limit>`           Maximum volume fraction above which mass transfer rate is set to zero.
+
+:ref:`vof_from_min_limit <vof_from_min_limit>`           Minimum volume fraction below which mass transfer rate is set to zero.
+
+:ref:`vof_to_max_limit <vof_to_max_limit>`               Maximum volume fraction above which mass transfer rate is set to zero.
+
+:ref:`vof_to_min_limit <vof_to_min_limit>`               Minimum volume fraction below which mass transfer rate is set to zero.
+
+==============================================   ==============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.ia_norm_min_limit = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.max_rel_humidity = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_from_max_limit = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_from_min_limit = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_to_max_limit = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation.vof_to_min_limit = 1.0
+

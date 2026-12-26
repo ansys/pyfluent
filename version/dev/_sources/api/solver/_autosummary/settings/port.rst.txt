@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _port:
+
+port
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.port
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.web_server.start(session_name="name", port=1, port_span=1, job_service_url="name", email_id="name")
+

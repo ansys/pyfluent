@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.heat_flux, setup.physics.boundaries.radiator.<name>.radiator.heat_flux, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.heat_flux, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.heat_flux, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.heat_flux, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.heat_flux, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.heat_flux, setup.boundary_conditions.radiator.<name>.radiator.heat_flux
+
+.. _heat_flux_1:
+
+heat_flux
+=========
+
+.. _heat_flux_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`radiator <radiator>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`.\ :ref:`heat_flux <heat_flux_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`radiator <radiator>`\ ``["name"]``.\ :ref:`phase <phase_24>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`.\ :ref:`heat_flux <heat_flux_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`radiator <radiator_2>`\ ``["name"]``.\ :ref:`phase <phase_48>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`.\ :ref:`heat_flux <heat_flux_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`radiator <radiator_2>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`.\ :ref:`heat_flux <heat_flux_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.heat_flux_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <heat_flux_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.radiator["name"].radiator.heat_flux = 1.0
+

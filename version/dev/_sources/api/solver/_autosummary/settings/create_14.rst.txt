@@ -1,0 +1,126 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.create, setup.turbomachinery.models.generalized_forces.objects.create
+
+.. _create_14:
+
+create
+======
+
+.. _create_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`generalized_forces <generalized_forces>`.\ :ref:`objects <objects>`.\ :ref:`create <create_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_14
+
+.. rubric:: Arguments
+
+========================================   ========================================================================================================
+
+Argument                                                                                                                                    Summary
+
+========================================   ========================================================================================================
+:ref:`autofill <autofill_1>`                                                    Use automatic filling function to read uploaded mode shape profile.
+
+:ref:`cmplx <cmplx_1>`                                                                                   Whether the mode shape is complex or real.
+
+:ref:`ct_id <ct_id>`                       Cell thread ID associated with the force object. Must be a valid cell thread ID from the available list.
+
+:ref:`dispx_field <dispx_field>`                                     Field name for X displacement. When UDF is selected, must be a valid UDF name.
+
+:ref:`dispx_prof <dispx_prof>`                                                                                     Profile name for X displacement.
+
+:ref:`dispx_type <dispx_type>`                                                                                              Type of X displacement.
+
+:ref:`dispx_udf <dispx_udf>`                                                                         Whether to use UDF profile for X displacement.
+
+:ref:`dispx_value <dispx_value>`                                                                                 Constant value for X displacement.
+
+:ref:`dispy_field <dispy_field>`                                     Field name for Y displacement. When UDF is selected, must be a valid UDF name.
+
+:ref:`dispy_prof <dispy_prof>`                                                                                     Profile name for Y displacement.
+
+:ref:`dispy_type <dispy_type>`                                                                                              Type of Y displacement.
+
+:ref:`dispy_udf <dispy_udf>`                                                                         Whether to use UDF profile for Y displacement.
+
+:ref:`dispy_value <dispy_value>`                                                                                 Constant value for Y displacement.
+
+:ref:`dispz_field <dispz_field>`                                     Field name for Z displacement. When UDF is selected, must be a valid UDF name.
+
+:ref:`dispz_prof <dispz_prof>`                                                                                     Profile name for Z displacement.
+
+:ref:`dispz_type <dispz_type>`                                                                                              Type of Z displacement.
+
+:ref:`dispz_udf <dispz_udf>`                                                                         Whether to use UDF profile for Z displacement.
+
+:ref:`dispz_value <dispz_value>`                                                                                 Constant value for Z displacement.
+
+:ref:`fourier_decomp <fourier_decomp>`                                        Whether the Fourier decomposition of the chosen scalar field is used.
+
+:ref:`harmonic <harmonic>`                                        Harmonic selected from available harmonics for the cell zone and frequency index.
+
+:ref:`ibfreq <ibfreq>`                               Base frequency index for Fourier coefficient. Selected from allowed indices for the cell zone.
+
+:ref:`imagx_field <imagx_field>`                                        Field name for X imaginary. When UDF is selected, must be a valid UDF name.
+
+:ref:`imagx_prof <imagx_prof>`                                                                                        Profile name for X imaginary.
+
+:ref:`imagx_type <imagx_type>`                                                                                                 Type of X imaginary.
+
+:ref:`imagx_udf <imagx_udf>`                                                               Whether to use UDF profile for X imaginary displacement.
+
+:ref:`imagx_value <imagx_value>`                                                                                    Constant value for X imaginary.
+
+:ref:`imagy_field <imagy_field>`                                        Field name for Y imaginary. When UDF is selected, must be a valid UDF name.
+
+:ref:`imagy_prof <imagy_prof>`                                                                                        Profile name for Y imaginary.
+
+:ref:`imagy_type <imagy_type>`                                                                                                 Type of Y imaginary.
+
+:ref:`imagy_udf <imagy_udf>`                                                               Whether to use UDF profile for Y imaginary displacement.
+
+:ref:`imagy_value <imagy_value>`                                                                                    Constant value for Y imaginary.
+
+:ref:`imagz_field <imagz_field>`                                        Field name for Z imaginary. When UDF is selected, must be a valid UDF name.
+
+:ref:`imagz_prof <imagz_prof>`                                                                                        Profile name for Z imaginary.
+
+:ref:`imagz_type <imagz_type>`                                                                                                 Type of Z imaginary.
+
+:ref:`imagz_udf <imagz_udf>`                                                               Whether to use UDF profile for Z imaginary displacement.
+
+:ref:`imagz_value <imagz_value>`                                                                                    Constant value for Z imaginary.
+
+:ref:`mode_shape_prof <mode_shape_prof>`                                                                            Mesh displacement profile name.
+
+:ref:`name <name_36>`                                                                                     Name of the new Generalized Force object.
+
+:ref:`norm <norm_1>`                                                                                          Whether the mode shape is normalized.
+
+:ref:`scalar_field <scalar_field>`                                                                                              Scalar field index.
+
+:ref:`wt_id <wt_id>`                                                              List of wall thread IDs on which to map the displacement profile.
+
+========================================   ========================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # dispx_type: one of: constant, profile
+   # dispy_type: one of: constant, profile
+   # dispz_type: one of: constant, profile
+   # imagx_type: one of: constant, profile
+   # imagy_type: one of: constant, profile
+   # imagz_type: one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.create(name="name", ct_id=1, wt_id=[1], autofill=True, mode_shape_prof="name", cmplx=True, dispx_type="constant", dispx_udf=True, dispx_prof="name", dispx_field="name", dispx_value=1.0, dispy_type="constant", dispy_udf=True, dispy_prof="name", dispy_field="name", dispy_value=1.0, dispz_type="constant", dispz_udf=True, dispz_prof="name", dispz_field="name", dispz_value=1.0, imagx_type="constant", imagx_udf=True, imagx_prof="name", imagx_field="name", imagx_value=1.0, imagy_type="constant", imagy_udf=True, imagy_prof="name", imagy_field="name", imagy_value=1.0, imagz_type="constant", imagz_udf=True, imagz_prof="name", imagz_field="name", imagz_value=1.0, norm=True, scalar_field=1, fourier_decomp=True, ibfreq=1, harmonic=1)
+

@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture.driver_options, results.graphics.picture.driver_options, solver_session.settings.results.graphics.picture.driver_options.hardcopy_format, results.graphics.picture.driver_options.hardcopy_format, solver_session.settings.results.graphics.picture.driver_options.hardcopy_options, results.graphics.picture.driver_options.hardcopy_options, solver_session.settings.results.graphics.picture.driver_options.window_dump_cmd, results.graphics.picture.driver_options.window_dump_cmd, solver_session.settings.results.graphics.picture.driver_options.post_format, results.graphics.picture.driver_options.post_format
+
+.. _driver_options:
+
+driver_options
+==============
+
+.. _driver_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`.\ :ref:`driver_options <driver_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.driver_options
+
+.. rubric:: Attributes
+
+==========================================   =====================================================================
+
+Attribute                                                                                                  Summary
+
+==========================================   =====================================================================
+:ref:`hardcopy_format <hardcopy_format>`                                                     Hardcopy file format.
+
+:ref:`hardcopy_options <hardcopy_options>`    Hardcopy (image export) options like format, resolution, and colors.
+
+:ref:`post_format <post_format>`                                         Produce PostScript output for hardcopies.
+
+:ref:`window_dump_cmd <window_dump_cmd>`     Customize the system command used for dumping the window to an image.
+
+==========================================   =====================================================================
+
+.. rubric:: Methods
+
+======================================   ============================================================
+
+Method                                                                                        Summary
+
+======================================   ============================================================
+:ref:`current_driver <current_driver>`   Select the currently active export driver for saving images.
+
+======================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.driver_options.hardcopy_format = "ppm"  # one of: ppm, jpeg, tiff, png, eps, postscript, vrml, hsf, dump, avz, glb, usd
+   solver_session.settings.results.graphics.picture.driver_options.hardcopy_options = "name"
+   solver_session.settings.results.graphics.picture.driver_options.post_format = "fast-raster"  # one of: fast-raster, raster, rle-raster, vector
+   solver_session.settings.results.graphics.picture.driver_options.window_dump_cmd = "name"
+
+   solver_session.settings.results.graphics.picture.driver_options.current_driver()
+

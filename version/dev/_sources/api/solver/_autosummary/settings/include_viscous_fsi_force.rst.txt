@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.structure.expert.include_viscous_fsi_force, setup.models.structure.expert.include_viscous_fsi_force
+
+.. _include_viscous_fsi_force:
+
+include_viscous_fsi_force
+=========================
+
+.. _include_viscous_fsi_force_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`structure <structure>`.\ :ref:`expert <expert_4>`.\ :ref:`include_viscous_fsi_force <include_viscous_fsi_force>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.include_viscous_fsi_force
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.structure.expert.include_viscous_fsi_force = True
+

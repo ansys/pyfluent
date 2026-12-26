@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.execute_commands.export, solution.calculation_activity.execute_commands.export, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.execute_commands.export, design.sensitivity_analysis.calculation.calculation_activities.execute_commands.export, solver_session.settings.design.optimizer.calculation_activities.execute_commands.export, design.optimizer.calculation_activities.execute_commands.export, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.export, design.gradient_based.optimizer.calculation_activities.execute_commands.export
+
+.. _export_1:
+
+export
+======
+
+.. _export_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`execute_commands <execute_commands>`.\ :ref:`export <export_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`calculation <calculation>`.\ :ref:`calculation_activities <calculation_activities>`.\ :ref:`execute_commands <execute_commands_1>`.\ :ref:`export <export_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`execute_commands <execute_commands_2>`.\ :ref:`export <export_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`execute_commands <execute_commands_2>`.\ :ref:`export <export_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_1
+
+.. rubric:: Arguments
+
+====================================   =========================================
+
+Argument                                                                 Summary
+
+====================================   =========================================
+:ref:`command_name <command_name>`                      Command names to export.
+
+:ref:`tsv_file_name <tsv_file_name>`   .tsv file name to save exported commands.
+
+====================================   =========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <export_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.execute_commands.export(command_name=["name"], tsv_file_name="file-name")
+

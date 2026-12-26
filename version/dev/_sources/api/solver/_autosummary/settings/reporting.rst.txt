@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.postprocessing.reporting, design.sensitivity_analysis.postprocessing.reporting, solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.boundary_choice, design.sensitivity_analysis.postprocessing.reporting.boundary_choice, solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.location, design.sensitivity_analysis.postprocessing.reporting.location
+
+.. _reporting:
+
+reporting
+=========
+
+.. _reporting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`postprocessing <postprocessing>`.\ :ref:`reporting <reporting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reporting
+
+.. rubric:: Attributes
+
+========================================   ===================
+
+Attribute                                              Summary
+
+========================================   ===================
+:ref:`boundary_choice <boundary_choice>`   Reporting boundary.
+
+:ref:`location <location_5>`               Reporting boundary.
+
+========================================   ===================
+
+.. rubric:: Methods
+
+=======================================   =================================================
+
+Method                                                                              Summary
+
+=======================================   =================================================
+:ref:`report <report_3>`                  Boundary condition sensitivity report in console.
+
+:ref:`write_to_file <write_to_file_10>`                               Write report to file.
+
+=======================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.boundary_choice = "name"
+   solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.location = "name"
+
+   solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.report()
+
+   solver_session.settings.design.sensitivity_analysis.postprocessing.reporting.write_to_file(file_name="file-name", append_data=True)
+

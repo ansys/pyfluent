@@ -1,0 +1,91 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.refinement_type, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.refinement_type, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.max_number_of_samples, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.max_number_of_samples, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.iteration_sampling_type, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.iteration_sampling_type, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.refinement_sampling_type, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.refinement_sampling_type, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.iteration_number_of_samples_or_levels, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.iteration_number_of_samples_or_levels, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.refinement_number_of_samples, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.refinement_number_of_samples, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.consider_failed_designs, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.consider_failed_designs, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.target_cop, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.target_cop, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.max_iterations, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.max_iterations, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.imp_of_sample_density, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.imp_of_sample_density, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.imp_of_local_cop, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.imp_of_local_cop, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.imp_of_criteria, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.imp_of_criteria, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.export_fmu, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.export_fmu, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.use_mop, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.use_mop, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.number_of_designs_in_parallel, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.number_of_designs_in_parallel, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.number_of_stagnation_iterations, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.number_of_stagnation_iterations, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.seed_value, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.seed_value, solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.use_start_designs_only, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.algorithm_settings.use_start_designs_only
+
+.. _algorithm_settings:
+
+algorithm_settings
+==================
+
+.. _algorithm_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`optimize <optimize_1>`.\ :ref:`algorithm_settings <algorithm_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.algorithm_settings
+
+.. rubric:: Attributes
+
+====================================================================================   ===========================================
+
+Attribute                                                                                                                  Summary
+
+====================================================================================   ===========================================
+:ref:`consider_failed_designs <consider_failed_designs>`                                                  Consider Failed Designs.
+
+:ref:`export_fmu <export_fmu>`                                                                               Value for export FMU.
+
+:ref:`imp_of_criteria <imp_of_criteria>`                                                         Value for importance of criteria.
+
+:ref:`imp_of_local_cop <imp_of_local_cop>`                                                      Value for importance of local CoP.
+
+:ref:`imp_of_sample_density <imp_of_sample_density>`                                       Value for importance of weight density.
+
+:ref:`iteration_number_of_samples_or_levels <iteration_number_of_samples_or_levels>`   Number of Samples or Levels for iterations.
+
+:ref:`iteration_sampling_type <iteration_sampling_type>`                                                  Iteration sampling type.
+
+:ref:`max_iterations <max_iterations_4>`                                                             Value for maximum iterations.
+
+:ref:`max_number_of_samples <max_number_of_samples>`                                                        Max Number of Samples.
+
+:ref:`number_of_designs_in_parallel <number_of_designs_in_parallel>`                                Number of designs in parallel.
+
+:ref:`number_of_stagnation_iterations <number_of_stagnation_iterations>`                         Number of stagnation evaluations.
+
+:ref:`refinement_number_of_samples <refinement_number_of_samples>`                     Number of Samples or Levels for refinement.
+
+:ref:`refinement_sampling_type <refinement_sampling_type>`                                               Refinement sampling type.
+
+:ref:`refinement_type <refinement_type>`                                                                          Refinement Type.
+
+:ref:`seed_value <seed_value>`                                                                                         Seed Value.
+
+:ref:`target_cop <target_cop>`                                                                               Value for target CoP.
+
+:ref:`use_mop <use_mop>`                                                                                        Value for Use MOP.
+
+:ref:`use_start_designs_only <use_start_designs_only>`                                                     Use Start Designs Only.
+
+====================================================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.consider_failed_designs = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.export_fmu = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.imp_of_criteria = 1.0
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.imp_of_local_cop = 1.0
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.imp_of_sample_density = 1.0
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.iteration_number_of_samples_or_levels = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.iteration_sampling_type = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.max_iterations = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.max_number_of_samples = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.number_of_designs_in_parallel = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.number_of_stagnation_iterations = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.refinement_number_of_samples = 1
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.refinement_sampling_type = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.refinement_type = "Global"  # one of: Global, Local
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.seed_value = 1.0
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.target_cop = 1.0
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.use_mop = True
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.algorithm_settings.use_start_designs_only = True
+

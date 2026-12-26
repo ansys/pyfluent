@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options.background.backplate_image, results.graphics.raytracing_options.background.backplate_image
+
+.. _backplate_image:
+
+backplate_image
+===============
+
+.. _backplate_image_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`.\ :ref:`background <background_3>`.\ :ref:`backplate_image <backplate_image>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.backplate_image
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.background.backplate_image = "None"  # one of: None, Desert Road, Ground And Mostly Sky, Industrial Workshop Floor, Mountains At Night, Salt Flats, Space, Warehouse With Skylights, Water And Mostly Sky
+

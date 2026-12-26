@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.contour.<name>.mesh_object, results.graphics.contour.<name>.mesh_object, solver_session.settings.results.graphics.vector.<name>.mesh_object, results.graphics.vector.<name>.mesh_object, solver_session.settings.results.graphics.pathline.<name>.mesh_object, results.graphics.pathline.<name>.mesh_object, solver_session.settings.results.graphics.particle_track.<name>.mesh_object, results.graphics.particle_track.<name>.mesh_object, solver_session.settings.results.graphics.lic.<name>.mesh_object, results.graphics.lic.<name>.mesh_object, solver_session.settings.results.graphics.olic.<name>.mesh_object, results.graphics.olic.<name>.mesh_object
+
+.. _mesh_object:
+
+mesh_object
+===========
+
+.. _mesh_object_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`contour <contour>`\ ``["name"]``.\ :ref:`mesh_object <mesh_object>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`mesh_object <mesh_object>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`mesh_object <mesh_object>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`mesh_object <mesh_object>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lic <lic>`\ ``["name"]``.\ :ref:`mesh_object <mesh_object>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`olic <olic>`\ ``["name"]``.\ :ref:`mesh_object <mesh_object>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mesh_object
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <mesh_object_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.contour["name"].mesh_object = "name"
+

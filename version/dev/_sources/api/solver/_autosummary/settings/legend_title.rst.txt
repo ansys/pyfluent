@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _legend_title:
+
+legend_title
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.legend_title
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.plot_from_file_list.file_list(filenames=["file-name"], plot_title="name", legend_title="name")
+

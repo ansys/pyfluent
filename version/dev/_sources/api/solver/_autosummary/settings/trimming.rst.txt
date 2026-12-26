@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming, setup.models.virtual_blade_model.rotor.<name>.trimming, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming.trim_option, setup.models.virtual_blade_model.rotor.<name>.trimming.trim_option, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming.update_frequency, setup.models.virtual_blade_model.rotor.<name>.trimming.update_frequency, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming.damping_factor, setup.models.virtual_blade_model.rotor.<name>.trimming.damping_factor, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming.thrust_coef, setup.models.virtual_blade_model.rotor.<name>.trimming.thrust_coef, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming.roll_moment_coef, setup.models.virtual_blade_model.rotor.<name>.trimming.roll_moment_coef, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming.pitch_moment_coef, setup.models.virtual_blade_model.rotor.<name>.trimming.pitch_moment_coef
+
+.. _trimming:
+
+trimming
+========
+
+.. _trimming_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``.\ :ref:`trimming <trimming>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.trimming
+
+.. rubric:: Attributes
+
+============================================   ==============================================================================
+
+Attribute                                                                                                             Summary
+
+============================================   ==============================================================================
+:ref:`damping_factor <damping_factor>`                                           Trimming damping factor (relaxation factor).
+
+:ref:`pitch_moment_coef <pitch_moment_coef>`                                   Desired pitch-moment coefficient of the rotor.
+
+:ref:`roll_moment_coef <roll_moment_coef>`                                      Desired roll-moment coefficient of the rotor.
+
+:ref:`thrust_coef <thrust_coef>`                                                     Desired thrust coefficient of the rotor.
+
+:ref:`trim_option <trim_option>`                                                                            Trimming Option:.
+
+:ref:`update_frequency <update_frequency>`     Trimming Update Frequency N (VBM will trim the rotor after each N iterations).
+
+============================================   ==============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].trimming.damping_factor = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].trimming.pitch_moment_coef = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].trimming.roll_moment_coef = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].trimming.thrust_coef = 1.0
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].trimming.trim_option = "No Trimming"  # one of: No Trimming, Collective Pitch, Cyclic Pitch Angles, Both Collective and Cyclic Pitch Angles
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].trimming.update_frequency = 1
+

@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.nita_controls, solution.controls.advanced.nita_controls
+
+.. _nita_controls:
+
+nita_controls
+=============
+
+.. _nita_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`nita_controls <nita_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nita_controls
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.controls.advanced.nita_controls.get_object_names()
+   solver_session.settings.solution.controls.advanced.nita_controls["name"]
+

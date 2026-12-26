@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.add_rom_parameter, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.add_rom_parameter
+
+.. _add_rom_parameter:
+
+add_rom_parameter
+=================
+
+.. _add_rom_parameter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`add_rom_parameter <add_rom_parameter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_rom_parameter
+
+.. rubric:: Arguments
+
+================================================   =====================================================
+
+Argument                                                                                         Summary
+
+================================================   =====================================================
+:ref:`allow_profile <allow_profile>`                                    Use profile to define heat flux.
+
+:ref:`entity_list <entity_list>`                                                       Entity list name.
+
+:ref:`group_value <group_value>`                                                            Group value.
+
+:ref:`individual_or_group <individual_or_group>`                                        As-group option.
+
+:ref:`individual_value <individual_value>`         Individual value for different entities in the group.
+
+:ref:`parameter_type <parameter_type>`                                                   Parameter type.
+
+:ref:`profile_file_name <profile_file_name>`                                Heat flux profile file name.
+
+:ref:`value_list <value_list>`                           Values for the different entities in the group.
+
+================================================   =====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # parameter_type: one of: volume-heat, face-heat, face-temperature, output-cell-group, output-face-group, output-surface-group, output-point-group, output-report-definition-group, svd-rom-zones
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.add_rom_parameter(parameter_type="volume-heat", entity_list=["name"], group_value=1.0, individual_or_group=True, individual_value=True, value_list=[1.0], allow_profile=True, profile_file_name="file-name")
+

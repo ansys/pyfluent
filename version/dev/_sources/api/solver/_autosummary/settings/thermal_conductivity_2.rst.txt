@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.thermal_conductivity, setup.materials.solid.<name>.thermal_conductivity, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.option, setup.materials.solid.<name>.thermal_conductivity.option, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.value, setup.materials.solid.<name>.thermal_conductivity.value, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.piecewise_linear, setup.materials.solid.<name>.thermal_conductivity.piecewise_linear, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.piecewise_polynomial, setup.materials.solid.<name>.thermal_conductivity.piecewise_polynomial, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.polynomial, setup.materials.solid.<name>.thermal_conductivity.polynomial, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.biaxial, setup.materials.solid.<name>.thermal_conductivity.biaxial, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic, setup.materials.solid.<name>.thermal_conductivity.cyl_orthotropic, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic, setup.materials.solid.<name>.thermal_conductivity.orthotropic, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.principal_axes_values, setup.materials.solid.<name>.thermal_conductivity.principal_axes_values, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.anisotropic, setup.materials.solid.<name>.thermal_conductivity.anisotropic, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.user_defined_function, setup.materials.solid.<name>.thermal_conductivity.user_defined_function
+
+.. _thermal_conductivity_2:
+
+thermal_conductivity
+====================
+
+.. _thermal_conductivity_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_conductivity_2
+
+.. rubric:: Attributes
+
+======================================================   =======================================================
+
+Attribute                                                                                                Summary
+
+======================================================   =======================================================
+:ref:`anisotropic <anisotropic_3>`                                            Anisotropic conductivity settings.
+
+:ref:`biaxial <biaxial>`                                              Biaxial orthotropic conductivity settings.
+
+:ref:`cyl_orthotropic <cyl_orthotropic_1>`                        Cylindrical orthotropic conductivity settings.
+
+:ref:`option <option_47>`                                                              Material property method.
+
+:ref:`orthotropic <orthotropic_1>`                                            Orthotropic conductivity settings.
+
+:ref:`piecewise_linear <piecewise_linear_2>`                                   Property piecewise-linear values.
+
+:ref:`piecewise_polynomial <piecewise_polynomial>`                   Property piecewise-polynomial coefficients.
+
+:ref:`polynomial <polynomial_2>`                                               Property polynomial coefficients.
+
+:ref:`principal_axes_values <principal_axes_values>`     Anisotropic conduction - principal components settings.
+
+:ref:`user_defined_function <user_defined_function_1>`                           User-defined property function.
+
+:ref:`value <value_25>`                                                   Constant or expression property value.
+
+======================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.option = "name"
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.user_defined_function = "name"
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.value = 1.0
+

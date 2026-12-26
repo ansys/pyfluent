@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.parameters.global_courant_number, solution.run_calculation.parameters.global_courant_number
+
+.. _global_courant_number:
+
+global_courant_number
+=====================
+
+.. _global_courant_number_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`parameters <parameters_9>`.\ :ref:`global_courant_number <global_courant_number>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.global_courant_number
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.parameters.global_courant_number = 1.0
+

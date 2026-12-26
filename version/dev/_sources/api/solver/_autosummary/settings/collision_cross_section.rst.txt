@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.collision_cross_section, setup.materials.mixture.<name>.collision_cross_section, solver_session.settings.setup.materials.mixture.<name>.collision_cross_section.option, setup.materials.mixture.<name>.collision_cross_section.option, solver_session.settings.setup.materials.mixture.<name>.collision_cross_section.cross_section_multicomponent, setup.materials.mixture.<name>.collision_cross_section.cross_section_multicomponent
+
+.. _collision_cross_section:
+
+collision_cross_section
+=======================
+
+.. _collision_cross_section_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`collision_cross_section <collision_cross_section>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.collision_cross_section
+
+.. rubric:: Attributes
+
+==================================================================   =================================================================
+
+Attribute                                                                                                                      Summary
+
+==================================================================   =================================================================
+:ref:`cross_section_multicomponent <cross_section_multicomponent>`   Manages cross-section data for multicomponent collision modeling.
+
+:ref:`option <option_47>`                                                                                    Material property method.
+
+==================================================================   =================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].collision_cross_section.option = "name"
+

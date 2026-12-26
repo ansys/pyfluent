@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.particle_mixture.<name>.reaction_model, setup.materials.particle_mixture.<name>.reaction_model, solver_session.settings.setup.materials.particle_mixture.<name>.reaction_model.option, setup.materials.particle_mixture.<name>.reaction_model.option
+
+.. _reaction_model:
+
+reaction_model
+==============
+
+.. _reaction_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`reaction_model <reaction_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reaction_model
+
+.. rubric:: Attributes
+
+=========================   =========================
+
+Attribute                                     Summary
+
+=========================   =========================
+:ref:`option <option_47>`   Material property method.
+
+=========================   =========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.particle_mixture["name"].reaction_model.option = "name"
+

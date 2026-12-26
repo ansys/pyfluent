@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options, setup.models.species.integration_parameters.chemistry_agglomeration_options, solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.chemistry_agglomeration, setup.models.species.integration_parameters.chemistry_agglomeration_options.chemistry_agglomeration, solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.error_tolerance, setup.models.species.integration_parameters.chemistry_agglomeration_options.error_tolerance, solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.temperature_bin, setup.models.species.integration_parameters.chemistry_agglomeration_options.temperature_bin, solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.subset_species, setup.models.species.integration_parameters.chemistry_agglomeration_options.subset_species
+
+.. _chemistry_agglomeration_options:
+
+chemistry_agglomeration_options
+===============================
+
+.. _chemistry_agglomeration_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`.\ :ref:`chemistry_agglomeration_options <chemistry_agglomeration_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.chemistry_agglomeration_options
+
+.. rubric:: Attributes
+
+========================================================   ==========================================
+
+Attribute                                                                                     Summary
+
+========================================================   ==========================================
+:ref:`chemistry_agglomeration <chemistry_agglomeration>`      Enable/disable chemistry agglomeration.
+
+:ref:`error_tolerance <error_tolerance_1>`                 The agglomerate chemistry error tolerance.
+
+:ref:`subset_species <subset_species>`                                            The subset species.
+
+:ref:`temperature_bin <temperature_bin>`                   The agglomerate chemistry temperature bin.
+
+========================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.chemistry_agglomeration = True
+   solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.error_tolerance = 1.0
+   solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.subset_species = ["name"]
+   solver_session.settings.setup.models.species.integration_parameters.chemistry_agglomeration_options.temperature_bin = 1.0
+

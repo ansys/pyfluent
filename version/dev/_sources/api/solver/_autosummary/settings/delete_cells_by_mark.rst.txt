@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.delete_cells_by_mark, mesh.modify_zones.delete_cells_by_mark
+
+.. _delete_cells_by_mark:
+
+delete_cells_by_mark
+====================
+
+.. _delete_cells_by_mark_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`delete_cells_by_mark <delete_cells_by_mark>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_cells_by_mark
+
+.. rubric:: Arguments
+
+============================   ==========================================================================================================================
+
+Argument                                                                                                                                          Summary
+
+============================   ==========================================================================================================================
+:ref:`augment <augment>`       Augment the cell list to avoid otherwise dangling cells because of cell deletion, which is to meet nunerical requirements.
+
+:ref:`register <register_1>`                                                                                        Provide the id or name of a register.
+
+============================   ==========================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.delete_cells_by_mark(register="name", augment=True)
+

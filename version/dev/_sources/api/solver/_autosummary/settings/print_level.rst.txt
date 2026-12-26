@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _print_level:
+
+print_level
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_level
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.mesh_info(print_level=1)
+

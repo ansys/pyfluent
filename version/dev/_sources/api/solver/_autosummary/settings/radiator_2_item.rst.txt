@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.radiator.<name>, setup.boundary_conditions.radiator.<name>, solver_session.settings.setup.boundary_conditions.radiator.<name>.name, setup.boundary_conditions.radiator.<name>.name, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase, setup.boundary_conditions.radiator.<name>.phase, solver_session.settings.setup.boundary_conditions.radiator.<name>.adjacent_zone, setup.boundary_conditions.radiator.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.radiator.<name>.shadow_zone, setup.boundary_conditions.radiator.<name>.shadow_zone, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator, setup.boundary_conditions.radiator.<name>.radiator, solver_session.settings.setup.boundary_conditions.radiator.<name>.discrete_phase, setup.boundary_conditions.radiator.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.radiator.<name>.geometry, setup.boundary_conditions.radiator.<name>.geometry
+
+.. _radiator_2_item:
+
+radiator_item
+=============
+
+.. _radiator_2_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`radiator <radiator_2>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.radiator_2_item
+
+.. rubric:: Attributes
+
+========================================   =============================================================
+
+Attribute                                                                                        Summary
+
+========================================   =============================================================
+:ref:`adjacent_zone <adjacent_zone>`                 Displays the adjacent cell zone for this face zone.
+
+:ref:`discrete_phase <discrete_phase_3>`                                        Discrete Phase settings.
+
+:ref:`geometry <geometry_8>`                      Allows to change geometry model variables or settings.
+
+:ref:`name <name_5>`                                                                 Name of the object.
+
+:ref:`phase <phase_48>`                    Provides an object description for phase-specific conditions.
+
+:ref:`radiator <radiator_1>`                      Allows to change radiator model variables or settings.
+
+:ref:`shadow_zone <shadow_zone_1>`                  Displays the coupled shadow zone for this wall zone.
+
+========================================   =============================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.radiator["name"].adjacent_zone = "name"
+   solver_session.settings.setup.boundary_conditions.radiator["name"].name = "name"
+   solver_session.settings.setup.boundary_conditions.radiator["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.boundary_conditions.radiator["name"].create_surface()
+
+   solver_session.settings.setup.boundary_conditions.radiator["name"].display()
+

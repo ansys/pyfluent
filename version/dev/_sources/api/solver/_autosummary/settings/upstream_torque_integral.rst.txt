@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.discrete_phase.upstream_torque_integral, setup.physics.boundaries.mass_flow_inlet.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.discrete_phase.upstream_torque_integral, setup.physics.boundaries.mass_flow_outlet.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.discrete_phase.upstream_torque_integral, setup.boundary_conditions.mass_flow_inlet.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.discrete_phase.upstream_torque_integral, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.discrete_phase.upstream_torque_integral, setup.boundary_conditions.mass_flow_outlet.<name>.discrete_phase.upstream_torque_integral
+
+.. _upstream_torque_integral:
+
+upstream_torque_integral
+========================
+
+.. _upstream_torque_integral_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`discrete_phase <discrete_phase_4>`.\ :ref:`upstream_torque_integral <upstream_torque_integral>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.upstream_torque_integral
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <upstream_torque_integral_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].discrete_phase.upstream_torque_integral = 1.0
+

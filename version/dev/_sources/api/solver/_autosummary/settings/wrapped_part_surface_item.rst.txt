@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.wrapped_part_surface.<name>, results.surfaces.wrapped_part_surface.<name>, solver_session.settings.results.surfaces.wrapped_part_surface.<name>.name, results.surfaces.wrapped_part_surface.<name>.name, solver_session.settings.results.surfaces.wrapped_part_surface.<name>.expression_definition, results.surfaces.wrapped_part_surface.<name>.expression_definition
+
+.. _wrapped_part_surface_item:
+
+wrapped_part_surface_item
+=========================
+
+.. _wrapped_part_surface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`wrapped_part_surface <wrapped_part_surface>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wrapped_part_surface_item
+
+.. rubric:: Attributes
+
+====================================================   ===================
+
+Attribute                                                          Summary
+
+====================================================   ===================
+:ref:`expression_definition <expression_definition>`       The expression.
+
+:ref:`name <name_5>`                                   Name of the object.
+
+====================================================   ===================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.wrapped_part_surface["name"].expression_definition = "name"
+   solver_session.settings.results.surfaces.wrapped_part_surface["name"].name = "name"
+
+   solver_session.settings.results.surfaces.wrapped_part_surface["name"].display()
+

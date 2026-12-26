@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.energy.two_temperature.nasa9_enhancement, setup.models.energy.two_temperature.nasa9_enhancement
+
+.. _nasa9_enhancement:
+
+nasa9_enhancement
+=================
+
+.. _nasa9_enhancement_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`energy <energy>`.\ :ref:`two_temperature <two_temperature>`.\ :ref:`nasa9_enhancement <nasa9_enhancement>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nasa9_enhancement
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.energy.two_temperature.nasa9_enhancement = True
+

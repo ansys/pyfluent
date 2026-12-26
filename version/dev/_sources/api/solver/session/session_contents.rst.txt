@@ -1,0 +1,19 @@
+.. _ref_ansys_fluent_core_solver_session:
+
+ansys.fluent.core.solver.session
+================================
+
+.. automodule:: ansys.fluent.core.solver.session
+    :no-members:
+
+.. toctree::
+    :maxdepth: 2
+    :hidden:
+
+    http_solver
+    solver
+    solver_aero
+    solver_icing
+    solver_lite
+    solver_pre_post
+

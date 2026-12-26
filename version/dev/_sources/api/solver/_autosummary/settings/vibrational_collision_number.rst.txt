@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.vibrational_collision_number, setup.materials.fluid.<name>.vibrational_collision_number, solver_session.settings.setup.materials.fluid.<name>.vibrational_collision_number.option, setup.materials.fluid.<name>.vibrational_collision_number.option, solver_session.settings.setup.materials.fluid.<name>.vibrational_collision_number.value, setup.materials.fluid.<name>.vibrational_collision_number.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.vibrational_collision_number, setup.materials.mixture.<name>.species.volumetric_species.<name>.vibrational_collision_number, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.vibrational_collision_number.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.vibrational_collision_number.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.vibrational_collision_number.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.vibrational_collision_number.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number, setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number.option, setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number.value, setup.materials.mixture.<name>.species.material.<name>.vibrational_collision_number.value
+
+.. _vibrational_collision_number:
+
+vibrational_collision_number
+============================
+
+.. _vibrational_collision_number_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`vibrational_collision_number <vibrational_collision_number>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`vibrational_collision_number <vibrational_collision_number>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`vibrational_collision_number <vibrational_collision_number>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vibrational_collision_number
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <vibrational_collision_number_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].vibrational_collision_number.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].vibrational_collision_number.value = 1.0
+

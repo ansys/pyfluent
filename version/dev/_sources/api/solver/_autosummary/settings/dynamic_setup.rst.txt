@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup.method, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup.method, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup.dynamic_injection, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup.dynamic_injection
+
+.. _dynamic_setup:
+
+dynamic_setup
+=============
+
+.. _dynamic_setup_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`model_setup <model_setup>`.\ :ref:`injection <injection_1>`\ ``[0]``.\ :ref:`dynamic_setup <dynamic_setup>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dynamic_setup
+
+.. rubric:: Attributes
+
+============================================   =====================================================================
+
+Attribute                                                                                                    Summary
+
+============================================   =====================================================================
+:ref:`dynamic_injection <dynamic_injection>`   Defines the dynamic injection type configuration for perforated wall.
+
+:ref:`method <method_9>`                                                               The dynamic injection method.
+
+============================================   =====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].dynamic_setup.method = ""  # one of: , Acd, Angle, Direction, Cd, Using-Cd-Profile
+

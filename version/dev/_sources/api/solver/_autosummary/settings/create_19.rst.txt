@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.custom_field_functions.create, results.custom_field_functions.create
+
+.. _create_19:
+
+create
+======
+
+.. _create_19_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`custom_field_functions <custom_field_functions_1>`.\ :ref:`create <create_19>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_19
+
+.. rubric:: Arguments
+
+====================================================   =======================================
+
+Argument                                                                               Summary
+
+====================================================   =======================================
+:ref:`custom_field_function <custom_field_function>`                The custom field function.
+
+:ref:`name <name_47>`                                  The name for the custom field function.
+
+====================================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.custom_field_functions.create(name="name", custom_field_function="name")
+

@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.motion, setup.reference_frames.<name>.motion, solver_session.settings.setup.reference_frames.<name>.motion.motion_type, setup.reference_frames.<name>.motion.motion_type, solver_session.settings.setup.reference_frames.<name>.motion.constant_velocity, setup.reference_frames.<name>.motion.constant_velocity, solver_session.settings.setup.reference_frames.<name>.motion.zone_track, setup.reference_frames.<name>.motion.zone_track, solver_session.settings.setup.reference_frames.<name>.motion.volume_track, setup.reference_frames.<name>.motion.volume_track, solver_session.settings.setup.reference_frames.<name>.motion.motion_definition, setup.reference_frames.<name>.motion.motion_definition
+
+.. _motion_1:
+
+motion
+======
+
+.. _motion_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`motion <motion_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.motion_1
+
+.. rubric:: Attributes
+
+============================================   =================================================================================================
+
+Attribute                                                                                                                                Summary
+
+============================================   =================================================================================================
+:ref:`constant_velocity <constant_velocity>`                                                                 The linear and rotational velocity.
+
+:ref:`motion_definition <motion_definition>`                                             The desired motion definition for this reference frame.
+
+:ref:`motion_type <motion_type_2>`                                                                                           The type of motion.
+
+:ref:`volume_track <volume_track>`             Attach the reference frame to a volume. You can specify reference frame location and orientation.
+
+:ref:`zone_track <zone_track>`                   Attach the reference frame to a zone. You can specify reference frame location and orientation.
+
+============================================   =================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].motion.motion_definition = "name"
+   solver_session.settings.setup.reference_frames["name"].motion.motion_type = "no-motion"  # one of: no-motion, constant-velocity, volume-track, zone-track, motion-definition
+

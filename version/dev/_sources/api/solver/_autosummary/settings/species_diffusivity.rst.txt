@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity, setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity, setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity
+
+.. _species_diffusivity:
+
+species_diffusivity
+===================
+
+.. _species_diffusivity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`mass_diffusivity <mass_diffusivity>`.\ :ref:`species_diffusivity <species_diffusivity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`thermal_diffusivity <thermal_diffusivity>`.\ :ref:`species_diffusivity <species_diffusivity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_diffusivity
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <species_diffusivity_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.species_diffusivity.get_object_names()
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.species_diffusivity["name"]
+

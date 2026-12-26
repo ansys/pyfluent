@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.parameters.solution_stabilization_persistence, solution.controls.contact_solution_controls.parameters.solution_stabilization_persistence
+
+.. _solution_stabilization_persistence:
+
+solution_stabilization_persistence
+==================================
+
+.. _solution_stabilization_persistence_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`parameters <parameters_8>`.\ :ref:`solution_stabilization_persistence <solution_stabilization_persistence>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_stabilization_persistence
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.parameters.solution_stabilization_persistence = "contact-based"  # one of: contact-based, always-on
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_prof
+
+.. _imagx_prof:
+
+imagx_prof
+==========
+
+.. _imagx_prof_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`generalized_forces <generalized_forces>`.\ :ref:`objects <objects>`\ ``["name"]``.\ :ref:`imagx_prof <imagx_prof>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.imagx_prof
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagx_prof = "name"
+

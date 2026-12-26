@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _cell_zones_14:
+
+cell_zones
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_zones_14
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.volume_integrals.volume_integral(cell_zones=["name"], locations="name", cell_function="name", current_domain="name", write_to_file=True, file_name="file-name", append_data=True)
+

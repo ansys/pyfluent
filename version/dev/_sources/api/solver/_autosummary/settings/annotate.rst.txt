@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.annotation.annotate, results.annotation.annotate
+
+.. _annotate:
+
+annotate
+========
+
+.. _annotate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`annotation <annotation>`.\ :ref:`annotate <annotate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.annotate
+
+.. rubric:: Arguments
+
+================================   ===================================================================================================================================================
+
+Argument                                                                                                                                                                       Summary
+
+================================   ===================================================================================================================================================
+:ref:`append_text <append_text>`   Append the following values to the text: Date | Time | Version | Number of iterations | Number of timesteps | Flow time | <any defined expression>.
+
+:ref:`end <end_1>`                                                                                                                         The position for your annotation placement.
+
+:ref:`start <start_4>`                                                                                                                      The origin point for your annotation line.
+
+:ref:`text <text_2>`                                                                                                                Specifies the text that appears in the annotation.
+
+================================   ===================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.annotation.annotate(text="name", append_text="name", start=[1.0], end=[1.0])
+

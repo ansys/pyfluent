@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.volumes.fluid.<name>.display, setup.physics.volumes.fluid.<name>.display, solver_session.settings.setup.physics.volumes.solid.<name>.display, setup.physics.volumes.solid.<name>.display, solver_session.settings.setup.physics.boundaries.axis.<name>.display, setup.physics.boundaries.axis.<name>.display, solver_session.settings.setup.physics.boundaries.degassing.<name>.display, setup.physics.boundaries.degassing.<name>.display, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.display, setup.physics.boundaries.exhaust_fan.<name>.display, solver_session.settings.setup.physics.boundaries.fan.<name>.display, setup.physics.boundaries.fan.<name>.display, solver_session.settings.setup.physics.boundaries.geometry.<name>.display, setup.physics.boundaries.geometry.<name>.display, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.display, setup.physics.boundaries.inlet_vent.<name>.display, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.display, setup.physics.boundaries.intake_fan.<name>.display, solver_session.settings.setup.physics.boundaries.interface.<name>.display, setup.physics.boundaries.interface.<name>.display, solver_session.settings.setup.physics.boundaries.interior.<name>.display, setup.physics.boundaries.interior.<name>.display, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.display, setup.physics.boundaries.mass_flow_inlet.<name>.display, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.display, setup.physics.boundaries.mass_flow_outlet.<name>.display, solver_session.settings.setup.physics.boundaries.network.<name>.display, setup.physics.boundaries.network.<name>.display, solver_session.settings.setup.physics.boundaries.network_end.<name>.display, setup.physics.boundaries.network_end.<name>.display, solver_session.settings.setup.physics.boundaries.outflow.<name>.display, setup.physics.boundaries.outflow.<name>.display, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.display, setup.physics.boundaries.outlet_vent.<name>.display, solver_session.settings.setup.physics.boundaries.overset.<name>.display, setup.physics.boundaries.overset.<name>.display, solver_session.settings.setup.physics.boundaries.periodic.<name>.display, setup.physics.boundaries.periodic.<name>.display, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.display, setup.physics.boundaries.porous_jump.<name>.display, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.display, setup.physics.boundaries.pressure_far_field.<name>.display, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.display, setup.physics.boundaries.pressure_inlet.<name>.display, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.display, setup.physics.boundaries.pressure_outlet.<name>.display, solver_session.settings.setup.physics.boundaries.radiator.<name>.display, setup.physics.boundaries.radiator.<name>.display, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.display, setup.physics.boundaries.rans_les_interface.<name>.display, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.display, setup.physics.boundaries.recirculation_inlet.<name>.display, solver_session.settings.setup.physics.boundaries.recirculation_outlet.<name>.display, setup.physics.boundaries.recirculation_outlet.<name>.display, solver_session.settings.setup.physics.boundaries.shadow.<name>.display, setup.physics.boundaries.shadow.<name>.display, solver_session.settings.setup.physics.boundaries.symmetry.<name>.display, setup.physics.boundaries.symmetry.<name>.display, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.display, setup.physics.boundaries.velocity_inlet.<name>.display, solver_session.settings.setup.physics.boundaries.wall.<name>.display, setup.physics.boundaries.wall.<name>.display
+
+.. _display_6:
+
+display
+=======
+
+.. _display_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`display <display_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`display <display_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_6
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <display_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.volumes.fluid["name"].display()
+

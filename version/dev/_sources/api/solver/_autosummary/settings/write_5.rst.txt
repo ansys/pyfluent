@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pulse.write, results.graphics.pulse.write
+
+.. _write_5:
+
+write
+=====
+
+.. _write_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pulse <pulse>`.\ :ref:`write <write_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_5
+
+.. rubric:: Arguments
+
+==================================   ==============================================
+
+Argument                                                                    Summary
+
+==================================   ==============================================
+:ref:`file_name <file_name_34>`      The file name for saving PULSE visualizations.
+
+:ref:`object_name <object_name_5>`             Which PULSE object to write to file.
+
+:ref:`write_format <write_format>`         The format to use for saving PULSE data.
+
+==================================   ==============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # write_format: one of: video, picture-files
+   solver_session.settings.results.graphics.pulse.write(object_name="name", write_format="video", file_name="name")
+

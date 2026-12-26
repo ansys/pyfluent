@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture.landscape, results.graphics.picture.landscape
+
+.. _landscape:
+
+landscape
+=========
+
+.. _landscape_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`.\ :ref:`landscape <landscape>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.landscape
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.landscape = True
+

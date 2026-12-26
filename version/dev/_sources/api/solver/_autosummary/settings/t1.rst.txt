@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1, setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1.type, setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1.type, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1.height, setup.dynamic_mesh.dynamic_zones.<name>.meshing.adjacent_zones.t1.height
+
+.. _t1:
+
+t1
+==
+
+.. _t1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`adjacent_zones <adjacent_zones>`.\ :ref:`t1 <t1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.t1
+
+.. rubric:: Attributes
+
+========================   ===============
+
+Attribute                          Summary
+
+========================   ===============
+:ref:`height <height_1>`   'height' child.
+
+:ref:`type <type_16>`       Layering type.
+
+========================   ===============
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.adjacent_zones.t1.height = 1.0
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.adjacent_zones.t1.type = "name"
+

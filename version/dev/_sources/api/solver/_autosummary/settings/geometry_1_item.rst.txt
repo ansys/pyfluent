@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>, mesh.geometry.<name>, solver_session.settings.mesh.geometry.<name>.name, mesh.geometry.<name>.name, solver_session.settings.mesh.geometry.<name>.type, mesh.geometry.<name>.type
+
+.. _geometry_1_item:
+
+geometry_item
+=============
+
+.. _geometry_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometry_1_item
+
+.. rubric:: Attributes
+
+====================   ===========================
+
+Attribute                                  Summary
+
+====================   ===========================
+:ref:`name <name_3>`   The name for this geometry.
+
+:ref:`type <type_3>`   The type for this geometry.
+
+====================   ===========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].name = "name"
+

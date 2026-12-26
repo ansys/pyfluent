@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phases.<name>.granular_props.friction_packing, setup.models.multiphase.phases.<name>.granular_props.friction_packing
+
+.. _friction_packing:
+
+friction_packing
+================
+
+.. _friction_packing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phases <phases>`\ ``["name"]``.\ :ref:`granular_props <granular_props>`.\ :ref:`friction_packing <friction_packing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.friction_packing
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phases["name"].granular_props.friction_packing = "name"
+

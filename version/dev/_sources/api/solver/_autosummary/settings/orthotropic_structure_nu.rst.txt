@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_01, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_01, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_12, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_12, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_02, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_02
+
+.. _orthotropic_structure_nu:
+
+orthotropic_structure_nu
+========================
+
+.. _orthotropic_structure_nu_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_poisson_ratio <struct_poisson_ratio>`.\ :ref:`orthotropic_structure_nu <orthotropic_structure_nu>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orthotropic_structure_nu
+
+.. rubric:: Attributes
+
+==========================================   =========================================
+
+Attribute                                                                      Summary
+
+==========================================   =========================================
+:ref:`poisson_ratio_01 <poisson_ratio_01>`   Orthotropic poisson ratio plane 01 value.
+
+:ref:`poisson_ratio_02 <poisson_ratio_02>`   Orthotropic poisson ratio plane 02 value.
+
+:ref:`poisson_ratio_12 <poisson_ratio_12>`   Orthotropic poisson ratio plane 12 value.
+
+==========================================   =========================================
+

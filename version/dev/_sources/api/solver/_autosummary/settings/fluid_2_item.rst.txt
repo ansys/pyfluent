@@ -1,0 +1,100 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.volumes.fluid.<name>, setup.physics.volumes.fluid.<name>, solver_session.settings.setup.physics.volumes.fluid.<name>.name, setup.physics.volumes.fluid.<name>.name, solver_session.settings.setup.physics.volumes.fluid.<name>.locations, setup.physics.volumes.fluid.<name>.locations, solver_session.settings.setup.physics.volumes.fluid.<name>.general, setup.physics.volumes.fluid.<name>.general, solver_session.settings.setup.physics.volumes.fluid.<name>.conical, setup.physics.volumes.fluid.<name>.conical, solver_session.settings.setup.physics.volumes.fluid.<name>.reference_frame, setup.physics.volumes.fluid.<name>.reference_frame, solver_session.settings.setup.physics.volumes.fluid.<name>.mesh_motion, setup.physics.volumes.fluid.<name>.mesh_motion, solver_session.settings.setup.physics.volumes.fluid.<name>.zonal_models, setup.physics.volumes.fluid.<name>.zonal_models, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone, setup.physics.volumes.fluid.<name>.porous_zone, solver_session.settings.setup.physics.volumes.fluid.<name>.fan_zone, setup.physics.volumes.fluid.<name>.fan_zone, solver_session.settings.setup.physics.volumes.fluid.<name>.embedded_les, setup.physics.volumes.fluid.<name>.embedded_les, solver_session.settings.setup.physics.volumes.fluid.<name>.reaction, setup.physics.volumes.fluid.<name>.reaction, solver_session.settings.setup.physics.volumes.fluid.<name>.sources, setup.physics.volumes.fluid.<name>.sources, solver_session.settings.setup.physics.volumes.fluid.<name>.fixed_values, setup.physics.volumes.fluid.<name>.fixed_values, solver_session.settings.setup.physics.volumes.fluid.<name>.multiphase, setup.physics.volumes.fluid.<name>.multiphase, solver_session.settings.setup.physics.volumes.fluid.<name>.disabled, setup.physics.volumes.fluid.<name>.disabled, solver_session.settings.setup.physics.volumes.fluid.<name>.phase, setup.physics.volumes.fluid.<name>.phase, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region, setup.physics.volumes.fluid.<name>.netm_solid_region
+
+.. _fluid_2_item:
+
+fluid_item
+==========
+
+.. _fluid_2_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fluid_2_item
+
+.. rubric:: Attributes
+
+============================================   =====================================================================
+
+Attribute                                                                                                    Summary
+
+============================================   =====================================================================
+:ref:`conical <conical>`                                                                       Conical porous zone?.
+
+:ref:`disabled <disabled>`                                    Allows to change disabled model variables or settings.
+
+:ref:`embedded_les <embedded_les>`                        Allows to change embedded-les model variables or settings.
+
+:ref:`fan_zone <fan_zone>`                                    Allows to change fan-zone model variables or settings.
+
+:ref:`fixed_values <fixed_values>`                        Allows to change fixed-values model variables or settings.
+
+:ref:`general <general_2>`                                     Allows to change general model variables or settings.
+
+:ref:`locations <locations_2>`                                                                  Input location name.
+
+:ref:`mesh_motion <mesh_motion>`                           Allows to change mesh-motion model variables or settings.
+
+:ref:`multiphase <multiphase_2>`                            Allows to change multiphase model variables or settings.
+
+:ref:`name <name_5>`                                                                             Name of the object.
+
+:ref:`netm_solid_region <netm_solid_region>`                                  Define settings for NETM solid region.
+
+:ref:`phase <phase_4>`                         Defines phase-specific physical properties for a fluid volume region.
+
+:ref:`porous_zone <porous_zone>`                           Allows to change porous-zone model variables or settings.
+
+:ref:`reaction <reaction>`                                    Allows to change reaction model variables or settings.
+
+:ref:`reference_frame <reference_frame_2>`                                   Reference frame settings for this zone.
+
+:ref:`sources <sources_1>`                                                          Source terms for this cell zone.
+
+:ref:`zonal_models <zonal_models>`                                                        Zonal flow model settings.
+
+============================================   =====================================================================
+
+.. rubric:: Methods
+
+==================================   =========================================
+
+Method                                                                 Summary
+
+==================================   =========================================
+:ref:`display <display_6>`                             Display physics object.
+
+:ref:`set_location <set_location>`                        Input location name.
+
+:ref:`set_type <set_type_1>`                  Change the type for this volume.
+
+:ref:`split <split>`                 Input volume and location names to split.
+
+==================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.volumes.fluid["name"].conical = True
+   solver_session.settings.setup.physics.volumes.fluid["name"].locations = ["name"]
+   solver_session.settings.setup.physics.volumes.fluid["name"].name = "name"
+
+   solver_session.settings.setup.physics.volumes.fluid["name"].display()
+
+   solver_session.settings.setup.physics.volumes.fluid["name"].set_location(locations=["name"])
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.volumes.fluid["name"].set_type(type="axis")
+
+   solver_session.settings.setup.physics.volumes.fluid["name"].split(name="name", locations=["name"])
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _end_1:
+
+end
+===
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.end_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.annotation.annotate(text="name", append_text="name", start=[1.0], end=[1.0])
+

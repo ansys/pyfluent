@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.moment_of_force, design.observables.definitions.moment_of_force, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force, design.gradient_based.observables.definitions.moment_of_force
+
+.. _moment_of_force:
+
+moment_of_force
+===============
+
+.. _moment_of_force_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.moment_of_force
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <moment_of_force_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.design.observables.definitions.moment_of_force.get_object_names()
+   solver_session.settings.design.observables.definitions.moment_of_force["name"]
+

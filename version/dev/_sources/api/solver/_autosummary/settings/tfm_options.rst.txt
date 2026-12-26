@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.tfm_options, setup.models.species.tfm_options, solver_session.settings.setup.models.species.tfm_options.efficiency_function, setup.models.species.tfm_options.efficiency_function, solver_session.settings.setup.models.species.tfm_options.points_in_flame_count, setup.models.species.tfm_options.points_in_flame_count, solver_session.settings.setup.models.species.tfm_options.integral_length_scale, setup.models.species.tfm_options.integral_length_scale, solver_session.settings.setup.models.species.tfm_options.sensor_method, setup.models.species.tfm_options.sensor_method, solver_session.settings.setup.models.species.tfm_options.sensor_reaction_index, setup.models.species.tfm_options.sensor_reaction_index, solver_session.settings.setup.models.species.tfm_options.beta_factor_omega_equation, setup.models.species.tfm_options.beta_factor_omega_equation, solver_session.settings.setup.models.species.tfm_options.sensor_num_smooths, setup.models.species.tfm_options.sensor_num_smooths
+
+.. _tfm_options:
+
+tfm_options
+===========
+
+.. _tfm_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`tfm_options <tfm_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tfm_options
+
+.. rubric:: Attributes
+
+==============================================================   ================================================
+
+Attribute                                                                                                 Summary
+
+==============================================================   ================================================
+:ref:`beta_factor_omega_equation <beta_factor_omega_equation>`             The beta factor in the omega equation.
+
+:ref:`efficiency_function <efficiency_function>`                                             Efficiency function.
+
+:ref:`integral_length_scale <integral_length_scale>`                                   The integral length scale.
+
+:ref:`points_in_flame_count <points_in_flame_count>`                          The number of grid points in flame.
+
+:ref:`sensor_method <sensor_method>`                                                               Sensor method.
+
+:ref:`sensor_num_smooths <sensor_num_smooths>`                             The number of times omega is filtered.
+
+:ref:`sensor_reaction_index <sensor_reaction_index>`             The reaction index to use for the sensor method.
+
+==============================================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.tfm_options.beta_factor_omega_equation = 1.0
+   solver_session.settings.setup.models.species.tfm_options.efficiency_function = "none"  # one of: none, colin, charlette
+   solver_session.settings.setup.models.species.tfm_options.integral_length_scale = 1.0
+   solver_session.settings.setup.models.species.tfm_options.points_in_flame_count = 1
+   solver_session.settings.setup.models.species.tfm_options.sensor_method = "all-species-rates"  # one of: all-species-rates, single-reaction-rate, all-reaction-rates
+   solver_session.settings.setup.models.species.tfm_options.sensor_num_smooths = 1
+   solver_session.settings.setup.models.species.tfm_options.sensor_reaction_index = 1
+

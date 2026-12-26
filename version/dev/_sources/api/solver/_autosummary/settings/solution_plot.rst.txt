@@ -1,0 +1,76 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.solution_plot, results.plot.solution_plot, solver_session.settings.results.plot.solution_plot.field, results.plot.solution_plot.field, solver_session.settings.results.plot.solution_plot.node_values, results.plot.solution_plot.node_values, solver_session.settings.results.plot.solution_plot.zones, results.plot.solution_plot.zones, solver_session.settings.results.plot.solution_plot.physics, results.plot.solution_plot.physics, solver_session.settings.results.plot.solution_plot.surfaces, results.plot.solution_plot.surfaces, solver_session.settings.results.plot.solution_plot.geometry, results.plot.solution_plot.geometry, solver_session.settings.results.plot.solution_plot.axes, results.plot.solution_plot.axes, solver_session.settings.results.plot.solution_plot.curves, results.plot.solution_plot.curves
+
+.. _solution_plot:
+
+solution_plot
+=============
+
+.. _solution_plot_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_plot
+
+.. rubric:: Attributes
+
+==================================   =========================================
+
+Attribute                                                              Summary
+
+==================================   =========================================
+:ref:`axes <axes>`                                            Axes-properties.
+
+:ref:`curves <curves>`                                  Parameters for curves.
+
+:ref:`field <field_13>`                                             The field.
+
+:ref:`geometry <geometry_13>`                  Geometry or user surface names.
+
+:ref:`node_values <node_values_7>`   Specifies whether to include node values.
+
+:ref:`physics <physics_4>`                      Physics boundary/volume names.
+
+:ref:`surfaces <surfaces_17>`                                  The surface(s).
+
+:ref:`zones <zones_12>`                                      The cell zone(s).
+
+==================================   =========================================
+
+.. rubric:: Methods
+
+======================   ==============================================================
+
+Method                                                                          Summary
+
+======================   ==============================================================
+:ref:`plot <plot_11>`    Provides access to creating new and editing existing XY plots.
+
+:ref:`write <write_8>`                                        Write solution to a file.
+
+======================   ==============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.solution_plot.field = "name"
+   solver_session.settings.results.plot.solution_plot.geometry = ["name"]
+   solver_session.settings.results.plot.solution_plot.node_values = True
+   solver_session.settings.results.plot.solution_plot.physics = ["name"]
+   solver_session.settings.results.plot.solution_plot.surfaces = ["name"]
+   solver_session.settings.results.plot.solution_plot.zones = ["name"]
+
+   solver_session.settings.results.plot.solution_plot.plot()
+
+   solver_session.settings.results.plot.solution_plot.write(file_name="file-name")
+

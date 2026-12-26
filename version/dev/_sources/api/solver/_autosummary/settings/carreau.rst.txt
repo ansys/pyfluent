@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau, setup.materials.fluid.<name>.viscosity.carreau, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.option, setup.materials.fluid.<name>.viscosity.carreau.option, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.time_constant, setup.materials.fluid.<name>.viscosity.carreau.time_constant, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.power_law_index, setup.materials.fluid.<name>.viscosity.carreau.power_law_index, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.shape_parameter, setup.materials.fluid.<name>.viscosity.carreau.shape_parameter, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.zero_shear_viscosity, setup.materials.fluid.<name>.viscosity.carreau.zero_shear_viscosity, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.infinite_shear_viscosity, setup.materials.fluid.<name>.viscosity.carreau.infinite_shear_viscosity, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.reference_temperature, setup.materials.fluid.<name>.viscosity.carreau.reference_temperature, solver_session.settings.setup.materials.fluid.<name>.viscosity.carreau.activation_energy, setup.materials.fluid.<name>.viscosity.carreau.activation_energy, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.time_constant, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.time_constant, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.power_law_index, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.power_law_index, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.shape_parameter, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.shape_parameter, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.zero_shear_viscosity, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.zero_shear_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.infinite_shear_viscosity, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.infinite_shear_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.reference_temperature, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.activation_energy, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.carreau.activation_energy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.option, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.time_constant, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.time_constant, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.power_law_index, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.power_law_index, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.shape_parameter, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.shape_parameter, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.zero_shear_viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.zero_shear_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.infinite_shear_viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.infinite_shear_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.reference_temperature, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.activation_energy, setup.materials.mixture.<name>.species.material.<name>.viscosity.carreau.activation_energy
+
+.. _carreau:
+
+carreau
+=======
+
+.. _carreau_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`carreau <carreau>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`carreau <carreau>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`carreau <carreau>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.carreau
+
+.. rubric:: Attributes
+
+==========================================================   ================================
+
+Attribute                                                                             Summary
+
+==========================================================   ================================
+:ref:`activation_energy <activation_energy>`                      Activation energy/r, alpha.
+
+:ref:`infinite_shear_viscosity <infinite_shear_viscosity>`          Infinite shear viscosity.
+
+:ref:`option <option_49>`                                    Non newtonian dependency method.
+
+:ref:`power_law_index <power_law_index>`                                     Power-law index.
+
+:ref:`reference_temperature <reference_temperature_2>`        Reference temperature, T_alpha.
+
+:ref:`shape_parameter <shape_parameter>`                                     Shape parameter.
+
+:ref:`time_constant <time_constant>`                                   Time constant, lambda.
+
+:ref:`zero_shear_viscosity <zero_shear_viscosity>`                      Zero shear viscosity.
+
+==========================================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <carreau_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.activation_energy = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.infinite_shear_viscosity = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.option = "shear-rate-dependent"  # one of: shear-rate-dependent, shear-rate-and-temperature-dependent
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.power_law_index = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.reference_temperature = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.shape_parameter = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.time_constant = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.carreau.zero_shear_viscosity = 1.0
+

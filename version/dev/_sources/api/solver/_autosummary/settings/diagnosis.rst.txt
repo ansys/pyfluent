@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.expert.diagnosis, design.utilities.expert.diagnosis, solver_session.settings.design.utilities.expert.diagnosis.print_residuals_by_zone, design.utilities.expert.diagnosis.print_residuals_by_zone, solver_session.settings.design.utilities.expert.diagnosis.print_residuals_by_distribution, design.utilities.expert.diagnosis.print_residuals_by_distribution, solver_session.settings.design.utilities.expert.diagnosis.retain_cell_residuals, design.utilities.expert.diagnosis.retain_cell_residuals, solver_session.settings.design.utilities.expert.diagnosis.adjoint_solver_diagnosis, design.utilities.expert.diagnosis.adjoint_solver_diagnosis, solver_session.settings.design.utilities.expert.diagnosis.design_tool_region_sensitivity, design.utilities.expert.diagnosis.design_tool_region_sensitivity, solver_session.settings.design.utilities.expert.diagnosis.residual_minimization_memory_suggestions, design.utilities.expert.diagnosis.residual_minimization_memory_suggestions, solver_session.settings.design.utilities.expert.diagnosis.optimizer_diagnosis, design.utilities.expert.diagnosis.optimizer_diagnosis, solver_session.settings.design.gradient_based.utilities.expert.diagnosis, design.gradient_based.utilities.expert.diagnosis, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.print_residuals_by_zone, design.gradient_based.utilities.expert.diagnosis.print_residuals_by_zone, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.print_residuals_by_distribution, design.gradient_based.utilities.expert.diagnosis.print_residuals_by_distribution, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.retain_cell_residuals, design.gradient_based.utilities.expert.diagnosis.retain_cell_residuals, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.adjoint_solver_diagnosis, design.gradient_based.utilities.expert.diagnosis.adjoint_solver_diagnosis, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.design_tool_region_sensitivity, design.gradient_based.utilities.expert.diagnosis.design_tool_region_sensitivity, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.residual_minimization_memory_suggestions, design.gradient_based.utilities.expert.diagnosis.residual_minimization_memory_suggestions, solver_session.settings.design.gradient_based.utilities.expert.diagnosis.optimizer_diagnosis, design.gradient_based.utilities.expert.diagnosis.optimizer_diagnosis
+
+.. _diagnosis:
+
+diagnosis
+=========
+
+.. _diagnosis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`.\ :ref:`diagnosis <diagnosis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diagnosis
+
+.. rubric:: Attributes
+
+==========================================================================================   =====================================================================
+
+Attribute                                                                                                                                                  Summary
+
+==========================================================================================   =====================================================================
+:ref:`adjoint_solver_diagnosis <adjoint_solver_diagnosis>`                                                                        Enable adjoint solver diagnosis.
+
+:ref:`design_tool_region_sensitivity <design_tool_region_sensitivity>`                       Enable checking design tool region encompass top sensitivity regions.
+
+:ref:`optimizer_diagnosis <optimizer_diagnosis>`                                                                                       Enable optimizer diagnosis.
+
+:ref:`print_residuals_by_distribution <print_residuals_by_distribution>`                              Print the adjoint equation residuals sorted by distribution.
+
+:ref:`print_residuals_by_zone <print_residuals_by_zone>`                                                Print the adjoint equation residuals sorted by zone types.
+
+:ref:`residual_minimization_memory_suggestions <residual_minimization_memory_suggestions>`                        Enable residual minimization memory suggestions.
+
+:ref:`retain_cell_residuals <retain_cell_residuals>`                                                    Retain adjoint equation cell residuals for postprocessing.
+
+==========================================================================================   =====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <diagnosis_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.expert.diagnosis.adjoint_solver_diagnosis = True
+   solver_session.settings.design.utilities.expert.diagnosis.design_tool_region_sensitivity = True
+   solver_session.settings.design.utilities.expert.diagnosis.optimizer_diagnosis = True
+   solver_session.settings.design.utilities.expert.diagnosis.print_residuals_by_distribution = True
+   solver_session.settings.design.utilities.expert.diagnosis.print_residuals_by_zone = True
+   solver_session.settings.design.utilities.expert.diagnosis.residual_minimization_memory_suggestions = True
+   solver_session.settings.design.utilities.expert.diagnosis.retain_cell_residuals = True
+

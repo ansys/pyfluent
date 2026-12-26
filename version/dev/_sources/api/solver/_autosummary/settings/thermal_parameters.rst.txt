@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters, setup.models.species.nox.nox_chemistry.thermal_parameters, solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.o_model, setup.models.species.nox.nox_chemistry.thermal_parameters.o_model, solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.oh_model, setup.models.species.nox.nox_chemistry.thermal_parameters.oh_model, solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.replace_with_udf_rate, setup.models.species.nox.nox_chemistry.thermal_parameters.replace_with_udf_rate
+
+.. _thermal_parameters:
+
+thermal_parameters
+==================
+
+.. _thermal_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`nox_chemistry <nox_chemistry>`.\ :ref:`thermal_parameters <thermal_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_parameters
+
+.. rubric:: Attributes
+
+====================================================   ======================================================
+
+Attribute                                                                                             Summary
+
+====================================================   ======================================================
+:ref:`o_model <o_model>`                                                           [O] model for thermal NOx.
+
+:ref:`oh_model <oh_model>`                                                        [OH] model for thermal NOx.
+
+:ref:`replace_with_udf_rate <replace_with_udf_rate>`   Enable/disable replace thermal NOx rate with UDF rate.
+
+====================================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.o_model = "equilibrium"  # one of: equilibrium, partial-equilibrium, instantaneous
+   solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.oh_model = "none"  # one of: none, partial-equilibrium, instantaneous
+   solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.replace_with_udf_rate = True
+

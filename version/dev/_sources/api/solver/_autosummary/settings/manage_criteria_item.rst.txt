@@ -1,0 +1,75 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.manage_criteria.<name>, mesh.adapt.manage_criteria.<name>, solver_session.settings.mesh.adapt.manage_criteria.<name>.name, mesh.adapt.manage_criteria.<name>.name, solver_session.settings.mesh.adapt.manage_criteria.<name>.menu, mesh.adapt.manage_criteria.<name>.menu, solver_session.settings.mesh.adapt.manage_criteria.<name>.sync, mesh.adapt.manage_criteria.<name>.sync, solver_session.settings.mesh.adapt.manage_criteria.<name>.index, mesh.adapt.manage_criteria.<name>.index, solver_session.settings.mesh.adapt.manage_criteria.<name>.type, mesh.adapt.manage_criteria.<name>.type, solver_session.settings.mesh.adapt.manage_criteria.<name>.offset, mesh.adapt.manage_criteria.<name>.offset, solver_session.settings.mesh.adapt.manage_criteria.<name>.manual, mesh.adapt.manage_criteria.<name>.manual, solver_session.settings.mesh.adapt.manage_criteria.<name>.active, mesh.adapt.manage_criteria.<name>.active, solver_session.settings.mesh.adapt.manage_criteria.<name>.frequency, mesh.adapt.manage_criteria.<name>.frequency, solver_session.settings.mesh.adapt.manage_criteria.<name>.skip_until, mesh.adapt.manage_criteria.<name>.skip_until, solver_session.settings.mesh.adapt.manage_criteria.<name>.anisotropic, mesh.adapt.manage_criteria.<name>.anisotropic, solver_session.settings.mesh.adapt.manage_criteria.<name>.refinement_layers, mesh.adapt.manage_criteria.<name>.refinement_layers, solver_session.settings.mesh.adapt.manage_criteria.<name>.predicates, mesh.adapt.manage_criteria.<name>.predicates
+
+.. _manage_criteria_item:
+
+manage_criteria_item
+====================
+
+.. _manage_criteria_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`manage_criteria <manage_criteria>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.manage_criteria_item
+
+.. rubric:: Attributes
+
+============================================   ============================================================================================================================
+
+Attribute                                                                                                                                                           Summary
+
+============================================   ============================================================================================================================
+:ref:`active <active>`                                                                                  Activate / deactivate the use of this automatic adaption criterion.
+
+:ref:`anisotropic <anisotropic>`                                    Enable / disable anisotropic adaption for prismatic cells as part of this automatic adaption criterion.
+
+:ref:`frequency <frequency>`                   The interval for how many iterations or time steps must pass between two consecutive automatic adaptions for this criterion.
+
+:ref:`index <index>`                                                                                                                                         'index' child.
+
+:ref:`manual <manual>`                                                                                                                                      'manual' child.
+
+:ref:`menu <menu>`                                                                                                                                            'menu' child.
+
+:ref:`name <name_1>`                                                                                                        The name for this automatic adaption criterion.
+
+:ref:`offset <offset>`                                                                                              An offset to the adaption frequency for this criterion.
+
+:ref:`predicates <predicates>`                                                                                                                          'predicates' child.
+
+:ref:`refinement_layers <refinement_layers>`                         The number of additional cell layers that can be refined as part of this automatic adaption criterion.
+
+:ref:`skip_until <skip_until>`                                                   Skip applying the automatic adaption criterion until the specified iteration or time step.
+
+:ref:`sync <sync>`                                                                                                                                            'sync' child.
+
+:ref:`type <type>`                                                                                                          The type for this automatic adaption criterion.
+
+============================================   ============================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.manage_criteria["name"].active = True
+   solver_session.settings.mesh.adapt.manage_criteria["name"].anisotropic = True
+   solver_session.settings.mesh.adapt.manage_criteria["name"].frequency = 1
+   solver_session.settings.mesh.adapt.manage_criteria["name"].index = 1
+   solver_session.settings.mesh.adapt.manage_criteria["name"].manual = True
+   solver_session.settings.mesh.adapt.manage_criteria["name"].menu = "name"
+   solver_session.settings.mesh.adapt.manage_criteria["name"].name = "name"
+   solver_session.settings.mesh.adapt.manage_criteria["name"].offset = 1
+   solver_session.settings.mesh.adapt.manage_criteria["name"].predicates = ["name"]
+   solver_session.settings.mesh.adapt.manage_criteria["name"].refinement_layers = 1
+   solver_session.settings.mesh.adapt.manage_criteria["name"].skip_until = 1
+   solver_session.settings.mesh.adapt.manage_criteria["name"].sync = True
+

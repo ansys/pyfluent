@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.efficiency.ratio, results.report.efficiency.ratio
+
+.. _ratio_1:
+
+ratio
+=====
+
+.. _ratio_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`efficiency <efficiency>`.\ :ref:`ratio <ratio_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ratio_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.efficiency.ratio = "total-to-total"  # one of: total-to-total, total-to-static, static-to-static
+

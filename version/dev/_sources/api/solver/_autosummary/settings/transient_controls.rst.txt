@@ -1,0 +1,78 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.transient_controls, solution.run_calculation.transient_controls, solver_session.settings.solution.run_calculation.transient_controls.type, solution.run_calculation.transient_controls.type, solver_session.settings.solution.run_calculation.transient_controls.method, solution.run_calculation.transient_controls.method, solver_session.settings.solution.run_calculation.transient_controls.duration_specification_method, solution.run_calculation.transient_controls.duration_specification_method, solver_session.settings.solution.run_calculation.transient_controls.specified_time_step, solution.run_calculation.transient_controls.specified_time_step, solver_session.settings.solution.run_calculation.transient_controls.flow_time, solution.run_calculation.transient_controls.flow_time, solver_session.settings.solution.run_calculation.transient_controls.solution_status, solution.run_calculation.transient_controls.solution_status, solver_session.settings.solution.run_calculation.transient_controls.max_flow_time, solution.run_calculation.transient_controls.max_flow_time, solver_session.settings.solution.run_calculation.transient_controls.cfl_based_time_stepping, solution.run_calculation.transient_controls.cfl_based_time_stepping, solver_session.settings.solution.run_calculation.transient_controls.error_based_time_stepping, solution.run_calculation.transient_controls.error_based_time_stepping, solver_session.settings.solution.run_calculation.transient_controls.predict_next, solution.run_calculation.transient_controls.predict_next, solver_session.settings.solution.run_calculation.transient_controls.rotating_mesh_flow_predictor, solution.run_calculation.transient_controls.rotating_mesh_flow_predictor, solver_session.settings.solution.run_calculation.transient_controls.mp_specific_time_stepping, solution.run_calculation.transient_controls.mp_specific_time_stepping, solver_session.settings.solution.run_calculation.transient_controls.udf_hook, solution.run_calculation.transient_controls.udf_hook, solver_session.settings.solution.run_calculation.transient_controls.fixed_periodic, solution.run_calculation.transient_controls.fixed_periodic, solver_session.settings.solution.run_calculation.transient_controls.time_step_size_for_acoustic_export, solution.run_calculation.transient_controls.time_step_size_for_acoustic_export
+
+.. _transient_controls:
+
+transient_controls
+==================
+
+.. _transient_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`transient_controls <transient_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transient_controls
+
+.. rubric:: Attributes
+
+==============================================================================   ===============================================================================
+
+Attribute                                                                                                                                                Summary
+
+==============================================================================   ===============================================================================
+:ref:`cfl_based_time_stepping <cfl_based_time_stepping>`                                                                         CFL-based time stepping object.
+
+:ref:`duration_specification_method <duration_specification_method>`                                                              Duration specification method.
+
+:ref:`error_based_time_stepping <error_based_time_stepping>`                                                                   Error-based time stepping object.
+
+:ref:`fixed_periodic <fixed_periodic>`                                                                Period- or frequency-based fixed time-stepping parameters.
+
+:ref:`flow_time <flow_time>`                                                                                                                      The flow time.
+
+:ref:`max_flow_time <max_flow_time>`                                                                                          Maximum flow time (-1 no maximum).
+
+:ref:`method <method_18>`                                                                                                               Time advancement method.
+
+:ref:`mp_specific_time_stepping <mp_specific_time_stepping>`                                              Multiphase-specific adaptive time stepping parameters.
+
+:ref:`predict_next <predict_next>`                                               Applies a predictor algorithm for computing initial condition at time step n+1.
+
+:ref:`rotating_mesh_flow_predictor <rotating_mesh_flow_predictor>`                          Improve prediction of flow field at time step n+1 for rotating mesh.
+
+:ref:`solution_status <solution_status>`                                                                                   Activate the simulation status panel.
+
+:ref:`specified_time_step <specified_time_step>`                                                                      Use specified time step or courant number.
+
+:ref:`time_step_size_for_acoustic_export <time_step_size_for_acoustic_export>`                                     Number of time step size for acoustic export.
+
+:ref:`type <type_24>`                                                                                                              Time advancement method type.
+
+:ref:`udf_hook <udf_hook>`                                                                                                           User-defined function name.
+
+==============================================================================   ===============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.transient_controls.duration_specification_method = "incremental-time-steps"  # one of: incremental-time-steps, total-time-steps, total-time, incremental-time
+   solver_session.settings.solution.run_calculation.transient_controls.flow_time = 1.0
+   solver_session.settings.solution.run_calculation.transient_controls.max_flow_time = 1.0
+   solver_session.settings.solution.run_calculation.transient_controls.method = "CFL-Based"  # one of: CFL-Based, Error-Based, Multiphase-Specific, User-Specified, Period-Based, Frequency-Based
+   solver_session.settings.solution.run_calculation.transient_controls.predict_next = True
+   solver_session.settings.solution.run_calculation.transient_controls.rotating_mesh_flow_predictor = True
+   solver_session.settings.solution.run_calculation.transient_controls.solution_status = True
+   solver_session.settings.solution.run_calculation.transient_controls.specified_time_step = True
+   solver_session.settings.solution.run_calculation.transient_controls.time_step_size_for_acoustic_export = 1.0
+   solver_session.settings.solution.run_calculation.transient_controls.type = "Adaptive"  # one of: Adaptive, Fixed, User-Defined Function
+   solver_session.settings.solution.run_calculation.transient_controls.udf_hook = "name"
+

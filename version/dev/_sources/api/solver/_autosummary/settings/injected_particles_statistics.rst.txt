@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics, results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics, solver_session.settings.results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.enabled, results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.enabled, solver_session.settings.results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.accumulated_statistics_enabled, results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.accumulated_statistics_enabled
+
+.. _injected_particles_statistics:
+
+injected_particles_statistics
+=============================
+
+.. _injected_particles_statistics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`injection_diameter_statistics <injection_diameter_statistics>`.\ :ref:`injected_particles_statistics <injected_particles_statistics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injected_particles_statistics
+
+.. rubric:: Attributes
+
+======================================================================   ===================================================================
+
+Attribute                                                                                                                            Summary
+
+======================================================================   ===================================================================
+:ref:`accumulated_statistics_enabled <accumulated_statistics_enabled>`   Enable accumulation of injected particles statistics for reporting.
+
+:ref:`enabled <enabled_83>`                                                               Enable reporting of injected particles statistics.
+
+======================================================================   ===================================================================
+
+.. rubric:: Methods
+
+==================================================================   ===================================================
+
+Method                                                                                                           Summary
+
+==================================================================   ===================================================
+:ref:`reset_accumulated_statistics <reset_accumulated_statistics>`   Reset all accumulated particle diameter statistics.
+
+==================================================================   ===================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.accumulated_statistics_enabled = True
+   solver_session.settings.results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.enabled = True
+
+   solver_session.settings.results.report.discrete_phase.injection_diameter_statistics.injected_particles_statistics.reset_accumulated_statistics()
+

@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.model_topology, setup.model_topology, solver_session.settings.setup.model_topology.parts, setup.model_topology.parts, solver_session.settings.setup.model_topology.groups, setup.model_topology.groups
+
+.. _model_topology:
+
+model_topology
+==============
+
+.. _model_topology_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`model_topology <model_topology>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_topology
+
+.. rubric:: Attributes
+
+======================   =============================
+
+Attribute                                      Summary
+
+======================   =============================
+:ref:`groups <groups>`   Define topology global group.
+
+:ref:`parts <parts>`             Define topology Part.
+
+======================   =============================
+
+.. rubric:: Methods
+
+====================================   ================================
+
+Method                                                          Summary
+
+====================================   ================================
+:ref:`list_topology <list_topology>`   List topology model information.
+
+:ref:`reset_utl <reset_utl>`                Reset topology and physics.
+
+====================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.model_topology.list_topology()
+
+   solver_session.settings.setup.model_topology.reset_utl()
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.interpolate.export_data, design.utilities.interpolate.export_data, solver_session.settings.design.gradient_based.utilities.interpolate.export_data, design.gradient_based.utilities.interpolate.export_data
+
+.. _export_data_2:
+
+export_data
+===========
+
+.. _export_data_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`interpolate <interpolate_2>`.\ :ref:`export_data <export_data_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`interpolate <interpolate_2>`.\ :ref:`export_data <export_data_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_data_2
+
+.. rubric:: Arguments
+
+===============================   ============================
+
+Argument                                               Summary
+
+===============================   ============================
+:ref:`field <field_14>`                  Field to interpolate.
+
+:ref:`file_name <file_name_62>`   Interpolated data file name.
+
+===============================   ============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <export_data_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.interpolate.export_data(field="name", file_name="data-file-name")
+

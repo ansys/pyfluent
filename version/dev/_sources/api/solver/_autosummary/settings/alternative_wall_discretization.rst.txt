@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.alternative_wall_discretization, solution.controls.advanced.alternative_wall_discretization
+
+.. _alternative_wall_discretization:
+
+alternative_wall_discretization
+===============================
+
+.. _alternative_wall_discretization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`alternative_wall_discretization <alternative_wall_discretization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.alternative_wall_discretization
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.alternative_wall_discretization = True
+

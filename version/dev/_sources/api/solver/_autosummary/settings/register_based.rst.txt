@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based, solution.calculation_activity.poor_mesh_numerics.register_based
+
+.. _register_based:
+
+register_based
+==============
+
+.. _register_based_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics_2>`.\ :ref:`register_based <register_based>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.register_based
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==================   ==================================================================
+
+Method                                                                          Summary
+
+==================   ==================================================================
+:ref:`set <set_1>`   Applies numerical diagnostic settings to a specific cell register.
+
+==================   ==================================================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.set()
+
+   names = solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.get_object_names()
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based["name"]
+

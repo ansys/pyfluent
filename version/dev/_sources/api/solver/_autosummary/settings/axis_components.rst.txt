@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _axis_components:
+
+axis_components
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_components
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.rotate(angle=1.0, origin=[1.0], axis_components=[1.0])
+

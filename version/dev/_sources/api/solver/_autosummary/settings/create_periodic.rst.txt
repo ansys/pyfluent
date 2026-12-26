@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _create_periodic:
+
+create_periodic
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_periodic
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # creation_method: one of: auto, conformal, non-conformal
+   solver_session.settings.mesh.modify_zones.create_periodic_interface(creation_method="auto", interface_name="name", periodic_zone="name", shadow_zone="name", rotational_periodic=True, update_origin=True, origin=[1.0], update_direction=True, direction=[1.0], auto_compute_offset=True, angular_offset=1.0, translational_offset=[1.0], create_periodic=True, create_matching=True)
+

@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion, setup.materials.solid.<name>.struct_thermal_expansion, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.option, setup.materials.solid.<name>.struct_thermal_expansion.option, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.value, setup.materials.solid.<name>.struct_thermal_expansion.value, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.user_defined_function, setup.materials.solid.<name>.struct_thermal_expansion.user_defined_function
+
+.. _struct_thermal_expansion:
+
+struct_thermal_expansion
+========================
+
+.. _struct_thermal_expansion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_thermal_expansion <struct_thermal_expansion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.struct_thermal_expansion
+
+.. rubric:: Attributes
+
+==========================================================   =================================================
+
+Attribute                                                                                              Summary
+
+==========================================================   =================================================
+:ref:`option <option_47>`                                                            Material property method.
+
+:ref:`orthotropic_structure_te <orthotropic_structure_te>`   Orthotropic structure thermal expansion settings.
+
+:ref:`user_defined_function <user_defined_function_1>`                         User-defined property function.
+
+:ref:`value <value_25>`                                                 Constant or expression property value.
+
+==========================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].struct_thermal_expansion.option = "name"
+   solver_session.settings.setup.materials.solid["name"].struct_thermal_expansion.user_defined_function = "name"
+   solver_session.settings.setup.materials.solid["name"].struct_thermal_expansion.value = 1.0
+

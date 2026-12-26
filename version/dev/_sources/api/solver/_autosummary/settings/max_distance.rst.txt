@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.spatial_staggering.max_distance, setup.models.discrete_phase.injections.<name>.initial_values.location.spatial_staggering.max_distance
+
+.. _max_distance:
+
+max_distance
+============
+
+.. _max_distance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`location <location_1>`.\ :ref:`spatial_staggering <spatial_staggering>`.\ :ref:`max_distance <max_distance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_distance
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.spatial_staggering.max_distance = 1.0
+

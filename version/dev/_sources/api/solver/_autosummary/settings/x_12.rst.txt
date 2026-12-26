@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement.x, design.design_tool.design_conditions.definitions.translation.<name>.displacement.x, solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement.x.prescribed, design.design_tool.design_conditions.definitions.translation.<name>.displacement.x.prescribed, solver_session.settings.design.design_tool.design_conditions.definitions.translation.<name>.displacement.x.value, design.design_tool.design_conditions.definitions.translation.<name>.displacement.x.value, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x.prescribed, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x.prescribed, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x.value, design.parameterize_and_explore.design_conditions.definitions.translation.<name>.displacement.x.value, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x.prescribed, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x.prescribed, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x.value, design.gradient_based.design_tool.design_conditions.definitions.translation.<name>.displacement.x.value
+
+.. _x_12:
+
+x
+=
+
+.. _x_12_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`translation <translation_1>`\ ``["name"]``.\ :ref:`displacement <displacement>`.\ :ref:`x <x_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`translation <translation_1>`\ ``["name"]``.\ :ref:`displacement <displacement>`.\ :ref:`x <x_12>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`translation <translation_1>`\ ``["name"]``.\ :ref:`displacement <displacement>`.\ :ref:`x <x_12>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_12
+
+.. rubric:: Attributes
+
+==============================   =============================
+
+Attribute                                              Summary
+
+==============================   =============================
+:ref:`prescribed <prescribed>`   Prescribed or freeform value.
+
+:ref:`value <value_41>`                      Prescribed value.
+
+==============================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <x_12_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.translation["name"].displacement.x.prescribed = True
+   solver_session.settings.design.design_tool.design_conditions.definitions.translation["name"].displacement.x.value = 1.0
+

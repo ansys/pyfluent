@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.smaller_region, design.design_tool.region.smaller_region, solver_session.settings.design.parameterize_and_explore.region.smaller_region, design.parameterize_and_explore.region.smaller_region, solver_session.settings.design.gradient_based.design_tool.region.smaller_region, design.gradient_based.design_tool.region.smaller_region
+
+.. _smaller_region:
+
+smaller_region
+==============
+
+.. _smaller_region_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`smaller_region <smaller_region>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`smaller_region <smaller_region>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`smaller_region <smaller_region>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smaller_region
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <smaller_region_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.smaller_region()
+

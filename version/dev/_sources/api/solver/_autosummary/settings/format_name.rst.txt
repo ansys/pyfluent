@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _format_name:
+
+format_name
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.format_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # format_name: one of: animation-frames, video, hardcopy-frames
+   solver_session.settings.results.animations.playback.write_animation(format_name="animation-frames")
+

@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram, results.report.discrete_phase.histogram.plot_write_histogram
+
+.. _plot_write_histogram:
+
+plot_write_histogram
+====================
+
+.. _plot_write_histogram_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`plot_write_histogram <plot_write_histogram>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_write_histogram
+
+.. rubric:: Methods
+
+==================================================   ===================================================================================================
+
+Method                                                                                                                                           Summary
+
+==================================================   ===================================================================================================
+:ref:`plot_hist_with_args <plot_hist_with_args>`                                               Plot a distribution histogram based on a DPM sample file.
+
+:ref:`plot_histogram <plot_histogram>`                                 Plot a distribution histogram based on a DPM sample file, using current settings.
+
+:ref:`write_hist_with_args <write_hist_with_args>`                           Write a data file from a distribution histogram based on a DPM sample file.
+
+:ref:`write_histogram <write_histogram>`             Write a data file from a distribution histogram based on a DPM sample file, using current settings.
+
+==================================================   ===================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram.plot_hist_with_args(sample="name", variable_to_sample="name", weighting_variable="name", correlation_variable="name", file_name="file-name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram.plot_histogram(file_name="file-name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram.write_hist_with_args(sample="name", variable_to_sample="name", weighting_variable="name", correlation_variable="name", file_name="file-name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram.write_histogram(file_name="file-name")
+
+   solver_session.settings.results.report.discrete_phase.histogram.plot_write_histogram = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.azimuthal_stop_angle, setup.models.discrete_phase.injections.<name>.initial_values.location.azimuthal_stop_angle
+
+.. _azimuthal_stop_angle:
+
+azimuthal_stop_angle
+====================
+
+.. _azimuthal_stop_angle_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`location <location_1>`.\ :ref:`azimuthal_stop_angle <azimuthal_stop_angle>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.azimuthal_stop_angle
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.azimuthal_stop_angle = 1.0
+

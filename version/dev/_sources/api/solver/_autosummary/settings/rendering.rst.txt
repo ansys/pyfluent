@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options.rendering, results.graphics.raytracing_options.rendering, solver_session.settings.results.graphics.raytracing_options.rendering.quality, results.graphics.raytracing_options.rendering.quality, solver_session.settings.results.graphics.raytracing_options.rendering.denoiser, results.graphics.raytracing_options.rendering.denoiser, solver_session.settings.results.graphics.raytracing_options.rendering.thread_count, results.graphics.raytracing_options.rendering.thread_count, solver_session.settings.results.graphics.raytracing_options.rendering.max_rendering_timeout, results.graphics.raytracing_options.rendering.max_rendering_timeout
+
+.. _rendering:
+
+rendering
+=========
+
+.. _rendering_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`.\ :ref:`rendering <rendering>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rendering
+
+.. rubric:: Attributes
+
+====================================================   ============================================================================================================================================
+
+Attribute                                                                                                                                                                                   Summary
+
+====================================================   ============================================================================================================================================
+:ref:`denoiser <denoiser>`                                                  Denoiser is smart AI tech, where noise from rendering to get clear image at earler. It may lead to higher memory usage.
+
+:ref:`max_rendering_timeout <max_rendering_timeout>`                        The maximum time [s] the raytracer can spend rendering the image to the specified quality before the image is captured.
+
+:ref:`quality <quality_2>`                             The quality for raytracing. Higher quality leads to more refining of the raytraced image, which results in more time and memory consumption.
+
+:ref:`thread_count <thread_count>`                                                                                  The number of CPU thread cores that can be used by the raytracer for rendering.
+
+====================================================   ============================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.rendering.denoiser = True
+   solver_session.settings.results.graphics.raytracing_options.rendering.max_rendering_timeout = 1
+   solver_session.settings.results.graphics.raytracing_options.rendering.quality = "best"  # one of: best, high, medium, low
+   solver_session.settings.results.graphics.raytracing_options.rendering.thread_count = 1
+

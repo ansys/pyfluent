@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.monitors.options.print, design.sensitivity_analysis.monitors.options.print
+
+.. _print_9:
+
+print
+=====
+
+.. _print_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`.\ :ref:`options <options_24>`.\ :ref:`print <print_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.monitors.options.print = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.vof_filtering.filtering_options, setup.models.multiphase.advanced_formulation.explicit_expert_options.vof_filtering.filtering_options
+
+.. _filtering_options:
+
+filtering_options
+=================
+
+.. _filtering_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`advanced_formulation <advanced_formulation>`.\ :ref:`explicit_expert_options <explicit_expert_options>`.\ :ref:`vof_filtering <vof_filtering>`.\ :ref:`filtering_options <filtering_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.filtering_options
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.vof_filtering.filtering_options = "cell based flotsam"  # one of: cell based flotsam, node based flotsam, node averaged cutoff
+

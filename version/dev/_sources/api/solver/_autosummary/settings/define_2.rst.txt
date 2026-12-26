@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.efficiency.define, results.report.efficiency.define
+
+.. _define_2:
+
+define
+======
+
+.. _define_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`efficiency <efficiency>`.\ :ref:`define <define_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.define_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.efficiency.define()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.limiter_filter, solution.controls.advanced.expert.spatial_discretization_limiter.limiter_filter
+
+.. _limiter_filter:
+
+limiter_filter
+==============
+
+.. _limiter_filter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`.\ :ref:`spatial_discretization_limiter <spatial_discretization_limiter>`.\ :ref:`limiter_filter <limiter_filter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.limiter_filter
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter.limiter_filter = True
+

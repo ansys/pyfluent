@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation, solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.enhanced_method_enabled, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.enhanced_method_enabled, solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.support_for_std_track_data_read_enabled, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.support_for_std_track_data_read_enabled, solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.overset_robustness_level, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.overset_robustness_level, solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.legacy_method_enabled, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.legacy_method_enabled
+
+.. _particle_relocation:
+
+particle_relocation
+===================
+
+.. _particle_relocation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`high_res_tracking <high_res_tracking>`.\ :ref:`particle_relocation <particle_relocation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_relocation
+
+.. rubric:: Attributes
+
+========================================================================================   ==============================================================================
+
+Attribute                                                                                                                                                         Summary
+
+========================================================================================   ==============================================================================
+:ref:`enhanced_method_enabled <enhanced_method_enabled>`                                                      Uses a more robust method to locate particles within cells.
+
+:ref:`legacy_method_enabled <legacy_method_enabled>`                                                                         Uses the legacy particle location algorithm.
+
+:ref:`overset_robustness_level <overset_robustness_level>`                                           Sets the robustness level for particle relocation in overset meshes.
+
+:ref:`support_for_std_track_data_read_enabled <support_for_std_track_data_read_enabled>`   Enables compatibility mode when reading particles from older tracking methods.
+
+========================================================================================   ==============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.enhanced_method_enabled = True
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.legacy_method_enabled = True
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.overset_robustness_level = 1
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.support_for_std_track_data_read_enabled = True
+

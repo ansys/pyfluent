@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_robustness, solution.methods.poor_mesh_robustness, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_removal, solution.methods.poor_mesh_robustness.poor_mesh_removal, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics, solution.methods.poor_mesh_robustness.poor_mesh_numerics
+
+.. _poor_mesh_robustness:
+
+poor_mesh_robustness
+====================
+
+.. _poor_mesh_robustness_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_robustness <poor_mesh_robustness>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.poor_mesh_robustness
+
+.. rubric:: Attributes
+
+================================================   ==============================
+
+Attribute                                                                 Summary
+
+================================================   ==============================
+:ref:`poor_mesh_numerics <poor_mesh_numerics_1>`   The poor mesh numerics object.
+
+:ref:`poor_mesh_removal <poor_mesh_removal>`        The poor mesh removal object.
+
+================================================   ==============================
+

@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.options, setup.models.species.options, solver_session.settings.setup.models.species.options.inlet_diffusion, setup.models.species.options.inlet_diffusion, solver_session.settings.setup.models.species.options.thermal_diffusion, setup.models.species.options.thermal_diffusion, solver_session.settings.setup.models.species.options.thickened_flame, setup.models.species.options.thickened_flame, solver_session.settings.setup.models.species.options.diffusion_energy_source, setup.models.species.options.diffusion_energy_source, solver_session.settings.setup.models.species.options.multi_component_diffusion_mf, setup.models.species.options.multi_component_diffusion_mf, solver_session.settings.setup.models.species.options.multi_component_diffusion, setup.models.species.options.multi_component_diffusion, solver_session.settings.setup.models.species.options.liquid_energy_diffusion, setup.models.species.options.liquid_energy_diffusion, solver_session.settings.setup.models.species.options.save_gradients, setup.models.species.options.save_gradients, solver_session.settings.setup.models.species.options.species_migration, setup.models.species.options.species_migration, solver_session.settings.setup.models.species.options.species_transport_expert, setup.models.species.options.species_transport_expert
+
+.. _options_2:
+
+options
+=======
+
+.. _options_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`options <options_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_2
+
+.. rubric:: Attributes
+
+==================================================================   ==========================================================
+
+Attribute                                                                                                               Summary
+
+==================================================================   ==========================================================
+:ref:`diffusion_energy_source <diffusion_energy_source>`                                Enable/disable diffusion energy source.
+
+:ref:`inlet_diffusion <inlet_diffusion_1>`                                     Enable/disable inclusion of diffusion at inlets.
+
+:ref:`liquid_energy_diffusion <liquid_energy_diffusion>`                     Enable/disable energy diffusion for liquid regime.
+
+:ref:`multi_component_diffusion <multi_component_diffusion>`                           Enable/disable multicomponent diffusion.
+
+:ref:`multi_component_diffusion_mf <multi_component_diffusion_mf>`                                    Multicomponent diffusion.
+
+:ref:`save_gradients <save_gradients>`                               Enable/disable storage of species mass fraction gradients.
+
+:ref:`species_migration <species_migration>`                            Enable/disable ion species migration in electric field.
+
+:ref:`species_transport_expert <species_transport_expert>`                  Enable/disable the convergence acceleration method.
+
+:ref:`thermal_diffusion <thermal_diffusion>`                                                  Enable/disable thermal diffusion.
+
+:ref:`thickened_flame <thickened_flame>`                                              Enable/disable the thickened flame model.
+
+==================================================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.options.diffusion_energy_source = True
+   solver_session.settings.setup.models.species.options.inlet_diffusion = True
+   solver_session.settings.setup.models.species.options.liquid_energy_diffusion = True
+   solver_session.settings.setup.models.species.options.multi_component_diffusion = True
+   solver_session.settings.setup.models.species.options.save_gradients = True
+   solver_session.settings.setup.models.species.options.species_migration = True
+   solver_session.settings.setup.models.species.options.species_transport_expert = True
+   solver_session.settings.setup.models.species.options.thermal_diffusion = True
+   solver_session.settings.setup.models.species.options.thickened_flame = True
+

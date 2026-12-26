@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.transform_surface.<name>.surface, results.surfaces.transform_surface.<name>.surface
+
+.. _surface_2:
+
+surface
+=======
+
+.. _surface_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`transform_surface <transform_surface>`\ ``["name"]``.\ :ref:`surface <surface_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.transform_surface["name"].surface = ["name"]
+

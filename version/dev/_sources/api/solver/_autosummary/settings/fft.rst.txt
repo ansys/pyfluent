@@ -1,0 +1,86 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.fft, results.plot.fft
+
+.. _fft:
+
+fft
+===
+
+.. _fft_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`fft <fft>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fft
+
+.. rubric:: Arguments
+
+====================================================   ==========================================================================================================================================
+
+Argument                                                                                                                                                                                  Summary
+
+====================================================   ==========================================================================================================================================
+:ref:`acoustics_analysis <acoustics_analysis>`                                                                                                 Specifies whether to do acoustics analysis or not.
+
+:ref:`clip_to_range <clip_to_range_3>`                 Specifies whether to process the entire dataset or limit it to specific range by specifying the minimum and maximum values for the x-axis.
+
+:ref:`fft_x_func <fft_x_func>`                                                                                                                                      X Axis Function for FFT Plot.
+
+:ref:`fft_y_func <fft_y_func>`                                                                                                                                      Y Axis Function for FFT Plot.
+
+:ref:`filename <filename_1>`                                                                                                                                                    Filename for FFT.
+
+:ref:`modify_input_signal <modify_input_signal>`                                                                                                                         Prune input time signal.
+
+:ref:`output_filename <output_filename>`                                                                                               Type in the desired file name to save FFT or Input Signal.
+
+:ref:`plot <plot_16>`                                                                                                               Specifies whether to Plot FFT, modified Input Signal or None.
+
+:ref:`process_options <process_options>`                                                                                                            Option to process from Receiver or File Data.
+
+:ref:`receiver <receiver>`                                                                                                                                                      Receiver for FFT.
+
+:ref:`ref_acoustic_pressure <ref_acoustic_pressure>`                                                                                                          Change acoustic reference pressure.
+
+:ref:`signal_stat <signal_stat>`                                                                                                                       The minimum and maximum values for X axis.
+
+:ref:`subtract_mean <subtract_mean>`                                                                                                         Specifies whether to subtract Mean from data or not.
+
+:ref:`title <title_2>`                                                                                                                                                            Title for Plot.
+
+:ref:`window <window>`                                                                                                                                                               Window type.
+
+:ref:`write <write_9>`                                                                  Specifies whether to write the FFT to a file, include it in the simulation report, or Write Input Signal.
+
+:ref:`x_axis_range <x_axis_range>`                                                                                                                     The minimum and maximum values for X axis.
+
+:ref:`x_label <x_label_1>`                                                                                                                                                          X Axis label.
+
+:ref:`x_var <x_var>`                                                                                                                                                  The X Axis Field from File.
+
+:ref:`y_label <y_label_1>`                                                                                                                                                          Y Axis label.
+
+:ref:`y_var <y_var>`                                                                                                                                                  The Y Axis Field from File.
+
+====================================================   ==========================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # process_options: one of: Process Receiver, Process File Data
+   # plot: one of: FFT, Input Signal, None
+   # write: one of: Write FFT to File, Write FFT to Simulation Report, Write Input Signal
+   # fft_x_func: one of: frequency, strouhal-number, frequency-index, octave-band-full, one-third-full
+   # fft_y_func: one of: power-spectral-density, magnitude, db-sound-pressure-level, db-magnitude, a-weighted, b-weighted, c-weighted
+   # window: one of: none, hamming, hanning, bartlett, blackman
+   solver_session.settings.results.plot.fft(process_options="Process Receiver", receiver="name", filename="file-name", x_var="name", y_var="name", plot="FFT", write="Write FFT to File", output_filename="file-name", acoustics_analysis=True, ref_acoustic_pressure=1.0, fft_x_func="frequency", fft_y_func="power-spectral-density", modify_input_signal=True, window="none", subtract_mean=True, clip_to_range=True, x_axis_range=[1.0], signal_stat=[1.0], title="name", x_label="name", y_label="name")
+

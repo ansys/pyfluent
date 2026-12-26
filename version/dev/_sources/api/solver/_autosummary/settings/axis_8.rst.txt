@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.axis, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.axis, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.rigid_body_properties.orientation.axis, setup.dynamic_mesh.dynamic_zones.<name>.motion.rigid_body_properties.orientation.axis, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props.axis, setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props.axis, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.cylinder_def.axis, setup.dynamic_mesh.dynamic_zones.<name>.geometry.cylinder_def.axis, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.axis, setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.axis, solver_session.settings.solution.report_definitions.injection.<name>.axis, solution.report_definitions.injection.<name>.axis
+
+.. _axis_8:
+
+axis
+====
+
+.. _axis_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`one_dof_rotation <one_dof_rotation>`.\ :ref:`axis <axis_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`rigid_body_properties <rigid_body_properties>`.\ :ref:`orientation <orientation>`.\ :ref:`axis <axis_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`in_cylinder_props <in_cylinder_props>`.\ :ref:`axis <axis_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`cylinder_def <cylinder_def>`.\ :ref:`axis <axis_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`surf_rev_def <surf_rev_def>`.\ :ref:`axis <axis_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`injection <injection_2>`\ ``["name"]``.\ :ref:`axis <axis_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <axis_8_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.axis = [1.0]
+

@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic, setup.materials.solid.<name>.thermal_conductivity.orthotropic, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic.direction_0, setup.materials.solid.<name>.thermal_conductivity.orthotropic.direction_0, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic.direction_1, setup.materials.solid.<name>.thermal_conductivity.orthotropic.direction_1, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic.conductivity_0, setup.materials.solid.<name>.thermal_conductivity.orthotropic.conductivity_0, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic.conductivity_1, setup.materials.solid.<name>.thermal_conductivity.orthotropic.conductivity_1, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.orthotropic.conductivity_2, setup.materials.solid.<name>.thermal_conductivity.orthotropic.conductivity_2, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic, setup.materials.solid.<name>.electric_conductivity.orthotropic, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic.direction_0, setup.materials.solid.<name>.electric_conductivity.orthotropic.direction_0, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic.direction_1, setup.materials.solid.<name>.electric_conductivity.orthotropic.direction_1, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic.conductivity_0, setup.materials.solid.<name>.electric_conductivity.orthotropic.conductivity_0, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic.conductivity_1, setup.materials.solid.<name>.electric_conductivity.orthotropic.conductivity_1, solver_session.settings.setup.materials.solid.<name>.electric_conductivity.orthotropic.conductivity_2, setup.materials.solid.<name>.electric_conductivity.orthotropic.conductivity_2
+
+.. _orthotropic_1:
+
+orthotropic
+===========
+
+.. _orthotropic_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`.\ :ref:`orthotropic <orthotropic_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`electric_conductivity <electric_conductivity_1>`.\ :ref:`orthotropic <orthotropic_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orthotropic_1
+
+.. rubric:: Attributes
+
+======================================   ================================
+
+Attribute                                                         Summary
+
+======================================   ================================
+:ref:`conductivity_0 <conductivity_0>`                 Property settings.
+
+:ref:`conductivity_1 <conductivity_1>`                 Property settings.
+
+:ref:`conductivity_2 <conductivity_2>`                 Property settings.
+
+:ref:`direction_0 <direction_0>`         Orthotropic property directions.
+
+:ref:`direction_1 <direction_1_1>`       Orthotropic property directions.
+
+======================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <orthotropic_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.orthotropic.direction_0 = [1.0]
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.orthotropic.direction_1 = [1.0]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.turb_chem_interaction_options.min_temperature, setup.models.species.turb_chem_interaction_options.min_temperature
+
+.. _min_temperature:
+
+min_temperature
+===============
+
+.. _min_temperature_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`turb_chem_interaction_options <turb_chem_interaction_options>`.\ :ref:`min_temperature <min_temperature>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_temperature
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.turb_chem_interaction_options.min_temperature = 1.0
+

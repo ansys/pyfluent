@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _enable_40:
+
+enable
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_40
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.poor_mesh_numerics_on_register(enable=True, reg_name="name")
+

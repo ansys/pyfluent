@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content.graphics.init_a0_from_solution, setup.turbomachinery.spectral_content.graphics.init_a0_from_solution
+
+.. _init_a0_from_solution:
+
+init_a0_from_solution
+=====================
+
+.. _init_a0_from_solution_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`.\ :ref:`graphics <graphics>`.\ :ref:`init_a0_from_solution <init_a0_from_solution>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.init_a0_from_solution
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.init_a0_from_solution = True
+

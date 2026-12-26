@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.s2s, setup.models.radiation.s2s, solver_session.settings.setup.models.radiation.s2s.clustering_settings, setup.models.radiation.s2s.clustering_settings, solver_session.settings.setup.models.radiation.s2s.viewfactor_settings, setup.models.radiation.s2s.viewfactor_settings, solver_session.settings.setup.models.radiation.s2s.ambient_radiation_modeling, setup.models.radiation.s2s.ambient_radiation_modeling
+
+.. _s2s:
+
+s2s
+===
+
+.. _s2s_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`s2s <s2s>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.s2s
+
+.. rubric:: Attributes
+
+==============================================================   ========================================
+
+Attribute                                                                                         Summary
+
+==============================================================   ========================================
+:ref:`ambient_radiation_modeling <ambient_radiation_modeling>`   Settings for ambient radiation modeling.
+
+:ref:`clustering_settings <clustering_settings>`                             Clustering related settings.
+
+:ref:`viewfactor_settings <viewfactor_settings>`                             Viewfactor related settings.
+
+==============================================================   ========================================
+
+.. rubric:: Methods
+
+======================================================   =========================================================================================
+
+Method                                                                                                                                     Summary
+
+======================================================   =========================================================================================
+:ref:`compute_vf_accelerated <compute_vf_accelerated>`   Compute and write only view factors from existing surface clusters with GPU-acceleration.
+
+:ref:`compute_vf_only <compute_vf_only>`                                       Compute and write only view factors from existing surface clusters.
+
+:ref:`compute_write_vf <compute_write_vf>`                                               Compute and write both surface clusters and view factors.
+
+:ref:`read_vf_file <read_vf_file>`                                                                                               Read an S2S file.
+
+======================================================   =========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.s2s.compute_vf_accelerated(file_name="file-name")
+
+   solver_session.settings.setup.models.radiation.s2s.compute_vf_only(file_name="file-name")
+
+   solver_session.settings.setup.models.radiation.s2s.compute_write_vf(file_name="file-name")
+
+   solver_session.settings.setup.models.radiation.s2s.read_vf_file(file_name="file-name")
+

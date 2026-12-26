@@ -1,0 +1,142 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>, setup.turbomachinery.models.generalized_forces.objects.<name>, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.name, setup.turbomachinery.models.generalized_forces.objects.<name>.name, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.ct_id, setup.turbomachinery.models.generalized_forces.objects.<name>.ct_id, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.wt_id, setup.turbomachinery.models.generalized_forces.objects.<name>.wt_id, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.autofill, setup.turbomachinery.models.generalized_forces.objects.<name>.autofill, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.mode_shape_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.mode_shape_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.cmplx, setup.turbomachinery.models.generalized_forces.objects.<name>.cmplx, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_type, setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_type, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_field, setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_value, setup.turbomachinery.models.generalized_forces.objects.<name>.dispx_value, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_type, setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_type, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_field, setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_value, setup.turbomachinery.models.generalized_forces.objects.<name>.dispy_value, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_type, setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_type, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_field, setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_value, setup.turbomachinery.models.generalized_forces.objects.<name>.dispz_value, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_type, setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_type, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_field, setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_value, setup.turbomachinery.models.generalized_forces.objects.<name>.imagx_value, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_type, setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_type, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_field, setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_value, setup.turbomachinery.models.generalized_forces.objects.<name>.imagy_value, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_type, setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_type, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_prof, setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_prof, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_field, setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_value, setup.turbomachinery.models.generalized_forces.objects.<name>.imagz_value, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.norm, setup.turbomachinery.models.generalized_forces.objects.<name>.norm, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.scalar_field, setup.turbomachinery.models.generalized_forces.objects.<name>.scalar_field, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.fourier_decomp, setup.turbomachinery.models.generalized_forces.objects.<name>.fourier_decomp, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.ibfreq, setup.turbomachinery.models.generalized_forces.objects.<name>.ibfreq, solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.<name>.harmonic, setup.turbomachinery.models.generalized_forces.objects.<name>.harmonic
+
+.. _objects_item:
+
+objects_item
+============
+
+.. _objects_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`generalized_forces <generalized_forces>`.\ :ref:`objects <objects>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.objects_item
+
+.. rubric:: Attributes
+
+==========================================   =========================================================
+
+Attribute                                                                                      Summary
+
+==========================================   =========================================================
+:ref:`autofill <autofill_2>`                              Whether autofill is enabled for this object.
+
+:ref:`cmplx <cmplx_2>`                                              Whether the mode shape is complex.
+
+:ref:`ct_id <ct_id_1>`                                Cell thread ID associated with the force object.
+
+:ref:`dispx_field <dispx_field_1>`                                      Field name for X displacement.
+
+:ref:`dispx_prof <dispx_prof>`                                        Profile name for X displacement.
+
+:ref:`dispx_type <dispx_type_1>`                                         Type of X displacement input.
+
+:ref:`dispx_value <dispx_value>`                                    Constant value for X displacement.
+
+:ref:`dispy_field <dispy_field_1>`                                      Field name for Y displacement.
+
+:ref:`dispy_prof <dispy_prof>`                                        Profile name for Y displacement.
+
+:ref:`dispy_type <dispy_type_1>`                                         Type of Y displacement input.
+
+:ref:`dispy_value <dispy_value>`                                    Constant value for Y displacement.
+
+:ref:`dispz_field <dispz_field_1>`                                      Field name for Z displacement.
+
+:ref:`dispz_prof <dispz_prof>`                                        Profile name for Z displacement.
+
+:ref:`dispz_type <dispz_type_1>`                                         Type of Z displacement input.
+
+:ref:`dispz_value <dispz_value>`                                    Constant value for Z displacement.
+
+:ref:`fourier_decomp <fourier_decomp_1>`            Use Fourier representation of chosen scalar field.
+
+:ref:`harmonic <harmonic_1>`                                                                 Harmonic.
+
+:ref:`ibfreq <ibfreq_1>`                                                         Base frequency index.
+
+:ref:`imagx_field <imagx_field_1>`                                         Field name for X imaginary.
+
+:ref:`imagx_prof <imagx_prof>`                                           Profile name for X imaginary.
+
+:ref:`imagx_type <imagx_type_1>`                                            Type of X imaginary input.
+
+:ref:`imagx_value <imagx_value>`                                       Constant value for X imaginary.
+
+:ref:`imagy_field <imagy_field_1>`                                         Field name for Y imaginary.
+
+:ref:`imagy_prof <imagy_prof>`                                           Profile name for Y imaginary.
+
+:ref:`imagy_type <imagy_type_1>`                                            Type of Y imaginary input.
+
+:ref:`imagy_value <imagy_value>`                                       Constant value for Y imaginary.
+
+:ref:`imagz_field <imagz_field_1>`                                         Field name for Z imaginary.
+
+:ref:`imagz_prof <imagz_prof>`                                           Profile name for Z imaginary.
+
+:ref:`imagz_type <imagz_type_1>`                                            Type of Z imaginary input.
+
+:ref:`imagz_value <imagz_value>`                                       Constant value for Z imaginary.
+
+:ref:`mode_shape_prof <mode_shape_prof_1>`   Mesh displacement profile name used by autofill function.
+
+:ref:`name <name_37>`                                            Name of the Generalized Force object.
+
+:ref:`norm <norm_1>`                                             Whether the mode shape is normalized.
+
+:ref:`scalar_field <scalar_field>`                                                 Scalar field index.
+
+:ref:`wt_id <wt_id_1>`                       List of wall thread IDs associated with the force object.
+
+==========================================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].autofill = True
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].cmplx = True
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].ct_id = 1
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispx_field = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispx_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispx_type = "constant"  # one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispx_value = 1.0
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispy_field = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispy_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispy_type = "constant"  # one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispy_value = 1.0
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispz_field = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispz_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispz_type = "constant"  # one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].dispz_value = 1.0
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].fourier_decomp = True
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].harmonic = 1
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].ibfreq = 1
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagx_field = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagx_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagx_type = "constant"  # one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagx_value = 1.0
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagy_field = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagy_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagy_type = "constant"  # one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagy_value = 1.0
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagz_field = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagz_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagz_type = "constant"  # one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].imagz_value = 1.0
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].mode_shape_prof = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].name = "name"
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].norm = True
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].scalar_field = 1
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"].wt_id = [1]
+

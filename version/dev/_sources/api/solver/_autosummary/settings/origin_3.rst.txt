@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _origin_3:
+
+origin
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.origin_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.copy_cell_zones_by_delta(cell_zones=["name"], translate=True, ncopies=1, offset=[1.0], origin=[1.0], axis=[1.0], angle=1.0)
+

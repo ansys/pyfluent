@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.load_balance.dynamic_mesh, parallel.load_balance.dynamic_mesh, solver_session.settings.parallel.load_balance.dynamic_mesh.use, parallel.load_balance.dynamic_mesh.use, solver_session.settings.parallel.load_balance.dynamic_mesh.auto, parallel.load_balance.dynamic_mesh.auto, solver_session.settings.parallel.load_balance.dynamic_mesh.threshold, parallel.load_balance.dynamic_mesh.threshold, solver_session.settings.parallel.load_balance.dynamic_mesh.interval, parallel.load_balance.dynamic_mesh.interval
+
+.. _dynamic_mesh_1:
+
+dynamic_mesh
+============
+
+.. _dynamic_mesh_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`load_balance <load_balance>`.\ :ref:`dynamic_mesh <dynamic_mesh_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dynamic_mesh_1
+
+.. rubric:: Attributes
+
+==============================   ========================================================================
+
+Attribute                                                                                         Summary
+
+==============================   ========================================================================
+:ref:`auto <auto_1>`                                    Enable automatic load balancing for dynamic mesh.
+
+:ref:`interval <interval_3>`     Sets the interval for checking load balance in dynamic mesh simulations.
+
+:ref:`threshold <threshold_7>`            Sets the load imbalance threshold for dynamic mesh simulations.
+
+:ref:`use <use_6>`                       Enables or disables load balancing for dynamic mesh simulations.
+
+==============================   ========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.load_balance.dynamic_mesh.auto = True
+   solver_session.settings.parallel.load_balance.dynamic_mesh.interval = 1
+   solver_session.settings.parallel.load_balance.dynamic_mesh.threshold = 1.0
+   solver_session.settings.parallel.load_balance.dynamic_mesh.use = True
+

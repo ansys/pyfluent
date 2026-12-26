@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, design.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size, design.gradient_based.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size
+
+.. _mini_batch_size:
+
+mini_batch_size
+===============
+
+.. _mini_batch_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`.\ :ref:`mini_batch_size <mini_batch_size>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`offline_training <offline_training>`.\ :ref:`mini_batch_size <mini_batch_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mini_batch_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <mini_batch_size_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.offline_training.mini_batch_size = 1
+

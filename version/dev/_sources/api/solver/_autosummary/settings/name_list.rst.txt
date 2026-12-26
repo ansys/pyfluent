@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _name_list:
+
+name_list
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.manage_criteria.delete(name_list=["name"])
+

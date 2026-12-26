@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.chemical_formula, setup.materials.fluid.<name>.chemical_formula, solver_session.settings.setup.materials.solid.<name>.chemical_formula, setup.materials.solid.<name>.chemical_formula, solver_session.settings.setup.materials.mixture.<name>.chemical_formula, setup.materials.mixture.<name>.chemical_formula, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.chemical_formula, setup.materials.mixture.<name>.species.volumetric_species.<name>.chemical_formula, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.chemical_formula, setup.materials.mixture.<name>.species.material.<name>.chemical_formula, solver_session.settings.setup.materials.inert_particle.<name>.chemical_formula, setup.materials.inert_particle.<name>.chemical_formula, solver_session.settings.setup.materials.droplet_particle.<name>.chemical_formula, setup.materials.droplet_particle.<name>.chemical_formula, solver_session.settings.setup.materials.combusting_particle.<name>.chemical_formula, setup.materials.combusting_particle.<name>.chemical_formula, solver_session.settings.setup.materials.particle_mixture.<name>.chemical_formula, setup.materials.particle_mixture.<name>.chemical_formula, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.chemical_formula, setup.materials.particle_mixture.<name>.species.particle_species.<name>.chemical_formula, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.chemical_formula, setup.materials.particle_mixture.<name>.species.material.<name>.chemical_formula
+
+.. _chemical_formula:
+
+chemical_formula
+================
+
+.. _chemical_formula_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`chemical_formula <chemical_formula>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.chemical_formula
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <chemical_formula_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].chemical_formula = "name"
+

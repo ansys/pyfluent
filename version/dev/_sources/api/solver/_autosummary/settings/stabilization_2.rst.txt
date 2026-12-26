@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization, design.sensitivity_analysis.controls.stabilization, solver_session.settings.design.sensitivity_analysis.controls.stabilization.strategy, design.sensitivity_analysis.controls.stabilization.strategy, solver_session.settings.design.sensitivity_analysis.controls.stabilization.current_scheme, design.sensitivity_analysis.controls.stabilization.current_scheme, solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme, design.sensitivity_analysis.controls.stabilization.first_scheme, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme, design.sensitivity_analysis.controls.stabilization.second_scheme
+
+.. _stabilization_2:
+
+stabilization
+=============
+
+.. _stabilization_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stabilization_2
+
+.. rubric:: Attributes
+
+======================================   ===============================================================================================================
+
+Attribute                                                                                                                                        Summary
+
+======================================   ===============================================================================================================
+:ref:`current_scheme <current_scheme>`                                                             Current adjoint stabilization scheme controls object.
+
+:ref:`first_scheme <first_scheme>`                                                                   First adjoint stabilization scheme controls object.
+
+:ref:`second_scheme <second_scheme>`                                                                 First adjoint stabilization scheme controls object.
+
+:ref:`strategy <strategy>`               None: allows you to select a single stabilization method to be used throughout the calculation, or none at all.
+
+======================================   ===============================================================================================================
+
+.. rubric:: Methods
+
+==================================   =======================================================================
+
+Method                                                                                               Summary
+
+==================================   =======================================================================
+:ref:`complex_case <complex_case>`   Set stabilization strategy controls to default values for complex case.
+
+:ref:`default <default_3>`                    Set stabilization strategy controls to default for most cases.
+
+==================================   =======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.strategy = "none"  # one of: none, blended
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.complex_case()
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.default()
+

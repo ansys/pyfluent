@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.principal_axes_values, setup.materials.solid.<name>.thermal_conductivity.principal_axes_values, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.principal_axes_values.principal_axes, setup.materials.solid.<name>.thermal_conductivity.principal_axes_values.principal_axes, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.principal_axes_values.principal_values, setup.materials.solid.<name>.thermal_conductivity.principal_axes_values.principal_values, solver_session.settings.setup.materials.solid.<name>.thermal_conductivity.principal_axes_values.conductivity, setup.materials.solid.<name>.thermal_conductivity.principal_axes_values.conductivity
+
+.. _principal_axes_values:
+
+principal_axes_values
+=====================
+
+.. _principal_axes_values_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_2>`.\ :ref:`principal_axes_values <principal_axes_values>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.principal_axes_values
+
+.. rubric:: Attributes
+
+==========================================   =======================================
+
+Attribute                                                                    Summary
+
+==========================================   =======================================
+:ref:`conductivity <conductivity>`                                Property settings.
+
+:ref:`principal_axes <principal_axes>`       Anisotropic property matrix components.
+
+:ref:`principal_values <principal_values>`          Orthotropic property directions.
+
+==========================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.principal_axes_values.principal_axes = [1.0]
+   solver_session.settings.setup.materials.solid["name"].thermal_conductivity.principal_axes_values.principal_values = [1.0]
+

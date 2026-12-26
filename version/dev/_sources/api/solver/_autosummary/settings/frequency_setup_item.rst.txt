@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.inter_row_disturbances, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.inter_row_disturbances, solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances, setup.turbomachinery.spectral_content.graphics.frequency_setup.<name>.user_defined_disturbances
+
+.. _frequency_setup_item:
+
+frequency_setup_item
+====================
+
+.. _frequency_setup_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`spectral_content <spectral_content>`.\ :ref:`graphics <graphics>`.\ :ref:`frequency_setup <frequency_setup>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.frequency_setup_item
+
+.. rubric:: Attributes
+
+============================================================   =======================================================================================================================================
+
+Attribute                                                                                                                                                                                      Summary
+
+============================================================   =======================================================================================================================================
+:ref:`inter_row_disturbances <inter_row_disturbances>`         Inter-row disturbances affecting this row. Each entry represents a source row whose blade passing frequency is seen by this target row.
+
+:ref:`user_defined_disturbances <user_defined_disturbances>`                                           User-defined disturbances targeting this row. Added on top of the inter-row disturbances above.
+
+============================================================   =======================================================================================================================================
+
+.. rubric:: Methods
+
+========================================================================   ==========================================================================================
+
+Method                                                                                                                                                        Summary
+
+========================================================================   ==========================================================================================
+:ref:`add_user_defined_disturbance <add_user_defined_disturbance>`         Add a user-defined disturbance targeting this row. Equivalent to setup-dist-freq-manually.
+
+:ref:`remove_user_defined_disturbance <remove_user_defined_disturbance>`                                       Remove a user-defined disturbance targetting this row.
+
+========================================================================   ==========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].add_user_defined_disturbance(disturbance_name="name", disturbance_type="name", reference_frame="name", n360_ext=1, base_frequency=1.0, harmonics="name")
+
+   solver_session.settings.setup.turbomachinery.spectral_content.graphics.frequency_setup["name"].remove_user_defined_disturbance(disturbance_name="name")
+

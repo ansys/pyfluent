@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.viscous_flow, solution.methods.multiphase_numerics.viscous_flow, solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.viscosity_averaging, solution.methods.multiphase_numerics.viscous_flow.viscosity_averaging, solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.turb_visc_based_damping, solution.methods.multiphase_numerics.viscous_flow.turb_visc_based_damping, solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.density_func_expo, solution.methods.multiphase_numerics.viscous_flow.density_func_expo, solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.density_ratio_cutoff, solution.methods.multiphase_numerics.viscous_flow.density_ratio_cutoff, solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.interfacial_artificial_viscosity, solution.methods.multiphase_numerics.viscous_flow.interfacial_artificial_viscosity
+
+.. _viscous_flow:
+
+viscous_flow
+============
+
+.. _viscous_flow_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`viscous_flow <viscous_flow>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.viscous_flow
+
+.. rubric:: Attributes
+
+==========================================================================   ===============================================================
+
+Attribute                                                                                                                            Summary
+
+==========================================================================   ===============================================================
+:ref:`density_func_expo <density_func_expo>`                                                                      Density function exponent.
+
+:ref:`density_ratio_cutoff <density_ratio_cutoff>`                                                                    Density ratio cut-off.
+
+:ref:`interfacial_artificial_viscosity <interfacial_artificial_viscosity>`                         Interfacial artifical viscosity controls.
+
+:ref:`turb_visc_based_damping <turb_visc_based_damping>`                     Enable/disable turbulence damping based on turbulent viscosity.
+
+:ref:`viscosity_averaging <viscosity_averaging>`                                     Enable/disable use of harmonic averaging for viscosity.
+
+==========================================================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.density_func_expo = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.density_ratio_cutoff = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.turb_visc_based_damping = True
+   solver_session.settings.solution.methods.multiphase_numerics.viscous_flow.viscosity_averaging = True
+

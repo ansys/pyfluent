@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _delete_empty:
+
+delete_empty
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_empty
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.one_to_one_pairing(one_to_one_interface=True, proceed=True, delete_empty=True)
+

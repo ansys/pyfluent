@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, setup.physics.boundaries.fan.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, setup.physics.boundaries.fan.<name>.phase.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.porous_jump_turb_wall_treatment, setup.physics.boundaries.porous_jump.<name>.porous_jump.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.porous_jump_turb_wall_treatment, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.porous_jump_turb_wall_treatment, setup.physics.boundaries.radiator.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.porous_jump_turb_wall_treatment, setup.physics.interfaces.<name>.fan_settings.pressure_jump_specification.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.porous_jump_turb_wall_treatment, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.porous_jump_turb_wall_treatment, setup.physics.interfaces.<name>.radiator_settings.porous_jump.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, setup.boundary_conditions.fan.<name>.phase.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.fan.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, setup.boundary_conditions.fan.<name>.pressure_jump_specification.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.porous_jump_turb_wall_treatment, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.porous_jump_turb_wall_treatment, setup.boundary_conditions.porous_jump.<name>.porous_jump.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.porous_jump_turb_wall_treatment, setup.boundary_conditions.radiator.<name>.radiator.porous_jump_turb_wall_treatment
+
+.. _porous_jump_turb_wall_treatment:
+
+porous_jump_turb_wall_treatment
+===============================
+
+.. _porous_jump_turb_wall_treatment_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`porous_jump <porous_jump>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`porous_jump <porous_jump>`\ ``["name"]``.\ :ref:`phase <phase_20>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`radiator <radiator>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`radiator <radiator>`\ ``["name"]``.\ :ref:`phase <phase_24>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`porous_jump_settings <porous_jump_settings>`.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`radiator_settings <radiator_settings>`.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`pressure_jump_specification <pressure_jump_specification>`.\ :ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.porous_jump_turb_wall_treatment
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <porous_jump_turb_wall_treatment_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].pressure_jump_specification.porous_jump_turb_wall_treatment = True
+
