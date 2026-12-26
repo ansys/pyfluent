@@ -180,22 +180,31 @@ class DataFile:
     def get_face_scalar_field_data(
         self, phase_name: str, field_name: str, surface_id: int
     ) -> np.ndarray:
-        """Gets scalar field data for face.
+        """Get face scalar values for a surface.
 
         Parameters
         ----------
         phase_name : str
             Name of the phase.
 
-        field_name: str
-            Name of the field
+        field_name : str
+            Name of the field.
 
-        surface_id : List[int]
-            List of surface IDs for scalar field data.
+        surface_id : int
+            ID of the surface.
 
         Returns
         -------
-            Numpy array containing scalar field data for a particular phase, field and surface.
+        numpy.ndarray
+            Scalar values in face order.
+
+        Notes
+        -----
+        For an existing field, the reader looks for a single data section that
+        covers the entire face ID range of the surface. If no section does, the
+        reader returns one zero per face without warning. It does not combine
+        partial sections. The result alone cannot distinguish these zeros from
+        zeros stored in the file.
         """
         field_name = _to_scalar_field_name(field_name)
         if ":" in field_name:

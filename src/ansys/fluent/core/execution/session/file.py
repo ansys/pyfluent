@@ -225,15 +225,15 @@ class BatchFieldData:
         Returns
         -------
         Dict[int | str, Dict | np.array]
-            Field data for the requested surface. If field data is unavailable for the surface,
-            an empty array is returned and a warning is issued. Users should always check
-            the array size before using the data.
+            Field data for the requested surface.
 
-            Example::
-
-                data = get_field_data(field_data_request)[surface_id]
-                if data.size == 0:
-                    # Handle missing data
+        Notes
+        -----
+        For offline scalar requests, a nonempty array does not guarantee that
+        the file contains values for the surface. If the field exists but no
+        single data section covers the surface's full face ID range, the reader
+        returns one zero per face without warning. Check the field's coverage
+        in the data file before interpreting an all-zero result.
         """
         if isinstance(obj, SurfaceFieldDataRequest):
             return self._get_surface_data(**obj._asdict())
