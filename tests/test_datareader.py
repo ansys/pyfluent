@@ -21,9 +21,36 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+import numpy as np
+import pytest
+
 from ansys.fluent.core import examples
 from ansys.fluent.core.offline.case_file import CaseFile
 from ansys.fluent.core.offline.data_file import DataFile
+
+
+@pytest.mark.parametrize(
+    "u, v, w, expected",
+    [
+        ([1, -2], [3, 4], [5, 6], [1, 3, 5, -2, 4, 6]),
+        ([], [], [], []),
+        ([1, 2], [3], [4, 5], [1, 3, 4]),
+    ],
+)
+def test_face_vector_field_data(mocker, u, v, w, expected):
+    reader = mocker.Mock(spec=DataFile)
+
+    def get_component(phase_name, field_name, surface_id):
+        assert (phase_name, surface_id) == ("phase-2", 7)
+        return np.asarray(
+            {"SV_U": u, "SV_V": v, "SV_W": w}[field_name], dtype=np.float32
+        )
+
+    reader.get_face_scalar_field_data.side_effect = get_component
+    result = DataFile.get_face_vector_field_data(reader, "phase-2", 7)
+
+    assert result.dtype == np.float64
+    np.testing.assert_array_equal(result, expected)
 
 
 def test_data_reader_for_single_phase():
