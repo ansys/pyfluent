@@ -225,15 +225,38 @@ class DataFile:
 
         Returns
         -------
-            Numpy array containing scalar field data for a particular phase, field and surface.
+            Flat array containing interleaved velocity components for each face.
+
+        Examples
+        --------
+        >>> from unittest.mock import Mock, patch
+        >>> data = Mock()
+        >>> fields = {
+        ...     "SV_U": np.array([1, 2], dtype=np.float32),
+        ...     "SV_V": np.array([3, 4], dtype=np.float32),
+        ...     "SV_W": np.array([5, 6], dtype=np.float32),
+        ... }
+        >>> data.get_face_scalar_field_data.side_effect = (
+        ...     lambda phase, field, surface: fields[field]
+        ... )
+        >>> with patch.object(np, "append", side_effect=AssertionError):
+        ...     result = DataFile.get_face_vector_field_data(data, "phase-1", 1)
+        >>> np.testing.assert_array_equal(result, [1, 3, 5, 2, 4, 6])
+        >>> assert result.dtype == np.float64
+        >>> fields = {name: values[:0] for name, values in fields.items()}
+        >>> result = DataFile.get_face_vector_field_data(data, "phase-1", 1)
+        >>> assert result.shape == (0,) and result.dtype == np.float64
         """
         x_comp = self.get_face_scalar_field_data(phase_name, "SV_U", surface_id)
         y_comp = self.get_face_scalar_field_data(phase_name, "SV_V", surface_id)
         z_comp = self.get_face_scalar_field_data(phase_name, "SV_W", surface_id)
 
-        vector_data = np.array([])
-        for a, b, c in zip(x_comp, y_comp, z_comp):
-            vector_data = np.append(vector_data, [a, b, c])
+        n_faces = min(len(x_comp), len(y_comp), len(z_comp))
+        dtype = np.result_type(np.float64, x_comp, y_comp, z_comp)
+        vector_data = np.empty(3 * n_faces, dtype=dtype)
+        vector_data[0::3] = x_comp[:n_faces]
+        vector_data[1::3] = y_comp[:n_faces]
+        vector_data[2::3] = z_comp[:n_faces]
 
         return vector_data
 
