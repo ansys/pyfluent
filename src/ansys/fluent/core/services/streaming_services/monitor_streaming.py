@@ -21,7 +21,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Module for monitors management."""
+"""Read and plot the values that Fluent monitors during a calculation."""
 
 import threading
 
@@ -37,38 +37,37 @@ def _pandas():
 
 
 class MonitorsManager(StreamingService):
-    """Read streamed residuals and report-definition values.
+    """Read, plot, or follow monitor values during a Fluent calculation.
 
-    Get this manager from ``solver_session.monitors``. A monitor set groups
-    named series. Configure sets through ``solver_session.settings.solution.monitor``;
-    this manager does not provide a setter for samples.
+    Use ``solver_session.monitors`` to work with this manager. A monitor set
+    groups the curves on a plot, such as the equations on the residual plot.
+    Choose what Fluent tracks through ``solver_session.settings.solution.monitor``.
 
     Parameters
     ----------
     session_id : str
-        Session ID.
+        Session Identifier of the solver session.
     service : object
-        Monitor streaming backend supplied by the solver session.
+        Service the solver session uses to receive monitor values from Fluent.
 
     Notes
     -----
-    Register callbacks with ``register_callback(callback, *args, **kwargs)``.
-    Each callback receives only the arguments supplied at registration. It
-    runs on the streaming thread, under the manager lock, after each set
-    update. One response can update several sets and trigger several calls.
-    Keep callbacks short and register, unregister, start, or stop outside
-    the callback.
+    Use ``register_callback()`` to run a function when any monitor set receives
+    new values. The function receives only the arguments you provide when you
+    register it, and it can run more than once per iteration. Keep callbacks
+    short so PyFluent can keep receiving values. Start or stop collection and
+    add or remove callbacks outside the callback function.
 
-    By default the solver starts or restarts the stream on initialization
-    and data loading. Restarting reloads set metadata and clears the sample
-    buffer but keeps callbacks registered. Stopping alone keeps the buffer.
-    See the :ref:`monitor guide <ref_monitors_guide>` for examples and
-    :meth:`~ansys.fluent.core.services.monitors.Monitor.get_monitors_info`
-    for the low-level metadata format.
+    By default, initializing the solution or loading data refreshes the list
+    of monitor sets and starts collecting new values. Stopping collection does
+    not erase values, but starting again replaces the previous history with
+    an empty one. Registered callbacks stay registered.
+
+    See :ref:`Using monitors <ref_monitors_guide>` for examples.
     """
 
     def __init__(self, session_id: str, service):
-        """__init__ method of MonitorsManager class."""
+        """Create a monitor manager for a solver session."""
         super().__init__(
             stream_begin_method="BeginStreaming",
             target=MonitorsManager._process_streaming,
@@ -80,13 +79,14 @@ class MonitorsManager(StreamingService):
         self._data_frames = {}
 
     def get_monitor_set_names(self) -> list[str]:
-        """List the monitor sets prepared for streaming.
+        """List the monitor sets available to read.
 
         Returns
         -------
         list[str]
-            Names of sets with series. The list can be empty before stream
-            preparation even when report plots are configured.
+            Names to pass to the monitor data and plot methods. The list can
+            be empty before PyFluent finishes preparing monitors, even if the
+            case already has report plots.
         """
         with self._lock:
             return list(self._data_frames)
@@ -94,52 +94,54 @@ class MonitorsManager(StreamingService):
     def get_monitor_set_prop(
         self, monitor_set_name: str, property: str
     ) -> str | int | list[str] | dict[str, str | float] | None:
-        """Read a metadata field for a monitor set.
+        """Read a detail about a monitor set, such as its plot title.
 
         Parameters
         ----------
         monitor_set_name : str
             Name of the monitor set.
         property : str
-            Metadata key, such as ``title``, ``xlabel``, or ``monitors``.
+            Detail to read. For example, use ``"title"`` for the plot title,
+            ``"xlabel"`` for the horizontal axis label, or ``"monitors"`` for
+            the names of the curves.
             See :meth:`~ansys.fluent.core.services.monitors.Monitor.get_monitors_info`
-            for the supported fields and their values.
+            for the full list.
 
         Returns
         -------
         str or int or list[str] or dict[str, str or float] or None
-            Value of the requested field, or ``None`` if the set or field is absent.
+            The requested value, or ``None`` if the set or property is not found.
 
         Raises
         ------
         AttributeError
-            If monitor metadata has not been loaded yet.
+            If PyFluent has not yet read the monitor information from Fluent.
         """
         with self._lock:
             return self._monitors_info.get(monitor_set_name, {}).get(property)
 
     def get_monitor_set_plot(self, monitor_set_name, *args, **kwargs) -> None | object:
-        """Get monitor set plot.
+        """Plot the values collected for a monitor set.
 
         Parameters
         ----------
         monitor_set_name : str
-            Name of the monitor.
+            Name of the monitor set, as listed by ``get_monitor_set_names()``.
         args : Any
-            Positional arguments forwarded to the pandas plotting method.
+            Positional arguments passed to :meth:`pandas.DataFrame.plot`.
         kwargs : Any
-            Keyword arguments forwarded to the pandas plotting method.
+            Plot options passed to :meth:`pandas.DataFrame.plot`, such as ``title``.
 
         Returns
         -------
         object or None
-            Plot returned by :meth:`pandas.DataFrame.plot`, or ``None`` if the
-            set has no samples.
+            The plot object depends on the pandas plotting backend. Returns
+            ``None`` if no values have been collected for the set.
 
         Raises
         ------
         KeyError
-            If the set is not available for streaming.
+            If the name is not listed by ``get_monitor_set_names()``.
         """
         with self._lock:
             df = self._data_frames[monitor_set_name]["df"]
@@ -151,29 +153,33 @@ class MonitorsManager(StreamingService):
         start_index: int = 0,
         end_index: int | None = None,
     ) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-        """Read buffered samples for a monitor set.
+        """Read the values collected for a monitor set.
 
         Parameters
         ----------
         monitor_set_name : str
-            Name of the monitor set.
+            Name of the monitor set, as listed by ``get_monitor_set_names()``.
         start_index : int, optional
-            Inclusive row position, defaulting to 0. Negative positions count
-            from the end. Positions are not x-axis values.
+            Position of the first point to include, counting from zero.
+            Use ``-1`` to start at the last point. This is a position in the
+            collected data, not an iteration number.
         end_index : int or None, optional
-            Exclusive row position. ``None`` reads through the end.
+            Stop before this position. The default, ``None``, includes all
+            points from ``start_index`` to the end of the history.
 
         Returns
         -------
         tuple of numpy.ndarray and dict
-            X-axis values and a dictionary of y-value arrays keyed by series
-            name. An empty slice returns an empty array and ``{}``. Samples
-            are in arrival order and x-axis values can repeat.
+            An array of x-axis values, such as iteration numbers, and a
+            dictionary mapping each curve name to its y-values. Points are
+            returned in the order they arrive, so an iteration number can
+            appear more than once. If no points match, returns an empty array
+            and an empty dictionary.
 
         Raises
         ------
         KeyError
-            If the set is not available for streaming.
+            If the name is not listed by ``get_monitor_set_names()``.
         """
         with self._lock:
             df_data = self._data_frames[monitor_set_name]
@@ -191,21 +197,18 @@ class MonitorsManager(StreamingService):
             )
 
     def refresh(self, session, event_info) -> None:
-        """Restart streaming with fresh metadata and empty sample buffers.
+        """Reload the list of monitors and start collecting new values.
 
-        The solver uses this handler for initialization and data-load events.
-        To restart manually, call ``stop()`` and then ``start()``.
+        The solver calls this method by default after solution initialization
+        or data loading. To restart collection yourself, call ``stop()`` and
+        then ``start()``. Restarting clears the values collected so far.
 
         Parameters
         ----------
         session : object
-            Session object.
+            Solver session supplied by the event callback.
         event_info : object
-            Event info object.
-
-        Returns
-        -------
-        None
+            Information about the event that triggered the refresh.
         """
         with self._lock_refresh:
             self.stop()

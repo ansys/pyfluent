@@ -3,30 +3,29 @@
 Using monitors
 ==============
 
-Use residuals and report-definition values to track convergence while Fluent
-solves. Configure what Fluent monitors through
-``solver_session.settings.solution.monitor.residual`` and
-``solver_session.settings.solution.monitor.report_plots``. For example, use
-``report_plots.create(name=...)`` to add a plot and set its ``report_defs`` to
-choose the report definitions it tracks.
+Monitors in PyFluent allow you to dynamically observe the convergence of
+your solution by tracking the values of solution variables and residuals.
+They enable you to visualize the progress of the solver, helping ensure that
+the solution is progressing as expected and allowing you to diagnose issues
+early on.
 
-``solver_session.monitors`` is a :ref:`MonitorsManager <ref_monitor_manager>`.
-It reads samples produced by Fluent. A monitor set is a group of named series,
-such as the equation residuals in ``"residual"``. For ``get_data()`` and
-``set_data()`` on mesh zones rather than monitor samples, see
-:ref:`working with solution variables <ref_solution_variable_data_guide>`.
+Choose what Fluent tracks in ``solver_session.settings.solution.monitor``.
+Use ``residual`` for residuals and ``report_plots`` to plot the values of report
+definitions. To read the values Fluent records, use ``solver_session.monitors``
+(:ref:`MonitorsManager <ref_monitor_manager>`).
 
-Discover monitor sets
----------------------
+Find available monitors
+-----------------------
 
-Use :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_names`
-to discover which sets are ready for streaming. PyFluent normally prepares or
-refreshes the stream asynchronously after solution initialization or data
-loading. A configured report plot might not appear immediately, and a set
-can appear before its first sample arrives.
+A *monitor set* is a group of curves on a plot. For example, the
+``"residual"`` set can contain curves for continuity and velocity. The following
+example lists the report plots in a case, then chooses ``"mass-bal-rplot"`` to
+track the mass balance. The later examples show how to read its values after
+a calculation or display them in a table while Fluent solves.
 
-This example reads a case and initializes a fresh solution. Don't reinitialize
-just to prepare monitors when continuing a solution from loaded data.
+Initialize the solution if you are starting from a case file. If you have
+already loaded solution data and want to continue the run, do not initialize
+again just to use monitors.
 
 .. code-block:: python
 
@@ -39,84 +38,122 @@ just to prepare monitors when continuing a solution from loaded data.
     )
     solver_session.settings.file.read_case(file_name=case_file)
     solution = solver_session.settings.solution
+    print(sorted(solution.monitor.report_plots()))
     solution.initialization.hybrid_initialize()
 
     monitors = solver_session.monitors
-    set_name = "residual"
-    if not timeout_loop(lambda: set_name in monitors.get_monitor_set_names(), timeout=5):
-        raise TimeoutError(f"Monitor set {set_name!r} is not available.")
-    print(monitors.get_monitor_set_prop(set_name, "xlabel"))
+    monitor_name = "mass-bal-rplot"
+    if not timeout_loop(
+        lambda: monitor_name in monitors.get_monitor_set_names(), timeout=10
+    ):
+        raise TimeoutError(f"Monitor {monitor_name!r} is not available.")
+    print(sorted(monitors.get_monitor_set_names()))
 
-For available metadata fields, see the
-:meth:`low-level monitor service <ansys.fluent.core.services.monitors.Monitor.get_monitors_info>`.
-The service returns metadata, not sample data.
+:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_names`
+lists the sets available to read. A report plot can be configured before it
+appears in this list. After initialization or loading solution data, it can take a
+moment for the list to update.
 
-Read and plot samples
----------------------
+Read and plot monitor values
+----------------------------
 
-You don't need a callback to read samples. Run the solver, wait for Fluent
-to send at least one sample, and then read the buffer:
+Run a few iterations and read the values. You do not need a callback to do
+this. Wait for the first value, since Fluent can finish a short calculation
+before PyFluent receives the monitor data.
 
 .. code-block:: python
-
-    def wait_for_samples():
-        if not timeout_loop(
-            lambda: monitors.get_monitor_set_data(set_name, start_index=-1)[0].size > 0,
-            timeout=5,
-        ):
-            raise TimeoutError(f"No samples received for {set_name!r}.")
-
 
     solution.run_calculation.iterate(iter_count=10)
-    wait_for_samples()
-    x, series = monitors.get_monitor_set_data(set_name)
-    plot = monitors.get_monitor_set_plot(set_name, title="Streamed residuals")
+    if not timeout_loop(
+        lambda: monitors.get_monitor_set_data(monitor_name, start_index=-1)[0].size > 0,
+        timeout=10,
+    ):
+        raise TimeoutError(f"No values received for {monitor_name!r}.")
 
+    iterations, values = monitors.get_monitor_set_data(monitor_name)
+    print(iterations)
+    print(values)
+
+For this case,
 :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_data`
-returns an x-axis array and a dictionary mapping series names to y-axis arrays.
-Slice bounds are sample positions, not iteration numbers; ``end_index`` is
-exclusive. X-axis values can repeat.
+returns the iteration numbers and a dictionary with one array of values per
+curve. To get only the latest five recorded points, pass ``start_index=-5``.
+This counts points, not iterations: Fluent can send more than one point for
+the same iteration.
 
-If you don't see the data you expect, check the following:
-
-* **No sets listed:** The stream may still be preparing, or Fluent may not have
-  any sets with series. Check the monitor configuration and wait for the set
-  to appear.
-* **The set is listed but has no samples:** Reading data returns an empty array
-  and ``{}``; plotting returns ``None``. Run the solver and wait for updates.
-* **The set name is unavailable:** Reading or plotting raises ``KeyError``.
-  Use the exact name from ``get_monitor_set_names()``.
-
-Plotting uses pandas; it's default backend requires Matplotlib.
-
-Receive live updates
---------------------
-
-Use :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.register_callback`
-to run a callback when a set receives a sample. Unlike a solver event callback,
-it receives only the arguments supplied at registration. It is not scoped to a
-set, so it can run several times in one iteration. Keep callbacks short because
-they run on the streaming thread. Use the returned ID with
-:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.unregister_callback`
-to remove the callback.
+To plot the values in Python, use
+:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_plot`.
+The default plotting option requires Matplotlib. Use
+:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_prop`
+to read details such as ``"title"`` or ``"xlabel"``.
 
 .. code-block:: python
 
+    print(monitors.get_monitor_set_prop(monitor_name, "xlabel"))
+    monitors.get_monitor_set_plot(monitor_name, title="Mass balance")
+
+Display a table during the calculation
+--------------------------------------
+
+To see values as they arrive, use
+:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.register_callback`.
+A callback is a Python function that PyFluent calls when any monitor set
+receives new values. The function receives only the arguments you provide
+when you register it; here, that argument is ``monitor_name``.
+
+Use the following example instead of running the calculation in the previous
+section. It uses pandas to print a row when it sees a new iteration of the
+mass-balance plot and skips repeated iteration numbers.
+
+.. code-block:: python
+
+    from threading import Event
+
+    import pandas as pd
+
+    first_update = Event()
+    shown_iterations = set()
+
     def show_latest(name):
-        x, series = monitors.get_monitor_set_data(name, start_index=-1)
-        if x.size:
-            print(x[-1], {key: values[-1] for key, values in series.items()})
+        iterations, values = monitors.get_monitor_set_data(name, start_index=-1)
+        if not iterations.size or iterations[0] in shown_iterations:
+            return
+        shown_iterations.add(iterations[0])
+        table = pd.DataFrame(values, index=pd.Index(iterations, name="Iteration"))
+        print(table.to_string())
+        first_update.set()
 
-
-    callback_id = monitors.register_callback(show_latest, set_name)
+    callback_id = monitors.register_callback(show_latest, monitor_name)
     try:
         solution.run_calculation.iterate(iter_count=10)
+        if not first_update.wait(timeout=10):
+            raise TimeoutError(f"No values received for {monitor_name!r}.")
     finally:
         monitors.unregister_callback(callback_id)
 
-The callback runs only while registered. Samples that arrive after removal
-are still buffered and can be read directly.
+Keep callbacks short so PyFluent can continue receiving values. Use
+:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.unregister_callback`
+to stop live updates to your table. PyFluent continues collecting monitor values
+after you remove the callback.
 
-If you change the monitor configuration and need to reload the available sets,
-call ``monitors.stop()`` followed by ``monitors.start()``. Restarting clears
-previously collected samples but keeps registered callbacks.
+If monitor values are missing
+-----------------------------
+
+* **The plot is not listed:** Check that the report plot is configured in
+  Fluent. After initialization or loading solution data, wait for the list
+  to update.
+* **The plot is listed but empty:** Run the calculation and wait for Fluent to
+  record a value. Until then, reading returns an empty array and dictionary,
+  and plotting returns ``None``.
+* **Reading or plotting raises ``KeyError``:** Check the plot name against
+  ``get_monitor_set_names()``. For example, the name of the mass-balance report
+  definition is not the name of its report plot.
+
+If you change which report plots Fluent tracks, call ``monitors.stop()`` and
+then ``monitors.start()`` to reload the list. Save any values you want to keep
+before restarting: starting again clears the values collected so far but
+keeps your callbacks registered.
+
+For reading or setting solution variables on mesh zones rather than tracking
+values over a calculation, see
+:ref:`working with solution variables <ref_solution_variable_data_guide>`.

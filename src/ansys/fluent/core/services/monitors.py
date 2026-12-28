@@ -21,53 +21,55 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""High-level monitor wrappers.
+"""Read monitor details from Fluent.
 
-Use :ref:`MonitorsManager <ref_monitor_manager>` for buffered samples and
-callbacks on ``solver_session.monitors``. The gRPC backends are:
-
-* ``ansys.fluent.core._grpc_services.monitor_service`` (v1 proto API)
-* ``ansys.fluent.core._grpc_services.monitor_service_v0`` (v0 proto API)
+Use ``solver_session.monitors`` (:ref:`MonitorsManager <ref_monitor_manager>`)
+to read or plot collected values or receive live updates.
 """
 
 from ansys.fluent.core.services.abstract_monitors import AbstractMonitor
 
 
 class Monitor(AbstractMonitor):
-    """Monitor backed by the Monitor gRPC service."""
+    """Access Fluent's monitor information and data stream directly."""
 
     def __init__(self, service):
         """Initialize Monitor."""
         self.service = service
 
     def get_monitors_info(self) -> dict:
-        """Get metadata for the monitor sets reported by Fluent.
+        """List plot details, such as titles, axis labels, and curve names.
+
+        For a single property, use
+        :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_prop`
+        on your solver session's monitor manager.
 
         Returns
         -------
         dict
-            Dictionary keyed by set name, or ``{}`` if Fluent reports no sets.
-            Values describe the sets, not their streamed samples.
+            A dictionary with one entry per monitor set, or an empty dictionary
+            if Fluent reports no sets. These entries describe the plots, not
+            the values collected during the calculation.
 
         Notes
         -----
-        Each set can contain the following fields:
+        Each entry can contain the following details:
 
-        * ``name``: Monitor-set name, also used as the outer key.
+        * ``name``: The monitor-set name, also used as its key in the dictionary.
         * ``title``: Plot title.
-        * ``xlabel`` and ``ylabel``: Axis labels.
-        * ``monitors``: List of names of the individual series.
-        * ``frequency``: Sampling frequency as a decimal string.
-        * ``type`` and ``axis``: Monitor category and x-axis category.
-        * ``unitinfo``: Unit metadata with keys such as ``name``, ``unit``,
-          ``factor``, and ``offset``.
+        * ``xlabel`` and ``ylabel``: Horizontal and vertical axis labels.
+        * ``monitors``: Names of the curves on the plot.
+        * ``frequency``: How often Fluent records a value, given as text
+          (for example, ``"1"``).
+        * ``type``: What the plot tracks, such as residuals or solution values.
+        * ``axis``: What the horizontal axis represents, such as iterations or time.
+        * ``unitinfo``: Unit details, such as the unit name and its conversion
+          factor and offset.
 
-        Default-valued protobuf fields can be omitted. For example, a set
-        without series may have no ``monitors`` key. Both protocol versions
-        use the same metadata keys, but enum values can differ. An iteration
-        axis is ``"Iteration"`` in v0 and ``"XAXIS_TYPE_ITERATION"`` in v1.
-        The residual ``type`` can be omitted in v0; in v1 it is
-        ``"MONITOR_TYPE_RESIDUAL"`` when reported as residual.
+        Fluent can leave out details, for example ``"monitors"`` for a set
+        without curves. The text used for ``"type"`` and ``"axis"`` can also
+        vary. For example, the iteration axis is ``"Iteration"`` with the
+        v0 protocol and ``"XAXIS_TYPE_ITERATION"`` with v1.
 
         Examples
         --------
