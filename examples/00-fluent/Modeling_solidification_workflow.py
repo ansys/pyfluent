@@ -98,6 +98,7 @@ from ansys.fluent.core.solver import (
     Solution,
     VelocityInlet,
 )
+from ansys.units import VariableCatalog
 
 # %%
 # Launch Fluent session in solver mode
@@ -152,7 +153,9 @@ graphics.picture.save_picture(file_name="modeling_solidification_1.png")
 # ----------------
 solver_general_settings = General(solver)
 
-solver_general_settings.solver.two_dim_space.set_state("swirl")
+solver_general_settings.solver.two_dim_space.set_state(
+    solver_general_settings.solver.two_dim_space.SWIRL
+)
 
 solver_general_settings.operating_conditions.gravity.set_state(
     {
@@ -170,7 +173,7 @@ solver_general_settings.operating_conditions.gravity.set_state(
 
 setup = Setup(solver)
 
-setup.models.viscous.model.set_state("laminar")
+setup.models.viscous.model.set_state(setup.models.viscous.model.LAMINAR)
 
 # Enable the Solidification/Melting
 solver.tui.define.models.solidification_melting(
@@ -182,7 +185,9 @@ solver.tui.define.models.solidification_melting(
 # ---------------
 materials = Materials(solver)
 
-materials.database.copy_by_name(type="fluid", name="air", new_name="liquid-metal")
+materials.database.copy_by_name(
+    type=materials.database.copy_by_name.type.FLUID, name="air", new_name="liquid-metal"
+)
 
 materials.fluid["liquid-metal"] = {
     "density": {
@@ -219,7 +224,9 @@ inlet.thermal.temperature.value.set_state(1300)  # K
 # Outlet: solid pull-out (velocity inlet with axial + swirl)
 outlet = VelocityInlet(solver, name="outlet")
 
-outlet.momentum.velocity_specification_method.set_state("Components")
+outlet.momentum.velocity_specification_method.set_state(
+    outlet.momentum.velocity_specification_method.COMPONENTS
+)
 outlet.momentum.swirl_angular_velocity.set_state(1)  # rad/s
 outlet.momentum.velocity_components.set_state([0.001, 0, 0])  # Axial = 0.001 m/s
 outlet.thermal.temperature.value.set_state(500)  # K
@@ -300,7 +307,7 @@ results.custom_field_functions.create(
 initialize.patch.calculate_patch(
     cell_zones=["fluid"],
     variable="x-pull-velocity",
-    reference_frame="Relative to Cell Zone",
+    reference_frame=initialize.patch.calculate_patch.reference_frame.RELATIVE_TO_CELL_ZONE,
     use_custom_field_function=True,
     custom_field_function_name="omegar",
     value=0.001,
@@ -310,7 +317,7 @@ initialize.patch.calculate_patch(
 initialize.patch.calculate_patch(
     cell_zones=["fluid"],
     variable="z-pull-velocity",
-    reference_frame="Relative to Cell Zone",
+    reference_frame=initialize.patch.calculate_patch.reference_frame.RELATIVE_TO_CELL_ZONE,
     use_custom_field_function=True,
     custom_field_function_name="omegar",
 )
@@ -335,7 +342,7 @@ calculation.iterate(iter_count=20)
 temp_contour = Contour(solver, new_instance_name="temperature_contour")
 
 temp_contour.coloring.option.set_state("banded")
-temp_contour.field.set_state("temperature")
+temp_contour.field.set_state(VariableCatalog.TEMPERATURE)
 temp_contour.display()
 
 graphics.views.restore_view(view_name="front")
@@ -350,7 +357,7 @@ graphics.picture.save_picture(file_name="modeling_solidification_2.png")
 
 mushy_temp = Contour(solver, new_instance_name="temperature-mushy")
 mushy_temp.coloring.option.set_state("banded")
-mushy_temp.field.set_state("temperature")
+mushy_temp.field.set_state(VariableCatalog.TEMPERATURE)
 mushy_temp.range_option.set_state(
     {
         "option": "auto-range-off",
@@ -377,7 +384,7 @@ solver.settings.file.write_case_data(file_name="steady_state")
 # Enable transient flow and heat transfer
 # ---------------------------------------
 solver_general_settings.solver.time.set_state(
-    "unsteady-1st-order"
+    solver_general_settings.solver.time.UNSTEADY_1ST_ORDER
 )  # First-order implicit
 
 controls.equations.set_state({"flow": True, "w-swirl": True})

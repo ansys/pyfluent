@@ -27,6 +27,14 @@ Mixing Tank Workflow
 -------------------------------------------
 """
 
+import fnmatch
+import os
+import platform
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
+from ansys.units import VariableCatalog
+
 #############################################################################################################
 # Overview
 # ===========================================================================================================
@@ -70,12 +78,6 @@ Mixing Tank Workflow
 # Import required libraries/modules
 # ===========================================================================================================
 
-import fnmatch
-import os
-import platform
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
 
 #############################################################################################################
 # Launch Fluent session with meshing mode and print Fluent version
@@ -141,7 +143,7 @@ solver_session = session.switch_to_solver()
 y_mid_plane = solver_session.settings.results.surfaces.plane_surface.create(
     name="mid_plane"
 )
-y_mid_plane.method.set_state("zx-plane")
+y_mid_plane.method.set_state(y_mid_plane.method.ZX_PLANE)
 y_mid_plane.y.set_state(0)
 y_mid_plane.display()
 
@@ -149,11 +151,13 @@ y_mid_plane.display()
 # Access the graphics object
 graphics = solver_session.settings.results.graphics
 # Set the hardcopy format for saving the image
-graphics.picture.driver_options.hardcopy_format.set_state("png")
+graphics.picture.driver_options.hardcopy_format.set_state(
+    graphics.picture.driver_options.hardcopy_format.PNG
+)
 
 # View settings
 geom_view = graphics.views.display_states.create("geom_view")
-geom_view.front_faces_transparent.set_state("enable")
+geom_view.front_faces_transparent.set_state(geom_view.front_faces_transparent.ENABLE)
 geom_view.view_name.set_state("top")
 
 # Get the list of all walls
@@ -166,7 +170,7 @@ mesh_object.surfaces_list.set_state(filtered_walls_to_display)
 mesh_object.options.edges.set_state(False)
 
 mesh_object.display_state_name.set_state(geom_view.name())
-mesh_object.coloring.option.set_state("manual")
+mesh_object.coloring.option.set_state(mesh_object.coloring.option.MANUAL)
 mesh_object.display()
 graphics.views.auto_scale()
 
@@ -185,7 +189,7 @@ graphics.picture.save_picture(
     file_name="mixing_tank_mesh.png",
 )
 
-geom_view.front_faces_transparent.set_state("disable")
+geom_view.front_faces_transparent.set_state(geom_view.front_faces_transparent.DISABLE)
 
 # %%
 # .. image:: ../../_static/mixing_tank_mesh.png
@@ -218,7 +222,8 @@ solver_session.settings.setup.general.operating_conditions.gravity.components.se
 # Define Materials
 # ===========================================================================================================
 solver_session.settings.setup.materials.database.copy_by_name(
-    type="fluid", name="water-liquid"
+    type=solver_session.settings.setup.materials.database.copy_by_name.type.FLUID,
+    name="water-liquid",
 )
 fluid_mat = solver_session.settings.setup.materials.fluid["water-liquid"]
 fluid_mat.density.value.set_state(water_density)
@@ -260,7 +265,9 @@ wall_shaft = [wall for wall in all_walls if "shaft" in wall]
 for wall in wall_shaft:
     print(wall)
     wall_boundary = solver_session.settings.setup.boundary_conditions.wall[wall]
-    wall_boundary.momentum.wall_motion.set_state("Moving Wall")
+    wall_boundary.momentum.wall_motion.set_state(
+        wall_boundary.momentum.wall_motion.MOVING_WALL
+    )
     wall_boundary.momentum.relative.set_state(False)
     wall_boundary.momentum.rotating.set_state(True)
     wall_boundary.momentum.rotation_axis_direction.set_state([0, 0, -1])
@@ -270,12 +277,17 @@ for wall in wall_shaft:
 liquid_level_bc = solver_session.settings.setup.boundary_conditions.wall[
     "wall_liquid_level"
 ]
-liquid_level_bc.momentum.wall_motion.set_state("Stationary Wall")
-liquid_level_bc.momentum.shear_condition.set_state("Specified Shear")
+liquid_level_bc.momentum.wall_motion.set_state(
+    liquid_level_bc.momentum.wall_motion.STATIONARY_WALL
+)
+liquid_level_bc.momentum.shear_condition.set_state(
+    liquid_level_bc.momentum.shear_condition.SPECIFIED_SHEAR
+)
 
 # Change the Zone type for internal walls to interior
 solver_session.settings.setup.boundary_conditions.set_zone_type(
-    zone_list=["fluid_mrf_1-fluid_tank"], new_type="interior"
+    zone_list=["fluid_mrf_1-fluid_tank"],
+    new_type=solver_session.settings.setup.boundary_conditions.set_zone_type.new_type.INTERIOR,
 )
 
 #############################################################################################################
@@ -310,8 +322,10 @@ residuals_options.equations["omega"].absolute_criteria.set_state(0.0001)
 
 # Initialize the solution
 initialization = solver_session.settings.solution.initialization
-initialization.reference_frame.set_state("absolute")
-initialization.initialization_type.set_state("standard")
+initialization.reference_frame.set_state(initialization.reference_frame.ABSOLUTE)
+initialization.initialization_type.set_state(
+    initialization.initialization_type.STANDARD
+)
 initialization.standard_initialize()
 
 
@@ -324,8 +338,10 @@ volume_avg_vmag_report_def = (
     solver_session.settings.solution.report_definitions.volume.create("volume-avg-vmag")
 )
 volume_avg_vmag_report_def.report_type.allowed_values()  # output the allowed values for report type
-volume_avg_vmag_report_def.report_type.set_state("volume-average")
-volume_avg_vmag_report_def.field.set_state("velocity-magnitude")
+volume_avg_vmag_report_def.report_type.set_state(
+    volume_avg_vmag_report_def.report_type.VOLUME_AVERAGE
+)
+volume_avg_vmag_report_def.field.set_state(VariableCatalog.VELOCITY_MAGNITUDE)
 volume_avg_vmag_report_def.cell_zones.set_state(fluid_cell_zones)
 
 # Report plot
@@ -349,7 +365,9 @@ torque_report_def = solver_session.settings.solution.report_definitions.moment.c
     "torque_imp_walls"
 )
 torque_report_def.report_output_type.allowed_values()  # output the allowed values for report output type
-torque_report_def.report_output_type.set_state("Moment")
+torque_report_def.report_output_type.set_state(
+    torque_report_def.report_output_type.MOMENT
+)
 filtered_walls = fnmatch.filter(all_walls, "wall_impeller*")
 torque_report_def.zones.set_state(filtered_walls)
 
@@ -371,8 +389,12 @@ average_dissipation_rate_report_def = (
         "average-dissipation-rate"
     )
 )
-average_dissipation_rate_report_def.report_type.set_state("volume-average")
-average_dissipation_rate_report_def.field.set_state("turb-diss-rate")
+average_dissipation_rate_report_def.report_type.set_state(
+    average_dissipation_rate_report_def.report_type.VOLUME_AVERAGE
+)
+average_dissipation_rate_report_def.field.set_state(
+    VariableCatalog.TURBULENT_DISSIPATION_RATE
+)
 average_dissipation_rate_report_def.cell_zones.set_state(fluid_cell_zones)
 
 maximum_dissipation_rate_report_def = (
@@ -380,8 +402,12 @@ maximum_dissipation_rate_report_def = (
         "maximum-dissipation-rate"
     )
 )
-maximum_dissipation_rate_report_def.report_type.set_state("volume-max")
-maximum_dissipation_rate_report_def.field.set_state("turb-diss-rate")
+maximum_dissipation_rate_report_def.report_type.set_state(
+    maximum_dissipation_rate_report_def.report_type.VOLUME_MAX
+)
+maximum_dissipation_rate_report_def.field.set_state(
+    VariableCatalog.TURBULENT_DISSIPATION_RATE
+)
 maximum_dissipation_rate_report_def.cell_zones.set_state(fluid_cell_zones)
 
 # Average and maximum strain rate report definitions
@@ -390,8 +416,10 @@ average_strain_rate_report_def = (
         "average-strain-rate"
     )
 )
-average_strain_rate_report_def.report_type.set_state("volume-average")
-average_strain_rate_report_def.field.set_state("strain-rate-mag")
+average_strain_rate_report_def.report_type.set_state(
+    average_strain_rate_report_def.report_type.VOLUME_AVERAGE
+)
+average_strain_rate_report_def.field.set_state(VariableCatalog.STRAIN_RATE)
 average_strain_rate_report_def.cell_zones.set_state(fluid_cell_zones)
 
 
@@ -400,8 +428,10 @@ maximum_strain_rate_report_def = (
         "maximum-strain-rate"
     )
 )
-maximum_strain_rate_report_def.report_type.set_state("volume-max")
-maximum_strain_rate_report_def.field.set_state("strain-rate-mag")
+maximum_strain_rate_report_def.report_type.set_state(
+    maximum_strain_rate_report_def.report_type.VOLUME_MAX
+)
+maximum_strain_rate_report_def.field.set_state(VariableCatalog.STRAIN_RATE)
 maximum_strain_rate_report_def.cell_zones.set_state(fluid_cell_zones)
 
 #############################################################################################################
@@ -414,7 +444,8 @@ run_calculation.iter_count.set_state(500)
 
 # Write the case file
 solver_session.settings.file.write(
-    file_type="case", file_name="mixing_tank_final.cas.h5"
+    file_type=solver_session.settings.file.write.file_type.CASE,
+    file_name="mixing_tank_final.cas.h5",
 )
 # Run the calculation
 run_calculation.calculate()
@@ -425,14 +456,16 @@ run_calculation.calculate()
 
 # Set View
 contour_view = graphics.views.display_states.create("contour_view")
-contour_view.front_faces_transparent.set_state("disable")
+contour_view.front_faces_transparent.set_state(
+    contour_view.front_faces_transparent.DISABLE
+)
 contour_view.view_name.set_state("top")
 
 # Define the contour for velocity magnitude
 velocity_contour = solver_session.settings.results.graphics.contour.create(
     name="velocity-contour"
 )
-velocity_contour.field.set_state("velocity-magnitude")
+velocity_contour.field.set_state(VariableCatalog.VELOCITY_MAGNITUDE)
 velocity_contour.surfaces_list.set_state(["mid_plane"])
 velocity_contour.display_state_name.set_state(contour_view.name())
 velocity_contour.display()
@@ -451,7 +484,8 @@ graphics.picture.save_picture(file_name="mixing_tank_velocity_contour.png")
 # Save the case file
 # ===========================================================================================================
 solver_session.settings.file.write(
-    file_type="case-data", file_name="mixing_tank_final.cas.h5"
+    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
+    file_name="mixing_tank_final.cas.h5",
 )
 
 #############################################################################################################

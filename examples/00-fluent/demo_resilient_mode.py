@@ -165,7 +165,7 @@ def mixing_elbow(ui_mode: str, auto: bool, failover: bool) -> None:
         chapter(1, "Undo and redo", auto)
         step("Switch the viscous model to laminar, then undo, redo and undo again.")
         show("viscous model", viscous.model())
-        viscous.model.set_state("laminar")
+        viscous.model.set_state(viscous.model.LAMINAR)
         show("viscous model", viscous.model())
         resilient.undo()
         show("after undo", viscous.model())
@@ -184,14 +184,14 @@ def mixing_elbow(ui_mode: str, auto: bool, failover: bool) -> None:
         energy.enabled.set_state(True)
         cold_velocity.value.set_state(0.4)
         cold_turbulence.turbulence_specification.set_state(
-            "Intensity and Hydraulic Diameter"
+            cold_turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
         )
         cold_turbulence.turbulent_intensity.set_state(0.05)
         cold_turbulence.hydraulic_diameter.set_state("4 [in]")
         cold_inlet.thermal.temperature.value.set_state(293.15)
         hot_velocity.value.set_state(1.2)
         hot_turbulence.turbulence_specification.set_state(
-            "Intensity and Hydraulic Diameter"
+            hot_turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
         )
         hot_turbulence.hydraulic_diameter.set_state("1 [in]")
         hot_inlet.thermal.temperature.value.set_state(313.15)
@@ -287,15 +287,19 @@ def setup_solidification(solver) -> None:
     # Aliasing reused objects:
     outlet_momentum = outlet.momentum
 
-    general.solver.two_dim_space.set_state("swirl")
+    general.solver.two_dim_space.set_state(general.solver.two_dim_space.SWIRL)
     general.operating_conditions.gravity.set_state(
         {"enable": True, "components": [-9.81]}
     )
-    viscous.model.set_state("laminar")
+    viscous.model.set_state(viscous.model.LAMINAR)
     solver.tui.define.models.solidification_melting(
         "yes", "constant", "100000", "yes", "no"
     )
-    materials.database.copy_by_name(type="fluid", name="air", new_name="liquid-metal")
+    materials.database.copy_by_name(
+        type=materials.database.copy_by_name.type.FLUID,
+        name="air",
+        new_name="liquid-metal",
+    )
     materials.fluid["liquid-metal"] = {
         "density": {
             "polynomial": {"coefficients": [8000, -0.1], "function_of": "temperature"},
@@ -311,7 +315,9 @@ def setup_solidification(solver) -> None:
     fluid.general.material.set_state("liquid-metal")
     inlet.momentum.velocity_magnitude.value.set_state(0.00101)
     inlet.thermal.temperature.value.set_state(1300)
-    outlet_momentum.velocity_specification_method.set_state("Components")
+    outlet_momentum.velocity_specification_method.set_state(
+        outlet_momentum.velocity_specification_method.COMPONENTS
+    )
     outlet_momentum.swirl_angular_velocity.set_state(1)
     outlet_momentum.velocity_components.set_state([0.001, 0, 0])
     outlet.thermal.temperature.value.set_state(500)
@@ -397,7 +403,7 @@ def solidification(ui_mode: str, auto: bool) -> None:
         # Aliasing reused objects:
         transient_controls = run_calculation.transient_controls
 
-        general.solver.time.set_state("unsteady-1st-order")
+        general.solver.time.set_state(general.solver.time.UNSTEADY_1ST_ORDER)
         controls.equations.set_state({"flow": True, "w-swirl": True})
         controls.under_relaxation.set_state({"delh": 0.1})
         transient_controls.time_step_size.set_state(0.1)

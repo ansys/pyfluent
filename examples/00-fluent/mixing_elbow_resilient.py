@@ -81,13 +81,17 @@ hot_turbulence = hot_inlet.turbulence
 
 energy.enabled.set_state(True)
 cold_inlet.momentum.velocity_magnitude.value.set_state(0.4)
-cold_turbulence.turbulence_specification.set_state("Intensity and Hydraulic Diameter")
+cold_turbulence.turbulence_specification.set_state(
+    cold_turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
+)
 turbulent_intensity.set_state(0.05)
 cold_turbulence.hydraulic_diameter.set_state("4 [in]")
 cold_inlet.thermal.temperature.value.set_state(293.15)
 
 hot_inlet.momentum.velocity_magnitude.value.set_state(1.2)
-hot_turbulence.turbulence_specification.set_state("Intensity and Hydraulic Diameter")
+hot_turbulence.turbulence_specification.set_state(
+    hot_turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
+)
 hot_turbulence.hydraulic_diameter.set_state("1 [in]")
 hot_inlet.thermal.temperature.value.set_state(313.15)
 
