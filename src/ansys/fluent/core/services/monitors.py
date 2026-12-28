@@ -21,45 +21,83 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""High-level monitor wrappers.
+"""Read monitor details from Fluent.
 
-This module owns the business-logic layer on top of the Monitor gRPC
-service. The grpc service implementation lives in:
-
-* ``ansys.fluent.core._grpc_services.monitor_service`` (v1 proto API)
-* ``ansys.fluent.core._grpc_services.monitor_service_v0`` (v0 proto API)
+Use ``solver_session.monitors`` (:ref:`MonitorsManager <ref_monitor_manager>`)
+to read or plot collected values or receive live updates.
 """
 
 from ansys.fluent.core.services.abstract_monitors import AbstractMonitor
 
 
 class Monitor(AbstractMonitor):
-    """Monitor backed by the Monitor gRPC service."""
+    """Access Fluent's monitor information and data stream directly."""
 
     def __init__(self, service):
         """Initialize Monitor."""
         self.service = service
 
     def get_monitors_info(self) -> dict:
-        """Get monitors information.
+        """List plot details, such as titles, axis labels, and curve names.
 
-        Parameters
-        ----------
-        None
+        For a single property, use
+        :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_prop`
+        on your solver session's monitor manager.
 
         Returns
         -------
         dict
-            Dictionary containing the monitors information.
+            A dictionary with one entry per monitor set, or an empty dictionary
+            if Fluent reports no sets. These entries describe the plots, not
+            the values collected during the calculation.
+
+        Notes
+        -----
+        Each entry can contain the following details:
+
+        * ``name``: The monitor-set name, also used as its key in the dictionary.
+        * ``title``: Plot title.
+        * ``xlabel`` and ``ylabel``: Horizontal and vertical axis labels.
+        * ``monitors``: Names of the curves on the plot.
+        * ``frequency``: How often Fluent records a value, given as text
+          (for example, ``"1"``).
+        * ``type``: What the plot tracks, such as residuals or solution values.
+        * ``axis``: What the horizontal axis represents, such as iterations or time.
+        * ``unitinfo``: Unit details, such as the unit name and its conversion
+          factor and offset.
+
+        Fluent can leave out details, for example ``"monitors"`` for a set
+        without curves. The text used for ``"type"`` and ``"axis"`` can also
+        vary. For example, the iteration axis is ``"Iteration"`` with the
+        v0 protocol and ``"XAXIS_TYPE_ITERATION"`` with v1.
+
+        Examples
+        --------
+        A residual set might be reported as:
+
+        .. code-block:: python
+
+            {
+                "residual": {
+                    "name": "residual",
+                    "xlabel": "Iterations",
+                    "monitors": ["continuity", "x-velocity"],
+                }
+            }
         """
         return self.service.get_monitors_info()
 
     def begin_streaming(self, request, started_evt, id, stream_begin_method):
-        """Begin streaming from Fluent."""
+        """Return a generator of raw protobuf responses.
+
+        Iterating the generator opens the named RPC (normally
+        ``"BeginStreaming"``) and sets ``started_evt``. Use the same stream
+        ``id`` and method name to end the stream.
+        """
         return self.service.begin_streaming(
             request, started_evt, id=id, stream_begin_method=stream_begin_method
         )
 
     def end_streaming(self, id, stream_begin_method) -> None:
-        """End streaming from Fluent."""
+        """Cancel and remove the stream registered under the given ID and method."""
         self.service.end_streaming(id, stream_begin_method)

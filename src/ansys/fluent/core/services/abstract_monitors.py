@@ -27,19 +27,15 @@ from abc import ABC, abstractmethod
 
 
 class AbstractMonitor(ABC):
-    """Abstract base class for the health check."""
+    """Abstract base class for monitor metadata providers."""
 
     @abstractmethod
     def get_monitors_info(self) -> dict:
-        """Get monitors information.
-
-        Parameters
-        ----------
-        None
+        """Get monitor-set metadata, not streamed samples.
 
         Returns
         -------
         dict
-            Dictionary containing the monitors information.
+            Metadata dictionaries keyed by monitor-set name.
         """
         pass

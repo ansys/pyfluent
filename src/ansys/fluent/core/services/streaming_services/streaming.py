@@ -55,21 +55,22 @@ class StreamingService:
             return self._streaming
 
     def register_callback(self, callback: Callable, *args, **kwargs) -> str:
-        """Register the callback.
+        """Register a function to call when updates arrive.
 
         Parameters
         ----------
         callback : Callable
-            Callback to register.
+            Function to call.
         args : Any
-            Arguments.
+            Positional arguments to pass to the function.
         kwargs : Any
-            Keyword arguments.
+            Keyword arguments to pass to the function.
 
         Returns
         -------
         str
-            Registered callback ID.
+            ID to pass to ``unregister_callback()`` when you no longer want
+            the function to be called.
         """
         with self._lock:
             callback_id = f"{next(self._service_callback_id)}"
@@ -77,7 +78,7 @@ class StreamingService:
             return callback_id
 
     def unregister_callback(self, callback_id: str):
-        """Unregister the callback.
+        """Stop calling a registered function without stopping updates.
 
         Parameters
         ----------

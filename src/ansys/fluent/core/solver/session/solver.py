@@ -128,8 +128,8 @@ class Solver(BaseSession, settings_root.root if TYPE_CHECKING else object):
         Field data container (``solution_variable_info``,
         ``solution_variable_data``, ``reduction``, ``field_data``).
     monitors : MonitorsManager
-        Residual and report-definition monitors; auto-refreshed on
-        solution events. See the :ref:`monitors API <ref_ansys_fluent_core_services_monitors>` for details.
+        Read streamed residuals and report-definition values through the
+        :ref:`MonitorsManager API <ref_monitor_manager>`.
     system_coupling : SystemCoupling
         System Coupling co-simulation integration object.
     scheme : SchemeInterpreter

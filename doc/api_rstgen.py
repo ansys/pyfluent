@@ -33,12 +33,17 @@ SKIP_FILES = {
     "workflow",
 }
 
+MONITOR_STREAMING_MODULE = (
+    "ansys.fluent.core.services.streaming_services.monitor_streaming"
+)
+
 # Modules documented on standalone pages that are reachable through
 # cross-references from docstrings but kept out of the API reference toctree.
 HIDDEN_MODULES = (
     "ansys.fluent.core.workflow",
     "ansys.fluent.core.services.events",
     "ansys.fluent.core.services.monitors",
+    MONITOR_STREAMING_MODULE,
     "ansys.fluent.core.services.health_check",
     "ansys.fluent.core.services.application_runtime",
     "ansys.fluent.core.services.scheme_interpreter",
@@ -73,6 +78,8 @@ def _write_common_options(rst_file, module_name):
         "    :special-members: __init__, __new__\n"
         "    :autosummary:\n"
     )
+    if module_name == MONITOR_STREAMING_MODULE:
+        rst_file.write("    :inherited-members:\n")
 
 
 def _write_api_page(rst_file, module_name):
@@ -131,6 +138,8 @@ def _write_hidden_pages():
         output_path = output_directory / f"{module_name.replace('.', '_')}.rst"
         with output_path.open("w", encoding="utf8") as rst_file:
             rst_file.write(":orphan:\n\n")
+            if module_name == MONITOR_STREAMING_MODULE:
+                rst_file.write(".. _ref_monitor_manager:\n\n")
             _write_api_page(rst_file, module_name)
 
 
