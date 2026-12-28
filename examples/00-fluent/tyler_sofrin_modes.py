@@ -154,7 +154,9 @@ print(session.get_fluent_version())
 # .. note::
 #   The dat file should correspond to the already completed DFT simulation.
 
-session.settings.file.read(file_type="case-data", file_name=import_filename)
+session.settings.file.read(
+    file_type=session.settings.file.read.file_type.CASE_DATA, file_name=import_filename
+)
 
 #######################################################################################
 # Define User constant/variables

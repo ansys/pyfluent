@@ -66,6 +66,7 @@ import platform
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
 from ansys.fluent.visualization import Contour, GraphicsWindow
+from ansys.units import VariableCatalog
 
 #######################################################################################
 # Launch Fluent session with meshing mode and print Fluent version
@@ -264,8 +265,12 @@ inlet_area = 0.11203202
 # Define Materials
 # =====================================================================================
 session.tui.define.materials.change_create("air", "air", "yes", "constant", density)
-session.settings.setup.models.viscous.model.set_state("k-epsilon")
-session.settings.setup.models.viscous.k_epsilon_model.set_state("realizable")
+session.settings.setup.models.viscous.model.set_state(
+    session.settings.setup.models.viscous.model.K_EPSILON
+)
+session.settings.setup.models.viscous.k_epsilon_model.set_state(
+    session.settings.setup.models.viscous.k_epsilon_model.REALIZABLE
+)
 session.settings.setup.models.viscous.options.curvature_correction.set_state(True)
 
 #######################################################################################
@@ -339,7 +344,9 @@ session.settings.solution.monitor.report_plots["cd-mon1"] = {"report_defs": ["cd
 # =====================================================================================
 
 session.settings.solution.run_calculation.iter_count.set_state(5)
-session.settings.solution.initialization.initialization_type.set_state("standard")
+session.settings.solution.initialization.initialization_type.set_state(
+    session.settings.solution.initialization.initialization_type.STANDARD
+)
 session.settings.solution.initialization.standard_initialize()
 session.settings.solution.run_calculation.iterate(iter_count=5)
 
@@ -347,7 +354,9 @@ session.settings.solution.run_calculation.iterate(iter_count=5)
 # Post-Processing Workflow
 # =====================================================================================
 session.settings.results.surfaces.iso_surface.create(name="xmid")
-session.settings.results.surfaces.iso_surface["xmid"].field.set_state("x-coordinate")
+session.settings.results.surfaces.iso_surface["xmid"].field.set_state(
+    VariableCatalog.POSITION_X
+)
 session.settings.results.surfaces.iso_surface["xmid"] = {"iso_values": [0]}
 
 contour1 = Contour(solver=session, field="velocity-magnitude", surfaces=["xmid"])
@@ -384,7 +393,10 @@ disp2.show()
 #######################################################################################
 # Save the case file
 # =====================================================================================
-session.settings.file.write(file_type="case-data", file_name="ahmed_body_final.cas.h5")
+session.settings.file.write(
+    file_type=session.settings.file.write.file_type.CASE_DATA,
+    file_name="ahmed_body_final.cas.h5",
+)
 
 #######################################################################################
 # Close the session
