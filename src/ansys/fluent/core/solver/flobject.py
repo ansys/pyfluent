@@ -1391,7 +1391,9 @@ class Textual(Property):
         Raises
         ------
         TypeError
-            If state is not a string.
+            If the state type is unsupported or an expression quantity is not scalar.
+        ValueError
+            If an expression quantity has a nonfinite value.
         """
         if isinstance(
             state, ansys.units.Quantity
@@ -3239,6 +3241,8 @@ class AllowedValuesMixin:
         ------
         InactiveObjectError
             If any attribute is queried when the object is not active.
+        PyFluentUserWarning
+            If the allowed-values query raises a PyFluent user warning.
         """
         try:
             return self.get_attr(_InlineConstants.allowed_values, list)
