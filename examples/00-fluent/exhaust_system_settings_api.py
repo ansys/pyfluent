@@ -586,8 +586,8 @@ solver_session.settings.mesh.check()
 
 viscous = solver_session.settings.setup.models.viscous
 
-viscous.model.set_state("k-omega")
-viscous.k_omega_model.set_state("sst")
+viscous.model.set_state(viscous.model.K_OMEGA)
+viscous.k_omega_model.set_state(viscous.k_omega_model.SST)
 
 ###############################################################################
 # Set velocity and turbulence boundary conditions for first inlet
@@ -653,7 +653,7 @@ solver_session.settings.solution.run_calculation.iterate(iter_count=100)
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 solver_session.settings.file.write(
-    file_type="case-data",
+    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
     file_name="exhaust_system.cas.h5",
 )
 

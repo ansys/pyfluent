@@ -28,6 +28,16 @@ Impeller-Volute simulation using the Frozen Rotor Approach
 """
 
 ################################################################################################################
+# Import required libraries/modules
+# ==============================================================================================================
+import math
+import os
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
+from ansys.units import VariableCatalog
+
+################################################################################################################
 # Objective
 # ==============================================================================================================
 #
@@ -76,14 +86,6 @@ Impeller-Volute simulation using the Frozen Rotor Approach
 # It requires Ansys Fluent version 2025 R2 or later, as it uses features that are not available in
 # earlier versions.
 
-################################################################################################################
-# Import required libraries/modules
-# ==============================================================================================================
-import math
-import os
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
 
 ################################################################################################################
 # Download the mesh file
@@ -164,7 +166,9 @@ mesh_object.options.edges.set_state(True)
 
 
 # Set the hardcopy format for saving the image
-graphics.picture.driver_options.hardcopy_format.set_state("png")
+graphics.picture.driver_options.hardcopy_format.set_state(
+    graphics.picture.driver_options.hardcopy_format.PNG
+)
 
 graphics.views.restore_view(view_name="front")
 mesh_object.display()
@@ -196,14 +200,15 @@ solver_session.settings.setup.general.units.set_units(
 # Models setting
 viscous = solver_session.settings.setup.models.viscous
 viscous = solver_session.settings.setup.models.viscous
-viscous.model.set_state("k-omega")
-viscous.k_omega_model.set_state("sst")
+viscous.model.set_state(viscous.model.K_OMEGA)
+viscous.k_omega_model.set_state(viscous.k_omega_model.SST)
 
 ################################################################################################################
 # Define Materials
 # ==============================================================================================================
 solver_session.settings.setup.materials.database.copy_by_name(
-    type="fluid", name="water-liquid"
+    type=solver_session.settings.setup.materials.database.copy_by_name.type.FLUID,
+    name="water-liquid",
 )
 
 ################################################################################################################
@@ -233,18 +238,18 @@ volute_cell_zone.general.material.set_state("water-liquid")
 impeller_hub = solver_session.settings.setup.boundary_conditions.wall[
     "impeller-hub"
 ].momentum
-impeller_hub.wall_motion.set_state("Moving Wall")
-impeller_hub.relative.set_state("Relative to Adjacent Cell Zone")
-impeller_hub.velocity_spec.set_state("Rotational")
+impeller_hub.wall_motion.set_state(impeller_hub.wall_motion.MOVING_WALL)
+impeller_hub.relative.set_state(impeller_hub.relative.RELATIVE_TO_ADJACENT_CELL_ZONE)
+impeller_hub.velocity_spec.set_state(impeller_hub.velocity_spec.ROTATIONAL)
 
 #  inblock-shroud
 
 inblock_shroud = solver_session.settings.setup.boundary_conditions.wall[
     "inblock-shroud"
 ].momentum
-inblock_shroud.wall_motion.set_state("Moving Wall")
-inblock_shroud.relative.set_state("Absolute")
-inblock_shroud.velocity_spec.set_state("Rotational")
+inblock_shroud.wall_motion.set_state(inblock_shroud.wall_motion.MOVING_WALL)
+inblock_shroud.relative.set_state(inblock_shroud.relative.ABSOLUTE)
+inblock_shroud.velocity_spec.set_state(inblock_shroud.velocity_spec.ROTATIONAL)
 
 ################################################################################################################
 # Define Boundary Conditions
@@ -258,7 +263,8 @@ pressure_inlet.momentum.supersonic_or_initial_gauge_pressure.value.set_state(-10
 
 # It seems, need to change the boundary condition to mass flow outlet
 solver_session.settings.setup.boundary_conditions.set_zone_type(
-    zone_list=["mass-flow-inlet-11"], new_type="mass-flow-outlet"
+    zone_list=["mass-flow-inlet-11"],
+    new_type=solver_session.settings.setup.boundary_conditions.set_zone_type.new_type.MASS_FLOW_OUTLET,
 )
 # Outlet Boundary Condition
 
@@ -272,22 +278,22 @@ mass_flow_outlet.momentum.mass_flow_rate.value.set_state(90)  # kg/s
 # enable the turbo models
 solver_session.settings.setup.turbo_models.enabled.set_state(True)
 
-impeller_volute_interface = (
-    solver_session.settings.setup.mesh_interfaces.turbo_create.create(
-        adjacent_cell_zone_1="impeller",
-        adjacent_cell_zone_2="volute",
-        mesh_interface_name="imp-volute-interface",
-        turbo_choice="No-Pitch-Scale",
-        zone1="interface-impeller-outlet",
-        zone2="interface-volute-inlet",
-    )
+impeller_volute_interface = solver_session.settings.setup.mesh_interfaces.turbo_create.create(
+    adjacent_cell_zone_1="impeller",
+    adjacent_cell_zone_2="volute",
+    mesh_interface_name="imp-volute-interface",
+    turbo_choice=solver_session.settings.setup.mesh_interfaces.turbo_create.create.turbo_choice.NO_PITCH_SCALE,
+    zone1="interface-impeller-outlet",
+    zone2="interface-volute-inlet",
 )
 
 ################################################################################################################
 # Define Solver Settings
 # ==============================================================================================================
 methods = solver_session.settings.solution.methods
-methods.spatial_discretization.gradient_scheme.set_state("green-gauss-node-based")
+methods.spatial_discretization.gradient_scheme.set_state(
+    methods.spatial_discretization.gradient_scheme.GREEN_GAUSS_NODE_BASED
+)
 methods.high_order_term_relaxation.enable.set_state(True)
 
 ################################################################################################################
@@ -308,9 +314,11 @@ pump_head.output_parameter.set_state(True)
 outlet_pressure_report_def = (
     solver_session.settings.solution.report_definitions.surface.create("p-out")
 )
-outlet_pressure_report_def.report_type.set_state("surface-massavg")
+outlet_pressure_report_def.report_type.set_state(
+    outlet_pressure_report_def.report_type.SURFACE_MASSAVG
+)
 outlet_pressure_report_def.surface_names.set_state(["mass-flow-inlet-11"])
-outlet_pressure_report_def.field.set_state("total-pressure")
+outlet_pressure_report_def.field.set_state(VariableCatalog.TOTAL_PRESSURE)
 outlet_pressure_report_def.per_surface.set_state(False)
 
 outlet_pressure_report_plot = (
@@ -327,9 +335,11 @@ outlet_pressure_report_file.report_defs.set_state("p-out")
 inlet_pressure_report_def = (
     solver_session.settings.solution.report_definitions.surface.create("p-in")
 )
-inlet_pressure_report_def.report_type.set_state("surface-massavg")
+inlet_pressure_report_def.report_type.set_state(
+    inlet_pressure_report_def.report_type.SURFACE_MASSAVG
+)
 inlet_pressure_report_def.surface_names.set_state(["inlet"])
-inlet_pressure_report_def.field.set_state("total-pressure")
+inlet_pressure_report_def.field.set_state(VariableCatalog.TOTAL_PRESSURE)
 inlet_pressure_report_def.per_surface.set_state(False)
 
 
@@ -358,9 +368,11 @@ pump_head_report_file.report_defs.set_state("pump-head")
 blade_pressure_report_def = (
     solver_session.settings.solution.report_definitions.surface.create("p-blade")
 )
-blade_pressure_report_def.report_type.set_state("surface-massavg")
+blade_pressure_report_def.report_type.set_state(
+    blade_pressure_report_def.report_type.SURFACE_MASSAVG
+)
 blade_pressure_report_def.surface_names.set_state(["blade"])
-blade_pressure_report_def.field.set_state("pressure")
+blade_pressure_report_def.field.set_state(VariableCatalog.PRESSURE)
 blade_pressure_report_def.per_surface.set_state(False)
 
 
@@ -368,7 +380,7 @@ blade_pressure_report_def.per_surface.set_state(False)
 # Initialization and run solver
 # ==============================================================================================================
 initialization = solver_session.settings.solution.initialization
-initialization.reference_frame.set_state("absolute")
+initialization.reference_frame.set_state(initialization.reference_frame.ABSOLUTE)
 initialization.hybrid_init_options.general_settings.initialization_options.initial_pressure.set_state(
     (True)
 )
@@ -383,7 +395,8 @@ run_calculation.iter_count.set_state(200)
 
 # Write the case file
 solver_session.settings.file.write(
-    file_type="case", file_name="pump_voulte_setup.cas.h5"
+    file_type=solver_session.settings.file.write.file_type.CASE,
+    file_name="pump_voulte_setup.cas.h5",
 )
 # Run the calculation
 run_calculation.calculate()
@@ -396,7 +409,7 @@ run_calculation.calculate()
 z_mid_plane = solver_session.settings.results.surfaces.plane_surface.create(
     name="z_mid_plane"
 )
-z_mid_plane.method.set_state("xy-plane")
+z_mid_plane.method.set_state(z_mid_plane.method.XY_PLANE)
 z_mid_plane.z.set_state(-0.015)
 z_mid_plane.display()
 
@@ -404,7 +417,7 @@ z_mid_plane.display()
 pressure_contour = solver_session.settings.results.graphics.contour.create(
     name="static-pressure-contour"
 )
-pressure_contour.field.set_state("pressure")
+pressure_contour.field.set_state(VariableCatalog.PRESSURE)
 pressure_contour.surfaces_list.set_state(["z_mid_plane"])
 
 # Display the contour and save the image
@@ -424,7 +437,8 @@ graphics.picture.save_picture(file_name="static-pressure-contour.png")
 # Save the case file
 # ==============================================================================================================
 solver_session.settings.file.write(
-    file_type="case-data", file_name="pump_volute_setup_solved.cas.h5"
+    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
+    file_name="pump_volute_setup_solved.cas.h5",
 )
 
 ################################################################################################################
