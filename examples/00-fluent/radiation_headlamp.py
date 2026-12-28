@@ -50,6 +50,12 @@ producing thermal hotspots that could cause damage due to thermal stresses or
 material degradation.
 """
 
+import os
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
+from ansys.units import VariableCatalog
+
 ###############################################################################
 # .. image:: ../../_static/radiation_headlamp_geom.png
 #   :width: 500pt
@@ -66,10 +72,6 @@ material degradation.
 # Perform required imports, which includes downloading and importing the
 # geometry files.
 
-import os
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
 
 headlamp_spaceclaim_file, headlamp_pmdb_file = [
     examples.download_file(
@@ -287,7 +289,7 @@ solver_session = meshing_session.switch_to_solver()
 
 models = solver_session.settings.setup.models
 models.energy.enabled.set_state(True)
-models.viscous.model.set_state("laminar")
+models.viscous.model.set_state(models.viscous.model.LAMINAR)
 
 ###############################################################################
 # Set up radiation model
@@ -297,7 +299,7 @@ models.viscous.model.set_state("laminar")
 # increased to obtain accurate results.
 
 radiation = models.radiation
-radiation.model.set_state("monte-carlo")
+radiation.model.set_state(radiation.model.MONTE_CARLO)
 radiation.solve_frequency.number_of_histories.set_state(10000000)
 radiation.solve_frequency.iteration_interval.set_state(20)
 
@@ -393,7 +395,7 @@ lens_cellzone_conds.general.participates_in_radiation.set_state(True)
 
 bezel_enc_bc = solver_session.settings.setup.boundary_conditions.wall["bezel-enclosure"]
 bezel_enc_bc.thermal.material.set_state("plastic")
-bezel_enc_bc.radiation.bc_type.set_state("Opaque")
+bezel_enc_bc.radiation.bc_type.set_state(bezel_enc_bc.radiation.bc_type.OPAQUE)
 bezel_enc_bc.radiation.internal_emissivity.set_state(1)
 bezel_enc_bc.radiation.diffuse_irradiation_settings.diffuse_fraction_band.set_state(
     {"s-": 1}
@@ -419,7 +421,7 @@ solver_session.settings.setup.boundary_conditions.copy(
 
 enc_lens_bc = solver_session.settings.setup.boundary_conditions.wall["enclosure-lens"]
 enc_lens_bc.thermal.material.set_state("glass")
-enc_lens_bc.radiation.bc_type.set_state("Semi Transparent")
+enc_lens_bc.radiation.bc_type.set_state(enc_lens_bc.radiation.bc_type.SEMI_TRANSPARENT)
 enc_lens_bc.radiation.diffuse_irradiation_settings.diffuse_fraction_band.set_state(
     {"s-": 0}
 )
@@ -440,7 +442,7 @@ enc_rim_bezel_bc = solver_session.settings.setup.boundary_conditions.wall[
     "enclosure-rim-bezel"
 ]
 enc_rim_bezel_bc.thermal.material.set_state("plastic")
-enc_rim_bezel_bc.radiation.bc_type.set_state("Opaque")
+enc_rim_bezel_bc.radiation.bc_type.set_state(enc_rim_bezel_bc.radiation.bc_type.OPAQUE)
 enc_rim_bezel_bc.radiation.internal_emissivity.set_state(0.16)
 enc_rim_bezel_bc.radiation.diffuse_irradiation_settings.diffuse_fraction_band.set_state(
     {"s-": 0.1}
@@ -463,7 +465,9 @@ solver_session.settings.setup.boundary_conditions.copy(
 # Temperature: 298.15 [K]
 
 enc1_bc = solver_session.settings.setup.boundary_conditions.wall["enclosure:1"]
-enc1_bc.thermal.thermal_condition.set_state("Temperature")
+enc1_bc.thermal.thermal_condition.set_state(
+    enc1_bc.thermal.thermal_condition.TEMPERATURE
+)
 enc1_bc.thermal.temperature.value.set_state(298.15)
 
 # --- Set up radiation input BC ---
@@ -474,7 +478,9 @@ enc1_bc.thermal.temperature.value.set_state(298.15)
 # Radiation direction: (-0.848, 0, -0.53)
 
 rad_input_bc = solver_session.settings.setup.boundary_conditions.wall["rad-input"]
-rad_input_bc.thermal.thermal_condition.set_state("Temperature")
+rad_input_bc.thermal.thermal_condition.set_state(
+    rad_input_bc.thermal.thermal_condition.TEMPERATURE
+)
 rad_input_bc.thermal.temperature.value.set_state(298.15)
 rad_input_bc.radiation.boundary_source.set_state(True)
 rad_input_bc.radiation.direct_irradiation_settings.direct_irradiation.set_state(
@@ -508,8 +514,10 @@ max_temp_surf_report = solver_session.settings.solution.report_definitions.surfa
     "max-temp"
 ]
 max_temp_surf_report.surface_names.set_state(["enclosure-inner-bezel"])
-max_temp_surf_report.report_type.set_state("surface-facetmax")
-max_temp_surf_report.field.set_state("temperature")
+max_temp_surf_report.report_type.set_state(
+    max_temp_surf_report.report_type.SURFACE_FACETMAX
+)
+max_temp_surf_report.field.set_state(VariableCatalog.TEMPERATURE)
 
 solver_session.settings.solution.monitor.report_plots["max-temp-rplot"] = {}
 max_temp_surf_report_plot = solver_session.settings.solution.monitor.report_plots[
@@ -533,7 +541,10 @@ max_temp_rplot.print.set_state(True)
 # ~~~~~~~~~~~~~~
 # Save the case file (``headlamp.cas.h5``).
 
-solver_session.settings.file.write(file_name="headlamp.cas.h5", file_type="case")
+solver_session.settings.file.write(
+    file_name="headlamp.cas.h5",
+    file_type=solver_session.settings.file.write.file_type.CASE,
+)
 
 ###############################################################################
 # Initialize flow field
@@ -557,7 +568,10 @@ solver_session.settings.solution.run_calculation.iterate(iter_count=19)
 # the final case file and the data.
 
 solver_session.settings.file.batch_options.confirm_overwrite.set_state(True)
-solver_session.settings.file.write(file_name="headlamp.cas.h5", file_type="case-data")
+solver_session.settings.file.write(
+    file_name="headlamp.cas.h5",
+    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
+)
 
 ###############################################################################
 # Close Fluent

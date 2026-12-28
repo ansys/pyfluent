@@ -94,6 +94,7 @@ from ansys.fluent.core.solver import (
     Vector,
 )
 from ansys.fluent.visualization import GraphicsWindow, Monitor
+from ansys.units import VariableCatalog
 
 # %%
 # Launch Fluent in solver mode
@@ -149,7 +150,9 @@ graphics.picture.save_picture(file_name="battery_pack_1.png")
 
 solver_general_settings = General(solver)
 
-solver_general_settings.solver.time.set_state("unsteady-1st-order")
+solver_general_settings.solver.time.set_state(
+    solver_general_settings.solver.time.UNSTEADY_1ST_ORDER
+)
 
 # %%
 # Enable Battery Model (NTGK/DCIR)
@@ -167,7 +170,7 @@ battery_model = Battery(solver)
 battery_model.enabled.set_state(True)
 battery_model.echem_model.set_state("ntgk/dcir")
 battery_model.eload_condition.eload_settings.eload_type.set_state(
-    "specified-system-power"
+    battery_model.eload_condition.eload_settings.eload_type.SPECIFIED_SYSTEM_POWER
 )
 battery_model.eload_condition.eload_settings.power_value.set_state(
     200
@@ -349,7 +352,7 @@ graphics.picture.save_picture(file_name="battery_pack_2.png")
 # Temperature contour
 temp_contour = Contour(solver, new_instance_name="temp_contour")
 
-temp_contour.field.set_state("temperature")  # K
+temp_contour.field.set_state(VariableCatalog.TEMPERATURE)  # K
 temp_contour.surfaces_list.set_state(["tab_n", "tab_p", "wall*"])
 temp_contour.colorings.banded.set_state(True)
 temp_contour.display()
