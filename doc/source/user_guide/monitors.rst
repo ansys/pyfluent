@@ -51,8 +51,46 @@ For available metadata fields, see the
 :meth:`low-level monitor service <ansys.fluent.core.services.monitors.Monitor.get_monitors_info>`.
 The service returns metadata, not sample data.
 
-Receive updates and read data
------------------------------
+Read and plot samples
+---------------------
+
+You don't need a callback to read samples. Run the solver, wait for Fluent
+to send at least one sample, and then read the buffer:
+
+.. code-block:: python
+
+    def wait_for_samples():
+        if not timeout_loop(
+            lambda: monitors.get_monitor_set_data(set_name, start_index=-1)[0].size > 0,
+            timeout=5,
+        ):
+            raise TimeoutError(f"No samples received for {set_name!r}.")
+
+
+    solution.run_calculation.iterate(iter_count=10)
+    wait_for_samples()
+    x, series = monitors.get_monitor_set_data(set_name)
+    plot = monitors.get_monitor_set_plot(set_name, title="Streamed residuals")
+
+:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_data`
+returns an x-axis array and a dictionary mapping series names to y-axis arrays.
+Slice bounds are sample positions, not iteration numbers; ``end_index`` is
+exclusive. X-axis values can repeat.
+
+If you don't see the data you expect, check the following:
+
+* **No sets listed:** The stream may still be preparing, or Fluent may not have
+  any sets with series. Check the monitor configuration and wait for the set
+  to appear.
+* **The set is listed but has no samples:** Reading data returns an empty array
+  and ``{}``; plotting returns ``None``. Run the solver and wait for updates.
+* **The set name is unavailable:** Reading or plotting raises ``KeyError``.
+  Use the exact name from ``get_monitor_set_names()``.
+
+Plotting uses pandas; it's default backend requires Matplotlib.
+
+Receive live updates
+--------------------
 
 Use :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.register_callback`
 to run a callback when a set receives a sample. Unlike a solver event callback,
@@ -61,11 +99,6 @@ set, so it can run several times in one iteration. Keep callbacks short because
 they run on the streaming thread. Use the returned ID with
 :meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.unregister_callback`
 to remove the callback.
-
-:meth:`~ansys.fluent.core.services.streaming_services.monitor_streaming.MonitorsManager.get_monitor_set_data`
-returns an x-axis array and a dictionary mapping series names to y-axis arrays.
-Slice bounds are sample positions, not iteration numbers; ``end_index`` is
-exclusive. X-axis values can repeat.
 
 .. code-block:: python
 
@@ -78,18 +111,11 @@ exclusive. X-axis values can repeat.
     callback_id = monitors.register_callback(show_latest, set_name)
     try:
         solution.run_calculation.iterate(iter_count=10)
-        if not timeout_loop(
-            lambda: monitors.get_monitor_set_data(set_name, start_index=-1)[0].size > 0,
-            timeout=5,
-        ):
-            raise TimeoutError(f"No samples received for {set_name!r}.")
     finally:
         monitors.unregister_callback(callback_id)
 
-    plot = monitors.get_monitor_set_plot(set_name, title="Streamed residuals")
-
-Plotting uses pandas and returns ``None`` for a set without samples. Its default
-backend requires Matplotlib.
+The callback runs only while registered. Samples that arrive after removal
+are still buffered and can be read directly.
 
 If you change the monitor configuration and need to reload the available sets,
 call ``monitors.stop()`` followed by ``monitors.start()``. Restarting clears

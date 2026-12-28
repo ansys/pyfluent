@@ -41,11 +41,7 @@ class Monitor(AbstractMonitor):
         self.service = service
 
     def get_monitors_info(self) -> dict:
-        """Get monitors information.
-
-        Parameters
-        ----------
-        None
+        """Get metadata for the monitor sets reported by Fluent.
 
         Returns
         -------
@@ -53,13 +49,39 @@ class Monitor(AbstractMonitor):
             Dictionary keyed by set name, or ``{}`` if Fluent reports no sets.
             Values describe the sets, not their streamed samples.
 
+        Notes
+        -----
+        Each set can contain the following fields:
+
+        * ``name``: Monitor-set name, also used as the outer key.
+        * ``title``: Plot title.
+        * ``xlabel`` and ``ylabel``: Axis labels.
+        * ``monitors``: List of names of the individual series.
+        * ``frequency``: Sampling frequency as a decimal string.
+        * ``type`` and ``axis``: Monitor category and x-axis category.
+        * ``unitinfo``: Unit metadata with keys such as ``name``, ``unit``,
+          ``factor``, and ``offset``.
+
+        Default-valued protobuf fields can be omitted. For example, a set
+        without series may have no ``monitors`` key. Both protocol versions
+        use the same metadata keys, but enum values can differ. An iteration
+        axis is ``"Iteration"`` in v0 and ``"XAXIS_TYPE_ITERATION"`` in v1.
+        The residual ``type`` can be omitted in v0; in v1 it is
+        ``"MONITOR_TYPE_RESIDUAL"`` when reported as residual.
+
         Examples
         --------
         A residual set might be reported as:
 
         .. code-block:: python
 
-            {"residual": {"name": "residual", "monitors": ["continuity"]}}
+            {
+                "residual": {
+                    "name": "residual",
+                    "xlabel": "Iterations",
+                    "monitors": ["continuity", "x-velocity"],
+                }
+            }
         """
         return self.service.get_monitors_info()
 

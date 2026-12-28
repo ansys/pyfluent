@@ -44,19 +44,21 @@ The **functional approach** is preferred for its:
 1. **Conciseness**: Avoids deeply nested paths in code.
 2. **Flexibility**: Supports reductions over multiple solver sessions or complex data sources.
 
-Reduction functions can be accessed directly via the `reduction` module.
-Here's how to set up a simple example:
+Import the functional reduction module as shown below. This example assumes
+that ``solver1`` and ``solver2`` have cases and solution data loaded.
 
 .. code-block:: python
 
+  >>> from ansys.fluent.core.fields.reduction import functional as reduction
   >>> from ansys.fluent.core.solver import VelocityInlets
   >>> from ansys.units import VariableCatalog
   >>> # Compute the minimum of absolute pressure across multiple solvers
   >>> reduction.minimum(
-    ...     expression=VariableCatalog.ABSOLUTE_PRESSURE,
-    ...     locations=VelocityInlets(settings_source=solver1) + VelocityInlets(settings_source=solver2),
-    ... )
-    101343.2241809384
+  ...     expression=VariableCatalog.ABSOLUTE_PRESSURE,
+  ...     locations=VelocityInlets(settings_source=solver1)
+  ...     + VelocityInlets(settings_source=solver2),
+  ... )
+  101343.2241809384
 
 
 Object-oriented usage

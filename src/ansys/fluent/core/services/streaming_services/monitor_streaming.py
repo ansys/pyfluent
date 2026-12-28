@@ -91,19 +91,23 @@ class MonitorsManager(StreamingService):
         with self._lock:
             return list(self._data_frames)
 
-    def get_monitor_set_prop(self, monitor_set_name: str, property: str) -> str:
-        """Get monitor set property.
+    def get_monitor_set_prop(
+        self, monitor_set_name: str, property: str
+    ) -> str | int | list[str] | dict[str, str | float] | None:
+        """Read a metadata field for a monitor set.
 
         Parameters
         ----------
         monitor_set_name : str
-            Name of the monitor.
+            Name of the monitor set.
         property : str
-            Property of the monitor set. It can be ``title``, ``xlabel``, or ``ylabel``.
+            Metadata key, such as ``title``, ``xlabel``, or ``monitors``.
+            See :meth:`~ansys.fluent.core.services.monitors.Monitor.get_monitors_info`
+            for the supported fields and their values.
 
         Returns
         -------
-        str or int or list[str] or dict or None
+        str or int or list[str] or dict[str, str or float] or None
             Value of the requested field, or ``None`` if the set or field is absent.
 
         Raises

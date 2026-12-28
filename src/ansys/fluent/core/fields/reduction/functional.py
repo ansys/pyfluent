@@ -58,6 +58,9 @@ float or List[float]
 Examples
 --------
 
+With cases and solution data already loaded, use ``solver`` for a single
+session or ``solver1`` and ``solver2`` for a reduction across two sessions.
+
 >>> from ansys.fluent.core.fields.reduction import functional as reduction
 >>> # Compute the area average of absolute pressure across all boundary
 >>> # condition surfaces of the given solver
