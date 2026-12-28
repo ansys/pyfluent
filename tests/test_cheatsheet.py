@@ -21,8 +21,9 @@
 
 import cheatsheet_validation
 from cheatsheet_validation import (
-    CHEATSHEET,
+    CHEATSHEETS,
     OLDER_CHEATSHEET,
+    OLDER_CHEATSHEET_VERSION_SPEC,
     Block,
     checked_blocks,
     extract_blocks,
@@ -32,7 +33,7 @@ import pytest
 cheatsheet_context = cheatsheet_validation.cheatsheet_context
 
 
-@pytest.mark.parametrize("cheatsheet", [CHEATSHEET, OLDER_CHEATSHEET])
+@pytest.mark.parametrize("cheatsheet", [cheatsheet for _, cheatsheet, _ in CHEATSHEETS])
 def test_cheatsheet_blocks_are_classified_and_valid_python(cheatsheet):
     for block in checked_blocks(cheatsheet):
         block.compile()
@@ -42,17 +43,12 @@ def test_cheatsheet_blocks_are_classified_and_valid_python(cheatsheet):
     "cheatsheet, fluent_version_spec",
     [
         pytest.param(
-            CHEATSHEET,
-            ">=26.1",
-            marks=pytest.mark.fluent_version(">=26.1"),
-            id="26R1-and-later",
-        ),
-        pytest.param(
-            OLDER_CHEATSHEET,
-            ">=24.2,<=25.2",
-            marks=pytest.mark.fluent_version(">=24.2,<=25.2"),
-            id="24R2-to-25R2",
-        ),
+            cheatsheet,
+            version_spec,
+            marks=pytest.mark.fluent_version(version_spec),
+            id=case_id,
+        )
+        for case_id, cheatsheet, version_spec in CHEATSHEETS
     ],
     scope="module",
 )
@@ -69,7 +65,7 @@ def test_cheatsheet_examples(cheatsheet, cheatsheet_context, request):
         )
 
 
-@pytest.mark.parametrize("cheatsheet", [CHEATSHEET, OLDER_CHEATSHEET])
+@pytest.mark.parametrize("cheatsheet", [cheatsheet for _, cheatsheet, _ in CHEATSHEETS])
 def test_cheatsheet_examples_run_in_order(mocker, cheatsheet):
     blocks = [
         Block("Quick Start", 1, ""),
@@ -138,7 +134,7 @@ def test_unknown_placeholder_is_rejected():
         cheatsheet_validation.substitute_placeholders(block, {})
 
 
-@pytest.mark.parametrize("cheatsheet", [CHEATSHEET, OLDER_CHEATSHEET])
+@pytest.mark.parametrize("cheatsheet", [cheatsheet for _, cheatsheet, _ in CHEATSHEETS])
 def test_new_python_block_requires_execution_setup(cheatsheet, tmp_path):
     source = cheatsheet.read_text(encoding="utf-8")
     updated = tmp_path / "cheat_sheet.qmd"
@@ -181,7 +177,7 @@ def test_wrong_fluent_version_is_not_used(
     tmp_path_factory = mocker.Mock()
     tmp_path_factory.mktemp.return_value = tmp_path
     context = cheatsheet_context.__wrapped__(
-        tmp_path_factory, request, OLDER_CHEATSHEET, ">=24.2,<=25.2"
+        tmp_path_factory, request, OLDER_CHEATSHEET, OLDER_CHEATSHEET_VERSION_SPEC
     )
     try:
         next(context)
@@ -190,3 +186,70 @@ def test_wrong_fluent_version_is_not_used(
     finally:
         context.close()
     session.exit.assert_called_once_with()
+
+
+@pytest.mark.parametrize(
+    "grpc_args, fluent_version, allow_remote_host",
+    [
+        ({"insecure_mode": True}, "24.2.5", False),
+        ({"certificates_folder": "certs"}, "25.2.3", True),
+    ],
+)
+def test_container_connection_security_options(
+    mocker, monkeypatch, tmp_path, grpc_args, fluent_version, allow_remote_host
+):
+    pyfluent = cheatsheet_validation.pyfluent
+    solver = mocker.Mock()
+    solver.get_fluent_version.return_value.value = fluent_version
+    solver.connection_properties.ip = "127.0.0.1"
+    solver.connection_properties.port = 50000
+    solver.connection_properties.password = "password"
+    meshing = mocker.Mock()
+    meshing.get_fluent_version.return_value.value = fluent_version
+    connected_session = mocker.Mock()
+    connect = mocker.patch.object(
+        pyfluent.Solver, "from_connection", return_value=connected_session
+    )
+    mocker.patch.object(pyfluent.Solver, "from_container", return_value=solver)
+    mocker.patch.object(pyfluent.Meshing, "from_container", return_value=meshing)
+    monkeypatch.setattr(pyfluent.config, "launch_fluent_container", True)
+    mocker.patch.object(
+        cheatsheet_validation,
+        "get_grpc_launcher_args_for_gh_runs",
+        return_value=grpc_args,
+    )
+    mocker.patch.object(
+        cheatsheet_validation.examples, "download_file", return_value="case.cas.h5"
+    )
+    request = mocker.Mock()
+    request.config.getoption.return_value = None
+    tmp_path_factory = mocker.Mock()
+    tmp_path_factory.mktemp.return_value = tmp_path
+    context = cheatsheet_context.__wrapped__(
+        tmp_path_factory, request, OLDER_CHEATSHEET, OLDER_CHEATSHEET_VERSION_SPEC
+    )
+    try:
+        namespace, _, _, _ = next(context)
+        namespace["solver"] = pyfluent.Solver.from_install()
+        pyfluent.Meshing.from_install()
+        connected = pyfluent.Solver.from_connection(
+            ip="127.0.0.1", port=50000, password="password"
+        )
+    finally:
+        context.close()
+    if allow_remote_host:
+        expected_kwargs = dict(grpc_args)
+        expected_kwargs["allow_remote_host"] = True
+        connect.assert_called_once_with(
+            ip="127.0.0.1",
+            port=50000,
+            password="password",
+            **expected_kwargs,
+        )
+        assert connected is connected_session
+        connected_session.exit.assert_called_once_with()
+    else:
+        connect.assert_not_called()
+        assert connected is solver
+    solver.exit.assert_called_once_with()
+    meshing.exit.assert_called_once_with()

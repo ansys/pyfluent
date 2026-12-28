@@ -43,6 +43,11 @@ CHEATSHEET = (
     / "cheat_sheet.qmd"
 )
 OLDER_CHEATSHEET = CHEATSHEET.with_name("cheat_sheet_24R2_25R2.qmd")
+OLDER_CHEATSHEET_VERSION_SPEC = ">=24.2,<25.3"
+CHEATSHEETS = (
+    ("26R1-and-later", CHEATSHEET, ">=26.1"),
+    ("24R2-to-25R2", OLDER_CHEATSHEET, OLDER_CHEATSHEET_VERSION_SPEC),
+)
 
 # Section order is checked so added or moved blocks require explicit review.
 SECTIONS = (
@@ -163,6 +168,18 @@ def execute_block(block, namespace, case, created_files, replacements):
         assert (values == 500).all()
 
 
+def _connect_for_test(connect, container, namespace, sessions, *args, **kwargs):
+    if container:
+        kwargs.update(get_grpc_launcher_args_for_gh_runs())
+        if kwargs.get("insecure_mode"):
+            # Legacy container images cannot reconnect to host-loopback insecurely.
+            return namespace["solver"]
+        kwargs["allow_remote_host"] = True
+    session = connect(*args, **kwargs)
+    sessions.append(session)
+    return session
+
+
 @pytest.fixture(scope="module")
 def cheatsheet_context(tmp_path_factory, request, cheatsheet, fluent_version_spec):
     """Share sessions and documented state between the ordered examples."""
@@ -207,12 +224,9 @@ def cheatsheet_context(tmp_path_factory, request, cheatsheet, fluent_version_spe
     connect = pyfluent.Solver.from_connection
 
     def connect_for_test(*args, **kwargs):
-        if container:
-            kwargs.update(get_grpc_launcher_args_for_gh_runs())
-            kwargs["allow_remote_host"] = True
-        session = connect(*args, **kwargs)
-        sessions.append(session)
-        return session
+        return _connect_for_test(
+            connect, container, namespace, sessions, *args, **kwargs
+        )
 
     monkeypatch.setattr(pyfluent.Solver, "from_connection", connect_for_test)
 
