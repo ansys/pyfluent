@@ -90,7 +90,6 @@ from ansys.fluent.core.solver import (
     Setup,
 )
 from ansys.fluent.visualization import GraphicsWindow, Monitor
-from ansys.units import VariableCatalog
 
 # %%
 # Launch Fluent session in meshing mode
@@ -244,9 +243,7 @@ solver_general_settings.units.set_units(
     units_name="atm",
 )
 # density-based solver for compressible flow to capture shock behavior accurately.
-solver_general_settings.solver.type.set_state(
-    solver_general_settings.solver.type.DENSITY_BASED_IMPLICIT
-)
+solver_general_settings.solver.type.set_state("density-based-implicit")
 solver_general_settings.operating_conditions.operating_pressure.set_state(0)
 
 setup = Setup(solver)
@@ -384,7 +381,7 @@ graphics.picture.save_picture(file_name="transient_compressible_3.png")
 # Create velocity contour
 velocity_contour = Contour(solver, new_instance_name="velocity_contour")
 
-velocity_contour.field.set_state(VariableCatalog.VELOCITY_MAGNITUDE)
+velocity_contour.field.set_state("velocity-magnitude")
 velocity_contour.surfaces_list.set_state(["symmetry"])
 velocity_contour.display()
 
@@ -403,9 +400,7 @@ solver.settings.file.write_case_data(file_name="steady_state_nozzle")
 # Enabling time dependence and setting transient conditions
 # ---------------------------------------------------------
 
-solver_general_settings.solver.time.set_state(
-    solver_general_settings.solver.time.UNSTEADY_1ST_ORDER
-)
+solver_general_settings.solver.time.set_state("unsteady-1st-order")
 
 # Sinusoidal pressure variation at 2200 Hz simulates pulsating flow, with mean pressure of 0.737 atm.
 outlet.momentum.gauge_pressure.value.set_state(
@@ -419,9 +414,7 @@ report_files["mass_flow_rate_out_rfile"] = {
     "file_name": "trans-nozzle-rfile.out",
 }
 
-report_plots["mass_flow_rate_out_rplot"].x_label.set_state(
-    report_plots["mass_flow_rate_out_rplot"].x_label.TIME_STEP
-)
+report_plots["mass_flow_rate_out_rplot"].x_label.set_state("time-step")
 
 solver.settings.file.write_case(file_name="nozzle_unsteady.cas.h5")
 

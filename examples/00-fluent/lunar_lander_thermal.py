@@ -67,16 +67,6 @@ reference [2_]. Validation data for the regolith temperatures are taken from
 measurements conducted by the Apollo 17 mission to the Moon [3_].
 """
 
-# sphinx_gallery_thumbnail_path = '_static/lunar_lander_thermal_thumbnail.png'
-from itertools import chain
-import os
-
-import numpy as np
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import ScalarFieldDataRequest, examples
-from ansys.units import VariableCatalog
-
 ###############################################################################
 # .. image:: ../../_static/lunar_lander_thermal_setup.png
 #   :align: center
@@ -102,6 +92,14 @@ from ansys.units import VariableCatalog
 
 # flake8: noqa: E402
 
+# sphinx_gallery_thumbnail_path = '_static/lunar_lander_thermal_thumbnail.png'
+from itertools import chain
+import os
+
+import numpy as np
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import ScalarFieldDataRequest, examples
 
 lander_spaceclaim_file, lander_mesh_file, apollo17_temp_data = [
     examples.download_file(
@@ -241,7 +239,7 @@ def get_surf_mean_temp(
     """Calculate mean surface temperature."""
     # Get temperature data on the requested surfaces
     temp_request = ScalarFieldDataRequest(
-        field_name=VariableCatalog.TEMPERATURE,
+        field_name="temperature",
         surfaces=surf_names,
     )
     temp_data = solver.fields.field_data.get_field_data(temp_request)
@@ -284,13 +282,11 @@ solver_session.settings.file.read_mesh(file_name=lander_mesh_file)
 # 1.
 
 # Set solution to transient
-solver_session.settings.setup.general.solver.time.set_state(
-    solver_session.settings.setup.general.solver.time.UNSTEADY_2ND_ORDER
-)
+solver_session.settings.setup.general.solver.time.set_state("unsteady-2nd-order")
 
 # Set transient settings
 trans_controls = solver_session.settings.solution.run_calculation.transient_controls
-trans_controls.type.set_state(trans_controls.type.FIXED)
+trans_controls.type.set_state("Fixed")
 trans_controls.max_iter_per_time_step.set_state(20)
 trans_controls.time_step_count.set_state(1)
 trans_controls.time_step_size.set_state(step_size)
@@ -303,7 +299,7 @@ trans_controls.time_step_size.set_state(step_size)
 
 models = solver_session.settings.setup.models
 models.energy.enabled.set_state(True)
-models.viscous.model.set_state(models.viscous.model.LAMINAR)
+models.viscous.model.set_state("laminar")
 
 ###############################################################################
 # Set up radiation model
@@ -321,7 +317,7 @@ models.viscous.model.set_state(models.viscous.model.LAMINAR)
 
 # Set up radiation model
 radiation = models.radiation
-radiation.model.set_state(radiation.model.MONTE_CARLO)
+radiation.model.set_state("monte-carlo")
 radiation.monte_carlo.number_of_histories.set_state(1e7)
 
 # Define range of solar wavelengths
@@ -337,7 +333,7 @@ radiation.multiband["thermal-ir"] = {
 
 # Solve radiation once per timestep
 radiation_freq = radiation.solve_frequency
-radiation_freq.method.set_state(radiation_freq.method.TIME_STEP)
+radiation_freq.method.set_state("time-step")
 radiation_freq.time_step_interval.set_state(1)
 
 ###############################################################################
@@ -366,9 +362,7 @@ fluff = solver_session.settings.setup.materials.solid.create("fluff")
 fluff.chemical_formula.set_state("")
 fluff.density.value.set_state(1000)
 fluff.specific_heat.value.set_state(1050)
-fluff.thermal_conductivity.option.set_state(
-    fluff.thermal_conductivity.option.EXPRESSION
-)
+fluff.thermal_conductivity.option.set_state("expression")
 fluff.thermal_conductivity.expression.set_state(
     ("9.22e-4[W m^-1 K^-1]*(1 + 1.48*(StaticTemperature/350[K])^3)")
 )
@@ -382,9 +376,7 @@ regolith = solver_session.settings.setup.materials.solid.create("regolith")
 regolith.chemical_formula.set_state("")
 regolith.density.value.set_state(2000)
 regolith.specific_heat.value.set_state(1050)
-regolith.thermal_conductivity.option.set_state(
-    regolith.thermal_conductivity.option.EXPRESSION
-)
+regolith.thermal_conductivity.option.set_state("expression")
 regolith.thermal_conductivity.expression.set_state(
     ("9.30e-4[W m^-1 K^-1]*(1 + 0.73*(StaticTemperature/350[K])^3)")
 )
@@ -400,7 +392,7 @@ regolith.thermal_conductivity.expression.set_state(
 cellzones = solver_session.settings.setup.cell_zone_conditions
 cellzones.set_zone_type(
     zone_list=["geom-2_domain"],
-    new_type=cellzones.set_zone_type.new_type.SOLID,
+    new_type="solid",
 )
 cellzones.solid["geom-2_domain"].material.set_state("vacuum")
 
@@ -615,14 +607,10 @@ surf_report_files["regolith-temps-rfile"] = {
 
 autosave = solver_session.settings.solution.calculation_activity.auto_save
 
-autosave.case_frequency.set_state(autosave.case_frequency.IF_MESH_IS_MODIFIED)
+autosave.case_frequency.set_state("if-mesh-is-modified")
 autosave.data_frequency.set_state(1)
-autosave.save_data_file_every.frequency_type.set_state(
-    autosave.save_data_file_every.frequency_type.TIME_STEP
-)
-autosave.append_file_name_with.file_suffix_type.set_state(
-    autosave.append_file_name_with.file_suffix_type.TIME_STEP
-)
+autosave.save_data_file_every.frequency_type.set_state("time-step")
+autosave.append_file_name_with.file_suffix_type.set_state("time-step")
 
 ###############################################################################
 # Convergence criteria
@@ -644,7 +632,7 @@ for criterion in ["continuity", "x-velocity", "y-velocity", "z-velocity"]:
 solver_session.settings.file.batch_options.confirm_overwrite.set_state(True)
 solver_session.settings.file.write(
     file_name="lunar_lander_thermal.cas.h5",
-    file_type=solver_session.settings.file.write.file_type.CASE,
+    file_type="case",
 )
 
 ###############################################################################

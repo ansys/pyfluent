@@ -33,7 +33,6 @@ import os
 
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
-from ansys.units import VariableCatalog
 
 # sphinx_gallery_thumbnail_path = '_static/DP_table.png'
 ############################################################################
@@ -152,14 +151,10 @@ solver_session.settings.setup.boundary_conditions.velocity_inlet["inlet2"] = {
 solver_session.settings.solution.report_definitions.surface["outlet-temp-avg"] = {}
 solver_session.settings.solution.report_definitions.surface[
     "outlet-temp-avg"
-].report_type.set_state(
-    solver_session.settings.solution.report_definitions.surface[
-        "outlet-temp-avg"
-    ].report_type.SURFACE_AREAAVG
-)
+].report_type.set_state("surface-areaavg")
 solver_session.settings.solution.report_definitions.surface[
     "outlet-temp-avg"
-].field.set_state((VariableCatalog.TEMPERATURE))
+].field.set_state(("temperature"))
 solver_session.settings.solution.report_definitions.surface[
     "outlet-temp-avg"
 ].surface_names.set_state(["outlet"])
@@ -167,14 +162,10 @@ solver_session.settings.solution.report_definitions.surface[
 solver_session.settings.solution.report_definitions.surface["outlet-vel-avg"] = {}
 solver_session.settings.solution.report_definitions.surface[
     "outlet-vel-avg"
-].report_type.set_state(
-    solver_session.settings.solution.report_definitions.surface[
-        "outlet-vel-avg"
-    ].report_type.SURFACE_AREAAVG
-)
+].report_type.set_state("surface-areaavg")
 solver_session.settings.solution.report_definitions.surface[
     "outlet-vel-avg"
-].field.set_state((VariableCatalog.VELOCITY_MAGNITUDE))
+].field.set_state(("velocity-magnitude"))
 solver_session.settings.solution.report_definitions.surface[
     "outlet-vel-avg"
 ].surface_names.set_state(["outlet"])

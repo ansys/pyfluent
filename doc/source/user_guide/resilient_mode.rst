@@ -96,9 +96,7 @@ Every settings write is journaled together with the previous value:
 
 .. code-block:: python
 
-    solver.settings.setup.models.viscous.model.set_state(
-        solver.settings.setup.models.viscous.model.LAMINAR
-    )
+    solver.settings.setup.models.viscous.model.set_state("laminar")
     solver.resilient.undo()  # restores the previous viscous model
     solver.resilient.redo()  # applies "laminar" again
 

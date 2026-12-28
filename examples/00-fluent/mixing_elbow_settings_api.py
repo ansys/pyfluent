@@ -42,19 +42,17 @@ boundary conditions are given in SI units. Because the Reynolds number for the
 flow at the larger inlet is ``50, 800``, a turbulent flow model is required.
 """
 
-import os
-
-# sphinx_gallery_thumbnail_path = '_static/mixing_elbow_settings.png'
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
-from ansys.units import VariableCatalog
-
 ###############################################################################
 # Perform required imports
 # ~~~~~~~~~~~~~~~~~~~~~~~~
 # Perform required imports, which includes downloading and importing
 # the geometry file.
 
+import os
+
+# sphinx_gallery_thumbnail_path = '_static/mixing_elbow_settings.png'
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
 
 import_file_name = examples.download_file(
     "mixing_elbow.msh.h5",
@@ -100,8 +98,7 @@ solver_session.settings.setup.models.energy.enabled.set_state(True)
 # Create a material named ``"water-liquid"``.
 
 solver_session.settings.setup.materials.database.copy_by_name(
-    type=solver_session.settings.setup.materials.database.copy_by_name.type.FLUID,
-    name="water-liquid",
+    type="fluid", name="water-liquid"
 )
 
 ###############################################################################
@@ -133,7 +130,7 @@ cold_inlet = solver_session.settings.setup.boundary_conditions.velocity_inlet[
 
 cold_inlet.momentum.velocity_magnitude.value.set_state(0.4)
 cold_inlet.turbulence.turbulence_specification.set_state(
-    cold_inlet.turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
+    "Intensity and Hydraulic Diameter"
 )
 cold_inlet.turbulence.turbulent_intensity.set_state(0.05)
 cold_inlet.turbulence.hydraulic_diameter.set_state("4 [in]")
@@ -152,7 +149,7 @@ hot_inlet = solver_session.settings.setup.boundary_conditions.velocity_inlet[
 
 hot_inlet.momentum.velocity_magnitude.value.set_state(1.2)
 hot_inlet.turbulence.turbulence_specification.set_state(
-    hot_inlet.turbulence.turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
+    "Intensity and Hydraulic Diameter"
 )
 hot_inlet.turbulence.hydraulic_diameter.set_state("1 [in]")
 hot_inlet.thermal.temperature.value.set_state(313.15)
@@ -210,7 +207,7 @@ velocity_symmetry = solver_session.settings.results.graphics.vector[
     "velocity_vector_symmetry"
 ]
 velocity_symmetry.print_state()
-velocity_symmetry.field.set_state(VariableCatalog.VELOCITY_MAGNITUDE)
+velocity_symmetry.field.set_state("velocity-magnitude")
 velocity_symmetry.surfaces_list.set_state(
     [
         "symmetry-xyplane",

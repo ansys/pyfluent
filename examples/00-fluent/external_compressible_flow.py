@@ -276,8 +276,8 @@ solver_session.settings.mesh.check()
 
 viscous = solver_session.settings.setup.models.viscous
 
-viscous.model.set_state(viscous.model.K_OMEGA)
-viscous.k_omega_model.set_state(viscous.k_omega_model.SST)
+viscous.model.set_state("k-omega")
+viscous.k_omega_model.set_state("sst")
 
 ###############################################################################
 # Define materials
@@ -297,9 +297,7 @@ air.density.option.set_state("ideal-gas")
 
 air.viscosity.option.set_state("sutherland")
 
-air.viscosity.sutherland.option.set_state(
-    air.viscosity.sutherland.option.THREE_COEFFICIENT_METHOD
-)
+air.viscosity.sutherland.option.set_state("three-coefficient-method")
 
 air.viscosity.sutherland.reference_viscosity.set_state(1.716e-05)
 
@@ -364,8 +362,7 @@ solver_session.settings.solution.initialization.hybrid_initialize()
 # Save the case file ``external_compressible1.cas.h5``.
 
 solver_session.settings.file.write(
-    file_name="external_compressible.cas.h5",
-    file_type=solver_session.settings.file.write.file_type.CASE,
+    file_name="external_compressible.cas.h5", file_type="case"
 )
 
 ###############################################################################
@@ -381,8 +378,7 @@ solver_session.settings.solution.run_calculation.iterate(iter_count=25)
 # Write the final case file and the data.
 
 solver_session.settings.file.write(
-    file_name="external_compressible1.cas.h5",
-    file_type=solver_session.settings.file.write.file_type.CASE,
+    file_name="external_compressible1.cas.h5", file_type="case"
 )
 
 ###############################################################################

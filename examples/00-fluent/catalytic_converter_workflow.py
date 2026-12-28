@@ -117,7 +117,6 @@ from ansys.fluent.core.solver import (  # noqa: E402
     Scene,
     VelocityInlet,
 )
-from ansys.units import VariableCatalog
 
 # Launch meshing session
 meshing = pyfluent.launch_fluent(
@@ -390,7 +389,7 @@ if graphics.picture.use_window_resolution.is_active():
 graphics.views.restore_view(view_name="isometric")
 graphics.picture.x_resolution.set_state(600)
 graphics.picture.y_resolution.set_state(600)
-graphics.picture.color_mode.set_state(graphics.picture.color_mode.COLOR)
+graphics.picture.color_mode.set_state("color")
 
 # Define and display the mesh
 # First, get all wall boundary names and create a mesh object for visualization context
@@ -420,10 +419,7 @@ mesh.options.edges.set_state(False)  # Turn off edges after saving the picture
 
 general_settings = General(solver_session)
 general_settings.units_settings.new_unit(
-    offset=0.0,
-    units_name="mm",
-    scale_factor=1.0,
-    quantity=general_settings.units_settings.new_unit.quantity.LENGTH,
+    offset=0.0, units_name="mm", scale_factor=1.0, quantity="length"
 )
 # Enable energy equation
 energy_model_settings = Models(solver_session)
@@ -442,16 +438,13 @@ energy_model_settings.energy.set_state(
 # Copy nitrogen from database
 
 solver_session.settings.setup.materials.database.copy_by_name(
-    type=solver_session.settings.setup.materials.database.copy_by_name.type.FLUID,
-    name="nitrogen",
+    type="fluid", name="nitrogen"
 )
 
 # Assign material to main fluid zone
 
 materials = Materials(solver_session)
-materials.database.copy_by_name(
-    type=materials.database.copy_by_name.type.FLUID, name="nitrogen"
-)
+materials.database.copy_by_name(type="fluid", name="nitrogen")
 
 material_assignments = CellZoneCondition(solver_session, name="fluid:1")
 material_assignments.general.set_state({"material": "nitrogen"})
@@ -538,7 +531,7 @@ pressure_outlet.thermal.set_state(
 
 report_definitions = ReportDefinitions(solver_session)
 surface_report = report_definitions.surface.create(name="surf-mon-1")
-surface_report.report_type.set_state(surface_report.report_type.SURFACE_MASSFLOWRATE)
+surface_report.report_type.set_state("surface-massflowrate")
 surface_report.surface_names.set_state(["outlet"])
 
 # Create report file monitor
@@ -572,9 +565,7 @@ solution_initialization.compute_defaults(
 
 # Set initialization method and initialize
 
-solution_initialization.initialization_type.set_state(
-    solution_initialization.initialization_type.STANDARD
-)
+solution_initialization.initialization_type.set_state("standard")
 solution_initialization.standard_initialize()
 
 # %%
@@ -615,12 +606,12 @@ results.report.fluxes.mass_flow(
 # Create cross-sectional surfaces
 
 surfaces_data = [
-    ("y=-425", VariableCatalog.POSITION_Y, [-0.425]),
-    ("z=185", VariableCatalog.POSITION_Z, [0.185]),
-    ("z=230", VariableCatalog.POSITION_Z, [0.23]),
-    ("z=280", VariableCatalog.POSITION_Z, [0.28]),
-    ("z=330", VariableCatalog.POSITION_Z, [0.33]),
-    ("z=375", VariableCatalog.POSITION_Z, [0.375]),
+    ("y=-425", "y-coordinate", [-0.425]),
+    ("z=185", "z-coordinate", [0.185]),
+    ("z=230", "z-coordinate", [0.23]),
+    ("z=280", "z-coordinate", [0.28]),
+    ("z=330", "z-coordinate", [0.33]),
+    ("z=375", "z-coordinate", [0.375]),
 ]
 
 for surf_name, field_name, iso_values in surfaces_data:
@@ -785,8 +776,7 @@ graphics.picture.save_picture(file_name="out/velocity_magnitude.png")
 # Write final case and data
 
 solver_session.settings.file.write(
-    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
-    file_name="out/catalytic_converter_final.cas.h5",
+    file_type="case-data", file_name="out/catalytic_converter_final.cas.h5"
 )
 
 # %%

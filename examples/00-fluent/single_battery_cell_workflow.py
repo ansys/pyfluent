@@ -28,15 +28,6 @@ Single Battery Cell Using MSMD Battery Model Simulation
 """
 
 #######################################################################################
-# Import modules
-# =====================================================================================
-import os
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import FluentMode, Precision, examples
-from ansys.units import VariableCatalog
-
-#######################################################################################
 # Problem Description:
 # =====================================================================================
 # Simulate a 14.6 Ah lithium-ion battery with a LiMn₂O₄ cathode and graphite anode using
@@ -49,6 +40,13 @@ from ansys.units import VariableCatalog
 #    :align: center
 #    :alt: Single Battery Cell Model
 
+#######################################################################################
+# Import modules
+# =====================================================================================
+import os
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import FluentMode, Precision, examples
 
 #######################################################################################
 # Launch Fluent session
@@ -98,9 +96,7 @@ graphics_object.picture.save_picture(file_name="Single_Battery_Cell_Mesh.png")
 # Configure solver settings for battery model
 # =====================================================================================
 # Use an unsteady first-order time solver for transient behavior.
-solver.settings.setup.general.solver.time.set_state(
-    solver.settings.setup.general.solver.time.UNSTEADY_1ST_ORDER
-)
+solver.settings.setup.general.solver.time.set_state("unsteady-1st-order")
 
 #######################################################################################
 # Enable the battery model
@@ -205,9 +201,7 @@ for zone, material in cell_zones:
 # Set convective heat transfer on external surfaces.
 
 wall = solver.settings.setup.boundary_conditions.wall
-wall["wall_active"].thermal.thermal_condition.set_state(
-    wall["wall_active"].thermal.thermal_condition.CONVECTION
-)
+wall["wall_active"].thermal.thermal_condition.set_state("Convection")
 wall["wall_active"].thermal.heat_transfer_coeff.value.set_state(5)
 
 # API to copy similar boundary condition
@@ -233,17 +227,15 @@ solver.settings.solution.monitor.residual.options.criterion_type.set_state("none
 avg_surface_voltage_report_def = (
     solver.settings.solution.report_definitions.surface.create("surface_voltage")
 )
-avg_surface_voltage_report_def.report_type.set_state(
-    avg_surface_voltage_report_def.report_type.SURFACE_AREAAVG
-)
+avg_surface_voltage_report_def.report_type.set_state("surface-areaavg")
 avg_surface_voltage_report_def.field.set_state("passive-zone-potential")
 avg_surface_voltage_report_def.surface_names.set_state(["tab_p"])
 
 max_temp_report_def = solver.settings.solution.report_definitions.volume.create(
     "max_temperature"
 )
-max_temp_report_def.report_type.set_state(max_temp_report_def.report_type.VOLUME_MAX)
-max_temp_report_def.field.set_state(VariableCatalog.TEMPERATURE)
+max_temp_report_def.report_type.set_state("volume-max")
+max_temp_report_def.field.set_state("temperature")
 max_temp_report_def.cell_zones.set_state(["e_zone", "tab_nzone", "tab_pzone"])
 
 surf_voltage_report_files = solver.settings.solution.monitor.report_files.create(
@@ -311,7 +303,7 @@ contour_list = [
     },
     {
         "name": "contour-temp",
-        "field": VariableCatalog.TEMPERATURE,
+        "field": "temperature",
         "surfaces": ["wall_p", "wall_active", "tab_p", "tab_n", "wall_n"],
         "file_name": "Single_Battery_Cell_4.png",
     },
@@ -422,9 +414,7 @@ solver.settings.solution.run_calculation.transient_controls.time_step_size.set_s
 solver.settings.solution.run_calculation.transient_controls.time_step_count.set_state(3)
 solver.settings.solution.run_calculation.calculate()
 
-solver.settings.setup.models.battery.solution_method.set_state(
-    solver.settings.setup.models.battery.solution_method.MSMD_ROM
-)
+solver.settings.setup.models.battery.solution_method.set_state("msmd-rom")
 solver.settings.setup.models.battery.solution_option.option_settings.number_substeps.set_state(
     (10)
 )
@@ -454,7 +444,7 @@ contour_list = [
     },
     {
         "name": "contour_temperature",
-        "field": VariableCatalog.TEMPERATURE,
+        "field": "temperature",
         "surfaces": ["wall_p", "wall_active", "tab_p", "tab_n", "wall_n"],
     },
 ]
@@ -500,9 +490,7 @@ graphics_object.picture.save_picture(file_name="Single_Battery_Cell_6.png")
 solver.settings.file.read_case(file_name="ntgk.cas.h5")
 
 solver.settings.setup.models.battery.eload_condition.eload_settings.eload_type.set_state(
-    (
-        solver.settings.setup.models.battery.eload_condition.eload_settings.eload_type.SPECIFIED_RESISTANCE
-    )
+    ("specified-resistance")
 )
 solver.settings.setup.models.battery.eload_condition.eload_settings.external_resistance.set_state(
     (0.5)
@@ -525,7 +513,7 @@ solver.settings.solution.initialization.patch.calculate_patch(
     cell_zones=[],
     registers=["register_patch"],
     variable="battery-short-resistance",
-    reference_frame=solver.settings.solution.initialization.patch.calculate_patch.reference_frame.RELATIVE_TO_CELL_ZONE,
+    reference_frame="Relative to Cell Zone",
     use_custom_field_function=False,
     custom_field_function_name="",
     value=5e-07,
@@ -594,7 +582,7 @@ graphics_object.picture.save_picture(file_name="Single_Battery_Cell_10.png")
 # Positive current vector plot after short circuit.
 
 temp_contour = solver.settings.results.graphics.contour.create("temperature-contour")
-temp_contour.field.set_state(VariableCatalog.TEMPERATURE)
+temp_contour.field.set_state("temperature")
 temp_contour.surfaces_list.set_state(all_walls)
 temp_contour.range_options.compute()
 

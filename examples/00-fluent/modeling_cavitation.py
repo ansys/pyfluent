@@ -96,9 +96,7 @@ solver_session.settings.mesh.check()
 ###############################################################################
 # Specify an axisymmetric model.
 
-solver_session.settings.setup.general.solver.two_dim_space.set_state(
-    solver_session.settings.setup.general.solver.two_dim_space.AXISYMMETRIC
-)
+solver_session.settings.setup.general.solver.two_dim_space.set_state("axisymmetric")
 
 ###############################################################################
 # Enable the multiphase mixture model.
@@ -137,8 +135,7 @@ solver_session.settings.setup.materials.fluid["water"] = {
 }
 
 solver_session.settings.setup.materials.database.copy_by_name(
-    type=solver_session.settings.setup.materials.database.copy_by_name.type.FLUID,
-    name="water-vapor",
+    type="fluid", name="water-vapor"
 )
 
 solver_session.settings.setup.materials.fluid["water-vapor"] = {
@@ -271,9 +268,7 @@ methods.discretization_scheme.set_state(
 
 methods.p_v_coupling.flow_scheme.set_state("Coupled")
 
-methods.pseudo_time_method.formulation.coupled_solver.set_state(
-    methods.pseudo_time_method.formulation.coupled_solver.GLOBAL_TIME_STEP
-)
+methods.pseudo_time_method.formulation.coupled_solver.set_state("global-time-step")
 
 methods.high_order_term_relaxation.enable.set_state(True)
 
@@ -297,7 +292,7 @@ resid_eqns["vf-vapor"].absolute_criteria.set_state(1e-5)
 
 initialization = solver_session.settings.solution.initialization
 
-initialization.initialization_type.set_state(initialization.initialization_type.HYBRID)
+initialization.initialization_type.set_state("hybrid")
 initialization.hybrid_init_options.general_settings.initial_pressure.set_state(True)
 initialization.hybrid_initialize()
 

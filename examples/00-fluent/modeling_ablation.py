@@ -27,16 +27,6 @@ Modeling Ablation
 -------------------------------------------
 """
 
-####################################################################################
-# Import required libraries/modules
-# ==================================================================================
-import os
-
-import ansys.fluent.core as pyfluent
-from ansys.fluent.core import examples
-from ansys.fluent.visualization import Contour, GraphicsWindow
-from ansys.units import VariableCatalog
-
 #######################################################################################
 # Objective
 # =====================================================================================
@@ -88,6 +78,14 @@ from ansys.units import VariableCatalog
 # ansys-fluent-core
 # ansys-fluent-visualization
 
+####################################################################################
+# Import required libraries/modules
+# ==================================================================================
+import os
+
+import ansys.fluent.core as pyfluent
+from ansys.fluent.core import examples
+from ansys.fluent.visualization import Contour, GraphicsWindow
 
 ####################################################################################
 # Download example file
@@ -122,12 +120,8 @@ solver_session.settings.file.read_case(file_name=import_filename)
 # Define models
 # ==================================================================================
 
-solver_session.settings.setup.general.solver.type.set_state(
-    solver_session.settings.setup.general.solver.type.DENSITY_BASED_IMPLICIT
-)
-solver_session.settings.setup.general.solver.time.set_state(
-    solver_session.settings.setup.general.solver.time.UNSTEADY_1ST_ORDER
-)
+solver_session.settings.setup.general.solver.type.set_state("density-based-implicit")
+solver_session.settings.setup.general.solver.time.set_state("unsteady-1st-order")
 solver_session.settings.setup.general.operating_conditions.operating_pressure.set_state(
     0.0
 )
@@ -151,8 +145,7 @@ solver_session.settings.setup.materials.fluid["air"] = {
 # ==========================
 
 solver_session.settings.setup.boundary_conditions.set_zone_type(
-    zone_list=["inlet"],
-    new_type=solver_session.settings.setup.boundary_conditions.set_zone_type.new_type.PRESSURE_FAR_FIELD,
+    zone_list=["inlet"], new_type="pressure-far-field"
 )
 solver_session.settings.setup.boundary_conditions.pressure_far_field[
     "inlet"
@@ -184,11 +177,7 @@ solver_session.settings.setup.boundary_conditions.pressure_outlet[
 
 solver_session.settings.setup.boundary_conditions.wall[
     "wall_ablation"
-].ablation.ablation_select_model.set_state(
-    solver_session.settings.setup.boundary_conditions.wall[
-        "wall_ablation"
-    ].ablation.ablation_select_model.VIELLES_MODEL
-)
+].ablation.ablation_select_model.set_state("Vielle's Model")
 solver_session.settings.setup.boundary_conditions.wall[
     "wall_ablation"
 ].ablation.ablation_vielle_a.set_state(5)
@@ -324,9 +313,7 @@ solver_session.settings.setup.dynamic_mesh.dynamic_zones.set_state(
 # Define solver settings
 # =======================
 
-solver_session.settings.setup.general.solver.time.set_state(
-    solver_session.settings.setup.general.solver.time.UNSTEADY_2ND_ORDER
-)
+solver_session.settings.setup.general.solver.time.set_state("unsteady-2nd-order")
 solver_session.settings.solution.controls.limits.set_state({"max_temperature": 25000})
 solver_session.settings.solution.monitor.residual.equations[
     "energy"
@@ -355,14 +342,10 @@ solver_session.settings.solution.report_definitions.surface.create(
 )
 solver_session.settings.solution.report_definitions.surface[
     "pressure_avg_abl_wall"
-].report_type.set_state(
-    solver_session.settings.solution.report_definitions.surface[
-        "pressure_avg_abl_wall"
-    ].report_type.SURFACE_AREAAVG
-)
+].report_type.set_state("surface-areaavg")
 solver_session.settings.solution.report_definitions.surface[
     "pressure_avg_abl_wall"
-].field.set_state(VariableCatalog.PRESSURE)
+].field.set_state("pressure")
 solver_session.settings.solution.report_definitions.surface[
     "pressure_avg_abl_wall"
 ].surface_names.set_state(["wall_ablation"])
@@ -383,14 +366,10 @@ solver_session.settings.solution.monitor.report_files["pressure_avg_abl_wall"] =
 solver_session.settings.solution.report_definitions.surface.create(name="recede_point")
 solver_session.settings.solution.report_definitions.surface[
     "recede_point"
-].report_type.set_state(
-    solver_session.settings.solution.report_definitions.surface[
-        "recede_point"
-    ].report_type.SURFACE_VERTEXMAX
-)
+].report_type.set_state("surface-vertexmax")
 solver_session.settings.solution.report_definitions.surface[
     "recede_point"
-].field.set_state(VariableCatalog.POSITION_Z)
+].field.set_state(("z-coordinate"))
 solver_session.settings.solution.report_definitions.surface[
     "recede_point"
 ].surface_names.set_state(["wall_ablation"])
@@ -412,17 +391,14 @@ solver_session.settings.solution.initialization.compute_defaults(
     from_zone_type="pressure-far-field", from_zone_name="inlet", phase="mixture"
 )
 solver_session.settings.solution.initialization.initialization_type.set_state(
-    solver_session.settings.solution.initialization.initialization_type.STANDARD
+    "standard"
 )
 solver_session.settings.solution.initialization.standard_initialize()
 solver_session.settings.solution.run_calculation.transient_controls.time_step_size.set_state(
     (1e-06)
 )
 
-solver_session.settings.file.write(
-    file_type=solver_session.settings.file.write.file_type.CASE,
-    file_name="ablation.cas.h5",
-)
+solver_session.settings.file.write(file_type="case", file_name="ablation.cas.h5")
 
 ############################################
 # Run the calculation
@@ -438,8 +414,7 @@ solver_session.settings.solution.run_calculation.dual_time_iterate(
 # ====================
 # Write case and data files
 solver_session.settings.file.write(
-    file_type=solver_session.settings.file.write.file_type.CASE_DATA,
-    file_name="ablation_Solved.cas.h5",
+    file_type="case-data", file_name="ablation_Solved.cas.h5"
 )
 
 ####################################################################################
@@ -489,7 +464,7 @@ solver_session.settings.file.write(
 
 solver_session.settings.results.surfaces.plane_surface.create(name="mid_plane")
 solver_session.settings.results.surfaces.plane_surface["mid_plane"].method.set_state(
-    solver_session.settings.results.surfaces.plane_surface["mid_plane"].method.ZX_PLANE
+    "zx-plane"
 )
 
 solver_session.settings.results.graphics.contour.create(name="contour_pressure")
