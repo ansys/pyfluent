@@ -24,14 +24,15 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Hashable, Mapping
 import logging
 import time
-from typing import Any
+from typing import overload
 import warnings
 import weakref
 
 import numpy as np
+import numpy.typing as npt
 
 from ansys.fluent.core._variable_strategies import (
     FluentFieldDataNamingStrategy as naming_strategy,
@@ -50,6 +51,7 @@ from ansys.fluent.core.fields.field_data._field_data_interfaces import (
 )
 from ansys.fluent.core.fields.field_data._return_data import (
     _ReturnFieldData,
+    _SurfaceArrays,
 )
 from ansys.fluent.core.fields.field_data.abstract_field_data import (
     AbstractFieldData,
@@ -74,11 +76,18 @@ from ansys.fluent.core.fields.field_data.requests import (
     SurfaceFieldDataRequest,
     VectorFieldDataRequest,
 )
+from ansys.fluent.core.services.abstract_scheme_interpreter import (
+    AbstractSchemeInterpreter,
+)
 
 _naming_strategy_instance = naming_strategy()
 _to_field_name_str = _naming_strategy_instance.to_string
 
-logger = logging.getLogger("pyfluent.field_data")
+logger: logging.Logger = logging.getLogger("pyfluent.field_data")
+
+# Raw response data: keyed by the request descriptor (a tuple of key/value
+# pairs), then by surface ID, then by array name.
+_RawFieldData = dict[Hashable, _SurfaceArrays]
 
 
 class _FieldInfo(_BaseFieldInfo):
@@ -116,7 +125,7 @@ class BaseFieldData(BaseFieldDataSource):
 
     def __init__(
         self,
-        data: dict[Any, Any],
+        data: _RawFieldData,
         field_info: _BaseFieldInfo,
         allowed_surface_names: _AllowedSurfaceNames,
         allowed_scalar_field_names: _AllowedScalarFieldNames,
@@ -222,6 +231,21 @@ class BaseFieldData(BaseFieldDataSource):
             flatten_connectivity=kwargs.get("flatten_connectivity"),
         )
 
+    @overload
+    def get_field_data(
+        self, obj: SurfaceFieldDataRequest
+    ) -> dict[int | str, SurfaceData]: ...
+
+    @overload
+    def get_field_data(
+        self, obj: PathlinesFieldDataRequest
+    ) -> dict[int | str, PathlinesData]: ...
+
+    @overload
+    def get_field_data(
+        self, obj: ScalarFieldDataRequest | VectorFieldDataRequest
+    ) -> dict[int | str, npt.NDArray[np.float32 | np.float64]]: ...
+
     def get_field_data(
         self,
         obj: (
@@ -230,7 +254,9 @@ class BaseFieldData(BaseFieldDataSource):
             | VectorFieldDataRequest
             | PathlinesFieldDataRequest
         ),
-    ) -> dict[int | str, SurfaceData | PathlinesData | np.ndarray]:
+    ) -> Mapping[
+        int | str, SurfaceData | PathlinesData | npt.NDArray[np.float32 | np.float64]
+    ]:
         """Retrieve field data for a surface, scalar, vector, or pathlines request.
 
         Dispatches the request to the appropriate internal handler based on the
@@ -292,7 +318,7 @@ class BatchFieldData(BaseFieldData):
 
     def __init__(
         self,
-        data: dict[Any, Any],
+        data: _RawFieldData,
         field_info: _BaseFieldInfo,
         allowed_surface_names: _AllowedSurfaceNames,
         allowed_scalar_field_names: _AllowedScalarFieldNames,
@@ -317,7 +343,7 @@ class BatchFieldData(BaseFieldData):
     def __len__(self) -> int:
         return len(self.data)
 
-    def __call__(self) -> dict[Any, Any]:
+    def __call__(self) -> _RawFieldData:
         return self.data
 
 
@@ -632,7 +658,7 @@ class LiveFieldData(BaseFieldData, FieldDataSource):
         self,
         field_data: AbstractFieldData,
         field_info: _FieldInfo,
-        scheme_interpreter: Any,
+        scheme_interpreter: AbstractSchemeInterpreter,
         get_zones_info: weakref.WeakMethod[Callable[[], list[ZoneInfo]]] | None = None,
     ) -> None:
         """Initialize a LiveFieldData instance.
@@ -653,7 +679,7 @@ class LiveFieldData(BaseFieldData, FieldDataSource):
         """
         self._field_data = field_data
         self._field_info = field_info
-        self.is_data_valid = field_data.is_data_valid
+        self.is_data_valid: Callable[[], bool] = field_data.is_data_valid
         self.scheme = scheme_interpreter
 
         self.get_zones_info: Callable[[], list[ZoneInfo]] = lambda: get_zones_info()()
@@ -675,13 +701,17 @@ class LiveFieldData(BaseFieldData, FieldDataSource):
             self._allowed_surface_names,
             self._allowed_scalar_field_names,
         )
-        self.surfaces = _SurfaceNames(allowed_surface_names=self._allowed_surface_names)
-        self.surface_ids = _SurfaceIds(allowed_surface_ids=self._allowed_surface_ids)
-        self.scalar_fields = _ScalarFields(
+        self.surfaces: _SurfaceNames = _SurfaceNames(
+            allowed_surface_names=self._allowed_surface_names
+        )
+        self.surface_ids: _SurfaceIds = _SurfaceIds(
+            allowed_surface_ids=self._allowed_surface_ids
+        )
+        self.scalar_fields: _ScalarFields = _ScalarFields(
             available_field_names=self._allowed_scalar_field_names,
             field_info=self._field_info,
         )
-        self.vector_fields = _VectorFields(
+        self.vector_fields: _VectorFields = _VectorFields(
             available_field_names=self._allowed_vector_field_names
         )
         self._returned_data = _ReturnFieldData()

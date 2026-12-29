@@ -42,8 +42,8 @@ __all__ = [
     "ZoneError",
 ]
 
-from collections.abc import Mapping
-from typing import Any
+from collections.abc import Callable, Mapping
+from typing import Any, ParamSpec, TypeVar
 
 import numpy as np
 import numpy.typing as npt
@@ -63,8 +63,13 @@ from ansys.units.variable_descriptor import VariableDescriptor
 
 _to_field_name_str = naming_strategy().to_string
 
+_P = ParamSpec("_P")
+_R = TypeVar("_R")
 
-def override_help_text(func, func_to_be_wrapped):
+
+def override_help_text(
+    func: Callable[_P, _R], func_to_be_wrapped: Callable[..., object]
+) -> Callable[_P, _R]:
     """Override function help text."""
     if func_to_be_wrapped.__doc__:
         func.__doc__ = "\n" + func_to_be_wrapped.__doc__

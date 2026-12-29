@@ -25,9 +25,10 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Iterator
-from typing import Any
+from collections.abc import Callable, Hashable, Iterator, Mapping
+from typing import Any, overload
 
+import numpy as np
 import numpy.typing as npt
 
 from ansys.fluent.core.fields.field_data.data_types import (
@@ -66,6 +67,27 @@ class BaseFieldDataSource(ABC):
         """Retrieve a list of surface IDs based on input surface names or numerical identifiers."""
         pass
 
+    # Each request type returns exactly one kind of value, so the overloads let
+    # callers use the result without narrowing. Scalar and vector arrays are
+    # float32 or float64 depending on the solver precision.
+    @overload
+    @abstractmethod
+    def get_field_data(
+        self, obj: SurfaceFieldDataRequest
+    ) -> dict[int | str, SurfaceData]: ...
+
+    @overload
+    @abstractmethod
+    def get_field_data(
+        self, obj: PathlinesFieldDataRequest
+    ) -> dict[int | str, PathlinesData]: ...
+
+    @overload
+    @abstractmethod
+    def get_field_data(
+        self, obj: ScalarFieldDataRequest | VectorFieldDataRequest
+    ) -> dict[int | str, npt.NDArray[np.float32 | np.float64]]: ...
+
     @abstractmethod
     def get_field_data(
         self,
@@ -75,7 +97,7 @@ class BaseFieldDataSource(ABC):
             | VectorFieldDataRequest
             | PathlinesFieldDataRequest
         ),
-    ) -> "dict[int | str, SurfaceData | PathlinesData | npt.NDArray[Any]]":
+    ) -> "Mapping[int | str, SurfaceData | PathlinesData | npt.NDArray[np.float32 | np.float64]]":
         """
         Retrieve the field data for a given request.
 
@@ -162,6 +184,9 @@ class FieldBatch(ABC):
 
 class AbstractFieldData(ABC):
     """Abstract base class for the field data service."""
+
+    # Returns whether solution data is available in the Fluent session.
+    is_data_valid: Callable[[], bool]
 
     @abstractmethod
     def get_scalar_field_range(
@@ -328,7 +353,7 @@ class AbstractFieldData(ABC):
         tolerance: float | None = 0.001,
         coarsen: int | None = 1,
         velocity_domain: str | None = "all-phases",
-        zones: list | None = None,
+        zones: list[str] | None = None,
     ) -> Iterator[Any]:
         """Get the pathlines field data on a surface.
 
@@ -352,20 +377,24 @@ class AbstractFieldData(ABC):
         tolerance: float | None = 0.001,
         coarsen: int | None = 1,
         velocity_domain: str | None = "all-phases",
-        zones: list | None = None,
+        zones: list[str] | None = None,
     ) -> None:
         """Add a pathlines field request to the batched fields request."""
         pass
 
     @abstractmethod
     def extract_fields(
-        self, chunk_iterator
-    ) -> dict[Any, dict[int, dict[str, npt.NDArray[Any]]]]:
-        """Extract fields from the chunk iterator."""
+        self, chunk_iterator: Iterator[object]
+    ) -> dict[Hashable, dict[int, dict[str, npt.NDArray[np.generic]]]]:
+        """Extract fields from the chunk iterator.
+
+        The result is keyed by the request descriptor (a tuple of key/value
+        pairs) and then by surface ID.
+        """
         pass
 
     @abstractmethod
-    def get_batched_fields(self) -> Iterator[Any]:
+    def get_batched_fields(self) -> Iterator[object]:
         """Get the batched fields from the service.
 
         Returns the gRPC chunk stream; pass it to ``extract_fields``.
