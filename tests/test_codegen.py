@@ -707,7 +707,6 @@ class P1(String):
     P1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'P1'
     _python_name = 'P1'
 
@@ -716,7 +715,6 @@ class P4(String):
     P4 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'P4'
     _python_name = 'P4'
 
@@ -734,7 +732,6 @@ class N1(NamedObject[N1_item], _NonCreatableNamedObjectMixin[N1_item]):
     N1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'N1'
     _python_name = 'N1'
     child_names = ['P4']
@@ -748,7 +745,6 @@ class A1(String):
     A1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'A1'
     _python_name = 'A1'
 
@@ -762,7 +758,6 @@ class C1(Command):
             A1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'C1'
     _python_name = 'C1'
     argument_names = ['A1']
@@ -780,7 +775,6 @@ class Q1(Query):
             A1 help.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = 'Q1'
     _python_name = 'Q1'
     argument_names = ['A1']
@@ -793,7 +787,6 @@ class root(Group):
     'root' object.
     """
     _version = '251'
-    exposure_level = ExposureLevel.STABLE
     fluent_name = ''
     _python_name = 'root'
     child_names = ['G1', 'P1', 'N1']
@@ -1014,6 +1007,39 @@ def test_settings_allowed_value_set_stub(monkeypatch, tmp_path):
     assert setting.get().is_active()
     setting.set.__class___()
     assert proxy.value == "__class__"
+
+
+def test_settings_codegen_uses_mapped_names(monkeypatch, tmp_path):
+    monkeypatch.setattr(pyfluent.config, "codegen_outdir", tmp_path)
+    static_info = {
+        "type": "string",
+        "has_allowed_values": True,
+        "allowed_values": ["----", "....", "-.-.", "center"],
+    }
+    for name in reversed(("results", "plot", "histogram", "curves", "line", "pattern")):
+        static_info = {"type": "group", "children": {name: static_info}}
+    settingsgen.generate("271", {StaticInfoType.SETTINGS: static_info})
+    directory = tmp_path / "v271" / "solver"
+    stub = (directory / "settings.pyi").read_text(encoding="utf-8")
+    spec = importlib.util.spec_from_file_location(
+        "test_generated_pattern_settings", directory / "settings.py"
+    )
+    generated = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generated)
+    cls = generated.root
+    for name in ("results", "plot", "histogram", "curves", "line", "pattern"):
+        cls = cls._child_classes[name]
+    assert cls.SOLID == "----"
+    assert cls.DOTTED == "...."
+    assert cls.DASH_DOT == "-.-."
+    assert cls.CENTER == "center"
+    assert cls._set_methods == {
+        "solid": "----",
+        "dotted": "....",
+        "dash_dot": "-.-.",
+        "center": "center",
+    }
+    assert "def dash_dot(self) -> None" in stub
 
 
 def _prepare_settings_rstgen(monkeypatch, root):

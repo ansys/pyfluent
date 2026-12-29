@@ -521,10 +521,13 @@ class SlurmLauncher:
             Fluent transcript subsequently via the method calls, ``transcript.start()``
             and ``transcript.stop()`` on the session object.
         case_file_name : :class:`os.PathLike` or str, optional
-            Name of the case file to read into the
-            Fluent session. The default is ``None``.
+            Path to an existing case file to read without data. Mutually exclusive
+            with ``case_data_file_name``. The default is ``None``.
         case_data_file_name : :class:`os.PathLike` or str, optional
-            Name of the case data file. If names of both a case file and case data file are provided, they are read into the Fluent session.
+            Path to an existing case file to read with its data file. The data
+            file must be in the same directory and share the same name, except
+            for the .dat extension instead of .cas. Both files must exist.
+            Mutually exclusive with ``case_file_name``.
         lightweight_mode : bool, optional
             Whether to run in lightweight mode. In lightweight mode, the lightweight settings are read into the
             current Fluent solver session. The mesh is read into a background Fluent solver session,
@@ -677,6 +680,7 @@ class SlurmLauncher:
         launch_cmd += _build_case_data_arguments(
             self._argvals.get("case_file_name"),
             self._argvals.get("case_data_file_name"),
+            self._argvals.get("cwd"),
         )
         launch_cmd += _build_journal_argument(
             self._argvals["topy"], self._argvals["journal_file_names"]

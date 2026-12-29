@@ -311,6 +311,10 @@ currently allowed:
   >>> model.get()
   'laminar'
 
+Some symbolic allowed values have descriptive names to avoid collisions. For
+example, a plot line pattern value of ``"-.-."`` is available as the
+``DASH_DOT`` constant and, when currently allowed, the ``set.dash_dot()`` method.
+
 
 These examples accesses the list of zone surfaces:
 
