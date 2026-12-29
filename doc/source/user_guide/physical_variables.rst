@@ -32,7 +32,8 @@ Here’s how to use ``VariableCatalog`` to read and reduce field data using unit
 
     solver_session = Solver.from_install()
     case_path = examples.download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
-    solver_session.settings.file.read(file_type="case", file_name=case_path)
+    read_file = solver_session.settings.file.read
+    read_file(file_type=read_file.file_type.CASE, file_name=case_path)
 
     solver_session.settings.solution.initialization.hybrid_initialize()
 
@@ -64,7 +65,7 @@ You can also use physical quantities in report definitions to improve clarity an
 
     solver_session.settings.solution.report_definitions.surface["avg_temp"] = {}
     surface_report = solver_session.settings.solution.report_definitions.surface["avg_temp"]
-    surface_report.report_type.set_state("surface-areaavg")
+    surface_report.report_type.set_state(surface_report.report_type.SURFACE_AREAAVG)
     surface_report.field.set_state(temperature)  # Note: using VariableCatalog, not a string
     surface_report.surface_names.set_state(locations)
 

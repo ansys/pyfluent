@@ -15,7 +15,7 @@ Setting up and querying the model
                     'sun_direction_vector_definition': None}}
     >>> radiation.model.allowed_values()
     ['none', 'p1', 's2s', 'discrete-ordinates', 'monte-carlo']
-    >>> radiation.model.set_state("monte-carlo")
+    >>> radiation.model.set_state(radiation.model.MONTE_CARLO)
     >>> pprint(radiation.get_state(), width=1)
     {'model': 'monte-carlo',
      'monte_carlo': {'number_of_histories': 100000,

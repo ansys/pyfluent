@@ -19,7 +19,9 @@ Boundary conditions
     >>> turbulence_specification = inlet_turbulence.turbulence_specification
     >>> turbulence_specification.allowed_values()
     ['K and Omega', 'Intensity and Length Scale', 'Intensity and Viscosity Ratio', 'Intensity and Hydraulic Diameter']
-    >>> turbulence_specification.set_state("Intensity and Hydraulic Diameter")
+    >>> turbulence_specification.set_state(
+    ...     turbulence_specification.INTENSITY_AND_HYDRAULIC_DIAMETER
+    ... )
     >>> turbulent_intensity = inlet_turbulence.turbulent_intensity
     >>> turbulent_intensity.min(), turbulent_intensity.max()
     (0, 1)

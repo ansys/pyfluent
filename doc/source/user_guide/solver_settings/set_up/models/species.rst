@@ -21,7 +21,7 @@ Setting up and querying the model
      'premixed-combustion',
      'partially-premixed-combustion',
      'pdf-transport']
-    >>> species.model.option.set_state("species-transport")
+    >>> species.model.option.set_state(species.model.option.SPECIES_TRANSPORT)
     >>> pprint(species.get_state(), width=1)
     {'model': {'material': 'mixture-template',
                'number_vol_spec': 3,
