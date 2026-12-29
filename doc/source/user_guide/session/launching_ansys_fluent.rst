@@ -53,6 +53,28 @@ The ``dimension`` argument is deprecated for the ``SolverAero`` launch methods.
 If 2D is requested through these methods, a warning is issued and Fluent Aero
 starts in 3D.
 
+Reading case and data files at launch
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``case_file_name`` to read only a case file, or ``case_data_file_name``
+to read both a case and its data. Both arguments take the **case file path**;
+providing both arguments raises an error.
+
+For ``case_data_file_name``, the data file must be in the same directory and
+have the same name except for ``.dat`` instead of ``.cas``. For example,
+``example.cas.h5`` requires ``example.dat.h5`` beside it. The launcher checks
+that the case file, and the data file when requested, exist before starting
+Fluent. Relative paths are checked against ``cwd`` when supplied, or the
+current working directory otherwise.
+
+.. code-block:: python
+
+  from ansys.fluent.core import Solver
+
+  solver = Solver.from_install(case_file_name=r"C:\simulation\example.cas.h5")
+  # Alternatively, read both example.cas.h5 and example.dat.h5.
+  solver = Solver.from_install(case_data_file_name=r"C:\simulation\example.cas.h5")
+
 
 .. _launch_in_container:
 
