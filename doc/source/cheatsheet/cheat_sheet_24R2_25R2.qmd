@@ -2,6 +2,7 @@
 title: PyFluent cheat sheet - Fluent 24R2 to 25R2
 version: 0.1.0
 format: cheat_sheet-pdf
+fontsize: 8pt
 footer: PyFluent - Fluent 24R2 to 25R2
 footerlinks:
   - urls: 'https://fluent.docs.pyansys.com/version/stable/'
@@ -35,18 +36,12 @@ jupyter:
 
 ## Quick Start
 
-For Fluent 2024 R2, 2025 R1, and 2025 R2 with the current PyFluent API.
-For Fluent 2026 R1 and later, use the main PyFluent cheat sheet.
+Check Fluent's Python console (2024 R2: PyFluent 0.20.dev12;
+2025 R2: 0.30.5). Examples use the mixing elbow.
 
 ```{python .imports}
 import ansys.fluent.core as pyfluent
-from ansys.units import VariableCatalog as VC
-from ansys.fluent.core import (
-    ScalarFieldDataRequest,
-    VectorFieldDataRequest,
-    SurfaceFieldDataRequest,
-    SurfaceDataType)
-from ansys.fluent.core.solver import *
+print(pyfluent.__version__)
 ```
 
 ## Session Management
@@ -54,65 +49,65 @@ from ansys.fluent.core.solver import *
 ### Launch sessions
 
 ```{python}
-solver = pyfluent.Solver.from_install()
-meshing = pyfluent.Meshing.from_install()
-
-# Connect to existing session
-session = pyfluent.Solver.from_connection(ip, port, password)
+# External Python only. In Fluent, use solver or workflow.
+version = "25.2.0"  # or "24.2.0", "25.1.0"
+solver = pyfluent.launch_fluent(
+    product_version=version, mode="solver", start_watchdog=False)
+meshing = pyfluent.launch_fluent(
+    product_version=version, mode="meshing", start_watchdog=False)
+# Or connect to a running server.
+session = pyfluent.connect_to_fluent(
+    ip=ip, port=port, password=password)
+# When done, call solver.exit() and meshing.exit().
 ```
 
 ### File I/O
 
 ```{python}
-ReadCase(settings_source=solver)(
-  file_name="<case_file>")
-ReadCaseData(settings_source=solver)(
-  file_name="<data_file>")
-
-WriteCase(settings_source=solver)(
-  file_name="<output_case_file>")
-WriteCaseData(settings_source=solver)(
-  file_name="<output_case_file>")
+files = solver.settings.file
+case = "<case_file>"  # mixing_elbow.cas.h5
+files.read(file_type="case", file_name=case)
+# Keep the matching .dat.h5 beside the case.
+files.read(file_type="case-data", file_name=case)
+files.write(file_type="case", file_name="<output_case_file>")
+files.write(file_type="case-data", file_name="<output_case_file>")
 ```
 
 ## Meshing Workflow
 
 ### Watertight geometry workflow
 
+In external Python, set `workflow = meshing.workflow` first.
+
 ```{python}
-watertight = meshing.watertight()
-import_geom = watertight.import_geometry
-import_geom.file_name.set_state("<geometry_file>")
-import_geom.length_unit.set_state("mm")
-import_geom()
-
-watertight.add_local_sizing.add_child_to_task()
-watertight.add_local_sizing()
-
-surf_mesh = watertight.create_surface_mesh
-mesh_controls = surf_mesh.cfd_surface_mesh_controls
-mesh_controls.max_size.set_state(0.5)
-surf_mesh()
-
-describe = watertight.describe_geometry
-describe.update_child_tasks(setup_type_changed=False)
-describe.setup_type.set_state(
-  "The geometry consists of only fluid regions with no voids")
-describe.update_child_tasks(setup_type_changed=True)
-describe()
-
-watertight.update_boundaries()
-watertight.update_regions()
-
-layers = watertight.add_boundary_layer
-layers.add_child_to_task()
-layers.bl_control_name.set_state("smooth-transition_1")
-layers.insert_compound_child_task()
-watertight.add_boundary_layer_child_1()
-
-volume_mesh = watertight.create_volume_mesh
-volume_mesh.volume_fill.set_state("poly-hexcore")
-volume_mesh()
+workflow.InitializeWorkflow(WorkflowType="Watertight Geometry")
+tasks = workflow.TaskObject
+geom = tasks["Import Geometry"]
+geom.Arguments.set_state({
+    "FileName": "<geometry_file>", "LengthUnit": "in"})
+geom.Execute()
+sizing = tasks["Add Local Sizing"]
+sizing.AddChildToTask()
+sizing.Execute()
+surface = tasks["Generate the Surface Mesh"]
+surface.Arguments.set_state({
+    "CFDSurfaceMeshControls": {"MaxSize": 0.3}})
+surface.Execute()
+describe = tasks["Describe Geometry"]
+describe.UpdateChildTasks(SetupTypeChanged=False)
+describe.Arguments.set_state({"SetupType":
+    "The geometry consists of only fluid regions with no voids"})
+describe.UpdateChildTasks(SetupTypeChanged=True)
+describe.Execute()
+tasks["Update Boundaries"].Execute()
+tasks["Update Regions"].Execute()
+layers = tasks["Add Boundary Layers"]
+layers.AddChildToTask()
+layers.InsertCompoundChildTask()
+layers.Execute()
+volume = tasks["Generate the Volume Mesh"]
+volume.Arguments.set_state({"VolumeFill": "poly-hexcore"})
+volume.Execute()
 ```
 
 ## Physics Setup
@@ -120,8 +115,9 @@ volume_mesh()
 ### Boundary conditions
 
 ```{python}
-inlet = VelocityInlet(solver, name="cold-inlet")
-if solver.get_fluent_version() < pyfluent.FluentVersion.v251:
+setup = solver.settings.setup
+inlet = setup.boundary_conditions.velocity_inlet["cold-inlet"]
+if "velocity" in inlet.momentum.get_state():  # 2024 R2
     inlet.momentum.velocity.set_state(0.4)
 else:
     inlet.momentum.velocity_magnitude.set_state(0.4)
@@ -138,10 +134,8 @@ inlet.thermal.temperature.set_state(293.15)
 ### Materials
 
 ```{python}
-materials = Materials(solver)
-air_copy = materials.fluid.make_a_copy(from_="air", to="air-copied")
-air_copied = materials.fluid["air-copied"]
-air_copied.viscosity.value.set_state(1.81e-05)
+materials = setup.materials
+materials.fluid.make_a_copy(from_="air", to="air-copied")
 
 # Create new material
 my_solid = materials.solid.create("my-solid")
@@ -152,37 +146,40 @@ my_solid.thermal_conductivity.value.set_state(7.6)
 ### Cell zone conditions
 
 ```{python}
-cell_zones = CellZoneConditions(solver)
-fluid = cell_zones.fluid["elbow-fluid"]
+air_copied = materials.fluid["air-copied"]
+air_copied.viscosity.value.set_state(1.81e-05)
+fluid = setup.cell_zone_conditions.fluid["elbow-fluid"]
 fluid.general.material.set_state("air-copied")
 ```
 
 ### Models
 
 ```{python}
-models = Models(solver)
+models = setup.models
 models.energy.enabled.set_state(True)
 models.energy.viscous_dissipation.set_state(True)
 
-viscous = Viscous(solver)
+viscous = models.viscous
 viscous.model.set_state("k-epsilon")
 viscous.k_epsilon_model.set_state("realizable")
 
-rad = Radiation(solver)
+rad = models.radiation
 rad.model.set_state("monte-carlo")
 rad.monte_carlo.number_of_histories.set_state(1e7)
 
-species = Species(solver)
+species = models.species
 species.model.option.set_state("species-transport")
 ```
 
 ## Solution
 
 ```{python}
-soln = Solution(solver)
+# Restore the original case after trying the models.
+files.read(file_type="case-data", file_name=case)
+soln = solver.settings.solution
 methods = soln.methods
 methods.p_v_coupling.flow_scheme.set_state("Coupled")
-if solver.get_fluent_version() < pyfluent.FluentVersion.v251:
+if "gradient_scheme" in methods.get_state():  # 2024 R2
     gradient = methods.gradient_scheme
 else:
     gradient = methods.spatial_discretization.gradient_scheme
@@ -192,20 +189,18 @@ gradient.set_state("green-gauss-node-based")
 ### Report definitions
 
 ```{python}
-rep_defs = ReportDefinitions(solver)
+rep_defs = soln.report_definitions
 outlet_temp = rep_defs.surface.create("outlet-temp-avg")
 outlet_temp.report_type.set_state("surface-areaavg")
 outlet_temp.field.set_state("temperature")
+outlet_temp.surface_names.set_state(["outlet"])
 ```
 
 ### Initialize and solve
 
 ```{python}
-initialization = Initialization(solver)
-initialization.hybrid_initialize()
-
-run_calc = RunCalculation(solver)
-run_calc.iterate(iter_count=100)
+soln.initialization.hybrid_initialize()
+soln.run_calculation.iterate(iter_count=100)
 ```
 
 ## Post-Processing
@@ -213,70 +208,65 @@ run_calc.iterate(iter_count=100)
 ### Field data access
 
 ```{python}
-# Initialize session before requesting field data
+from ansys.fluent.core.services.field_data import SurfaceDataType
+
 field_data = solver.fields.field_data
-abs_press_req = ScalarFieldDataRequest(
-  field_name=VC.ABSOLUTE_PRESSURE,surfaces=["cold-inlet"])
-abs_pressure = field_data.get_field_data(abs_press_req)
-
-vel_req = VectorFieldDataRequest(field_name=
-  VC.VELOCITY,surfaces=["cold-inlet"])
-velocity = field_data.get_field_data(vel_req)
-
-surf_req = SurfaceFieldDataRequest(data_types=[
-  SurfaceDataType.Vertices, SurfaceDataType
-  .FacesCentroid], surfaces=["hot-inlet", "cold-inlet"])
-
-surfaces = field_data.get_field_data(surf_req)
-vertices = surfaces["cold-inlet"].vertices
-centroids = surfaces["hot-inlet"].face_centroids
+vtx = SurfaceDataType.Vertices
+ctr = SurfaceDataType.FacesCentroid
+if hasattr(solver.fields, "field_data_old"):
+    abs_pressure = field_data.get_scalar_field_data(
+        "absolute-pressure", surfaces=["cold-inlet"])["cold-inlet"]
+    velocity = field_data.get_vector_field_data(
+        "velocity", surfaces=["cold-inlet"])["cold-inlet"]
+    surfaces = field_data.get_surface_data(
+        [vtx, ctr], surfaces=["hot-inlet", "cold-inlet"])
+    vertices = surfaces["cold-inlet"][vtx]
+    centroids = surfaces["hot-inlet"][ctr]
+else:  # PyFluent 0.20
+    abs_pressure = field_data.get_scalar_field_data(
+        "absolute-pressure", surface_name="cold-inlet")
+    velocity = field_data.get_vector_field_data(
+        "velocity", surface_name="cold-inlet")
+    vertices = field_data.get_surface_data(
+        vtx, surface_name="cold-inlet")
+    centroids = field_data.get_surface_data(
+        ctr, surface_name="hot-inlet")
 ```
 
 ### Field info (allowed values, active status, ranges)
 
 ```{python}
-scalar_fields = field_data.scalar_fields
-vector_fields = field_data.vector_fields
-surface_fields = field_data.surfaces
-
-scalar_names = scalar_fields.allowed_values()
-vector_names = vector_fields.allowed_values()
-surface_names = surface_fields.allowed_values()
-
-temp_active = scalar_fields.is_active(VC.TEMPERATURE)
-vel_active = vector_fields.is_active(VC.VELOCITY)
-
-temp_range = scalar_fields.range(VC.TEMPERATURE)
-vmag_range = scalar_fields.range(VC.VELOCITY_MAGNITUDE)
+info = solver.fields.field_info
+scalar_names = info.get_scalar_fields_info().keys()
+vector_names = info.get_vector_fields_info().keys()
+surface_names = info.get_surfaces_info().keys()
+temp_active = "temperature" in scalar_names
+vel_active = "velocity" in vector_names
+temp_range = info.get_scalar_field_range("temperature")
+vmag_range = info.get_scalar_field_range("velocity-magnitude")
 ```
 
 ### Reduction functions
 
+Run reductions from external Python, not inside Fluent.
+
 ```{python}
 reduction = solver.fields.reduction
-velocity_inlet = VelocityInlet(solver, name="cold-inlet")
-pressure_outlet = PressureOutlet(solver, name="outlet")
-
-wall = WallBoundary(solver, name="wall-elbow")
-area = reduction.area(locations=[velocity_inlet])
-
+area = reduction.area(locations=["cold-inlet"])
 avg_pressure = reduction.area_average(
-  VC.ABSOLUTE_PRESSURE, locations=[pressure_outlet])
-
-force = reduction.force(locations=[wall])
-max_vel = reduction.maximum(VC.VELOCITY_MAGNITUDE, locations=[wall])
+    "AbsolutePressure", locations=["outlet"])
+force = reduction.force(locations=["wall-elbow"])
+max_vel = reduction.maximum(
+    "VelocityMagnitude", locations=["wall-elbow"])
 ```
 
 ### Solution variables
 
 ```{python}
-sv_info = solver.fields.solution_variable_info
+zones_info = solver.fields.solution_variable_info.get_zones_info()
 sv_data = solver.fields.solution_variable_data
-
-zones_info = sv_info.get_zones_info()
-
-temp_array = sv_data.create_empty_array(VC.TEMPERATURE, "elbow-fluid", "mixture")
+temp_array = sv_data.create_empty_array(
+    "SV_T", "elbow-fluid", "mixture")
 temp_array[:] = 500
-
-sv_data.set_data(variable_name=VC.TEMPERATURE, zone_names_to_data={'elbow-fluid': temp_array}, domain_name="mixture")
+sv_data.set_data("SV_T", {"elbow-fluid": temp_array}, "mixture")
 ```
