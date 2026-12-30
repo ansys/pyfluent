@@ -237,16 +237,22 @@ def cheatsheet_context(tmp_path_factory, request, cheatsheet, fluent_version_spe
         is_solver = cls is pyfluent.Solver
 
         def launch(*args, _factory=factory, _is_solver=is_solver, **kwargs):
+            version = request.config.getoption("--fluent-version")
+            # With -py the 24R2 container can close the socket during cx-version.
+            defer_console = (
+                cheatsheet == OLDER_CHEATSHEET
+                and version is not None
+                and Version(version).release[:2] == (24, 2)
+            )
             if cheatsheet == OLDER_CHEATSHEET:
-                kwargs["py"] = True
+                kwargs["py"] = not defer_console
             if container:
                 kwargs.update(get_grpc_launcher_args_for_gh_runs())
-            elif request.config.getoption("--fluent-version"):
-                kwargs["product_version"] = request.config.getoption("--fluent-version")
+            elif version:
+                kwargs["product_version"] = version
             session = _factory(*args, **kwargs)
             sessions.append(session)
             actual_version = Version(session.get_fluent_version().value)
-            version = request.config.getoption("--fluent-version")
             if version:
                 assert actual_version == Version(version)
             if actual_version not in SpecifierSet(fluent_version_spec):
@@ -254,6 +260,8 @@ def cheatsheet_context(tmp_path_factory, request, cheatsheet, fluent_version_spe
                     f"{cheatsheet.name} requires Fluent {fluent_version_spec}; "
                     f"launched {actual_version}"
                 )
+            if defer_console:
+                session.scheme.eval("(api-setup-python-console)")
             if _is_solver:
                 properties = session.connection_properties
                 namespace.update(

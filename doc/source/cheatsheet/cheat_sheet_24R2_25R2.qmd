@@ -222,15 +222,15 @@ if hasattr(solver.fields, "field_data_old"):
         [vtx, ctr], surfaces=["hot-inlet", "cold-inlet"])
     vertices = surfaces["cold-inlet"][vtx]
     centroids = surfaces["hot-inlet"][ctr]
-else:  # PyFluent 0.20
+else:  # 2024 R2 and 2025 R1
     abs_pressure = field_data.get_scalar_field_data(
         "absolute-pressure", surface_name="cold-inlet")
     velocity = field_data.get_vector_field_data(
         "velocity", surface_name="cold-inlet")
     vertices = field_data.get_surface_data(
-        vtx, surface_name="cold-inlet")
+        data_type=vtx, surface_name="cold-inlet")
     centroids = field_data.get_surface_data(
-        ctr, surface_name="hot-inlet")
+        data_type=ctr, surface_name="hot-inlet")
 ```
 
 ### Field info (allowed values, active status, ranges)

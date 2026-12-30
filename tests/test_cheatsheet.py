@@ -222,7 +222,7 @@ def test_container_connection_security_options(
         cheatsheet_validation.examples, "download_file", return_value="case.cas.h5"
     )
     request = mocker.Mock()
-    request.config.getoption.return_value = None
+    request.config.getoption.return_value = fluent_version
     tmp_path_factory = mocker.Mock()
     tmp_path_factory.mktemp.return_value = tmp_path
     context = cheatsheet_context.__wrapped__(
@@ -237,6 +237,16 @@ def test_container_connection_security_options(
         )
     finally:
         context.close()
+    for launch, session in (
+        (pyfluent.Solver.from_container, solver),
+        (pyfluent.Meshing.from_container, meshing),
+    ):
+        if fluent_version == "24.2.5":
+            launch.assert_called_once_with(py=False, **grpc_args)
+            session.scheme.eval.assert_called_once_with("(api-setup-python-console)")
+        else:
+            launch.assert_called_once_with(py=True, **grpc_args)
+            session.scheme.eval.assert_not_called()
     if allow_remote_host:
         expected_kwargs = dict(grpc_args)
         expected_kwargs["allow_remote_host"] = True
