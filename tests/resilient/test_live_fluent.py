@@ -27,6 +27,7 @@ from pathlib import Path
 import subprocess
 import threading
 import time
+import warnings
 
 import pytest
 
@@ -380,17 +381,24 @@ def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
     # Detection takes about command_heartbeat seconds, plus one health probe in
     # the heartbeat and one more in the classifier. Each probe waits up to 100 s
     # for its gRPC deadline. The join must cover that plus the failover itself.
-    try:
-        with pytest.warns(ResilientFailoverWarning):
+    # The failover warning is raised on the thread running the hung call, and
+    # the failover can complete after the join returns, so warnings are recorded
+    # for the whole test rather than only around the join.
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
             caller.start()
             caller.join(timeout=600)
-    finally:
-        # The suspended process cannot exit on its own; end it so that the
-        # test leaves nothing running, even when the call is still blocked.
-        with contextlib.suppress(psutil.Error):
-            process.kill()
-        caller.join(timeout=60)
+        finally:
+            # The suspended process cannot exit on its own; end it so that the
+            # test leaves nothing running, even when the call is still blocked.
+            with contextlib.suppress(psutil.Error):
+                process.kill()
+            caller.join(timeout=60)
 
+    assert any(
+        issubclass(w.category, ResilientFailoverWarning) for w in caught
+    ), "no ResilientFailoverWarning was raised for the hung server"
     assert not caller.is_alive(), "the hung call did not return after the kill"
     assert isinstance(outcome.get("error"), TimeoutError)
     assert "stopped responding" in str(outcome["error"])
