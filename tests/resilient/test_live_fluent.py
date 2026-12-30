@@ -334,13 +334,17 @@ def _fluent_pid(solver) -> int:
 
 
 def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
-    new_solver_session, tmp_path
+    new_solver_session, tmp_path, monkeypatch
 ):
     # The Fluent process is suspended, so it stops answering but does not exit.
     # A command runs on a worker thread; once command_heartbeat seconds pass
     # without an answer, the health check fails and the session fails over.
     # The hung command is not repeated on the standby.
     psutil = pytest.importorskip("psutil")
+    # Each health probe waits up to check_health_timeout seconds (100 s by
+    # default) before it reports the server as not serving. Lowering it for this
+    # test keeps the run short; monkeypatch restores the default afterwards.
+    monkeypatch.setattr(pyfluent.config, "check_health_timeout", 10)
     solver = new_solver_session
     _enable_on_new_session(
         solver,
@@ -379,8 +383,8 @@ def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
     # and the kill in finally unblocks it.
     caller = threading.Thread(target=hung_call, daemon=True)
     # Detection takes about command_heartbeat seconds, plus one health probe in
-    # the heartbeat and one more in the classifier. Each probe waits up to 100 s
-    # for its gRPC deadline. The join must cover that plus the failover itself.
+    # the heartbeat and one more in the classifier, each up to 10 s with the
+    # timeout above: roughly 25 s in total. The join allows several times that.
     # The failover warning is raised on the thread running the hung call, and
     # the failover can complete after the join returns, so warnings are recorded
     # for the whole test rather than only around the join.
@@ -388,7 +392,7 @@ def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
         warnings.simplefilter("always")
         try:
             caller.start()
-            caller.join(timeout=600)
+            caller.join(timeout=120)
         finally:
             # The suspended process cannot exit on its own; end it so that the
             # test leaves nothing running, even when the call is still blocked.
