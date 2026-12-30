@@ -67,6 +67,13 @@ Get started with PyFluent by following the steps in the :ref:`getting_started` g
 Resources
 ---------
 
+.. only:: cheatsheets
+
+   Cheat sheets for your Fluent version:
+
+   - `Fluent 2026 R1 and later <_static/cheat_sheet.pdf>`_
+   - `Fluent 2024 R2 through 2025 R2 <_static/cheat_sheet_24R2_25R2.pdf>`_
+
 - `PyFluent GitHub repository <https://github.com/ansys/pyfluent>`_
 - `Fluent documentation <https://ansyshelp.ansys.com/public/account/secured?returnurl=/Views/Secured/prod_page.html?pn=Fluent>`_
 - `Ansys customer portal <https://support.ansys.com>`_

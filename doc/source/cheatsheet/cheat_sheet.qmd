@@ -1,5 +1,5 @@
 ---
-title: PyFluent cheat sheet
+title: PyFluent cheat sheet - Fluent 26R1 and later
 version: 0.1.0
 format: cheat_sheet-pdf
 footer: PyFluent
@@ -34,6 +34,9 @@ jupyter:
 ---
 
 ## Quick Start
+
+For Fluent 2026 R1 and later. For Fluent 2024 R2 through 2025 R2, use the
+separate Fluent 24R2 to 25R2 cheat sheet.
 
 ```{python .imports}
 import ansys.fluent.core as pyfluent

@@ -59,7 +59,7 @@ Choose any optional content before running the build in step 3:
 * ``PYFLUENT_DOC_SKIP_EXAMPLES=1`` omits the examples gallery. Set it before
   step 3 if you want to omit the gallery.
 
-* ``PYFLUENT_DOC_SKIP_CHEATSHEET=1`` skips the optional cheat sheet. For the
+* ``PYFLUENT_DOC_SKIP_CHEATSHEET=1`` skips both optional cheat sheets. For the
   basic build, set this before step 3:
 
   * **Windows PowerShell:** ``$env:PYFLUENT_DOC_SKIP_CHEATSHEET = "1"``
@@ -81,6 +81,26 @@ Choose any optional content before running the build in step 3:
   2. Install TinyTeX with ``quarto install tinytex --no-prompt --update-path``.
   3. Run the HTML build in step 3 without setting
      ``PYFLUENT_DOC_SKIP_CHEATSHEET``.
+
+  The build publishes separate PDFs for Fluent 2024 R2 through 2025 R2 and
+  Fluent 2026 R1 and later. Both are linked from the documentation home page.
+  Their Quarto sources are in ``doc/source/cheatsheet/``.
+
+  ``tests/test_cheatsheet.py`` checks both sources and executes the matching
+  sheet for the selected Fluent version. For example:
+
+  .. code:: console
+
+     python -m pytest tests/test_cheatsheet.py --fluent-version=25.2
+
+  Run this test with ``24.2``, ``25.1``, and ``25.2`` to validate the older
+  sheet, and with ``26.1`` or later to validate the main sheet. Execution
+  requires the selected Fluent version and a license; parsing and harness
+  tests can run without Fluent:
+
+  .. code:: console
+
+     python -m pytest tests/test_cheatsheet.py -k "not test_cheatsheet_examples or run_in_order"
 
 Build steps
 ~~~~~~~~~~~

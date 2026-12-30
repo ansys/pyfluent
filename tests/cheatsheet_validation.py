@@ -27,6 +27,7 @@ from pathlib import Path
 import re
 from uuid import uuid4
 
+from packaging.specifiers import SpecifierSet
 from packaging.version import Version
 import pytest
 
@@ -40,6 +41,12 @@ CHEATSHEET = (
     / "source"
     / "cheatsheet"
     / "cheat_sheet.qmd"
+)
+OLDER_CHEATSHEET = CHEATSHEET.with_name("cheat_sheet_24R2_25R2.qmd")
+OLDER_CHEATSHEET_VERSION_SPEC = ">=24.2,<25.3"
+CHEATSHEETS = (
+    ("26R1-and-later", CHEATSHEET, ">=26.1"),
+    ("24R2-to-25R2", OLDER_CHEATSHEET, OLDER_CHEATSHEET_VERSION_SPEC),
 )
 
 # Section order is checked so added or moved blocks require explicit review.
@@ -67,13 +74,14 @@ class Block:
     section: str
     line: int
     source: str
+    path: Path = CHEATSHEET
 
     def compile(self, source=None):
         source = self.source if source is None else source
-        return compile("\n" * (self.line - 1) + source, str(CHEATSHEET), "exec")
+        return compile("\n" * (self.line - 1) + source, str(self.path), "exec")
 
 
-def extract_blocks(text):
+def extract_blocks(text, path=CHEATSHEET):
     """Extract fenced Python blocks, preserving their source locations."""
     lines = text.splitlines(keepends=True)
     blocks = []
@@ -85,7 +93,7 @@ def extract_blocks(text):
             if re.fullmatch(rf"\s*{re.escape(fence[0])}{{{len(fence)},}}\s*", line):
                 if start is not None:
                     blocks.append(
-                        Block(section, start + 1, "".join(lines[start:index]))
+                        Block(section, start + 1, "".join(lines[start:index]), path)
                     )
                 start = None
                 fence = None
@@ -107,12 +115,12 @@ def extract_blocks(text):
     return blocks
 
 
-def checked_blocks():
-    blocks = extract_blocks(CHEATSHEET.read_text(encoding="utf-8"))
+def checked_blocks(cheatsheet=CHEATSHEET):
+    blocks = extract_blocks(cheatsheet.read_text(encoding="utf-8"), cheatsheet)
     sections = tuple(block.section for block in blocks)
     if sections != SECTIONS:
         raise AssertionError(
-            f"Cheat sheet blocks changed; update execution setup.\n"
+            f"Cheat sheet blocks changed in {cheatsheet}; update execution setup.\n"
             f"Expected: {SECTIONS}\nFound: {sections}"
         )
     return blocks
@@ -134,14 +142,54 @@ def substitute_placeholders(block, replacements):
     return re.sub(r"""(["'])(<[^<>\n]+>)\1""", replace, block.source)
 
 
+def _execute_bundled_example(block, namespace, source):
+    """Run the example with Fluent's own PyFluent, not the test runner's."""
+    meshing = block.section == "Watertight geometry workflow"
+    session = namespace["meshing" if meshing else "solver"]
+    checks = {
+        "Watertight geometry workflow": "assert volume.State() == 'Up-to-date'",
+        "Field data access": (
+            "assert all(x.size > 0 for x in (abs_pressure, velocity, vertices, centroids))"
+        ),
+        "Field info (allowed values, active status, ranges)": (
+            "assert temp_active and vel_active and len(temp_range) == len(vmag_range) == 2"
+        ),
+        "Solution variables": (
+            "assert 'elbow-fluid' in zones_info.zones\n"
+            "values = sv_data.get_data('SV_T', ['elbow-fluid'], 'mixture')['elbow-fluid']\n"
+            "assert values.size > 0 and (values == 500).all()"
+        ),
+    }
+    source += "\n" + checks.get(block.section, "")
+    # Keep paths, quotes and newlines intact across the Scheme string boundary.
+    command = f"exec(bytes.fromhex('{source.encode().hex()}'))"
+    try:
+        session.scheme.eval(f'(%py-exec "{command}")')
+    except RuntimeError as exc:
+        raise RuntimeError(f"{block.path}:{block.line}: {block.section}") from exc
+
+
 def execute_block(block, namespace, case, created_files, replacements):
     """Execute a block and check the observable results."""
-    if block.section == "Solution":
-        # The physics examples demonstrate alternatives, not one combined case.
-        namespace["solver"].settings.file.read(file_type="case-data", file_name=case)
-    exec(block.compile(substitute_placeholders(block, replacements)), namespace)
+    source = substitute_placeholders(block, replacements)
+    in_console = block.path == OLDER_CHEATSHEET and block.section not in (
+        "Quick Start",
+        "Launch sessions",
+        "Reduction functions",
+    )
+    if in_console:
+        _execute_bundled_example(block, namespace, source)
+    else:
+        if block.section == "Solution":
+            # The physics examples demonstrate alternatives, not one combined case.
+            namespace["solver"].settings.file.read(
+                file_type="case-data", file_name=case
+            )
+        exec(block.compile(source), namespace)
     if block.section == "File I/O":
         assert all(path.is_file() for path in created_files)
+    elif in_console:
+        return
     elif block.section == "Field data access":
         assert namespace["abs_pressure"]["cold-inlet"].size > 0
         assert namespace["velocity"]["cold-inlet"].size > 0
@@ -160,8 +208,20 @@ def execute_block(block, namespace, case, created_files, replacements):
         assert (values == 500).all()
 
 
+def _connect_for_test(connect, container, namespace, sessions, *args, **kwargs):
+    if container:
+        kwargs.update(get_grpc_launcher_args_for_gh_runs())
+        if kwargs.get("insecure_mode"):
+            # Legacy container images cannot reconnect to host-loopback insecurely.
+            return namespace["solver"]
+        kwargs["allow_remote_host"] = True
+    session = connect(*args, **kwargs)
+    sessions.append(session)
+    return session
+
+
 @pytest.fixture(scope="module")
-def cheatsheet_context(tmp_path_factory, request):
+def cheatsheet_context(tmp_path_factory, request, cheatsheet, fluent_version_spec):
     """Share sessions and documented state between the ordered examples."""
     monkeypatch = pytest.MonkeyPatch()
     monkeypatch.setattr(
@@ -177,15 +237,31 @@ def cheatsheet_context(tmp_path_factory, request):
         is_solver = cls is pyfluent.Solver
 
         def launch(*args, _factory=factory, _is_solver=is_solver, **kwargs):
+            version = request.config.getoption("--fluent-version")
+            # With -py the 24R2 container can close the socket during cx-version.
+            defer_console = (
+                cheatsheet == OLDER_CHEATSHEET
+                and version is not None
+                and Version(version).release[:2] == (24, 2)
+            )
+            if cheatsheet == OLDER_CHEATSHEET:
+                kwargs["py"] = not defer_console
             if container:
                 kwargs.update(get_grpc_launcher_args_for_gh_runs())
-            elif request.config.getoption("--fluent-version"):
-                kwargs["product_version"] = request.config.getoption("--fluent-version")
+            elif version:
+                kwargs["product_version"] = version
             session = _factory(*args, **kwargs)
             sessions.append(session)
-            version = request.config.getoption("--fluent-version")
+            actual_version = Version(session.get_fluent_version().value)
             if version:
-                assert Version(session.get_fluent_version().value) == Version(version)
+                assert actual_version == Version(version)
+            if actual_version not in SpecifierSet(fluent_version_spec):
+                pytest.skip(
+                    f"{cheatsheet.name} requires Fluent {fluent_version_spec}; "
+                    f"launched {actual_version}"
+                )
+            if defer_console:
+                session.scheme.eval("(api-setup-python-console)")
             if _is_solver:
                 properties = session.connection_properties
                 namespace.update(
@@ -198,14 +274,21 @@ def cheatsheet_context(tmp_path_factory, request):
     connect = pyfluent.Solver.from_connection
 
     def connect_for_test(*args, **kwargs):
-        if container:
-            kwargs.update(get_grpc_launcher_args_for_gh_runs())
-            kwargs["allow_remote_host"] = True
-        session = connect(*args, **kwargs)
-        sessions.append(session)
-        return session
+        return _connect_for_test(
+            connect, container, namespace, sessions, *args, **kwargs
+        )
 
     monkeypatch.setattr(pyfluent.Solver, "from_connection", connect_for_test)
+
+    if cheatsheet == OLDER_CHEATSHEET:
+
+        def launch_for_test(*, mode, product_version, **kwargs):
+            # Let the fixture select the requested installation or container.
+            cls = {"solver": pyfluent.Solver, "meshing": pyfluent.Meshing}[mode]
+            return cls.from_install(**kwargs)
+
+        monkeypatch.setattr(pyfluent, "launch_fluent", launch_for_test)
+        monkeypatch.setattr(pyfluent, "connect_to_fluent", connect_for_test)
 
     try:
         case = examples.download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
