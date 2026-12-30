@@ -224,3 +224,13 @@ class ResilientAdapter(abc.ABC):
         if name in self.non_replayable_commands:
             return False
         return not name.startswith(self.non_replayable_prefixes)
+
+    def is_solve(self, command_path: str) -> bool:
+        """Return whether a command advances the solution.
+
+        A solve is irreversible and not replayed onto standbys, so a standby is
+        only brought up to date by a checkpoint written after it.
+        """
+        return self.is_irreversible(command_path) and not self.is_replayable(
+            command_path
+        )

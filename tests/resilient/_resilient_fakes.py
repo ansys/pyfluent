@@ -263,6 +263,7 @@ class FakeAdapter(ResilientAdapter):
     path_prefixes = ("settings.",)
     irreversible_commands = frozenset({"iterate", "read_case"})
     interruptible_commands = frozenset({"iterate"})
+    non_replayable_commands = frozenset({"iterate"})
     non_replayable_prefixes = ("write",)
     checkpoint_suffix = ".json"
 

@@ -312,15 +312,183 @@ def test_changes_that_succeed_are_applied_to_every_standby(tmp_path):
     standbys = session.resilient.pool.standbys
     _set(session, "setup.intensity", 0.4)
     _set(session, "setup.model", "laminar")
+    # iterate is not repeated on standbys: it is covered by the solve tests below.
     session._settings_service.create("setup", "new_zone")
-    # iterate sets the intensity to 0.9 on the session that runs it.
-    session._settings_service.execute_cmd("", "iterate", iter_count=2)
     assert session.resilient.wait_for_standbys(timeout=5)
     assert len(standbys) == 2
     for standby in standbys:
         assert standby.settings.setup.model.value == "laminar"
-        assert standby.settings.setup.intensity.value == 0.9
         assert hasattr(standby.settings.setup, "new_zone")
+
+
+def test_a_solve_is_not_repeated_on_standbys_until_the_next_checkpoint(tmp_path):
+    session, _, adapter = _pool_session(tmp_path)
+    standby = adapter.launched[0]
+    _set(session, "setup.intensity", 0.4)
+    # iterate sets the intensity to 0.9 on the session that runs it.
+    session._settings_service.execute_cmd("", "iterate", iter_count=2)
+    assert not session.resilient.wait_for_standbys(timeout=5)
+    assert standby.settings.setup.intensity.value == 0.4
+    assert "iterate" not in [call[2] for call in service_of(standby).calls]
+    session.resilient.checkpoint("after solve")
+    assert session.resilient.wait_for_standbys(timeout=5)
+    assert standby.settings.setup.intensity.value == 0.9
+
+
+def test_failover_after_a_solve_needs_a_checkpoint_after_it(tmp_path):
+    session, _, _ = _pool_session(tmp_path)
+    session._settings_service.execute_cmd("", "iterate", iter_count=2)
+    session.crash()
+    with pytest.raises(FailoverError, match="checkpoint"):
+        session._settings_service.get_var("setup.intensity")
+
+
+def test_failover_after_a_solve_and_a_checkpoint_succeeds(tmp_path):
+    session, _, adapter = _pool_session(tmp_path)
+    session._settings_service.execute_cmd("", "iterate", iter_count=2)
+    session.resilient.checkpoint("after solve")
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning):
+        assert session._settings_service.get_var("setup.intensity") == 0.9
+    assert session.resilient.active_session is adapter.launched[0]
+
+
+# -- periodic checkpoints (mode 5: checkpoint plus the journal since it) --------------
+
+
+def test_no_periodic_checkpoints_by_default(tmp_path):
+    session, _ = _enable(tmp_path=tmp_path)
+    for value in range(5):
+        _set(session, "setup.intensity", value)
+    assert session.resilient.checkpoints == []
+
+
+def test_checkpoint_every_ops_counts_the_journal_since_the_newest_checkpoint(
+    tmp_path,
+):
+    session, events = _enable(tmp_path=tmp_path, checkpoint_every_ops=3)
+    _set(session, "setup.intensity", 0.1)
+    _set(session, "setup.intensity", 0.2)
+    assert session.resilient.checkpoints == []
+    _set(session, "setup.intensity", 0.3)
+    assert len(session.resilient.checkpoints) == 1
+    # The checkpoint covers every operation recorded so far, so the next one is
+    # due only after three more.
+    assert session.resilient.checkpoints[-1].journal_seq == 3
+    _set(session, "setup.intensity", 0.4)
+    _set(session, "setup.intensity", 0.5)
+    assert len(session.resilient.checkpoints) == 1
+    _set(session, "setup.intensity", 0.6)
+    assert len(session.resilient.checkpoints) == 2
+    assert session.resilient.checkpoints[-1].name.startswith("periodic-")
+    assert [e.kind for e in events] == [EventKind.CHECKPOINT] * 2
+
+
+def test_checkpoint_every_seconds_is_measured_from_the_last_checkpoint(tmp_path):
+    session, _ = _enable(tmp_path=tmp_path, checkpoint_every_seconds=0.2)
+    _set(session, "setup.intensity", 0.1)
+    assert session.resilient.checkpoints == []
+    time.sleep(0.25)
+    _set(session, "setup.intensity", 0.2)
+    assert len(session.resilient.checkpoints) == 1
+    # The timer restarts with the new checkpoint, so the next write is not due.
+    _set(session, "setup.intensity", 0.3)
+    assert len(session.resilient.checkpoints) == 1
+
+
+def test_periodic_checkpoint_is_skipped_without_a_case(tmp_path):
+    session, _ = _enable(tmp_path=tmp_path, checkpoint_every_ops=1)
+    session.has_case = False
+    _set(session, "setup.intensity", 0.1)
+    assert session.resilient.checkpoints == []
+    assert session.resilient.last_outcome.ok
+
+
+def test_failed_periodic_checkpoint_is_reported_and_the_change_is_kept(tmp_path):
+    class _FullDisk(FakeAdapter):
+        def write_checkpoint(self, session, file_path, *, include_data):
+            raise OSError("No space left on device")
+
+    session, _ = _enable(tmp_path=tmp_path, adapter=_FullDisk(), checkpoint_every_ops=1)
+    with pytest.warns(ResilientWarning, match="periodic checkpoint"):
+        _set(session, "setup.intensity", 0.7)
+    assert session.settings.setup.intensity.value == 0.7
+    assert session.resilient.checkpoints == []
+
+
+def test_checkpoint_after_a_solve_lets_standbys_and_failover_pass_the_solve(tmp_path):
+    session, _, adapter = _pool_session(tmp_path, checkpoint_after_solve=True)
+    standby = adapter.launched[0]
+    _set(session, "setup.intensity", 0.4)
+    session._settings_service.execute_cmd("", "iterate", iter_count=2)
+    # The checkpoint after the solve brings the standby up to the solved state.
+    assert session.resilient.wait_for_standbys(timeout=5)
+    assert standby.settings.setup.intensity.value == 0.9
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning):
+        assert session._settings_service.get_var("setup.intensity") == 0.9
+
+
+def test_checkpoint_after_solve_is_off_for_other_commands(tmp_path):
+    session, _ = _enable(tmp_path=tmp_path, checkpoint_after_solve=True)
+    session.settings.commands["noop"] = lambda **kwargs: None
+    session._settings_service.execute_cmd("", "noop")
+    assert session.resilient.checkpoints == []
+
+
+@pytest.mark.parametrize(
+    "option, value",
+    [
+        ("checkpoint_every_ops", 0),
+        ("checkpoint_every_seconds", 0),
+    ],
+)
+def test_periodic_checkpoint_limits_must_be_positive(option, value):
+    with pytest.raises(ValueError, match=option):
+        ResilientConfig(**{option: value})
+
+
+def test_a_hung_command_on_a_dead_server_fails_over(tmp_path):
+    session, _, adapter = _pool_session(tmp_path, command_heartbeat=0.05)
+    standby = adapter.launched[0]
+
+    def hang_then_die(**kwargs):
+        session.crash()
+        time.sleep(0.3)
+
+    session.settings.commands["iterate"] = hang_then_die
+    with (
+        pytest.warns(ResilientFailoverWarning),
+        pytest.raises(TimeoutError, match="stopped responding"),
+    ):
+        session._settings_service.execute_cmd("", "iterate", iter_count=3)
+    assert session.resilient.active_session is standby
+    assert "iterate" not in [call[2] for call in service_of(standby).calls]
+
+
+def test_a_slow_command_on_a_live_server_is_waited_for(tmp_path):
+    session, _ = _enable(tmp_path=tmp_path, command_heartbeat=0.02)
+
+    def slow(**kwargs):
+        time.sleep(0.1)
+        return 5
+
+    session.settings.commands["iterate"] = slow
+    assert session._settings_service.execute_cmd("", "iterate", iter_count=1) == 5
+    assert session.resilient.last_outcome.ok
+
+
+def test_without_a_single_client_a_standby_is_not_rebuilt_from_the_journal(tmp_path):
+    session, _, _ = _pool_session(tmp_path, single_client=False)
+    _set(session, "setup.intensity", 0.4)
+    session.crash()
+    with pytest.raises(FailoverError, match="checkpoint"):
+        session._settings_service.get_var("setup.intensity")
+
+
+def test_a_pool_of_several_sessions_warns_about_licenses():
+    with pytest.warns(ResilientWarning, match="license"):
+        PoolConfig(size=2)
 
 
 def test_failed_calls_and_output_commands_are_not_applied_to_standbys(tmp_path):
@@ -576,7 +744,155 @@ def test_failover_needs_a_checkpoint_when_the_history_is_unknown(tmp_path):
         _set(session, "setup.intensity", 0.5)
 
 
-def test_pool_needs_a_way_to_launch_standbys():
+def _restartable(tmp_path, *, factory=None, **config):
+    """A single session that is replaced by a new one when it fails."""
+    adapter = FakeAdapter(factory=factory or _session_with_iterate)
+    session, events = _enable(
+        session=_session_with_iterate(),
+        tmp_path=tmp_path,
+        adapter=adapter,
+        cold_restart=True,
+        **config,
+    )
+    return session, events, adapter
+
+
+# -- cold restart (single session, no pool) ------------------------------------------
+
+
+def test_without_cold_restart_a_failed_single_session_is_not_replaced(tmp_path):
+    adapter = FakeAdapter(factory=_session_with_iterate)
+    session, _ = _enable(
+        session=_session_with_iterate(),
+        tmp_path=tmp_path,
+        adapter=adapter,
+    )
+    _set(session, "setup.intensity", 0.4)
+    session.crash()
+    with pytest.raises(ConnectionError) as info:
+        _set(session, "setup.intensity", 0.6)
+    assert adapter.launched == []
+    assert session.resilient.active_session is session
+    assert any("cold restart" in note for note in info.value.__notes__)
+
+
+def test_cold_restart_replaces_a_failed_session_and_rebuilds_it(tmp_path):
+    session, events, adapter = _restartable(tmp_path)
+    _set(session, "setup.intensity", 0.4)
+    _set(session, "setup.model", "laminar")
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.6)
+    new = session.resilient.active_session
+    assert new is adapter.launched[0]
+    # Rebuilt from the journal, since no checkpoint was written.
+    assert new.settings.setup.intensity.value == 0.4
+    assert new.settings.setup.model.value == "laminar"
+    assert session.resilient.last_outcome.failed_over
+    assert events[-1].kind is EventKind.FAILOVER
+    assert "rebuilt from the newest checkpoint" in events[-1].message
+    # The failed call was not repeated; running it again applies it.
+    _set(session, "setup.intensity", 0.6)
+    assert new.settings.setup.intensity.value == 0.6
+
+
+def test_cold_restart_rebuilds_from_the_newest_checkpoint_and_journal(tmp_path):
+    session, _, adapter = _restartable(tmp_path)
+    _set(session, "setup.intensity", 0.4)
+    session.resilient.checkpoint("base")
+    _set(session, "setup.model", "laminar")
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.6)
+    new = adapter.launched[0]
+    assert new.settings.setup.intensity.value == 0.4
+    assert new.settings.setup.model.value == "laminar"
+
+
+def test_cold_restart_that_cannot_launch_raises_a_failover_error(tmp_path):
+    def no_license():
+        raise RuntimeError("no license")
+
+    session, _, adapter = _restartable(tmp_path, factory=no_license)
+    session.crash()
+    with pytest.raises(FailoverError, match="could not be launched: no license"):
+        _set(session, "setup.intensity", 0.5)
+    assert adapter.launched == []
+    assert session.resilient.active_session is session
+
+
+def test_cold_restart_whose_replay_fails_exits_the_new_session(tmp_path):
+    def reject(value):
+        raise RuntimeError("rejected on the new session")
+
+    def rejecting_session():
+        new = _session_with_iterate()
+        new.settings.setup.model.reject = reject
+        return new
+
+    session, _, adapter = _restartable(tmp_path, factory=rejecting_session)
+    _set(session, "setup.model", "laminar")
+    session.crash()
+    with pytest.raises(FailoverError, match="could not be brought to the state"):
+        _set(session, "setup.intensity", 0.5)
+    assert adapter.launched[0].exited
+    assert session.resilient.active_session is session
+
+
+def test_cold_restart_after_an_unchecked_solve_needs_a_checkpoint(tmp_path):
+    session, _, adapter = _restartable(tmp_path)
+    session._settings_service.execute_cmd("", "iterate", iter_count=2)
+    session.crash()
+    with pytest.raises(FailoverError, match="checkpoint"):
+        _set(session, "setup.intensity", 0.5)
+    assert adapter.launched[0].exited
+
+
+def test_a_restarted_session_that_fails_again_is_restarted_again(tmp_path):
+    session, _, adapter = _restartable(tmp_path)
+    _set(session, "setup.intensity", 0.4)
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.5)
+    first = session.resilient.active_session
+    first.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.6)
+    second = session.resilient.active_session
+    assert second is adapter.launched[1]
+    assert second.settings.setup.intensity.value == 0.4
+    # The restarted session that failed is exited; the original is left to the user.
+    assert first.exited
+    assert not session.exited
+
+
+def test_exiting_the_original_session_exits_the_restarted_one(tmp_path):
+    session, _, adapter = _restartable(tmp_path)
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.5)
+    session.exit()
+    assert adapter.launched[0].exited
+
+
+def test_a_read_on_a_dead_session_is_repeated_on_the_restarted_one(tmp_path):
+    session, _, adapter = _restartable(tmp_path)
+    _set(session, "setup.intensity", 0.3)
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning):
+        value = session._settings_service.get_var("setup.intensity")
+    assert value == 0.3
+    assert session.resilient.active_session is adapter.launched[0]
+
+
+def test_cold_restart_needs_a_way_to_launch_sessions():
+    with pytest.raises(ResilientError, match="launch standby"):
+        enable_resilient_mode(
+            FakeSession(),
+            ResilientConfig(cold_restart=True),
+            adapter=FakeAdapter(),
+        )
+
     with pytest.raises(ResilientError, match="launch standby"):
         enable_resilient_mode(FakeSession(), adapter=FakeAdapter(), pool_size=2)
 

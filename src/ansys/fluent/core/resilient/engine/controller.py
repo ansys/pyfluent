@@ -30,7 +30,7 @@ import logging
 import sys
 import threading
 import time
-from typing import Any, Callable, Iterator, NoReturn
+from typing import Any, Callable, Iterable, Iterator, NoReturn
 import uuid
 import warnings
 import weakref
@@ -116,6 +116,9 @@ class ResilientController:
     journal_complete : bool, optional
         Whether the journal records the session from its launch, so that a standby
         launched the same way can be brought to the same state by replaying it.
+    cold_launcher : callable, optional
+        Zero-argument callable that starts a new session like the one being
+        managed. Used without a pool, when ``config.cold_restart`` is set.
     """
 
     def __init__(
@@ -126,18 +129,22 @@ class ResilientController:
         *,
         pool: WarmSessionPool | None = None,
         journal_complete: bool = False,
+        cold_launcher: Callable[[], Any] | None = None,
     ):
         self.session = session
         self.config = config
         self.adapter = adapter
         self.pool = pool
+        self.cold_launcher = cold_launcher
         self.run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}"
         self.journal = Journal(max_ops=config.journal_max_ops)
         self.store = CheckpointStore(adapter, config.checkpoint, run_id=self.run_id)
         self.last_outcome: StepOutcome | None = None
+        #: When the newest checkpoint was written, for the time-based policy.
+        self._last_checkpoint_at = time.monotonic()
         self.enabled = True
         self._classifier = ErrorClassifier(adapter)
-        self._journal_complete = journal_complete
+        self._journal_complete = journal_complete and config.single_client
         self._listeners: list[Callable[[ResilientEvent], None]] = []
         self._thread_state = threading.local()
         self._bound_sessions: list[Any] = []
@@ -195,7 +202,14 @@ class ResilientController:
             controller = controller_ref()
             if controller is None or sys.is_finalizing():
                 return
-            if session_id in controller._retiring or controller.pool is None:
+            if session_id in controller._retiring:
+                return
+            if controller.pool is None:
+                # Without a pool, the active session may be a restarted one that
+                # the user does not hold: exiting the original exits it too.
+                active = controller.session
+                if active is not session:
+                    controller.adapter.exit_session(active)
                 return
             # The user exited a session of this resilient run: exit the standbys.
             controller._close_mirrors()
@@ -253,6 +267,7 @@ class ResilientController:
         except Exception as err:  # noqa: BLE001
             self._fail_over_without_repeating(err, session, path)
         self.last_outcome = outcome
+        self._periodic_checkpoint(path)
 
     @staticmethod
     def _read(inner: Any, path: str) -> tuple[Any, bool]:
@@ -287,12 +302,55 @@ class ResilientController:
         if self.config.auto_checkpoint and self.adapter.is_irreversible(full):
             checkpoint = self._auto_checkpoint(full)
         try:
-            result = self._inner.execute_cmd(path, command, **kwds)
+            if self.config.command_heartbeat is None:
+                result = self._inner.execute_cmd(path, command, **kwds)
+            else:
+                result = self._execute_with_heartbeat(path, command, kwds, full)
         except Exception as err:  # noqa: BLE001
             return self._command_failed(err, session, path, command, kwds, checkpoint)
         self._record_command(path, command, kwds, checkpoint)
         self.last_outcome = StepOutcome(path=full, ok=True, result=brief(result))
+        self._periodic_checkpoint(full)
         return result
+
+    def _execute_with_heartbeat(
+        self, path: str, command: str, kwds: dict[str, Any], full: str
+    ) -> Any:
+        """Run a command on a worker thread, checking the server while it runs.
+
+        A server that stops responding is a failure: the call is abandoned and
+        the failure is raised. A server that still responds is waited for, since a
+        long solve looks the same as a hang from the client.
+        """
+        heartbeat = self.config.command_heartbeat
+        outcome: dict[str, Any] = {}
+
+        def run() -> None:
+            try:
+                outcome["result"] = self._inner.execute_cmd(path, command, **kwds)
+            except BaseException as err:  # noqa: BLE001, B036
+                # Stored rather than lost on the worker thread; re-raised below
+                # on the calling thread.
+                outcome["error"] = err
+
+        worker = threading.Thread(target=run, name=f"resilient {full}", daemon=True)
+        worker.start()
+        waited = 0.0
+        while True:
+            worker.join(heartbeat)
+            if not worker.is_alive():
+                break
+            waited += heartbeat
+            if not self.adapter.is_server_healthy(self.session):
+                product = self.adapter.product_name
+                raise TimeoutError(
+                    f"{product} stopped responding during {full} "
+                    f"(no answer after {waited:g} s)."
+                )
+            logger.info("%s is still running after %g s.", full, waited)
+        if "error" in outcome:
+            raise outcome["error"]
+        return outcome["result"]
 
     def _record_command(
         self,
@@ -409,7 +467,7 @@ class ResilientController:
         try:
             return getattr(self._inner, method)(*args, **kwargs)
         except Exception as err:  # noqa: BLE001
-            if not self.enabled or self.pool is None or self._mode() != _NORMAL:
+            if not self.enabled or not self._can_fail_over() or self._mode() != _NORMAL:
                 raise
             cls = self._classifier.classify(err, session)
             if not cls.catastrophic:
@@ -422,9 +480,13 @@ class ResilientController:
     def _no_pool_note(self) -> str:
         return (
             f"The {self.adapter.product_name} server is no longer usable. Enable "
-            "warm standby sessions (PoolConfig(size=2) or more) for automatic "
-            "failover."
+            "warm standby sessions (PoolConfig(size=2) or more) or cold restart "
+            "(ResilientConfig(cold_restart=True)) for automatic failover."
         )
+
+    def _can_fail_over(self) -> bool:
+        """Return whether a dead session can be replaced by a standby or a new one."""
+        return self.pool is not None or self.cold_launcher is not None
 
     def _fail_over_without_repeating(
         self,
@@ -453,7 +515,7 @@ class ResilientController:
             cls = self._classifier.classify(err, session)
         if not cls.catastrophic:
             raise err
-        if self.pool is None:
+        if not self._can_fail_over():
             _add_note(err, self._no_pool_note())
             raise err
         self._failover(cls, session)
@@ -464,8 +526,8 @@ class ResilientController:
         _add_note(
             err,
             f"Resilient mode: the {product} server failed during {call}. A "
-            "standby session took over with the state from before this call. The "
-            "call was not repeated, because it may be what made "
+            "replacement session took over with the state from before this call. "
+            "The call was not repeated, because it may be what made "
             f"{product} fail. Run it again to apply it.",
         )
         self.last_outcome = StepOutcome(
@@ -492,6 +554,8 @@ class ResilientController:
         product = self.adapter.product_name
         reason = _summary(cls.details or cls.message, limit=80)
         logger.error("The active %s session failed: %s", product, reason)
+        if self.pool is None:
+            return self._restart_session(reason)
         standby, mirror = self._take_standby()
         try:
             if mirror is None or not mirror.synced:
@@ -513,14 +577,59 @@ class ResilientController:
         if retire:
             self._retire(dead)
         self.pool.promote(standby, retire_previous=retire)
-        self.session = standby
-        self.proxy.rebind_inner(self.adapter.settings_service(standby))
-        self.bind(standby)
+        return self._activate(
+            standby, reason, "a standby took over with the same state"
+        )
+
+    def _restart_session(self, reason: str) -> Any:
+        """Replace the failed session with a new one (no pool; ``cold_restart``).
+
+        The new session is rebuilt from the newest checkpoint and the journal, so
+        it is slower to become active than a standby. The failed session is
+        exited unless it is the user's own object, which the user exits.
+
+        Raises
+        ------
+        FailoverError
+            If a new session cannot be launched or brought to the same state.
+        """
+        product = self.adapter.product_name
+        try:
+            new = self.cold_launcher()
+        except Exception as err:  # noqa: BLE001
+            raise FailoverError(
+                f"A new {product} session could not be launched: {err}"
+            ) from err
+        try:
+            self._replay_onto(new)
+        except Exception as err:  # noqa: BLE001
+            self.adapter.exit_session(new)
+            raise FailoverError(
+                f"A new {product} session could not be brought to the state of the "
+                f"failed session: {err}"
+            ) from err
+        dead = self.session
+        if dead is not self._origin:
+            self._retire(dead)
+            self.adapter.exit_session(dead)
+        return self._activate(
+            new,
+            reason,
+            "a new session was started and rebuilt from the newest checkpoint and "
+            "journal",
+        )
+
+    def _activate(self, session: Any, reason: str, takeover: str) -> Any:
+        """Make ``session`` the active session and return its settings service."""
+        product = self.adapter.product_name
+        self.session = session
+        self.proxy.rebind_inner(self.adapter.settings_service(session))
+        self.bind(session)
         self._emit(
             EventKind.FAILOVER,
-            f"The {product} session failed and a standby took over with the same "
-            "state; settings calls now go to it (use session.resilient."
-            f"active_session for other services). Cause: {reason}",
+            f"The {product} session failed and {takeover}; settings calls now go to "
+            "it (use session.resilient.active_session for other services). Cause: "
+            f"{reason}",
             warning=ResilientFailoverWarning,
         )
         return self._inner
@@ -565,7 +674,6 @@ class ResilientController:
     def _replay_onto(self, standby: Any, *, touched: bool = False) -> None:
         base = self.store.newest()
         if base is not None:
-            self.store.restore(standby, base)
             start = base.journal_seq
         elif self._journal_complete and not touched:
             start = 0
@@ -575,8 +683,12 @@ class ResilientController:
                 "from the journal alone. Call session.resilient.checkpoint() "
                 "before risky work."
             )
+        ops = list(self.journal.live_since(start))
+        self._check_replayable(ops)
+        if base is not None:
+            self.store.restore(standby, base)
         inner = self.adapter.settings_service(standby)
-        for op in self.journal.live_since(start):
+        for op in ops:
             self._apply_op(inner, op)
 
     def _apply_op(self, inner: Any, op: Operation) -> None:
@@ -594,11 +706,13 @@ class ResilientController:
     def _record(self, op: Operation, *, mirror: bool = True) -> None:
         """Journal a change that succeeded on the active session; queue it for standbys.
 
-        With ``mirror=False``, the standbys are marked out of sync instead.
+        With ``mirror=False``, or for a solve, the standbys are marked out of sync
+        instead: a solve is not repeated on them, so they only catch up at the
+        next checkpoint.
         """
         with self._mirror_lock:
             self.journal.record(op)
-            if not mirror:
+            if not mirror or self._first_solve([op]) is not None:
                 for standby_mirror in self._mirrors.values():
                     standby_mirror.invalidate(f"{op.describe()} was not repeated")
                 return
@@ -611,6 +725,24 @@ class ResilientController:
                     op.describe(),
                     functools.partial(self._apply_to, standby_mirror.standby, op),
                 )
+
+    def _first_solve(self, ops: Iterable[Operation]) -> CommandOp | None:
+        """Return the first solve among ``ops``, which a standby cannot replay."""
+        for op in ops:
+            if isinstance(op, CommandOp) and self.adapter.is_solve(op.full_path):
+                return op
+        return None
+
+    def _check_replayable(self, ops: list[Operation]) -> None:
+        """Raise if ``ops`` include a solve, since a standby cannot reproduce it."""
+        solve = self._first_solve(ops)
+        if solve is not None:
+            raise FailoverError(
+                f"{solve.full_path} ran after the newest checkpoint, and it is not "
+                "repeated on standby sessions, so a standby cannot reach the same "
+                "state. Call session.resilient.checkpoint() after a solve to make "
+                "standbys current."
+            )
 
     def _apply_to(self, standby: Any, op: Operation) -> None:
         self._apply_op(self.adapter.settings_service(standby), op)
@@ -657,7 +789,14 @@ class ResilientController:
         except ResilientError as err:
             logger.warning("A standby session cannot be caught up yet: %s", err)
             return
+        if self._first_solve(ops) is not None:
+            # Stays out of sync until a checkpoint is written after the solve.
+            logger.info(
+                "A standby session waits for the next checkpoint after a solve."
+            )
+            return
         standby = mirror.standby
+        ops = list(ops)
 
         def catch_up() -> None:
             if base is not None:
@@ -742,12 +881,46 @@ class ResilientController:
             return None
         return checkpoint
 
+    def _periodic_checkpoint(self, full: str) -> None:
+        """Write a checkpoint if a periodic policy says one is due.
+
+        Runs after a successful command. A failed checkpoint only degrades
+        recovery, so it is reported as a warning and never fails the command.
+        """
+        config = self.config
+        due = config.checkpoint_after_solve and self.adapter.is_solve(full)
+        if not due and config.checkpoint_every_ops is not None:
+            # Operations recorded since the newest checkpoint, which is what a
+            # failover would have to replay.
+            newest = self.store.newest()
+            base = newest.journal_seq if newest else 0
+            due = self.journal.next_seq - base >= config.checkpoint_every_ops
+        if not due and config.checkpoint_every_seconds is not None:
+            elapsed = time.monotonic() - self._last_checkpoint_at
+            due = elapsed >= config.checkpoint_every_seconds
+        if not due:
+            return
+        try:
+            with self._in_mode(_UNTRACKED):
+                possible = self.adapter.can_checkpoint(self.session)
+            if not possible:
+                # Nothing to save yet, for example before a case is loaded.
+                logger.debug("No periodic checkpoint after %s: nothing to save.", full)
+                return
+            self._write_checkpoint(f"periodic-{self.journal.next_seq}")
+        except Exception as err:  # noqa: BLE001
+            _warn_degraded(
+                f"The periodic checkpoint after {full} failed; recovery may replay "
+                f"more operations: {_summary(err)}"
+            )
+
     def _write_checkpoint(self, name: str, *, before: str | None = None) -> Checkpoint:
         reason = f"before {before}" if before else "requested"
         with self._in_mode(_UNTRACKED):
             checkpoint = self.store.write(
                 self.session, name, reason=reason, journal_seq=self.journal.next_seq
             )
+        self._last_checkpoint_at = time.monotonic()
         with self._mirror_lock:
             # The checkpoint brings out-of-sync standbys back in sync.
             for mirror in self._mirrors.values():
