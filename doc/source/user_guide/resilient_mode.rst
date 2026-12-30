@@ -88,6 +88,22 @@ the newest ``CheckpointConfig.keep_last`` checkpoints are kept. Set
 When Fluent runs on a host or container that does not share the client's file
 system, checkpoints are written to the Fluent working directory instead.
 
+To bound how much a failover has to replay, checkpoints can also be written
+periodically. All of these are off by default:
+
+* ``checkpoint_every_ops``: write a checkpoint once this many commands and value
+  changes have been recorded since the newest checkpoint.
+* ``checkpoint_every_seconds``: write a checkpoint once this many seconds have
+  passed since the newest checkpoint.
+* ``checkpoint_after_solve``: write a checkpoint after each successful solve.
+
+A failed periodic checkpoint is reported as a warning and does not fail the
+command that triggered it.
+
+.. code-block:: python
+
+    config = ResilientConfig(checkpoint_every_ops=500, checkpoint_after_solve=True)
+
 
 Undo and redo
 -------------
@@ -124,14 +140,26 @@ Failover needs at least one warm standby session:
 ``PoolConfig.size`` counts the active session, so ``size=2`` launches one
 standby with the same launch arguments as the active session.
 
-Standbys are kept up to date with the active session. Every settings write,
-command and object change that succeeds on the active session is applied to
-each standby, in the same order, in the background, so your script does not
-wait for the standbys. Undo, redo and rollback are applied as well. Calls that
-fail are not applied, and neither are commands that only produce output, such
-as ``write_case``, exports and printing. Solve commands such as ``iterate``
-run on the standbys too, so each standby uses as much computing time as the
-active session.
+.. note::
+
+    Each standby is a running Fluent session that uses a license while it is
+    warm. Creating a pool with ``size`` greater than 1 emits a
+    :class:`~ansys.fluent.core.resilient.ResilientWarning` that says so.
+
+Standbys are kept up to date with the active session. Every settings write and
+object change that succeeds on the active session is applied to each standby,
+in the same order, in the background, so your script does not wait for the
+standbys. Undo, redo and rollback are applied as well. Calls that fail are not
+applied, and neither are commands that only produce output, such as
+``write_case``, exports and printing.
+
+Solve commands such as ``iterate`` and ``calculate`` are not repeated on the
+standbys, because repeating a solve would use as much computing time on each
+standby as on the active session. Instead, the standbys are marked out of sync
+after a solve and are brought back in sync at the next checkpoint. Take a
+checkpoint after a solve if you need to fail over after it. Otherwise, a
+failover that would need the solve raises a
+:class:`~ansys.fluent.core.resilient.FailoverError` that asks for a checkpoint.
 
 If the active session dies, the next settings call fails over: the standby
 first applies the changes it has not applied yet, then takes over, and a
@@ -142,6 +170,19 @@ A write or command that was running when the session died is not repeated on
 the standby, because it may be what made Fluent fail. Its original error is
 raised with a note, and the standby has the state from before that call. Run
 the call again to apply it on the standby.
+
+A session that stops answering without dying is not detected by default: a
+long solve looks the same from the client. To detect a hung session, set
+``ResilientConfig.command_heartbeat`` to a number of seconds. While a command
+runs, PyFluent checks the server at that interval. If the server is no longer
+healthy, the command is not repeated, the next call fails over, and a
+``TimeoutError`` is raised for the command. A live server is waited for
+however long the command takes.
+
+Failover assumes a single client per session. If other clients may be
+connected to the same Fluent, set ``ResilientConfig.single_client=False``.
+Then the journal of changes is not used to rebuild a standby, and failover
+needs a checkpoint.
 
 A standby that cannot apply a change, for example because it rejects a value,
 is out of sync, and a :class:`~ansys.fluent.core.resilient.ResilientWarning`
@@ -154,6 +195,23 @@ took over is brought up to date the same way.
 To wait until every standby applied the changes made so far, call
 ``solver.resilient.wait_for_standbys()``. It returns whether every standby is
 in sync.
+
+Without a standby pool, you can opt in to a cold restart:
+``ResilientConfig(cold_restart=True)`` launches a new session when the active
+one dies, then rebuilds it from the latest checkpoint and the journal of changes
+made since. It is off by default because it is much slower than a standby
+takeover. It needs a way to launch Fluent, so use ``PoolConfig.launcher`` or
+the launch arguments that were used for the session.
+
+Failover keeps the settings objects you already hold, because they follow the
+active session. Other handles, such as field or solution objects obtained
+before the failover, still refer to the dead session. Use
+``solver.resilient.active_session`` to get the session that is currently in use.
+
+Periodic checkpoints use the same journal. Each new checkpoint lets the journal
+be read from that point, and older checkpoints remain available for rollback, so
+the journal is not truncated at a checkpoint. This means the journal keeps growing
+for the life of the session, which is the trade-off for rollback support.
 
 Keep these points in mind:
 
@@ -258,3 +316,21 @@ Configuration reference
    * - ``pool``
      - ``PoolConfig()``
      - ``size`` (``1``, no standby), ``launch_kwargs`` and ``launcher``.
+   * - ``command_heartbeat``
+     - ``None``
+     - Seconds before a running command is checked; a dead server fails over.
+   * - ``single_client``
+     - ``True``
+     - Set to ``False`` when other clients may change the session.
+   * - ``checkpoint_every_ops``
+     - ``None``
+     - Checkpoint after this many recorded operations (off).
+   * - ``checkpoint_every_seconds``
+     - ``None``
+     - Checkpoint after this many seconds (off).
+   * - ``checkpoint_after_solve``
+     - ``False``
+     - Checkpoint after each successful solve.
+   * - ``cold_restart``
+     - ``False``
+     - Without a pool, launch a new session and rebuild it when the active one dies.

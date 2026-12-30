@@ -77,7 +77,11 @@ class FluentAdapter(ResilientAdapter):
         }
     )
     interruptible_commands = frozenset({"iterate", "calculate", "dual_time_iterate"})
-    non_replayable_commands = frozenset({"interrupt"})
+    # Solves are not repeated on standbys: repeating them costs as much as the
+    # original run and may not give the same result.
+    non_replayable_commands = frozenset(
+        {"interrupt", "iterate", "calculate", "dual_time_iterate"}
+    )
     non_replayable_prefixes = ("write", "export", "save", "print", "display")
     checkpoint_suffix = _CASE_SUFFIX
 

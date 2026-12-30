@@ -285,6 +285,7 @@ def enable_resilient_mode(
     if pool_size is not None:
         config.pool = dataclasses.replace(config.pool, size=pool_size)
     pool = None
+    cold_launcher = None
     if config.pool.size > 1:
         pool = WarmSessionPool(
             session,
@@ -292,8 +293,15 @@ def enable_resilient_mode(
             launcher=_standby_launcher(config, adapter, session, standby_launcher),
             adapter=adapter,
         )
+    elif config.cold_restart:
+        cold_launcher = _standby_launcher(config, adapter, session, standby_launcher)
     controller = ResilientController(
-        session, config, adapter, pool=pool, journal_complete=journal_complete
+        session,
+        config,
+        adapter,
+        pool=pool,
+        journal_complete=journal_complete,
+        cold_launcher=cold_launcher,
     )
     controller.api = ResilientSession(controller)
     controller.bind(session)

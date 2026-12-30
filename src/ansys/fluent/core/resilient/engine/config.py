@@ -27,6 +27,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import os
 from typing import Any, Callable
+import warnings
+
+from .exceptions import ResilientWarning
 
 
 @dataclass
@@ -64,6 +67,9 @@ class CheckpointConfig:
 class PoolConfig:
     """Warm standby sessions used for failover.
 
+    Each standby is a full session, so it holds its own license while it is
+    warm. A warning is issued when ``size`` is greater than ``1``.
+
     Parameters
     ----------
     size : int, optional
@@ -85,6 +91,13 @@ class PoolConfig:
     def __post_init__(self):
         if self.size < 1:
             raise ValueError(f"Pool size must be at least 1, got {self.size}.")
+        if self.size > 1:
+            warnings.warn(
+                f"A pool of {self.size} sessions keeps {self.size - 1} standby "
+                "session(s) running, and each one uses a license while it is warm.",
+                ResilientWarning,
+                stacklevel=3,
+            )
 
 
 @dataclass
@@ -107,6 +120,35 @@ class ResilientConfig:
         Checkpoint location and retention.
     pool : PoolConfig, optional
         Warm standby sessions for failover.
+    command_heartbeat : float, optional
+        Seconds a command may run before the server is checked. If the server
+        has stopped responding, the call is abandoned and the session fails over
+        without repeating the call. If it still responds, the command is waited
+        for. The default is ``None``, which does not check during a command.
+    single_client : bool, optional
+        Whether the session has only this client. When ``False``, a standby is
+        only rebuilt from a checkpoint, never from the journal alone, because
+        another client may have changed the session. The default is ``True``.
+    checkpoint_every_ops : int, optional
+        Write a checkpoint after this many commands and changes have been
+        recorded since the newest checkpoint. The default is ``None``, which
+        writes no periodic checkpoints. This bounds the journal that a failover
+        must replay.
+    checkpoint_every_seconds : float, optional
+        Write a checkpoint when this many seconds have passed since the last
+        checkpoint, checked after each command. The default is ``None``, which
+        disables the time trigger.
+    checkpoint_after_solve : bool, optional
+        Write a checkpoint after each successful solve. A solve cannot be
+        replayed on a standby or during a failover, so a checkpoint after it is
+        the only way to recover past it without losing the solve. The default
+        is ``False``.
+    cold_restart : bool, optional
+        Without a warm standby pool, start a new session when the active one
+        fails, and rebuild it from the newest checkpoint and the journal. This
+        is slower than a standby takeover and needs a way to launch sessions
+        (see ``pool.launch_kwargs``). The default is ``False``, so a single
+        session that fails raises an error instead of being replaced.
     """
 
     auto_checkpoint: bool = True
@@ -114,7 +156,22 @@ class ResilientConfig:
     journal_max_ops: int = 10_000
     checkpoint: CheckpointConfig = field(default_factory=CheckpointConfig)
     pool: PoolConfig = field(default_factory=PoolConfig)
+    command_heartbeat: float | None = None
+    single_client: bool = True
+    checkpoint_every_ops: int | None = None
+    checkpoint_every_seconds: float | None = None
+    checkpoint_after_solve: bool = False
+    cold_restart: bool = False
 
     def __post_init__(self):
         if self.journal_max_ops < 1:
             raise ValueError("journal_max_ops must be at least 1.")
+        if self.command_heartbeat is not None and self.command_heartbeat <= 0:
+            raise ValueError("command_heartbeat must be positive.")
+        if self.checkpoint_every_ops is not None and self.checkpoint_every_ops < 1:
+            raise ValueError("checkpoint_every_ops must be at least 1.")
+        if (
+            self.checkpoint_every_seconds is not None
+            and self.checkpoint_every_seconds <= 0
+        ):
+            raise ValueError("checkpoint_every_seconds must be positive.")
