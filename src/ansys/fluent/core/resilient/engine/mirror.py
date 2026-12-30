@@ -63,6 +63,10 @@ class StandbyMirror:
     ):
         self.standby = standby
         self._synced = synced
+        # Invalidations queued but not yet reached by the worker. The standby is
+        # already out of sync logically, so a checkpoint written now must queue its
+        # resync instead of trusting ``_synced``, which is updated only later.
+        self._pending_invalidations = 0
         #: Whether any change was applied, or attempted, on the standby.
         self._touched = False
         self._on_error = on_error
@@ -79,7 +83,7 @@ class StandbyMirror:
     def synced(self) -> bool:
         """Whether the standby has the state of the active session."""
         with self._condition:
-            return self._synced
+            return self._synced and self._pending_invalidations == 0
 
     @property
     def touched(self) -> bool:
@@ -98,6 +102,7 @@ class StandbyMirror:
         with self._condition:
             if self._closed:
                 return
+            self._pending_invalidations += 1
             self._jobs.append((reason, None, False))
             self._condition.notify_all()
 
@@ -140,6 +145,7 @@ class StandbyMirror:
                 if job is None:
                     logger.info("Standby session out of sync: %s", description)
                     self._synced = False
+                    self._pending_invalidations -= 1
                 elif self._synced or resync:
                     self._busy = True
                     self._touched = True

@@ -284,7 +284,7 @@ def test_periodic_checkpoint_is_written_after_enough_operations(
         periodic = [
             c
             for c in solver.resilient.checkpoints[before:]
-            if c.name.startswith("auto-")
+            if c.name.startswith("periodic-")
         ]
         assert periodic, "No periodic checkpoint was written."
         assert _client_path(periodic[-1]).is_file()
@@ -364,18 +364,36 @@ def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
 
     process = psutil.Process(_fluent_pid(solver))
     process.suspend()
-    try:
-        with (
-            pytest.warns(ResilientFailoverWarning),
-            pytest.raises(TimeoutError, match="stopped responding"),
-        ):
+    outcome = {}
+
+    def hung_call():
+        try:
             pyfluent.solver.Initialization(settings_source=solver).hybrid_initialize()
+        except BaseException as err:  # noqa: BLE001, B036
+            # Recorded here and asserted on the test thread below.
+            outcome["error"] = err
+
+    # The call runs on its own thread so this test can never block forever. If
+    # the failover itself waits on the suspended server, the wait below times out
+    # and the kill in finally unblocks it.
+    caller = threading.Thread(target=hung_call, daemon=True)
+    # Detection takes about command_heartbeat seconds, plus one health probe in
+    # the heartbeat and one more in the classifier. Each probe waits up to 100 s
+    # for its gRPC deadline. The join must cover that plus the failover itself.
+    try:
+        with pytest.warns(ResilientFailoverWarning):
+            caller.start()
+            caller.join(timeout=600)
     finally:
         # The suspended process cannot exit on its own; end it so that the
-        # test leaves nothing running.
+        # test leaves nothing running, even when the call is still blocked.
         with contextlib.suppress(psutil.Error):
             process.kill()
+        caller.join(timeout=60)
 
+    assert not caller.is_alive(), "the hung call did not return after the kill"
+    assert isinstance(outcome.get("error"), TimeoutError)
+    assert "stopped responding" in str(outcome["error"])
     assert solver.resilient.active_session is standby
     assert EventKind.FAILOVER in [e.kind for e in events]
     # The standby holds the state from before the hung call.
