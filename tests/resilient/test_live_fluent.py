@@ -85,6 +85,7 @@ def _cold_inlet(solver):
     return pyfluent.solver.VelocityInlet(settings_source=solver, name="cold-inlet")
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_rejected_value_raises_the_original_error_unchanged(resilient_elbow):
     # Resilient mode never changes a value to make a rejected write succeed.
     solver, events = resilient_elbow
@@ -98,6 +99,7 @@ def test_rejected_value_raises_the_original_error_unchanged(resilient_elbow):
     assert events == []
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_writing_an_inactive_setting_raises(resilient_elbow):
     # The energy model is off, so the inlet temperature is inactive. Resilient
     # mode does not enable the model; the usual error is raised.
@@ -109,6 +111,7 @@ def test_writing_an_inactive_setting_raises(resilient_elbow):
     assert energy.enabled() is False
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_checkpoint_rollback_and_automatic_checkpoint(resilient_elbow):
     solver, _ = resilient_elbow
     resilient = solver.resilient
@@ -121,7 +124,7 @@ def test_checkpoint_rollback_and_automatic_checkpoint(resilient_elbow):
     assert [c.name for c in resilient.checkpoints] == ["initialized"]
 
 
-@pytest.mark.fluent_version(">=25.1")
+@pytest.mark.fluent_version(">=26.1")
 def test_failover_after_the_fluent_process_is_killed(new_solver_session, tmp_path):
     solver = new_solver_session
     # As resilient_mode=True does at launch. The standby is launched with the
@@ -161,6 +164,7 @@ def test_failover_after_the_fluent_process_is_killed(new_solver_session, tmp_pat
     assert turbulent_intensity() == pytest.approx(0.1)
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_solution_data_survives_the_fluent_process_being_killed(
     new_solver_session, tmp_path
 ):
@@ -201,6 +205,7 @@ def test_solution_data_survives_the_fluent_process_being_killed(
     assert _data_is_valid(solver.resilient.active_session)
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_solution_data_survives_a_kill_during_iteration(new_solver_session, tmp_path):
     # Fluent is killed while it iterates. The interrupted solve is not repeated
     # on the standby, which takes over with the solution of the previous solve.
@@ -263,6 +268,7 @@ def test_solution_data_survives_a_kill_during_iteration(new_solver_session, tmp_
     assert turbulent_intensity() == pytest.approx(0.1)
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_periodic_checkpoint_is_written_after_enough_operations(
     new_solver_session, tmp_path
 ):
@@ -293,6 +299,7 @@ def test_periodic_checkpoint_is_written_after_enough_operations(
         solver.resilient.disable()
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_cold_restart_rebuilds_the_session_without_a_standby(
     new_solver_session, tmp_path
 ):
@@ -333,6 +340,7 @@ def _fluent_pid(solver) -> int:
     return solver.connection_properties.fluent_host_pid
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
     new_solver_session, tmp_path, monkeypatch
 ):
@@ -413,6 +421,7 @@ def test_a_hung_server_fails_over_and_the_call_is_not_repeated(
     assert velocity.value() == pytest.approx(0.5)
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_without_single_client_a_standby_needs_a_checkpoint_to_take_over(
     new_solver_session, tmp_path
 ):
@@ -445,6 +454,7 @@ def test_without_single_client_a_standby_needs_a_checkpoint_to_take_over(
         solver.resilient.disable()
 
 
+@pytest.mark.fluent_version(">=26.1")
 def test_without_single_client_a_checkpoint_lets_a_standby_take_over(
     new_solver_session, tmp_path
 ):
