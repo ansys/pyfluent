@@ -63,6 +63,7 @@ tests = [
     "docker==7.1.0",
     "numpy==2.5.0",
     "opentelemetry-api>=1.20",
+    "opentelemetry-sdk>=1.20",
 ]
 docs = [
     "Sphinx==9.1.1",
