@@ -23,8 +23,12 @@
 
 """Miscellaneous utility functions."""
 
+from collections.abc import Mapping
 
-def expand_api_file_argument(command_name, value, kwargs):
+
+def expand_api_file_argument(
+    command_name: str, value: str, kwargs: Mapping[str, object]
+) -> list[str]:
     """Expand API file argument."""
     if kwargs.get("file_type") == "case-data" or command_name in [
         "read_case_data",
