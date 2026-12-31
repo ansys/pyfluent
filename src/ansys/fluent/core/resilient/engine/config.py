@@ -149,6 +149,28 @@ class ResilientConfig:
         is slower than a standby takeover and needs a way to launch sessions
         (see ``pool.launch_kwargs``). The default is ``False``, so a single
         session that fails raises an error instead of being replaced.
+    check_bounds : bool, optional
+        Check a numeric value against the minimum and maximum of its setting
+        before writing it. A value outside the range raises ``ValueError`` and
+        is not written or journaled. This costs one extra server call per
+        numeric write. If the server does not report the bounds, the write is
+        not blocked. The default is ``True``.
+    verify_writes : bool, optional
+        Read back each written value and report a ``WRITE_MISMATCH`` event and a
+        warning if the server stored something else, for example after rounding
+        or coercion. Numbers are compared with a small relative tolerance. This
+        costs one extra server call per write. The default is ``True``.
+    watch_process : bool, optional
+        Check, before each settings call, whether the local Fluent process is
+        still running. If it has exited, the session fails over without sending
+        the call to the dead process. This applies only to local sessions and
+        only detects an exit before a call, not while a call is running. The
+        default is ``True``.
+    transcript : bool, optional
+        Keep the product transcript lines received during each settings call,
+        so that they can be read from the :class:`CallRecord` passed to
+        ``on_call`` listeners. The transcript is started if it is not already
+        streaming, and it is not stored anywhere else. The default is ``True``.
     """
 
     auto_checkpoint: bool = True
@@ -162,6 +184,10 @@ class ResilientConfig:
     checkpoint_every_seconds: float | None = None
     checkpoint_after_solve: bool = False
     cold_restart: bool = False
+    check_bounds: bool = True
+    verify_writes: bool = True
+    watch_process: bool = True
+    transcript: bool = True
 
     def __post_init__(self):
         if self.journal_max_ops < 1:

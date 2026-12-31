@@ -27,6 +27,8 @@ from __future__ import annotations
 from contextlib import contextmanager
 import functools
 import logging
+import math
+import numbers
 import sys
 import threading
 import time
@@ -50,11 +52,15 @@ from .interceptor import ResilientSettingsService
 from .journal import CommandOp, Journal, ObjectOp, Operation, SetOp
 from .mirror import StandbyMirror
 from .pool import WarmSessionPool
+from .transcript import TranscriptBuffer
 from .types import (
+    CallRecord,
     Checkpoint,
     Classification,
+    ErrorCategory,
     EventKind,
     ResilientEvent,
+    Severity,
     StepOutcome,
     brief,
 )
@@ -72,6 +78,28 @@ def _add_note(err: BaseException, note: str) -> None:
         add_note(note)
 
 
+def _is_number(value: Any) -> bool:
+    """Return whether ``value`` is a real number. ``bool`` is not a number here."""
+    return isinstance(value, numbers.Real) and not isinstance(value, bool)
+
+
+def _same_value(sent: Any, stored: Any) -> bool:
+    """Return whether the server stored the value that was sent.
+
+    Numbers are compared with a small relative tolerance, since the server may
+    round them to its precision. Values that cannot be compared are treated as
+    equal, so a failed comparison never reports a false mismatch.
+    """
+    if _is_number(sent) and _is_number(stored):
+        if math.isnan(sent) and math.isnan(stored):
+            return True
+        return math.isclose(sent, stored, rel_tol=1e-9, abs_tol=1e-12)
+    try:
+        return bool(sent == stored)
+    except Exception:  # noqa: BLE001
+        return True
+
+
 def _summary(text: str, limit: int = 120) -> str:
     """Return the first line of ``text``, shortened to ``limit`` characters."""
     lines = str(text).strip().splitlines()
@@ -83,6 +111,33 @@ def _warn_degraded(message: str) -> None:
     """Report that resilient mode could not do what it normally does."""
     logger.warning(message)
     warnings.warn(message, ResilientWarning, stacklevel=4)
+
+
+def _recorded(kind: str, path_of: Callable[..., Any]) -> Callable[[Callable], Callable]:
+    """Report each top-level settings call to the ``on_call`` listeners.
+
+    ``path_of`` receives the arguments of the decorated method and returns the
+    settings path (or the read method name) for the :class:`CallRecord`.
+
+    When no listener is registered, or the call is nested inside another
+    resilient call, the method runs directly, so an unobserved session pays
+    nothing extra.
+    """
+
+    def decorate(method: Callable) -> Callable:
+        @functools.wraps(method)
+        def wrapper(self: ResilientController, *args: Any, **kwargs: Any) -> Any:
+            if not self._call_listeners or self._mode() != _NORMAL:
+                return method(self, *args, **kwargs)
+            return self._report_call(
+                kind,
+                path_of(*args, **kwargs),
+                lambda: method(self, *args, **kwargs),
+            )
+
+        return wrapper
+
+    return decorate
 
 
 def _standby_added_hook(controller: ResilientController) -> Callable[[Any], None]:
@@ -146,6 +201,13 @@ class ResilientController:
         self._classifier = ErrorClassifier(adapter)
         self._journal_complete = journal_complete and config.single_client
         self._listeners: list[Callable[[ResilientEvent], None]] = []
+        self._call_listeners: list[Callable[[CallRecord], None]] = []
+        #: Holds transcript lines per call, or None when the transcript is off.
+        self._transcript: TranscriptBuffer | None = (
+            TranscriptBuffer() if config.transcript else None
+        )
+        #: Stops the transcript stream of the active session, if one was attached.
+        self._transcript_stop: Callable[[], None] | None = None
         self._thread_state = threading.local()
         self._bound_sessions: list[Any] = []
         self._retiring: set[int] = set()
@@ -164,6 +226,7 @@ class ResilientController:
             for standby in pool.standbys:
                 self._add_mirror(standby)
             pool.on_standby_added = _standby_added_hook(self)
+        self._attach_transcript(session)
 
     # -- execution modes -------------------------------------------------------
 
@@ -227,6 +290,78 @@ class ResilientController:
         """Register a listener called with every :class:`ResilientEvent`."""
         self._listeners.append(listener)
 
+    def on_call(self, listener: Callable[[CallRecord], None]) -> None:
+        """Register a listener called with a :class:`CallRecord` after each call.
+
+        Only top-level calls are reported. Calls that resilient mode makes
+        internally, such as replays on a standby, are not.
+        """
+        self._call_listeners.append(listener)
+
+    def _report_call(self, kind: str, path: Any, run: Callable[[], Any]) -> Any:
+        """Run ``run`` and report one :class:`CallRecord` to the ``on_call`` listeners.
+
+        The record is reported even when the call raises, and the error is
+        re-raised unchanged.
+        """
+        origin = self.session
+        mark = self._transcript.mark() if self._transcript is not None else None
+        started_at = time.time()
+        started = time.perf_counter()
+        ok, error = False, None
+        try:
+            result = run()
+            ok = True
+            return result
+        except Exception as err:  # noqa: BLE001
+            error = _summary(str(err) or type(err).__name__)
+            raise
+        finally:
+            lines = self._transcript.since(mark) if mark is not None else ()
+            record = CallRecord(
+                kind=kind,
+                path=str(path),
+                ok=ok,
+                started_at=started_at,
+                duration=time.perf_counter() - started,
+                error=error,
+                # A failover moves the session, even when the call then succeeds.
+                failed_over=self.session is not origin,
+                transcript=lines,
+            )
+            for listener in list(self._call_listeners):
+                try:
+                    listener(record)
+                except Exception as err:  # noqa: BLE001
+                    logger.warning("A resilient call listener failed: %s", err)
+
+    # -- transcript -------------------------------------------------------------
+
+    def _attach_transcript(self, session: Any) -> None:
+        """Stream the product transcript of ``session`` into the call buffer.
+
+        The previous stream is stopped first. A failure only disables the
+        transcript for calls, so it never affects the settings call itself.
+        """
+        if self._transcript is None:
+            return
+        self._detach_transcript()
+        try:
+            self._transcript_stop = self.adapter.stream_transcript(
+                session, self._transcript.append
+            )
+        except Exception as err:  # noqa: BLE001
+            logger.warning("Could not stream the transcript: %s", err)
+
+    def _detach_transcript(self) -> None:
+        stop, self._transcript_stop = self._transcript_stop, None
+        if stop is None:
+            return
+        try:
+            stop()
+        except Exception as err:  # noqa: BLE001
+            logger.debug("Could not stop the transcript stream: %s", err)
+
     def _emit(
         self,
         kind: EventKind,
@@ -250,6 +385,7 @@ class ResilientController:
 
     # -- value writes ------------------------------------------------------------
 
+    @_recorded("set", lambda path, *_: path)
     def apply_set(self, path: str, value: Any) -> None:
         """Handle an intercepted ``set_var`` call."""
         mode = self._mode()
@@ -262,6 +398,10 @@ class ResilientController:
             self._record(SetOp(path, value, old, known))
             return
         session = self.session
+        # The process check runs first, so a write to an exited process fails
+        # over rather than sending the bounds lookup to a dead server.
+        self._check_process(session, path)
+        self._check_bounds(path, value)
         try:
             outcome = self._set(self._inner, path, value)
         except Exception as err:  # noqa: BLE001
@@ -283,6 +423,8 @@ class ResilientController:
         old, known = self._read(inner, path)
         inner.set_var(path, value)
         self._record(SetOp(path, value, old, known))
+        if self.config.verify_writes:
+            self._verify_write(inner, path, value)
         return StepOutcome(
             path=path,
             ok=True,
@@ -290,14 +432,64 @@ class ResilientController:
             new_value=brief(value),
         )
 
+    def _verify_write(self, inner: Any, path: str, value: Any) -> None:
+        """Report a value the server did not store as sent.
+
+        The write is not undone or raised: the server accepted it, so the state
+        is valid, but the caller should know that it differs from what was sent.
+        """
+        stored, known = self._read(inner, path)
+        if known and not _same_value(value, stored):
+            self._emit(
+                EventKind.WRITE_MISMATCH,
+                f"{path} was set to {brief(value)}, but the server stored "
+                f"{brief(stored)}.",
+                path=path,
+                warning=ResilientWarning,
+            )
+
+    def _check_bounds(self, path: str, value: Any) -> None:
+        """Reject a number outside the range its setting accepts, before writing.
+
+        The check is skipped when the server does not report the bounds, so an
+        unknown range never blocks a write.
+        """
+        if not self.config.check_bounds or not _is_number(value):
+            return
+        low, high = self.adapter.numeric_bounds(self._inner, path)
+        if (low is not None and value < low) or (high is not None and value > high):
+            if low is not None and high is not None:
+                allowed = f"between {low} and {high}"
+            elif low is not None:
+                allowed = f"at least {low}"
+            else:
+                allowed = f"at most {high}"
+            raise ValueError(f"{path} must be {allowed}; got {value}.")
+
+    def _check_process(self, session: Any, call: str) -> None:
+        """Fail over before a call is sent to a local process that has exited.
+
+        This is a check before the call only. An exit during a call still fails
+        the call, which is handled as usual.
+        """
+        if not self.config.watch_process or not self.adapter.process_exited(session):
+            return
+        product = self.adapter.product_name
+        message = f"The {product} process exited before {self._display_path(call)}."
+        self._emit(EventKind.PROCESS_EXITED, message, path=call)
+        cls = Classification(ErrorCategory.FATAL, Severity.CATASTROPHIC, message)
+        self._fail_over_without_repeating(ConnectionError(message), session, call, cls)
+
     # -- commands and structural changes -------------------------------------------
 
+    @_recorded("command", lambda path, command, *_: f"{path}.{command}".strip("."))
     def apply_command(self, path: str, command: str, kwds: dict[str, Any]) -> Any:
         """Handle an intercepted ``execute_cmd`` call."""
         if not self.enabled or self._mode() != _NORMAL:
             return self._inner.execute_cmd(path, command, **kwds)
         full = f"{path}/{command}" if path else command
         session = self.session
+        self._check_process(session, full)
         checkpoint = None
         if self.config.auto_checkpoint and self.adapter.is_irreversible(full):
             checkpoint = self._auto_checkpoint(full)
@@ -427,6 +619,7 @@ class ResilientController:
         self.last_outcome = outcome
         raise err
 
+    @_recorded("object", lambda _method, path, *_: path)
     def apply_object_change(
         self, method: str, path: str, args: tuple[Any, ...]
     ) -> None:
@@ -449,6 +642,7 @@ class ResilientController:
 
     # -- reads ---------------------------------------------------------------------
 
+    @_recorded("query", lambda method, *_: method)
     def apply_query(
         self, method: str, args: tuple[Any, ...], kwargs: dict[str, Any]
     ) -> Any:
@@ -625,6 +819,7 @@ class ResilientController:
         self.session = session
         self.proxy.rebind_inner(self.adapter.settings_service(session))
         self.bind(session)
+        self._attach_transcript(session)
         self._emit(
             EventKind.FAILOVER,
             f"The {product} session failed and {takeover}; settings calls now go to "
@@ -934,6 +1129,30 @@ class ResilientController:
         )
         return checkpoint
 
+    def write_initial_checkpoint(self) -> Checkpoint | None:
+        """Checkpoint the state a session already has when resilient mode is enabled.
+
+        A standby can be caught up from the journal only when the journal holds
+        the whole history of the session. A session that was already running
+        when resilient mode was enabled has no such history, so without this
+        checkpoint its standbys stay out of sync until the first checkpoint is
+        written. Nothing is written when no case is loaded yet. A failure only
+        degrades recovery, so it is reported as a warning and enabling continues.
+        """
+        try:
+            with self._in_mode(_UNTRACKED):
+                possible = self.adapter.can_checkpoint(self.session)
+            if not possible:
+                logger.debug("No initial checkpoint: nothing to save yet.")
+                return None
+            return self._write_checkpoint("enabled")
+        except Exception as err:  # noqa: BLE001
+            _warn_degraded(
+                "The initial checkpoint failed; recovery may replay more operations: "
+                f"{_summary(err)}"
+            )
+            return None
+
     def checkpoint(self, name: str) -> Checkpoint:
         """Write a checkpoint called ``name``.
 
@@ -1032,6 +1251,7 @@ class ResilientController:
         if not self.enabled:
             return
         self.enabled = False
+        self._detach_transcript()
         inner = self._inner
         for session in self._bound_sessions:
             try:

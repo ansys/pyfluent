@@ -50,6 +50,7 @@ from .exceptions import (
 from .journal import CommandOp, Journal, ObjectOp, SetOp
 from .pool import WarmSessionPool
 from .types import (
+    CallRecord,
     Checkpoint,
     Classification,
     ErrorCategory,
@@ -65,6 +66,7 @@ from .types import (
 logging.getLogger("ansys.resilient").addHandler(logging.NullHandler())
 
 __all__ = [
+    "CallRecord",
     "Checkpoint",
     "CheckpointConfig",
     "CheckpointError",

@@ -25,6 +25,7 @@
 import contextlib
 from pathlib import Path
 import subprocess
+import sys
 import threading
 import time
 import warnings
@@ -33,6 +34,7 @@ import pytest
 
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
+from ansys.fluent.core.connectivity.fluent_connection import _pid_exists
 from ansys.fluent.core.resilient import (
     CheckpointConfig,
     EventKind,
@@ -42,6 +44,7 @@ from ansys.fluent.core.resilient import (
     ResilientFailoverWarning,
     _enable_on_new_session,
 )
+from ansys.fluent.core.resilient.telemetry import OpenTelemetryBridge
 
 pytestmark = pytest.mark.resilient
 
@@ -65,18 +68,62 @@ def _client_path(checkpoint) -> Path:
     return path
 
 
-@pytest.fixture
-def resilient_elbow(new_solver_session, tmp_path):
-    solver = new_solver_session
+def _read_elbow_case(solver):
+    """Read the example case into ``solver``."""
     case = examples.download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
     solver.settings.file.read_case(file_name=case)
+
+
+def _start_elbow_session(solver, tmp_path, **options):
+    """Read the example case, enable resilient mode with ``options``, and return events.
+
+    The case is read before resilient mode is enabled, so the journal does not
+    record the read; instead, enabling writes an "enabled" checkpoint of the
+    loaded case. These tests need no standby; use
+    :func:`_start_pooled_elbow_session` for tests that need one.
+    """
+    _read_elbow_case(solver)
     _enable_on_new_session(
         solver,
-        ResilientConfig(checkpoint=_checkpoints(tmp_path)),
+        ResilientConfig(checkpoint=_checkpoints(tmp_path), **options),
         launched=True,
     )
     events = []
     solver.resilient.on_event(events.append)
+    return events
+
+
+def _start_pooled_elbow_session(solver, tmp_path):
+    """Enable resilient mode with a standby pool, read the example case, return events.
+
+    Resilient mode is enabled first, so the journal records the case read and a
+    standby can replay it. Reading the case first would leave the standby with
+    no case, and a later write to it would fail.
+    """
+    _enable_on_new_session(
+        solver,
+        ResilientConfig(checkpoint=_checkpoints(tmp_path), pool=PoolConfig(size=2)),
+        launched=True,
+    )
+    events = []
+    solver.resilient.on_event(events.append)
+    _read_elbow_case(solver)
+    return events
+
+
+@pytest.fixture
+def resilient_elbow(new_solver_session, tmp_path):
+    solver = new_solver_session
+    events = _start_elbow_session(solver, tmp_path)
+    yield solver, events
+    solver.resilient.disable()
+
+
+@pytest.fixture
+def resilient_elbow_without_bounds_check(new_solver_session, tmp_path):
+    # Leaves the server to reject out-of-range values, rather than resilient mode.
+    solver = new_solver_session
+    events = _start_elbow_session(solver, tmp_path, check_bounds=False)
     yield solver, events
     solver.resilient.disable()
 
@@ -85,13 +132,29 @@ def _cold_inlet(solver):
     return pyfluent.solver.VelocityInlet(settings_source=solver, name="cold-inlet")
 
 
+def _turbulent_intensity(solver):
+    """Return the cold inlet's turbulent intensity, made active for writes."""
+    turbulence = _cold_inlet(solver).turbulence
+    turbulence.turbulence_specification = "Intensity and Hydraulic Diameter"
+    return turbulence.turbulent_intensity
+
+
+def _bounds_of(solver, setting):
+    """Return the (low, high) range the server reports for ``setting``."""
+    adapter = solver.resilient.adapter
+    low, high = adapter.numeric_bounds(adapter.settings_service(solver), setting.path)
+    assert low is not None and high is not None, "The server reports no bounds."
+    return low, high
+
+
 @pytest.mark.fluent_version(">=26.1")
-def test_rejected_value_raises_the_original_error_unchanged(resilient_elbow):
-    # Resilient mode never changes a value to make a rejected write succeed.
-    solver, events = resilient_elbow
-    inlet_turbulence = _cold_inlet(solver).turbulence
-    turbulent_intensity = inlet_turbulence.turbulent_intensity
-    inlet_turbulence.turbulence_specification = "Intensity and Hydraulic Diameter"
+def test_rejected_value_raises_the_original_error_unchanged(
+    resilient_elbow_without_bounds_check,
+):
+    # Resilient mode never changes a value to make a rejected write succeed. The
+    # bounds check is off here, so the server's own error is the one raised.
+    solver, events = resilient_elbow_without_bounds_check
+    turbulent_intensity = _turbulent_intensity(solver)
     before = turbulent_intensity()
     with pytest.raises(RuntimeError):
         turbulent_intensity.set_state(5.0)
@@ -115,13 +178,17 @@ def test_writing_an_inactive_setting_raises(resilient_elbow):
 def test_checkpoint_rollback_and_automatic_checkpoint(resilient_elbow):
     solver, _ = resilient_elbow
     resilient = solver.resilient
+    # The case was read before resilient mode was enabled, so enabling wrote
+    # the "enabled" checkpoint of that state.
+    assert [c.name for c in resilient.checkpoints] == ["enabled"]
     pyfluent.solver.Initialization(settings_source=solver).hybrid_initialize()
     checkpoint = resilient.checkpoint("initialized")
     assert _client_path(checkpoint).is_file()
     pyfluent.solver.RunCalculation(settings_source=solver).iterate(iter_count=2)
     assert resilient.checkpoints[-1].name == "auto-iterate"
+    # Rollback discards only the checkpoints written after the target.
     resilient.rollback("initialized")
-    assert [c.name for c in resilient.checkpoints] == ["initialized"]
+    assert [c.name for c in resilient.checkpoints] == ["enabled", "initialized"]
 
 
 @pytest.mark.fluent_version(">=26.1")
@@ -333,6 +400,148 @@ def test_cold_restart_rebuilds_the_session_without_a_standby(
         assert turbulent_intensity() == pytest.approx(0.1)
     finally:
         solver.resilient.disable()
+
+
+@pytest.mark.fluent_version(">=26.1")
+def test_out_of_range_write_is_refused_and_an_in_range_write_is_verified(
+    resilient_elbow,
+):
+    # The bounds check refuses a value outside the server's range before it is
+    # sent. An accepted value is read back, and no mismatch is reported.
+    solver, events = resilient_elbow
+    turbulent_intensity = _turbulent_intensity(solver)
+    low, high = _bounds_of(solver, turbulent_intensity)
+    before = turbulent_intensity()
+    for refused in (low - 1, high + 1):
+        with pytest.raises(ValueError, match="must be between"):
+            turbulent_intensity.set_state(refused)
+    assert turbulent_intensity() == pytest.approx(before)
+    middle = (low + high) / 2
+    turbulent_intensity.set_state(middle)
+    assert turbulent_intensity() == pytest.approx(middle)
+    assert EventKind.WRITE_MISMATCH not in [e.kind for e in events]
+
+
+@pytest.mark.fluent_version(">=26.1")
+@pytest.mark.skipif(
+    sys.platform != "win32",
+    reason="Only Windows reports a killed process as gone. On Linux, an unreaped "
+    "killed child still looks like a running process.",
+)
+@pytest.mark.skipif(
+    pyfluent.config.launch_fluent_container,
+    reason="The process check sees only processes on this machine, not containers.",
+)
+def test_a_write_to_an_exited_process_fails_over_without_being_sent(
+    new_solver_session, tmp_path
+):
+    # The process check runs before a write. A killed process is detected then,
+    # so the write fails over at once and is not sent to a dead server.
+    solver = new_solver_session
+    events = _start_pooled_elbow_session(solver, tmp_path)
+    velocity = _cold_inlet(solver).momentum.velocity_magnitude
+    velocity.value = 0.5
+    assert solver.resilient.wait_for_standbys(timeout=300)
+    pid = _fluent_pid(solver)
+    # On Windows, Fluent's cleanup script can report a failure even though it
+    # killed Fluent.
+    with contextlib.suppress(subprocess.CalledProcessError):
+        solver.force_exit()
+    # Diagnostic: if the process is still alive here, force_exit did not kill
+    # it, so the write below is expected to succeed.
+    assert not _pid_exists(pid), (
+        f"Fluent process {pid} is still running after force_exit(). "
+        "The kill did not happen, so the process check cannot be tested."
+    )
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError) as info:
+        velocity.value = 0.6
+    assert "not repeated" in " ".join(getattr(info.value, "__notes__", []))
+    kinds = [e.kind for e in events]
+    assert EventKind.PROCESS_EXITED in kinds
+    assert EventKind.FAILOVER in kinds
+    # The write was not sent, so the standby still holds the value from before it.
+    assert velocity.value() == pytest.approx(0.5)
+    velocity.value = 0.6
+    assert velocity.value() == pytest.approx(0.6)
+
+
+def _in_memory_tracer():
+    """Return a tracer that keeps its finished spans in memory, and the exporter."""
+    pytest.importorskip("opentelemetry.sdk.trace")
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+        InMemorySpanExporter,
+    )
+
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+    return provider.get_tracer(__name__), exporter
+
+
+@pytest.mark.fluent_version(">=26.1")
+def test_failover_and_the_command_after_it_are_exported_as_spans(
+    new_solver_session, tmp_path
+):
+    # The failover appears as a span. The command that runs on the standby
+    # appears as a span with its transcript, and is not marked as failed over.
+    tracer, exporter = _in_memory_tracer()
+    solver = new_solver_session
+    _start_pooled_elbow_session(solver, tmp_path)
+    bridge = OpenTelemetryBridge(tracer=tracer)
+    calls = []
+    solver.resilient.on_call(bridge.on_call)
+    solver.resilient.on_call(calls.append)
+    solver.resilient.on_event(bridge.on_event)
+    velocity = _cold_inlet(solver).momentum.velocity_magnitude
+    velocity.value = 0.5
+    assert solver.resilient.wait_for_standbys(timeout=300)
+    # On Windows, Fluent's cleanup script can report a failure even though it
+    # killed Fluent.
+    with contextlib.suppress(subprocess.CalledProcessError):
+        solver.force_exit()
+    with pytest.warns(ResilientFailoverWarning):
+        assert velocity.value() == pytest.approx(0.5)
+    pyfluent.solver.Initialization(settings_source=solver).hybrid_initialize()
+    pyfluent.solver.RunCalculation(settings_source=solver).iterate(iter_count=2)
+
+    last = calls[-1]
+    assert last.kind == "command"
+    assert last.failed_over is False
+    assert last.transcript
+    spans = exporter.get_finished_spans()
+    assert f"resilient.{EventKind.FAILOVER.value}" in [s.name for s in spans]
+    assert any(s.attributes.get("fluent.failed_over") for s in spans)
+    command = [s for s in spans if s.name == "fluent.command"][-1]
+    assert command.attributes["fluent.failed_over"] is False
+    assert any(e.name == "fluent.transcript" for e in command.events)
+
+
+@pytest.mark.fluent_version(">=26.1")
+def test_a_refused_write_and_a_successful_command_have_matching_span_status(
+    resilient_elbow,
+):
+    # The bridge marks a refused write as an error span. A command that succeeds
+    # gets no error status, and its end is not before its start.
+    solver, _ = resilient_elbow
+    tracer, exporter = _in_memory_tracer()
+    from opentelemetry.trace import StatusCode
+
+    solver.resilient.on_call(OpenTelemetryBridge(tracer=tracer).on_call)
+    turbulent_intensity = _turbulent_intensity(solver)
+    _, high = _bounds_of(solver, turbulent_intensity)
+    with pytest.raises(ValueError):
+        turbulent_intensity.set_state(high + 1)
+    pyfluent.solver.Initialization(settings_source=solver).hybrid_initialize()
+
+    spans = exporter.get_finished_spans()
+    refused = [s for s in spans if s.name == "fluent.set"][-1]
+    assert refused.status.status_code is StatusCode.ERROR
+    assert "must be" in refused.status.description
+    command = [s for s in spans if s.name == "fluent.command"][-1]
+    assert command.status.status_code is StatusCode.UNSET
+    assert command.end_time >= command.start_time
 
 
 def _fluent_pid(solver) -> int:

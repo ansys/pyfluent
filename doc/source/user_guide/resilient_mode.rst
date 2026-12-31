@@ -79,6 +79,12 @@ Named checkpoints can also be written and restored explicitly:
     solver.settings.solution.run_calculation.iterate(iter_count=100)
     solver.resilient.rollback("initialized")  # or rollback() for the newest one
 
+When resilient mode is enabled on a session that already has a case loaded, it
+also writes an ``enabled`` checkpoint. Standbys and failover use this checkpoint
+as their starting point, so a failover can succeed without a checkpoint of your
+own. Writing it takes time and disk space in proportion to the size of the case.
+If it fails, a warning is reported and enabling continues.
+
 Rolling back discards newer checkpoints. Checkpoints are written to a
 ``<run-id>`` folder in ``CheckpointConfig.directory``, or in
 ``resilient_checkpoints`` under the current working directory by default. Only
@@ -215,8 +221,9 @@ for the life of the session, which is the trade-off for rollback support.
 
 Keep these points in mind:
 
-* Take a checkpoint once your case is loaded. It is the starting point for
-  bringing standbys back in sync.
+* Load your case before enabling resilient mode. The ``enabled`` checkpoint
+  written at that point is the starting point for bringing standbys back in
+  sync. Take your own checkpoints later as the case changes.
 * Failover reroutes ``solver.settings``. Use ``solver.resilient.active_session``
   to reach other services, such as field data, of the session now serving.
 * Standbys are launched automatically for sessions that PyFluent launches on
@@ -283,13 +290,81 @@ Register a listener to react to what resilient mode does:
 
 Each event has one of the kinds listed in
 :class:`~ansys.fluent.core.resilient.EventKind`: ``CHECKPOINT``, ``ROLLBACK``,
-``UNDO``, ``REDO`` and ``FAILOVER``. The same information is logged on the
-``ansys.resilient`` logger, and ``solver.resilient.journal.to_script()`` returns
-the journal as plain data.
+``UNDO``, ``REDO``, ``FAILOVER``, ``PROCESS_EXITED`` and ``WRITE_MISMATCH``. The
+same information is logged on the ``ansys.resilient`` logger, and
+``solver.resilient.journal.to_script()`` returns the journal as plain data.
 
 If resilient mode cannot do something it normally does, for example when an
 automatic checkpoint fails, it emits a
 :class:`~ansys.fluent.core.resilient.ResilientWarning`.
+
+
+Optional safety checks
+----------------------
+
+Three checks are on by default. Each one costs time or adds a round trip to every
+call, so you can turn one off in :class:`~ansys.fluent.core.resilient.ResilientConfig`
+if the cost matters more than the check:
+
+* ``check_bounds`` reads the ``min`` and ``max`` attributes of a numeric
+  setting before writing it. A value outside those limits raises ``ValueError``
+  before anything is sent to the server, and it is not journaled. Set
+  ``check_bounds=False`` to let the server decide instead. Each numeric write
+  costs one extra round trip while the check is on. If the limits cannot be read,
+  the write is sent and the server decides.
+* ``verify_writes`` reads a setting back after each write. If the server
+  stored a different value, for example after rounding, the event
+  ``WRITE_MISMATCH`` is emitted and a ``ResilientWarning`` is issued. The
+  requested value is not changed. Set ``verify_writes=False`` to skip the read-back.
+* ``watch_process`` checks, before each call, whether the local Fluent
+  process has exited. If it has, resilient mode fails over before the call runs.
+  This is a check before each call, not a background monitor, so an exit between
+  calls is detected on the next call. Detection is best effort: on Linux a crashed
+  process that has not been reaped may still look alive, on Windows an exited
+  process can still be reported as running, and on platforms where the process
+  state cannot be determined the check does nothing. The check also does nothing
+  for containers. Set ``watch_process=False`` to skip it.
+
+.. code-block:: python
+
+    config = ResilientConfig(check_bounds=False, verify_writes=True, watch_process=False)
+
+
+Telemetry and transcript
+------------------------
+
+Resilient mode can report what it does, so you can see calls and failovers in
+your own monitoring:
+
+* ``session.resilient.on_call(listener)`` calls ``listener`` with a
+  :class:`~ansys.fluent.core.resilient.CallRecord` after each recorded call. The
+  record gives the kind of call, the setting path, whether it succeeded, its
+  duration, any error, whether it failed over, and the transcript lines the
+  server printed during the call.
+* ``session.resilient.on_event(listener)`` reports the events that resilient
+  mode emits, such as checkpoints and failovers.
+* The session transcript is attached to each call record by default. Set
+  ``ResilientConfig(transcript=False)`` to turn this off. Resilient mode starts
+  the transcript stream if it is not already running. Once started, the stream
+  echoes to standard output until the session ends, even if you disabled
+  ``start_transcript``.
+
+To export these as OpenTelemetry spans, install the optional extra and register
+the bridge:
+
+.. code-block:: python
+
+    # pip install "ansys-fluent-core[telemetry]"
+    from ansys.fluent.core.resilient.telemetry import OpenTelemetryBridge
+
+    bridge = OpenTelemetryBridge()
+    session.resilient.on_call(bridge.on_call)
+    session.resilient.on_event(bridge.on_event)
+
+Each call becomes a span named ``fluent.<kind>``, and each event becomes a
+zero-duration span named ``resilient.<kind>``. A failed call sets the span
+status to ``ERROR``. The bridge uses the tracer from the OpenTelemetry API, so
+your application configures the exporter.
 
 
 Configuration reference
@@ -334,3 +409,15 @@ Configuration reference
    * - ``cold_restart``
      - ``False``
      - Without a pool, launch a new session and rebuild it when the active one dies.
+   * - ``check_bounds``
+     - ``True``
+     - Reject numeric values outside the setting's ``min`` and ``max`` before writing.
+   * - ``verify_writes``
+     - ``True``
+     - Read each write back and report a ``WRITE_MISMATCH`` event if the value differs.
+   * - ``watch_process``
+     - ``True``
+     - Fail over before a call if the local Fluent process has exited.
+   * - ``transcript``
+     - ``True``
+     - Attach the server's transcript lines to each ``CallRecord``.

@@ -51,6 +51,7 @@ from typing import Any
 import warnings
 
 from ansys.fluent.core.resilient.engine import (
+    CallRecord,
     Checkpoint,
     CheckpointConfig,
     CheckpointError,
@@ -120,6 +121,7 @@ def _enable_on_new_session(
 
 
 __all__ = [
+    "CallRecord",
     "Checkpoint",
     "CheckpointConfig",
     "CheckpointError",

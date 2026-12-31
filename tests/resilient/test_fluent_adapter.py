@@ -117,6 +117,121 @@ def test_remote_and_container_servers_do_not_share_the_file_system():
     assert not adapter.shares_client_filesystem(container)
 
 
+@pytest.fixture
+def live_pids(monkeypatch):
+    """Return the set of process ids that the test treats as running."""
+    from ansys.fluent.core.connectivity import fluent_connection
+
+    alive = set()
+    monkeypatch.setattr(fluent_connection, "_pid_exists", lambda pid: pid in alive)
+    return alive
+
+
+def _local_session(pid):
+    session = _session()
+    session._fluent_connection.connection_properties.fluent_host_pid = pid
+    return session
+
+
+def test_local_process_that_is_gone_is_reported_as_exited(live_pids):
+    live_pids.add(4242)
+    adapter = FluentAdapter()
+    assert not adapter.process_exited(_local_session(4242))
+    assert adapter.process_exited(_local_session(99))
+
+
+def test_process_exit_is_unknown_without_a_process_id(live_pids):
+    assert not FluentAdapter().process_exited(_session())
+
+
+def test_process_exit_is_unknown_when_the_platform_cannot_tell(monkeypatch):
+    # _pid_exists returns None on platforms it does not support. None means
+    # "unknown", so the session must not be treated as exited.
+    from ansys.fluent.core.connectivity import fluent_connection
+
+    monkeypatch.setattr(fluent_connection, "_pid_exists", lambda pid: None)
+    assert not FluentAdapter().process_exited(_local_session(4242))
+
+
+def test_container_process_is_never_reported_as_exited(live_pids):
+    session = _local_session(99)
+    session._fluent_connection.connection_properties.inside_container = True
+    assert not FluentAdapter().process_exited(session)
+
+
+@pytest.mark.parametrize(
+    "server_attrs, expected",
+    [
+        ({"min": 0.0, "max": 1.0}, (0.0, 1.0)),
+        ({"attrs": {"min": 0, "max": 10}}, (0, 10)),
+        ({"min": True, "max": "10"}, (None, None)),
+        ({"min": None, "max": 5.0}, (None, 5.0)),
+    ],
+)
+def test_numeric_bounds_are_read_from_the_server_attributes(server_attrs, expected):
+    service = SimpleNamespace(get_attrs=lambda path, names: server_attrs)
+    assert FluentAdapter().numeric_bounds(service, "setup.intensity") == expected
+
+
+def test_numeric_bounds_are_unknown_when_the_lookup_fails():
+    def fail(path, names):
+        raise ConnectionError("server gone")
+
+    service = SimpleNamespace(get_attrs=fail)
+    assert FluentAdapter().numeric_bounds(service, "setup.intensity") == (None, None)
+
+
+class _FakeTranscript:
+    def __init__(self, streaming=False):
+        self.is_streaming = streaming
+        self.started = 0
+        self.callbacks = {}
+
+    def start(self):
+        self.started += 1
+        self.is_streaming = True
+
+    def register_callback(self, sink):
+        callback_id = f"cb{len(self.callbacks)}"
+        self.callbacks[callback_id] = sink
+        return callback_id
+
+    def unregister_callback(self, callback_id):
+        self.callbacks.pop(callback_id, None)
+
+
+def test_transcript_is_streamed_to_the_sink_until_the_stream_is_detached():
+    transcript = _FakeTranscript()
+    session = _session(transcript=transcript)
+    lines = []
+    stop = FluentAdapter().stream_transcript(session, lines.append)
+    transcript.callbacks["cb0"]("hello")
+    assert lines == ["hello"]
+    stop()
+    assert transcript.callbacks == {}
+    assert transcript.started == 1
+
+
+def test_transcript_is_not_restarted_when_already_streaming():
+    transcript = _FakeTranscript(streaming=True)
+    FluentAdapter().stream_transcript(_session(transcript=transcript), print)
+    assert transcript.started == 0
+
+
+def test_detaching_the_transcript_never_stops_the_stream():
+    stopped = []
+    transcript = _FakeTranscript()
+    transcript.stop = lambda: stopped.append(True)
+    stop = FluentAdapter().stream_transcript(_session(transcript=transcript), print)
+    stop()
+    assert stopped == []
+    assert transcript.is_streaming
+
+
+def test_no_transcript_means_no_stream():
+    assert FluentAdapter().stream_transcript(_session(), print) is None
+
+
 def test_standby_launcher_repeats_a_local_launch():
     args = {
         "mode": "solver",

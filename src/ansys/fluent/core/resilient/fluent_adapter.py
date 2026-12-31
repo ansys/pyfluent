@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import functools
 import inspect
+import numbers
 from typing import Any, Callable
 
 from ansys.fluent.core.connectivity._file_staging import FileLocation, file_location
@@ -180,11 +181,74 @@ class FluentAdapter(ResilientAdapter):
         register(callback)
         return True
 
+    # -- transcript --------------------------------------------------------------
+
+    def stream_transcript(
+        self, session: Any, sink: Callable[[str], None]
+    ) -> Callable[[], None] | None:
+        """Send the Fluent transcript lines of ``session`` to ``sink``.
+
+        The session's transcript is started only if it is not already
+        streaming. Starting it also echoes the transcript to stdout, as
+        ``Transcript.start`` does. The returned callable removes ``sink`` but
+        never stops the stream: stopping would make a call to a session that
+        may already be dead, and it would also stop the user's own stream.
+        """
+        transcript = instance_attr(session, "transcript")
+        if transcript is None:
+            return None
+        if not transcript.is_streaming:
+            transcript.start()
+        callback_id = transcript.register_callback(sink)
+        return lambda: transcript.unregister_callback(callback_id)
+
     # -- checkpoints -------------------------------------------------------------------
 
     def shares_client_filesystem(self, session: Any) -> bool:
         """Return whether Fluent runs locally, outside a container."""
         return file_location(session) is FileLocation.LOCAL
+
+    def process_exited(self, session: Any) -> bool:
+        """Return whether the local Fluent process of a session has exited.
+
+        A container or remote process is not visible on the client machine, so
+        it is never reported as exited.
+        """
+        if not self.shares_client_filesystem(session):
+            return False
+        connection = instance_attr(session, "_fluent_connection")
+        properties = getattr(connection, "connection_properties", None)
+        pid = getattr(properties, "fluent_host_pid", None)
+        if pid is None:
+            return False
+        from ansys.fluent.core.connectivity.fluent_connection import _pid_exists
+
+        # _pid_exists returns None on platforms it does not handle. Only a
+        # definite False means the process is gone, so an unknown answer never
+        # triggers a failover.
+        return _pid_exists(pid) is False
+
+    def numeric_bounds(self, service: Any, path: str) -> tuple[Any, Any]:
+        """Return the minimum and maximum the server reports for a setting.
+
+        A bound the server does not report as a number is ``None``. If the
+        lookup fails, both bounds are ``None``, so the caller does not block the
+        write.
+        """
+        try:
+            attrs = service.get_attrs(path, ["min", "max"])
+        except Exception:  # noqa: BLE001
+            return (None, None)
+        # Servers may nest the requested attributes under an "attrs" key.
+        values = attrs.get("attrs", attrs) if isinstance(attrs, dict) else {}
+        return tuple(
+            (
+                value
+                if isinstance(value, numbers.Real) and not isinstance(value, bool)
+                else None
+            )
+            for value in (values.get("min"), values.get("max"))
+        )
 
     @staticmethod
     def _scheme_flag(session: Any, expression: str) -> bool | None:

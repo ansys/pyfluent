@@ -168,6 +168,32 @@ class ResilientAdapter(abc.ABC):
         """
         return False
 
+    def process_exited(self, session: Any) -> bool:
+        """Return whether the local process that serves ``session`` has exited.
+
+        Only consulted when ``watch_process`` is enabled. The default cannot
+        tell, so it returns ``False``.
+        """
+        return False
+
+    def numeric_bounds(self, service: Any, path: str) -> tuple[Any, Any]:
+        """Return the ``(minimum, maximum)`` a numeric setting accepts.
+
+        ``None`` for a bound means it is unknown. Only consulted when
+        ``check_bounds`` is enabled. The default returns ``(None, None)``.
+        """
+        return (None, None)
+
+    def stream_transcript(
+        self, session: Any, sink: Callable[[str], None]
+    ) -> Callable[[], None] | None:
+        """Send the product transcript lines of ``session`` to ``sink``.
+
+        Returns a callable that stops sending lines to ``sink``, or ``None`` when
+        the transcript cannot be streamed. The default returns ``None``.
+        """
+        return None
+
     # -- checkpoints ---------------------------------------------------------
 
     def shares_client_filesystem(self, session: Any) -> bool:

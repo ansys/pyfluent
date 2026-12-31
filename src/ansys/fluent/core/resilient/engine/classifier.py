@@ -27,7 +27,8 @@ The order of checks is:
 1. the product's clean stop of an interruptible command
    (:meth:`~.adapter.ResilientAdapter.is_interrupt`) is benign;
 2. a fatal error reported by the product is catastrophic;
-3. typed product exceptions (inactive, read-only, disallowed value);
+3. typed product exceptions (read-only, see
+   :meth:`~.adapter.ResilientAdapter.error_classes`);
 4. message heuristics for errors the server reports as plain text;
 5. an otherwise unknown error is catastrophic only if the server no longer
    answers a health check.

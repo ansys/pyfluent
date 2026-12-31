@@ -35,7 +35,7 @@ from .controller import ResilientController
 from .exceptions import ResilientError
 from .journal import Journal, SetOp
 from .pool import WarmSessionPool
-from .types import Checkpoint, ResilientEvent, StepOutcome
+from .types import CallRecord, Checkpoint, ResilientEvent, StepOutcome
 
 logger = logging.getLogger("ansys.resilient")
 
@@ -152,6 +152,20 @@ class ResilientSession:
             Called with one :class:`ResilientEvent` argument.
         """
         self._controller.on_event(listener)
+
+    def on_call(self, listener: Callable[[CallRecord], None]) -> None:
+        """Call ``listener`` with a :class:`CallRecord` after each settings call.
+
+        Only calls made by the user are reported. Set ``ResilientConfig.transcript``
+        to include the Fluent transcript lines of each call in the record.
+
+        Parameters
+        ----------
+        listener : callable
+            Called with one :class:`CallRecord` argument. An exception raised by
+            the listener is logged and does not affect the call.
+        """
+        self._controller.on_call(listener)
 
     def wait_for_standbys(self, timeout: float | None = None) -> bool:
         """Wait until the standby sessions applied every change made so far.
@@ -305,6 +319,9 @@ def enable_resilient_mode(
     )
     controller.api = ResilientSession(controller)
     controller.bind(session)
+    # Checkpoint now, so standbys can be caught up even when the session was not
+    # launched by PyFluent and its journal has no history.
+    controller.write_initial_checkpoint()
     logger.info(
         "Resilient mode enabled on a %s session (pool size=%d, checkpoints in run %s).",
         adapter.product_name,
