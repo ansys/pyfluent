@@ -67,14 +67,21 @@ def _client_path(checkpoint) -> Path:
     return path
 
 
+def _read_elbow_case(solver):
+    """Read the example case into ``solver``."""
+    case = examples.download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
+    solver.settings.file.read_case(file_name=case)
+
+
 def _start_elbow_session(solver, tmp_path, **options):
     """Read the example case, enable resilient mode with ``options``, and return events.
 
-    The case is read before resilient mode is enabled, so that the first
-    checkpoint already holds it.
+    The case is read before resilient mode is enabled, so the journal does not
+    record the read. That is fine without a standby, which is all these tests
+    need. A standby cannot be caught up from such a journal, so use
+    :func:`_start_pooled_elbow_session` for tests that need one.
     """
-    case = examples.download_file("mixing_elbow.cas.h5", "pyfluent/mixing_elbow")
-    solver.settings.file.read_case(file_name=case)
+    _read_elbow_case(solver)
     _enable_on_new_session(
         solver,
         ResilientConfig(checkpoint=_checkpoints(tmp_path), **options),
@@ -82,6 +89,24 @@ def _start_elbow_session(solver, tmp_path, **options):
     )
     events = []
     solver.resilient.on_event(events.append)
+    return events
+
+
+def _start_pooled_elbow_session(solver, tmp_path):
+    """Enable resilient mode with a standby pool, read the example case, return events.
+
+    Resilient mode is enabled first, so the journal records the case read and a
+    standby can replay it. Reading the case first would leave the standby with
+    no case, and a later write to it would fail.
+    """
+    _enable_on_new_session(
+        solver,
+        ResilientConfig(checkpoint=_checkpoints(tmp_path), pool=PoolConfig(size=2)),
+        launched=True,
+    )
+    events = []
+    solver.resilient.on_event(events.append)
+    _read_elbow_case(solver)
     return events
 
 
@@ -408,7 +433,7 @@ def test_a_write_to_an_exited_process_fails_over_without_being_sent(
     # The process check runs before a write. A killed process is detected then,
     # so the write fails over at once and is not sent to a dead server.
     solver = new_solver_session
-    events = _start_elbow_session(solver, tmp_path, pool=PoolConfig(size=2))
+    events = _start_pooled_elbow_session(solver, tmp_path)
     velocity = _cold_inlet(solver).momentum.velocity_magnitude
     velocity.value = 0.5
     assert solver.resilient.wait_for_standbys(timeout=300)
@@ -451,7 +476,7 @@ def test_failover_and_the_command_after_it_are_exported_as_spans(
     # appears as a span with its transcript, and is not marked as failed over.
     tracer, exporter = _in_memory_tracer()
     solver = new_solver_session
-    _start_elbow_session(solver, tmp_path, pool=PoolConfig(size=2))
+    _start_pooled_elbow_session(solver, tmp_path)
     bridge = OpenTelemetryBridge(tracer=tracer)
     calls = []
     solver.resilient.on_call(bridge.on_call)
