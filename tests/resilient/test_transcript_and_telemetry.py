@@ -110,7 +110,8 @@ def test_top_level_calls_are_recorded_with_their_kind_and_path():
 
 
 def test_a_rejected_write_is_recorded_as_failed_and_the_error_is_still_raised():
-    session, records = _enable()
+    # Bounds checking is off so the server's own error is what gets recorded.
+    session, records = _enable(check_bounds=False)
 
     def reject(value):
         if value > 1.0:
@@ -151,11 +152,11 @@ def test_transcript_lines_written_during_a_call_are_attached_to_that_call():
     assert records[-1].transcript == ("set to 0.7",)
 
 
-def test_transcript_is_not_streamed_unless_requested():
+def test_transcript_stream_can_be_turned_off():
     streams = []
     adapter = FakeAdapter()
     adapter.stream_transcript = lambda session, sink: streams.append(sink) or None
-    _enable(adapter=adapter)
+    _enable(adapter=adapter, transcript=False)
     assert streams == []
 
 

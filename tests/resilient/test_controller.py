@@ -126,7 +126,8 @@ def test_accepted_write_is_journaled_with_its_previous_value():
 
 def test_rejected_value_raises_the_original_error_unchanged():
     # Resilient mode never changes a value to make a rejected write succeed.
-    session, events = _enable()
+    # Bounds checking is off so the server's own error is what reaches the caller.
+    session, events = _enable(check_bounds=False)
 
     def reject(value):
         if value > 1.0:
@@ -358,7 +359,7 @@ def test_failover_after_a_solve_and_a_checkpoint_succeeds(tmp_path):
 
 def test_no_periodic_checkpoints_by_default(tmp_path):
     session, _ = _enable(tmp_path=tmp_path)
-    for value in range(5):
+    for value in (0.1, 0.2, 0.3, 0.4, 0.5):
         _set(session, "setup.intensity", value)
     assert session.resilient.checkpoints == []
 
@@ -492,7 +493,7 @@ def test_a_pool_of_several_sessions_warns_about_licenses():
 
 
 def test_failed_calls_and_output_commands_are_not_applied_to_standbys(tmp_path):
-    session, _, adapter = _pool_session(tmp_path)
+    session, _, adapter = _pool_session(tmp_path, check_bounds=False)
     standby = adapter.launched[0]
     written = []
     session.settings.commands["write_case"] = lambda **kwargs: written.append(kwargs)
@@ -917,8 +918,9 @@ def test_bounds_are_not_checked_for_non_numbers_or_settings_without_bounds():
     assert session.settings.setup.intensity.value == "0.5"
 
 
-def test_bounds_are_not_checked_unless_requested():
-    session, _ = _enable()
+def test_bounds_check_can_be_turned_off():
+    # With the check off, an out-of-range value is sent to the server as-is.
+    session, _ = _enable(check_bounds=False)
     _set(session, "setup.intensity", 2.0)
     assert session.settings.setup.intensity.value == 2.0
 
@@ -953,8 +955,9 @@ def test_writes_the_server_stores_as_sent_are_not_reported():
     assert not [e for e in events if e.kind is EventKind.WRITE_MISMATCH]
 
 
-def test_write_verification_is_off_by_default():
-    session, events = _enable()
+def test_write_verification_can_be_turned_off():
+    # With verification off, a value the server rounds is not reported.
+    session, events = _enable(verify_writes=False)
     session.settings.setup.intensity = _RoundingLeaf(0.05)
     _set(session, "setup.intensity", 0.123)
     assert session.settings.setup.intensity.value == 0.1
@@ -987,8 +990,8 @@ def test_command_after_the_local_process_exits_fails_over_before_it_runs(tmp_pat
     assert standby.settings.setup.intensity.value == 0.05
 
 
-def test_process_exit_is_not_checked_unless_requested():
-    session, events = _enable()
+def test_process_exit_check_can_be_turned_off():
+    session, events = _enable(watch_process=False)
     session.process_alive = False
     _set(session, "setup.intensity", 0.5)
     assert session.settings.setup.intensity.value == 0.5

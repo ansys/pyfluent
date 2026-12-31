@@ -295,26 +295,29 @@ automatic checkpoint fails, it emits a
 Optional safety checks
 ----------------------
 
-Three checks are off by default because each one costs time or adds a round
-trip to every call. Turn them on in :class:`~ansys.fluent.core.resilient.ResilientConfig`:
+Three checks are on by default. Each one costs time or adds a round trip to every
+call, so you can turn one off in :class:`~ansys.fluent.core.resilient.ResilientConfig`
+if the cost matters more than the check:
 
-* ``check_bounds=True`` reads the ``min`` and ``max`` attributes of a numeric
+* ``check_bounds`` reads the ``min`` and ``max`` attributes of a numeric
   setting before writing it. A value outside those limits raises ``ValueError``
-  and is not journaled. Without this check, the server decides, and each numeric
-  write costs one extra round trip.
-* ``verify_writes=True`` reads a setting back after each write. If the server
+  before anything is sent to the server, and it is not journaled. Set
+  ``check_bounds=False`` to let the server decide instead. Each numeric write
+  costs one extra round trip while the check is on. If the limits cannot be read,
+  the write is sent and the server decides.
+* ``verify_writes`` reads a setting back after each write. If the server
   stored a different value, for example after rounding, the event
   ``WRITE_MISMATCH`` is emitted and a ``ResilientWarning`` is issued. The
-  requested value is not changed.
-* ``watch_process=True`` checks, before each call, whether the local Fluent
+  requested value is not changed. Set ``verify_writes=False`` to skip the read-back.
+* ``watch_process`` checks, before each call, whether the local Fluent
   process has exited. If it has, resilient mode fails over before the call runs.
   This is a check before each call, not a background monitor, so an exit between
   calls is detected on the next call. Detection is best effort on Windows. The
-  check does nothing for containers.
+  check does nothing for containers. Set ``watch_process=False`` to skip it.
 
 .. code-block:: python
 
-    config = ResilientConfig(check_bounds=True, verify_writes=True, watch_process=True)
+    config = ResilientConfig(check_bounds=False, verify_writes=True, watch_process=False)
 
 
 Telemetry and transcript
@@ -330,10 +333,11 @@ your own monitoring:
   server printed during the call.
 * ``session.resilient.on_event(listener)`` reports the events that resilient
   mode emits, such as checkpoints and failovers.
-* ``ResilientConfig(transcript=True)`` attaches the session transcript to each
-  call record. Resilient mode starts the transcript stream if it is not
-  already running. Once started, the stream echoes to standard output until the
-  session ends, even if you disabled ``start_transcript``.
+* The session transcript is attached to each call record by default. Set
+  ``ResilientConfig(transcript=False)`` to turn this off. Resilient mode starts
+  the transcript stream if it is not already running. Once started, the stream
+  echoes to standard output until the session ends, even if you disabled
+  ``start_transcript``.
 
 To export these as OpenTelemetry spans, install the optional extra and register
 the bridge:
@@ -396,14 +400,14 @@ Configuration reference
      - ``False``
      - Without a pool, launch a new session and rebuild it when the active one dies.
    * - ``check_bounds``
-     - ``False``
+     - ``True``
      - Reject numeric values outside the setting's ``min`` and ``max`` before writing.
    * - ``verify_writes``
-     - ``False``
+     - ``True``
      - Read each write back and report a ``WRITE_MISMATCH`` event if the value differs.
    * - ``watch_process``
-     - ``False``
+     - ``True``
      - Fail over before a call if the local Fluent process has exited.
    * - ``transcript``
-     - ``False``
+     - ``True``
      - Attach the server's transcript lines to each ``CallRecord``.
