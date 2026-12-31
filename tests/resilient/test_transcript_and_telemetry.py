@@ -34,6 +34,7 @@ from ansys.fluent.core.resilient.engine import (
     ResilientEvent,
     enable_resilient_mode,
 )
+from ansys.fluent.core.resilient.engine.interceptor import ResilientSettingsService
 from ansys.fluent.core.resilient.engine.transcript import TranscriptBuffer
 from ansys.fluent.core.resilient.telemetry import OpenTelemetryBridge
 
@@ -167,6 +168,18 @@ def test_disabling_resilient_mode_stops_the_transcript_stream():
     session, _ = _enable(adapter=adapter, transcript=True)
     session.resilient.disable()
     assert stopped == [True]
+
+
+def test_transcript_stop_that_raises_does_not_break_disable():
+    adapter = FakeAdapter()
+
+    def stop():
+        raise RuntimeError("already closed")
+
+    adapter.stream_transcript = lambda session, sink: stop
+    session, _ = _enable(adapter=adapter, transcript=True)
+    session.resilient.disable()
+    assert not isinstance(session._settings_service, ResilientSettingsService)
 
 
 def test_transcript_stream_that_fails_to_start_is_logged_and_calls_still_work(

@@ -223,7 +223,10 @@ class FluentAdapter(ResilientAdapter):
             return False
         from ansys.fluent.core.connectivity.fluent_connection import _pid_exists
 
-        return not _pid_exists(pid)
+        # _pid_exists returns None on platforms it does not handle. Only a
+        # definite False means the process is gone, so an unknown answer never
+        # triggers a failover.
+        return _pid_exists(pid) is False
 
     def numeric_bounds(self, service: Any, path: str) -> tuple[Any, Any]:
         """Return the minimum and maximum the server reports for a setting.

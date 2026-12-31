@@ -43,6 +43,7 @@ from ansys.fluent.core.resilient.engine import (
     enable_resilient_mode,
     is_resilient,
 )
+from ansys.fluent.core.resilient.engine.controller import _same_value
 from ansys.fluent.core.resilient.engine.interceptor import ResilientSettingsService
 
 pytestmark = pytest.mark.resilient
@@ -996,6 +997,77 @@ def test_process_exit_check_can_be_turned_off():
     _set(session, "setup.intensity", 0.5)
     assert session.settings.setup.intensity.value == 0.5
     assert not [e for e in events if e.kind is EventKind.PROCESS_EXITED]
+
+
+class _UnreadableLeaf(FakeLeaf):
+    """A setting the server accepts but cannot report back."""
+
+    def get_state(self):
+        raise RuntimeError("cannot read back")
+
+
+def test_a_write_that_cannot_be_read_back_is_neither_raised_nor_reported():
+    session, events = _enable(verify_writes=True)
+    session.settings.setup.intensity = _UnreadableLeaf(0.05)
+    _set(session, "setup.intensity", 0.5)
+    assert session.settings.setup.intensity.value == 0.5
+    assert not [e for e in events if e.kind is EventKind.WRITE_MISMATCH]
+
+
+def test_numeric_setting_without_bounds_accepts_any_number():
+    # Unknown bounds never block a write, so only settings with bounds are checked.
+    session, _ = _enable(check_bounds=True)
+    session.settings.setup.intensity = FakeLeaf(0.05)
+    _set(session, "setup.intensity", 250.0)
+    assert session.settings.setup.intensity.value == 250.0
+
+
+@pytest.mark.parametrize(
+    ("sent", "stored", "same"),
+    [
+        (0.1 + 0.2, 0.3, True),  # float rounding noise is not a mismatch
+        (float("nan"), float("nan"), True),
+        (0.1, 0.2, False),
+        (0.5, "0.5", False),  # a string is not stored as the number that was sent
+    ],
+)
+def test_stored_value_is_compared_with_a_small_tolerance(sent, stored, same):
+    assert _same_value(sent, stored) is same
+
+
+class _Incomparable:
+    def __eq__(self, other):
+        raise TypeError("cannot compare")
+
+
+def test_a_value_that_cannot_be_compared_is_not_reported_as_a_mismatch():
+    assert _same_value(_Incomparable(), 1) is True
+
+
+def test_transcript_follows_the_session_after_failover(tmp_path):
+    streams, stopped = [], []
+
+    def stream(session, sink):
+        streams.append(session)
+        return lambda: stopped.append(session)
+
+    adapter = FakeAdapter(factory=_session_with_iterate)
+    adapter.stream_transcript = stream
+    session, _ = _enable(
+        session=_session_with_iterate(),
+        tmp_path=tmp_path,
+        adapter=adapter,
+        pool=PoolConfig(size=2),
+        transcript=True,
+    )
+    original = streams[0]
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.6)
+    # The old stream is stopped and the standby is streamed instead.
+    standby = session.resilient.active_session
+    assert stopped == [original]
+    assert streams[-1] is standby
 
 
 def test_exiting_the_original_session_exits_the_restarted_one(tmp_path):

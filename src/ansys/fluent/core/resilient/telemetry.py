@@ -76,7 +76,8 @@ class OpenTelemetryBridge:
     Raises
     ------
     ImportError
-        If OpenTelemetry is not installed and no ``tracer`` is given.
+        If the OpenTelemetry API is not installed. It is needed even when a
+        ``tracer`` is given, for the span status values.
     """
 
     def __init__(self, tracer: Any = None):

@@ -144,6 +144,15 @@ def test_process_exit_is_unknown_without_a_process_id(live_pids):
     assert not FluentAdapter().process_exited(_session())
 
 
+def test_process_exit_is_unknown_when_the_platform_cannot_tell(monkeypatch):
+    # _pid_exists returns None on platforms it does not support. None means
+    # "unknown", so the session must not be treated as exited.
+    from ansys.fluent.core.connectivity import fluent_connection
+
+    monkeypatch.setattr(fluent_connection, "_pid_exists", lambda pid: None)
+    assert not FluentAdapter().process_exited(_local_session(4242))
+
+
 def test_container_process_is_never_reported_as_exited(live_pids):
     session = _local_session(99)
     session._fluent_connection.connection_properties.inside_container = True

@@ -312,8 +312,11 @@ if the cost matters more than the check:
 * ``watch_process`` checks, before each call, whether the local Fluent
   process has exited. If it has, resilient mode fails over before the call runs.
   This is a check before each call, not a background monitor, so an exit between
-  calls is detected on the next call. Detection is best effort on Windows. The
-  check does nothing for containers. Set ``watch_process=False`` to skip it.
+  calls is detected on the next call. Detection is best effort: on Linux a crashed
+  process that has not been reaped may still look alive, on Windows an exited
+  process can still be reported as running, and on platforms where the process
+  state cannot be determined the check does nothing. The check also does nothing
+  for containers. Set ``watch_process=False`` to skip it.
 
 .. code-block:: python
 

@@ -398,6 +398,8 @@ class ResilientController:
             self._record(SetOp(path, value, old, known))
             return
         session = self.session
+        # The process check runs first, so a write to an exited process fails
+        # over rather than sending the bounds lookup to a dead server.
         self._check_process(session, path)
         self._check_bounds(path, value)
         try:
