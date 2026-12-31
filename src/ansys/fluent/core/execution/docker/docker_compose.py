@@ -25,16 +25,26 @@
 """Launch Fluent through docker compose."""
 
 import os
+from pathlib import PurePosixPath
 import subprocess
+from typing import TYPE_CHECKING, Any
 import uuid
 
 from .utils import get_ghcr_fluent_image_name
+
+if TYPE_CHECKING:
+    from ansys.fluent.core.execution.launcher.launcher_utils import ComposeConfig
 
 
 class ComposeBasedLauncher:
     """Launch Fluent through docker or Podman compose."""
 
-    def __init__(self, compose_config, container_dict, container_server_info_file):
+    def __init__(
+        self,
+        compose_config: "ComposeConfig",
+        container_dict: dict[str, Any],
+        container_server_info_file: PurePosixPath,
+    ) -> None:
         from ansys.fluent.core.module_config import config
 
         self._compose_config = compose_config

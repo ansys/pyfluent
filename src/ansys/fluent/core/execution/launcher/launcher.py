@@ -29,6 +29,7 @@ with gRPC.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import logging
 import os
 from typing import TYPE_CHECKING, Any, Literal, TypedDict, cast, overload
@@ -37,6 +38,7 @@ from warnings import warn
 from typing_extensions import Required, Unpack, assert_never
 
 from ansys.fluent.core._types import LauncherArgsBase, PathType
+from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.diagnostics.exceptions import DisallowedValuesError
 from ansys.fluent.core.execution.launcher.container_launcher import DockerLauncher
@@ -90,11 +92,11 @@ __all__ = (
 
 _THIS_DIR = os.path.dirname(__file__)
 _OPTIONS_FILE = os.path.join(_THIS_DIR, "fluent_launcher_options.json")
-logger = logging.getLogger("pyfluent.launcher")
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 def create_launcher(
-    fluent_launch_mode: LaunchMode = LaunchMode.STANDALONE, **kwargs
+    fluent_launch_mode: LaunchMode = LaunchMode.STANDALONE, **kwargs: Any
 ) -> DockerLauncher | PIMLauncher | SlurmLauncher | StandaloneLauncher:
     """Use the factory function to create a launcher for supported launch modes.
 
@@ -105,7 +107,7 @@ def create_launcher(
         ``"LaunchMode.PIM"``, ``"LaunchMode.SLURM"``, and ``"LaunchMode.STANDALONE"``.
         The default is ``"LaunchMode.STANDALONE"``.
     kwargs : Any
-        Keyword arguments.
+        Keyword arguments for the selected launcher class.
     Returns
     -------
     DockerLauncher | PIMLauncher | SlurmLauncher | StandaloneLauncher
@@ -169,9 +171,9 @@ class LaunchFluentArgsNoContainer(LauncherArgsBase, TypedDict, total=False):
     """The string path to a Fluent journal file, or a list of such paths. Fluent will execute the
     journal(s). The default is ``None``.
     """
-    env: dict[str, Any] | None
-    """Mapping to modify environment variables in Fluent. The default
-    is ``None``.
+    env: Mapping[str, object] | None
+    """Mapping to modify environment variables in Fluent. Values are converted with
+    ``str()``. The default is ``None``.
     """
 
     case_file_name: str | None
@@ -347,7 +349,7 @@ def launch_fluent(
     journal_file_names: None | str | list[str] = None,
     start_timeout: int | None = None,
     additional_arguments: str = "",
-    env: dict[str, Any] | None = None,
+    env: Mapping[str, object] | None = None,
     start_container: bool | None = None,
     container_dict: dict[str, Any] | None = None,
     dry_run: bool = False,
@@ -368,7 +370,7 @@ def launch_fluent(
     topy: bool | str | None = None,
     start_watchdog: bool | None = None,
     scheduler_options: SlurmSchedulerOptions | None = None,
-    file_transfer_service: Any | None = None,
+    file_transfer_service: FileTransferStrategy | None = None,
     use_docker_compose: bool = False,
     use_podman_compose: bool = False,
     certificates_folder: str | None = None,
@@ -725,7 +727,7 @@ def connect_to_fluent(
     certificates_folder: str | None = None,
     insecure_mode: bool = False,
     start_watchdog: bool | None = None,
-    file_transfer_service: Any | None = None,
+    file_transfer_service: FileTransferStrategy | None = None,
 ) -> Meshing | PureMeshing | Solver | SolverIcing | SolverAero:
     """Connect to an existing Fluent server instance.
 
@@ -772,7 +774,7 @@ def connect_to_fluent(
         When ``cleanup_on_exit`` is True, ``start_watchdog`` defaults to True,
         which means an independent watchdog process is run to ensure
         that any local Fluent connections are properly closed (or terminated if frozen) when Python process ends.
-    file_transfer_service : optional
+    file_transfer_service : FileTransferStrategy, optional
         File transfer service. Uploads/downloads files to/from the server.
 
     Returns

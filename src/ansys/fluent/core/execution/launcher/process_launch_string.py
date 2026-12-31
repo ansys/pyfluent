@@ -168,17 +168,20 @@ def _generate_launch_string(
     return launch_string
 
 
-def get_fluent_exe_path(**launch_argvals) -> Path:
+def get_fluent_exe_path(**launch_argvals) -> Path | str:
     """Get the path for the Fluent executable file. The search for the path is performed
     in the following order.
 
-    1. ``product_version`` parameter passed with the ``launch_fluent`` method.
-    2. The latest Ansys version from ``AWP_ROOTnnn``` environment variables.
+    1. ``fluent_path`` parameter passed with the ``launch_fluent`` method.
+    2. ``product_version`` parameter passed with the ``launch_fluent`` method.
+    3. ``PYFLUENT_FLUENT_ROOT`` environment variable.
+    4. The latest Ansys version from ``AWP_ROOTnnn``` environment variables.
 
     Returns
     -------
-    Path
-        Fluent executable path
+    Path or str
+        Fluent executable path. A user-provided ``fluent_path`` is returned
+        unchanged as ``str``.
     """
 
     def get_exe_path(fluent_root: Path) -> Path:

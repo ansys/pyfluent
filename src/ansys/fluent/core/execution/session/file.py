@@ -23,11 +23,13 @@
 
 """Provides a module for file session."""
 
+from typing import NoReturn
 import warnings
 
 from deprecated.sphinx import deprecated
 import numpy as np
 
+from ansys.fluent.core._types import PathType
 from ansys.fluent.core.diagnostics.exceptions import PyFluentDeprecationWarning
 from ansys.fluent.core.fields.field_data._field_data_interfaces import (
     _AllowedScalarFieldNames,
@@ -66,7 +68,7 @@ from ansys.fluent.core.utils.deprecate import (
 class InvalidMultiPhaseFieldName(ValueError):
     """Raised when multi-phase field name is inappropriate."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize InvalidMultiPhaseFieldName."""
         super().__init__("Multi-phase field name should start with 'phase-'.")
 
@@ -74,7 +76,7 @@ class InvalidMultiPhaseFieldName(ValueError):
 class InvalidFieldName(ValueError):
     """Raised when a field name is inappropriate."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize InvalidFieldName."""
         super().__init__("The only allowed field is 'velocity'.")
 
@@ -126,10 +128,10 @@ class BatchFieldData:
     def __init__(
         self,
         data: dict,
-        field_info,
-        allowed_surface_names,
-        allowed_scalar_field_names,
-    ):
+        field_info: "_FileFieldInfo",
+        allowed_surface_names: _AllowedSurfaceNames,
+        allowed_scalar_field_names: _AllowedScalarFieldNames,
+    ) -> None:
         """__init__ method of BatchFieldData class."""
         self.data = data
         self._field_info = field_info
@@ -244,10 +246,10 @@ class BatchFieldData:
         elif isinstance(obj, PathlinesFieldDataRequest):
             return self._get_pathlines_field_data(**obj._asdict())
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self.data)
 
-    def __call__(self):
+    def __call__(self) -> dict:
         return self.data
 
 
@@ -281,7 +283,9 @@ class Batch(FieldBatch):
             self.field_name = field_name
             self.surface_ids = surface_ids
 
-    def __init__(self, file_session, field_info):
+    def __init__(
+        self, file_session: "FileSession", field_info: "_FileFieldInfo"
+    ) -> None:
         """__init__ method of Batch class."""
         self._surface_batches = []
         self._scalar_field_batches = []
@@ -507,7 +511,7 @@ class Batch(FieldBatch):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ):
+    ) -> NoReturn:
         """Add request to get pathlines field on surfaces.
 
         Parameters
@@ -527,7 +531,7 @@ class Batch(FieldBatch):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ):
+    ) -> NoReturn:
         raise NotImplementedError("Pathlines are not supported.")
 
     def add_requests(
@@ -542,7 +546,7 @@ class Batch(FieldBatch):
         | ScalarFieldDataRequest
         | VectorFieldDataRequest
         | PathlinesFieldDataRequest,
-    ):
+    ) -> "Batch":
         """Add request to get surface, scalar, vector or path-lines field on surfaces."""
         for req in (obj,) + args:
             req = req._replace(surfaces=self.get_surface_ids(req.surfaces))
@@ -574,7 +578,7 @@ class Batch(FieldBatch):
             self._cache_requests.append(req)
         return self
 
-    def get_fields(self):
+    def get_fields(self) -> BatchFieldData:
         """Get data for previously added requests."""
         warnings.warn(
             "'get_fields' is deprecated, use 'get_response' instead",
@@ -582,7 +586,7 @@ class Batch(FieldBatch):
         )
         return self.get_response()
 
-    def get_response(self):
+    def get_response(self) -> BatchFieldData:
         """Get data for previously added requests.
 
         Returns
@@ -652,19 +656,25 @@ class Batch(FieldBatch):
 class FileFieldData(FieldDataSource):
     """File field data."""
 
-    def __init__(self, file_session, field_info):
+    def __init__(
+        self, file_session: "FileSession", field_info: "_FileFieldInfo"
+    ) -> None:
         """Initialize FileFieldData."""
         self._file_session = file_session
         self._field_info = field_info
-        self.scalar_fields = _ScalarFields(
+        self.scalar_fields: _ScalarFields = _ScalarFields(
             self._field_info._get_scalar_fields_info, self._field_info
         )
-        self.vector_fields = _VectorFields(self._field_info._get_vector_fields_info)
-        self.surfaces = _SurfaceNames(self._field_info._get_surfaces_info)
+        self.vector_fields: _VectorFields = _VectorFields(
+            self._field_info._get_vector_fields_info
+        )
+        self.surfaces: _SurfaceNames = _SurfaceNames(
+            self._field_info._get_surfaces_info
+        )
         self._returned_data = _ReturnFieldData()
 
     @property
-    def surface_ids(self):
+    def surface_ids(self) -> _SurfaceIds:
         """Get the surface ids."""
         return _SurfaceIds(
             _get_surface_ids(
@@ -672,12 +682,12 @@ class FileFieldData(FieldDataSource):
             )
         )
 
-    def new_batch(self):
+    def new_batch(self) -> Batch:
         """Create a new field batch."""
         return Batch(self._file_session, self._field_info)
 
     @deprecated(version="0.34", reason="Use `new_batch` instead.")
-    def new_transaction(self):
+    def new_transaction(self) -> Batch:
         """Create a new field transaction."""
         return self.new_batch()
 
@@ -705,7 +715,7 @@ class FileFieldData(FieldDataSource):
         surfaces: list[int | str],
         overset_mesh: bool | None = False,
         flatten_connectivity: bool = False,
-    ):
+    ) -> dict[int | str, SurfaceData]:
         """Get surface data (vertices and faces connectivity).
 
         Only ``SurfaceDataType.Vertices`` and ``SurfaceDataType.FacesConnectivity``
@@ -762,7 +772,7 @@ class FileFieldData(FieldDataSource):
         surfaces: list[int | str],
         overset_mesh: bool | None = False,
         flatten_connectivity: bool = False,
-    ):
+    ) -> dict[int | str, SurfaceData]:
         data_types = [SurfaceDataType(d) for d in data_types]
         unsupported = [
             d for d in data_types if d not in self._SUPPORTED_SURFACE_DATA_TYPES
@@ -813,7 +823,7 @@ class FileFieldData(FieldDataSource):
         surfaces: list[int | str],
         node_value: bool | None = True,
         boundary_value: bool | None = True,
-    ):
+    ) -> dict[int | str, np.ndarray]:
         """Get scalar field data on a surface.
 
         Parameters
@@ -854,7 +864,7 @@ class FileFieldData(FieldDataSource):
         surfaces: list[int | str],
         node_value: bool | None = True,
         boundary_value: bool | None = True,
-    ):
+    ) -> dict[int | str, np.ndarray]:
         node_value, boundary_value = _normalize_file_session_scalar_options(
             node_value, boundary_value
         )
@@ -903,7 +913,7 @@ class FileFieldData(FieldDataSource):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ):
+    ) -> dict[int | str, np.ndarray]:
         """Get vector field data on a surface.
 
         Parameters
@@ -936,7 +946,7 @@ class FileFieldData(FieldDataSource):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ):
+    ) -> dict[int | str, np.ndarray]:
         field_name = _to_vector_field_name(field_name)
         surface_ids = self.get_surface_ids(surfaces=surfaces)
         parts = field_name.split(":", 1)
@@ -985,7 +995,7 @@ class FileFieldData(FieldDataSource):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ):
+    ) -> NoReturn:
         """Get the pathlines field data on a surface.
 
         Parameters
@@ -1007,8 +1017,8 @@ class FileFieldData(FieldDataSource):
         self,
         field_name: str,
         surfaces: list[int | str],
-        **kwargs,
-    ):
+        **kwargs: object,
+    ) -> NoReturn:
         raise NotImplementedError("Pathlines are not supported.")
 
     def get_field_data(
@@ -1066,7 +1076,7 @@ class FileFieldData(FieldDataSource):
 class _FileFieldInfo(_BaseFieldInfo):
     """File field info."""
 
-    def __init__(self, file_session):
+    def __init__(self, file_session: "FileSession") -> None:
         """Initialize _FileFieldInfo."""
         self._file_session = file_session
 
@@ -1113,7 +1123,7 @@ class _FileFieldInfo(_BaseFieldInfo):
 
         return [minimum, maximum]
 
-    def get_scalar_fields_info(self):
+    def get_scalar_fields_info(self) -> dict[str, dict]:
         """Get fields information (field name, domain, and section).
 
         Returns
@@ -1156,7 +1166,7 @@ class _FileFieldInfo(_BaseFieldInfo):
 
         return scalar_field_info
 
-    def get_vector_fields_info(self):
+    def get_vector_fields_info(self) -> dict[str, dict]:
         """Get vector fields information (vector components).
 
         Returns
@@ -1193,7 +1203,7 @@ class _FileFieldInfo(_BaseFieldInfo):
                 }
             }
 
-    def get_surfaces_info(self):
+    def get_surfaces_info(self) -> dict[str, dict]:
         """Get surfaces information (surface name, ID, and type).
 
         Returns
@@ -1226,7 +1236,7 @@ class _FileFieldInfo(_BaseFieldInfo):
 class FileFieldInfo(_FileFieldInfo):
     """File field info."""
 
-    def __init__(self, file_session):
+    def __init__(self, file_session: "FileSession") -> None:
         """Initialize FileFieldInfo"""
         warnings.warn(
             "'FieldInfo' is deprecated and will be removed in a future release. "
@@ -1239,7 +1249,11 @@ class FileFieldInfo(_FileFieldInfo):
 class FileSession:
     """File session to read case and data file."""
 
-    def __init__(self, case_file_name=None, data_file_name=None):
+    def __init__(
+        self,
+        case_file_name: PathType | None = None,
+        data_file_name: str | None = None,
+    ) -> None:
         """__init__ method of FileSession class."""
         self._case_file = CaseFile(case_file_name) if case_file_name else None
         self._data_file = (
@@ -1248,24 +1262,24 @@ class FileSession:
             else None
         )
 
-        self.monitors = None
+        self.monitors: None = None
         self.session_id = 1
-        self.fields = Fields(self)
+        self.fields: Fields = Fields(self)
 
-    def read_case(self, case_file_name):
+    def read_case(self, case_file_name: PathType) -> None:
         """Read Case file."""
         if self._case_file:
             warnings.warn("Case already read during initialization. Over-writing...")
         self._case_file = CaseFile(case_file_name)
 
-    def read_data(self, data_file_name):
+    def read_data(self, data_file_name: str) -> None:
         """Read Data file."""
         if self._data_file:
             warnings.warn("Data already read during initialization. Over-writing...")
         self._data_file = DataFile(data_file_name, case_file_handle=self._case_file)
 
     @property
-    def field_info(self):
+    def field_info(self) -> _FileFieldInfo:
         """Provides access to Fluent field information."""
         warnings.warn(
             "field_info is deprecated. Use fields.field_info instead.",
@@ -1274,7 +1288,7 @@ class FileSession:
         return self.fields.field_info
 
     @property
-    def field_data(self):
+    def field_data(self) -> FileFieldData:
         """Fluent field data on surfaces."""
         warnings.warn(
             "field_data is deprecated. Use fields.field_data instead.",
@@ -1284,7 +1298,7 @@ class FileSession:
 
 
 def _get_surface_ids(
-    field_info: FileFieldInfo,
+    field_info: _FileFieldInfo,
     surfaces: list[int | str],
 ) -> list[int]:
     """Get surface IDs based on surface names or IDs.
@@ -1310,7 +1324,7 @@ def _get_surface_ids(
 class Fields:
     """Container for field and solution variables."""
 
-    def __init__(self, _session: FileSession):
+    def __init__(self, _session: FileSession) -> None:
         """Initialize Fields."""
-        self.field_info = _FileFieldInfo(_session)
-        self.field_data = FileFieldData(_session, self.field_info)
+        self.field_info: _FileFieldInfo = _FileFieldInfo(_session)
+        self.field_data: FileFieldData = FileFieldData(_session, self.field_info)

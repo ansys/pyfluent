@@ -535,7 +535,7 @@ class FluentConnection:
         self._data_valid = False
         self._channel_str = None
         self._slurm_job_id = None
-        self.finalizer_cbs = []
+        self.finalizer_cbs: list[Callable[[], object]] = []
         self._uds_fullpath = None
         if channel is not None:
             self._channel = channel
@@ -774,7 +774,9 @@ class FluentConnection:
                     "Container not found, cancelling cleanup script execution."
                 )
 
-    def register_finalizer_cb(self, cb, at_start=False):
+    def register_finalizer_cb(
+        self, cb: Callable[[], object], at_start: bool = False
+    ) -> None:
         """Register a callback to run with the finalizer."""
         if at_start:
             self.finalizer_cbs.insert(0, cb)

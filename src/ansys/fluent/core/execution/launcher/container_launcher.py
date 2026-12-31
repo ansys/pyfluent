@@ -44,6 +44,7 @@ from typing import TYPE_CHECKING, Any, TypedDict
 from typing_extensions import Required, Unpack
 
 from ansys.fluent.core._types import LauncherArgsBase
+from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
 from ansys.fluent.core.execution.launcher.error_warning_messages import (
     CERTIFICATES_FOLDER_NOT_PROVIDED_AT_LAUNCH,
@@ -120,7 +121,7 @@ class ContainerArgs(
 
 _THIS_DIR = os.path.dirname(__file__)
 _OPTIONS_FILE = os.path.join(_THIS_DIR, "fluent_launcher_options.json")
-logger = logging.getLogger("pyfluent.launcher")
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 def _get_server_info_from_container(config_dict):
@@ -141,6 +142,11 @@ def _get_server_info_from_container(config_dict):
 
 class DockerLauncher:
     """Instantiates Fluent session in container mode."""
+
+    # Declared here, not in __init__, because the session classes are type-only imports.
+    argvals: ContainerArgs
+    new_session: "type[Meshing | PureMeshing | Solver | SolverIcing | SolverAero]"
+    file_transfer_service: FileTransferStrategy | None
 
     def __init__(
         self,

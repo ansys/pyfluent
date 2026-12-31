@@ -44,12 +44,17 @@ import logging
 import os
 import tempfile
 import time
-from typing import TYPE_CHECKING, Any, TypedDict
+from typing import TYPE_CHECKING, TypedDict
 
+import grpc
 from typing_extensions import Unpack
 
+from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._types import LauncherArgsBase
-from ansys.fluent.core.connectivity.file_transfer_service import PimFileTransferService
+from ansys.fluent.core.connectivity.file_transfer_service import (
+    FileTransferStrategy,
+    PimFileTransferService,
+)
 from ansys.fluent.core.connectivity.fluent_connection import (
     FluentConnection,
     _get_max_c_int_limit,
@@ -85,11 +90,16 @@ class PIMArgs(
 
 _THIS_DIR = os.path.dirname(__file__)
 _OPTIONS_FILE = os.path.join(_THIS_DIR, "fluent_launcher_options.json")
-logger = logging.getLogger("pyfluent.launcher")
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 class PIMLauncher:
     """Instantiates Fluent session in `PIM <https://pypim.docs.pyansys.com/version/stable/>`_ mode."""
+
+    # Declared here, not in __init__, because the session classes are type-only imports.
+    argvals: PIMArgs
+    new_session: "type[Meshing | PureMeshing | Solver | SolverIcing | SolverAero]"
+    file_transfer_service: FileTransferStrategy | None
 
     def __init__(
         self,
@@ -138,7 +148,7 @@ class PIMLauncher:
         start_watchdog : bool, optional
             If True and `cleanup_on_exit` is True, an independent watchdog process is run to ensure that any local
             GUI-less Fluent sessions started by PyFluent are properly closed when the current Python process ends.
-        file_transfer_service : Any, optional
+        file_transfer_service : FileTransferStrategy, optional
             Service for uploading/downloading files to/from the server.
 
         Raises
@@ -195,11 +205,11 @@ class PIMLauncher:
 
 
 def get_ip_port_password(
-    file_service,
-    filename="sifile.txt",
-    max_retries=20,
-    wait_time_between_retries=1,  # seconds
-):
+    file_service: PimFileTransferService,
+    filename: str = "sifile.txt",
+    max_retries: int = 20,
+    wait_time_between_retries: float = 1,  # seconds
+) -> tuple[str, str] | tuple[str, int, str]:
     """
     Downloads the file with retries and parses server info.
 
@@ -216,7 +226,8 @@ def get_ip_port_password(
 
     Returns
     -------
-        Tuple (ip, port, password) parsed from the downloaded file.
+    tuple[str, int, str] | tuple[str, str]
+        ``(ip, port, password)``, or ``(unix_socket, password)`` for a Unix socket address.
 
     Raises
     ------
@@ -246,15 +257,16 @@ def get_ip_port_password(
         return _parse_server_info_file(os.path.join(tmpdir, filename))
 
 
+@no_runtime_type_check
 def launch_remote_fluent(
-    session_cls,
+    session_cls: "type[Meshing | PureMeshing | Solver | SolverIcing | SolverAero]",
     start_transcript: bool,
     product_version: str | None = None,
     cleanup_on_exit: bool = True,
     mode: FluentMode = FluentMode.SOLVER,
     dimensionality: Dimension | int = Dimension.THREE,
     launcher_args: Mapping[str, object] | None = None,
-    file_transfer_service: Any | None = None,
+    file_transfer_service: FileTransferStrategy | None = None,
 ) -> "Meshing | PureMeshing | Solver | SolverIcing | SolverAero":
     """Launch Fluent remotely using `PyPIM <https://pypim.docs.pyansys.com>`.
 
@@ -276,7 +288,7 @@ def launch_remote_fluent(
         Launch Fluent in meshing mode. Default is ``FluentMode.SOLVER``.
     dimensionality : Dimension | int
         Geometric dimensionality of the Fluent simulation. Default is Dimension.THREE.
-    file_transfer_service : optional
+    file_transfer_service : FileTransferStrategy, optional
         Service for uploading/downloading files to/from the server.
     launcher_args : Mapping[str, object], optional
         Launcher arguments.
@@ -337,8 +349,11 @@ def launch_remote_fluent(
 
 
 def create_fluent_instance(
-    pim, mode: FluentMode, dimensionality: Dimension, product_version: str | None
-):
+    pim: pypim.Client,
+    mode: FluentMode,
+    dimensionality: Dimension,
+    product_version: str | None,
+) -> pypim.Instance:
     """Create a Fluent instance based on mode and dimensionality."""
 
     product_name = (
@@ -356,11 +371,11 @@ def create_fluent_connection(
     ip: str,
     port: int,
     password: str,
-    channel,
+    channel: grpc.Channel,
     cleanup_on_exit: bool,
-    instance,
+    instance: pypim.Instance,
     launcher_args: Mapping[str, object] | None,
-):
+) -> FluentConnection:
     """Create a Fluent connection.
 
     Raises
@@ -385,8 +400,9 @@ def create_fluent_connection(
 
 
 def get_file_transfer_service(
-    file_transfer_service: Any | None, fluent_connection
-) -> Any:
+    file_transfer_service: FileTransferStrategy | None,
+    fluent_connection: FluentConnection,
+) -> FileTransferStrategy:
     """Get the file transfer service."""
 
     return (

@@ -43,7 +43,7 @@ import warnings
 import weakref
 
 from deprecated.sphinx import deprecated
-from typing_extensions import Unpack
+from typing_extensions import Self, Unpack
 
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._types import PathType
@@ -85,7 +85,10 @@ if TYPE_CHECKING:
     )
 
 from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
-from ansys.fluent.core.connectivity.fluent_connection import FluentConnection
+from ansys.fluent.core.connectivity.fluent_connection import (
+    FluentConnection,
+    FluentConnectionProperties,
+)
 from ansys.fluent.core.diagnostics.exceptions import (
     PyFluentDeprecationWarning,
     PyFluentUserWarning,
@@ -93,11 +96,18 @@ from ansys.fluent.core.diagnostics.exceptions import (
 from ansys.fluent.core.diagnostics.journaling import Journal
 from ansys.fluent.core.resilient.engine.config import ResilientConfig
 from ansys.fluent.core.rpvars import RPVars
+from ansys.fluent.core.services.health_check import HealthCheck
 from ansys.fluent.core.services.scheme_interpreter import SchemeInterpreter
+from ansys.fluent.core.services.streaming_services.field_data_streaming import (
+    FieldDataStreaming,
+)
+from ansys.fluent.core.services.streaming_services.transcript_streaming import (
+    Transcript,
+)
 from ansys.fluent.core.utils.deprecate import deprecate_function
 from ansys.fluent.core.utils.fluent_version import FluentVersion
 
-logger = logging.getLogger("pyfluent.general")
+logger: logging.Logger = logging.getLogger("pyfluent.general")
 
 
 __all__ = ("BaseSession", "using")
@@ -187,7 +197,7 @@ class BaseSession:
                 f"You are already using {cls.__name__}, which sets mode to {FluentMode.from_session_class(cls)}."
             )
 
-    def __new__(cls, *args, **kwargs):
+    def __new__(cls, *args: Any, **kwargs: Any) -> Self:
         if cls is BaseSession:
             raise TypeError(
                 "BaseSession cannot be instantiated directly. "
@@ -274,13 +284,15 @@ class BaseSession:
         self._rp_vars = RPVars(self.scheme.string_eval)
         self._preferences = None
 
-        self.transcript = fluent_connection._service_factory.transcript_streaming
+        self.transcript: Transcript = (
+            fluent_connection._service_factory.transcript_streaming
+        )
         if self._start_transcript:
             self.transcript.start()
 
         self._application_runtime = self._fluent_connection.application_runtime
 
-        self.journal = Journal(self.application_runtime, self.scheme)
+        self.journal: Journal = Journal(self.application_runtime, self.scheme)
 
         self._datamodel_service_tui = fluent_connection._service_factory.text_interface
 
@@ -301,7 +313,7 @@ class BaseSession:
         else:
             self.events = None
 
-        self.fields = Fields(
+        self.fields: Fields = Fields(
             _session=self,
             get_zones_info=get_zones_info,
             fluent_connection=fluent_connection,
@@ -309,8 +321,10 @@ class BaseSession:
 
         self._settings_service = fluent_connection._service_factory.settings
 
-        self._health_check = fluent_connection._health_check
-        self.connection_properties = fluent_connection.connection_properties
+        self._health_check: HealthCheck = fluent_connection._health_check
+        self.connection_properties: FluentConnectionProperties = (
+            fluent_connection.connection_properties
+        )
 
         self._fluent_connection.register_finalizer_cb(
             self._datamodel_service_se.unsubscribe_all_events
@@ -341,13 +355,13 @@ class BaseSession:
 
     @property
     @deprecated(version="0.32", reason="Use ``session.scheme``.")
-    def scheme_eval(self):
+    def scheme_eval(self) -> SchemeInterpreter:
         """Provides access to Fluent field information."""
         return self.scheme
 
     @property
     @deprecated(version="0.32", reason="Use ``session.is_server_healthy``.")
-    def health_check(self):
+    def health_check(self) -> HealthCheck:
         """Provides access to Health Check service.
 
         See the :ref:`health check API <ref_ansys_fluent_core_services_health_check>` for details.
@@ -363,7 +377,7 @@ class BaseSession:
         return self._application_runtime
 
     @property
-    def rp_vars(self):
+    def rp_vars(self) -> RPVars:
         """Provides access and modification of rpvars.
 
         See the :ref:`rpvars API <ref_ansys_fluent_core_rpvars>` for details.
@@ -375,12 +389,12 @@ class BaseSession:
         """Return the session ID."""
         return self._fluent_connection._id
 
-    def start_journal(self, file_name: str):
+    def start_journal(self, file_name: str) -> None:
         """Executes tui command to start journal."""
         warnings.warn("Use -> journal.start()", PyFluentDeprecationWarning)
         self.journal.start(file_name)
 
-    def stop_journal(self):
+    def stop_journal(self) -> None:
         """Executes tui command to stop journal."""
         warnings.warn("Use -> journal.stop()", PyFluentDeprecationWarning)
         self.journal.stop()
@@ -474,7 +488,7 @@ class BaseSession:
                     "Cannot stop Compose service: no Compose container is attached."
                 )
 
-    def wait_process_finished(self, wait: float | int | bool = 100):
+    def wait_process_finished(self, wait: float | int | bool = 100) -> bool | None:
         """Returns ``True`` if local Fluent processes have finished, ``False`` if they
         are still running when wait limit (default 100 seconds) is reached. Immediately
         cancels and returns ``None`` if ``wait`` is set to ``False``.
@@ -494,11 +508,12 @@ class BaseSession:
         """
         return self._fluent_connection_backup.wait_process_finished(wait=wait)
 
-    def exit(self, **kwargs) -> None:
+    def exit(self, **kwargs: Any) -> None:
         """Exit session.
 
         This public method is a convenience wrapper that delegates directly to
-        :meth:`_exit`.
+        :meth:`_exit`. Keyword arguments are passed to
+        :meth:`~ansys.fluent.core.connectivity.fluent_connection.FluentConnection.exit`.
         """
         logger.debug("session.exit() called")
         self._exit(**kwargs)
@@ -540,7 +555,9 @@ class BaseSession:
         file interactions require explicit use of {method_name}  method \
         for relevant files."
 
-    def upload(self, file_name: list[str] | str, remote_file_name: str | None = None):
+    def upload(
+        self, file_name: list[str] | str, remote_file_name: str | None = None
+    ) -> None:
         """Upload a file to the server.
 
         Parameters
@@ -556,7 +573,7 @@ class BaseSession:
             )
             return self._file_transfer_service.upload(file_name, remote_file_name)
 
-    def download(self, file_name: str, local_directory: str | None = None):
+    def download(self, file_name: str, local_directory: str | None = None) -> None:
         """Download a file from the server.
 
         Parameters
@@ -582,7 +599,7 @@ class BaseSession:
         """
         self.application_runtime.set_working_directory(os.fspath(path))
 
-    def __enter__(self):
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(
@@ -590,12 +607,12 @@ class BaseSession:
         exc_type: type[BaseException] | None,
         exc_val: BaseException | None,
         exc_tb: TracebackType | None,
-    ):
+    ) -> None:
         """Close the Fluent connection and exit Fluent."""
         logger.debug("session.__exit__() called")
         self._exit()
 
-    def __dir__(self):
+    def __dir__(self) -> list[str]:
         if self._fluent_connection is None:
             names = super().__dir__()
             return [
@@ -611,7 +628,7 @@ class BaseSession:
         }
         return sorted(dir_list)
 
-    def enable_beta_features(self):
+    def enable_beta_features(self) -> None:
         """Enable access to Fluent beta-features"""
         self.application_runtime.enable_beta()
 
@@ -993,6 +1010,8 @@ class BaseSession:
         )
 
     @classmethod
+    # The return type names type-only session classes.
+    @no_runtime_type_check
     def from_connection(
         cls,
         ip: str | None = None,
@@ -1002,7 +1021,7 @@ class BaseSession:
         allow_remote_host: bool = False,
         certificates_folder: str | None = None,
         insecure_mode: bool = False,
-    ):
+    ) -> "Meshing | PureMeshing | Solver | SolverIcing | SolverAero":
         """Connect to an existing Fluent server instance.
 
         Parameters
@@ -1094,6 +1113,6 @@ class Fields:
         self.field_data: FieldDataSource = LiveFieldData(
             field_data, self._field_info, _session.scheme, get_zones_info
         )
-        self.field_data_streaming = (
+        self.field_data_streaming: FieldDataStreaming = (
             fluent_connection._service_factory.field_data_streaming
         )

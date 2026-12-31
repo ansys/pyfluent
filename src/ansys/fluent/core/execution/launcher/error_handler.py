@@ -65,7 +65,7 @@ class UnexpectedKeywordArgument(TypeError):
 class LaunchFluentError(Exception):
     """Exception class representing launch errors."""
 
-    def __init__(self, launch_string):
+    def __init__(self, launch_string: str) -> None:
         """__init__ method of LaunchFluentError class."""
         details = "\n" + "Fluent Launch command: " + launch_string
         super().__init__(details)
