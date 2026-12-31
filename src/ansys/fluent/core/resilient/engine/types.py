@@ -139,6 +139,10 @@ class EventKind(str, enum.Enum):
     REDO = "redo"
     #: A standby session took over from a session that died.
     FAILOVER = "failover"
+    #: The local Fluent process of the active session was found to have exited.
+    PROCESS_EXITED = "process_exited"
+    #: The server stored a different value than the one written.
+    WRITE_MISMATCH = "write_mismatch"
 
 
 @dataclass(frozen=True)

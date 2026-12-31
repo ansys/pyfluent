@@ -283,13 +283,38 @@ Register a listener to react to what resilient mode does:
 
 Each event has one of the kinds listed in
 :class:`~ansys.fluent.core.resilient.EventKind`: ``CHECKPOINT``, ``ROLLBACK``,
-``UNDO``, ``REDO`` and ``FAILOVER``. The same information is logged on the
-``ansys.resilient`` logger, and ``solver.resilient.journal.to_script()`` returns
-the journal as plain data.
+``UNDO``, ``REDO``, ``FAILOVER``, ``PROCESS_EXITED`` and ``WRITE_MISMATCH``. The
+same information is logged on the ``ansys.resilient`` logger, and
+``solver.resilient.journal.to_script()`` returns the journal as plain data.
 
 If resilient mode cannot do something it normally does, for example when an
 automatic checkpoint fails, it emits a
 :class:`~ansys.fluent.core.resilient.ResilientWarning`.
+
+
+Optional safety checks
+----------------------
+
+Three checks are off by default because each one costs time or adds a round
+trip to every call. Turn them on in :class:`~ansys.fluent.core.resilient.ResilientConfig`:
+
+* ``check_bounds=True`` reads the ``min`` and ``max`` attributes of a numeric
+  setting before writing it. A value outside those limits raises ``ValueError``
+  and is not journaled. Without this check, the server decides, and each numeric
+  write costs one extra round trip.
+* ``verify_writes=True`` reads a setting back after each write. If the server
+  stored a different value, for example after rounding, the event
+  ``WRITE_MISMATCH`` is emitted and a ``ResilientWarning`` is issued. The
+  requested value is not changed.
+* ``watch_process=True`` checks, before each call, whether the local Fluent
+  process has exited. If it has, resilient mode fails over before the call runs.
+  This is a check before each call, not a background monitor, so an exit between
+  calls is detected on the next call. Detection is best effort on Windows. The
+  check does nothing for containers.
+
+.. code-block:: python
+
+    config = ResilientConfig(check_bounds=True, verify_writes=True, watch_process=True)
 
 
 Configuration reference
@@ -334,3 +359,12 @@ Configuration reference
    * - ``cold_restart``
      - ``False``
      - Without a pool, launch a new session and rebuild it when the active one dies.
+   * - ``check_bounds``
+     - ``False``
+     - Reject numeric values outside the setting's ``min`` and ``max`` before writing.
+   * - ``verify_writes``
+     - ``False``
+     - Read each write back and report a ``WRITE_MISMATCH`` event if the value differs.
+   * - ``watch_process``
+     - ``False``
+     - Fail over before a call if the local Fluent process has exited.

@@ -117,6 +117,61 @@ def test_remote_and_container_servers_do_not_share_the_file_system():
     assert not adapter.shares_client_filesystem(container)
 
 
+@pytest.fixture
+def live_pids(monkeypatch):
+    """Return the set of process ids that the test treats as running."""
+    from ansys.fluent.core.connectivity import fluent_connection
+
+    alive = set()
+    monkeypatch.setattr(fluent_connection, "_pid_exists", lambda pid: pid in alive)
+    return alive
+
+
+def _local_session(pid):
+    session = _session()
+    session._fluent_connection.connection_properties.fluent_host_pid = pid
+    return session
+
+
+def test_local_process_that_is_gone_is_reported_as_exited(live_pids):
+    live_pids.add(4242)
+    adapter = FluentAdapter()
+    assert not adapter.process_exited(_local_session(4242))
+    assert adapter.process_exited(_local_session(99))
+
+
+def test_process_exit_is_unknown_without_a_process_id(live_pids):
+    assert not FluentAdapter().process_exited(_session())
+
+
+def test_container_process_is_never_reported_as_exited(live_pids):
+    session = _local_session(99)
+    session._fluent_connection.connection_properties.inside_container = True
+    assert not FluentAdapter().process_exited(session)
+
+
+@pytest.mark.parametrize(
+    "server_attrs, expected",
+    [
+        ({"min": 0.0, "max": 1.0}, (0.0, 1.0)),
+        ({"attrs": {"min": 0, "max": 10}}, (0, 10)),
+        ({"min": True, "max": "10"}, (None, None)),
+        ({"min": None, "max": 5.0}, (None, 5.0)),
+    ],
+)
+def test_numeric_bounds_are_read_from_the_server_attributes(server_attrs, expected):
+    service = SimpleNamespace(get_attrs=lambda path, names: server_attrs)
+    assert FluentAdapter().numeric_bounds(service, "setup.intensity") == expected
+
+
+def test_numeric_bounds_are_unknown_when_the_lookup_fails():
+    def fail(path, names):
+        raise ConnectionError("server gone")
+
+    service = SimpleNamespace(get_attrs=fail)
+    assert FluentAdapter().numeric_bounds(service, "setup.intensity") == (None, None)
+
+
 def test_standby_launcher_repeats_a_local_launch():
     args = {
         "mode": "solver",

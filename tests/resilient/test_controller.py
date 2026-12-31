@@ -866,6 +866,135 @@ def test_a_restarted_session_that_fails_again_is_restarted_again(tmp_path):
     assert not session.exited
 
 
+# -- opt-in checks: bounds, write verification and process watch ---------------
+
+
+class _RoundingLeaf(FakeLeaf):
+    """A setting that stores numbers rounded to one decimal place."""
+
+    def set_state(self, value):
+        super().set_state(round(value, 1))
+
+
+def test_number_outside_the_bounds_is_rejected_before_it_is_sent_or_journaled():
+    session, events = _enable(check_bounds=True)
+    with pytest.raises(ValueError, match=r"setup\.intensity must be between 0\.0"):
+        _set(session, "setup.intensity", 2.0)
+    assert session.settings.setup.intensity.value == 0.05
+    assert len(session.resilient.journal) == 0
+    assert events == []
+
+
+@pytest.mark.parametrize(
+    ("minimum", "maximum", "value", "message"),
+    [
+        (0.0, None, -1.0, "at least 0.0"),
+        (None, 1.0, 2.0, "at most 1.0"),
+    ],
+)
+def test_bounds_with_only_one_end_are_checked_on_that_end(
+    minimum, maximum, value, message
+):
+    session, _ = _enable(check_bounds=True)
+    session.settings.setup.intensity.minimum = minimum
+    session.settings.setup.intensity.maximum = maximum
+    with pytest.raises(ValueError, match=message):
+        _set(session, "setup.intensity", value)
+
+
+def test_numbers_on_the_bounds_are_accepted_and_journaled():
+    session, _ = _enable(check_bounds=True)
+    _set(session, "setup.intensity", 0.0)
+    _set(session, "setup.intensity", 1.0)
+    assert session.settings.setup.intensity.value == 1.0
+    assert len(session.resilient.journal) == 2
+
+
+def test_bounds_are_not_checked_for_non_numbers_or_settings_without_bounds():
+    session, _ = _enable(check_bounds=True)
+    _set(session, "setup.intensity", "0.5")
+    _set(session, "setup.model", "laminar")
+    assert session.settings.setup.intensity.value == "0.5"
+
+
+def test_bounds_are_not_checked_unless_requested():
+    session, _ = _enable()
+    _set(session, "setup.intensity", 2.0)
+    assert session.settings.setup.intensity.value == 2.0
+
+
+def test_bounds_lookup_on_a_dead_server_fails_over_instead_of_rejecting_the_value(
+    tmp_path,
+):
+    session, _, adapter = _pool_session(tmp_path, check_bounds=True)
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 2.0)
+    standby = session.resilient.active_session
+    assert standby is adapter.launched[0]
+    assert standby.settings.setup.intensity.value == 0.05
+
+
+def test_stored_value_that_differs_from_the_sent_one_is_reported_not_raised():
+    session, events = _enable(verify_writes=True)
+    session.settings.setup.intensity = _RoundingLeaf(0.05, minimum=0.0, maximum=1.0)
+    with pytest.warns(ResilientWarning, match="server stored 0.1"):
+        _set(session, "setup.intensity", 0.123)
+    assert session.settings.setup.intensity.value == 0.1
+    mismatches = [e for e in events if e.kind is EventKind.WRITE_MISMATCH]
+    assert len(mismatches) == 1
+    assert mismatches[0].path == "setup.intensity"
+
+
+def test_writes_the_server_stores_as_sent_are_not_reported():
+    session, events = _enable(verify_writes=True)
+    _set(session, "setup.intensity", 0.5)
+    _set(session, "setup.model", "laminar")
+    assert not [e for e in events if e.kind is EventKind.WRITE_MISMATCH]
+
+
+def test_write_verification_is_off_by_default():
+    session, events = _enable()
+    session.settings.setup.intensity = _RoundingLeaf(0.05)
+    _set(session, "setup.intensity", 0.123)
+    assert session.settings.setup.intensity.value == 0.1
+    assert not [e for e in events if e.kind is EventKind.WRITE_MISMATCH]
+
+
+def test_write_after_the_local_process_exits_fails_over_before_the_write(tmp_path):
+    session, events, adapter = _pool_session(tmp_path, watch_process=True)
+    session.process_alive = False
+    with (
+        pytest.warns(ResilientFailoverWarning),
+        pytest.raises(ConnectionError, match="exited before setup.intensity"),
+    ):
+        _set(session, "setup.intensity", 0.5)
+    standby = session.resilient.active_session
+    assert standby is adapter.launched[0]
+    # The write was not sent to the dead process, nor to the standby.
+    assert session.settings.setup.intensity.value == 0.05
+    assert standby.settings.setup.intensity.value == 0.05
+    assert EventKind.PROCESS_EXITED in [e.kind for e in events]
+
+
+def test_command_after_the_local_process_exits_fails_over_before_it_runs(tmp_path):
+    session, _, adapter = _pool_session(tmp_path, watch_process=True)
+    session.process_alive = False
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        session._settings_service.execute_cmd("", "iterate", iter_count=2)
+    standby = session.resilient.active_session
+    assert standby is adapter.launched[0]
+    assert standby.settings.setup.intensity.value == 0.05
+
+
+def test_process_exit_is_not_checked_unless_requested():
+    session, events = _enable()
+    session.process_alive = False
+    _set(session, "setup.intensity", 0.5)
+    assert session.settings.setup.intensity.value == 0.5
+    assert not [e for e in events if e.kind is EventKind.PROCESS_EXITED]
+
+
 def test_exiting_the_original_session_exits_the_restarted_one(tmp_path):
     session, _, adapter = _restartable(tmp_path)
     session.crash()

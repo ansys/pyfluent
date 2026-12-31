@@ -184,8 +184,16 @@ class FakeSettingsService:
 
     def get_attrs(self, path, attrs, recursive=False):
         self._check()
-        self._resolve(path)
-        return {"attrs": dict.fromkeys(attrs, True)}
+        leaf = self._resolve(path)
+        found = {}
+        for attr in attrs:
+            if attr == "min":
+                found[attr] = getattr(leaf, "minimum", None)
+            elif attr == "max":
+                found[attr] = getattr(leaf, "maximum", None)
+            else:
+                found[attr] = True
+        return {"attrs": found}
 
     def execute_cmd(self, path, command, **kwds):
         self._check()
@@ -234,6 +242,8 @@ class FakeSession:
         self._settings_service = FakeSettingsService(self.settings)
         self.error_state = FakeErrorState()
         self.serving = True
+        #: Set to False to mimic a local Fluent process that has exited.
+        self.process_alive = True
         self.exited = False
         self.exit_callbacks = []
         self.cache_invalidations = 0
@@ -298,7 +308,18 @@ class FakeAdapter(ResilientAdapter):
 
     def register_exit_callback(self, session, callback):
         session.exit_callbacks.append(callback)
-        return True
+
+    def process_exited(self, session):
+        return not session.process_alive
+
+    def numeric_bounds(self, service, path):
+        # Mirror the real adapter: a failed lookup means "bounds unknown".
+        try:
+            attrs = service.get_attrs(path, ["min", "max"])
+        except Exception:
+            return (None, None)
+        attrs = attrs.get("attrs", attrs)
+        return (attrs.get("min"), attrs.get("max"))
 
     def can_checkpoint(self, session):
         return session.has_case

@@ -27,6 +27,8 @@ from __future__ import annotations
 from contextlib import contextmanager
 import functools
 import logging
+import math
+import numbers
 import sys
 import threading
 import time
@@ -53,8 +55,10 @@ from .pool import WarmSessionPool
 from .types import (
     Checkpoint,
     Classification,
+    ErrorCategory,
     EventKind,
     ResilientEvent,
+    Severity,
     StepOutcome,
     brief,
 )
@@ -70,6 +74,28 @@ def _add_note(err: BaseException, note: str) -> None:
     add_note = getattr(err, "add_note", None)
     if callable(add_note):
         add_note(note)
+
+
+def _is_number(value: Any) -> bool:
+    """Return whether ``value`` is a real number. ``bool`` is not a number here."""
+    return isinstance(value, numbers.Real) and not isinstance(value, bool)
+
+
+def _same_value(sent: Any, stored: Any) -> bool:
+    """Return whether the server stored the value that was sent.
+
+    Numbers are compared with a small relative tolerance, since the server may
+    round them to its precision. Values that cannot be compared are treated as
+    equal, so a failed comparison never reports a false mismatch.
+    """
+    if _is_number(sent) and _is_number(stored):
+        if math.isnan(sent) and math.isnan(stored):
+            return True
+        return math.isclose(sent, stored, rel_tol=1e-9, abs_tol=1e-12)
+    try:
+        return bool(sent == stored)
+    except Exception:  # noqa: BLE001
+        return True
 
 
 def _summary(text: str, limit: int = 120) -> str:
@@ -262,6 +288,8 @@ class ResilientController:
             self._record(SetOp(path, value, old, known))
             return
         session = self.session
+        self._check_process(session, path)
+        self._check_bounds(path, value)
         try:
             outcome = self._set(self._inner, path, value)
         except Exception as err:  # noqa: BLE001
@@ -283,12 +311,62 @@ class ResilientController:
         old, known = self._read(inner, path)
         inner.set_var(path, value)
         self._record(SetOp(path, value, old, known))
+        if self.config.verify_writes:
+            self._verify_write(inner, path, value)
         return StepOutcome(
             path=path,
             ok=True,
             old_value=brief(old) if known else None,
             new_value=brief(value),
         )
+
+    def _verify_write(self, inner: Any, path: str, value: Any) -> None:
+        """Report a value the server did not store as sent.
+
+        The write is not undone or raised: the server accepted it, so the state
+        is valid, but the caller should know that it differs from what was sent.
+        """
+        stored, known = self._read(inner, path)
+        if known and not _same_value(value, stored):
+            self._emit(
+                EventKind.WRITE_MISMATCH,
+                f"{path} was set to {brief(value)}, but the server stored "
+                f"{brief(stored)}.",
+                path=path,
+                warning=ResilientWarning,
+            )
+
+    def _check_bounds(self, path: str, value: Any) -> None:
+        """Reject a number outside the range its setting accepts, before writing.
+
+        The check is skipped when the server does not report the bounds, so an
+        unknown range never blocks a write.
+        """
+        if not self.config.check_bounds or not _is_number(value):
+            return
+        low, high = self.adapter.numeric_bounds(self._inner, path)
+        if (low is not None and value < low) or (high is not None and value > high):
+            if low is not None and high is not None:
+                allowed = f"between {low} and {high}"
+            elif low is not None:
+                allowed = f"at least {low}"
+            else:
+                allowed = f"at most {high}"
+            raise ValueError(f"{path} must be {allowed}; got {value}.")
+
+    def _check_process(self, session: Any, call: str) -> None:
+        """Fail over before a call is sent to a local process that has exited.
+
+        This is a check before the call only. An exit during a call still fails
+        the call, which is handled as usual.
+        """
+        if not self.config.watch_process or not self.adapter.process_exited(session):
+            return
+        product = self.adapter.product_name
+        message = f"The {product} process exited before {self._display_path(call)}."
+        self._emit(EventKind.PROCESS_EXITED, message, path=call)
+        cls = Classification(ErrorCategory.FATAL, Severity.CATASTROPHIC, message)
+        self._fail_over_without_repeating(ConnectionError(message), session, call, cls)
 
     # -- commands and structural changes -------------------------------------------
 
@@ -298,6 +376,7 @@ class ResilientController:
             return self._inner.execute_cmd(path, command, **kwds)
         full = f"{path}/{command}" if path else command
         session = self.session
+        self._check_process(session, full)
         checkpoint = None
         if self.config.auto_checkpoint and self.adapter.is_irreversible(full):
             checkpoint = self._auto_checkpoint(full)
