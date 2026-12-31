@@ -78,8 +78,8 @@ def _start_elbow_session(solver, tmp_path, **options):
     """Read the example case, enable resilient mode with ``options``, and return events.
 
     The case is read before resilient mode is enabled, so the journal does not
-    record the read. That is fine without a standby, which is all these tests
-    need. A standby cannot be caught up from such a journal, so use
+    record the read; instead, enabling writes an "enabled" checkpoint of the
+    loaded case. These tests need no standby; use
     :func:`_start_pooled_elbow_session` for tests that need one.
     """
     _read_elbow_case(solver)
@@ -178,13 +178,17 @@ def test_writing_an_inactive_setting_raises(resilient_elbow):
 def test_checkpoint_rollback_and_automatic_checkpoint(resilient_elbow):
     solver, _ = resilient_elbow
     resilient = solver.resilient
+    # The case was read before resilient mode was enabled, so enabling wrote
+    # the "enabled" checkpoint of that state.
+    assert [c.name for c in resilient.checkpoints] == ["enabled"]
     pyfluent.solver.Initialization(settings_source=solver).hybrid_initialize()
     checkpoint = resilient.checkpoint("initialized")
     assert _client_path(checkpoint).is_file()
     pyfluent.solver.RunCalculation(settings_source=solver).iterate(iter_count=2)
     assert resilient.checkpoints[-1].name == "auto-iterate"
+    # Rollback discards only the checkpoints written after the target.
     resilient.rollback("initialized")
-    assert [c.name for c in resilient.checkpoints] == ["initialized"]
+    assert [c.name for c in resilient.checkpoints] == ["enabled", "initialized"]
 
 
 @pytest.mark.fluent_version(">=26.1")
