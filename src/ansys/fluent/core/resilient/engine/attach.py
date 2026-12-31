@@ -319,6 +319,9 @@ def enable_resilient_mode(
     )
     controller.api = ResilientSession(controller)
     controller.bind(session)
+    # Checkpoint now, so standbys can be caught up even when the session was not
+    # launched by PyFluent and its journal has no history.
+    controller.write_initial_checkpoint()
     logger.info(
         "Resilient mode enabled on a %s session (pool size=%d, checkpoints in run %s).",
         adapter.product_name,

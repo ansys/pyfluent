@@ -131,7 +131,10 @@ def test_hyphenated_command_names_are_recognized_as_irreversible(tmp_path):
     case = tmp_path / "case.json"
     session.settings.file.write_case(file_name=str(case))
     session.settings.file.read_case(file_name=str(case))
-    assert [c.name for c in session.resilient.checkpoints] == ["auto-read_case"]
+    assert [c.name for c in session.resilient.checkpoints] == [
+        "enabled",
+        "auto-read_case",
+    ]
     commands = [op.command for op in session.resilient.journal.operations]
     assert commands == ["write-case", "read-case"]
 

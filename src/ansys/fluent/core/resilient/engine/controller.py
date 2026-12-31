@@ -1129,6 +1129,30 @@ class ResilientController:
         )
         return checkpoint
 
+    def write_initial_checkpoint(self) -> Checkpoint | None:
+        """Checkpoint the state a session already has when resilient mode is enabled.
+
+        A standby can be caught up from the journal only when the journal holds
+        the whole history of the session. A session that was already running
+        when resilient mode was enabled has no such history, so without this
+        checkpoint its standbys stay out of sync until the first checkpoint is
+        written. Nothing is written when no case is loaded yet. A failure only
+        degrades recovery, so it is reported as a warning and enabling continues.
+        """
+        try:
+            with self._in_mode(_UNTRACKED):
+                possible = self.adapter.can_checkpoint(self.session)
+            if not possible:
+                logger.debug("No initial checkpoint: nothing to save yet.")
+                return None
+            return self._write_checkpoint("enabled")
+        except Exception as err:  # noqa: BLE001
+            _warn_degraded(
+                "The initial checkpoint failed; recovery may replay more operations: "
+                f"{_summary(err)}"
+            )
+            return None
+
     def checkpoint(self, name: str) -> Checkpoint:
         """Write a checkpoint called ``name``.
 

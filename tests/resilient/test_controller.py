@@ -68,6 +68,10 @@ def _set(session, path, value):
     session._settings_service.set_var(path, value)
 
 
+def _checkpoint_names(session):
+    return [c.name for c in session.resilient.checkpoints]
+
+
 # -- enabling and disabling ----------------------------------------------------------
 
 
@@ -217,7 +221,9 @@ def test_no_automatic_checkpoint_without_a_case(tmp_path):
     session.has_case = False
     _with_iterate(session)
     session._settings_service.execute_cmd("", "iterate")
-    assert session.resilient.checkpoints == []
+    # Only the checkpoint written when resilient mode was enabled, before the
+    # case was unloaded.
+    assert _checkpoint_names(session) == ["enabled"]
     with pytest.raises(CheckpointError, match="nothing to checkpoint"):
         session.resilient.checkpoint("manual")
 
@@ -254,7 +260,7 @@ def test_rollback_discards_later_checkpoints_and_journal_entries(tmp_path):
     restored = session.resilient.rollback("base")
     assert restored.name == "base"
     assert session.settings.setup.intensity.value == 0.05
-    assert [c.name for c in session.resilient.checkpoints] == ["base"]
+    assert _checkpoint_names(session) == ["enabled", "base"]
     assert len(session.resilient.journal) == 0
 
 
@@ -362,47 +368,50 @@ def test_no_periodic_checkpoints_by_default(tmp_path):
     session, _ = _enable(tmp_path=tmp_path)
     for value in (0.1, 0.2, 0.3, 0.4, 0.5):
         _set(session, "setup.intensity", value)
-    assert session.resilient.checkpoints == []
+    assert _checkpoint_names(session) == ["enabled"]
 
 
 def test_checkpoint_every_ops_counts_the_journal_since_the_newest_checkpoint(
     tmp_path,
 ):
     session, events = _enable(tmp_path=tmp_path, checkpoint_every_ops=3)
+    # Enabling wrote the "enabled" checkpoint at journal seq 0, so the first
+    # periodic checkpoint is due after three operations.
     _set(session, "setup.intensity", 0.1)
     _set(session, "setup.intensity", 0.2)
-    assert session.resilient.checkpoints == []
-    _set(session, "setup.intensity", 0.3)
     assert len(session.resilient.checkpoints) == 1
+    _set(session, "setup.intensity", 0.3)
+    assert len(session.resilient.checkpoints) == 2
     # The checkpoint covers every operation recorded so far, so the next one is
     # due only after three more.
     assert session.resilient.checkpoints[-1].journal_seq == 3
     _set(session, "setup.intensity", 0.4)
     _set(session, "setup.intensity", 0.5)
-    assert len(session.resilient.checkpoints) == 1
-    _set(session, "setup.intensity", 0.6)
     assert len(session.resilient.checkpoints) == 2
+    _set(session, "setup.intensity", 0.6)
+    assert len(session.resilient.checkpoints) == 3
     assert session.resilient.checkpoints[-1].name.startswith("periodic-")
     assert [e.kind for e in events] == [EventKind.CHECKPOINT] * 2
 
 
 def test_checkpoint_every_seconds_is_measured_from_the_last_checkpoint(tmp_path):
     session, _ = _enable(tmp_path=tmp_path, checkpoint_every_seconds=0.2)
+    # The checkpoint written when resilient mode was enabled starts the timer.
     _set(session, "setup.intensity", 0.1)
-    assert session.resilient.checkpoints == []
+    assert len(session.resilient.checkpoints) == 1
     time.sleep(0.25)
     _set(session, "setup.intensity", 0.2)
-    assert len(session.resilient.checkpoints) == 1
+    assert len(session.resilient.checkpoints) == 2
     # The timer restarts with the new checkpoint, so the next write is not due.
     _set(session, "setup.intensity", 0.3)
-    assert len(session.resilient.checkpoints) == 1
+    assert len(session.resilient.checkpoints) == 2
 
 
 def test_periodic_checkpoint_is_skipped_without_a_case(tmp_path):
     session, _ = _enable(tmp_path=tmp_path, checkpoint_every_ops=1)
     session.has_case = False
     _set(session, "setup.intensity", 0.1)
-    assert session.resilient.checkpoints == []
+    assert _checkpoint_names(session) == ["enabled"]
     assert session.resilient.last_outcome.ok
 
 
@@ -435,7 +444,7 @@ def test_checkpoint_after_solve_is_off_for_other_commands(tmp_path):
     session, _ = _enable(tmp_path=tmp_path, checkpoint_after_solve=True)
     session.settings.commands["noop"] = lambda **kwargs: None
     session._settings_service.execute_cmd("", "noop")
-    assert session.resilient.checkpoints == []
+    assert _checkpoint_names(session) == ["enabled"]
 
 
 @pytest.mark.parametrize(
@@ -481,7 +490,18 @@ def test_a_slow_command_on_a_live_server_is_waited_for(tmp_path):
 
 
 def test_without_a_single_client_a_standby_is_not_rebuilt_from_the_journal(tmp_path):
-    session, _, _ = _pool_session(tmp_path, single_client=False)
+    # No case is loaded at enable time, so there is no initial checkpoint. The
+    # standby can then be rebuilt only from the journal, which is not allowed
+    # without a single client.
+    session = _session_with_iterate()
+    session.has_case = False
+    _enable(
+        session=session,
+        tmp_path=tmp_path,
+        adapter=FakeAdapter(factory=_session_with_iterate),
+        pool=PoolConfig(size=2),
+        single_client=False,
+    )
     _set(session, "setup.intensity", 0.4)
     session.crash()
     with pytest.raises(FailoverError, match="checkpoint"):
@@ -734,6 +754,8 @@ def test_calls_that_saw_the_same_crash_fail_over_once(tmp_path):
 def test_failover_needs_a_checkpoint_when_the_history_is_unknown(tmp_path):
     adapter = FakeAdapter(factory=FakeSession)
     session = FakeSession()
+    # No case is loaded, so enabling writes no initial checkpoint.
+    session.has_case = False
     enable_resilient_mode(
         session,
         ResilientConfig(
@@ -741,9 +763,44 @@ def test_failover_needs_a_checkpoint_when_the_history_is_unknown(tmp_path):
         ),
         adapter=adapter,
     )
+    assert session.resilient.checkpoints == []
     session.crash()
     with pytest.raises(FailoverError, match="checkpoint"):
         _set(session, "setup.intensity", 0.5)
+
+
+def test_an_unlaunched_session_is_checkpointed_on_enable_so_a_standby_takes_over(
+    tmp_path,
+):
+    # Enabling on a session that PyFluent did not launch leaves no journal history.
+    # The case loaded at enable time is checkpointed, so a standby can be rebuilt
+    # from that checkpoint and the journal since it.
+    adapter = FakeAdapter(factory=FakeSession)
+    session = FakeSession()
+    enable_resilient_mode(
+        session,
+        ResilientConfig(
+            pool=PoolConfig(size=2), checkpoint=CheckpointConfig(directory=tmp_path)
+        ),
+        adapter=adapter,
+    )
+    assert _checkpoint_names(session) == ["enabled"]
+    _set(session, "setup.intensity", 0.5)
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning):
+        assert session._settings_service.get_var("setup.intensity") == 0.5
+    assert session.resilient.active_session is adapter.launched[0]
+
+
+def test_a_failed_initial_checkpoint_warns_and_enabling_continues(tmp_path):
+    class _FullDisk(FakeAdapter):
+        def write_checkpoint(self, session, file_path, *, include_data):
+            raise OSError("No space left on device")
+
+    with pytest.warns(ResilientWarning, match="initial checkpoint failed"):
+        session, _ = _enable(tmp_path=tmp_path, adapter=_FullDisk())
+    assert is_resilient(session)
+    assert session.resilient.checkpoints == []
 
 
 def _restartable(tmp_path, *, factory=None, **config):

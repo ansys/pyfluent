@@ -79,6 +79,12 @@ Named checkpoints can also be written and restored explicitly:
     solver.settings.solution.run_calculation.iterate(iter_count=100)
     solver.resilient.rollback("initialized")  # or rollback() for the newest one
 
+When resilient mode is enabled on a session that already has a case loaded, it
+also writes an ``enabled`` checkpoint. Standbys and failover use this checkpoint
+as their starting point, so a failover can succeed without a checkpoint of your
+own. Writing it takes time and disk space in proportion to the size of the case.
+If it fails, a warning is reported and enabling continues.
+
 Rolling back discards newer checkpoints. Checkpoints are written to a
 ``<run-id>`` folder in ``CheckpointConfig.directory``, or in
 ``resilient_checkpoints`` under the current working directory by default. Only
@@ -215,8 +221,9 @@ for the life of the session, which is the trade-off for rollback support.
 
 Keep these points in mind:
 
-* Take a checkpoint once your case is loaded. It is the starting point for
-  bringing standbys back in sync.
+* Load your case before enabling resilient mode. The ``enabled`` checkpoint
+  written at that point is the starting point for bringing standbys back in
+  sync. Take your own checkpoints later as the case changes.
 * Failover reroutes ``solver.settings``. Use ``solver.resilient.active_session``
   to reach other services, such as field data, of the session now serving.
 * Standbys are launched automatically for sessions that PyFluent launches on
