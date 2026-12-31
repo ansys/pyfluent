@@ -22,6 +22,7 @@
 
 """Internal transport adapters that connect field-data APIs to Fluent services."""
 
+from collections.abc import Callable, Hashable, Iterator
 from typing import Any
 
 import numpy as np
@@ -48,7 +49,7 @@ class FieldDataBase(AbstractFieldData):
         self,
         service,
         chunk_parser,
-    ):
+    ) -> None:
         """__init__ method of FieldData class."""
         self._service = service
         self._chunk_parser = chunk_parser
@@ -72,7 +73,7 @@ class FieldDataBase(AbstractFieldData):
         """
         return self._service.get_scalar_field_range(field, node_value, surface_ids)
 
-    def get_scalar_fields_info(self) -> dict[str, dict]:
+    def get_scalar_fields_info(self) -> dict[str, dict[str, str]]:
         """Get fields information (field name, domain, and section).
 
         Returns
@@ -81,7 +82,7 @@ class FieldDataBase(AbstractFieldData):
         """
         return self._service.get_scalar_fields_info()
 
-    def get_vector_fields_info(self) -> dict[str, dict]:
+    def get_vector_fields_info(self) -> dict[str, dict[str, str]]:
         """Get vector fields information (vector components).
 
         Returns
@@ -90,7 +91,7 @@ class FieldDataBase(AbstractFieldData):
         """
         return self._service.get_vector_fields_info()
 
-    def get_surfaces_info(self) -> dict[str, dict]:
+    def get_surfaces_info(self) -> dict[str, dict[str, str | int | list[int]]]:
         """Get surfaces information (surface name, ID, and type).
 
         Returns
@@ -135,7 +136,7 @@ class FieldDataBase(AbstractFieldData):
         data_types: list[SurfaceDataType],
         surfaces: list[int | str],
         overset_mesh: bool | None = False,
-    ) -> dict[int | str, dict[SurfaceDataType, np.ndarray | list[np.ndarray]]]:
+    ) -> Iterator[Any]:
         """Get surface data (vertices, faces connectivity, centroids, and normals)."""
         return self._service._get_surface_data(
             [dt.value if isinstance(dt, SurfaceDataType) else dt for dt in data_types],
@@ -148,8 +149,8 @@ class FieldDataBase(AbstractFieldData):
         data_types: list[SurfaceDataType],
         surfaces: list[int | str],
         overset_mesh: bool | None = False,
-    ) -> dict[int | str, dict[SurfaceDataType, np.ndarray | list[np.ndarray]]]:
-        """Get surface data (vertices, faces connectivity, centroids, and normals)."""
+    ) -> None:
+        """Add a surface data request to the batched fields request."""
         return self._service._add_surfaces_request(
             data_types=[
                 dt.value if isinstance(dt, SurfaceDataType) else dt for dt in data_types
@@ -164,7 +165,7 @@ class FieldDataBase(AbstractFieldData):
         surfaces: list[int | str],
         node_value: bool | None = True,
         boundary_value: bool | None = True,
-    ) -> dict[int | str, np.ndarray]:
+    ) -> Iterator[Any]:
         """Get scalar field data on a surface."""
         return self._service._get_scalar_field_data(
             field_name=field_name,
@@ -192,7 +193,7 @@ class FieldDataBase(AbstractFieldData):
         self,
         field_name: str,
         surfaces: list[int | str],
-    ) -> dict[int | str, np.ndarray]:
+    ) -> Iterator[Any]:
         """Get vector field data on a surface."""
         return self._service._get_vector_field_data(
             field_name=field_name,
@@ -216,15 +217,15 @@ class FieldDataBase(AbstractFieldData):
         provide_particle_time_field: bool | None = False,
         node_value: bool | None = True,
         steps: int | None = 500,
-        step_size: float | None = 500,
+        step_size: float | int | None = 500,
         skip: int | None = 0,
         reverse: bool | None = False,
         accuracy_control_on: bool | None = False,
         tolerance: float | None = 0.001,
         coarsen: int | None = 1,
         velocity_domain: str | None = "all-phases",
-        zones: list | None = None,
-    ) -> dict[Any, Any]:
+        zones: list[str] | None = None,
+    ) -> Iterator[Any]:
         """Get the pathlines field data on a surface."""
         return self._service._get_pathlines_field_data(
             field_name=field_name,
@@ -251,14 +252,14 @@ class FieldDataBase(AbstractFieldData):
         provide_particle_time_field: bool | None = False,
         node_value: bool | None = True,
         steps: int | None = 500,
-        step_size: float | None = 500,
+        step_size: float | int | None = 500,
         skip: int | None = 0,
         reverse: bool | None = False,
         accuracy_control_on: bool | None = False,
         tolerance: float | None = 0.001,
         coarsen: int | None = 1,
         velocity_domain: str | None = "all-phases",
-        zones: list | None = None,
+        zones: list[str] | None = None,
     ) -> None:
         """Add a pathlines field request to the batched fields request."""
         return self._service._add_pathlines_fields_request(
@@ -278,11 +279,13 @@ class FieldDataBase(AbstractFieldData):
             zones=zones,
         )
 
-    def extract_fields(self, chunk_iterator) -> dict[Any, dict[str, npt.NDArray[Any]]]:
+    def extract_fields(
+        self, chunk_iterator: Iterator[object]
+    ) -> dict[Hashable, dict[int, dict[str, npt.NDArray[np.generic]]]]:
         """Extract fields from the chunk iterator."""
         return self._chunk_parser.extract_fields(chunk_iterator)
 
-    def get_batched_fields(self) -> dict[Any, dict[str, npt.NDArray[Any]]]:
+    def get_batched_fields(self) -> Iterator[object]:
         """Get the batched fields from the service."""
         result = self._service.get_fields(self._service._batched_fields_request)
         self._service.reset_batched_fields_request()
@@ -297,11 +300,11 @@ class FieldDataV261(FieldDataBase):
         service,
         chunk_parser,
         application_runtime_service,
-    ):
+    ) -> None:
         """__init__ method of FieldDataV261 class."""
         super().__init__(service, chunk_parser)
         self._application_runtime_service = application_runtime_service
-        self.is_data_valid = (
+        self.is_data_valid: Callable[[], bool] = (
             self._application_runtime_service.is_solution_data_available
         )
 
@@ -314,12 +317,12 @@ class FieldDataV251(FieldDataBase):
         service,
         chunk_parser,
         scheme_interpreter_service,
-    ):
+    ) -> None:
         """__init__ method of FieldDataV251 class."""
         super().__init__(service, chunk_parser)
         self._scheme_interpreter_service = scheme_interpreter_service
 
-    def is_data_valid(self):
+    def is_data_valid(self) -> bool:
         """Check if the solution data is valid."""
         return self._scheme_interpreter_service.eval("(data-valid?)")
 
@@ -331,7 +334,9 @@ class FieldData(FieldDataBase):
         self,
         service,
         chunk_parser,
-    ):
+    ) -> None:
         """__init__ method of FieldData class."""
         super().__init__(service, chunk_parser)
-        self.is_data_valid = self._service.is_solution_data_available
+        self.is_data_valid: Callable[[], bool] = (
+            self._service.is_solution_data_available
+        )

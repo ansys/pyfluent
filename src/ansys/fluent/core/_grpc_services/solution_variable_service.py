@@ -35,7 +35,11 @@ from ansys.api.fluent.v1 import (
 )
 from ansys.fluent.core._grpc_services.field_data_service import _FieldDataConstants
 from ansys.fluent.core.diagnostics.exceptions import IncompleteSolutionVariableDataError
+from ansys.fluent.core.fields.solution_variables.solution_variables import (
+    _AllowedSvarNames,
+)
 from ansys.fluent.core.services._protocols import ServiceProtocol
+from ansys.units.variable_descriptor import VariableDescriptor
 
 
 class SolutionVariables:
@@ -180,10 +184,10 @@ class SolutionVariableService(ServiceProtocol):
 
     def get_data(
         self,
-        variable_name: str,
+        variable_name: str | VariableDescriptor,
         zone_names: list[str],
         domain_name: str,
-        allowed_solution_variable_names,
+        allowed_solution_variable_names: _AllowedSvarNames,
         allowed_domain_names,
         allowed_zone_names,
     ) -> tuple[dict[int, str], dict[Any, npt.NDArray[Any]]]:
@@ -191,8 +195,8 @@ class SolutionVariableService(ServiceProtocol):
 
         Parameters
         ----------
-        variable_name : str
-            Name of the solution variable.
+        variable_name : str or VariableDescriptor
+            Name or supported descriptor of the solution variable.
         zone_names: List[str]
             Zone names list for solution variable data.
         domain_name : str, optional
@@ -231,10 +235,10 @@ class SolutionVariableService(ServiceProtocol):
 
     def set_data(
         self,
-        variable_name: str,
+        variable_name: str | VariableDescriptor,
         zone_names_to_data: dict[str, np.ndarray],
         domain_name: str,
-        allowed_solution_variable_names,
+        allowed_solution_variable_names: _AllowedSvarNames,
         allowed_domain_names,
         allowed_zone_names,
     ) -> None:
@@ -242,8 +246,8 @@ class SolutionVariableService(ServiceProtocol):
 
         Parameters
         ----------
-        variable_name : str
-            Name of the solution variable.
+        variable_name : str or VariableDescriptor
+            Name or supported descriptor of the solution variable.
         zone_names_to_data: Dict[str, np.array]
             Dictionary containing zone names for solution variable data.
         domain_name : str, optional
@@ -350,7 +354,7 @@ class SolutionVariableService(ServiceProtocol):
         domain_name: str,
         allowed_zone_names,
         allowed_domain_names,
-    ) -> SolutionVariables:
+    ) -> SolutionVariables | None:
         """Get SVARs info for zones in the domain.
 
         Parameters
@@ -366,8 +370,9 @@ class SolutionVariableService(ServiceProtocol):
 
         Returns
         -------
-        SolutionVariables
-            Object containing information for SVARs which are common for list of zone names.
+        SolutionVariables or None
+            Metadata for SVARs common to the requested zones, or ``None`` if
+            no zones were requested.
         """
         solution_variables_info = None
         for zone_name in zone_names:

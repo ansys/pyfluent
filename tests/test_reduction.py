@@ -473,6 +473,13 @@ def test_functional_reduction_import_compatibility(monkeypatch):
     assert reduction.area_average("Pressure", ["a", "b"]) == 16.0
 
 
+@pytest.mark.parametrize("limit", [reduction.minimum, reduction.maximum])
+def test_functional_limit_without_locations(limit):
+    # An empty tuple resolves to no location; it used to return None silently.
+    with pytest.raises(RuntimeError, match=r"^No locations specified\.$"):
+        limit("Pressure", ())
+
+
 @pytest.mark.parametrize(
     "method_name,args",
     [("area", ()), ("area_average", ("AbsolutePressure",)), ("centroid", ())],

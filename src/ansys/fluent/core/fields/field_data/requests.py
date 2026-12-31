@@ -63,7 +63,7 @@ class BaseDataRequest:
 
     surfaces: list[int | str | object]
 
-    def _asdict(self) -> dict:
+    def _asdict(self) -> dict[str, object]:
         """Serialize dataclass fields dynamically."""
         return {field: getattr(self, field) for field in self.__dataclass_fields__}
 
@@ -71,7 +71,7 @@ class BaseDataRequest:
         """Replicate NamedTuple._replace behavior for frozen dataclasses."""
         return dataclasses.replace(self, **changes)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         """Validate shared attributes."""
         if not isinstance(self.surfaces, Iterable) or isinstance(
             self.surfaces, (str, bytes)
@@ -139,7 +139,7 @@ class PathlinesFieldDataRequest(BaseDataRequest):
     tolerance: float | None = 0.001
     coarsen: int | None = 1
     velocity_domain: str | None = "all-phases"
-    zones: list | None = None
+    zones: list[str] | None = None
     flatten_connectivity: bool = False
 
     def _validate_inputs(self) -> None:

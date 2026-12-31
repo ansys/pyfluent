@@ -131,7 +131,7 @@ class _BaseFieldInfo(ABC):
         pass
 
     @abstractmethod
-    def _get_vector_fields_info(self) -> dict[str, dict]:
+    def _get_vector_fields_info(self) -> dict[str, dict[str, str]]:
         """ "
         Retrieve information about available vector fields.
 
@@ -158,10 +158,15 @@ class _BaseFieldInfo(ABC):
 
 
 class _SurfaceNames:
-    def __init__(self, allowed_surface_names):
+    def __init__(
+        self,
+        allowed_surface_names: Callable[
+            [], dict[str, dict[str, str | int | list[int]]]
+        ],
+    ) -> None:
         self._allowed_surface_names = allowed_surface_names
 
-    def allowed_values(self):
+    def allowed_values(self) -> list[str]:
         """Lists available surface names."""
         return list(self._allowed_surface_names())
 
@@ -171,7 +176,7 @@ class _SurfaceNames:
 
         Parameters
         ----------
-        surfaces : List[int]
+        surfaces : List[str]
             A list of surface name strings to validate.
 
         Returns
@@ -186,7 +191,7 @@ class _SurfaceNames:
                 return False
         return True
 
-    def __call__(self):
+    def __call__(self) -> dict[str, dict[str, str | int | list[int]]]:
         return self._allowed_surface_names()
 
 
@@ -194,7 +199,7 @@ class _SurfaceIds:
     def __init__(self, allowed_surface_ids):
         self._allowed_surface_ids = allowed_surface_ids
 
-    def allowed_values(self):
+    def allowed_values(self) -> list[int]:
         """Lists available surface ids."""
         return self._allowed_surface_ids()
 
@@ -219,12 +224,14 @@ class _SurfaceIds:
                 return False
         return True
 
-    def __call__(self):
+    def __call__(self) -> list[int]:
         return self._allowed_surface_ids()
 
 
 class _Fields:
-    def __init__(self, available_field_names):
+    def __init__(
+        self, available_field_names: Callable[[], dict[str, dict[str, str]] | list[str]]
+    ) -> None:
         self._available_field_names = available_field_names
 
     def _validate_descriptor(self, field_name: VariableDescriptor) -> None:
@@ -260,7 +267,7 @@ class _Fields:
         _to_field_name_str = _naming_strategy_instance.to_string
         return _to_field_name_str(field_name) in self._available_field_names()
 
-    def allowed_values(self):
+    def allowed_values(self) -> list[str]:
         """Lists available scalar or vector field names as strings."""
         return list(self._available_field_names())
 
@@ -295,12 +302,16 @@ class _Fields:
             )
         return descriptors
 
-    def __call__(self):
+    def __call__(self) -> dict[str, dict[str, str]] | list[str]:
         return self._available_field_names()
 
 
 class _ScalarFields(_Fields):
-    def __init__(self, available_field_names, field_info):
+    def __init__(
+        self,
+        available_field_names: Callable[[], dict[str, dict[str, str]] | list[str]],
+        field_info,
+    ) -> None:
         super().__init__(available_field_names)
         self._field_info = field_info
 
@@ -332,7 +343,9 @@ class _ScalarFields(_Fields):
 
 
 class _VectorFields(_Fields):
-    def __init__(self, available_field_names):
+    def __init__(
+        self, available_field_names: Callable[[], dict[str, dict[str, str]] | list[str]]
+    ) -> None:
         super().__init__(available_field_names)
 
     def _validate_descriptor(self, field_name: VectorVariableDescriptor) -> None:
@@ -394,7 +407,9 @@ class _AllowedFieldNames(_AllowedNames):
 
 
 class _AllowedSurfaceNames(_AllowedNames):
-    def __call__(self, respect_data_valid: bool = True) -> list[str]:
+    def __call__(
+        self, respect_data_valid: bool = True
+    ) -> dict[str, dict[str, str | int | list[int]]]:
         return self._info if self._info else self._field_info._get_surfaces_info()
 
     def valid_name(self, surface_name: str) -> str:
@@ -440,7 +455,9 @@ class FieldUnavailableError(RuntimeError):
 
 class _AllowedScalarFieldNames(_AllowedFieldNames):
 
-    def __call__(self, respect_data_valid: bool = True) -> list[str]:
+    def __call__(
+        self, respect_data_valid: bool = True
+    ) -> dict[str, dict[str, str]] | list[str]:
         field_dict = (
             self._info if self._info else self._field_info._get_scalar_fields_info()
         )
@@ -457,7 +474,9 @@ class _AllowedScalarFieldNames(_AllowedFieldNames):
 
 class _AllowedVectorFieldNames(_AllowedFieldNames):
 
-    def __call__(self, respect_data_valid: bool = True) -> list[str]:
+    def __call__(
+        self, respect_data_valid: bool = True
+    ) -> dict[str, dict[str, str]] | list[str]:
         return (
             self._info
             if self._info
