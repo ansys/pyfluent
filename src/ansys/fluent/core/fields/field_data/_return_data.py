@@ -25,6 +25,7 @@
 import warnings
 
 import numpy as np
+import numpy.typing as npt
 
 from ansys.fluent.core.fields.field_data._field_data_interfaces import (
     _get_surfaces_from_objects,
@@ -33,6 +34,9 @@ from ansys.fluent.core.fields.field_data._field_data_interfaces import (
 from ansys.fluent.core.fields.field_data.data_types import PathlinesData, SurfaceData
 from ansys.fluent.core.fields.field_data.requests import SurfaceDataType
 
+# Raw arrays of one request, keyed by surface ID and then by array name.
+_SurfaceArrays = dict[int, dict[str, npt.NDArray[np.generic]]]
+
 
 class _ReturnFieldData:
     @staticmethod
@@ -40,7 +44,7 @@ class _ReturnFieldData:
         field_name: str,
         surfaces: list[int | str | object],
         surface_ids: list[int],
-        scalar_field_data: np.ndarray,
+        scalar_field_data: _SurfaceArrays,
     ) -> dict[int | str, np.ndarray]:
         surfaces = _get_surfaces_from_objects(surfaces)
         return {
@@ -53,7 +57,7 @@ class _ReturnFieldData:
         data_types: list[SurfaceDataType],
         surfaces: list[int | str | object],
         surface_ids: list[int],
-        surface_data: np.ndarray | list[np.ndarray],
+        surface_data: _SurfaceArrays,
         deprecated_flag: bool | None = False,
         flatten_connectivity: bool = False,
     ) -> dict[int | str, dict[SurfaceDataType, np.ndarray | list[np.ndarray]]]:
@@ -98,7 +102,7 @@ class _ReturnFieldData:
         field_name: str,
         surfaces: list[int | str | object],
         surface_ids: list[int],
-        vector_field_data: np.ndarray,
+        vector_field_data: _SurfaceArrays,
     ) -> dict[int | str, np.ndarray]:
         surfaces = _get_surfaces_from_objects(surfaces)
         return {
@@ -111,7 +115,7 @@ class _ReturnFieldData:
         field_name: str,
         surfaces: list[int | str | object],
         surface_ids: list[int],
-        pathlines_data: dict,
+        pathlines_data: _SurfaceArrays,
         deprecated_flag: bool | None = False,
         flatten_connectivity: bool = False,
     ) -> dict[int | str, dict[str, np.ndarray | list[np.ndarray]]]:
