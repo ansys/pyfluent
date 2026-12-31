@@ -1078,6 +1078,18 @@ def test_listener_errors_do_not_break_the_session():
     assert session.resilient.checkpoints[-1].name == "manual"
 
 
+def test_a_call_that_failed_over_is_flagged_on_its_record(tmp_path):
+    session, _, _ = _pool_session(tmp_path)
+    records = []
+    session.resilient.on_call(records.append)
+    _set(session, "setup.intensity", 0.4)
+    session.crash()
+    with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError):
+        _set(session, "setup.intensity", 0.6)
+    assert [r.failed_over for r in records] == [False, True]
+    assert not records[-1].ok
+
+
 def test_internal_leaf_without_activity_info():
     session, _ = _enable()
     session.settings.setup.plain = FakeLeaf(1)

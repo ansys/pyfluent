@@ -317,6 +317,42 @@ trip to every call. Turn them on in :class:`~ansys.fluent.core.resilient.Resilie
     config = ResilientConfig(check_bounds=True, verify_writes=True, watch_process=True)
 
 
+Telemetry and transcript
+------------------------
+
+Resilient mode can report what it does, so you can see calls and failovers in
+your own monitoring:
+
+* ``session.resilient.on_call(listener)`` calls ``listener`` with a
+  :class:`~ansys.fluent.core.resilient.CallRecord` after each recorded call. The
+  record gives the kind of call, the setting path, whether it succeeded, its
+  duration, any error, whether it failed over, and the transcript lines the
+  server printed during the call.
+* ``session.resilient.on_event(listener)`` reports the events that resilient
+  mode emits, such as checkpoints and failovers.
+* ``ResilientConfig(transcript=True)`` attaches the session transcript to each
+  call record. Resilient mode starts the transcript stream if it is not
+  already running. Once started, the stream echoes to standard output until the
+  session ends, even if you disabled ``start_transcript``.
+
+To export these as OpenTelemetry spans, install the optional extra and register
+the bridge:
+
+.. code-block:: python
+
+    # pip install "ansys-fluent-core[telemetry]"
+    from ansys.fluent.core.resilient.telemetry import OpenTelemetryBridge
+
+    bridge = OpenTelemetryBridge()
+    session.resilient.on_call(bridge.on_call)
+    session.resilient.on_event(bridge.on_event)
+
+Each call becomes a span named ``fluent.<kind>``, and each event becomes a
+zero-duration span named ``resilient.<kind>``. A failed call sets the span
+status to ``ERROR``. The bridge uses the tracer from the OpenTelemetry API, so
+your application configures the exporter.
+
+
 Configuration reference
 -----------------------
 
@@ -368,3 +404,6 @@ Configuration reference
    * - ``watch_process``
      - ``False``
      - Fail over before a call if the local Fluent process has exited.
+   * - ``transcript``
+     - ``False``
+     - Attach the server's transcript lines to each ``CallRecord``.

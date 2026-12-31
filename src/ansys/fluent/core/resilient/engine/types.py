@@ -155,6 +155,43 @@ class ResilientEvent:
     data: dict[str, Any] = field(default_factory=dict)
 
 
+@dataclass(frozen=True)
+class CallRecord:
+    """A settings call made through resilient mode, reported to ``on_call``.
+
+    Attributes
+    ----------
+    kind : str
+        ``"set"`` for a value write, ``"command"`` for a command, ``"object"``
+        for a create, delete, rename or resize, and ``"query"`` for a read.
+    path : str
+        The settings path, the command path, or the name of the read method.
+    ok : bool
+        Whether the call returned without raising.
+    started_at : float
+        Wall-clock start time, in seconds since the epoch.
+    duration : float
+        Elapsed time of the call, in seconds.
+    error : str, optional
+        The message of the error the call raised, or ``None``.
+    failed_over : bool
+        Whether the call moved the session to a standby. The call may still
+        have succeeded on the standby.
+    transcript : tuple of str
+        Transcript lines received while the call ran, in order. Lines that
+        arrive after the call returns are not included.
+    """
+
+    kind: str
+    path: str
+    ok: bool
+    started_at: float
+    duration: float
+    error: str | None = None
+    failed_over: bool = False
+    transcript: tuple[str, ...] = ()
+
+
 def brief(value: Any) -> Any:
     """Return a compact, printable preview of a settings value."""
     if isinstance(value, (str, int, float, bool, type(None))):

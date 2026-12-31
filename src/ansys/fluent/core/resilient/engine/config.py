@@ -165,6 +165,11 @@ class ResilientConfig:
         the call to the dead process. This applies only to local sessions and
         only detects an exit before a call, not while a call is running. The
         default is ``False``.
+    transcript : bool, optional
+        Keep the product transcript lines received during each settings call,
+        so that they can be read from the :class:`CallRecord` passed to
+        ``on_call`` listeners. The transcript is started if it is not already
+        streaming, and it is not stored anywhere else. The default is ``False``.
     """
 
     auto_checkpoint: bool = True
@@ -181,6 +186,7 @@ class ResilientConfig:
     check_bounds: bool = False
     verify_writes: bool = False
     watch_process: bool = False
+    transcript: bool = False
 
     def __post_init__(self):
         if self.journal_max_ops < 1:

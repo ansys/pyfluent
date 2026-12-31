@@ -181,6 +181,27 @@ class FluentAdapter(ResilientAdapter):
         register(callback)
         return True
 
+    # -- transcript --------------------------------------------------------------
+
+    def stream_transcript(
+        self, session: Any, sink: Callable[[str], None]
+    ) -> Callable[[], None] | None:
+        """Send the Fluent transcript lines of ``session`` to ``sink``.
+
+        The session's transcript is started only if it is not already
+        streaming. Starting it also echoes the transcript to stdout, as
+        ``Transcript.start`` does. The returned callable removes ``sink`` but
+        never stops the stream: stopping would make a call to a session that
+        may already be dead, and it would also stop the user's own stream.
+        """
+        transcript = instance_attr(session, "transcript")
+        if transcript is None:
+            return None
+        if not transcript.is_streaming:
+            transcript.start()
+        callback_id = transcript.register_callback(sink)
+        return lambda: transcript.unregister_callback(callback_id)
+
     # -- checkpoints -------------------------------------------------------------------
 
     def shares_client_filesystem(self, session: Any) -> bool:

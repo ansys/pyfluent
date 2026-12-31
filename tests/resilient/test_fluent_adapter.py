@@ -172,6 +172,57 @@ def test_numeric_bounds_are_unknown_when_the_lookup_fails():
     assert FluentAdapter().numeric_bounds(service, "setup.intensity") == (None, None)
 
 
+class _FakeTranscript:
+    def __init__(self, streaming=False):
+        self.is_streaming = streaming
+        self.started = 0
+        self.callbacks = {}
+
+    def start(self):
+        self.started += 1
+        self.is_streaming = True
+
+    def register_callback(self, sink):
+        callback_id = f"cb{len(self.callbacks)}"
+        self.callbacks[callback_id] = sink
+        return callback_id
+
+    def unregister_callback(self, callback_id):
+        self.callbacks.pop(callback_id, None)
+
+
+def test_transcript_is_streamed_to_the_sink_until_the_stream_is_detached():
+    transcript = _FakeTranscript()
+    session = _session(transcript=transcript)
+    lines = []
+    stop = FluentAdapter().stream_transcript(session, lines.append)
+    transcript.callbacks["cb0"]("hello")
+    assert lines == ["hello"]
+    stop()
+    assert transcript.callbacks == {}
+    assert transcript.started == 1
+
+
+def test_transcript_is_not_restarted_when_already_streaming():
+    transcript = _FakeTranscript(streaming=True)
+    FluentAdapter().stream_transcript(_session(transcript=transcript), print)
+    assert transcript.started == 0
+
+
+def test_detaching_the_transcript_never_stops_the_stream():
+    stopped = []
+    transcript = _FakeTranscript()
+    transcript.stop = lambda: stopped.append(True)
+    stop = FluentAdapter().stream_transcript(_session(transcript=transcript), print)
+    stop()
+    assert stopped == []
+    assert transcript.is_streaming
+
+
+def test_no_transcript_means_no_stream():
+    assert FluentAdapter().stream_transcript(_session(), print) is None
+
+
 def test_standby_launcher_repeats_a_local_launch():
     args = {
         "mode": "solver",

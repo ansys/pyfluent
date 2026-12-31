@@ -52,7 +52,9 @@ from .interceptor import ResilientSettingsService
 from .journal import CommandOp, Journal, ObjectOp, Operation, SetOp
 from .mirror import StandbyMirror
 from .pool import WarmSessionPool
+from .transcript import TranscriptBuffer
 from .types import (
+    CallRecord,
     Checkpoint,
     Classification,
     ErrorCategory,
@@ -109,6 +111,33 @@ def _warn_degraded(message: str) -> None:
     """Report that resilient mode could not do what it normally does."""
     logger.warning(message)
     warnings.warn(message, ResilientWarning, stacklevel=4)
+
+
+def _recorded(kind: str, path_of: Callable[..., Any]) -> Callable[[Callable], Callable]:
+    """Report each top-level settings call to the ``on_call`` listeners.
+
+    ``path_of`` receives the arguments of the decorated method and returns the
+    settings path (or the read method name) for the :class:`CallRecord`.
+
+    When no listener is registered, or the call is nested inside another
+    resilient call, the method runs directly, so an unobserved session pays
+    nothing extra.
+    """
+
+    def decorate(method: Callable) -> Callable:
+        @functools.wraps(method)
+        def wrapper(self: ResilientController, *args: Any, **kwargs: Any) -> Any:
+            if not self._call_listeners or self._mode() != _NORMAL:
+                return method(self, *args, **kwargs)
+            return self._report_call(
+                kind,
+                path_of(*args, **kwargs),
+                lambda: method(self, *args, **kwargs),
+            )
+
+        return wrapper
+
+    return decorate
 
 
 def _standby_added_hook(controller: ResilientController) -> Callable[[Any], None]:
@@ -172,6 +201,13 @@ class ResilientController:
         self._classifier = ErrorClassifier(adapter)
         self._journal_complete = journal_complete and config.single_client
         self._listeners: list[Callable[[ResilientEvent], None]] = []
+        self._call_listeners: list[Callable[[CallRecord], None]] = []
+        #: Holds transcript lines per call, or None when the transcript is off.
+        self._transcript: TranscriptBuffer | None = (
+            TranscriptBuffer() if config.transcript else None
+        )
+        #: Stops the transcript stream of the active session, if one was attached.
+        self._transcript_stop: Callable[[], None] | None = None
         self._thread_state = threading.local()
         self._bound_sessions: list[Any] = []
         self._retiring: set[int] = set()
@@ -190,6 +226,7 @@ class ResilientController:
             for standby in pool.standbys:
                 self._add_mirror(standby)
             pool.on_standby_added = _standby_added_hook(self)
+        self._attach_transcript(session)
 
     # -- execution modes -------------------------------------------------------
 
@@ -253,6 +290,78 @@ class ResilientController:
         """Register a listener called with every :class:`ResilientEvent`."""
         self._listeners.append(listener)
 
+    def on_call(self, listener: Callable[[CallRecord], None]) -> None:
+        """Register a listener called with a :class:`CallRecord` after each call.
+
+        Only top-level calls are reported. Calls that resilient mode makes
+        internally, such as replays on a standby, are not.
+        """
+        self._call_listeners.append(listener)
+
+    def _report_call(self, kind: str, path: Any, run: Callable[[], Any]) -> Any:
+        """Run ``run`` and report one :class:`CallRecord` to the ``on_call`` listeners.
+
+        The record is reported even when the call raises, and the error is
+        re-raised unchanged.
+        """
+        origin = self.session
+        mark = self._transcript.mark() if self._transcript is not None else None
+        started_at = time.time()
+        started = time.perf_counter()
+        ok, error = False, None
+        try:
+            result = run()
+            ok = True
+            return result
+        except Exception as err:  # noqa: BLE001
+            error = _summary(str(err) or type(err).__name__)
+            raise
+        finally:
+            lines = self._transcript.since(mark) if mark is not None else ()
+            record = CallRecord(
+                kind=kind,
+                path=str(path),
+                ok=ok,
+                started_at=started_at,
+                duration=time.perf_counter() - started,
+                error=error,
+                # A failover moves the session, even when the call then succeeds.
+                failed_over=self.session is not origin,
+                transcript=lines,
+            )
+            for listener in list(self._call_listeners):
+                try:
+                    listener(record)
+                except Exception as err:  # noqa: BLE001
+                    logger.warning("A resilient call listener failed: %s", err)
+
+    # -- transcript -------------------------------------------------------------
+
+    def _attach_transcript(self, session: Any) -> None:
+        """Stream the product transcript of ``session`` into the call buffer.
+
+        The previous stream is stopped first. A failure only disables the
+        transcript for calls, so it never affects the settings call itself.
+        """
+        if self._transcript is None:
+            return
+        self._detach_transcript()
+        try:
+            self._transcript_stop = self.adapter.stream_transcript(
+                session, self._transcript.append
+            )
+        except Exception as err:  # noqa: BLE001
+            logger.warning("Could not stream the transcript: %s", err)
+
+    def _detach_transcript(self) -> None:
+        stop, self._transcript_stop = self._transcript_stop, None
+        if stop is None:
+            return
+        try:
+            stop()
+        except Exception as err:  # noqa: BLE001
+            logger.debug("Could not stop the transcript stream: %s", err)
+
     def _emit(
         self,
         kind: EventKind,
@@ -276,6 +385,7 @@ class ResilientController:
 
     # -- value writes ------------------------------------------------------------
 
+    @_recorded("set", lambda path, *_: path)
     def apply_set(self, path: str, value: Any) -> None:
         """Handle an intercepted ``set_var`` call."""
         mode = self._mode()
@@ -370,6 +480,7 @@ class ResilientController:
 
     # -- commands and structural changes -------------------------------------------
 
+    @_recorded("command", lambda path, command, *_: f"{path}.{command}".strip("."))
     def apply_command(self, path: str, command: str, kwds: dict[str, Any]) -> Any:
         """Handle an intercepted ``execute_cmd`` call."""
         if not self.enabled or self._mode() != _NORMAL:
@@ -506,6 +617,7 @@ class ResilientController:
         self.last_outcome = outcome
         raise err
 
+    @_recorded("object", lambda _method, path, *_: path)
     def apply_object_change(
         self, method: str, path: str, args: tuple[Any, ...]
     ) -> None:
@@ -528,6 +640,7 @@ class ResilientController:
 
     # -- reads ---------------------------------------------------------------------
 
+    @_recorded("query", lambda method, *_: method)
     def apply_query(
         self, method: str, args: tuple[Any, ...], kwargs: dict[str, Any]
     ) -> Any:
@@ -704,6 +817,7 @@ class ResilientController:
         self.session = session
         self.proxy.rebind_inner(self.adapter.settings_service(session))
         self.bind(session)
+        self._attach_transcript(session)
         self._emit(
             EventKind.FAILOVER,
             f"The {product} session failed and {takeover}; settings calls now go to "
@@ -1111,6 +1225,7 @@ class ResilientController:
         if not self.enabled:
             return
         self.enabled = False
+        self._detach_transcript()
         inner = self._inner
         for session in self._bound_sessions:
             try:

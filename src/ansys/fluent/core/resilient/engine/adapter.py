@@ -184,6 +184,16 @@ class ResilientAdapter(abc.ABC):
         """
         return (None, None)
 
+    def stream_transcript(
+        self, session: Any, sink: Callable[[str], None]
+    ) -> Callable[[], None] | None:
+        """Send the product transcript lines of ``session`` to ``sink``.
+
+        Returns a callable that stops sending lines to ``sink``, or ``None`` when
+        the transcript cannot be streamed. The default returns ``None``.
+        """
+        return None
+
     # -- checkpoints ---------------------------------------------------------
 
     def shares_client_filesystem(self, session: Any) -> bool:

@@ -46,6 +46,7 @@ reader = ["h5py>=3.15.1"]
 ui-jupyter = ["ipywidgets>=8.1.8"]
 ui = ["panel>=1.8.1"]
 search = ["nltk>=3.10.3"]
+telemetry = ["opentelemetry-api>=1.20"]
 grpc = [
     "ansys-api-fluent>=0.7.0",
     "grpcio>=1.30.0",
