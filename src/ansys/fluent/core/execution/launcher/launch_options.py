@@ -68,6 +68,8 @@ class FluentEnum(Enum):
     def _get_enum_map(self):
         return {}
 
+    # Intentionally unannotated: each subclass maps to a different type (int,
+    # session class, or tuple[str]), so no single return type is both correct and useful.
     def get_fluent_value(self):
         """Returns the fluent value of the enum."""
         return self._get_enum_map()[self]
@@ -160,7 +162,7 @@ class FluentMode(FluentEnum):
         }
 
     @classmethod
-    def from_session_class(cls, session_class):
+    def from_session_class(cls, session_class: type) -> "FluentMode | None":
         """Get the FluentMode corresponding to a session class."""
         return {v: k for k, v in cls._get_enum_map().items()}.get(session_class)
 

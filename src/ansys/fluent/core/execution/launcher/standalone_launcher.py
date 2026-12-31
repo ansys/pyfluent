@@ -36,17 +36,19 @@ Examples
 >>> standalone_solver_session = standalone_solver_launcher()
 """
 
+from collections.abc import Mapping
 import logging
 import math
 import os
 from pathlib import Path
 import subprocess
-from typing import TYPE_CHECKING, Any, TypedDict
+from typing import TYPE_CHECKING, TypedDict
 import warnings
 
 from typing_extensions import Unpack
 
 from ansys.fluent.core._types import LauncherArgsBase
+from ansys.fluent.core.connectivity.file_transfer_service import FileTransferStrategy
 from ansys.fluent.core.diagnostics.exceptions import InvalidArgument
 from ansys.fluent.core.execution.launcher.error_handler import (
     LaunchFluentError,
@@ -91,8 +93,9 @@ class StandaloneArgsWithoutDryRunMode(
 ):  # pylint: disable=missing-class-docstring
     journal_file_names: None | str | list[str]
     """Path(s) to a Fluent journal file(s) that Fluent will execute. Defaults to ``None``."""
-    env: dict[str, Any] | None
-    """A mapping for modifying environment variables in Fluent. Defaults to ``None``."""
+    env: Mapping[str, object] | None
+    """A mapping for modifying environment variables in Fluent. Values are converted with
+    ``str()``. Defaults to ``None``."""
     case_file_name: str | None
     """Name of the case file to read into the Fluent session. Defaults to None."""
     case_data_file_name: str | None
@@ -135,11 +138,16 @@ class StandaloneArgs(
     """Arguments for launching Fluent in standalone mode."""
 
 
-logger = logging.getLogger("pyfluent.launcher")
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 class StandaloneLauncher:
     """Instantiates Fluent session in standalone mode."""
+
+    # Declared here, not in __init__, because the session classes are type-only imports.
+    argvals: StandaloneArgs
+    new_session: "type[Meshing | PureMeshing | Solver | SolverIcing | SolverAero]"
+    file_transfer_service: FileTransferStrategy | None
 
     def __init__(
         self,
@@ -318,7 +326,7 @@ class StandaloneLauncher:
                 self._launch_cmd = self._launch_string
 
     @staticmethod
-    def _update_default_argvals(argvals: dict) -> dict:
+    def _update_default_argvals(argvals: StandaloneArgs) -> StandaloneArgs:
         if argvals.get("cleanup_on_exit") is None:
             argvals["cleanup_on_exit"] = True
         if argvals.get("start_transcript") is None:

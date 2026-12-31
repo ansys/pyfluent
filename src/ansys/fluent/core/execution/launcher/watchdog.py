@@ -27,6 +27,7 @@ Should not be used manually, PyFluent automatically manages it.
 See :func:`~ansys.fluent.core.execution.launcher.launcher.launch_fluent()` `start_watchdog` argument for more details.
 """
 
+import logging
 import os
 from pathlib import Path
 import secrets
@@ -38,7 +39,7 @@ import time
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core.utils.execution import timeout_loop
 
-logger = pyfluent.diagnostics.logger.get_logger("pyfluent.launcher")
+logger: logging.Logger = pyfluent.diagnostics.logger.get_logger("pyfluent.launcher")
 
 IDLE_PERIOD = 2  # seconds
 WATCHDOG_INIT_FILE = "watchdog_{}_init"

@@ -72,14 +72,19 @@ config_dict =
 >>> session = pyfluent.launch_fluent(container_dict=config_dict)
 """
 
+from collections.abc import Mapping
 import logging
 import os
 from pathlib import Path, PurePosixPath
 from pprint import pformat
 import tempfile
-from typing import Any
+from typing import TYPE_CHECKING, Any
 import warnings
 
+from ansys.fluent.core._type_checking import no_runtime_type_check
+from ansys.fluent.core.connectivity.file_transfer_service import (
+    ContainerFileTransferStrategy,
+)
 from ansys.fluent.core.diagnostics.exceptions import PyFluentDeprecationWarning
 from ansys.fluent.core.execution.docker.docker_compose import ComposeBasedLauncher
 from ansys.fluent.core.execution.docker.utils import get_ghcr_fluent_image_name
@@ -92,7 +97,10 @@ from ansys.fluent.core.utils.deprecate import deprecate_arguments
 from ansys.fluent.core.utils.execution import timeout_loop
 from ansys.fluent.core.utils.networking import get_free_port
 
-logger = logging.getLogger("pyfluent.launcher")
+if TYPE_CHECKING:
+    from docker.models.containers import Container
+
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 class FluentImageNameTagNotSpecified(ValueError):
@@ -125,21 +133,22 @@ class LicenseServerNotSpecified(KeyError):
         )
 
 
-def dict_to_str(dict: dict) -> str:
+def dict_to_str(dict: Mapping[str, object]) -> str:
     """Converts the dict to string while hiding the 'environment' argument from the dictionary,
     if the environment variable 'PYFLUENT_HIDE_LOG_SECRETS' is '1'.
     This is useful for logging purposes, to avoid printing sensitive information such as license server details.
     """
 
     if "environment" in dict and config.hide_log_secrets:
-        modified_dict = dict.copy()
-        modified_dict.pop("environment")
+        modified_dict = {k: v for k, v in dict.items() if k != "environment"}
         return pformat(modified_dict)
     else:
         return pformat(dict)
 
 
-def _resolve_mount_source(mount_source, file_transfer_service, container_dict):
+def _resolve_mount_source(
+    mount_source, file_transfer_service, container_dict
+) -> tuple[str | Path, str | None]:
     """Resolve mount_source, inferring from file_transfer_service, config, volumes, or cwd.
 
     Returns ``(mount_source, inferred_mount_target)``.  ``inferred_mount_target`` is
@@ -261,7 +270,7 @@ def _setup_environment(container_dict, license_server, container_grpc_port):
 
 def _resolve_server_info_file(
     container_dict, container_server_info_file, mount_source, mount_target
-):
+) -> tuple[PurePosixPath, Path]:
     """Resolve the container-side and host-side paths for the server info file.
 
     Extracts any ``-sifile=`` argument already present in ``container_dict['command']``,
@@ -366,11 +375,11 @@ def configure_container_dict(
     fluent_image: str | None = None,
     image_name: str | None = None,
     image_tag: str | None = None,
-    file_transfer_service: Any | None = None,
+    file_transfer_service: ContainerFileTransferStrategy | None = None,
     compose_config: ComposeConfig | None = None,
     certificates_folder: str | None = None,
-    **container_dict,
-) -> tuple[dict, int | None, int, Path, PurePosixPath, bool]:
+    **container_dict: Any,
+) -> tuple[dict[str, Any], int | None, int, Path, PurePosixPath, bool]:
     """Parses the parameters listed below, and sets up the container configuration file.
 
     Parameters
@@ -401,8 +410,9 @@ def configure_container_dict(
         Ignored if ``fluent_image`` has been specified.
     image_tag : str, optional
         Ignored if ``fluent_image`` has been specified.
-    file_transfer_service : optional
-        Supports file upload and download.
+    file_transfer_service : ContainerFileTransferStrategy, optional
+        Supports file upload and download. Its ``mount_source`` is used when
+        ``mount_source`` is not given.
     compose_config : ComposeConfig, optional
         Configuration for Docker Compose, if using Docker Compose to launch the container.
     certificates_folder : str, optional
@@ -476,10 +486,11 @@ def configure_container_dict(
     if not Path(mount_source).exists():
         Path(mount_source).mkdir(parents=True, exist_ok=True)
 
-    container_server_info_file, host_server_info_file = _resolve_server_info_file(
+    # New name: the parameter is ``str | Path | None``, this is the resolved in-container path.
+    server_info_file_in_container, host_server_info_file = _resolve_server_info_file(
         container_dict, container_server_info_file, mount_source, mount_target
     )
-    _update_command(args, container_dict, container_server_info_file)
+    _update_command(args, container_dict, server_info_file_in_container)
 
     container_dict["fluent_image"] = _resolve_fluent_image(
         fluent_image, image_name, image_tag
@@ -507,17 +518,18 @@ def configure_container_dict(
         timeout,
         container_grpc_port,
         host_server_info_file,
-        container_server_info_file,
+        server_info_file_in_container,
         remove_server_info_file,
     )
 
 
+@no_runtime_type_check
 def start_fluent_container(
     args: list[str],
-    container_dict: dict | None = None,
+    container_dict: dict[str, Any] | None = None,
     start_timeout: int = 100,
     compose_config: ComposeConfig | None = None,
-) -> tuple[int, str, Any]:
+) -> "tuple[int, str, Container] | tuple[int, dict[str, Any], ComposeBasedLauncher]":
     """Start a Fluent container.
 
     Parameters
@@ -534,10 +546,10 @@ def start_fluent_container(
 
     Returns
     -------
-    int
-        Fluent gPRC server port exposed from the container.
-    str
-        Fluent gPRC server password exposed from the container.
+    tuple[int, str, Container] | tuple[int, dict[str, Any], ComposeBasedLauncher]
+        Fluent gRPC server port, then either the server password and the Docker
+        container, or (with Docker/Podman Compose) the container configuration and
+        the compose launcher.
 
     Raises
     ------

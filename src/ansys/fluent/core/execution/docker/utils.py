@@ -50,11 +50,11 @@ def _is_grpc_patched(image_tag: str):
     return False
 
 
-def get_grpc_launcher_args_for_gh_runs():
+def get_grpc_launcher_args_for_gh_runs() -> dict[str, str | bool]:
     """
     Get the gRPC launcher arguments for GitHub Actions runs based on the Fluent image tag.
     """
-    kwds = {}
+    kwds: dict[str, str | bool] = {}
     fluent_image_tag = os.getenv("FLUENT_IMAGE_TAG")
     if fluent_image_tag:
         if _is_grpc_patched(fluent_image_tag) and not fluent_image_tag.startswith(
@@ -66,7 +66,7 @@ def get_grpc_launcher_args_for_gh_runs():
     return kwds
 
 
-def get_ghcr_fluent_image_name(image_tag: str):
+def get_ghcr_fluent_image_name(image_tag: str) -> str:
     """
     Get the Fluent image name from GitHub registry based on the image tag.
     """

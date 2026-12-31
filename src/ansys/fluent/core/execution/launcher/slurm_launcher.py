@@ -64,7 +64,7 @@ are optional and should be specified in a similar manner to Fluent's scheduler o
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from concurrent.futures import Future, ThreadPoolExecutor
 import logging
 from pathlib import Path
@@ -72,10 +72,10 @@ import shutil
 import subprocess
 import time
 from types import TracebackType
-from typing import TYPE_CHECKING, Any, Generic, TypedDict
+from typing import TYPE_CHECKING, Generic, TypedDict
 from warnings import warn
 
-from typing_extensions import TypeVar, Unpack
+from typing_extensions import Self, TypeVar, Unpack
 
 from ansys.fluent.core._type_checking import no_runtime_type_check
 from ansys.fluent.core._types import LauncherArgsBase, PathType
@@ -113,7 +113,7 @@ if TYPE_CHECKING:
     from ansys.fluent.core.solver.session.solver_aero import SolverAero
     from ansys.fluent.core.solver.session.solver_icing import SolverIcing
 
-logger = logging.getLogger("pyfluent.launcher")
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 def _get_slurm_job_id(proc: subprocess.Popen):
@@ -236,12 +236,12 @@ class SlurmFuture(Generic[SessionT]):
     `future object <https://docs.python.org/3/library/asyncio-future.html#future-object>`_.
     """
 
-    def __init__(self, future: Future, job_id: int):
+    def __init__(self, future: "Future[SessionT]", job_id: int) -> None:
         """Initialize SlurmFuture."""
         self._future = future
         self._job_id = job_id
 
-    def __enter__(self):
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(
@@ -249,7 +249,7 @@ class SlurmFuture(Generic[SessionT]):
         exc_type: type[BaseException] | None,
         exc_val: BaseException | None,
         exc_tb: TracebackType | None,
-    ):
+    ) -> None:
         self.cancel()
 
     def _get_state(self) -> str:
@@ -394,13 +394,14 @@ class SlurmFuture(Generic[SessionT]):
         """
         return self._future.exception(timeout)
 
-    def add_done_callback(self, fn: Callable):
-        """Attaches the callable function. The function will be called, with the session
-        as its only argument, when Fluent is launched.
+    def add_done_callback(self, fn: "Callable[[Future[SessionT]], object]") -> None:
+        """Attaches the callable function. The function will be called, with the
+        underlying :class:`concurrent.futures.Future` as its only argument, when the
+        Fluent launch finishes. Call ``result()`` on it to get the session.
 
         Parameters
         ----------
-        fn : Callable
+        fn : Callable[[Future], object]
             Callback function.
         """
         self._future.add_done_callback(fn)
@@ -415,9 +416,9 @@ class SlurmLauncherArgs(LauncherArgsBase, TypedDict, total=False):
     """The string path to a Fluent journal file or a list of such paths. Fluent executes the
     journals. The default is ``None``.
     """
-    env: dict[str, Any] | None
-    """Mapping to modify environment variables in Fluent. The default
-    is ``None``.
+    env: Mapping[str, object] | None
+    """Mapping to modify environment variables in Fluent. Values are converted with
+    ``str()``. The default is ``None``.
     """
     case_file_name: "PathType | None"
     """Name of the case file to read into the

@@ -23,6 +23,7 @@
 
 """Provides a module for launching utilities."""
 
+from collections.abc import Mapping
 import logging
 import ntpath
 import os
@@ -46,7 +47,7 @@ from ansys.fluent.core.execution.launcher.error_warning_messages import (
 )
 from ansys.fluent.core.utils.networking import find_remoting_ip
 
-logger = logging.getLogger("pyfluent.launcher")
+logger: logging.Logger = logging.getLogger("pyfluent.launcher")
 
 
 class ComposeConfig:
@@ -110,7 +111,7 @@ class ComposeConfig:
         return self.use_docker_compose or self.use_podman_compose
 
 
-def is_windows():
+def is_windows() -> bool:
     """Check if the current operating system is Windows."""
     return platform.system() == "Windows"
 
@@ -194,7 +195,9 @@ def _warn_if_cwd_may_trigger_cmd_unc_fallback(
         )
 
 
-def _get_subprocess_kwargs_for_fluent(env: dict[str, Any], argvals) -> dict[str, Any]:
+def _get_subprocess_kwargs_for_fluent(
+    env: Mapping[str, object], argvals
+) -> dict[str, Any]:
     import ansys.fluent.core as pyfluent
 
     scheduler_options = argvals.get("scheduler_options")
