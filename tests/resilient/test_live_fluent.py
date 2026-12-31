@@ -34,6 +34,7 @@ import pytest
 
 import ansys.fluent.core as pyfluent
 from ansys.fluent.core import examples
+from ansys.fluent.core.connectivity.fluent_connection import _pid_exists
 from ansys.fluent.core.resilient import (
     CheckpointConfig,
     EventKind,
@@ -437,10 +438,17 @@ def test_a_write_to_an_exited_process_fails_over_without_being_sent(
     velocity = _cold_inlet(solver).momentum.velocity_magnitude
     velocity.value = 0.5
     assert solver.resilient.wait_for_standbys(timeout=300)
+    pid = _fluent_pid(solver)
     # On Windows, Fluent's cleanup script can report a failure even though it
     # killed Fluent.
     with contextlib.suppress(subprocess.CalledProcessError):
         solver.force_exit()
+    # Diagnostic: if the process is still alive here, force_exit did not kill
+    # it, so the write below is expected to succeed.
+    assert not _pid_exists(pid), (
+        f"Fluent process {pid} is still running after force_exit(). "
+        "The kill did not happen, so the process check cannot be tested."
+    )
     with pytest.warns(ResilientFailoverWarning), pytest.raises(ConnectionError) as info:
         velocity.value = 0.6
     assert "not repeated" in " ".join(getattr(info.value, "__notes__", []))
