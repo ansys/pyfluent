@@ -33,7 +33,6 @@ def pull_fluent_image():  # pylint: disable=missing-raises-doc
             if result.stdout:
                 print(result.stdout, end="")
             print(f"Successfully pulled Docker image: {full_image_name}")
-            print(f"Successfully pulled Docker image: {full_image_name}")
             break  # Success, exit retry loop
         except subprocess.CalledProcessError as e:
             stderr_output = (e.stderr or "").lower()
