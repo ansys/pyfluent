@@ -1,7 +1,7 @@
 repos:
 
 - repo: https://github.com/psf/black
-  rev: 258e7dbf348bc23cb70b8cdf693481c04634ebcc  # frozen: 26.10.1
+  rev: d90b523343f036139c25bec90a5f3cc13945b33f  # frozen: 26.12.0
   hooks:
   - id: black
     args: [
@@ -17,7 +17,7 @@ repos:
   rev: 960c1d286190804104f7255b97da034446fdaac3  # frozen: 7.5.0
   hooks:
   - id: flake8
-    additional_dependencies: [flake8-bugbear==26.11.22]
+    additional_dependencies: [flake8-bugbear==26.12.23]
     args: [
       --exclude, src/ansys/fluent/core/generated,
       --count,
@@ -72,7 +72,7 @@ repos:
     - id: check-yaml
 
 - repo: https://github.com/PyCQA/pylint
-  rev: d1a61011c8deccc8a2db8fbeca16342c30861219  # frozen: v4.1.5
+  rev: 792624184eed50eeaac18dd8f06c827a437df50f  # frozen: v4.2.1
   hooks:
     - id: pylint
       args:
@@ -90,7 +90,7 @@ repos:
       args: []
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: 5040e1fffc2867225e12b55a15e11d207663f1a6  # frozen: v0.8.4
+  rev: 096d4a2ef2adf0a1613adad22cea9bcb0c4ec21f  # frozen: v0.8.5
   hooks:
     - id: add-license-headers
       args:
