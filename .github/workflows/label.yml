@@ -107,7 +107,7 @@ jobs:
       pull-requests: write # Required to create a guidance comment on pull requests.
     steps:
       - name: Suggest to add labels
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@ee1792e7f5fa94c6de14b15cce9615664734c35d # v5.0.1
         # Execute only when no labels have been applied to the pull request
         if: toJSON(github.event.pull_request.labels.*.name) == '{}' # Empty labels
         with:
@@ -131,7 +131,7 @@ jobs:
       pull-requests: write # Required when the changelog action updates pull request metadata.
     runs-on: ubuntu-latest
     steps:
-      - uses: ansys/actions/doc-changelog@5a91d7c2c4da2e86f2b3b62ba62daad189a6b77c # v11.2.0
+      - uses: ansys/actions/doc-changelog@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
         with:
           bot-user: ${{ secrets.PYANSYS_CI_BOT_USERNAME }}
           bot-email: ${{ secrets.PYANSYS_CI_BOT_EMAIL }}
