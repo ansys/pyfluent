@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.value, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.value
+
+.. _value_23:
+
+value
+=====
+
+.. _value_23_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`rom_data_creator_tool <rom_data_creator_tool>`.\ :ref:`joule_heat_parameter <joule_heat_parameter>`.\ :ref:`value <value_23>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_23
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.joule_heat_parameter.value = 1.0
+

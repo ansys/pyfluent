@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.option, setup.models.species.water_corrosion_pre.equilibrium_results.option
+
+.. _option_29:
+
+option
+======
+
+.. _option_29_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`water_corrosion_pre <water_corrosion_pre>`.\ :ref:`equilibrium_results <equilibrium_results>`.\ :ref:`option <option_29>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_29
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.water_corrosion_pre.equilibrium_results.option = "molar-concentration"  # one of: molar-concentration, mass-fraction, molar-fraction
+

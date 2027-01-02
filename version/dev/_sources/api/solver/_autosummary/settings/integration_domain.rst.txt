@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.volume_integral.<name>.integration_domain, design.observables.definitions.volume_integral.<name>.integration_domain, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.integration_domain, design.gradient_based.observables.definitions.volume_integral.<name>.integration_domain
+
+.. _integration_domain:
+
+integration_domain
+==================
+
+.. _integration_domain_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`volume_integral <volume_integral_1>`\ ``["name"]``.\ :ref:`integration_domain <integration_domain>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`volume_integral <volume_integral_1>`\ ``["name"]``.\ :ref:`integration_domain <integration_domain>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.integration_domain
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <integration_domain_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.volume_integral["name"].integration_domain = "box-region"  # one of: box-region, zones, cell-register
+

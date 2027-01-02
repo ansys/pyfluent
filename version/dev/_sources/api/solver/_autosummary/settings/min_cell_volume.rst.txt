@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings.mesh_quality.criteria.min_cell_volume, design.optimizer.settings.mesh_quality.criteria.min_cell_volume, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.criteria.min_cell_volume, design.gradient_based.optimizer.settings.mesh_quality.criteria.min_cell_volume
+
+.. _min_cell_volume:
+
+min_cell_volume
+===============
+
+.. _min_cell_volume_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`criteria <criteria>`.\ :ref:`min_cell_volume <min_cell_volume>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`criteria <criteria>`.\ :ref:`min_cell_volume <min_cell_volume>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_cell_volume
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <min_cell_volume_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.settings.mesh_quality.criteria.min_cell_volume = 1.0
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _iter_count_4:
+
+iter_count
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iter_count_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.solve.dual_time_iterate(iter_count=1, time_steps_count=1, iter_per_time_step_count=1)
+

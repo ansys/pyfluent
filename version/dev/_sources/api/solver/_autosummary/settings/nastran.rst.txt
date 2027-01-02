@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.nastran, file.export.nastran
+
+.. _nastran:
+
+nastran
+=======
+
+.. _nastran_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`nastran <nastran>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nastran
+
+.. rubric:: Arguments
+
+================================================   =============================================
+
+Argument                                                                                 Summary
+
+================================================   =============================================
+:ref:`bndry_threads <bndry_threads>`                                    Boundary zone name list.
+
+:ref:`file_name <file_name_1>`                                  The desired file name to export.
+
+:ref:`loads <loads>`                                        The structural loads type to export.
+
+:ref:`quantities <quantities>`                                 The list of quantities to export.
+
+:ref:`structural_analysis <structural_analysis>`   Specifies whether structural analysis or not.
+
+:ref:`surfaces <surfaces_1>`                                                            Surface.
+
+:ref:`write_loads <write_loads>`                               Specifies whether to write loads.
+
+================================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # loads: one of: force, pressure, temperature, heat-flux, heat-transfer-coef
+   solver_session.settings.file.export.nastran(file_name="file-name", bndry_threads=["name"], surfaces=["name"], structural_analysis=True, write_loads=True, loads=["force"], quantities=["name"])
+

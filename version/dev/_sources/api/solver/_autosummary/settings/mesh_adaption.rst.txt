@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.load_balance.mesh_adaption, parallel.load_balance.mesh_adaption, solver_session.settings.parallel.load_balance.mesh_adaption.use, parallel.load_balance.mesh_adaption.use, solver_session.settings.parallel.load_balance.mesh_adaption.threshold, parallel.load_balance.mesh_adaption.threshold
+
+.. _mesh_adaption:
+
+mesh_adaption
+=============
+
+.. _mesh_adaption_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`load_balance <load_balance>`.\ :ref:`mesh_adaption <mesh_adaption>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mesh_adaption
+
+.. rubric:: Attributes
+
+==============================   =================================================================
+
+Attribute                                                                                  Summary
+
+==============================   =================================================================
+:ref:`threshold <threshold_8>`    Sets the load imbalance threshold for mesh adaption simulations.
+
+:ref:`use <use_7>`               Enables or disables load balancing for mesh adaption simulations.
+
+==============================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.load_balance.mesh_adaption.threshold = 1.0
+   solver_session.settings.parallel.load_balance.mesh_adaption.use = True
+

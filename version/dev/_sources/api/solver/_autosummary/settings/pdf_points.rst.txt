@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.turbulence_interaction.pdf_points, setup.models.species.nox.turbulence_interaction.pdf_points
+
+.. _pdf_points:
+
+pdf_points
+==========
+
+.. _pdf_points_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`turbulence_interaction <turbulence_interaction>`.\ :ref:`pdf_points <pdf_points>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pdf_points
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.pdf_points = 1
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.cluster_molecular_weight, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model.cluster_molecular_weight
+
+.. _cluster_molecular_weight:
+
+cluster_molecular_weight
+========================
+
+.. _cluster_molecular_weight_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`devolatilization_model <devolatilization_model>`.\ :ref:`cpd_model <cpd_model>`.\ :ref:`cluster_molecular_weight <cluster_molecular_weight>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cluster_molecular_weight
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.cpd_model.cluster_molecular_weight = 1.0
+

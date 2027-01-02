@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.objectives.definitions.<name>.step_direction, design.design_tool.objectives.definitions.<name>.step_direction, solver_session.settings.design.parameterize_and_explore.objectives.definitions.<name>.step_direction, design.parameterize_and_explore.objectives.definitions.<name>.step_direction, solver_session.settings.design.gradient_based.design_tool.objectives.definitions.<name>.step_direction, design.gradient_based.design_tool.objectives.definitions.<name>.step_direction
+
+.. _step_direction:
+
+step_direction
+==============
+
+.. _step_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``.\ :ref:`step_direction <step_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``.\ :ref:`step_direction <step_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`objectives <objectives>`.\ :ref:`definitions <definitions_1>`\ ``["name"]``.\ :ref:`step_direction <step_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.step_direction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <step_direction_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.objectives.definitions["name"].step_direction = "target-change-in-value"  # one of: target-change-in-value, increase-value, decrease-value, none
+

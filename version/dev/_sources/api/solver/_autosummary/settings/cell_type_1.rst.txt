@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.swelling_model.cell_type, setup.models.battery.advanced_models.swelling_model.cell_type
+
+.. _cell_type_1:
+
+cell_type
+=========
+
+.. _cell_type_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`swelling_model <swelling_model_1>`.\ :ref:`cell_type <cell_type_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_type_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.cell_type = "prismatic-cell"  # one of: prismatic-cell, cylindrical-cell, pouch-cell, udf
+

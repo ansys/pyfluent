@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.model_options.open_channel_flow, setup.models.multiphase.model_options.open_channel_flow
+
+.. _open_channel_flow:
+
+open_channel_flow
+=================
+
+.. _open_channel_flow_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`model_options <model_options>`.\ :ref:`open_channel_flow <open_channel_flow>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open_channel_flow
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.model_options.open_channel_flow = True
+

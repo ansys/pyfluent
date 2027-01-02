@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.extended_summary, results.report.discrete_phase.extended_summary
+
+.. _extended_summary:
+
+extended_summary
+================
+
+.. _extended_summary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`extended_summary <extended_summary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.extended_summary
+
+.. rubric:: Arguments
+
+================================================================   =============================================================================================
+
+Argument                                                                                                                                                 Summary
+
+================================================================   =============================================================================================
+:ref:`file_name <file_name_43>`                                                                     The file name to which the extended summary will be written.
+
+:ref:`include_in_domain_particles <include_in_domain_particles>`   Specifies whether to include particle parcels that are currently in the domain in the report.
+
+:ref:`injection <injection_3>`                                                                               Which injection to include in the extended summary.
+
+:ref:`pick_injection <pick_injection>`                                                                Enable or disable picking specific injections for summary.
+
+:ref:`write_to_file <write_to_file_3>`                                                                 Enable or disable writing the extended summary to a file.
+
+================================================================   =============================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.extended_summary(write_to_file=True, file_name="file-name", include_in_domain_particles=True, pick_injection=True, injection="name")
+

@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.equations.<name>, solution.monitor.residual.equations.<name>, solver_session.settings.solution.monitor.residual.equations.<name>.monitor, solution.monitor.residual.equations.<name>.monitor, solver_session.settings.solution.monitor.residual.equations.<name>.normalization_factor, solution.monitor.residual.equations.<name>.normalization_factor, solver_session.settings.solution.monitor.residual.equations.<name>.check_convergence, solution.monitor.residual.equations.<name>.check_convergence, solver_session.settings.solution.monitor.residual.equations.<name>.absolute_criteria, solution.monitor.residual.equations.<name>.absolute_criteria, solver_session.settings.solution.monitor.residual.equations.<name>.relative_criteria, solution.monitor.residual.equations.<name>.relative_criteria
+
+.. _equations_1_item:
+
+equations_item
+==============
+
+.. _equations_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`equations <equations_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.equations_1_item
+
+.. rubric:: Attributes
+
+==================================================   ============================================================
+
+Attribute                                                                                                 Summary
+
+==================================================   ============================================================
+:ref:`absolute_criteria <absolute_criteria>`                        Convergence criteria for residuals which are.
+
+:ref:`check_convergence <check_convergence>`                                 Which currently-monitored residuals.
+
+:ref:`monitor <monitor_1>`                           Which residuals to monitor as printed and/or plotted output.
+
+:ref:`normalization_factor <normalization_factor>`       Normalization factors for currently-monitored residuals.
+
+:ref:`relative_criteria <relative_criteria>`               Relative convergence criteria for residuals which are.
+
+==================================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.equations["name"].absolute_criteria = 1.0
+   solver_session.settings.solution.monitor.residual.equations["name"].check_convergence = True
+   solver_session.settings.solution.monitor.residual.equations["name"].monitor = True
+   solver_session.settings.solution.monitor.residual.equations["name"].normalization_factor = 1.0
+   solver_session.settings.solution.monitor.residual.equations["name"].relative_criteria = 1.0
+

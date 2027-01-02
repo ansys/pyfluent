@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.secondary_gradient_limiting, solution.controls.advanced.secondary_gradient_limiting, solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.energy, solution.controls.advanced.secondary_gradient_limiting.energy, solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.uds, solution.controls.advanced.secondary_gradient_limiting.uds, solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.mesh_quality_limits, solution.controls.advanced.secondary_gradient_limiting.mesh_quality_limits
+
+.. _secondary_gradient_limiting:
+
+secondary_gradient_limiting
+===========================
+
+.. _secondary_gradient_limiting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`secondary_gradient_limiting <secondary_gradient_limiting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.secondary_gradient_limiting
+
+.. rubric:: Attributes
+
+================================================   =====================================================================================
+
+Attribute                                                                                                                        Summary
+
+================================================   =====================================================================================
+:ref:`energy <energy_2>`                                Enable/disable secondary gradient limiting at coupled walls for energy equation.
+
+:ref:`mesh_quality_limits <mesh_quality_limits>`                                                Minimum and maximum mesh quality limits.
+
+:ref:`uds <uds_3>`                                 Enable/disable secondary gradient limiting at coupled walls for user-defined scalars.
+
+================================================   =====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.energy = True
+   solver_session.settings.solution.controls.advanced.secondary_gradient_limiting.uds = True
+

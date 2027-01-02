@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives.objectives.<index>, design.optimizer.objectives.objectives.<index>, solver_session.settings.design.optimizer.objectives.objectives.<index>.id, design.optimizer.objectives.objectives.<index>.id, solver_session.settings.design.optimizer.objectives.objectives.<index>.condition, design.optimizer.objectives.objectives.<index>.condition, solver_session.settings.design.optimizer.objectives.objectives.<index>.observable, design.optimizer.objectives.objectives.<index>.observable, solver_session.settings.design.optimizer.objectives.objectives.<index>.goal, design.optimizer.objectives.objectives.<index>.goal, solver_session.settings.design.optimizer.objectives.objectives.<index>.value, design.optimizer.objectives.objectives.<index>.value, solver_session.settings.design.optimizer.objectives.objectives.<index>.value_as_percentage, design.optimizer.objectives.objectives.<index>.value_as_percentage, solver_session.settings.design.optimizer.objectives.objectives.<index>.lower_bound, design.optimizer.objectives.objectives.<index>.lower_bound, solver_session.settings.design.optimizer.objectives.objectives.<index>.upper_bound, design.optimizer.objectives.objectives.<index>.upper_bound, solver_session.settings.design.optimizer.objectives.objectives.<index>.tolerance, design.optimizer.objectives.objectives.<index>.tolerance, solver_session.settings.design.optimizer.objectives.objectives.<index>.tolerance_as_percentage, design.optimizer.objectives.objectives.<index>.tolerance_as_percentage, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>, design.gradient_based.optimizer.objectives.objectives.<index>, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.id, design.gradient_based.optimizer.objectives.objectives.<index>.id, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.condition, design.gradient_based.optimizer.objectives.objectives.<index>.condition, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.observable, design.gradient_based.optimizer.objectives.objectives.<index>.observable, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.goal, design.gradient_based.optimizer.objectives.objectives.<index>.goal, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.value, design.gradient_based.optimizer.objectives.objectives.<index>.value, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.value_as_percentage, design.gradient_based.optimizer.objectives.objectives.<index>.value_as_percentage, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.lower_bound, design.gradient_based.optimizer.objectives.objectives.<index>.lower_bound, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.upper_bound, design.gradient_based.optimizer.objectives.objectives.<index>.upper_bound, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.tolerance, design.gradient_based.optimizer.objectives.objectives.<index>.tolerance, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.tolerance_as_percentage, design.gradient_based.optimizer.objectives.objectives.<index>.tolerance_as_percentage
+
+.. _objectives_2_item:
+
+objectives_item
+===============
+
+.. _objectives_2_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`objectives <objectives_2>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`objectives <objectives_2>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.objectives_2_item
+
+.. rubric:: Attributes
+
+========================================================   ========================
+
+Attribute                                                                   Summary
+
+========================================================   ========================
+:ref:`condition <condition_1>`                              Operation condition ID.
+
+:ref:`goal <goal>`                                                            Goal.
+
+:ref:`id <id_2>`                                                           Case ID.
+
+:ref:`lower_bound <lower_bound>`                                       Lower bound.
+
+:ref:`observable <observable_4>`                                        Observable.
+
+:ref:`tolerance <tolerance_9>`                                Constraint tolerance.
+
+:ref:`tolerance_as_percentage <tolerance_as_percentage>`   Tolerance as percentage.
+
+:ref:`upper_bound <upper_bound>`                                       Upper bound.
+
+:ref:`value <value_43>`                                                      Value.
+
+:ref:`value_as_percentage <value_as_percentage>`           Step size as percentage.
+
+========================================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <objectives_2_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.objectives.objectives[0].condition = 1
+   solver_session.settings.design.optimizer.objectives.objectives[0].goal = "increase"  # one of: increase, decrease, step-size, none, equal, bounded
+   solver_session.settings.design.optimizer.objectives.objectives[0].id = 1
+   solver_session.settings.design.optimizer.objectives.objectives[0].lower_bound = 1.0
+   solver_session.settings.design.optimizer.objectives.objectives[0].observable = "name"
+   solver_session.settings.design.optimizer.objectives.objectives[0].tolerance = 1.0
+   solver_session.settings.design.optimizer.objectives.objectives[0].tolerance_as_percentage = True
+   solver_session.settings.design.optimizer.objectives.objectives[0].upper_bound = 1.0
+   solver_session.settings.design.optimizer.objectives.objectives[0].value = 1.0
+   solver_session.settings.design.optimizer.objectives.objectives[0].value_as_percentage = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.include_max_temp_enabled, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets.<index>.include_max_temp_enabled
+
+.. _include_max_temp_enabled:
+
+include_max_temp_enabled
+========================
+
+.. _include_max_temp_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`parameter_estimation_tool <parameter_estimation_tool>`.\ :ref:`thermal_abuse_fitting <thermal_abuse_fitting>`.\ :ref:`test_data_sets <test_data_sets>`\ ``[0]``.\ :ref:`include_max_temp_enabled <include_max_temp_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.include_max_temp_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.test_data_sets[0].include_max_temp_enabled = True
+

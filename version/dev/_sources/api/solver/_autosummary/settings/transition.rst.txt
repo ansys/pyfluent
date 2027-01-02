@@ -1,0 +1,101 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition, setup.models.turbulence.transition, solver_session.settings.setup.models.turbulence.transition.crossflow_transition, setup.models.turbulence.transition.crossflow_transition, solver_session.settings.setup.models.turbulence.transition.critical_reynolds_number_correlation, setup.models.turbulence.transition.critical_reynolds_number_correlation, solver_session.settings.setup.models.turbulence.transition.clambda_scale, setup.models.turbulence.transition.clambda_scale, solver_session.settings.setup.models.turbulence.transition.capg_hightu, setup.models.turbulence.transition.capg_hightu, solver_session.settings.setup.models.turbulence.transition.cfpg_hightu, setup.models.turbulence.transition.cfpg_hightu, solver_session.settings.setup.models.turbulence.transition.capg_lowtu, setup.models.turbulence.transition.capg_lowtu, solver_session.settings.setup.models.turbulence.transition.cfpg_lowtu, setup.models.turbulence.transition.cfpg_lowtu, solver_session.settings.setup.models.turbulence.transition.ctu_hightu, setup.models.turbulence.transition.ctu_hightu, solver_session.settings.setup.models.turbulence.transition.ctu_lowtu, setup.models.turbulence.transition.ctu_lowtu, solver_session.settings.setup.models.turbulence.transition.rec_max, setup.models.turbulence.transition.rec_max, solver_session.settings.setup.models.turbulence.transition.rec_c1, setup.models.turbulence.transition.rec_c1, solver_session.settings.setup.models.turbulence.transition.rec_c2, setup.models.turbulence.transition.rec_c2, solver_session.settings.setup.models.turbulence.transition.cbubble_c1, setup.models.turbulence.transition.cbubble_c1, solver_session.settings.setup.models.turbulence.transition.cbubble_c2, setup.models.turbulence.transition.cbubble_c2, solver_session.settings.setup.models.turbulence.transition.rv1_switch, setup.models.turbulence.transition.rv1_switch, solver_session.settings.setup.models.turbulence.transition.ctu1, setup.models.turbulence.transition.ctu1, solver_session.settings.setup.models.turbulence.transition.ctu2, setup.models.turbulence.transition.ctu2, solver_session.settings.setup.models.turbulence.transition.ctu3, setup.models.turbulence.transition.ctu3, solver_session.settings.setup.models.turbulence.transition.cpg1, setup.models.turbulence.transition.cpg1, solver_session.settings.setup.models.turbulence.transition.cpg2, setup.models.turbulence.transition.cpg2, solver_session.settings.setup.models.turbulence.transition.cpg3, setup.models.turbulence.transition.cpg3, solver_session.settings.setup.models.turbulence.transition.csb, setup.models.turbulence.transition.csb
+
+.. _transition:
+
+transition
+==========
+
+.. _transition_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition <transition>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transition
+
+.. rubric:: Attributes
+
+==================================================================================   =========================================================
+
+Attribute                                                                                                                              Summary
+
+==================================================================================   =========================================================
+:ref:`capg_hightu <capg_hightu>`                                                       The algebraic transition model coefficient CAPG_HIGHTU.
+
+:ref:`capg_lowtu <capg_lowtu>`                                                          The algebraic transition model coefficient CAPG_LOWTU.
+
+:ref:`cbubble_c1 <cbubble_c1>`                                                          The algebraic transition model coefficient CBUBBLE_C1.
+
+:ref:`cbubble_c2 <cbubble_c2>`                                                          The algebraic transition model coefficient CBUBBLE_C2.
+
+:ref:`cfpg_hightu <cfpg_hightu>`                                                       The algebraic transition model coefficient CFPG_HIGHTU.
+
+:ref:`cfpg_lowtu <cfpg_lowtu>`                                                          The algebraic transition model coefficient CFPG_LOWTU.
+
+:ref:`clambda_scale <clambda_scale>`                                                 The algebraic transition model coefficient CLAMBDA_SCALE.
+
+:ref:`cpg1 <cpg1>`                                                                        The intermittency transition model coefficient CPG1.
+
+:ref:`cpg2 <cpg2>`                                                                        The intermittency transition model coefficient CPG2.
+
+:ref:`cpg3 <cpg3>`                                                                        The intermittency transition model coefficient CPG3.
+
+:ref:`critical_reynolds_number_correlation <critical_reynolds_number_correlation>`          The critical Reynolds number correlation function.
+
+:ref:`crossflow_transition <crossflow_transition>`                                                              Crossflow transition settings.
+
+:ref:`csb <csb>`                                                                           The intermittency transition model coefficient CSB.
+
+:ref:`ctu1 <ctu1>`                                                                        The intermittency transition model coefficient CTU1.
+
+:ref:`ctu2 <ctu2>`                                                                        The intermittency transition model coefficient CTU2.
+
+:ref:`ctu3 <ctu3>`                                                                        The intermittency transition model coefficient CTU3.
+
+:ref:`ctu_hightu <ctu_hightu>`                                                          The algebraic transition model coefficient CTU_HIGHTU.
+
+:ref:`ctu_lowtu <ctu_lowtu>`                                                             The algebraic transition model coefficient CTU_LOWTU.
+
+:ref:`rec_c1 <rec_c1>`                                                                      The algebraic transition model coefficient REC_C1.
+
+:ref:`rec_c2 <rec_c2>`                                                                      The algebraic transition model coefficient REC_C2.
+
+:ref:`rec_max <rec_max>`                                                                   The algebraic transition model coefficient REC_MAX.
+
+:ref:`rv1_switch <rv1_switch>`                                                          The algebraic transition model coefficient RV1_SWITCH.
+
+==================================================================================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition.capg_hightu = 1.0
+   solver_session.settings.setup.models.turbulence.transition.capg_lowtu = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cbubble_c1 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cbubble_c2 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cfpg_hightu = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cfpg_lowtu = 1.0
+   solver_session.settings.setup.models.turbulence.transition.clambda_scale = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cpg1 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cpg2 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.cpg3 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.csb = 1.0
+   solver_session.settings.setup.models.turbulence.transition.ctu1 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.ctu2 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.ctu3 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.ctu_hightu = 1.0
+   solver_session.settings.setup.models.turbulence.transition.ctu_lowtu = 1.0
+   solver_session.settings.setup.models.turbulence.transition.rec_c1 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.rec_c2 = 1.0
+   solver_session.settings.setup.models.turbulence.transition.rec_max = 1.0
+   solver_session.settings.setup.models.turbulence.transition.rv1_switch = 1.0
+

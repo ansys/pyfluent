@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.make_periodic, mesh.modify_zones.make_periodic
+
+.. _make_periodic:
+
+make_periodic
+=============
+
+.. _make_periodic_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`make_periodic <make_periodic>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.make_periodic
+
+.. rubric:: Arguments
+
+====================================================================   =====================================================================================================
+
+Argument                                                                                                                                                             Summary
+
+====================================================================   =====================================================================================================
+:ref:`auto_translation <auto_translation>`                                                 Specifies whether to automatically detect the translation vector for periodicity.
+
+:ref:`create <create_1>`                                                                           Specifies whether to create periodic zones or just check for periodicity.
+
+:ref:`deactivated_zones_action <deactivated_zones_action>`                                                                       How affected deactivated zones are handled.
+
+:ref:`direction <direction>`                                           Specifies the translation vector for periodicity. If auto-detection is enabled, this will be ignored.
+
+:ref:`dynamic_zones_action <dynamic_zones_action>`                                                                                   How affected dynamic zones are handled.
+
+:ref:`grid_interfaces_action <grid_interfaces_action>`                                                                             How affected grid interfaces are handled.
+
+:ref:`mesh_manipulation_option <mesh_manipulation_option>`                                         Specifies whether to cancel, proceed, or clean up affected mesh features.
+
+:ref:`overset_interfaces_action <overset_interfaces_action>`                                                                    How affected overset interfaces are handled.
+
+:ref:`rotate_periodic <rotate_periodic>`                                                                   Specifies whether the periodicity is rotational or translational.
+
+:ref:`shadow_zone_name <shadow_zone_name>`                                                                                             Id/name of zone to convert to shadow.
+
+:ref:`shell_conduction_zones_action <shell_conduction_zones_action>`                                                        How affected shell conduction zones are handled.
+
+:ref:`zone_name <zone_name_3>`                                                                                                       Id/name of zone to convert to periodic.
+
+====================================================================   =====================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # mesh_manipulation_option: one of: cancel, proceed, clean-up
+   # dynamic_zones_action: one of: delete-all, keep-all
+   # grid_interfaces_action: one of: delete-all, keep-all
+   # deactivated_zones_action: one of: activate-all, do-not-activate
+   # shell_conduction_zones_action: one of: disable-all, do-not-disable
+   # overset_interfaces_action: one of: delete-all, clear-all, keep-all
+   solver_session.settings.mesh.modify_zones.make_periodic(zone_name="name", shadow_zone_name="name", rotate_periodic=True, create=True, auto_translation=True, direction=[1.0], mesh_manipulation_option="cancel", dynamic_zones_action="delete-all", grid_interfaces_action="delete-all", deactivated_zones_action="activate-all", shell_conduction_zones_action="disable-all", overset_interfaces_action="delete-all")
+

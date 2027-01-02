@@ -1,0 +1,65 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attribute, results.graphics.pathline.<name>.style_attribute, solver_session.settings.results.graphics.pathline.<name>.style_attribute.style, results.graphics.pathline.<name>.style_attribute.style, solver_session.settings.results.graphics.pathline.<name>.style_attribute.line_width, results.graphics.pathline.<name>.style_attribute.line_width, solver_session.settings.results.graphics.pathline.<name>.style_attribute.arrow_space, results.graphics.pathline.<name>.style_attribute.arrow_space, solver_session.settings.results.graphics.pathline.<name>.style_attribute.arrow_scale, results.graphics.pathline.<name>.style_attribute.arrow_scale, solver_session.settings.results.graphics.pathline.<name>.style_attribute.marker_size, results.graphics.pathline.<name>.style_attribute.marker_size, solver_session.settings.results.graphics.pathline.<name>.style_attribute.sphere_size, results.graphics.pathline.<name>.style_attribute.sphere_size, solver_session.settings.results.graphics.pathline.<name>.style_attribute.sphere_lod, results.graphics.pathline.<name>.style_attribute.sphere_lod, solver_session.settings.results.graphics.pathline.<name>.style_attribute.radius, results.graphics.pathline.<name>.style_attribute.radius, solver_session.settings.results.graphics.pathline.<name>.style_attribute.ribbon, results.graphics.pathline.<name>.style_attribute.ribbon
+
+.. _style_attribute:
+
+style_attribute
+===============
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _style_attribute_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.style_attribute
+
+.. rubric:: Attributes
+
+==================================   =============================================================================================
+
+Attribute                                                                                                                  Summary
+
+==================================   =============================================================================================
+:ref:`arrow_scale <arrow_scale>`                                                          The arrow scale for the pathline object.
+
+:ref:`arrow_space <arrow_space>`                                                                             Space between arrows.
+
+:ref:`line_width <line_width>`                                                          Determines the thickness of the pathlines.
+
+:ref:`marker_size <marker_size_1>`                                                Determines the size of the markers in pathlines.
+
+:ref:`radius <radius_5>`                                                                                   Radius style attribute.
+
+:ref:`ribbon <ribbon>`                                                                                             'ribbon' child.
+
+:ref:`sphere_lod <sphere_lod>`       When selected sphere for pathline, set the sphere LOD to adjust the sphere rendering details.
+
+:ref:`sphere_size <sphere_size>`                                                                        Define size of the sphere.
+
+:ref:`style <style_1>`                                                                         Control the style of the pathlines.
+
+==================================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.arrow_scale = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.arrow_space = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.line_width = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.marker_size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.radius = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.sphere_lod = 1
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.sphere_size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attribute.style = "line"  # one of: line, line-arrows, point, sphere, refined-sphere, ribbon, triangle, coarse-cylinder, medium-cylinder, fine-cylinder
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.fixed_value.<name>, design.observables.definitions.fixed_value.<name>, solver_session.settings.design.observables.definitions.fixed_value.<name>.name, design.observables.definitions.fixed_value.<name>.name, solver_session.settings.design.observables.definitions.fixed_value.<name>.fixed_value, design.observables.definitions.fixed_value.<name>.fixed_value, solver_session.settings.design.gradient_based.observables.definitions.fixed_value.<name>, design.gradient_based.observables.definitions.fixed_value.<name>, solver_session.settings.design.gradient_based.observables.definitions.fixed_value.<name>.name, design.gradient_based.observables.definitions.fixed_value.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.fixed_value.<name>.fixed_value, design.gradient_based.observables.definitions.fixed_value.<name>.fixed_value
+
+.. _fixed_value_item:
+
+fixed_value_item
+================
+
+.. _fixed_value_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`fixed_value <fixed_value>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`fixed_value <fixed_value>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fixed_value_item
+
+.. rubric:: Attributes
+
+==================================   ===================
+
+Attribute                                        Summary
+
+==================================   ===================
+:ref:`fixed_value <fixed_value_1>`          Fixed value.
+
+:ref:`name <name_5>`                 Name of the object.
+
+==================================   ===================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <fixed_value_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.fixed_value["name"].fixed_value = 1.0
+   solver_session.settings.design.observables.definitions.fixed_value["name"].name = "name"
+

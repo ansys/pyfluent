@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_wall_evap_cond, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_wall_evap_cond, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_model_coeff, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_sat_prop, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_sat_prop, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_sbm_boiling, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_sbm_boiling, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_boiling_par, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.mt_evap_cond_boiling_par, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_evap_cond_group.boil_adv_settings
+
+.. _mt_evap_cond_group:
+
+mt_evap_cond_group
+==================
+
+.. _mt_evap_cond_group_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_evap_cond_group <mt_evap_cond_group>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_evap_cond_group
+
+.. rubric:: Attributes
+
+================================================================   ======================================================
+
+Attribute                                                                                                         Summary
+
+================================================================   ======================================================
+:ref:`boil_adv_settings <boil_adv_settings>`                          Semi Mechanistic Model advanced boiling parameters.
+
+:ref:`mt_evap_cond_boiling_par <mt_evap_cond_boiling_par>`                                            Boiling parameters.
+
+:ref:`mt_evap_cond_model <mt_evap_cond_model>`                                            Evaporation condensation model.
+
+:ref:`mt_evap_cond_model_coeff <mt_evap_cond_model_coeff>`                                        Evap cond model coeffs.
+
+:ref:`mt_evap_cond_sat_prop <mt_evap_cond_sat_prop>`                                                 Evap cond sat props.
+
+:ref:`mt_evap_cond_sbm_boiling <mt_evap_cond_sbm_boiling>`         Semi-mechanistic wall-boiling model for mixture model.
+
+:ref:`mt_evap_cond_wall_evap_cond <mt_evap_cond_wall_evap_cond>`                          Turn on wall evap cond for H-K.
+
+================================================================   ======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_model = "Lee"  # one of: Lee, Thermal Phase Change, Hertz-Knudsen(Temperature), Hertz-Knudsen(Pressure), Interfacial Heat Flux
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_sbm_boiling = True
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_evap_cond_group.mt_evap_cond_wall_evap_cond = True
+

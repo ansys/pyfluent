@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.options, solution.monitor.residual.options, solver_session.settings.solution.monitor.residual.options.criterion_type, solution.monitor.residual.options.criterion_type, solver_session.settings.solution.monitor.residual.options.n_save, solution.monitor.residual.options.n_save, solver_session.settings.solution.monitor.residual.options.normalize, solution.monitor.residual.options.normalize, solver_session.settings.solution.monitor.residual.options.n_maximize_norms, solution.monitor.residual.options.n_maximize_norms, solver_session.settings.solution.monitor.residual.options.enhanced_continuity_residual, solution.monitor.residual.options.enhanced_continuity_residual, solver_session.settings.solution.monitor.residual.options.residual_values, solution.monitor.residual.options.residual_values, solver_session.settings.solution.monitor.residual.options.print, solution.monitor.residual.options.print, solver_session.settings.solution.monitor.residual.options.plot, solution.monitor.residual.options.plot, solver_session.settings.solution.monitor.residual.options.n_display, solution.monitor.residual.options.n_display
+
+.. _options_13:
+
+options
+=======
+
+.. _options_13_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`options <options_13>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_13
+
+.. rubric:: Attributes
+
+==================================================================   ==============================================================================================
+
+Attribute                                                                                                                                                   Summary
+
+==================================================================   ==============================================================================================
+:ref:`criterion_type <criterion_type>`                                                                                                  Convergence criterion type.
+
+:ref:`enhanced_continuity_residual <enhanced_continuity_residual>`   Specifies whether to scale the continuity residuals locally based on the enhanced formulation.
+
+:ref:`n_display <n_display>`                                                                               The number of most recent residuals to display in plots.
+
+:ref:`n_maximize_norms <n_maximize_norms>`                                          The number of iterations through which normalization factors will be maximized.
+
+:ref:`n_save <n_save>`                                                                                                   Number of residuals to be saved with data.
+
+:ref:`normalize <normalize_1>`                                                              Specifies whether to normalize residuals in printed and plotted output.
+
+:ref:`plot <plot_1>`                                                                                  Specifies whether residuals will be plotted during iteration.
+
+:ref:`print <print_3>`                                                                                Specifies whether residuals will be printed during iteration.
+
+:ref:`residual_values <residual_values>`                                      Enable/disable scaling of residuals by coefficient sum in printed and plotted output.
+
+==================================================================   ==============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.options.criterion_type = "name"
+   solver_session.settings.solution.monitor.residual.options.enhanced_continuity_residual = True
+   solver_session.settings.solution.monitor.residual.options.n_display = 1
+   solver_session.settings.solution.monitor.residual.options.n_maximize_norms = 1
+   solver_session.settings.solution.monitor.residual.options.n_save = 1
+   solver_session.settings.solution.monitor.residual.options.normalize = True
+   solver_session.settings.solution.monitor.residual.options.plot = True
+   solver_session.settings.solution.monitor.residual.options.print = True
+

@@ -1,0 +1,136 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh, mesh, solver_session.settings.mesh.adapt, mesh.adapt, solver_session.settings.mesh.geometry, mesh.geometry, solver_session.settings.mesh.anisotropic_adaption, mesh.anisotropic_adaption, solver_session.settings.mesh.check_before_solve, mesh.check_before_solve, solver_session.settings.mesh.check_verbosity, mesh.check_verbosity, solver_session.settings.mesh.enhanced_orthogonal_quality, mesh.enhanced_orthogonal_quality, solver_session.settings.mesh.matching_tolerance, mesh.matching_tolerance, solver_session.settings.mesh.modify_zones, mesh.modify_zones, solver_session.settings.mesh.show_periodic_shadow_zones, mesh.show_periodic_shadow_zones, solver_session.settings.mesh.reorder, mesh.reorder, solver_session.settings.mesh.repair_improve, mesh.repair_improve, solver_session.settings.mesh.surface_mesh, mesh.surface_mesh, solver_session.settings.mesh.polyhedra, mesh.polyhedra, solver_session.settings.mesh.wall_distance_method, mesh.wall_distance_method
+
+.. _mesh:
+
+mesh
+====
+
+.. _mesh_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mesh
+
+.. rubric:: Attributes
+
+================================================================   ===========================================================================================================
+
+Attribute                                                                                                                                                              Summary
+
+================================================================   ===========================================================================================================
+:ref:`adapt <adapt>`                                                                                                                                      The adaption object.
+
+:ref:`anisotropic_adaption <anisotropic_adaption>`                                                                                            The anisotropic adaption object.
+
+:ref:`check_before_solve <check_before_solve>`                                                      Specifies whether to perform various mesh consistency checks before solve.
+
+:ref:`check_verbosity <check_verbosity>`                           Verbosity output of mesh check and mesh quality. Higher verbosity corresponds to more detailed information.
+
+:ref:`enhanced_orthogonal_quality <enhanced_orthogonal_quality>`                                                                    Enable enhanced orthogonal quality method.
+
+:ref:`geometry <geometry_1>`                                                                                                              The mesh geometry management object.
+
+:ref:`matching_tolerance <matching_tolerance>`                                                                     The normalized tolerance used for finding coincident nodes.
+
+:ref:`modify_zones <modify_zones>`                                                                                                                    The modify zones object.
+
+:ref:`polyhedra <polyhedra>`                                                                                                                             The polyhedra object.
+
+:ref:`reorder <reorder>`                                                                                                                            The reorder domain object.
+
+:ref:`repair_improve <repair_improve>`                                                                                                  The repair and improve quality object.
+
+:ref:`show_periodic_shadow_zones <show_periodic_shadow_zones>`                                                         Option to show periodic shadow zones in user interface.
+
+:ref:`surface_mesh <surface_mesh>`                                                                                                                    The surface mesh object.
+
+:ref:`wall_distance_method <wall_distance_method>`                                                                                                       Wall distance method.
+
+================================================================   ===========================================================================================================
+
+.. rubric:: Methods
+
+================================================================   ===========================================================================================
+
+Method                                                                                                                                                 Summary
+
+================================================================   ===========================================================================================
+:ref:`adjacency <adjacency>`                                       Rename options to be performed on selected cell zone(s) and corresponding adjacent face(s).
+
+:ref:`check <check>`                                                                                                  Perform various mesh consistency checks.
+
+:ref:`memory_usage <memory_usage>`                                                                                                   Report solver memory use.
+
+:ref:`mesh_info <mesh_info>`                                                                                                      Print zone information size.
+
+:ref:`quality <quality>`                                                                                                     Perform analysis of mesh quality.
+
+:ref:`redistribute_boundary_layer <redistribute_boundary_layer>`                                                        Enforce growth rate in boundary layer.
+
+:ref:`replace <replace>`                                                                                                    Replace mesh and interpolate data.
+
+:ref:`rotate <rotate>`                                                                                                                        Rotate the mesh.
+
+:ref:`scale <scale>`                                                                        Controls whether to enable mesh scaling along selected directions.
+
+:ref:`size_info <size_info>`                                                                                                                  Print mesh size.
+
+:ref:`smooth_mesh <smooth_mesh>`                                                             Smooth the mesh using quality-based, Laplace or skewness methods.
+
+:ref:`swap_mesh_faces <swap_mesh_faces>`                                                                                                      Swap mesh faces.
+
+:ref:`translate <translate>`                                                                                                               Translate the mesh.
+
+================================================================   ===========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.check_before_solve = True
+   solver_session.settings.mesh.check_verbosity = 1
+   solver_session.settings.mesh.enhanced_orthogonal_quality = True
+   solver_session.settings.mesh.matching_tolerance = 1.0
+   solver_session.settings.mesh.modify_zones = "name"
+   solver_session.settings.mesh.reorder = "name"
+   solver_session.settings.mesh.show_periodic_shadow_zones = True
+   solver_session.settings.mesh.surface_mesh = "name"
+   solver_session.settings.mesh.wall_distance_method = "geometric"  # one of: geometric, transport-eqn
+
+   # renaming_choice: one of: Adjacency, Wildcard, Fluent Naming Convention, Add Suffix, Add Prefix
+   solver_session.settings.mesh.adjacency(cellzones=["name"], adjacent_faces=["name"], rename_cellzones=True, rename_adjacent_face_zones=True, renaming_choice="Adjacency", abbreviate_type=True, exclude_custom_name=True, suffix_prefix="name", from_string="name", to_string="name", rename_shadow_zone=True)
+
+   solver_session.settings.mesh.check()
+
+   solver_session.settings.mesh.memory_usage()
+
+   solver_session.settings.mesh.mesh_info(print_level=1)
+
+   solver_session.settings.mesh.quality()
+
+   solver_session.settings.mesh.redistribute_boundary_layer(zone_name="name", growth_rate=1.0)
+
+   solver_session.settings.mesh.replace(file_name="file-name", zones=True)
+
+   solver_session.settings.mesh.rotate(angle=1.0, origin=[1.0], axis_components=[1.0])
+
+   solver_session.settings.mesh.scale(x_scale=1.0, y_scale=1.0, z_scale=1.0)
+
+   solver_session.settings.mesh.size_info()
+
+   solver_session.settings.mesh.smooth_mesh(type_of_smoothing="name", number_of_iterations=1, relaxation_factor=1.0, percentage_of_cells=1.0, skewness_threshold=1.0)
+
+   solver_session.settings.mesh.swap_mesh_faces()
+
+   solver_session.settings.mesh.translate(offset=[1.0])
+

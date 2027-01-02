@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.magnetic_permeability, setup.materials.fluid.<name>.magnetic_permeability, solver_session.settings.setup.materials.fluid.<name>.magnetic_permeability.option, setup.materials.fluid.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.fluid.<name>.magnetic_permeability.value, setup.materials.fluid.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.solid.<name>.magnetic_permeability, setup.materials.solid.<name>.magnetic_permeability, solver_session.settings.setup.materials.solid.<name>.magnetic_permeability.option, setup.materials.solid.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.solid.<name>.magnetic_permeability.value, setup.materials.solid.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.magnetic_permeability, setup.materials.mixture.<name>.species.volumetric_species.<name>.magnetic_permeability, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.magnetic_permeability.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.magnetic_permeability.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability, setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability.option, setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability.value, setup.materials.mixture.<name>.species.material.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.inert_particle.<name>.magnetic_permeability, setup.materials.inert_particle.<name>.magnetic_permeability, solver_session.settings.setup.materials.inert_particle.<name>.magnetic_permeability.option, setup.materials.inert_particle.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.inert_particle.<name>.magnetic_permeability.value, setup.materials.inert_particle.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.droplet_particle.<name>.magnetic_permeability, setup.materials.droplet_particle.<name>.magnetic_permeability, solver_session.settings.setup.materials.droplet_particle.<name>.magnetic_permeability.option, setup.materials.droplet_particle.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.droplet_particle.<name>.magnetic_permeability.value, setup.materials.droplet_particle.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability, setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.magnetic_permeability.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.magnetic_permeability, setup.materials.particle_mixture.<name>.species.material.<name>.magnetic_permeability, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.magnetic_permeability.option, setup.materials.particle_mixture.<name>.species.material.<name>.magnetic_permeability.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.magnetic_permeability.value, setup.materials.particle_mixture.<name>.species.material.<name>.magnetic_permeability.value
+
+.. _magnetic_permeability:
+
+magnetic_permeability
+=====================
+
+.. _magnetic_permeability_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`inert_particle <inert_particle>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`magnetic_permeability <magnetic_permeability>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.magnetic_permeability
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <magnetic_permeability_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].magnetic_permeability.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].magnetic_permeability.value = 1.0
+

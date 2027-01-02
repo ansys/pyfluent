@@ -1,0 +1,90 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>, results.plot.xy_plot.<name>, solver_session.settings.results.plot.xy_plot.<name>.name, results.plot.xy_plot.<name>.name, solver_session.settings.results.plot.xy_plot.<name>.options, results.plot.xy_plot.<name>.options, solver_session.settings.results.plot.xy_plot.<name>.y_axis_function, results.plot.xy_plot.<name>.y_axis_function, solver_session.settings.results.plot.xy_plot.<name>.x_axis_function, results.plot.xy_plot.<name>.x_axis_function, solver_session.settings.results.plot.xy_plot.<name>.x_axis_data, results.plot.xy_plot.<name>.x_axis_data, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data, results.plot.xy_plot.<name>.y_axis_data, solver_session.settings.results.plot.xy_plot.<name>.surfaces_list, results.plot.xy_plot.<name>.surfaces_list, solver_session.settings.results.plot.xy_plot.<name>.locations, results.plot.xy_plot.<name>.locations, solver_session.settings.results.plot.xy_plot.<name>.option, results.plot.xy_plot.<name>.option, solver_session.settings.results.plot.xy_plot.<name>.plot_direction, results.plot.xy_plot.<name>.plot_direction, solver_session.settings.results.plot.xy_plot.<name>.axes, results.plot.xy_plot.<name>.axes, solver_session.settings.results.plot.xy_plot.<name>.curves, results.plot.xy_plot.<name>.curves
+
+.. _xy_plot_item:
+
+xy_plot_item
+============
+
+.. _xy_plot_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.xy_plot_item
+
+.. rubric:: Attributes
+
+==========================================   ==================================================================================================
+
+Attribute                                                                                                                               Summary
+
+==========================================   ==================================================================================================
+:ref:`axes <axes_1>`                         Contains check buttons that allow you to set abscissa (-axis) or ordinate (-axis) characteristics.
+
+:ref:`curves <curves_1>`                                                                               Line, marker style and color for Curves.
+
+:ref:`locations <locations_5>`                                                                                               'locations' child.
+
+:ref:`name <name_42>`                                                                                                     A name for an object.
+
+:ref:`option <option_84>`                                                                                                  Options for XY-Plot.
+
+:ref:`options <options_23>`                                                                                                    'options' child.
+
+:ref:`plot_direction <plot_direction_1>`                                                                                'plot_direction' child.
+
+:ref:`surfaces_list <surfaces_list>`                                                The planar surface(s) where you want the results displayed.
+
+:ref:`x_axis_data <x_axis_data>`                                                                                   Options for X axis function.
+
+:ref:`x_axis_function <x_axis_function_1>`                                                                         One of the coloring options.
+
+:ref:`y_axis_data <y_axis_data>`                                                                                   Options for Y axis function.
+
+:ref:`y_axis_function <y_axis_function>`                                                                           One of the coloring options.
+
+==========================================   ==================================================================================================
+
+.. rubric:: Methods
+
+========================================   =====================
+
+Method                                                   Summary
+
+========================================   =====================
+:ref:`display <display_16>`                    Display the plot.
+
+:ref:`free_file_data <free_file_data>`           Free file-data.
+
+:ref:`read_from_file <read_from_file_1>`    Read data from file.
+
+:ref:`write_to_file <write_to_file_1>`     Write data to a file.
+
+========================================   =====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].name = "name"
+   solver_session.settings.results.plot.xy_plot["name"].surfaces_list = ["name"]
+   solver_session.settings.results.plot.xy_plot["name"].x_axis_function = "name"
+   solver_session.settings.results.plot.xy_plot["name"].y_axis_function = "name"
+
+   solver_session.settings.results.plot.xy_plot["name"].display()
+
+   solver_session.settings.results.plot.xy_plot["name"].free_file_data(file_data_list=["name"])
+
+   solver_session.settings.results.plot.xy_plot["name"].read_from_file(file_name="file-name")
+
+   solver_session.settings.results.plot.xy_plot["name"].write_to_file(file_name="file-name")
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.material.<name>.diffuse_texture.texture_path, results.graphics.material.<name>.diffuse_texture.texture_path, solver_session.settings.results.graphics.material.<name>.specular_texture.texture_path, results.graphics.material.<name>.specular_texture.texture_path, solver_session.settings.results.graphics.material.<name>.environment_texture.texture_path, results.graphics.material.<name>.environment_texture.texture_path, solver_session.settings.results.graphics.material.<name>.bump_texture.texture_path, results.graphics.material.<name>.bump_texture.texture_path
+
+.. _texture_path:
+
+texture_path
+============
+
+.. _texture_path_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``.\ :ref:`diffuse_texture <diffuse_texture>`.\ :ref:`texture_path <texture_path>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``.\ :ref:`specular_texture <specular_texture>`.\ :ref:`texture_path <texture_path>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``.\ :ref:`environment_texture <environment_texture>`.\ :ref:`texture_path <texture_path>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``.\ :ref:`bump_texture <bump_texture>`.\ :ref:`texture_path <texture_path>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.texture_path
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <texture_path_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material["name"].diffuse_texture.texture_path = "name"
+

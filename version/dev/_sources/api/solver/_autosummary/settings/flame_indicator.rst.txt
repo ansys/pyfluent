@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.combustion.flame_indicator, mesh.adapt.predefined_criteria.combustion.flame_indicator
+
+.. _flame_indicator:
+
+flame_indicator
+===============
+
+.. _flame_indicator_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`combustion <combustion>`.\ :ref:`flame_indicator <flame_indicator>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flame_indicator
+
+.. rubric:: Arguments
+
+========================================================   ====================================================
+
+Argument                                                                                                Summary
+
+========================================================   ====================================================
+:ref:`spark_region_radius <spark_region_radius>`                                Spark region refinement radius.
+
+:ref:`spark_region_refinement <spark_region_refinement>`                Include refinement in the spark region.
+
+:ref:`spark_region_time <spark_region_time>`                               Spark region refinement time period.
+
+:ref:`spark_region_x <spark_region_x>`                           Spark region refinement centroid x-coordinate.
+
+:ref:`spark_region_y <spark_region_y>`                           Spark region refinement centroid y-coordinate.
+
+:ref:`spark_region_z <spark_region_z>`                           Spark region refinement centroid z-coordinate.
+
+:ref:`vortex_indicator <vortex_indicator>`                 Include vorticity detection for the flame indicator.
+
+========================================================   ====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.combustion.flame_indicator(vortex_indicator=True, spark_region_refinement=True, spark_region_time=1.0, spark_region_x=1.0, spark_region_y=1.0, spark_region_z=1.0, spark_region_radius=1.0)
+

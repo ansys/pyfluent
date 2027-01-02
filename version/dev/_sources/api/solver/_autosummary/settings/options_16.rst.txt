@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.options, results.graphics.mesh.<name>.options, solver_session.settings.results.graphics.mesh.<name>.options.nodes, results.graphics.mesh.<name>.options.nodes, solver_session.settings.results.graphics.mesh.<name>.options.edges, results.graphics.mesh.<name>.options.edges, solver_session.settings.results.graphics.mesh.<name>.options.faces, results.graphics.mesh.<name>.options.faces, solver_session.settings.results.graphics.mesh.<name>.options.partitions, results.graphics.mesh.<name>.options.partitions, solver_session.settings.results.graphics.mesh.<name>.options.overset, results.graphics.mesh.<name>.options.overset, solver_session.settings.results.graphics.mesh.<name>.options.gap, results.graphics.mesh.<name>.options.gap
+
+.. _options_16:
+
+options
+=======
+
+.. _options_16_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`options <options_16>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_16
+
+.. rubric:: Attributes
+
+==============================   ===========================================================================
+
+Attribute                                                                                            Summary
+
+==============================   ===========================================================================
+:ref:`edges <edges_1>`                           Enables the display of mesh edges on the selected surfaces.
+
+:ref:`faces <faces_1>`           Enables the display of mesh faces (filled meshes) on the selected surfaces.
+
+:ref:`gap <gap>`                                                                                'gap' child.
+
+:ref:`nodes <nodes>`                                  Enables the display of nodes on the selected surfaces.
+
+:ref:`overset <overset_4>`                  Displays only the solve cells for cases with overset interfaces.
+
+:ref:`partitions <partitions>`                                  Enables the display of partition boundaries.
+
+==============================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].options.edges = True
+   solver_session.settings.results.graphics.mesh["name"].options.faces = True
+   solver_session.settings.results.graphics.mesh["name"].options.gap = True
+   solver_session.settings.results.graphics.mesh["name"].options.nodes = True
+   solver_session.settings.results.graphics.mesh["name"].options.overset = True
+   solver_session.settings.results.graphics.mesh["name"].options.partitions = True
+

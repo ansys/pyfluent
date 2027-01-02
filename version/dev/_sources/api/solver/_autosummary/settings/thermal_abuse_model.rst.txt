@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model, setup.models.battery.advanced_models.thermal_abuse_model, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.enabled, setup.models.battery.advanced_models.thermal_abuse_model.enabled, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.model_type, setup.models.battery.advanced_models.thermal_abuse_model.model_type, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.only_abuse, setup.models.battery.advanced_models.thermal_abuse_model.only_abuse, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation, setup.models.battery.advanced_models.thermal_abuse_model.one_equation, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation, setup.models.battery.advanced_models.thermal_abuse_model.four_equation, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation, setup.models.battery.advanced_models.thermal_abuse_model.n_equation, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.internal_short, setup.models.battery.advanced_models.thermal_abuse_model.internal_short
+
+.. _thermal_abuse_model:
+
+thermal_abuse_model
+===================
+
+.. _thermal_abuse_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_abuse_model
+
+.. rubric:: Attributes
+
+======================================   ===============================================================
+
+Attribute                                                                                        Summary
+
+======================================   ===============================================================
+:ref:`enabled <enabled_35>`                                                  Enable thermal abuse model.
+
+:ref:`four_equation <four_equation>`                                  4-equation abuse model parameters.
+
+:ref:`internal_short <internal_short>`                                 Internal short reaction kinetics.
+
+:ref:`model_type <model_type>`                                                         Abuse model type.
+
+:ref:`n_equation <n_equation>`                                        N-equation abuse model parameters.
+
+:ref:`one_equation <one_equation>`                                  One-equation abuse model parameters.
+
+:ref:`only_abuse <only_abuse>`           Run thermal abuse model only, i.e, battery model is turned off.
+
+======================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.enabled = True
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.model_type = "one-equation-model"  # one of: one-equation-model, four-equation-model, n-equation-model
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.only_abuse = True
+

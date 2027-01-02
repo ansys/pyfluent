@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.automatic_exports.mapdl.<name>.analysis, solution.calculation_activity.automatic_exports.mapdl.<name>.analysis, solver_session.settings.solution.calculation_activity.automatic_exports.nastran.<name>.analysis, solution.calculation_activity.automatic_exports.nastran.<name>.analysis
+
+.. _analysis:
+
+analysis
+========
+
+.. _analysis_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`mapdl <mapdl>`\ ``["name"]``.\ :ref:`analysis <analysis>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`nastran <nastran_1>`\ ``["name"]``.\ :ref:`analysis <analysis>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.analysis
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <analysis_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.automatic_exports.mapdl["name"].analysis = "Structural"  # one of: Structural, Thermal
+

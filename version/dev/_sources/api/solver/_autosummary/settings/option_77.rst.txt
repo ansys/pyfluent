@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.option, results.graphics.pathline.<name>.option, solver_session.settings.results.graphics.pathline.<name>.option.oil_flow, results.graphics.pathline.<name>.option.oil_flow, solver_session.settings.results.graphics.pathline.<name>.option.onzone, results.graphics.pathline.<name>.option.onzone, solver_session.settings.results.graphics.pathline.<name>.option.reverse, results.graphics.pathline.<name>.option.reverse, solver_session.settings.results.graphics.pathline.<name>.option.node_values, results.graphics.pathline.<name>.option.node_values, solver_session.settings.results.graphics.pathline.<name>.option.accuracy_controls, results.graphics.pathline.<name>.option.accuracy_controls, solver_session.settings.results.graphics.pathline.<name>.option.step_size, results.graphics.pathline.<name>.option.step_size, solver_session.settings.results.graphics.pathline.<name>.option.tolerance, results.graphics.pathline.<name>.option.tolerance, solver_session.settings.results.graphics.pathline.<name>.option.relative, results.graphics.pathline.<name>.option.relative, solver_session.settings.results.graphics.pathline.<name>.option.step, results.graphics.pathline.<name>.option.step, solver_session.settings.results.graphics.pathline.<name>.option.skip, results.graphics.pathline.<name>.option.skip, solver_session.settings.results.graphics.pathline.<name>.option.coarsen, results.graphics.pathline.<name>.option.coarsen
+
+.. _option_77:
+
+option
+======
+
+.. _option_77_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`option <option_77>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_77
+
+.. rubric:: Attributes
+
+============================================   =========================================
+
+Attribute                                                                        Summary
+
+============================================   =========================================
+:ref:`accuracy_controls <accuracy_controls>`    Use tolerance or step-size for accuracy.
+
+:ref:`coarsen <coarsen_3>`                                  Coarsen level for pathlines.
+
+:ref:`node_values <node_values_3>`             Enable/Disable Node Values for pathlines.
+
+:ref:`oil_flow <oil_flow_1>`                      Enable/Disable Oil Flow for pathlines.
+
+:ref:`onzone <onzone_1>`                                    On zone from the given list.
+
+:ref:`relative <relative_2>`                      Enable/Disable Relative for pathlines.
+
+:ref:`reverse <reverse_1>`                         Enable/Disable Reverse for pathlines.
+
+:ref:`skip <skip_3>`                                   A number to skip pathline tracks.
+
+:ref:`step <step_1>`                                      Number of steps for pathlines.
+
+:ref:`step_size <step_size_1>`                                                Step size.
+
+:ref:`tolerance <tolerance_5>`                                                Tolerance.
+
+============================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].option.accuracy_controls = True
+   solver_session.settings.results.graphics.pathline["name"].option.coarsen = 1
+   solver_session.settings.results.graphics.pathline["name"].option.node_values = True
+   solver_session.settings.results.graphics.pathline["name"].option.oil_flow = True
+   solver_session.settings.results.graphics.pathline["name"].option.onzone = ["name"]
+   solver_session.settings.results.graphics.pathline["name"].option.relative = True
+   solver_session.settings.results.graphics.pathline["name"].option.reverse = True
+   solver_session.settings.results.graphics.pathline["name"].option.skip = 1
+   solver_session.settings.results.graphics.pathline["name"].option.step = 1
+   solver_session.settings.results.graphics.pathline["name"].option.step_size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].option.tolerance = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.pseudo_time_method.formulation.segregated_solver, solution.methods.pseudo_time_method.formulation.segregated_solver
+
+.. _segregated_solver:
+
+segregated_solver
+=================
+
+.. _segregated_solver_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`pseudo_time_method <pseudo_time_method>`.\ :ref:`formulation <formulation_1>`.\ :ref:`segregated_solver <segregated_solver>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.segregated_solver
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.pseudo_time_method.formulation.segregated_solver = "off"  # one of: off, global-time-step, local-time-step
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.project.simulation.set_as_current, file.project.simulation.set_as_current
+
+.. _set_as_current:
+
+set_as_current
+==============
+
+.. _set_as_current_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`project <project>`.\ :ref:`simulation <simulation>`.\ :ref:`set_as_current <set_as_current>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_as_current
+
+.. rubric:: Arguments
+
+========================================   =======================================
+
+Argument                                                                   Summary
+
+========================================   =======================================
+:ref:`simulation_name <simulation_name>`   Name of the simulation to make current.
+
+========================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.simulation.set_as_current(simulation_name="name")
+

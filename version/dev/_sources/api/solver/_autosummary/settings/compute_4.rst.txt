@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value.compute, solution.cell_registers.<name>.type.field_value.compute, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.range.compute, solution.cell_registers.<name>.type.yplus_star.range.compute, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.range.compute, solution.cell_registers.<name>.type.yplus_ystar.range.compute
+
+.. _compute_4:
+
+compute
+=======
+
+.. _compute_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`compute <compute_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_star <yplus_star>`.\ :ref:`range <range_2>`.\ :ref:`compute <compute_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_ystar <yplus_ystar_1>`.\ :ref:`range <range_2>`.\ :ref:`compute <compute_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <compute_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.compute()
+

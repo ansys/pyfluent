@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models, setup.turbomachinery.models, solver_session.settings.setup.turbomachinery.models.enabled, setup.turbomachinery.models.enabled, solver_session.settings.setup.turbomachinery.models.general_turbo_interface, setup.turbomachinery.models.general_turbo_interface, solver_session.settings.setup.turbomachinery.models.generalized_forces, setup.turbomachinery.models.generalized_forces
+
+.. _models_1:
+
+models
+======
+
+.. _models_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.models_1
+
+.. rubric:: Attributes
+
+========================================================   ========================================================
+
+Attribute                                                                                                   Summary
+
+========================================================   ========================================================
+:ref:`enabled <enabled_68>`                                                      Enable/disable turbo model object.
+
+:ref:`general_turbo_interface <general_turbo_interface>`                      The general turbo interface settings.
+
+:ref:`generalized_forces <generalized_forces>`             Settings for Generalized Forces calculation and objects.
+
+========================================================   ========================================================
+
+.. rubric:: Methods
+
+==================================================   ==========================
+
+Method                                                                  Summary
+
+==================================================   ==========================
+:ref:`export_boundary_mesh <export_boundary_mesh>`   Export boundary mesh file.
+
+==================================================   ==========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.enabled = True
+
+   solver_session.settings.setup.turbomachinery.models.export_boundary_mesh(file_name="mesh.msh.h5", boundary_list=["name"], global_=True)
+

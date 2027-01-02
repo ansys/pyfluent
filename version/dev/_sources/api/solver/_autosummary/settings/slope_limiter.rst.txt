@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter, setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter
+
+.. _slope_limiter:
+
+slope_limiter
+=============
+
+.. _slope_limiter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`interfacial_discretization <interfacial_discretization>`.\ :ref:`slope_limiter <slope_limiter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.slope_limiter
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter.resize(size=1)
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter[0]
+

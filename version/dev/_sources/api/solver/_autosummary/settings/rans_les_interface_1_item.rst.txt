@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>, setup.boundary_conditions.rans_les_interface.<name>, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.name, setup.boundary_conditions.rans_les_interface.<name>.name, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.phase, setup.boundary_conditions.rans_les_interface.<name>.phase, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.adjacent_zone, setup.boundary_conditions.rans_les_interface.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.shadow_zone, setup.boundary_conditions.rans_les_interface.<name>.shadow_zone, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.turbulence, setup.boundary_conditions.rans_les_interface.<name>.turbulence, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.geometry, setup.boundary_conditions.rans_les_interface.<name>.geometry
+
+.. _rans_les_interface_1_item:
+
+rans_les_interface_item
+=======================
+
+.. _rans_les_interface_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`rans_les_interface <rans_les_interface_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rans_les_interface_1_item
+
+.. rubric:: Attributes
+
+====================================   =============================================================
+
+Attribute                                                                                    Summary
+
+====================================   =============================================================
+:ref:`adjacent_zone <adjacent_zone>`             Displays the adjacent cell zone for this face zone.
+
+:ref:`geometry <geometry_8>`                  Allows to change geometry model variables or settings.
+
+:ref:`name <name_5>`                                                             Name of the object.
+
+:ref:`phase <phase_49>`                Provides an object description for phase-specific conditions.
+
+:ref:`shadow_zone <shadow_zone_1>`              Displays the coupled shadow zone for this wall zone.
+
+:ref:`turbulence <turbulence_6>`            Allows to change turbulence model variables or settings.
+
+====================================   =============================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.rans_les_interface["name"].adjacent_zone = "name"
+   solver_session.settings.setup.boundary_conditions.rans_les_interface["name"].name = "name"
+   solver_session.settings.setup.boundary_conditions.rans_les_interface["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.boundary_conditions.rans_les_interface["name"].create_surface()
+
+   solver_session.settings.setup.boundary_conditions.rans_les_interface["name"].display()
+

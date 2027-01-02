@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities, design.utilities, solver_session.settings.design.utilities.expert, design.utilities.expert, solver_session.settings.design.utilities.interpolate, design.utilities.interpolate, solver_session.settings.design.gradient_based.utilities, design.gradient_based.utilities, solver_session.settings.design.gradient_based.utilities.expert, design.gradient_based.utilities.expert, solver_session.settings.design.gradient_based.utilities.interpolate, design.gradient_based.utilities.interpolate
+
+.. _utilities:
+
+utilities
+=========
+
+.. _utilities_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.utilities
+
+.. rubric:: Attributes
+
+==================================   ===============================
+
+Attribute                                                    Summary
+
+==================================   ===============================
+:ref:`expert <expert_14>`                   Expert utilities object.
+
+:ref:`interpolate <interpolate_2>`   Interpolation utilities object.
+
+==================================   ===============================
+
+.. rubric:: Methods
+
+==============================================================   ============================================
+
+Method                                                                                                Summary
+
+==============================================================   ============================================
+:ref:`create_region_clip_surface <create_region_clip_surface>`   Create a surface by clipping other surfaces.
+
+==============================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <utilities_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.interpolate = "name"
+
+   # type: one of: hexahedron, sphere, cylinder
+   # inclusion: one of: inside, outside
+   solver_session.settings.design.utilities.create_region_clip_surface(surface_name="name", type="hexahedron", inclusion="inside", input_coordinates=[1.0], surfaces=["name"])
+

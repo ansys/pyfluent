@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.by_physics_boundary, results.graphics.mesh.<name>.coloring.automatic.by_physics_boundary
+
+.. _by_physics_boundary:
+
+by_physics_boundary
+===================
+
+.. _by_physics_boundary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`coloring <coloring>`.\ :ref:`automatic <automatic>`.\ :ref:`by_physics_boundary <by_physics_boundary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.by_physics_boundary
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].coloring.automatic.by_physics_boundary = True
+

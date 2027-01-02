@@ -1,0 +1,87 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.style_attributes, results.graphics.pathline.<name>.style_attributes, solver_session.settings.results.graphics.pathline.<name>.style_attributes.style, results.graphics.pathline.<name>.style_attributes.style, solver_session.settings.results.graphics.pathline.<name>.style_attributes.line_width, results.graphics.pathline.<name>.style_attributes.line_width, solver_session.settings.results.graphics.pathline.<name>.style_attributes.space_factor, results.graphics.pathline.<name>.style_attributes.space_factor, solver_session.settings.results.graphics.pathline.<name>.style_attributes.scale, results.graphics.pathline.<name>.style_attributes.scale, solver_session.settings.results.graphics.pathline.<name>.style_attributes.width, results.graphics.pathline.<name>.style_attributes.width, solver_session.settings.results.graphics.pathline.<name>.style_attributes.marker_size, results.graphics.pathline.<name>.style_attributes.marker_size, solver_session.settings.results.graphics.pathline.<name>.style_attributes.sphere_size, results.graphics.pathline.<name>.style_attributes.sphere_size, solver_session.settings.results.graphics.pathline.<name>.style_attributes.sphere_detail_lod, results.graphics.pathline.<name>.style_attributes.sphere_detail_lod, solver_session.settings.results.graphics.pathline.<name>.style_attributes.constant, results.graphics.pathline.<name>.style_attributes.constant, solver_session.settings.results.graphics.pathline.<name>.style_attributes.diameter, results.graphics.pathline.<name>.style_attributes.diameter, solver_session.settings.results.graphics.pathline.<name>.style_attributes.size_by, results.graphics.pathline.<name>.style_attributes.size_by, solver_session.settings.results.graphics.pathline.<name>.style_attributes.sphere_scale, results.graphics.pathline.<name>.style_attributes.sphere_scale, solver_session.settings.results.graphics.pathline.<name>.style_attributes.sphere_lod, results.graphics.pathline.<name>.style_attributes.sphere_lod, solver_session.settings.results.graphics.pathline.<name>.style_attributes.field, results.graphics.pathline.<name>.style_attributes.field, solver_session.settings.results.graphics.pathline.<name>.style_attributes.scale_factor, results.graphics.pathline.<name>.style_attributes.scale_factor, solver_session.settings.results.graphics.pathline.<name>.style_attributes.range_sphere, results.graphics.pathline.<name>.style_attributes.range_sphere, solver_session.settings.results.graphics.pathline.<name>.style_attributes.range_ribbon, results.graphics.pathline.<name>.style_attributes.range_ribbon, solver_session.settings.results.graphics.particle_track.<name>.style_attributes, results.graphics.particle_track.<name>.style_attributes, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.style, results.graphics.particle_track.<name>.style_attributes.style, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.line_width, results.graphics.particle_track.<name>.style_attributes.line_width, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.space_factor, results.graphics.particle_track.<name>.style_attributes.space_factor, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.scale, results.graphics.particle_track.<name>.style_attributes.scale, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.width, results.graphics.particle_track.<name>.style_attributes.width, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.marker_size, results.graphics.particle_track.<name>.style_attributes.marker_size, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.sphere_size, results.graphics.particle_track.<name>.style_attributes.sphere_size, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.sphere_detail_lod, results.graphics.particle_track.<name>.style_attributes.sphere_detail_lod, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.constant, results.graphics.particle_track.<name>.style_attributes.constant, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.diameter, results.graphics.particle_track.<name>.style_attributes.diameter, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.size_by, results.graphics.particle_track.<name>.style_attributes.size_by, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.sphere_scale, results.graphics.particle_track.<name>.style_attributes.sphere_scale, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.sphere_lod, results.graphics.particle_track.<name>.style_attributes.sphere_lod, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.field, results.graphics.particle_track.<name>.style_attributes.field, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.scale_factor, results.graphics.particle_track.<name>.style_attributes.scale_factor, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.range_sphere, results.graphics.particle_track.<name>.style_attributes.range_sphere, solver_session.settings.results.graphics.particle_track.<name>.style_attributes.range_ribbon, results.graphics.particle_track.<name>.style_attributes.range_ribbon
+
+.. _style_attributes:
+
+style_attributes
+================
+
+.. _style_attributes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attributes <style_attributes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.style_attributes
+
+.. rubric:: Attributes
+
+============================================   ==========================================
+
+Attribute                                                                         Summary
+
+============================================   ==========================================
+:ref:`constant <constant_1>`                   If Constant Diameter or Variable Diameter.
+
+:ref:`diameter <diameter_4>`                                             Sphere Diameter.
+
+:ref:`field <field_6>`                                Twist By Field variable for Ribbon.
+
+:ref:`line_width <line_width_1>`                                              Line Width.
+
+:ref:`marker_size <marker_size_2>`                                           Marker Size.
+
+:ref:`range_ribbon <range_ribbon>`                      Specifies Range for Ribbon Style.
+
+:ref:`range_sphere <range_sphere>`                      Specifies Range for Sphere Style.
+
+:ref:`scale <scale_6>`                                                             Scale.
+
+:ref:`scale_factor <scale_factor>`                                          Scale Factor.
+
+:ref:`size_by <size_by>`                                  Size by field for Sphere Style.
+
+:ref:`space_factor <space_factor>`                                        Spacing Factor.
+
+:ref:`sphere_detail_lod <sphere_detail_lod>`                               Sphere Detail.
+
+:ref:`sphere_lod <sphere_lod_1>`                                           Sphere Detail.
+
+:ref:`sphere_scale <sphere_scale>`                                          Sphere Scale.
+
+:ref:`sphere_size <sphere_size_1>`                                       Sphere Diameter.
+
+:ref:`style <style_2>`                                                             Style.
+
+:ref:`width <width_2>`                                                             Width.
+
+============================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <style_attributes_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.constant = True
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.diameter = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.field = "name"
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.line_width = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.marker_size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.scale = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.scale_factor = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.size_by = "name"
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.space_factor = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.sphere_detail_lod = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.sphere_lod = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.sphere_scale = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.sphere_size = 1.0
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.style = "name"
+   solver_session.settings.results.graphics.pathline["name"].style_attributes.width = 1.0
+

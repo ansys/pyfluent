@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.interpolate.import_data, design.utilities.interpolate.import_data, solver_session.settings.design.gradient_based.utilities.interpolate.import_data, design.gradient_based.utilities.interpolate.import_data
+
+.. _import_data_1:
+
+import_data
+===========
+
+.. _import_data_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`interpolate <interpolate_2>`.\ :ref:`import_data <import_data_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`interpolate <interpolate_2>`.\ :ref:`import_data <import_data_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_data_1
+
+.. rubric:: Arguments
+
+==============================================   ====================================================================================================
+
+Argument                                                                                                                                      Summary
+
+==============================================   ====================================================================================================
+:ref:`file_name <file_name_62>`                                                                                          Interpolated data file name.
+
+:ref:`memory_id <memory_id>`                                                                      User-defined memory id to stored interpolated data.
+
+:ref:`ok_to_discard_data <ok_to_discard_data>`   Current data has not been saved, including solution data and any report files, animation files, etc.
+
+==============================================   ====================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <import_data_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.interpolate.import_data(memory_id=1, file_name="data-file-name", ok_to_discard_data=True)
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _interpolate_1:
+
+interpolate
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interpolate_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.replace_zone(file_name="file-name", zone_1_name="name", zone_2_name="name", interpolate=True)
+

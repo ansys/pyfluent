@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.methods, solution.controls.contact_solution_controls.methods, solver_session.settings.solution.controls.contact_solution_controls.methods.pv_coupling_controls, solution.controls.contact_solution_controls.methods.pv_coupling_controls, solver_session.settings.solution.controls.contact_solution_controls.methods.gradient_controls, solution.controls.contact_solution_controls.methods.gradient_controls
+
+.. _methods_3:
+
+methods
+=======
+
+.. _methods_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`methods <methods_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.methods_3
+
+.. rubric:: Attributes
+
+==================================================   ===========================================================================
+
+Attribute                                                                                                                Summary
+
+==================================================   ===========================================================================
+:ref:`gradient_controls <gradient_controls>`                                  Gradient method for solver stability and accuracy.
+
+:ref:`pv_coupling_controls <pv_coupling_controls>`   Pressure-velocity coupling method change for solver stability and accuracy.
+
+==================================================   ===========================================================================
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.pybamm_model_settings.reference_capacity, setup.models.battery.pybamm_model_settings.reference_capacity
+
+.. _reference_capacity_1:
+
+reference_capacity
+==================
+
+.. _reference_capacity_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`pybamm_model_settings <pybamm_model_settings>`.\ :ref:`reference_capacity <reference_capacity_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reference_capacity_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.pybamm_model_settings.reference_capacity = 1.0
+

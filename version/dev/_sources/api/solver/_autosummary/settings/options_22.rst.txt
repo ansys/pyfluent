@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.filter_settings.options, results.graphics.particle_track.<name>.filter_settings.options, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.options.option, results.graphics.particle_track.<name>.filter_settings.options.option, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.options.inside, results.graphics.particle_track.<name>.filter_settings.options.inside, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.options.outside, results.graphics.particle_track.<name>.filter_settings.options.outside
+
+.. _options_22:
+
+options
+=======
+
+.. _options_22_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`filter_settings <filter_settings>`.\ :ref:`options <options_22>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_22
+
+.. rubric:: Attributes
+
+========================   =============================
+
+Attribute                                        Summary
+
+========================   =============================
+:ref:`inside <inside_1>`    Enable inside filter option.
+
+:ref:`option <option_2>`                 'option' child.
+
+:ref:`outside <outside>`   Enable outside filter option.
+
+========================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.options.inside = True
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.options.option = "name"
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.options.outside = True
+

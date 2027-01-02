@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.refractive_index, setup.materials.fluid.<name>.refractive_index, solver_session.settings.setup.materials.fluid.<name>.refractive_index.option, setup.materials.fluid.<name>.refractive_index.option, solver_session.settings.setup.materials.fluid.<name>.refractive_index.value, setup.materials.fluid.<name>.refractive_index.value, solver_session.settings.setup.materials.fluid.<name>.refractive_index.gray_band_coefficients, setup.materials.fluid.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.solid.<name>.refractive_index, setup.materials.solid.<name>.refractive_index, solver_session.settings.setup.materials.solid.<name>.refractive_index.option, setup.materials.solid.<name>.refractive_index.option, solver_session.settings.setup.materials.solid.<name>.refractive_index.value, setup.materials.solid.<name>.refractive_index.value, solver_session.settings.setup.materials.solid.<name>.refractive_index.gray_band_coefficients, setup.materials.solid.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index, setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.gray_band_coefficients, setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.refractive_index, setup.materials.mixture.<name>.species.material.<name>.refractive_index, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.refractive_index.option, setup.materials.mixture.<name>.species.material.<name>.refractive_index.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.refractive_index.value, setup.materials.mixture.<name>.species.material.<name>.refractive_index.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.refractive_index.gray_band_coefficients, setup.materials.mixture.<name>.species.material.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.refractive_index, setup.materials.mixture.<name>.refractive_index, solver_session.settings.setup.materials.mixture.<name>.refractive_index.option, setup.materials.mixture.<name>.refractive_index.option, solver_session.settings.setup.materials.mixture.<name>.refractive_index.value, setup.materials.mixture.<name>.refractive_index.value, solver_session.settings.setup.materials.mixture.<name>.refractive_index.gray_band_coefficients, setup.materials.mixture.<name>.refractive_index.gray_band_coefficients
+
+.. _refractive_index:
+
+refractive_index
+================
+
+.. _refractive_index_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.refractive_index
+
+.. rubric:: Attributes
+
+======================================================   ======================================
+
+Attribute                                                                               Summary
+
+======================================================   ======================================
+:ref:`gray_band_coefficients <gray_band_coefficients>`          Gray band coefficient settings.
+
+:ref:`option <option_47>`                                             Material property method.
+
+:ref:`value <value_25>`                                  Constant or expression property value.
+
+======================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <refractive_index_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].refractive_index.gray_band_coefficients = [1.0]
+   solver_session.settings.setup.materials.fluid["name"].refractive_index.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].refractive_index.value = 1.0
+

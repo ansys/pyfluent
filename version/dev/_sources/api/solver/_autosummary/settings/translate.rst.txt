@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.translate, mesh.translate
+
+.. _translate:
+
+translate
+=========
+
+.. _translate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`translate <translate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.translate
+
+.. rubric:: Arguments
+
+========================   ===========================================
+
+Argument                                                       Summary
+
+========================   ===========================================
+:ref:`offset <offset_4>`   The translation offset vector for the mesh.
+
+========================   ===========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.translate(offset=[1.0])
+

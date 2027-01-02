@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.lti_folder_name, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.lti_folder_name, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.user_config, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.user_config, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.min_order, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.min_order, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.max_order, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.max_order, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.rel_error, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.rel_error, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.tolerance_0th_order, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.tolerance_0th_order, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.slope_method, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.slope_method
+
+.. _lti_rom_generation:
+
+lti_rom_generation
+==================
+
+.. _lti_rom_generation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`.\ :ref:`lti_rom_generation <lti_rom_generation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lti_rom_generation
+
+.. rubric:: Attributes
+
+================================================   =================================================
+
+Attribute                                                                                    Summary
+
+================================================   =================================================
+:ref:`lti_folder_name <lti_folder_name>`                                LTI folder file folder name.
+
+:ref:`max_order <max_order>`                       State space model mxn order in the ROM-generaor..
+
+:ref:`min_order <min_order>`                        State space model min order in the ROM-generaor.
+
+:ref:`rel_error <rel_error>`                             Target relative error in the ROM-generaor..
+
+:ref:`slope_method <slope_method>`                  Slope specification method in the ROM-generaor..
+
+:ref:`tolerance_0th_order <tolerance_0th_order>`      Tolerance for 0-th order in the ROM-generaor..
+
+:ref:`user_config <user_config>`                              User user-modified config file in ROM.
+
+================================================   =================================================
+
+.. rubric:: Methods
+
+==============================================   =========================
+
+Method                                                             Summary
+
+==============================================   =========================
+:ref:`run_rom_generation <run_rom_generation>`   Start LTI-ROM generation.
+
+==============================================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.lti_folder_name = "file-name"
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.max_order = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.min_order = 1
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.rel_error = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.slope_method = "no"  # one of: no, calculate, provided
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.tolerance_0th_order = 1.0
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.user_config = True
+
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation.run_rom_generation()
+

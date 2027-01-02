@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics, solution.methods.poor_mesh_robustness.poor_mesh_numerics, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.enable, solution.methods.poor_mesh_robustness.poor_mesh_numerics.enable, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.orthogonal_quality_threshold_enabled, solution.methods.poor_mesh_robustness.poor_mesh_numerics.orthogonal_quality_threshold_enabled, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.orthogonal_quality_threshold, solution.methods.poor_mesh_robustness.poor_mesh_numerics.orthogonal_quality_threshold, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.tangent_skewness_threshold_enabled, solution.methods.poor_mesh_robustness.poor_mesh_numerics.tangent_skewness_threshold_enabled, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.tangent_skewness_threshold, solution.methods.poor_mesh_robustness.poor_mesh_numerics.tangent_skewness_threshold, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.volume_ratio_threshold_enabled, solution.methods.poor_mesh_robustness.poor_mesh_numerics.volume_ratio_threshold_enabled, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.volume_ratio_threshold, solution.methods.poor_mesh_robustness.poor_mesh_numerics.volume_ratio_threshold, solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.boundary_skew_limiter, solution.methods.poor_mesh_robustness.poor_mesh_numerics.boundary_skew_limiter
+
+.. _poor_mesh_numerics_1:
+
+poor_mesh_numerics
+==================
+
+.. _poor_mesh_numerics_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_robustness <poor_mesh_robustness>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.poor_mesh_numerics_1
+
+.. rubric:: Attributes
+
+====================================================================================   ===============================================================================================
+
+Attribute                                                                                                                                                                      Summary
+
+====================================================================================   ===============================================================================================
+:ref:`boundary_skew_limiter <boundary_skew_limiter>`                                   Enable/disable boundary skew limiter for skewed cells adjacent to boundaries and coupled walls.
+
+:ref:`enable <enable_36>`                                                                                                                           Enable/disable poor mesh numerics.
+
+:ref:`orthogonal_quality_threshold <orthogonal_quality_threshold_1>`                                                              Orthogonal quality threshold for poor mesh numerics.
+
+:ref:`orthogonal_quality_threshold_enabled <orthogonal_quality_threshold_enabled_1>`                                    Enable/disable poor mesh numerics based on orthogonal quality.
+
+:ref:`tangent_skewness_threshold <tangent_skewness_threshold_1>`                                                                    Tangent skewness threshold for poor mesh numerics.
+
+:ref:`tangent_skewness_threshold_enabled <tangent_skewness_threshold_enabled_1>`                                  Enable/disable poor mesh numerics based on tangent skewness quality.
+
+:ref:`volume_ratio_threshold <volume_ratio_threshold>`                                                                                  Volume ratio threshold for poor mesh numerics.
+
+:ref:`volume_ratio_threshold_enabled <volume_ratio_threshold_enabled>`                                                Enable/disable poor mesh numerics based on volume ratio quality.
+
+====================================================================================   ===============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.boundary_skew_limiter = True
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.enable = True
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.orthogonal_quality_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.orthogonal_quality_threshold_enabled = True
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.tangent_skewness_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.tangent_skewness_threshold_enabled = True
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.volume_ratio_threshold = 1.0
+   solver_session.settings.solution.methods.poor_mesh_robustness.poor_mesh_numerics.volume_ratio_threshold_enabled = True
+

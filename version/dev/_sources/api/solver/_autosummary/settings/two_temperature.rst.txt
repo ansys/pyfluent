@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.energy.two_temperature, setup.models.energy.two_temperature, solver_session.settings.setup.models.energy.two_temperature.enable, setup.models.energy.two_temperature.enable, solver_session.settings.setup.models.energy.two_temperature.robustness_enhancement, setup.models.energy.two_temperature.robustness_enhancement, solver_session.settings.setup.models.energy.two_temperature.nasa9_enhancement, setup.models.energy.two_temperature.nasa9_enhancement, solver_session.settings.setup.models.energy.two_temperature.set_verbosity, setup.models.energy.two_temperature.set_verbosity, solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation, solver_session.settings.setup.models.energy.two_temperature.expose_system_coupling, setup.models.energy.two_temperature.expose_system_coupling
+
+.. _two_temperature:
+
+two_temperature
+===============
+
+.. _two_temperature_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`energy <energy>`.\ :ref:`two_temperature <two_temperature>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.two_temperature
+
+.. rubric:: Attributes
+
+================================================================================================   =================================================================
+
+Attribute                                                                                                                                                    Summary
+
+================================================================================================   =================================================================
+:ref:`enable <enable_6>`                                                                                                  Enable the two-temperature equation model.
+
+:ref:`expose_system_coupling <expose_system_coupling>`                                                          Expose system coupling in the two-temperature model.
+
+:ref:`nasa9_enhancement <nasa9_enhancement>`                                                       Apply nasa9 robustness enhancements in the two-temperature model.
+
+:ref:`robustness_enhancement <robustness_enhancement>`                                                   Apply robustness enhancements in the two-temperature model.
+
+:ref:`set_verbosity <set_verbosity>`                                                                                         Two-temperature model verbosity option.
+
+:ref:`translational_vibrational_energy_relaxation <translational_vibrational_energy_relaxation>`           Define translational-vibrational energy relaxation model.
+
+================================================================================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.energy.two_temperature.enable = True
+   solver_session.settings.setup.models.energy.two_temperature.expose_system_coupling = True
+   solver_session.settings.setup.models.energy.two_temperature.nasa9_enhancement = True
+   solver_session.settings.setup.models.energy.two_temperature.robustness_enhancement = True
+   solver_session.settings.setup.models.energy.two_temperature.set_verbosity = 1
+

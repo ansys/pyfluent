@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.fluxes.mass_flow, results.report.fluxes.mass_flow
+
+.. _mass_flow_2:
+
+mass_flow
+=========
+
+.. _mass_flow_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`fluxes <fluxes>`.\ :ref:`mass_flow <mass_flow_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mass_flow_2
+
+.. rubric:: Arguments
+
+======================================   ==================================================
+
+Argument                                                                            Summary
+
+======================================   ==================================================
+:ref:`append_data <append_data>`         Specifies whether to append data to existing file.
+
+:ref:`domain <domain_2>`                                                        The domain.
+
+:ref:`file_name <file_name_27>`                      The name you want the file saved with.
+
+:ref:`locations <locations>`                                                    The object.
+
+:ref:`write_to_file <write_to_file_4>`                Specifies whether to write to a file.
+
+:ref:`zones <zones_13>`                                                          Zone name.
+
+======================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.fluxes.mass_flow(domain="name", zones=["name"], locations="name", write_to_file=True, file_name="file-name", append_data=True)
+

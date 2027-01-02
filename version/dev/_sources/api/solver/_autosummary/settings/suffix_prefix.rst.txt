@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _suffix_prefix:
+
+suffix_prefix
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.suffix_prefix
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # renaming_choice: one of: Adjacency, Wildcard, Fluent Naming Convention, Add Suffix, Add Prefix
+   solver_session.settings.mesh.adjacency(cellzones=["name"], adjacent_faces=["name"], rename_cellzones=True, rename_adjacent_face_zones=True, renaming_choice="Adjacency", abbreviate_type=True, exclude_custom_name=True, suffix_prefix="name", from_string="name", to_string="name", rename_shadow_zone=True)
+

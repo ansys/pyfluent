@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.option, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.option, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.heat_transfer_model, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.heat_transfer_model, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.ntu_effectiveness_data, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.ntu_effectiveness_data, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.effectiveness_curve, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.effectiveness_curve
+
+.. _model_data:
+
+model_data
+==========
+
+.. _model_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`model_data <model_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_data
+
+.. rubric:: Attributes
+
+======================================================   ============================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                     Summary
+
+======================================================   ============================================================================================================================================================================================================================
+:ref:`core_porosity_model <core_porosity_model>`                                                                                                                                                                                                           Core porosity model group.
+
+:ref:`effectiveness_curve <effectiveness_curve>`                                                                                            Velocity-effectiveness data for the Simple Effectiveness Model. Active only when the heat transfer model is "Simple Effectiveness Model".
+
+:ref:`heat_transfer_model <heat_transfer_model>`                                                                                                                                                                                               The heat transfer model for this core.
+
+:ref:`ntu_effectiveness_data <ntu_effectiveness_data>`                                                                                                                                                                                          NTU heat transfer effectiveness data.
+
+:ref:`option <option_22>`                                Specifies whether the auxiliary fluid inlet temperature is fixed ("fixed-inlet-temperature") or the total heat rejected is fixed ("fixed-heat-rejection"). Read-only when connectivity chains or multiple cores are present.
+
+======================================================   ============================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.heat_transfer_model = "name"
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.option = "fixed-inlet-temperature"  # one of: fixed-inlet-temperature, fixed-heat-rejection
+

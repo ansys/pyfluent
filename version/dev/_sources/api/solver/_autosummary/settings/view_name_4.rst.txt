@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _view_name_4:
+
+view_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.view_name_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # view_name: one of: stored-view, current-view, key-frames
+   solver_session.settings.results.animations.playback.view_mode(view_name="stored-view")
+

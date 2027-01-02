@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _option:
+
+option
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # option: one of: mesh, results, combined
+   solver_session.settings.file.export.fieldview_unstruct_surfaces(option="mesh", file_name="file-name", surfaces=["name"], quantities=["name"])
+

@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.display, results.graphics.display
+
+.. _display_14:
+
+display
+=======
+
+.. _display_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`display <display_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_14
+
+.. rubric:: Methods
+
+======================================   =========================================================
+
+Method                                                                                     Summary
+
+======================================   =========================================================
+:ref:`hsf_file <hsf_file>`               Display hoops stream file data to active graphics window.
+
+:ref:`surface_cells <surface_cells_1>`                   Draw the cells on the specified surfaces.
+
+:ref:`surface_mesh <surface_mesh_2>`              Draw the mesh defined by the specified surfaces.
+
+:ref:`zone_mesh <zone_mesh>`                        Draw the mesh defined by specified face zones.
+
+======================================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.display.hsf_file(file_name="file-name")
+
+   solver_session.settings.results.graphics.display.surface_cells(surface_cell_names_ids=["name"])
+
+   solver_session.settings.results.graphics.display.surface_mesh(surface_names=["name"])
+
+   solver_session.settings.results.graphics.display.zone_mesh(zone_names=["name"])
+
+   solver_session.settings.results.graphics.display = "name"
+

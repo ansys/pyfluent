@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.copy_displacement, setup.dynamic_mesh.options.periodic_displacements.copy_displacement
+
+.. _copy_displacement:
+
+copy_displacement
+=================
+
+.. _copy_displacement_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`copy_displacement <copy_displacement>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.copy_displacement
+
+.. rubric:: Arguments
+
+================================================   ======================================
+
+Argument                                                                          Summary
+
+================================================   ======================================
+:ref:`new_name <new_name_3>`                            Name for the copied displacement.
+
+:ref:`source_displacement <source_displacement>`   Name of the displacement to copy from.
+
+================================================   ======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.copy_displacement(source_displacement="name", new_name="name")
+

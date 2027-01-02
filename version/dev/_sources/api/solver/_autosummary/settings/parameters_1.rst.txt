@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.minimum_flow_to_face_area_ratio, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.minimum_flow_to_face_area_ratio, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.entrance_loss_coefficient, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.entrance_loss_coefficient, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.exit_loss_coefficient, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.exit_loss_coefficient, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.gas_side_surface_area, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.gas_side_surface_area, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.minimum_cross_section_flow_area, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.minimum_cross_section_flow_area, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.core_friction_coefficient, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.core_friction_coefficient, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.core_friction_exponent, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.model_data.core_porosity_model.porosity_models.<name>.parameters.core_friction_exponent
+
+.. _parameters_1:
+
+parameters
+==========
+
+.. _parameters_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`model_data <model_data>`.\ :ref:`core_porosity_model <core_porosity_model>`.\ :ref:`porosity_models <porosity_models>`\ ``["name"]``.\ :ref:`parameters <parameters_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_1
+
+.. rubric:: Attributes
+
+========================================================================   ==============================================
+
+Attribute                                                                                                         Summary
+
+========================================================================   ==============================================
+:ref:`core_friction_coefficient <core_friction_coefficient>`                      Core friction factor coefficient (f_a).
+
+:ref:`core_friction_exponent <core_friction_exponent>`                               Core friction factor exponent (f_b).
+
+:ref:`entrance_loss_coefficient <entrance_loss_coefficient>`               Entrance (contraction) loss coefficient (k_c).
+
+:ref:`exit_loss_coefficient <exit_loss_coefficient>`                             Exit (expansion) loss coefficient (k_e).
+
+:ref:`gas_side_surface_area <gas_side_surface_area>`                                    Air-side (gas-side) surface area.
+
+:ref:`minimum_cross_section_flow_area <minimum_cross_section_flow_area>`                 Minimum cross-section flow area.
+
+:ref:`minimum_flow_to_face_area_ratio <minimum_flow_to_face_area_ratio>`         Minimum flow-to-face area ratio (sigma).
+
+========================================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.core_friction_coefficient = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.core_friction_exponent = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.entrance_loss_coefficient = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.exit_loss_coefficient = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.gas_side_surface_area = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.minimum_cross_section_flow_area = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].model_data.core_porosity_model.porosity_models["name"].parameters.minimum_flow_to_face_area_ratio = 1.0
+

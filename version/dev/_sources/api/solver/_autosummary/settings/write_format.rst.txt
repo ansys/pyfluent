@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _write_format:
+
+write_format
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_format
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # write_format: one of: video, picture-files
+   solver_session.settings.results.graphics.pulse.write(object_name="name", write_format="video", file_name="name")
+

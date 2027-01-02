@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings.advanced, setup.boundary_conditions.settings.advanced, solver_session.settings.setup.boundary_conditions.settings.advanced.delay_model_change_update, setup.boundary_conditions.settings.advanced.delay_model_change_update, solver_session.settings.setup.boundary_conditions.settings.advanced.batch_thread_update, setup.boundary_conditions.settings.advanced.batch_thread_update
+
+.. _advanced_3:
+
+advanced
+========
+
+.. _advanced_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`.\ :ref:`advanced <advanced_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advanced_3
+
+.. rubric:: Attributes
+
+============================================================   ===========================
+
+Attribute                                                                          Summary
+
+============================================================   ===========================
+:ref:`batch_thread_update <batch_thread_update>`               Batch thread update option.
+
+:ref:`delay_model_change_update <delay_model_change_update>`     Model change call update.
+
+============================================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.advanced.batch_thread_update = True
+   solver_session.settings.setup.boundary_conditions.settings.advanced.delay_model_change_update = True
+

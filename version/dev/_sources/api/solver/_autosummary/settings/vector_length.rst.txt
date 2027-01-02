@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.vector_settings.vector_length, results.graphics.particle_track.<name>.vector_settings.vector_length, solver_session.settings.results.graphics.particle_track.<name>.vector_settings.vector_length.option, results.graphics.particle_track.<name>.vector_settings.vector_length.option, solver_session.settings.results.graphics.particle_track.<name>.vector_settings.vector_length.constant_length, results.graphics.particle_track.<name>.vector_settings.vector_length.constant_length, solver_session.settings.results.graphics.particle_track.<name>.vector_settings.vector_length.variable_length, results.graphics.particle_track.<name>.vector_settings.vector_length.variable_length
+
+.. _vector_length:
+
+vector_length
+=============
+
+.. _vector_length_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`vector_settings <vector_settings>`.\ :ref:`vector_length <vector_length>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.vector_length
+
+.. rubric:: Attributes
+
+========================================   ==============================================================
+
+Attribute                                                                                         Summary
+
+========================================   ==============================================================
+:ref:`constant_length <constant_length>`                                         'constant_length' child.
+
+:ref:`option <option_82>`                  Vector length, only applicable if constant length is selected.
+
+:ref:`variable_length <variable_length>`                                         'variable_length' child.
+
+========================================   ==============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].vector_settings.vector_length.constant_length = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].vector_settings.vector_length.option = "name"
+   solver_session.settings.results.graphics.particle_track["name"].vector_settings.vector_length.variable_length = "name"
+

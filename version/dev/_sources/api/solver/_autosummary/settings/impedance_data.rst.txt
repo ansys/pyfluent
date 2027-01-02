@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.impedance_data_fitting.impedance_data, setup.general.impedance_data_fitting.impedance_data
+
+.. _impedance_data:
+
+impedance_data
+==============
+
+.. _impedance_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`impedance_data_fitting <impedance_data_fitting>`.\ :ref:`impedance_data <impedance_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.impedance_data
+
+.. rubric:: Arguments
+
+============================================   =====================================================================
+
+Argument                                                                                                     Summary
+
+============================================   =====================================================================
+:ref:`fitted_data_file <fitted_data_file>`                 Output file for fitted data. Leave empty to skip writing.
+
+:ref:`input_file <input_file>`                                Path to the experimental specific impedance data file.
+
+:ref:`pole_residue_file <pole_residue_file>`   Output file for pole/residue parameters. Leave empty to skip writing.
+
+============================================   =====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.impedance_data(input_file="data-file-name", pole_residue_file="data-file-name", fitted_data_file="data-file-name")
+

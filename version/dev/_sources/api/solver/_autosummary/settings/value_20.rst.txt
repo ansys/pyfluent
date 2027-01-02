@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.cht_model_settings.tab_elec_current.value, setup.models.battery.cht_model_settings.tab_elec_current.value
+
+.. _value_20:
+
+value
+=====
+
+.. _value_20_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`cht_model_settings <cht_model_settings>`.\ :ref:`tab_elec_current <tab_elec_current>`.\ :ref:`value <value_20>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_20
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.cht_model_settings.tab_elec_current.value = 1.0
+

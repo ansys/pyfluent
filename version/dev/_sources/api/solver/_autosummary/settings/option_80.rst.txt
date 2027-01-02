@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.option, results.graphics.particle_track.<name>.option, solver_session.settings.results.graphics.particle_track.<name>.option.free_stream_particles, results.graphics.particle_track.<name>.option.free_stream_particles, solver_session.settings.results.graphics.particle_track.<name>.option.wall_film_particles, results.graphics.particle_track.<name>.option.wall_film_particles, solver_session.settings.results.graphics.particle_track.<name>.option.track_pdf_particles, results.graphics.particle_track.<name>.option.track_pdf_particles, solver_session.settings.results.graphics.particle_track.<name>.option.track_single_particle_stream, results.graphics.particle_track.<name>.option.track_single_particle_stream, solver_session.settings.results.graphics.particle_track.<name>.option.skip, results.graphics.particle_track.<name>.option.skip, solver_session.settings.results.graphics.particle_track.<name>.option.coarsen, results.graphics.particle_track.<name>.option.coarsen
+
+.. _option_80:
+
+option
+======
+
+.. _option_80_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`option <option_80>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_80
+
+.. rubric:: Attributes
+
+====================================================================   ====================================
+
+Attribute                                                                                           Summary
+
+====================================================================   ====================================
+:ref:`coarsen <coarsen_5>`                                               Coarsen level for Particle Tracks.
+
+:ref:`free_stream_particles <free_stream_particles_1>`                               Free stream particles.
+
+:ref:`skip <skip_5>`                                                      A number to skip particle tracks.
+
+:ref:`track_pdf_particles <track_pdf_particles_1>`                          Track pdf particles for tracks.
+
+:ref:`track_single_particle_stream <track_single_particle_stream_1>`   Enable track single particle stream.
+
+:ref:`wall_film_particles <wall_film_particles_1>`                                     Wall film particles.
+
+====================================================================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].option.coarsen = 1
+   solver_session.settings.results.graphics.particle_track["name"].option.free_stream_particles = True
+   solver_session.settings.results.graphics.particle_track["name"].option.skip = 1
+   solver_session.settings.results.graphics.particle_track["name"].option.track_pdf_particles = True
+   solver_session.settings.results.graphics.particle_track["name"].option.wall_film_particles = True
+

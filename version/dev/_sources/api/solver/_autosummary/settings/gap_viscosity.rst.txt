@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.sponge_layer.gap_viscosity, setup.gap_model.gap_regions.<name>.flow_modeling.sponge_layer.gap_viscosity
+
+.. _gap_viscosity:
+
+gap_viscosity
+=============
+
+.. _gap_viscosity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_modeling <flow_modeling>`.\ :ref:`sponge_layer <sponge_layer>`.\ :ref:`gap_viscosity <gap_viscosity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gap_viscosity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.sponge_layer.gap_viscosity = 1.0
+

@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.display_options, solution.cell_registers.<name>.display_options, solver_session.settings.solution.cell_registers.<name>.display_options.draw_mesh, solution.cell_registers.<name>.display_options.draw_mesh, solver_session.settings.solution.cell_registers.<name>.display_options.filled, solution.cell_registers.<name>.display_options.filled, solver_session.settings.solution.cell_registers.<name>.display_options.marker, solution.cell_registers.<name>.display_options.marker, solver_session.settings.solution.cell_registers.<name>.display_options.marker_symbol, solution.cell_registers.<name>.display_options.marker_symbol, solver_session.settings.solution.cell_registers.<name>.display_options.marker_size, solution.cell_registers.<name>.display_options.marker_size, solver_session.settings.solution.cell_registers.<name>.display_options.wireframe, solution.cell_registers.<name>.display_options.wireframe, solver_session.settings.solution.cell_registers.<name>.display_options.color, solution.cell_registers.<name>.display_options.color
+
+.. _display_options:
+
+display_options
+===============
+
+.. _display_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`display_options <display_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_options
+
+.. rubric:: Attributes
+
+====================================   ==============================================================================
+
+Attribute                                                                                                     Summary
+
+====================================   ==============================================================================
+:ref:`color <color_3>`                                                      The display color for this cell register.
+
+:ref:`draw_mesh <draw_mesh>`                   Specifies whether the mesh is displayed along with this cell register.
+
+:ref:`filled <filled>`                 Specifies whether the displayed cell register is filled with the chosen color.
+
+:ref:`marker <marker_1>`                         Specifies whether the cell register is displayed as a marker symbol.
+
+:ref:`marker_size <marker_size>`                                      The display symbol size for this cell register.
+
+:ref:`marker_symbol <marker_symbol>`                                The display marker symbol for this cell register.
+
+:ref:`wireframe <wireframe>`                    Specifies whether the cell register is displayed as a wireframe mesh.
+
+====================================   ==============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].display_options.color = "name"
+   solver_session.settings.solution.cell_registers["name"].display_options.draw_mesh = True
+   solver_session.settings.solution.cell_registers["name"].display_options.filled = True
+   solver_session.settings.solution.cell_registers["name"].display_options.marker = True
+   solver_session.settings.solution.cell_registers["name"].display_options.marker_size = 1.0
+   solver_session.settings.solution.cell_registers["name"].display_options.marker_symbol = "name"
+   solver_session.settings.solution.cell_registers["name"].display_options.wireframe = True
+

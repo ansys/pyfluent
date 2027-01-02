@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _absolute_tolerance_2:
+
+absolute_tolerance
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.absolute_tolerance_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.auto_options.add_local_tolerance(use_length_factor=True, relative_length_factor=1.0, absolute_tolerance=1.0, zones=["name"])
+

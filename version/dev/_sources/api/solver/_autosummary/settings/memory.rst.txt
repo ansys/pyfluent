@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.memory, setup.user_defined.memory, solver_session.settings.setup.user_defined.memory.memory_locations, setup.user_defined.memory.memory_locations, solver_session.settings.setup.user_defined.memory.memory_node_locations, setup.user_defined.memory.memory_node_locations, solver_session.settings.setup.user_defined.memory.zone_based_udm, setup.user_defined.memory.zone_based_udm, solver_session.settings.setup.user_defined.memory.udm_zone_ids, setup.user_defined.memory.udm_zone_ids
+
+.. _memory:
+
+memory
+======
+
+.. _memory_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`memory <memory>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.memory
+
+.. rubric:: Attributes
+
+====================================================   ============================================
+
+Attribute                                                                                   Summary
+
+====================================================   ============================================
+:ref:`memory_locations <memory_locations>`                 Number of user-defined memory locations.
+
+:ref:`memory_node_locations <memory_node_locations>`                               The memory size.
+
+:ref:`udm_zone_ids <udm_zone_ids>`                                                    The zone IDs.
+
+:ref:`zone_based_udm <zone_based_udm>`                 Enable/disable zone based memory allocation.
+
+====================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.memory.memory_locations = 1
+   solver_session.settings.setup.user_defined.memory.memory_node_locations = 1
+   solver_session.settings.setup.user_defined.memory.udm_zone_ids = ["name"]
+   solver_session.settings.setup.user_defined.memory.zone_based_udm = True
+

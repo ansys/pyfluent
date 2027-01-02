@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.tracking, setup.models.discrete_phase.numerics.tracking, solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control, setup.models.discrete_phase.numerics.tracking.accuracy_control, solver_session.settings.setup.models.discrete_phase.numerics.tracking.option, setup.models.discrete_phase.numerics.tracking.option, solver_session.settings.setup.models.discrete_phase.numerics.tracking.low_order_scheme, setup.models.discrete_phase.numerics.tracking.low_order_scheme, solver_session.settings.setup.models.discrete_phase.numerics.tracking.high_order_scheme, setup.models.discrete_phase.numerics.tracking.high_order_scheme
+
+.. _tracking_1:
+
+tracking
+========
+
+.. _tracking_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`tracking <tracking_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tracking_1
+
+.. rubric:: Attributes
+
+============================================   ==============================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                             Summary
+
+============================================   ==============================================================================================================================================================================
+:ref:`accuracy_control <accuracy_control>`                                                                                                                Controls automatic numerical accuracy control of particle tracking.
+
+:ref:`high_order_scheme <high_order_scheme>`   Selects a higher-order integration method for improved trajectory accuracy in strongly curved or gradient-dominated flows. Available options are: trapezoidal and runge-kutta.
+
+:ref:`low_order_scheme <low_order_scheme>`                                        Selects a lower-order method for robust and computationally cheaper tracking in simple flows. Available options are: implicit and analytic.
+
+:ref:`option <option_32>`                                                                                                 Selects the particle tracking scheme. Low-order and higher-order integration schemes are available.
+
+============================================   ==============================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.high_order_scheme = "name"
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.low_order_scheme = "name"
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.option = "name"
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.transient_post_processing.compare_results, transient_post_processing.compare_results
+
+.. _compare_results:
+
+compare_results
+===============
+
+.. _compare_results_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`transient_post_processing <transient_post_processing>`.\ :ref:`compare_results <compare_results>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compare_results
+
+.. rubric:: Arguments
+
+==============================   =======================================
+
+Argument                                                         Summary
+
+==============================   =======================================
+:ref:`compare <compare>`                   Object for result comparison.
+
+:ref:`data_file1 <data_file1>`    First data file for result comparison.
+
+:ref:`data_file2 <data_file2>`   Second data file for result comparison.
+
+==============================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.compare_results(data_file1="name", data_file2="name", compare="name")
+

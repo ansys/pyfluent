@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.method, design.sensitivity_analysis.controls.stabilization.second_scheme.method
+
+.. _method_24:
+
+method
+======
+
+.. _method_24_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`second_scheme <second_scheme>`.\ :ref:`method <method_24>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method_24
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.method = "residual-minimization"  # one of: residual-minimization
+

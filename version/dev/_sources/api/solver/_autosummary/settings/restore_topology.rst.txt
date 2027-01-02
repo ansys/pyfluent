@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.restore_topology, setup.physics.restore_topology
+
+.. _restore_topology:
+
+restore_topology
+================
+
+.. _restore_topology_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`restore_topology <restore_topology>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.restore_topology
+
+.. rubric:: Arguments
+
+====================   =======================
+
+Argument                               Summary
+
+====================   =======================
+:ref:`state <state>`   Physics topology state.
+
+====================   =======================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.restore_topology(state="name")
+

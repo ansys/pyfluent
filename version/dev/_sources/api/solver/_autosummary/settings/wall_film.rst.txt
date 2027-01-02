@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.wall_film, setup.models.discrete_phase.physical_models.wall_film, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer, setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.include_convective_heat_transfer, setup.models.discrete_phase.physical_models.wall_film.include_convective_heat_transfer, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.film_movement, setup.models.discrete_phase.physical_models.wall_film.film_movement, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.hydraulic_pressure_enabled, setup.models.discrete_phase.physical_models.wall_film.hydraulic_pressure_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.film_adds_to_dpm_concentration, setup.models.discrete_phase.physical_models.wall_film.film_adds_to_dpm_concentration, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.temperature_limiter, setup.models.discrete_phase.physical_models.wall_film.temperature_limiter, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.lwf_continuity_formulation, setup.models.discrete_phase.physical_models.wall_film.lwf_continuity_formulation, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.enable_caloric_film_temperature, setup.models.discrete_phase.physical_models.wall_film.enable_caloric_film_temperature
+
+.. _wall_film:
+
+wall_film
+=========
+
+.. _wall_film_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`wall_film <wall_film>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_film
+
+.. rubric:: Attributes
+
+==========================================================================   =============================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                          Summary
+
+==========================================================================   =============================================================================================================================================================
+:ref:`convective_heat_transfer <convective_heat_transfer>`                                                                                                                                    Configures wall film heat transfer modeling.
+
+:ref:`enable_caloric_film_temperature <enable_caloric_film_temperature>`              Uses caloric formulation for wall film temperature. Required when temperature-dependence of specific heat significantly affects film energy balance.
+
+:ref:`film_adds_to_dpm_concentration <film_adds_to_dpm_concentration>`                                                                                                          Includes wall film mass in DPM concentration calculations.
+
+:ref:`film_movement <film_movement>`                                                                                                                                                                 Configures wall film particle motion.
+
+:ref:`hydraulic_pressure_enabled <hydraulic_pressure_enabled>`                                                                Includes the hydraulic pressure (spreading term) in Lagrangian Wall Film particle acceleration calculations.
+
+:ref:`include_convective_heat_transfer <include_convective_heat_transfer>`                                                                                                Enables convection and conduction in film-to-wall heat transfer.
+
+:ref:`lwf_continuity_formulation <lwf_continuity_formulation>`               Configures the wall film continuity equation. Solves a surface continuity equation for wall film thickness evolution, important for realistic film spreading.
+
+:ref:`temperature_limiter <temperature_limiter>`                                                                                                                                                Configures wall film temperature limiters.
+
+==========================================================================   =============================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.enable_caloric_film_temperature = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.film_adds_to_dpm_concentration = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.hydraulic_pressure_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.include_convective_heat_transfer = True
+

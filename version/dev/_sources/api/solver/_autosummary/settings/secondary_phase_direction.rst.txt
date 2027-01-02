@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, setup.physics.boundaries.velocity_inlet.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction, setup.boundary_conditions.velocity_inlet.<name>.momentum.secondary_phase_velocity_inputs.secondary_phase_direction
+
+.. _secondary_phase_direction:
+
+secondary_phase_direction
+=========================
+
+.. _secondary_phase_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`secondary_phase_velocity_inputs <secondary_phase_velocity_inputs>`.\ :ref:`secondary_phase_direction <secondary_phase_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`secondary_phase_velocity_inputs <secondary_phase_velocity_inputs>`.\ :ref:`secondary_phase_direction <secondary_phase_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`secondary_phase_velocity_inputs <secondary_phase_velocity_inputs>`.\ :ref:`secondary_phase_direction <secondary_phase_direction>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`secondary_phase_velocity_inputs <secondary_phase_velocity_inputs>`.\ :ref:`secondary_phase_direction <secondary_phase_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.secondary_phase_direction
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <secondary_phase_direction_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.secondary_phase_velocity_inputs.secondary_phase_direction.list_properties(object_at=1)
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.secondary_phase_velocity_inputs.secondary_phase_direction.resize(size=1)
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.secondary_phase_velocity_inputs.secondary_phase_direction[0]
+

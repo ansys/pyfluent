@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.premix, setup.models.species.partially_premixed_model_options.premix, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.turbulence_chemistry_interaction, setup.models.species.partially_premixed_model_options.premix.turbulence_chemistry_interaction, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.flame_speed_model, setup.models.species.partially_premixed_model_options.premix.flame_speed_model, solver_session.settings.setup.models.species.partially_premixed_model_options.premix.variance_settings, setup.models.species.partially_premixed_model_options.premix.variance_settings
+
+.. _premix:
+
+premix
+======
+
+.. _premix_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`premix <premix>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.premix
+
+.. rubric:: Attributes
+
+==========================================================================   =================================
+
+Attribute                                                                                              Summary
+
+==========================================================================   =================================
+:ref:`flame_speed_model <flame_speed_model>`                                   Turbulence Flame Speed Options.
+
+:ref:`turbulence_chemistry_interaction <turbulence_chemistry_interaction>`   Turbulence-Chemistry Interaction.
+
+:ref:`variance_settings <variance_settings>`                                                Variance Settings.
+
+==========================================================================   =================================
+

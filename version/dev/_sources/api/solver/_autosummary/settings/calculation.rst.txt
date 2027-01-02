@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.calculation, design.sensitivity_analysis.calculation, solver_session.settings.design.sensitivity_analysis.calculation.iteration_count, design.sensitivity_analysis.calculation.iteration_count, solver_session.settings.design.sensitivity_analysis.calculation.initialize_stabilization, design.sensitivity_analysis.calculation.initialize_stabilization, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities, design.sensitivity_analysis.calculation.calculation_activities
+
+.. _calculation:
+
+calculation
+===========
+
+.. _calculation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`calculation <calculation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calculation
+
+.. rubric:: Attributes
+
+==========================================================   ========================================
+
+Attribute                                                                                     Summary
+
+==========================================================   ========================================
+:ref:`calculation_activities <calculation_activities>`             The calculation activities object.
+
+:ref:`initialize_stabilization <initialize_stabilization>`   The stabilization initialization object.
+
+:ref:`iteration_count <iteration_count>`                                Number of adjoint iterations.
+
+==========================================================   ========================================
+
+.. rubric:: Methods
+
+================================   =====================================================
+
+Method                                                                           Summary
+
+================================   =====================================================
+:ref:`calculate <calculate_1>`                    Start evaluating the adjoint solution.
+
+:ref:`initialize <initialize_2>`   Initialize adjoint solution and stabilization scheme.
+
+:ref:`interrupt <interrupt_2>`                        Interrupt the adjoint calculation.
+
+================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.calculation.initialize_stabilization = "name"
+   solver_session.settings.design.sensitivity_analysis.calculation.iteration_count = 1
+
+   solver_session.settings.design.sensitivity_analysis.calculation.calculate()
+
+   solver_session.settings.design.sensitivity_analysis.calculation.initialize()
+
+   solver_session.settings.design.sensitivity_analysis.calculation.interrupt()
+

@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models, setup.models.discrete_phase.physical_models, solver_session.settings.setup.models.discrete_phase.physical_models.particle_radiation_enabled, setup.models.discrete_phase.physical_models.particle_radiation_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces, setup.models.discrete_phase.physical_models.particle_forces, solver_session.settings.setup.models.discrete_phase.physical_models.erosion_accretion_enabled, setup.models.discrete_phase.physical_models.erosion_accretion_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.erosion_accretion_rate_accumulation_enabled, setup.models.discrete_phase.physical_models.erosion_accretion_rate_accumulation_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.pressure_dependent_boiling, setup.models.discrete_phase.physical_models.pressure_dependent_boiling, solver_session.settings.setup.models.discrete_phase.physical_models.temperature_dependent_latent_heat, setup.models.discrete_phase.physical_models.temperature_dependent_latent_heat, solver_session.settings.setup.models.discrete_phase.physical_models.twoway_turb_coupl_enabled, setup.models.discrete_phase.physical_models.twoway_turb_coupl_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.secondary_breakup_enabled, setup.models.discrete_phase.physical_models.secondary_breakup_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement, setup.models.discrete_phase.physical_models.volume_displacement, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film, setup.models.discrete_phase.physical_models.wall_film
+
+.. _physical_models:
+
+physical_models
+===============
+
+.. _physical_models_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.physical_models
+
+.. rubric:: Attributes
+
+================================================================================================   ====================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                       Summary
+
+================================================================================================   ====================================================================================================================================================================================================================
+:ref:`erosion_accretion_enabled <erosion_accretion_enabled>`                                                                                                                                                                                      Enables modeling of wall erosion or accretion due to particle impact.
+
+:ref:`erosion_accretion_rate_accumulation_enabled <erosion_accretion_rate_accumulation_enabled>`                                                                                                                                                 Accumulates erosion and accretion rates over multiple tracking passes.
+
+:ref:`particle_forces <particle_forces>`                                                           Configures and enables forces acting on particles. Force models are critical in flows with strong gradients, ~%shear, buoyancy, or temperature differences where secondary forces significantly affect trajectories.
+
+:ref:`particle_radiation_enabled <particle_radiation_enabled>`                                                                                                                                                                                           Enables interaction between particles and the radiation model.
+
+:ref:`pressure_dependent_boiling <pressure_dependent_boiling>`                                                                                                                                                                                               For pressure-dependent boiling, the boiling temperature is
+
+:ref:`secondary_breakup_enabled <secondary_breakup_enabled>`                                                                                                                    Enables droplet breakup due to aerodynamic forces. Essential in high Weber-number flows where aerodynamic forces can fragment droplets.
+
+:ref:`temperature_dependent_latent_heat <temperature_dependent_latent_heat>`                                                                                                                                                                   This option includes the droplet temperature effects on the latent heat,
+
+:ref:`twoway_turb_coupl_enabled <twoway_turb_coupl_enabled>`                                                                                                                                                                                           Enables modulation of carrier-phase turbulence due to particles.
+
+:ref:`volume_displacement <volume_displacement>`                                                                                      Configures fluid displacement effects due to particle volume. Relevant for dense particle loading where particle volume fraction affects fluid continuity and momentum equations.
+
+:ref:`wall_film <wall_film>`                                                                                                                                                                                                      Controls physical modeling and numerical treatment of the Lagrangian thin-film model.
+
+================================================================================================   ====================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.erosion_accretion_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.erosion_accretion_rate_accumulation_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_radiation_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.pressure_dependent_boiling = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.secondary_breakup_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.temperature_dependent_latent_heat = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.twoway_turb_coupl_enabled = True
+

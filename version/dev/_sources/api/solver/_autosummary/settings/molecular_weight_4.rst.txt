@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.molecular_weight, setup.materials.fluid.<name>.molecular_weight, solver_session.settings.setup.materials.fluid.<name>.molecular_weight.option, setup.materials.fluid.<name>.molecular_weight.option, solver_session.settings.setup.materials.fluid.<name>.molecular_weight.value, setup.materials.fluid.<name>.molecular_weight.value, solver_session.settings.setup.materials.fluid.<name>.molecular_weight.rgp_table, setup.materials.fluid.<name>.molecular_weight.rgp_table, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight, setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight.rgp_table, setup.materials.mixture.<name>.species.volumetric_species.<name>.molecular_weight.rgp_table, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.molecular_weight, setup.materials.mixture.<name>.species.material.<name>.molecular_weight, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.molecular_weight.option, setup.materials.mixture.<name>.species.material.<name>.molecular_weight.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.molecular_weight.value, setup.materials.mixture.<name>.species.material.<name>.molecular_weight.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.molecular_weight.rgp_table, setup.materials.mixture.<name>.species.material.<name>.molecular_weight.rgp_table
+
+.. _molecular_weight_4:
+
+molecular_weight
+================
+
+.. _molecular_weight_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`molecular_weight <molecular_weight_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`molecular_weight <molecular_weight_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`molecular_weight <molecular_weight_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.molecular_weight_4
+
+.. rubric:: Attributes
+
+============================   ======================================
+
+Attribute                                                     Summary
+
+============================   ======================================
+:ref:`option <option_47>`                   Material property method.
+
+:ref:`rgp_table <rgp_table>`                      RGP Table Data Set.
+
+:ref:`value <value_25>`        Constant or expression property value.
+
+============================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <molecular_weight_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].molecular_weight.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].molecular_weight.rgp_table = "name"
+   solver_session.settings.setup.materials.fluid["name"].molecular_weight.value = 1.0
+

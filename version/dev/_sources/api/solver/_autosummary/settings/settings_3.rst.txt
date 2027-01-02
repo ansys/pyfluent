@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.layering.settings, setup.dynamic_mesh.methods.layering.settings, solver_session.settings.setup.dynamic_mesh.methods.layering.settings.split_factor, setup.dynamic_mesh.methods.layering.settings.split_factor, solver_session.settings.setup.dynamic_mesh.methods.layering.settings.collapse_factor, setup.dynamic_mesh.methods.layering.settings.collapse_factor, solver_session.settings.setup.dynamic_mesh.methods.layering.settings.constant_height, setup.dynamic_mesh.methods.layering.settings.constant_height
+
+.. _settings_3:
+
+settings
+========
+
+.. _settings_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`layering <layering>`.\ :ref:`settings <settings_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_3
+
+.. rubric:: Attributes
+
+========================================   ========================================================================================
+
+Attribute                                                                                                                   Summary
+
+========================================   ========================================================================================
+:ref:`collapse_factor <collapse_factor>`                                    The factor determining when to collapse dynamic layers.
+
+:ref:`constant_height <constant_height>`   Enable/disable layering based on constant height, else layering based on constant ratio.
+
+:ref:`split_factor <split_factor>`                                             The factor determining when to split dynamic layers.
+
+========================================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.layering.settings.collapse_factor = 1.0
+   solver_session.settings.setup.dynamic_mesh.methods.layering.settings.constant_height = True
+   solver_session.settings.setup.dynamic_mesh.methods.layering.settings.split_factor = 1.0
+

@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.injection_thread, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.injection_thread, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.coupled, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.coupled, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.extraction_thread, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.extraction_thread, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.uniform, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.uniform, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.injection_hole_count, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.injection_hole_count, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.discrete_ext, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.discrete_ext, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.static, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.static, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.formulation, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.formulation, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.cht_coupling, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.cht_coupling, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.holes_setup, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.holes_setup, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.static_setup, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.static_setup
+
+.. _injection_1_item:
+
+injection_item
+==============
+
+.. _injection_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`model_setup <model_setup>`.\ :ref:`injection <injection_1>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injection_1_item
+
+.. rubric:: Attributes
+
+==================================================   ===================================================================
+
+Attribute                                                                                                        Summary
+
+==================================================   ===================================================================
+:ref:`cht_coupling <cht_coupling>`                                                    Enable CHT heat transfer coupling.
+
+:ref:`coupled <coupled>`                                                                     Injection wall is coupled?.
+
+:ref:`discrete_ext <discrete_ext>`                                                         Discrete on extraction side?.
+
+:ref:`dynamic_setup <dynamic_setup>`                                             Configures the dynamic injection holes.
+
+:ref:`extraction_thread <extraction_thread>`                                                         The wall zone name.
+
+:ref:`formulation <formulation>`                     Mass flow rate formulation (0 [incompressible]; 1 [compressible]):.
+
+:ref:`holes_setup <holes_setup>`                                Configures the layout and properties of injection holes.
+
+:ref:`injection_hole_count <injection_hole_count>`                                        The number of injection holes.
+
+:ref:`injection_thread <injection_thread>`                                                           The wall zone name.
+
+:ref:`static <static>`                                                                                Static injection?.
+
+:ref:`static_setup <static_setup>`                                Configures the static injection method and properties.
+
+:ref:`uniform <uniform>`                                                                     Injection wall is uniform?.
+
+==================================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].cht_coupling = True
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].coupled = True
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].discrete_ext = True
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].extraction_thread = "name"
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].formulation = "Incompressible"  # one of: Incompressible, Compressible
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].injection_hole_count = 1
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].injection_thread = "name"
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].static = "Static"  # one of: Static, Dynamic
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].uniform = "Uniform"  # one of: Uniform, Discrete
+

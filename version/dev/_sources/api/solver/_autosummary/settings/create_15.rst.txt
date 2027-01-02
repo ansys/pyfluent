@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.turbo_description.create, setup.turbomachinery.turbo_description.create
+
+.. _create_15:
+
+create
+======
+
+.. _create_15_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`turbo_description <turbo_description>`.\ :ref:`create <create_15>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_15
+
+.. rubric:: Arguments
+
+============================================================   ===================================================================================================================
+
+Argument                                                                                                                                                                   Summary
+
+============================================================   ===================================================================================================================
+:ref:`autofill_from_turbo_setup <autofill_from_turbo_setup>`   When enabled, automatically fill properties of turbomachine description from the Turbo Setup data (workflow/state).
+
+:ref:`component_type <component_type>`                                                     Type of turbomachine component. This determines the default naming convention for rows.
+
+:ref:`number_of_rows <number_of_rows>`                                                                                                Number of rows (stages) in the turbomachine.
+
+============================================================   ===================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # component_type: one of: Axial Compressor, Radial Compressor, Axial Turbine, Radial Turbine
+   solver_session.settings.setup.turbomachinery.turbo_description.create(autofill_from_turbo_setup=True, component_type="Axial Compressor", number_of_rows=1)
+

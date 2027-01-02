@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _bulk_secondary_phase_edge_length:
+
+bulk_secondary_phase_edge_length
+================================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bulk_secondary_phase_edge_length
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.multiphase.vof_to_dpm_advanced(bulk_secondary_phase_edge_length=1.0, interface_refinement_edge_length=1.0, secondary_phase_refinement_volume=1.0, vof_interface_refinement_volume=1.0, secondary_phase_coarsening_volume=1.0)
+

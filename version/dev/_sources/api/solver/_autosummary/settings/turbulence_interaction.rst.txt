@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.turbulence_interaction, setup.models.species.nox.turbulence_interaction, solver_session.settings.setup.models.species.nox.turbulence_interaction.enable, setup.models.species.nox.turbulence_interaction.enable, solver_session.settings.setup.models.species.nox.turbulence_interaction.pdf_mode, setup.models.species.nox.turbulence_interaction.pdf_mode, solver_session.settings.setup.models.species.nox.turbulence_interaction.pdf_points, setup.models.species.nox.turbulence_interaction.pdf_points, solver_session.settings.setup.models.species.nox.turbulence_interaction.type_of_pdf, setup.models.species.nox.turbulence_interaction.type_of_pdf, solver_session.settings.setup.models.species.nox.turbulence_interaction.temperature_variance, setup.models.species.nox.turbulence_interaction.temperature_variance, solver_session.settings.setup.models.species.nox.turbulence_interaction.tmax_option, setup.models.species.nox.turbulence_interaction.tmax_option, solver_session.settings.setup.models.species.nox.turbulence_interaction.local_tmax_factor, setup.models.species.nox.turbulence_interaction.local_tmax_factor, solver_session.settings.setup.models.species.nox.turbulence_interaction.species, setup.models.species.nox.turbulence_interaction.species, solver_session.settings.setup.models.species.nox.turbulence_interaction.tmax, setup.models.species.nox.turbulence_interaction.tmax
+
+.. _turbulence_interaction:
+
+turbulence_interaction
+======================
+
+.. _turbulence_interaction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`turbulence_interaction <turbulence_interaction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence_interaction
+
+.. rubric:: Attributes
+
+==================================================   ======================================
+
+Attribute                                                                           Summary
+
+==================================================   ======================================
+:ref:`enable <enable_11>`                            Enable/disable turbulence interaction.
+
+:ref:`local_tmax_factor <local_tmax_factor>`                             Local tmax factor.
+
+:ref:`pdf_mode <pdf_mode>`                                                   Pdf mode type.
+
+:ref:`pdf_points <pdf_points>`                                        Number of PDF points.
+
+:ref:`species <species_3>`                                                    Species name.
+
+:ref:`temperature_variance <temperature_variance>`                    Temperature variance.
+
+:ref:`tmax <tmax>`                                                             Tmax in [K].
+
+:ref:`tmax_option <tmax_option>`                                               Tmax option.
+
+:ref:`type_of_pdf <type_of_pdf>`                                                  Pdf type.
+
+==================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.enable = True
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.local_tmax_factor = 1.0
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.pdf_mode = "temperature"  # one of: temperature, temperature/species, mixture-fraction
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.pdf_points = 1
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.species = "name"
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.temperature_variance = "algebraic"  # one of: algebraic, transported
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.tmax = 1.0
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.tmax_option = "global-tmax"  # one of: global-tmax, local-tmax-factor, specified-tmax, user-defined
+   solver_session.settings.setup.models.species.nox.turbulence_interaction.type_of_pdf = "beta"  # one of: beta, gaussian, dqmom
+

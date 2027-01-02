@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.residual, solution.cell_registers.<name>.type.residual, solver_session.settings.solution.cell_registers.<name>.type.residual.equation_for_residual, solution.cell_registers.<name>.type.residual.equation_for_residual, solver_session.settings.solution.cell_registers.<name>.type.residual.threshold, solution.cell_registers.<name>.type.residual.threshold
+
+.. _residual_1:
+
+residual
+========
+
+.. _residual_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`residual <residual_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.residual_1
+
+.. rubric:: Attributes
+
+====================================================   =================================================================
+
+Attribute                                                                                                        Summary
+
+====================================================   =================================================================
+:ref:`equation_for_residual <equation_for_residual>`               The equation for register marking based on residuals.
+
+:ref:`threshold <threshold_4>`                         The percentage threshold for register marking based on residuals.
+
+====================================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.residual.equation_for_residual = "name"
+   solver_session.settings.solution.cell_registers["name"].type.residual.threshold = 1.0
+

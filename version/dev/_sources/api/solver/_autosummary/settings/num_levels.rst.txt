@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _num_levels:
+
+num_levels
+==========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.num_levels
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.usd_export_via_connector(output_usd_path="file-name", surface_names=["name"], object_name="name", colormap_name="name", num_levels=1, min_value=1.0, max_value=1.0, node_values=True, field_name="name")
+

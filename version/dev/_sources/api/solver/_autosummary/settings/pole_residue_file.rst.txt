@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _pole_residue_file:
+
+pole_residue_file
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pole_residue_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.absorption_data(input_file="data-file-name", pole_residue_file="data-file-name", fitted_data_file="data-file-name")
+

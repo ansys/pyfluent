@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value.option.between_std_dev.lower, solution.cell_registers.<name>.type.field_value.option.between_std_dev.lower, solver_session.settings.solution.cell_registers.<name>.type.field_value.option.outside_std_dev.lower, solution.cell_registers.<name>.type.field_value.option.outside_std_dev.lower
+
+.. _lower_1:
+
+lower
+=====
+
+.. _lower_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`option <option_68>`.\ :ref:`between_std_dev <between_std_dev>`.\ :ref:`lower <lower_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`option <option_68>`.\ :ref:`outside_std_dev <outside_std_dev>`.\ :ref:`lower <lower_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lower_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <lower_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.option.between_std_dev.lower = 1.0
+

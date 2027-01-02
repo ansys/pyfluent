@@ -1,0 +1,26 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _dispy_field:
+
+dispy_field
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dispy_field
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # dispx_type: one of: constant, profile
+   # dispy_type: one of: constant, profile
+   # dispz_type: one of: constant, profile
+   # imagx_type: one of: constant, profile
+   # imagy_type: one of: constant, profile
+   # imagz_type: one of: constant, profile
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.create(name="name", ct_id=1, wt_id=[1], autofill=True, mode_shape_prof="name", cmplx=True, dispx_type="constant", dispx_udf=True, dispx_prof="name", dispx_field="name", dispx_value=1.0, dispy_type="constant", dispy_udf=True, dispy_prof="name", dispy_field="name", dispy_value=1.0, dispz_type="constant", dispz_udf=True, dispz_prof="name", dispz_field="name", dispz_value=1.0, imagx_type="constant", imagx_udf=True, imagx_prof="name", imagx_field="name", imagx_value=1.0, imagy_type="constant", imagy_udf=True, imagy_prof="name", imagy_field="name", imagy_value=1.0, imagz_type="constant", imagz_udf=True, imagz_prof="name", imagz_field="name", imagz_value=1.0, norm=True, scalar_field=1, fourier_decomp=True, ibfreq=1, harmonic=1)
+

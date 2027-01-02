@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.fmu_model_settings.energy_source_active.<name>, setup.models.battery.fmu_model_settings.energy_source_active.<name>
+
+.. _energy_source_active_1_item:
+
+energy_source_active_item
+=========================
+
+.. _energy_source_active_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`fmu_model_settings <fmu_model_settings>`.\ :ref:`energy_source_active <energy_source_active_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.energy_source_active_1_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.fmu_model_settings.energy_source_active["name"] = "name"
+

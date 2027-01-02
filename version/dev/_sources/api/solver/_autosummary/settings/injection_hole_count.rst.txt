@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.injection_hole_count, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.injection_hole_count
+
+.. _injection_hole_count:
+
+injection_hole_count
+====================
+
+.. deprecated:: Ansys Fluent 2026 R1
+
+.. _injection_hole_count_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`model_setup <model_setup>`.\ :ref:`injection <injection_1>`\ ``[0]``.\ :ref:`injection_hole_count <injection_hole_count>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injection_hole_count
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].injection_hole_count = 1
+

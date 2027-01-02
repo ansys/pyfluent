@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.eload_condition.echem_stop_criterion.max_voltage, setup.models.battery.eload_condition.echem_stop_criterion.max_voltage
+
+.. _max_voltage:
+
+max_voltage
+===========
+
+.. _max_voltage_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`.\ :ref:`echem_stop_criterion <echem_stop_criterion>`.\ :ref:`max_voltage <max_voltage>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_voltage
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.eload_condition.echem_stop_criterion.max_voltage = 1.0
+

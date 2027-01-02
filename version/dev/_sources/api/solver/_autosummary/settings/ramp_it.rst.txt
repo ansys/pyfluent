@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _ramp_it:
+
+ramp_it
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ramp_it
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.solution_steering.settings(explicit_relaxation=1.0, initial_iterations=1, pre_iterations=1, cfl_update_frequency=1, cfl_start=1.0, cfl_max=1.0, ramp=True, ramp_it=1)
+

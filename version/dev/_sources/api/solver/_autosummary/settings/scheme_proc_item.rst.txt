@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc.<name>, parameter_workspace.parameters.input_parameters.scheme_proc.<name>, solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc.<name>.name, parameter_workspace.parameters.input_parameters.scheme_proc.<name>.name, solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc.<name>.value, parameter_workspace.parameters.input_parameters.scheme_proc.<name>.value, solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc.<name>.apply_function, parameter_workspace.parameters.input_parameters.scheme_proc.<name>.apply_function
+
+.. _scheme_proc_item:
+
+scheme_proc_item
+================
+
+.. _scheme_proc_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`input_parameters <input_parameters_1>`.\ :ref:`scheme_proc <scheme_proc>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scheme_proc_item
+
+.. rubric:: Attributes
+
+======================================   ====================================================================
+
+Attribute                                                                                             Summary
+
+======================================   ====================================================================
+:ref:`apply_function <apply_function>`   Applies a Scheme function to update the input parameter dynamically.
+
+:ref:`name <name_5>`                                                                      Name of the object.
+
+:ref:`value <value_44>`                          Sets the current value for the Scheme-based Input Parameter.
+
+======================================   ====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc["name"].apply_function = "name"
+   solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc["name"].name = "name"
+   solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc["name"].value = 1.0
+

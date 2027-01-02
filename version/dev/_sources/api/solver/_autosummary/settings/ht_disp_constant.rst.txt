@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group.dispersed_heat_coeff.ht_disp_constant, setup.models.multiphase.phase_interaction.heat_transfer_list.<index>.ht_two_resistance_group.dispersed_heat_coeff.ht_disp_constant
+
+.. _ht_disp_constant:
+
+ht_disp_constant
+================
+
+.. _ht_disp_constant_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`heat_transfer_list <heat_transfer_list>`\ ``[0]``.\ :ref:`ht_two_resistance_group <ht_two_resistance_group>`.\ :ref:`dispersed_heat_coeff <dispersed_heat_coeff>`.\ :ref:`ht_disp_constant <ht_disp_constant>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ht_disp_constant
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.heat_transfer_list[0].ht_two_resistance_group.dispersed_heat_coeff.ht_disp_constant = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.a_cathode_i0, setup.models.sofc.electrochemistry.exchange_current.a_cathode_i0
+
+.. _a_cathode_i0:
+
+a_cathode_i0
+============
+
+.. _a_cathode_i0_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`.\ :ref:`exchange_current <exchange_current>`.\ :ref:`a_cathode_i0 <a_cathode_i0>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.a_cathode_i0
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrochemistry.exchange_current.a_cathode_i0 = 1.0
+

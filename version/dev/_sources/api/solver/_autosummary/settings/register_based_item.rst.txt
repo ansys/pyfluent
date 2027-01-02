@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>, solution.calculation_activity.poor_mesh_numerics.register_based.<name>, solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>.name, solution.calculation_activity.poor_mesh_numerics.register_based.<name>.name, solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>.register, solution.calculation_activity.poor_mesh_numerics.register_based.<name>.register, solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>.frequency, solution.calculation_activity.poor_mesh_numerics.register_based.<name>.frequency, solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>.active, solution.calculation_activity.poor_mesh_numerics.register_based.<name>.active, solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>.verbosity, solution.calculation_activity.poor_mesh_numerics.register_based.<name>.verbosity, solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based.<name>.monitor, solution.calculation_activity.poor_mesh_numerics.register_based.<name>.monitor
+
+.. _register_based_item:
+
+register_based_item
+===================
+
+.. _register_based_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics_2>`.\ :ref:`register_based <register_based>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.register_based_item
+
+.. rubric:: Attributes
+
+===============================   ================================================================================================
+
+Attribute                                                                                                                  Summary
+
+===============================   ================================================================================================
+:ref:`active <active_2>`                                         Enable the application of this definition for poor mesh numerics.
+
+:ref:`frequency <frequency_8>`    Define the frequency at which cells in the register are marked for poor mesh numerics treatment.
+
+:ref:`monitor <monitor_3>`                                                                                        'monitor' child.
+
+:ref:`name <name_43>`                                                                  The name of the dynamic poor mesh register.
+
+:ref:`register <register_5>`                                                  The register to which poor mesh numerics is applied.
+
+:ref:`verbosity <verbosity_21>`        The verbosity of the console messages printed about this definition for poor mesh numerics.
+
+===============================   ================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based["name"].active = True
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based["name"].monitor = "name"
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based["name"].name = "name"
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based["name"].register = "name"
+   solver_session.settings.solution.calculation_activity.poor_mesh_numerics.register_based["name"].verbosity = 1
+

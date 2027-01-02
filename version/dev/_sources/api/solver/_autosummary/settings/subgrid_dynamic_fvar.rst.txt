@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.les.subgrid_dynamic_fvar, setup.models.turbulence.les.subgrid_dynamic_fvar
+
+.. _subgrid_dynamic_fvar:
+
+subgrid_dynamic_fvar
+====================
+
+.. _subgrid_dynamic_fvar_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`les <les>`.\ :ref:`subgrid_dynamic_fvar <subgrid_dynamic_fvar>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.subgrid_dynamic_fvar
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.les.subgrid_dynamic_fvar = True
+

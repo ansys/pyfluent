@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.input_parameters, parameter_workspace.parameters.input_parameters, solver_session.settings.parameter_workspace.parameters.input_parameters.scheme_proc, parameter_workspace.parameters.input_parameters.scheme_proc, solver_session.settings.parameter_workspace.parameters.input_parameters.udf_side, parameter_workspace.parameters.input_parameters.udf_side, solver_session.settings.parameter_workspace.parameters.input_parameters.expression, parameter_workspace.parameters.input_parameters.expression
+
+.. _input_parameters_1:
+
+input_parameters
+================
+
+.. _input_parameters_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`input_parameters <input_parameters_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.input_parameters_1
+
+.. rubric:: Attributes
+
+================================   ==========================================================
+
+Attribute                                                                             Summary
+
+================================   ==========================================================
+:ref:`expression <expression_8>`   Accesses input parameters defined using named expressions.
+
+:ref:`scheme_proc <scheme_proc>`                     Use input parameter in scheme-procedure.
+
+:ref:`udf_side <udf_side>`                                 Use input parameter in solver-udf.
+
+================================   ==========================================================
+
+.. rubric:: Methods
+
+====================   ==========================
+
+Method                                    Summary
+
+====================   ==========================
+:ref:`list <list_6>`   List all input parameters.
+
+====================   ==========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.input_parameters.list()
+

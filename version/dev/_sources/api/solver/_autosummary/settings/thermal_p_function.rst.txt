@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.turbulence_expert.thermal_p_function, setup.models.turbulence.turbulence_expert.thermal_p_function
+
+.. _thermal_p_function:
+
+thermal_p_function
+==================
+
+.. _thermal_p_function_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`turbulence_expert <turbulence_expert>`.\ :ref:`thermal_p_function <thermal_p_function>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_p_function
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.turbulence_expert.thermal_p_function = True
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _username_1:
+
+username
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.username_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.network.spawn_node(hostname="name", username="name")
+

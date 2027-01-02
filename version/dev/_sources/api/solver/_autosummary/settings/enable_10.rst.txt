@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.enable, setup.models.species.nox.enable
+
+.. _enable_10:
+
+enable
+======
+
+.. _enable_10_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`enable <enable_10>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_10
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.enable = True
+

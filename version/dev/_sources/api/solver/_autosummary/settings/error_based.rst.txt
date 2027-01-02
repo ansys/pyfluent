@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based, mesh.adapt.predefined_criteria.aerodynamics.error_based
+
+.. _error_based:
+
+error_based
+===========
+
+.. _error_based_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`aerodynamics <aerodynamics>`.\ :ref:`error_based <error_based>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.error_based
+
+.. rubric:: Methods
+
+==============================================================   ========================================================================================================================================
+
+Method                                                                                                                                                                                            Summary
+
+==============================================================   ========================================================================================================================================
+:ref:`combined_hessian_indicator <combined_hessian_indicator>`   Define cell registers and settings suitable for adaption using the combined Hessian indicator of the primitive variables and turbulence.
+
+:ref:`goal_based_error_indicator <goal_based_error_indicator>`                                             Define cell registers and settings suitable for adaption using the goal based error indicator.
+
+:ref:`mach_hessian_indicator <mach_hessian_indicator>`                                                         Define cell registers and settings suitable for adaption using the Mach Hessian indicator.
+
+:ref:`pressure_hessian_indicator <pressure_hessian_indicator>`                                             Define cell registers and settings suitable for adaption using the pressure Hessian indicator.
+
+:ref:`velocity_hessian_indicator <velocity_hessian_indicator>`                                             Define cell registers and settings suitable for adaption using the velocity Hessian indicator.
+
+==============================================================   ========================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based.combined_hessian_indicator()
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based.goal_based_error_indicator(skip_initial=True, initial_iterations=1, adjoint_iterations=1, number_of_modes=1, smoothing_steps=1, reset_history=True, print_history=True)
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based.mach_hessian_indicator()
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based.pressure_hessian_indicator()
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based.velocity_hessian_indicator()
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based = "name"
+

@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor, setup.models.sofc.electrochemistry.bv_symmetry_factor, solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_a, setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_a, solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_b, setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_b, solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.cathode_alpha_a, setup.models.sofc.electrochemistry.bv_symmetry_factor.cathode_alpha_a, solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.cathode_alpha_b, setup.models.sofc.electrochemistry.bv_symmetry_factor.cathode_alpha_b
+
+.. _bv_symmetry_factor:
+
+bv_symmetry_factor
+==================
+
+.. _bv_symmetry_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`.\ :ref:`bv_symmetry_factor <bv_symmetry_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bv_symmetry_factor
+
+.. rubric:: Attributes
+
+==========================================   =================================
+
+Attribute                                                              Summary
+
+==========================================   =================================
+:ref:`anode_alpha_a <anode_alpha_a_2>`           Anode anodic symmetry factor.
+
+:ref:`anode_alpha_b <anode_alpha_b>`           Anode cathodic symmetry factor.
+
+:ref:`cathode_alpha_a <cathode_alpha_a_2>`     Cathode anodic symmetry factor.
+
+:ref:`cathode_alpha_b <cathode_alpha_b>`     Cathode cathodic symmetry factor.
+
+==========================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_a = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_b = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.cathode_alpha_a = 1.0
+   solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.cathode_alpha_b = 1.0
+

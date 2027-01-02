@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream, setup.models.species.nox.nox_chemistry.fuel_stream, solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.number_of_fuel_streams, setup.models.species.nox.nox_chemistry.fuel_stream.number_of_fuel_streams, solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.fuel_stream_id, setup.models.species.nox.nox_chemistry.fuel_stream.fuel_stream_id, solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.fuel_type, setup.models.species.nox.nox_chemistry.fuel_stream.fuel_type
+
+.. _fuel_stream:
+
+fuel_stream
+===========
+
+.. _fuel_stream_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`nox_chemistry <nox_chemistry>`.\ :ref:`fuel_stream <fuel_stream>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fuel_stream
+
+.. rubric:: Attributes
+
+======================================================   =======================
+
+Attribute                                                                Summary
+
+======================================================   =======================
+:ref:`fuel_stream_id <fuel_stream_id>`                   Number of fuel streams.
+
+:ref:`fuel_type <fuel_type>`                                          Fuel type.
+
+:ref:`number_of_fuel_streams <number_of_fuel_streams>`   Number of fuel streams.
+
+======================================================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.fuel_stream_id = 1
+   solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.fuel_type = "gas"  # one of: gas, liquid, solid
+   solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.number_of_fuel_streams = 1
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix.<index>, setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix.<index>
+
+.. _translation_rotation_matrix_item:
+
+translation_rotation_matrix_item
+================================
+
+.. _translation_rotation_matrix_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`pack_builder <pack_builder>`.\ :ref:`translation_rotation_matrix <translation_rotation_matrix>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.translation_rotation_matrix_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix[0] = [1.0]
+

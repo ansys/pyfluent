@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.activation_e, setup.models.battery.advanced_models.life_model.calendar_life_params.activation_e
+
+.. _activation_e:
+
+activation_e
+============
+
+.. _activation_e_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`life_model <life_model>`.\ :ref:`calendar_life_params <calendar_life_params>`.\ :ref:`activation_e <activation_e>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.activation_e
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.life_model.calendar_life_params.activation_e = 1.0
+

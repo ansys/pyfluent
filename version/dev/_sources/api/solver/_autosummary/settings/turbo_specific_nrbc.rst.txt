@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc, solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.enable, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.enable, solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.discretization, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.discretization, solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.under_relaxation, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.under_relaxation, solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.verbosity, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.verbosity
+
+.. _turbo_specific_nrbc:
+
+turbo_specific_nrbc
+===================
+
+.. _turbo_specific_nrbc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`non_reflecting_bc <non_reflecting_bc>`.\ :ref:`turbo_specific_nrbc <turbo_specific_nrbc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbo_specific_nrbc
+
+.. rubric:: Attributes
+
+============================================   =====================================================================
+
+Attribute                                                                                                    Summary
+
+============================================   =====================================================================
+:ref:`discretization <discretization>`         Enable use of higher-order reconstruction at boundaries if available.
+
+:ref:`enable <enable_22>`                          Enable/disable turbo-specific non-reflecting boundary-conditions.
+
+:ref:`under_relaxation <under_relaxation_1>`             Turbo-specific non-reflecting b.c. under-relaxation factor.
+
+:ref:`verbosity <verbosity_7>`                                   Turbo-specific non-reflecting b.c. verbosity level.
+
+============================================   =====================================================================
+
+.. rubric:: Methods
+
+================================   =========================================================================
+
+Method                                                                                               Summary
+
+================================   =========================================================================
+:ref:`initialize <initialize>`                 Initialize turbo-specific non-reflecting boundary-conditions.
+
+:ref:`show_status <show_status>`   Show current status of turbo-specific non-reflecting boundary-conditions.
+
+================================   =========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.discretization = True
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.enable = True
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.under_relaxation = 1.0
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.verbosity = 1
+
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.initialize()
+
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.show_status()
+

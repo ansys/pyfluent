@@ -1,0 +1,88 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.swelling_model, setup.models.battery.advanced_models.swelling_model, solver_session.settings.setup.models.battery.advanced_models.swelling_model.enabled, setup.models.battery.advanced_models.swelling_model.enabled, solver_session.settings.setup.models.battery.advanced_models.swelling_model.omega, setup.models.battery.advanced_models.swelling_model.omega, solver_session.settings.setup.models.battery.advanced_models.swelling_model.omega_pe, setup.models.battery.advanced_models.swelling_model.omega_pe, solver_session.settings.setup.models.battery.advanced_models.swelling_model.omega_ne, setup.models.battery.advanced_models.swelling_model.omega_ne, solver_session.settings.setup.models.battery.advanced_models.swelling_model.e_elastic_pe, setup.models.battery.advanced_models.swelling_model.e_elastic_pe, solver_session.settings.setup.models.battery.advanced_models.swelling_model.e_elastic_sp, setup.models.battery.advanced_models.swelling_model.e_elastic_sp, solver_session.settings.setup.models.battery.advanced_models.swelling_model.e_elastic_ne, setup.models.battery.advanced_models.swelling_model.e_elastic_ne, solver_session.settings.setup.models.battery.advanced_models.swelling_model.soc_ref, setup.models.battery.advanced_models.swelling_model.soc_ref, solver_session.settings.setup.models.battery.advanced_models.swelling_model.cell_type, setup.models.battery.advanced_models.swelling_model.cell_type, solver_session.settings.setup.models.battery.advanced_models.swelling_model.axis_vec, setup.models.battery.advanced_models.swelling_model.axis_vec, solver_session.settings.setup.models.battery.advanced_models.swelling_model.origin_vec, setup.models.battery.advanced_models.swelling_model.origin_vec, solver_session.settings.setup.models.battery.advanced_models.swelling_model.normal_vec, setup.models.battery.advanced_models.swelling_model.normal_vec, solver_session.settings.setup.models.battery.advanced_models.swelling_model.prism_axis_vec, setup.models.battery.advanced_models.swelling_model.prism_axis_vec, solver_session.settings.setup.models.battery.advanced_models.swelling_model.prism_vec2, setup.models.battery.advanced_models.swelling_model.prism_vec2, solver_session.settings.setup.models.battery.advanced_models.swelling_model.orientation_udf_name, setup.models.battery.advanced_models.swelling_model.orientation_udf_name, solver_session.settings.setup.models.battery.advanced_models.swelling_model.customize_swelling_strain_enabled, setup.models.battery.advanced_models.swelling_model.customize_swelling_strain_enabled, solver_session.settings.setup.models.battery.advanced_models.swelling_model.strain_udf_name, setup.models.battery.advanced_models.swelling_model.strain_udf_name
+
+.. _swelling_model_1:
+
+swelling_model
+==============
+
+.. _swelling_model_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`swelling_model <swelling_model_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.swelling_model_1
+
+.. rubric:: Attributes
+
+============================================================================   =============================================================
+
+Attribute                                                                                                                            Summary
+
+============================================================================   =============================================================
+:ref:`axis_vec <axis_vec>`                                                                  Cylinder axis vector in the battery swell model.
+
+:ref:`cell_type <cell_type_1>`                                                                         Cell type in the battery swell model.
+
+:ref:`customize_swelling_strain_enabled <customize_swelling_strain_enabled>`   Enable customized swelling strain in the battery swell model.
+
+:ref:`e_elastic_ne <e_elastic_ne>`                                                                     Youngs modulus of negative electrode.
+
+:ref:`e_elastic_pe <e_elastic_pe>`                                                                     Youngs modulus of positive electrode.
+
+:ref:`e_elastic_sp <e_elastic_sp>`                                                                              Youngs modulus of separator.
+
+:ref:`enabled <enabled_39>`                                                                                   Enable battery swelling model.
+
+:ref:`normal_vec <normal_vec>`                                                               Layer normal vector in the battery swell model.
+
+:ref:`omega <omega>`                                                                                                      Swell coefficient.
+
+:ref:`omega_ne <omega_ne>`                                                                          Swell coefficient of negative electrode.
+
+:ref:`omega_pe <omega_pe>`                                                                          Swell coefficient of positive electrode.
+
+:ref:`orientation_udf_name <orientation_udf_name>`                                       Layer normal vector udf in the battery swell model.
+
+:ref:`origin_vec <origin_vec>`                                                        Cylinder origin coordinate in the battery swell model.
+
+:ref:`prism_axis_vec <prism_axis_vec_1>`                                                             Axis vector in the battery swell model.
+
+:ref:`prism_vec2 <prism_vec2_1>`                                                   Vector connecting two origins in the battery swell model.
+
+:ref:`soc_ref <soc_ref>`                                                           Neutral swell state of charge in the battery swell model.
+
+:ref:`strain_udf_name <strain_udf_name_1>`                                                   Swelling strain udf in the battery swell model.
+
+============================================================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.axis_vec = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.cell_type = "prismatic-cell"  # one of: prismatic-cell, cylindrical-cell, pouch-cell, udf
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.customize_swelling_strain_enabled = True
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.e_elastic_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.e_elastic_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.e_elastic_sp = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.enabled = True
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.normal_vec = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.omega = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.omega_ne = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.omega_pe = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.orientation_udf_name = "name"
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.origin_vec = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.prism_axis_vec = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.prism_vec2 = [1.0]
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.soc_ref = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.strain_udf_name = "name"
+

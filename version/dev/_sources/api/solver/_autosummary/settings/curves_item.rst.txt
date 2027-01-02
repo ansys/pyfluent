@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves.<name>, solution.monitor.residual.curves.<name>, solver_session.settings.solution.monitor.residual.curves.<name>.line, solution.monitor.residual.curves.<name>.line, solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file, solution.monitor.residual.curves.<name>.line_in_file, solver_session.settings.solution.monitor.residual.curves.<name>.marker, solution.monitor.residual.curves.<name>.marker, solver_session.settings.solution.monitor.residual.curves.<name>.marker_in_file, solution.monitor.residual.curves.<name>.marker_in_file, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>, solution.monitor.report_plots.<name>.curves.<name>, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line, solution.monitor.report_plots.<name>.curves.<name>.line, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file, solution.monitor.report_plots.<name>.curves.<name>.line_in_file, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker, solution.monitor.report_plots.<name>.curves.<name>.marker, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker_in_file, solution.monitor.report_plots.<name>.curves.<name>.marker_in_file, solver_session.settings.results.plot.solution_plot.curves.<name>, results.plot.solution_plot.curves.<name>, solver_session.settings.results.plot.solution_plot.curves.<name>.line, results.plot.solution_plot.curves.<name>.line, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file, results.plot.solution_plot.curves.<name>.line_in_file, solver_session.settings.results.plot.solution_plot.curves.<name>.marker, results.plot.solution_plot.curves.<name>.marker, solver_session.settings.results.plot.solution_plot.curves.<name>.marker_in_file, results.plot.solution_plot.curves.<name>.marker_in_file, solver_session.settings.results.plot.plot.curves.<name>, results.plot.plot.curves.<name>, solver_session.settings.results.plot.plot.curves.<name>.line, results.plot.plot.curves.<name>.line, solver_session.settings.results.plot.plot.curves.<name>.line_in_file, results.plot.plot.curves.<name>.line_in_file, solver_session.settings.results.plot.plot.curves.<name>.marker, results.plot.plot.curves.<name>.marker, solver_session.settings.results.plot.plot.curves.<name>.marker_in_file, results.plot.plot.curves.<name>.marker_in_file, solver_session.settings.results.plot.plot_from_file.curves.<name>, results.plot.plot_from_file.curves.<name>, solver_session.settings.results.plot.plot_from_file.curves.<name>.line, results.plot.plot_from_file.curves.<name>.line, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file, results.plot.plot_from_file.curves.<name>.line_in_file, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker, results.plot.plot_from_file.curves.<name>.marker, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker_in_file, results.plot.plot_from_file.curves.<name>.marker_in_file, solver_session.settings.results.plot.plot_from_file_list.curves.<name>, results.plot.plot_from_file_list.curves.<name>, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line, results.plot.plot_from_file_list.curves.<name>.line, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file, results.plot.plot_from_file_list.curves.<name>.line_in_file, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker, results.plot.plot_from_file_list.curves.<name>.marker, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker_in_file, results.plot.plot_from_file_list.curves.<name>.marker_in_file, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>, design.sensitivity_analysis.monitors.curves.<name>, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line, design.sensitivity_analysis.monitors.curves.<name>.line, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file, design.sensitivity_analysis.monitors.curves.<name>.line_in_file, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker, design.sensitivity_analysis.monitors.curves.<name>.marker, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker_in_file, design.sensitivity_analysis.monitors.curves.<name>.marker_in_file
+
+.. _curves_item:
+
+curves_item
+===========
+
+.. _curves_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot <plot_7>`.\ :ref:`curves <curves>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file <plot_from_file>`.\ :ref:`curves <curves>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file_list <plot_from_file_list>`.\ :ref:`curves <curves>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`monitors <monitors>`.\ :ref:`curves <curves>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.curves_item
+
+.. rubric:: Attributes
+
+======================================   ===================================
+
+Attribute                                                            Summary
+
+======================================   ===================================
+:ref:`line <line>`                                Parameters for plot lines.
+
+:ref:`line_in_file <line_in_file>`         Parameters for plot lines (file).
+
+:ref:`marker <marker>`                          Parameters for data markers.
+
+:ref:`marker_in_file <marker_in_file>`   Parameters for data markers (file).
+
+======================================   ===================================
+

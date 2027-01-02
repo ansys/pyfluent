@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.remeshing.settings.retain_size_distribution, setup.dynamic_mesh.methods.remeshing.settings.retain_size_distribution
+
+.. _retain_size_distribution:
+
+retain_size_distribution
+========================
+
+.. _retain_size_distribution_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`remeshing <remeshing>`.\ :ref:`settings <settings_2>`.\ :ref:`retain_size_distribution <retain_size_distribution>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.retain_size_distribution
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.remeshing.settings.retain_size_distribution = True
+

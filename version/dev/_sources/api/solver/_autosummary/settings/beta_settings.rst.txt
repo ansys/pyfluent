@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.beta_settings, file.beta_settings
+
+.. _beta_settings:
+
+beta_settings
+=============
+
+.. _beta_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`beta_settings <beta_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.beta_settings
+
+.. rubric:: Arguments
+
+======================   ================================
+
+Argument                                          Summary
+
+======================   ================================
+:ref:`enable <enable>`   Enable or disable beta features.
+
+======================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.beta_settings(enable=True)
+

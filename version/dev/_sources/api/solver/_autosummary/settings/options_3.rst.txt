@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options, setup.models.species.partially_premixed_model_options.chemistry.options, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.inlet_diffusion, setup.models.species.partially_premixed_model_options.chemistry.options.inlet_diffusion, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.compressibility, setup.models.species.partially_premixed_model_options.chemistry.options.compressibility, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.liquid_micro_mix, setup.models.species.partially_premixed_model_options.chemistry.options.liquid_micro_mix, solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.stoichiometric_mixture_fraction, setup.models.species.partially_premixed_model_options.chemistry.options.stoichiometric_mixture_fraction
+
+.. _options_3:
+
+options
+=======
+
+.. _options_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`chemistry <chemistry>`.\ :ref:`options <options_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_3
+
+.. rubric:: Attributes
+
+========================================================================   ================================================
+
+Attribute                                                                                                           Summary
+
+========================================================================   ================================================
+:ref:`compressibility <compressibility>`                                            Enable/disable Compressibility Effects.
+
+:ref:`inlet_diffusion <inlet_diffusion_2>`                                 Enable/Disable inclusion of Diffusion at Inlets.
+
+:ref:`liquid_micro_mix <liquid_micro_mix>`                                              Enable/Disable Liquid Micro-mixing.
+
+:ref:`stoichiometric_mixture_fraction <stoichiometric_mixture_fraction>`                   Stoichiometric Mixture Fraction.
+
+========================================================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.compressibility = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.inlet_diffusion = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.liquid_micro_mix = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.chemistry.options.stoichiometric_mixture_fraction = 1.0
+

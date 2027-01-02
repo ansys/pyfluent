@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.flux, solution.controls.advanced.anisotropic_solid_heat_transfer.flux
+
+.. _flux:
+
+flux
+====
+
+.. _flux_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`anisotropic_solid_heat_transfer <anisotropic_solid_heat_transfer>`.\ :ref:`flux <flux>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flux
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.flux = "boundary-stabilized-implicit"  # one of: boundary-stabilized-implicit, stabilized-implicit, standard, enhanced-implicit, perpendicular-parallel
+

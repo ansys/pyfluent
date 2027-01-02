@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.surfaces, setup.models.discrete_phase.injections.<name>.initial_values.location.from_location.surfaces, solver_session.settings.results.surfaces.iso_surface.<name>.boundary_location.surfaces, results.surfaces.iso_surface.<name>.boundary_location.surfaces, solver_session.settings.results.surfaces.iso_surface.<name>.volume_location.surfaces, results.surfaces.iso_surface.<name>.volume_location.surfaces, solver_session.settings.results.surfaces.iso_clip.<name>.from_location.surfaces, results.surfaces.iso_clip.<name>.from_location.surfaces, solver_session.settings.results.surfaces.transform_surface.<name>.from_location.surfaces, results.surfaces.transform_surface.<name>.from_location.surfaces
+
+.. _surfaces_6:
+
+surfaces
+========
+
+.. _surfaces_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`location <location_1>`.\ :ref:`from_location <from_location>`.\ :ref:`surfaces <surfaces_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`boundary_location <boundary_location>`.\ :ref:`surfaces <surfaces_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_surface <iso_surface>`\ ``["name"]``.\ :ref:`volume_location <volume_location>`.\ :ref:`surfaces <surfaces_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``.\ :ref:`from_location <from_location>`.\ :ref:`surfaces <surfaces_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`transform_surface <transform_surface>`\ ``["name"]``.\ :ref:`from_location <from_location>`.\ :ref:`surfaces <surfaces_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_6
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <surfaces_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.from_location.surfaces = ["name"]
+

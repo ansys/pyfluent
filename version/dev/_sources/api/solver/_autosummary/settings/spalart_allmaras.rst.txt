@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.spalart_allmaras, setup.models.turbulence.spalart_allmaras, solver_session.settings.setup.models.turbulence.spalart_allmaras.production, setup.models.turbulence.spalart_allmaras.production, solver_session.settings.setup.models.turbulence.spalart_allmaras.enhanced_wall_treatment, setup.models.turbulence.spalart_allmaras.enhanced_wall_treatment, solver_session.settings.setup.models.turbulence.spalart_allmaras.damping, setup.models.turbulence.spalart_allmaras.damping, solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients, setup.models.turbulence.spalart_allmaras.coefficients
+
+.. _spalart_allmaras:
+
+spalart_allmaras
+================
+
+.. _spalart_allmaras_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`spalart_allmaras <spalart_allmaras>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.spalart_allmaras
+
+.. rubric:: Attributes
+
+========================================================   ===========================================================================
+
+Attribute                                                                                                                      Summary
+
+========================================================   ===========================================================================
+:ref:`coefficients <coefficients_2>`                                                              Spalart-Allmaras model coefficients.
+
+:ref:`damping <damping>`                                   Enable/disable the full low-Reynolds number form of Spalart-Allmaras model.
+
+:ref:`enhanced_wall_treatment <enhanced_wall_treatment>`    Enable/disable the enhanced wall treatment for the Spalart-Allmaras model.
+
+:ref:`production <production>`                                   Enable/disable strain/vorticity production in Spalart-Allmaras model.
+
+========================================================   ===========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.damping = True
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.enhanced_wall_treatment = True
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.production = "vorticity-based"  # one of: vorticity-based, strain-vorticity-based
+

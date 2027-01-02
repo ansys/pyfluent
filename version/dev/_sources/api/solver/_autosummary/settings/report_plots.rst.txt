@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.report_plots, solution.monitor.report_plots
+
+.. _report_plots:
+
+report_plots
+============
+
+.. _report_plots_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_plots
+   :show-inheritance:
+
+.. rubric:: Methods
+
+================================   ============================
+
+Method                                                  Summary
+
+================================   ============================
+:ref:`delete_all <delete_all_7>`   Delete all the report plots.
+
+================================   ============================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.report_plots.delete_all()
+
+   names = solver_session.settings.solution.monitor.report_plots.get_object_names()
+   solver_session.settings.solution.monitor.report_plots["name"]
+

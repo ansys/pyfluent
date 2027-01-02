@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction, setup.models.turbulence.k_omega.k_omega_low_re_correction, solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled, setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled, solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.alpha_0, setup.models.turbulence.k_omega.k_omega_low_re_correction.alpha_0, solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.r_beta, setup.models.turbulence.k_omega.k_omega_low_re_correction.r_beta, solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.r_k, setup.models.turbulence.k_omega.k_omega_low_re_correction.r_k, solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.r_w, setup.models.turbulence.k_omega.k_omega_low_re_correction.r_w
+
+.. _k_omega_low_re_correction:
+
+k_omega_low_re_correction
+=========================
+
+.. _k_omega_low_re_correction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`k_omega_low_re_correction <k_omega_low_re_correction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.k_omega_low_re_correction
+
+.. rubric:: Attributes
+
+==========================   ================================================
+
+Attribute                                                             Summary
+
+==========================   ================================================
+:ref:`alpha_0 <alpha_0>`     The low-re correction model coefficient Alpha_0.
+
+:ref:`enabled <enabled_2>`          Enable/disable the k-omega low Re option.
+
+:ref:`r_beta <r_beta>`        The low-re correction model coefficient R_beta.
+
+:ref:`r_k <r_k>`                 The low-re correction model coefficient R_k.
+
+:ref:`r_w <r_w>`                 The low-re correction model coefficient R_w.
+
+==========================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.alpha_0 = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.enabled = True
+   solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.r_beta = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.r_k = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.k_omega_low_re_correction.r_w = 1.0
+

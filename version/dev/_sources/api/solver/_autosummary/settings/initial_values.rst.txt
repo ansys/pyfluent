@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values, setup.models.discrete_phase.injections.<name>.initial_values, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.reference_frame, setup.models.discrete_phase.injections.<name>.initial_values.reference_frame, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.times, setup.models.discrete_phase.injections.<name>.initial_values.times, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.crank_angles, setup.models.discrete_phase.injections.<name>.initial_values.crank_angles, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file, setup.models.discrete_phase.injections.<name>.initial_values.unsteady_inj_file, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location, setup.models.discrete_phase.injections.<name>.initial_values.location, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.cone_settings, setup.models.discrete_phase.injections.<name>.initial_values.cone_settings, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer, setup.models.discrete_phase.injections.<name>.initial_values.atomizer, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate, setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.matrix, setup.models.discrete_phase.injections.<name>.initial_values.matrix, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.velocity, setup.models.discrete_phase.injections.<name>.initial_values.velocity, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.angular_velocity, setup.models.discrete_phase.injections.<name>.initial_values.angular_velocity, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size, setup.models.discrete_phase.injections.<name>.initial_values.particle_size, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.components, setup.models.discrete_phase.injections.<name>.initial_values.components, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.temperature, setup.models.discrete_phase.injections.<name>.initial_values.temperature, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.temperature_2, setup.models.discrete_phase.injections.<name>.initial_values.temperature_2
+
+.. _initial_values:
+
+initial_values
+==============
+
+.. _initial_values_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.initial_values
+
+.. rubric:: Attributes
+
+============================================   ==========================================================================
+
+Attribute                                                                                                         Summary
+
+============================================   ==========================================================================
+:ref:`angular_velocity <angular_velocity>`               Lagrangian particle injection initial angular velocity settings.
+
+:ref:`atomizer <atomizer>`                                                        Lagrangian atomizer injection settings.
+
+:ref:`components <components_1>`               Initial mass fractions and evaporating species of all chemical components.
+
+:ref:`cone_settings <cone_settings>`                                                  Lagrangian cone injection settings.
+
+:ref:`crank_angles <crank_angles>`                               Lagrangian in-cylinder particle injection time settings.
+
+:ref:`location <location_1>`                                             Lagrangian particle injection location settings.
+
+:ref:`mass_flow_rate <mass_flow_rate_2>`                                Lagrangian particle injection flow rate settings.
+
+:ref:`matrix <matrix>`                                                              Lagrangian matrix injection settings.
+
+:ref:`particle_size <particle_size>`                                    Lagrangian particle size (distribution) settings.
+
+:ref:`reference_frame <reference_frame_1>`                                                          The Reference Frame:.
+
+:ref:`temperature <temperature_2>`                                                                           Temperature.
+
+:ref:`temperature_2 <temperature_2_1>`                                                                  Last Temperature.
+
+:ref:`times <times>`                                                         Lagrangian particle injection time settings.
+
+:ref:`unsteady_inj_file <unsteady_inj_file>`                                 Lagrangian unsteady injection file settings.
+
+:ref:`velocity <velocity_1>`                                     Lagrangian particle injection initial velocity settings.
+
+============================================   ==========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.reference_frame = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.temperature = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.temperature_2 = 1.0
+

@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.options.extrapolate_eqn_vars, solution.run_calculation.options.extrapolate_eqn_vars
+
+.. _extrapolate_eqn_vars:
+
+extrapolate_eqn_vars
+====================
+
+.. _extrapolate_eqn_vars_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`options <options_15>`.\ :ref:`extrapolate_eqn_vars <extrapolate_eqn_vars>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.extrapolate_eqn_vars
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.run_calculation.options.extrapolate_eqn_vars.get_object_names()
+   solver_session.settings.solution.run_calculation.options.extrapolate_eqn_vars["name"]
+

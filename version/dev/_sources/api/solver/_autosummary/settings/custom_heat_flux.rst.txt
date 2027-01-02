@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.custom_heat_flux, file.export.custom_heat_flux
+
+.. _custom_heat_flux:
+
+custom_heat_flux
+================
+
+.. _custom_heat_flux_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`custom_heat_flux <custom_heat_flux>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.custom_heat_flux
+
+.. rubric:: Arguments
+
+==============================================   ===============================================
+
+Argument                                                                                 Summary
+
+==============================================   ===============================================
+:ref:`file_name <file_name_1>`                                  The desired file name to export.
+
+:ref:`surface_name_list <surface_name_list_2>`                   The list of surfaces to export.
+
+:ref:`wall_function <wall_function>`             Specifies whether to include the wall function.
+
+==============================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.custom_heat_flux(file_name="file-name", wall_function=True, surface_name_list=["name"])
+

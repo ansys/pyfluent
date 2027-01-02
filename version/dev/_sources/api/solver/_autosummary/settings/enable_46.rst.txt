@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.enable, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.enable
+
+.. _enable_46:
+
+enable
+======
+
+.. _enable_46_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`divergence_tracker <divergence_tracker>`.\ :ref:`enable <enable_46>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_46
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.enable = True
+

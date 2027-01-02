@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.expert.urea_species, setup.models.species.nox.expert.urea_species, solver_session.settings.setup.models.species.nox.expert.urea_species.add, setup.models.species.nox.expert.urea_species.add, solver_session.settings.setup.models.species.nox.expert.urea_species.molecular_weight, setup.models.species.nox.expert.urea_species.molecular_weight
+
+.. _urea_species:
+
+urea_species
+============
+
+.. _urea_species_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`.\ :ref:`urea_species <urea_species>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.urea_species
+
+.. rubric:: Attributes
+
+==========================================   ====================
+
+Attribute                                                 Summary
+
+==========================================   ====================
+:ref:`add <add_4>`                           Enable/disable Urea.
+
+:ref:`molecular_weight <molecular_weight>`     Molecular weights.
+
+==========================================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.expert.urea_species.add = True
+   solver_session.settings.setup.models.species.nox.expert.urea_species.molecular_weight = 1.0
+

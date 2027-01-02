@@ -1,0 +1,70 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.text, results.graphics.windows.text, solver_session.settings.results.graphics.windows.text.application, results.graphics.windows.text.application, solver_session.settings.results.graphics.windows.text.border, results.graphics.windows.text.border, solver_session.settings.results.graphics.windows.text.bottom, results.graphics.windows.text.bottom, solver_session.settings.results.graphics.windows.text.clear, results.graphics.windows.text.clear, solver_session.settings.results.graphics.windows.text.company, results.graphics.windows.text.company, solver_session.settings.results.graphics.windows.text.date, results.graphics.windows.text.date, solver_session.settings.results.graphics.windows.text.left, results.graphics.windows.text.left, solver_session.settings.results.graphics.windows.text.right, results.graphics.windows.text.right, solver_session.settings.results.graphics.windows.text.top, results.graphics.windows.text.top, solver_session.settings.results.graphics.windows.text.visible, results.graphics.windows.text.visible, solver_session.settings.results.graphics.windows.text.alignment, results.graphics.windows.text.alignment
+
+.. _text_1:
+
+text
+====
+
+.. _text_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`text <text_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.text_1
+
+.. rubric:: Attributes
+
+================================   =====================================================
+
+Attribute                                                                        Summary
+
+================================   =====================================================
+:ref:`alignment <alignment>`                  Align colormap with bottom/left/top/right.
+
+:ref:`application <application>`          Show/hide the application name in the picture.
+
+:ref:`border <border_3>`           Enable/disable drawing of borders around text window.
+
+:ref:`bottom <bottom_3>`                         The bottom boundary of the text window.
+
+:ref:`clear <clear_3>`                          Enable/disable text window transparency.
+
+:ref:`company <company>`                 Enable/disable the company name in the picture.
+
+:ref:`date <date>`                               Enable/disable the date in the picture.
+
+:ref:`left <left_3>`                               The left boundary of the text window.
+
+:ref:`right <right_6>`                            The right boundary of the text window.
+
+:ref:`top <top_3>`                                  The top boundary of the text window.
+
+:ref:`visible <visible_5>`                      Enable/disable text window transparency.
+
+================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.text.alignment = "bottom"  # one of: bottom, left, top, right
+   solver_session.settings.results.graphics.windows.text.application = True
+   solver_session.settings.results.graphics.windows.text.border = True
+   solver_session.settings.results.graphics.windows.text.bottom = 1.0
+   solver_session.settings.results.graphics.windows.text.clear = True
+   solver_session.settings.results.graphics.windows.text.company = True
+   solver_session.settings.results.graphics.windows.text.date = True
+   solver_session.settings.results.graphics.windows.text.left = 1.0
+   solver_session.settings.results.graphics.windows.text.right = 1.0
+   solver_session.settings.results.graphics.windows.text.top = 1.0
+   solver_session.settings.results.graphics.windows.text.visible = True
+

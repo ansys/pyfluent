@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.udf_functions.header_files, setup.user_defined.udf_functions.header_files
+
+.. _header_files:
+
+header_files
+============
+
+.. _header_files_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`udf_functions <udf_functions>`.\ :ref:`header_files <header_files>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.header_files
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.udf_functions.header_files = ["file-name"]
+

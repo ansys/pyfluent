@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.enable, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.enable, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.write, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.write, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.print, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.print, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.velocity_tracker, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.velocity_tracker, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.max_vel, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.max_vel, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.vel_rfname, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.vel_rfname, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temperature_tracker, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temperature_tracker, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.max_temp, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.max_temp, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.min_temp, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.min_temp, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temp_rfname, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temp_rfname, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.stop, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.stop, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.verbosity, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.verbosity
+
+.. _divergence_tracker:
+
+divergence_tracker
+==================
+
+.. _divergence_tracker_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`divergence_tracker <divergence_tracker>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.divergence_tracker
+
+.. rubric:: Attributes
+
+================================================   =====================================================================================
+
+Attribute                                                                                                                        Summary
+
+================================================   =====================================================================================
+:ref:`enable <enable_46>`                                  Enable local divergence tracker to stop simulation upon divergence detection.
+
+:ref:`max_temp <max_temp>`                                                                  Define maximum temperature divergence limit.
+
+:ref:`max_vel <max_vel>`                                                             Define maximum velocity magnitude divergence limit.
+
+:ref:`min_temp <min_temp>`                                                                  Define minimum temperature divergence limit.
+
+:ref:`print <print_2>`                                     Enable printing diagnostics data to the console for local divergence tracker.
+
+:ref:`stop <stop_2>`                                                          Stop simulation automatically when divergence is detected.
+
+:ref:`temp_rfname <temp_rfname_1>`                                       Filename for temperature divergence tracker diagnostics output.
+
+:ref:`temperature_tracker <temperature_tracker>`   Monitor maximum/minimum temperature for divergence detection (requires energy model).
+
+:ref:`vel_rfname <vel_rfname_1>`                                            Filename for velocity divergence tracker diagnostics output.
+
+:ref:`velocity_tracker <velocity_tracker>`                                  Monitor maximum velocity magnitude for divergence detection.
+
+:ref:`verbosity <verbosity_18>`                             Verbosity level for divergence tracker stop condition (0=normal, 1=verbose).
+
+:ref:`write <write_2>`                                           Enable writing diagnostics data to a file for local divergence tracker.
+
+================================================   =====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.enable = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.max_temp = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.max_vel = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.min_temp = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.print = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.stop = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temp_rfname = "name"
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temperature_tracker = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.vel_rfname = "name"
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.velocity_tracker = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.verbosity = 1
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.write = True
+

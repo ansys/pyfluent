@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention, solution.methods.stabilization_tools.contingency_tools.divergence_prevention, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.enable, solution.methods.stabilization_tools.contingency_tools.divergence_prevention.enable, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.interval, solution.methods.stabilization_tools.contingency_tools.divergence_prevention.interval, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.velocity_range, solution.methods.stabilization_tools.contingency_tools.divergence_prevention.velocity_range, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.max_vel, solution.methods.stabilization_tools.contingency_tools.divergence_prevention.max_vel, solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.max_tvr, solution.methods.stabilization_tools.contingency_tools.divergence_prevention.max_tvr
+
+.. _divergence_prevention_1:
+
+divergence_prevention
+=====================
+
+.. _divergence_prevention_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`contingency_tools <contingency_tools>`.\ :ref:`divergence_prevention <divergence_prevention_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.divergence_prevention_1
+
+.. rubric:: Attributes
+
+======================================   =====================================================================================================================
+
+Attribute                                                                                                                                              Summary
+
+======================================   =====================================================================================================================
+:ref:`enable <enable_48>`                                                     Adjust numerical settings automatically when a divergence pattern is identified.
+
+:ref:`interval <interval>`                                                                                     Number of iterations between divergence checks.
+
+:ref:`max_tvr <max_tvr>`                                                                                   Maximum turbulent viscosity ratio divergence limit.
+
+:ref:`max_vel <max_vel_1>`                                                                                        Maximum velocity magnitude divergence limit.
+
+:ref:`velocity_range <velocity_range>`   Expected velocity range preset for divergence detection (0=0-100, 1=0-500, 2=0-2000, 3=0-4000 m/s, 4=user-specified).
+
+======================================   =====================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.enable = True
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.interval = 1
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.max_tvr = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.max_vel = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.divergence_prevention.velocity_range = "0-to-100"  # one of: 0-to-100, 0-to-500, 0-to-2000, 0-to-4000, user-specified
+

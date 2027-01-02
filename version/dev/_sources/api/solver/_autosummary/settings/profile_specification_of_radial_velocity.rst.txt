@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.fan.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, setup.physics.boundaries.fan.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, solver_session.settings.setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, setup.physics.boundaries.fan.<name>.phase.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, solver_session.settings.setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.profile_specification_of_radial_velocity, setup.physics.interfaces.<name>.fan_settings.swirl_velocity_specification.profile_specification_of_radial_velocity, solver_session.settings.setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, setup.boundary_conditions.fan.<name>.phase.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, solver_session.settings.setup.boundary_conditions.fan.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity, setup.boundary_conditions.fan.<name>.swirl_velocity_specification.profile_specification_of_radial_velocity
+
+.. _profile_specification_of_radial_velocity:
+
+profile_specification_of_radial_velocity
+========================================
+
+.. _profile_specification_of_radial_velocity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`profile_specification_of_radial_velocity <profile_specification_of_radial_velocity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`phase <phase_8>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`profile_specification_of_radial_velocity <profile_specification_of_radial_velocity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`fan_settings <fan_settings>`.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`profile_specification_of_radial_velocity <profile_specification_of_radial_velocity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`phase <phase_32>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`profile_specification_of_radial_velocity <profile_specification_of_radial_velocity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`fan <fan_1>`\ ``["name"]``.\ :ref:`swirl_velocity_specification <swirl_velocity_specification>`.\ :ref:`profile_specification_of_radial_velocity <profile_specification_of_radial_velocity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profile_specification_of_radial_velocity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <profile_specification_of_radial_velocity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.fan["name"].swirl_velocity_specification.profile_specification_of_radial_velocity = True
+

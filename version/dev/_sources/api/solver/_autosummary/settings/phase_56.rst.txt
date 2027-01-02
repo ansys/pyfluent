@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.yplus_star.phase, solution.cell_registers.<name>.type.yplus_star.phase, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.phase, solution.cell_registers.<name>.type.yplus_ystar.phase
+
+.. _phase_56:
+
+phase
+=====
+
+.. _phase_56_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_star <yplus_star>`.\ :ref:`phase <phase_56>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`yplus_ystar <yplus_ystar_1>`.\ :ref:`phase <phase_56>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_56
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <phase_56_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.yplus_star.phase = 1
+

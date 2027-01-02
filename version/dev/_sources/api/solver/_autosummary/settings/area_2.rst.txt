@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_values.area, setup.reference_values.area
+
+.. _area_2:
+
+area
+====
+
+.. _area_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_values <reference_values>`.\ :ref:`area <area_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.area_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_values.area = 1.0
+

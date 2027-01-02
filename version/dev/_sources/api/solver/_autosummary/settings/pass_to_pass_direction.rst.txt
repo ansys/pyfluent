@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction.x, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction.x, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction.y, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction.y, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction.z, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.flow_directions.pass_to_pass_direction.z
+
+.. _pass_to_pass_direction:
+
+pass_to_pass_direction
+======================
+
+.. _pass_to_pass_direction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`.\ :ref:`flow_directions <flow_directions>`.\ :ref:`pass_to_pass_direction <pass_to_pass_direction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pass_to_pass_direction
+
+.. rubric:: Attributes
+
+==============   =================================================
+
+Attribute                                                  Summary
+
+==============   =================================================
+:ref:`x <x_1>`   X component of the pass-to-pass direction vector.
+
+:ref:`y <y_1>`   Y component of the pass-to-pass direction vector.
+
+:ref:`z <z_1>`   Z component of the pass-to-pass direction vector.
+
+==============   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.pass_to_pass_direction.x = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.pass_to_pass_direction.y = 1.0
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.flow_directions.pass_to_pass_direction.z = 1.0
+

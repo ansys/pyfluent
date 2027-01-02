@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.<name>.periodic_type, setup.turbomachinery.periodic_instances.<name>.periodic_type, solver_session.settings.results.graphics.periodic_instances.<name>.periodic_type, results.graphics.periodic_instances.<name>.periodic_type
+
+.. _periodic_type:
+
+periodic_type
+=============
+
+.. _periodic_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`periodic_type <periodic_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`periodic_type <periodic_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.periodic_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <periodic_type_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].periodic_type = "Translational"  # one of: Translational, Rotational
+

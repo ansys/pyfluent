@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.mechanical_apdl, file.export.mechanical_apdl
+
+.. _mechanical_apdl:
+
+mechanical_apdl
+===============
+
+.. _mechanical_apdl_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`mechanical_apdl <mechanical_apdl>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mechanical_apdl
+
+.. rubric:: Arguments
+
+==========================================   ================================
+
+Argument                                                              Summary
+
+==========================================   ================================
+:ref:`file_name <file_name_1>`               The desired file name to export.
+
+:ref:`thread_name_list <thread_name_list>`               Cell zone name list.
+
+==========================================   ================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.mechanical_apdl(file_name="file-name", thread_name_list=["name"])
+

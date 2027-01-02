@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot, setup.models.species.soot, solver_session.settings.setup.models.species.soot.enable, setup.models.species.soot.enable, solver_session.settings.setup.models.species.soot.model_selection, setup.models.species.soot.model_selection, solver_session.settings.setup.models.species.soot.moss_brookes_non_coal, setup.models.species.soot.moss_brookes_non_coal, solver_session.settings.setup.models.species.soot.moss_brookes_hall_params, setup.models.species.soot.moss_brookes_hall_params, solver_session.settings.setup.models.species.soot.soot_process_parameters, setup.models.species.soot.soot_process_parameters, solver_session.settings.setup.models.species.soot.precursor_sgs_parameters, setup.models.species.soot.precursor_sgs_parameters, solver_session.settings.setup.models.species.soot.oxidation_models, setup.models.species.soot.oxidation_models, solver_session.settings.setup.models.species.soot.radiation_interaction, setup.models.species.soot.radiation_interaction
+
+.. _soot:
+
+soot
+====
+
+.. _soot_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.soot
+
+.. rubric:: Attributes
+
+==========================================================   =========================================================================
+
+Attribute                                                                                                                      Summary
+
+==========================================================   =========================================================================
+:ref:`enable <enable_12>`                                                                                   Enable/disable Soot model.
+
+:ref:`model_selection <model_selection>`                                                                        The soot model to use.
+
+:ref:`moss_brookes_hall_params <moss_brookes_hall_params>`                                    Moss-Brookes-Hall soot model parameters.
+
+:ref:`moss_brookes_non_coal <moss_brookes_non_coal>`                                               Moss-Brookes soot model parameters.
+
+:ref:`oxidation_models <oxidation_models>`                                                             Soot oxidation model selection.
+
+:ref:`precursor_sgs_parameters <precursor_sgs_parameters>`                     Define soot precursor and surface growth species lists.
+
+:ref:`radiation_interaction <radiation_interaction>`                                             Configure soot-radiation interaction.
+
+:ref:`soot_process_parameters <soot_process_parameters>`     Soot process parameters including stoichiometry and precursor properties.
+
+==========================================================   =========================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.enable = True
+

@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.solid.<name>, setup.cell_zone_conditions.solid.<name>, solver_session.settings.setup.cell_zone_conditions.solid.<name>.name, setup.cell_zone_conditions.solid.<name>.name, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase, setup.cell_zone_conditions.solid.<name>.phase, solver_session.settings.setup.cell_zone_conditions.solid.<name>.adjacent_zone, setup.cell_zone_conditions.solid.<name>.adjacent_zone, solver_session.settings.setup.cell_zone_conditions.solid.<name>.shadow_zone, setup.cell_zone_conditions.solid.<name>.shadow_zone, solver_session.settings.setup.cell_zone_conditions.solid.<name>.general, setup.cell_zone_conditions.solid.<name>.general, solver_session.settings.setup.cell_zone_conditions.solid.<name>.reference_frame, setup.cell_zone_conditions.solid.<name>.reference_frame, solver_session.settings.setup.cell_zone_conditions.solid.<name>.mesh_motion, setup.cell_zone_conditions.solid.<name>.mesh_motion, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion, setup.cell_zone_conditions.solid.<name>.solid_motion, solver_session.settings.setup.cell_zone_conditions.solid.<name>.sources, setup.cell_zone_conditions.solid.<name>.sources, solver_session.settings.setup.cell_zone_conditions.solid.<name>.fixed_values, setup.cell_zone_conditions.solid.<name>.fixed_values, solver_session.settings.setup.cell_zone_conditions.solid.<name>.material_orientation, setup.cell_zone_conditions.solid.<name>.material_orientation, solver_session.settings.setup.cell_zone_conditions.solid.<name>.disabled, setup.cell_zone_conditions.solid.<name>.disabled, solver_session.settings.setup.cell_zone_conditions.solid.<name>.internal, setup.cell_zone_conditions.solid.<name>.internal
+
+.. _solid_2_item:
+
+solid_item
+==========
+
+.. _solid_2_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solid_2_item
+
+.. rubric:: Attributes
+
+==================================================   ==================================================================
+
+Attribute                                                                                                       Summary
+
+==================================================   ==================================================================
+:ref:`adjacent_zone <adjacent_zone>`                                Displays the adjacent cell zone for this face zone.
+
+:ref:`disabled <disabled_1>`                                     Allows to change disabled model variables or settings.
+
+:ref:`fixed_values <fixed_values>`                           Allows to change fixed-values model variables or settings.
+
+:ref:`general <general_3>`                                        Allows to change general model variables or settings.
+
+:ref:`internal <internal>`                                       Allows to change internal model variables or settings.
+
+:ref:`material_orientation <material_orientation>`   Allows to change material-orientation model variables or settings.
+
+:ref:`mesh_motion <mesh_motion_1>`                            Allows to change mesh-motion model variables or settings.
+
+:ref:`name <name_5>`                                                                                Name of the object.
+
+:ref:`phase <phase_3>`                                    Provides an object description for phase-specific conditions.
+
+:ref:`reference_frame <reference_frame_3>`                Allows to change reference-frame model variables or settings.
+
+:ref:`shadow_zone <shadow_zone_1>`                                 Displays the coupled shadow zone for this wall zone.
+
+:ref:`solid_motion <solid_motion>`                           Allows to change solid-motion model variables or settings.
+
+:ref:`sources <sources_1>`                                                             Source terms for this cell zone.
+
+==================================================   ==================================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].adjacent_zone = "name"
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].name = "name"
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].create_surface()
+
+   solver_session.settings.setup.cell_zone_conditions.solid["name"].display()
+

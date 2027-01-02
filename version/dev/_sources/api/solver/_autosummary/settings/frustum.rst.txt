@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.geometry.<name>.type.primitive.frustum, mesh.geometry.<name>.type.primitive.frustum, solver_session.settings.mesh.geometry.<name>.type.primitive.frustum.axis, mesh.geometry.<name>.type.primitive.frustum.axis, solver_session.settings.mesh.geometry.<name>.type.primitive.frustum.lower, mesh.geometry.<name>.type.primitive.frustum.lower, solver_session.settings.mesh.geometry.<name>.type.primitive.frustum.upper, mesh.geometry.<name>.type.primitive.frustum.upper, solver_session.settings.mesh.geometry.<name>.type.primitive.frustum.length, mesh.geometry.<name>.type.primitive.frustum.length, solver_session.settings.mesh.geometry.<name>.type.primitive.frustum.origin, mesh.geometry.<name>.type.primitive.frustum.origin
+
+.. _frustum:
+
+frustum
+=======
+
+.. _frustum_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`primitive <primitive>`.\ :ref:`frustum <frustum>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.frustum
+
+.. rubric:: Attributes
+
+========================   =================================
+
+Attribute                                            Summary
+
+========================   =================================
+:ref:`axis <axis_1>`               The axis for the frustum.
+
+:ref:`length <length_1>`         The length for the frustum.
+
+:ref:`lower <lower>`        The lower radius of the frustum.
+
+:ref:`origin <origin_1>`   The origin point for the frustum.
+
+:ref:`upper <upper>`        The upper radius of the frustum.
+
+========================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.geometry["name"].type.primitive.frustum.axis = [1.0]
+   solver_session.settings.mesh.geometry["name"].type.primitive.frustum.length = 1.0
+   solver_session.settings.mesh.geometry["name"].type.primitive.frustum.lower = 1.0
+   solver_session.settings.mesh.geometry["name"].type.primitive.frustum.origin = [1.0]
+   solver_session.settings.mesh.geometry["name"].type.primitive.frustum.upper = 1.0
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.set_zone_type, setup.cell_zone_conditions.set_zone_type, solver_session.settings.setup.boundary_conditions.set_zone_type, setup.boundary_conditions.set_zone_type
+
+.. _set_zone_type:
+
+set_zone_type
+=============
+
+.. _set_zone_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`set_zone_type <set_zone_type>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`set_zone_type <set_zone_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_zone_type
+
+.. rubric:: Arguments
+
+============================   ===================
+
+Argument                                   Summary
+
+============================   ===================
+:ref:`new_type <new_type>`     Give new zone type.
+
+:ref:`zone_list <zone_list>`       Zone name list.
+
+============================   ===================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <set_zone_type_access>` listed above.
+
+.. code-block:: python
+
+   # new_type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.cell_zone_conditions.set_zone_type(zone_list=["name"], new_type="axis")
+

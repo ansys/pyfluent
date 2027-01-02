@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.histogram_options, results.report.discrete_phase.histogram.histogram_options, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.auto_range, results.report.discrete_phase.histogram.histogram_options.auto_range, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.logarithmic, results.report.discrete_phase.histogram.histogram_options.logarithmic, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.weighting, results.report.discrete_phase.histogram.histogram_options.weighting, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.correlation, results.report.discrete_phase.histogram.histogram_options.correlation, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.variable_cubed, results.report.discrete_phase.histogram.histogram_options.variable_cubed, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.percentage, results.report.discrete_phase.histogram.histogram_options.percentage, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.cumulative_curve, results.report.discrete_phase.histogram.histogram_options.cumulative_curve, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.histogram_mode, results.report.discrete_phase.histogram.histogram_options.histogram_mode, solver_session.settings.results.report.discrete_phase.histogram.histogram_options.diameter_statistics, results.report.discrete_phase.histogram.histogram_options.diameter_statistics
+
+.. _histogram_options:
+
+histogram_options
+=================
+
+.. _histogram_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`histogram_options <histogram_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.histogram_options
+
+.. rubric:: Attributes
+
+================================================   ====================================================================================================================
+
+Attribute                                                                                                                                                       Summary
+
+================================================   ====================================================================================================================
+:ref:`auto_range <auto_range_6>`                                                      Automatically compute the range of the histogram variable for the histogram plot.
+
+:ref:`correlation <correlation>`                                                               Compute the correlation of the histogram variable with another variable.
+
+:ref:`cumulative_curve <cumulative_curve>`                                                                          Compute a cumulative curve from the histogram data.
+
+:ref:`diameter_statistics <diameter_statistics>`                                                     Compute Rosin Rammler parameters, Sauter and other mean diameters.
+
+:ref:`histogram_mode <histogram_mode>`                                                         Create a bar chart from the histogram data, or use simple XY plot style.
+
+:ref:`logarithmic <logarithmic>`                   Use logarithmic scaling of the widths of the individual bins? -- Will not work unless all values have the same sign.
+
+:ref:`percentage <percentage>`                                                                        Give the event counts or weight sums of every bin as percentages.
+
+:ref:`variable_cubed <variable_cubed>`                                           Use the cube of the correlation variable for the computation of the correlation curve.
+
+:ref:`weighting <weighting_1>`                                                                        Use weighting by another variable instead of simple event counts.
+
+================================================   ====================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.auto_range = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.correlation = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.cumulative_curve = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.diameter_statistics = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.histogram_mode = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.logarithmic = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.percentage = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.variable_cubed = True
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.weighting = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.auto_save.max_files, solution.calculation_activity.auto_save.max_files
+
+.. _max_files:
+
+max_files
+=========
+
+.. _max_files_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`auto_save <auto_save>`.\ :ref:`max_files <max_files>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_files
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.auto_save.max_files = 1
+

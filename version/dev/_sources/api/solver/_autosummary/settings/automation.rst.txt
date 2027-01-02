@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.automation, design.sensitivity_analysis.automation, solver_session.settings.design.sensitivity_analysis.automation.observable, design.sensitivity_analysis.automation.observable, solver_session.settings.design.sensitivity_analysis.automation.solvers, design.sensitivity_analysis.automation.solvers, solver_session.settings.design.sensitivity_analysis.automation.file_output, design.sensitivity_analysis.automation.file_output, solver_session.settings.design.sensitivity_analysis.automation.options, design.sensitivity_analysis.automation.options
+
+.. _automation:
+
+automation
+==========
+
+.. _automation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`automation <automation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.automation
+
+.. rubric:: Attributes
+
+================================   ===============================================================
+
+Attribute                                                                                  Summary
+
+================================   ===============================================================
+:ref:`file_output <file_output>`   Options for writing sensitivity analysis report output to file.
+
+:ref:`observable <observable_2>`                Observable used when running sensitivity analysis.
+
+:ref:`options <options_26>`                                   Sensitivity analysis report options.
+
+:ref:`solvers <solvers>`                                 Required solvers before running analysis.
+
+================================   ===============================================================
+
+.. rubric:: Methods
+
+================================================================   ============================================================
+
+Method                                                                                                                  Summary
+
+================================================================   ============================================================
+:ref:`run_analysis <run_analysis>`                                        Run sensitivity analysis for the selected observable.
+
+:ref:`run_simulation_and_analysis <run_simulation_and_analysis>`   Run flow and adjoint solvers, then run sensitivity analysis.
+
+================================================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.automation.observable = "name"
+
+   solver_session.settings.design.sensitivity_analysis.automation.run_analysis()
+
+   solver_session.settings.design.sensitivity_analysis.automation.run_simulation_and_analysis()
+

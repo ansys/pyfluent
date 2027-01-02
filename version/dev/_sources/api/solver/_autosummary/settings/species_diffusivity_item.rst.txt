@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>, setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>, solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>.option, setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>.option, solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>.value, setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>.value, solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>.polynomial, setup.materials.mixture.<name>.mass_diffusivity.species_diffusivity.<name>.polynomial, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>, setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>.option, setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>.option, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>.value, setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>.value, solver_session.settings.setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>.polynomial, setup.materials.mixture.<name>.thermal_diffusivity.species_diffusivity.<name>.polynomial
+
+.. _species_diffusivity_item:
+
+species_diffusivity_item
+========================
+
+.. _species_diffusivity_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`mass_diffusivity <mass_diffusivity>`.\ :ref:`species_diffusivity <species_diffusivity>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`thermal_diffusivity <thermal_diffusivity>`.\ :ref:`species_diffusivity <species_diffusivity>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_diffusivity_item
+
+.. rubric:: Attributes
+
+================================   ======================================
+
+Attribute                                                         Summary
+
+================================   ======================================
+:ref:`option <option_47>`                       Material property method.
+
+:ref:`polynomial <polynomial_2>`        Property polynomial coefficients.
+
+:ref:`value <value_25>`            Constant or expression property value.
+
+================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <species_diffusivity_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.species_diffusivity["name"].option = "name"
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.species_diffusivity["name"].value = 1.0
+

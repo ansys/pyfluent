@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.venting_model.reacting_model, setup.models.battery.advanced_models.venting_model.reacting_model
+
+.. _reacting_model:
+
+reacting_model
+==============
+
+.. _reacting_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`venting_model <venting_model>`.\ :ref:`reacting_model <reacting_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reacting_model
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.venting_model.reacting_model = "species-transport-w/o-reaction"  # one of: species-transport-w/o-reaction, eddy-dissipation-model, eddy-dissipation/finite-rate-model
+

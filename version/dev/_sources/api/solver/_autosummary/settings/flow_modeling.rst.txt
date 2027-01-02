@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling, setup.gap_model.gap_regions.<name>.flow_modeling, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.method, setup.gap_model.gap_regions.<name>.flow_modeling.method, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.sponge_layer, setup.gap_model.gap_regions.<name>.flow_modeling.sponge_layer, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model, setup.gap_model.gap_regions.<name>.flow_modeling.reduced_order_model, solver_session.settings.setup.gap_model.gap_regions.<name>.flow_modeling.udf_source, setup.gap_model.gap_regions.<name>.flow_modeling.udf_source
+
+.. _flow_modeling:
+
+flow_modeling
+=============
+
+.. _flow_modeling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`gap_regions <gap_regions>`\ ``["name"]``.\ :ref:`flow_modeling <flow_modeling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_modeling
+
+.. rubric:: Attributes
+
+================================================   ==============================================================================================
+
+Attribute                                                                                                                                 Summary
+
+================================================   ==============================================================================================
+:ref:`method <method_16>`                                                                   Method used to model the flow inside this gap region.
+
+:ref:`reduced_order_model <reduced_order_model>`                                       Settings for the Reduced Order Model flow-modeling method.
+
+:ref:`sponge_layer <sponge_layer>`                                                            Settings for the Sponge Layer flow-modeling method.
+
+:ref:`udf_source <udf_source>`                     Name of the UDF defining the gap source terms. The UDF must be compiled and loaded before use.
+
+================================================   ==============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.method = "sponge-layer"  # one of: sponge-layer, reduced-order, udf
+   solver_session.settings.setup.gap_model.gap_regions["name"].flow_modeling.udf_source = "name"
+

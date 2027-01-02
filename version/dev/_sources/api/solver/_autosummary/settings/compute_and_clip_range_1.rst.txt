@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _compute_and_clip_range_1:
+
+compute_and_clip_range
+======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_and_clip_range_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.compute_and_clip_range(compute_and_clip_range="name")
+

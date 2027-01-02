@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phases.<name>.iac_props.iac_nucleation, setup.models.multiphase.phases.<name>.iac_props.iac_nucleation
+
+.. _iac_nucleation:
+
+iac_nucleation
+==============
+
+.. _iac_nucleation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phases <phases>`\ ``["name"]``.\ :ref:`iac_props <iac_props>`.\ :ref:`iac_nucleation <iac_nucleation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iac_nucleation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phases["name"].iac_props.iac_nucleation = "name"
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _register:
+
+register
+========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.register
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.sep_cell_zone_mark(cell_zone_name="name", register="name", move_faces=True)
+

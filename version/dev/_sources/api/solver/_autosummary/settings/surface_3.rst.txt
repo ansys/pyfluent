@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.imprint_surface.<name>.surface, results.surfaces.imprint_surface.<name>.surface
+
+.. _surface_3:
+
+surface
+=======
+
+.. _surface_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`imprint_surface <imprint_surface>`\ ``["name"]``.\ :ref:`surface <surface_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.imprint_surface["name"].surface = "name"
+

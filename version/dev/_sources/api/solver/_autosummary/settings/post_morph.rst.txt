@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.settings.mesh_quality.post_morph, design.optimizer.settings.mesh_quality.post_morph, solver_session.settings.design.optimizer.settings.mesh_quality.post_morph.smoothing, design.optimizer.settings.mesh_quality.post_morph.smoothing, solver_session.settings.design.optimizer.settings.mesh_quality.post_morph.remeshing, design.optimizer.settings.mesh_quality.post_morph.remeshing, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.post_morph, design.gradient_based.optimizer.settings.mesh_quality.post_morph, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.post_morph.smoothing, design.gradient_based.optimizer.settings.mesh_quality.post_morph.smoothing, solver_session.settings.design.gradient_based.optimizer.settings.mesh_quality.post_morph.remeshing, design.gradient_based.optimizer.settings.mesh_quality.post_morph.remeshing
+
+.. _post_morph:
+
+post_morph
+==========
+
+.. _post_morph_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`post_morph <post_morph>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`settings <settings_9>`.\ :ref:`mesh_quality <mesh_quality>`.\ :ref:`post_morph <post_morph>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.post_morph
+
+.. rubric:: Attributes
+
+==============================   =============================================
+
+Attribute                                                              Summary
+
+==============================   =============================================
+:ref:`remeshing <remeshing_2>`   Enable/disable remeshing after mesh morphing.
+
+:ref:`smoothing <smoothing_3>`   Enable/disable smoothing after mesh morphing.
+
+==============================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <post_morph_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.settings.mesh_quality.post_morph.remeshing = True
+   solver_session.settings.design.optimizer.settings.mesh_quality.post_morph.smoothing = True
+

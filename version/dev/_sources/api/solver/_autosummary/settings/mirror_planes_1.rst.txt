@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _mirror_planes_1:
+
+mirror_planes
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mirror_planes_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.apply_mirror_planes(mirror_planes=["name"])
+

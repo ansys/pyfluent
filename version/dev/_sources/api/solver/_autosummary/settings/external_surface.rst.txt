@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.external_surface, results.surfaces.external_surface
+
+.. _external_surface:
+
+external_surface
+================
+
+.. _external_surface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`external_surface <external_surface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.external_surface
+
+.. rubric:: Arguments
+
+======================================   ========================================================
+
+Argument                                                                                  Summary
+
+======================================   ========================================================
+:ref:`auto_name <auto_name>`                     Specifies whether to do automatic naming or not.
+
+:ref:`split_surface <split_surface_1>`   Specifies whether to Split Surface at Boundaries or not.
+
+:ref:`stl_filename <stl_filename>`                                                  STL filename.
+
+:ref:`surf_name <surf_name>`                                       The name for external surface.
+
+:ref:`unit <unit>`                                            Unit in which the mesh was created.
+
+:ref:`zones <zones_11>`                      The zone(s) that will be used to define the surface.
+
+======================================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # unit: one of: m, cm, mm, in, ft
+   solver_session.settings.results.surfaces.external_surface(auto_name=True, surf_name="name", stl_filename="file-name", unit="m", split_surface=True, zones=["name"])
+

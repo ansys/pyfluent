@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface.<name>.zone2_list, setup.mesh_interfaces.interface.<name>.zone2_list
+
+.. _zone2_list:
+
+zone2_list
+==========
+
+.. _zone2_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`\ ``["name"]``.\ :ref:`zone2_list <zone2_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone2_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface["name"].zone2_list = ["name"]
+

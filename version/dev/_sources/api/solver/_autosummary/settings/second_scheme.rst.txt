@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme, design.sensitivity_analysis.controls.stabilization.second_scheme, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.method, design.sensitivity_analysis.controls.stabilization.second_scheme.method, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.iterations, design.sensitivity_analysis.controls.stabilization.second_scheme.iterations, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization, design.sensitivity_analysis.controls.stabilization.second_scheme.residual_minimization
+
+.. _second_scheme:
+
+second_scheme
+=============
+
+.. _second_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`second_scheme <second_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.second_scheme
+
+.. rubric:: Attributes
+
+====================================================   =============================================================================================
+
+Attribute                                                                                                                                    Summary
+
+====================================================   =============================================================================================
+:ref:`iterations <iterations_3>`                                                         Iterations to be run before switching to the second scheme.
+
+:ref:`method <method_24>`                              Residual Minimization: Uses Krylov subspace method to build a solution with minimum residual.
+
+:ref:`residual_minimization <residual_minimization>`                                                      The residual minimization controls object.
+
+====================================================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.iterations = 1
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.method = "residual-minimization"  # one of: residual-minimization
+

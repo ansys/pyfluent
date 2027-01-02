@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _max_cell_skewness:
+
+max_cell_skewness
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.max_cell_skewness
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.polyhedra.convert_skewed_cells(cell_thread_list=["name"], max_cell_skewness=1.0, convert_skewed_cells=True)
+

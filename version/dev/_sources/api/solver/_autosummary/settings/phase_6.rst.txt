@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.axis.<name>.phase, setup.physics.boundaries.axis.<name>.phase, solver_session.settings.setup.physics.boundaries.degassing.<name>.phase, setup.physics.boundaries.degassing.<name>.phase, solver_session.settings.setup.physics.boundaries.geometry.<name>.phase, setup.physics.boundaries.geometry.<name>.phase, solver_session.settings.setup.physics.boundaries.overset.<name>.phase, setup.physics.boundaries.overset.<name>.phase, solver_session.settings.setup.physics.boundaries.shadow.<name>.phase, setup.physics.boundaries.shadow.<name>.phase, solver_session.settings.setup.physics.boundaries.symmetry.<name>.phase, setup.physics.boundaries.symmetry.<name>.phase
+
+.. _phase_6:
+
+phase
+=====
+
+.. _phase_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`\ ``["name"]``.\ :ref:`phase <phase_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`\ ``["name"]``.\ :ref:`phase <phase_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`\ ``["name"]``.\ :ref:`phase <phase_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`overset <overset_1>`\ ``["name"]``.\ :ref:`phase <phase_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`shadow <shadow>`\ ``["name"]``.\ :ref:`phase <phase_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`symmetry <symmetry>`\ ``["name"]``.\ :ref:`phase <phase_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_6
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <phase_6_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.physics.boundaries.axis["name"].phase.get_object_names()
+   solver_session.settings.setup.physics.boundaries.axis["name"].phase["name"]
+

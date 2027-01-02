@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.thermal, setup.physics.boundaries.mass_flow_outlet.<name>.thermal, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.thermal, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.thermal, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.thermal, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.thermal, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.thermal, setup.boundary_conditions.mass_flow_outlet.<name>.thermal
+
+.. _thermal_4:
+
+thermal
+=======
+
+.. _thermal_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`thermal <thermal_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`thermal <thermal_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`thermal <thermal_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`thermal <thermal_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.thermal_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <thermal_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].thermal = "name"
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _bounded_location:
+
+bounded_location
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bounded_location
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.get_bounds(bounded_zones=["name"], bounded_location=["name"], comfortable_region=True, automatic_coordinate=True)
+

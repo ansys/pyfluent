@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.turbulence_expert.k_omega_vorticity_based_production, setup.models.turbulence.turbulence_expert.k_omega_vorticity_based_production
+
+.. _k_omega_vorticity_based_production:
+
+k_omega_vorticity_based_production
+==================================
+
+.. _k_omega_vorticity_based_production_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`turbulence_expert <turbulence_expert>`.\ :ref:`k_omega_vorticity_based_production <k_omega_vorticity_based_production>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.k_omega_vorticity_based_production
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.turbulence_expert.k_omega_vorticity_based_production = True
+

@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _type_9:
+
+type
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.type_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: fluid, solid
+   solver_session.settings.setup.physics.volumes.set_type(volume_names=["name"], type="fluid")
+

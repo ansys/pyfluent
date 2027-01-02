@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.spatial_discretization_parameters.bcd_boundedness, solution.methods.spatial_discretization_parameters.bcd_boundedness
+
+.. _bcd_boundedness:
+
+bcd_boundedness
+===============
+
+.. _bcd_boundedness_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`spatial_discretization_parameters <spatial_discretization_parameters>`.\ :ref:`bcd_boundedness <bcd_boundedness>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bcd_boundedness
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.spatial_discretization_parameters.bcd_boundedness = 1.0
+

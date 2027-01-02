@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.material, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.material
+
+.. _material_7:
+
+material
+========
+
+.. _material_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`wrapped_solid <wrapped_solid>`\ ``["name"]``.\ :ref:`regions <regions>`\ ``["name"]``.\ :ref:`material <material_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_7
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].material = "name"
+

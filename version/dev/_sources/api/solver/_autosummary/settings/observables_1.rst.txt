@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives.observables, design.optimizer.objectives.observables, solver_session.settings.design.optimizer.objectives.observables.selection, design.optimizer.objectives.observables.selection, solver_session.settings.design.optimizer.objectives.observables.evaluation, design.optimizer.objectives.observables.evaluation, solver_session.settings.design.gradient_based.optimizer.objectives.observables, design.gradient_based.optimizer.objectives.observables, solver_session.settings.design.gradient_based.optimizer.objectives.observables.selection, design.gradient_based.optimizer.objectives.observables.selection, solver_session.settings.design.gradient_based.optimizer.objectives.observables.evaluation, design.gradient_based.optimizer.objectives.observables.evaluation
+
+.. _observables_1:
+
+observables
+===========
+
+.. _observables_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`observables <observables_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`observables <observables_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.observables_1
+
+.. rubric:: Attributes
+
+==============================   ================================================
+
+Attribute                                                                 Summary
+
+==============================   ================================================
+:ref:`evaluation <evaluation>`   Optimizer observable evaluation settings object.
+
+:ref:`selection <selection_2>`                    Optimizer observable selection.
+
+==============================   ================================================
+
+.. rubric:: Methods
+
+==========================   =================================================
+
+Method                                                                 Summary
+
+==========================   =================================================
+:ref:`default <default_6>`   If no observables are selected, include a default
+
+==========================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <observables_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.objectives.observables.selection = ["name"]
+
+   solver_session.settings.design.optimizer.objectives.observables.default()
+

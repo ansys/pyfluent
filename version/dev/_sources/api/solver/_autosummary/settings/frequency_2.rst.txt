@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.option, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.option, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.value, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.value, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.profile_name, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.profile_name, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.field_name, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.field_name, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.udf, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.<name>.frequency.udf
+
+.. _frequency_2:
+
+frequency
+=========
+
+.. _frequency_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_properties <perdisp_properties>`\ ``["name"]``.\ :ref:`frequency <frequency_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.frequency_2
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_63>`                     How the frequency will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf_9>`                      The user-defined function for frequency.
+
+:ref:`value <value_34>`              Constant value or expression for frequency.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].frequency.field_name = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].frequency.option = "value"  # one of: value, profile, udf
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].frequency.profile_name = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].frequency.udf = "name"
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties["name"].frequency.value = 1.0
+

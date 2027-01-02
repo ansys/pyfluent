@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.histogram_options.weighting, results.report.discrete_phase.histogram.histogram_options.weighting
+
+.. _weighting_1:
+
+weighting
+=========
+
+.. _weighting_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`histogram_options <histogram_options>`.\ :ref:`weighting <weighting_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.weighting_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_options.weighting = True
+

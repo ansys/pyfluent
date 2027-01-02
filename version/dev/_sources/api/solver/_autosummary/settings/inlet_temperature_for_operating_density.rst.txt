@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.inlet_temperature_for_operating_density, setup.general.operating_conditions.inlet_temperature_for_operating_density, solver_session.settings.setup.general.operating_conditions.inlet_temperature_for_operating_density.enable, setup.general.operating_conditions.inlet_temperature_for_operating_density.enable, solver_session.settings.setup.general.operating_conditions.inlet_temperature_for_operating_density.zone_name, setup.general.operating_conditions.inlet_temperature_for_operating_density.zone_name
+
+.. _inlet_temperature_for_operating_density:
+
+inlet_temperature_for_operating_density
+=======================================
+
+.. _inlet_temperature_for_operating_density_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`inlet_temperature_for_operating_density <inlet_temperature_for_operating_density>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.inlet_temperature_for_operating_density
+
+.. rubric:: Attributes
+
+==============================   ===============================================================
+
+Attribute                                                                                Summary
+
+==============================   ===============================================================
+:ref:`enable <enable_5>`                  Enable/disable computing operating density from inlet.
+
+:ref:`zone_name <zone_name_4>`   The name of inlet from which the opreating density is computed.
+
+==============================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.inlet_temperature_for_operating_density.enable = True
+   solver_session.settings.setup.general.operating_conditions.inlet_temperature_for_operating_density.zone_name = "name"
+

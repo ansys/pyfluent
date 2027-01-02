@@ -1,0 +1,80 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.periodic.<name>, setup.physics.boundaries.periodic.<name>, solver_session.settings.setup.physics.boundaries.periodic.<name>.name, setup.physics.boundaries.periodic.<name>.name, solver_session.settings.setup.physics.boundaries.periodic.<name>.volume, setup.physics.boundaries.periodic.<name>.volume, solver_session.settings.setup.physics.boundaries.periodic.<name>.locations, setup.physics.boundaries.periodic.<name>.locations, solver_session.settings.setup.physics.boundaries.periodic.<name>.periodic, setup.physics.boundaries.periodic.<name>.periodic, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry, setup.physics.boundaries.periodic.<name>.geometry, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase, setup.physics.boundaries.periodic.<name>.phase, solver_session.settings.setup.physics.boundaries.periodic.<name>.netm_solid_wall, setup.physics.boundaries.periodic.<name>.netm_solid_wall
+
+.. _periodic_item:
+
+periodic_item
+=============
+
+.. _periodic_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.periodic_item
+
+.. rubric:: Attributes
+
+========================================   =====================================================
+
+Attribute                                                                                Summary
+
+========================================   =====================================================
+:ref:`geometry <geometry_9>`                             Geometry settings for periodic threads.
+
+:ref:`locations <locations_2>`                                              Input location name.
+
+:ref:`name <name_5>`                                                         Name of the object.
+
+:ref:`netm_solid_wall <netm_solid_wall>`                    Define settings for NETM solid wall.
+
+:ref:`periodic <periodic_1>`                   Periodic boundary condition settings for threads.
+
+:ref:`phase <phase_19>`                                       Domain name to define settings on.
+
+:ref:`volume <volume_1>`                   Boudary object is associated with this volume object.
+
+========================================   =====================================================
+
+.. rubric:: Methods
+
+==================================   ===========================================
+
+Method                                                                   Summary
+
+==================================   ===========================================
+:ref:`display <display_6>`                               Display physics object.
+
+:ref:`set_location <set_location>`                          Input location name.
+
+:ref:`set_type <set_type_3>`                  Change the type for this boundary.
+
+:ref:`split <split_1>`               Input boundary and location names to split.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].locations = ["name"]
+   solver_session.settings.setup.physics.boundaries.periodic["name"].name = "name"
+   solver_session.settings.setup.physics.boundaries.periodic["name"].volume = "name"
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].display()
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].set_location(locations=["name"])
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.boundaries.periodic["name"].set_type(type="axis")
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].split(name="name", locations=["name"])
+

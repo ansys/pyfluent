@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _materials_name:
+
+materials_name
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.materials_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # materials_type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.export_to_database(user_db_name="data-file-name", materials_type="all-type", materials_name=["name"])
+

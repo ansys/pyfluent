@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _fields:
+
+fields
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fields
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.interpolate.write_data(file_name="data-file-name", cell_zones=["name"], locations="name", fields=["name"], binary_format=True)
+

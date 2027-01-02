@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active.<name>, setup.models.battery.cht_model_settings.energy_source_active.<name>, solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active.<name>.option, setup.models.battery.cht_model_settings.energy_source_active.<name>.option, solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active.<name>.value, setup.models.battery.cht_model_settings.energy_source_active.<name>.value, solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active.<name>.profile, setup.models.battery.cht_model_settings.energy_source_active.<name>.profile
+
+.. _energy_source_active_item:
+
+energy_source_active_item
+=========================
+
+.. _energy_source_active_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`cht_model_settings <cht_model_settings>`.\ :ref:`energy_source_active <energy_source_active>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.energy_source_active_item
+
+.. rubric:: Attributes
+
+==========================   ===========================================================
+
+Attribute                                                                        Summary
+
+==========================   ===========================================================
+:ref:`option <option_44>`    Method used in the energy-source-class in the CHT-coupling.
+
+:ref:`profile <profile_2>`       Profile in the energy-source-class in the CHT-coupling.
+
+:ref:`value <value_19>`            Value in the energy-source-class in the CHT-coupling.
+
+==========================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active["name"].option = "name"
+   solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active["name"].profile = "file-name"
+   solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active["name"].value = 1.0
+

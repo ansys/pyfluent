@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.list_properties_all, setup.dynamic_mesh.options.six_dof.sdof_properties.list_properties_all, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.list_properties_all, setup.dynamic_mesh.options.periodic_displacements.perdisp_group_properties.list_properties_all, solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.list_properties_all, setup.dynamic_mesh.options.periodic_displacements.perdisp_properties.list_properties_all, solver_session.settings.setup.dynamic_mesh.dynamic_zones.list_properties_all, setup.dynamic_mesh.dynamic_zones.list_properties_all
+
+.. _list_properties_all:
+
+list_properties_all
+===================
+
+.. _list_properties_all_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`.\ :ref:`list_properties_all <list_properties_all>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_group_properties <perdisp_group_properties>`.\ :ref:`list_properties_all <list_properties_all>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`periodic_displacements <periodic_displacements>`.\ :ref:`perdisp_properties <perdisp_properties>`.\ :ref:`list_properties_all <list_properties_all>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`.\ :ref:`list_properties_all <list_properties_all>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_properties_all
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <list_properties_all_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.list_properties_all()
+

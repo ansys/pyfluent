@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>, setup.models.multiphase.phase_interaction.intf_area.<index>, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_method, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_method, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_udf, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_udf, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_fs, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_fs, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_fs_udf, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_fs_udf, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_bub, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_bub, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_bub_udf, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_bub_udf, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_drop, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_drop, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_drop_udf, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_drop_udf, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_blend, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_blend, solver_session.settings.setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_blend_udf, setup.models.multiphase.phase_interaction.intf_area.<index>.ia_hyb_blend_udf
+
+.. _intf_area_item:
+
+intf_area_item
+==============
+
+.. _intf_area_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`intf_area <intf_area>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.intf_area_item
+
+.. rubric:: Attributes
+
+==========================================   =======================================
+
+Attribute                                                                    Summary
+
+==========================================   =======================================
+:ref:`ia_hyb_blend <ia_hyb_blend>`                                  Blending Method.
+
+:ref:`ia_hyb_blend_udf <ia_hyb_blend_udf>`    Blending Method User-Defined Function.
+
+:ref:`ia_hyb_bub <ia_hyb_bub>`                             Bubbly Flow Area Density.
+
+:ref:`ia_hyb_bub_udf <ia_hyb_bub_udf>`         Bubbly Flow IA User-Defined Function.
+
+:ref:`ia_hyb_drop <ia_hyb_drop>`                          Droplet Flow Area Density.
+
+:ref:`ia_hyb_drop_udf <ia_hyb_drop_udf>`      Droplet Flow IA User-Defined Function.
+
+:ref:`ia_hyb_fs <ia_hyb_fs>`                              Free Surface Area Density.
+
+:ref:`ia_hyb_fs_udf <ia_hyb_fs_udf>`          Free Surface IA User-Defined Function.
+
+:ref:`ia_method <ia_method>`                                Interfacial area method.
+
+:ref:`ia_udf <ia_udf>`                       Interfacial area user-defined function.
+
+==========================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_blend = "aiad"  # one of: aiad, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_blend_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_bub = "ia-symmetric"  # one of: ia-symmetric, ia-particle, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_bub_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_drop = "ia-symmetric"  # one of: ia-symmetric, ia-particle, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_drop_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_fs = "ia-gradient"  # one of: ia-gradient, user-defined
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_hyb_fs_udf = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_method = "name"
+   solver_session.settings.setup.models.multiphase.phase_interaction.intf_area[0].ia_udf = "name"
+

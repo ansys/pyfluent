@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.calculation.initialize_stabilization, design.sensitivity_analysis.calculation.initialize_stabilization
+
+.. _initialize_stabilization:
+
+initialize_stabilization
+========================
+
+.. _initialize_stabilization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`calculation <calculation>`.\ :ref:`initialize_stabilization <initialize_stabilization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.initialize_stabilization
+
+.. rubric:: Methods
+
+============================   =========================================================================
+
+Method                                                                                           Summary
+
+============================   =========================================================================
+:ref:`scheme <scheme_1>`                                            Initialize the stabilization scheme.
+
+:ref:`strategy <strategy_1>`   Initialize the blended stabilization strategies: reset to the 1st scheme.
+
+============================   =========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.calculation.initialize_stabilization.scheme()
+
+   solver_session.settings.design.sensitivity_analysis.calculation.initialize_stabilization.strategy()
+
+   solver_session.settings.design.sensitivity_analysis.calculation.initialize_stabilization = "name"
+

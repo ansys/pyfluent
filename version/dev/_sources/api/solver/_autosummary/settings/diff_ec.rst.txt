@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.diff_ec, setup.models.battery.tool_kits.standalone_echem_model.diff_ec
+
+.. _diff_ec:
+
+diff_ec
+=======
+
+.. _diff_ec_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`standalone_echem_model <standalone_echem_model>`.\ :ref:`diff_ec <diff_ec>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.diff_ec
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.diff_ec = 1.0
+

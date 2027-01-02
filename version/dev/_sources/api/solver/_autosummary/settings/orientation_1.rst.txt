@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>.initial_state.orientation, setup.reference_frames.<name>.initial_state.orientation, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.first_axis, setup.reference_frames.<name>.initial_state.orientation.first_axis, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.auto_second_axis, setup.reference_frames.<name>.initial_state.orientation.auto_second_axis, solver_session.settings.setup.reference_frames.<name>.initial_state.orientation.second_axis, setup.reference_frames.<name>.initial_state.orientation.second_axis
+
+.. _orientation_1:
+
+orientation
+===========
+
+.. _orientation_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``.\ :ref:`initial_state <initial_state>`.\ :ref:`orientation <orientation_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orientation_1
+
+.. rubric:: Attributes
+
+==========================================   ==============================================================================
+
+Attribute                                                                                                           Summary
+
+==========================================   ==============================================================================
+:ref:`auto_second_axis <auto_second_axis>`   Specifies whether to automatically provide the orientation of the second axis.
+
+:ref:`first_axis <first_axis>`                                           The axis-from and axis-to of your reference frame.
+
+:ref:`second_axis <second_axis>`                                         The axis-from and axis-to of your reference frame.
+
+==========================================   ==============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].initial_state.orientation.auto_second_axis = True
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters, solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters.global_dt_coarsen_by_interval, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters.global_dt_coarsen_by_interval, solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters.coarsen_by_interval, solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters.coarsen_by_interval
+
+.. _coarsening_parameters:
+
+coarsening_parameters
+=====================
+
+.. _coarsening_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`amg_controls_scalar <amg_controls_scalar>`.\ :ref:`coarsening_parameters <coarsening_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coarsening_parameters
+
+.. rubric:: Attributes
+
+====================================================================   ================================
+
+Attribute                                                                                       Summary
+
+====================================================================   ================================
+:ref:`coarsen_by_interval <coarsen_by_interval>`                                   Coarsen by interval.
+
+:ref:`global_dt_coarsen_by_interval <global_dt_coarsen_by_interval>`   Coarsen by interval (global dt).
+
+====================================================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters.coarsen_by_interval = 1
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.amg_controls_scalar.coarsening_parameters.global_dt_coarsen_by_interval = 1
+

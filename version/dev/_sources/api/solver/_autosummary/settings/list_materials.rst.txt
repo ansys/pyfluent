@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.list_materials, setup.materials.list_materials
+
+.. _list_materials:
+
+list_materials
+==============
+
+.. _list_materials_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`list_materials <list_materials>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_materials
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.list_materials()
+

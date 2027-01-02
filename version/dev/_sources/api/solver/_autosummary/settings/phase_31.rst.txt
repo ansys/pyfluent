@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.phase, setup.boundary_conditions.exhaust_fan.<name>.phase
+
+.. _phase_31:
+
+phase
+=====
+
+.. _phase_31_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_31>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_31
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.boundary_conditions.exhaust_fan["name"].phase.get_object_names()
+   solver_session.settings.setup.boundary_conditions.exhaust_fan["name"].phase["name"]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.chemical_rate_constant, setup.models.species.integration_parameters.relax_to_equilibrium_options.chemical_rate_constant
+
+.. _chemical_rate_constant:
+
+chemical_rate_constant
+======================
+
+.. _chemical_rate_constant_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`.\ :ref:`relax_to_equilibrium_options <relax_to_equilibrium_options>`.\ :ref:`chemical_rate_constant <chemical_rate_constant>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.chemical_rate_constant
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.chemical_rate_constant = 1.0
+

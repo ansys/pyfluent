@@ -1,0 +1,142 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors, results.graphics.colors, solver_session.settings.results.graphics.colors.background, results.graphics.colors.background, solver_session.settings.results.graphics.colors.color_by_type, results.graphics.colors.color_by_type, solver_session.settings.results.graphics.colors.color_by, results.graphics.colors.color_by, solver_session.settings.results.graphics.colors.foreground, results.graphics.colors.foreground, solver_session.settings.results.graphics.colors.by_type, results.graphics.colors.by_type, solver_session.settings.results.graphics.colors.by_surface, results.graphics.colors.by_surface, solver_session.settings.results.graphics.colors.far_field_faces, results.graphics.colors.far_field_faces, solver_session.settings.results.graphics.colors.inlet_faces, results.graphics.colors.inlet_faces, solver_session.settings.results.graphics.colors.interior_faces, results.graphics.colors.interior_faces, solver_session.settings.results.graphics.colors.internal_faces, results.graphics.colors.internal_faces, solver_session.settings.results.graphics.colors.outlet_faces, results.graphics.colors.outlet_faces, solver_session.settings.results.graphics.colors.overset_faces, results.graphics.colors.overset_faces, solver_session.settings.results.graphics.colors.periodic_faces, results.graphics.colors.periodic_faces, solver_session.settings.results.graphics.colors.rans_les_interface_faces, results.graphics.colors.rans_les_interface_faces, solver_session.settings.results.graphics.colors.symmetry_faces, results.graphics.colors.symmetry_faces, solver_session.settings.results.graphics.colors.axis_faces, results.graphics.colors.axis_faces, solver_session.settings.results.graphics.colors.free_surface_faces, results.graphics.colors.free_surface_faces, solver_session.settings.results.graphics.colors.traction_faces, results.graphics.colors.traction_faces, solver_session.settings.results.graphics.colors.wall_faces, results.graphics.colors.wall_faces, solver_session.settings.results.graphics.colors.interface_faces, results.graphics.colors.interface_faces, solver_session.settings.results.graphics.colors.surface, results.graphics.colors.surface, solver_session.settings.results.graphics.colors.skip_label, results.graphics.colors.skip_label, solver_session.settings.results.graphics.colors.automatic_skip, results.graphics.colors.automatic_skip, solver_session.settings.results.graphics.colors.colormap, results.graphics.colors.colormap, solver_session.settings.results.graphics.colors.graphics_color_theme, results.graphics.colors.graphics_color_theme, solver_session.settings.results.graphics.colors.mesh_display_configuration, results.graphics.colors.mesh_display_configuration, solver_session.settings.results.graphics.colors.titles, results.graphics.colors.titles, solver_session.settings.results.graphics.colors.overlays, results.graphics.colors.overlays, solver_session.settings.results.graphics.colors.render_mesh, results.graphics.colors.render_mesh
+
+.. _colors:
+
+colors
+======
+
+.. _colors_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.colors
+
+.. rubric:: Attributes
+
+==============================================================   =====================================================================
+
+Attribute                                                                                                                      Summary
+
+==============================================================   =====================================================================
+:ref:`automatic_skip <automatic_skip>`                           Determine whether to skip labels in the colopmap scale automatically.
+
+:ref:`axis_faces <axis_faces>`                                                                        The color of axisymmetric faces.
+
+:ref:`background <background_1>`                                                                        The background (window) color.
+
+:ref:`by_surface <by_surface>`                                                         The surface to specify colors and/or materials.
+
+:ref:`by_type <by_type>`                                                             The zone type to specify colors and/or materials.
+
+:ref:`color_by <color_by>`                                                                                 The type to color the mesh.
+
+:ref:`color_by_type <color_by_type>`                                     Determine whether to color meshes by type or by surface (ID).
+
+:ref:`colormap <colormap>`                                                                           A colormap from the defined ones.
+
+:ref:`far_field_faces <far_field_faces>`                                                                 The color of far field faces.
+
+:ref:`foreground <foreground>`                                                           The foreground (text and window frame) color.
+
+:ref:`free_surface_faces <free_surface_faces>`                                                        The color of free-surface faces.
+
+:ref:`graphics_color_theme <graphics_color_theme>`                                                           The graphics color theme.
+
+:ref:`inlet_faces <inlet_faces>`                                                                             The color of inlet faces.
+
+:ref:`interface_faces <interface_faces>`                                                                 The color of mesh interfaces.
+
+:ref:`interior_faces <interior_faces>`                                                                    The color of interior faces.
+
+:ref:`internal_faces <internal_faces>`                                                          The color of internal interface faces.
+
+:ref:`mesh_display_configuration <mesh_display_configuration>`                                               The graphics color theme.
+
+:ref:`outlet_faces <outlet_faces>`                                                                          The color of outlet faces.
+
+:ref:`overlays <overlays>`                                                                                       Turn on/off overlays.
+
+:ref:`overset_faces <overset_faces>`                                                                       The color of overset faces.
+
+:ref:`periodic_faces <periodic_faces>`                                                                    The color of periodic faces.
+
+:ref:`rans_les_interface_faces <rans_les_interface_faces>`                                      The color of RANS/LES interface faces.
+
+:ref:`render_mesh <render_mesh>`                                                                        Turn on/off rendering of mesh.
+
+:ref:`skip_label <skip_label>`                                               The number of labels to be skipped in the colopmap scale.
+
+:ref:`surface <surface_8>`                                                                                      The color of surfaces.
+
+:ref:`symmetry_faces <symmetry_faces>`                                                                   The color of symmetric faces.
+
+:ref:`titles <titles>`                                                                                     Settings related to titles.
+
+:ref:`traction_faces <traction_faces>`                                                                    The color of traction faces.
+
+:ref:`wall_faces <wall_faces>`                                                                                The color of wall faces.
+
+==============================================================   =====================================================================
+
+.. rubric:: Methods
+
+======================================   =====================================================
+
+Method                                                                                 Summary
+
+======================================   =====================================================
+:ref:`list_colors <list_colors>`                                        List available colors.
+
+:ref:`reset_colors <reset_colors>`       Reset individual mesh surface colors to the defaults.
+
+:ref:`reset_graphics <reset_graphics>`                              Reset the graphics system.
+
+======================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.automatic_skip = True
+   solver_session.settings.results.graphics.colors.axis_faces = "name"
+   solver_session.settings.results.graphics.colors.background = "name"
+   solver_session.settings.results.graphics.colors.color_by = "by-type"  # one of: by-type, by-surface, normal, partition, by-topological-body, by-physics-volume, by-physics-boundary
+   solver_session.settings.results.graphics.colors.color_by_type = True
+   solver_session.settings.results.graphics.colors.colormap = "name"
+   solver_session.settings.results.graphics.colors.far_field_faces = "name"
+   solver_session.settings.results.graphics.colors.foreground = "name"
+   solver_session.settings.results.graphics.colors.free_surface_faces = "name"
+   solver_session.settings.results.graphics.colors.graphics_color_theme = "classic"  # one of: classic, black, gray-gradient, white, workbench, dark
+   solver_session.settings.results.graphics.colors.inlet_faces = "name"
+   solver_session.settings.results.graphics.colors.interface_faces = "name"
+   solver_session.settings.results.graphics.colors.interior_faces = "name"
+   solver_session.settings.results.graphics.colors.internal_faces = "name"
+   solver_session.settings.results.graphics.colors.mesh_display_configuration = "name"
+   solver_session.settings.results.graphics.colors.outlet_faces = "name"
+   solver_session.settings.results.graphics.colors.overlays = True
+   solver_session.settings.results.graphics.colors.overset_faces = "name"
+   solver_session.settings.results.graphics.colors.periodic_faces = "name"
+   solver_session.settings.results.graphics.colors.rans_les_interface_faces = "name"
+   solver_session.settings.results.graphics.colors.render_mesh = True
+   solver_session.settings.results.graphics.colors.skip_label = 1
+   solver_session.settings.results.graphics.colors.surface = "name"
+   solver_session.settings.results.graphics.colors.symmetry_faces = "name"
+   solver_session.settings.results.graphics.colors.traction_faces = "name"
+   solver_session.settings.results.graphics.colors.wall_faces = "name"
+
+   solver_session.settings.results.graphics.colors.list_colors()
+
+   solver_session.settings.results.graphics.colors.reset_colors()
+
+   solver_session.settings.results.graphics.colors.reset_graphics()
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.direction_0, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.direction_0, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.direction_1, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.direction_1, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_0, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_0, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_1, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_1, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_01, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_01, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_12, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_12, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_02, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_02
+
+.. _orthotropic_structure_ym:
+
+orthotropic_structure_ym
+========================
+
+.. _orthotropic_structure_ym_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orthotropic_structure_ym
+
+.. rubric:: Attributes
+
+==========================================   ========================================================
+
+Attribute                                                                                     Summary
+
+==========================================   ========================================================
+:ref:`direction_0 <direction_0_1>`                 Orthotropic youngs modulus direction 0 components.
+
+:ref:`direction_1 <direction_1_2>`                 Orthotropic youngs modulus direction 1 components.
+
+:ref:`shear_modulus_01 <shear_modulus_01>`   Orthotropic youngs modulus shear modulus plane 01 value.
+
+:ref:`shear_modulus_02 <shear_modulus_02>`   Orthotropic youngs modulus shear modulus plane 02 value.
+
+:ref:`shear_modulus_12 <shear_modulus_12>`   Orthotropic youngs modulus shear modulus plane 12 value.
+
+:ref:`youngs_modulus_0 <youngs_modulus_0>`              Orthotropic youngs modulus direction 0 value.
+
+:ref:`youngs_modulus_1 <youngs_modulus_1>`              Orthotropic youngs modulus direction 1 value.
+
+:ref:`youngs_modulus_2 <youngs_modulus_2>`              Orthotropic youngs modulus direction 2 value.
+
+==========================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.orthotropic_structure_ym.direction_0 = [1.0]
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.orthotropic_structure_ym.direction_1 = [1.0]
+

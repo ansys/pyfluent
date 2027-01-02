@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool, setup.models.battery.tool_kits.parameter_estimation_tool, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.echem_model, setup.models.battery.tool_kits.parameter_estimation_tool.echem_model, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting, setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting
+
+.. _parameter_estimation_tool:
+
+parameter_estimation_tool
+=========================
+
+.. _parameter_estimation_tool_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`parameter_estimation_tool <parameter_estimation_tool>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameter_estimation_tool
+
+.. rubric:: Attributes
+
+====================================================   ========================================
+
+Attribute                                                                               Summary
+
+====================================================   ========================================
+:ref:`echem_model <echem_model_1>`                        Echem model for parameter estimation.
+
+:ref:`thermal_abuse_fitting <thermal_abuse_fitting>`   Thermal abuse parameter estimation tool.
+
+====================================================   ========================================
+
+.. rubric:: Methods
+
+==============================================   ===============================
+
+Method                                                                   Summary
+
+==============================================   ===============================
+:ref:`ecm_curve_fitting <ecm_curve_fitting>`      ECM parameter estimation tool.
+
+:ref:`ntgk_curve_fitting <ntgk_curve_fitting>`   NTGK parameter estimation tool.
+
+==============================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.echem_model = "ntgk"  # one of: ntgk, ecm, thermal-abuse
+
+   # circuit_model: one of: 4p-parameter, 6p-parameter
+   # fitting_method: one of: jh-method, lm-method
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.ecm_curve_fitting(file_name=["file-name"], capacity=1.0, circuit_model="4p-parameter", fitting_method="jh-method", rs_fix=[1.0], capacity_fade_enabled=True, read_discharge_file_enabled=True, number_discharge_file=1, discharge_filename=["file-name"])
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.ntgk_curve_fitting(file_name=["file-name"], capacity=1.0, number_dod_level=1, min_dod=1.0, max_dod=1.0, capacity_fade_enabled=True)
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.orient_face_zone, setup.boundary_conditions.orient_face_zone
+
+.. _orient_face_zone:
+
+orient_face_zone
+================
+
+.. _orient_face_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`orient_face_zone <orient_face_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orient_face_zone
+
+.. rubric:: Arguments
+
+==============================   ==============
+
+Argument                                Summary
+
+==============================   ==============
+:ref:`zone_name <zone_name_1>`   The zone name.
+
+==============================   ==============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.orient_face_zone(zone_name="name")
+

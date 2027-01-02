@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.vector.<name>.scale, results.graphics.vector.<name>.scale, solver_session.settings.results.graphics.vector.<name>.scale.auto_scale, results.graphics.vector.<name>.scale.auto_scale, solver_session.settings.results.graphics.vector.<name>.scale.scale_f, results.graphics.vector.<name>.scale.scale_f
+
+.. _scale_4:
+
+scale
+=====
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _scale_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`scale <scale_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scale_4
+
+.. rubric:: Attributes
+
+==============================   ================================================================================================
+
+Attribute                                                                                                                 Summary
+
+==============================   ================================================================================================
+:ref:`auto_scale <auto_scale>`   Specifies whether you would like Fluent to automatically set a scale factor for the vector size.
+
+:ref:`scale_f <scale_f>`                                                                     A value for scaling the vector size.
+
+==============================   ================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.vector["name"].scale.auto_scale = True
+   solver_session.settings.results.graphics.vector["name"].scale.scale_f = 1.0
+

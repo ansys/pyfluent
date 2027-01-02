@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity, setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity, solver_session.settings.setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.a, setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.a, solver_session.settings.setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.b, setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.b, solver_session.settings.setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.c, setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.c, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.a, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.a, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.b, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.b, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.c, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.c, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.a, setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.a, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.b, setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.b, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.c, setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.c
+
+.. _gupta_curve_fit_viscosity:
+
+gupta_curve_fit_viscosity
+=========================
+
+.. _gupta_curve_fit_viscosity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`gupta_curve_fit_viscosity <gupta_curve_fit_viscosity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`gupta_curve_fit_viscosity <gupta_curve_fit_viscosity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`gupta_curve_fit_viscosity <gupta_curve_fit_viscosity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gupta_curve_fit_viscosity
+
+.. rubric:: Attributes
+
+==============   ==============
+
+Attribute               Summary
+
+==============   ==============
+:ref:`a <a_2>`   A coefficient.
+
+:ref:`b <b>`     B coefficient.
+
+:ref:`c <c>`     C coefficient.
+
+==============   ==============
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <gupta_curve_fit_viscosity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.gupta_curve_fit_viscosity.a = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.gupta_curve_fit_viscosity.b = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.gupta_curve_fit_viscosity.c = 1.0
+

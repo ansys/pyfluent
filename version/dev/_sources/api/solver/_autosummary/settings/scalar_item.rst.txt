@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.scalars.scalar.<index>, setup.user_defined.scalars.scalar.<index>, solver_session.settings.setup.user_defined.scalars.scalar.<index>.domain_id, setup.user_defined.scalars.scalar.<index>.domain_id, solver_session.settings.setup.user_defined.scalars.scalar.<index>.solution_zones, setup.user_defined.scalars.scalar.<index>.solution_zones, solver_session.settings.setup.user_defined.scalars.scalar.<index>.selected_zones, setup.user_defined.scalars.scalar.<index>.selected_zones, solver_session.settings.setup.user_defined.scalars.scalar.<index>.flux_fcn, setup.user_defined.scalars.scalar.<index>.flux_fcn, solver_session.settings.setup.user_defined.scalars.scalar.<index>.unsteady_fcn, setup.user_defined.scalars.scalar.<index>.unsteady_fcn
+
+.. _scalar_item:
+
+scalar_item
+===========
+
+.. _scalar_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`scalars <scalars>`.\ :ref:`scalar <scalar>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scalar_item
+
+.. rubric:: Attributes
+
+======================================   ===========================
+
+Attribute                                                    Summary
+
+======================================   ===========================
+:ref:`domain_id <domain_id>`                   Phase Domain ID/name.
+
+:ref:`flux_fcn <flux_fcn>`                   The flux function name.
+
+:ref:`selected_zones <selected_zones>`           The solution zones.
+
+:ref:`solution_zones <solution_zones>`                The zone type.
+
+:ref:`unsteady_fcn <unsteady_fcn>`       The unsteady function name.
+
+======================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.scalars.scalar[0].domain_id = "name"
+   solver_session.settings.setup.user_defined.scalars.scalar[0].flux_fcn = "name"
+   solver_session.settings.setup.user_defined.scalars.scalar[0].selected_zones = ["name"]
+   solver_session.settings.setup.user_defined.scalars.scalar[0].solution_zones = "all fluid zones"  # one of: all fluid zones, all solid zones, all zones, selected zones
+   solver_session.settings.setup.user_defined.scalars.scalar[0].unsteady_fcn = "name"
+

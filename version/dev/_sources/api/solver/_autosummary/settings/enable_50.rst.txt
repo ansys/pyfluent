@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.execute_commands.<name>.enable, solution.calculation_activity.execute_commands.<name>.enable, solver_session.settings.design.sensitivity_analysis.calculation.calculation_activities.execute_commands.<name>.enable, design.sensitivity_analysis.calculation.calculation_activities.execute_commands.<name>.enable, solver_session.settings.design.optimizer.calculation_activities.execute_commands.<name>.enable, design.optimizer.calculation_activities.execute_commands.<name>.enable, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.enable, design.gradient_based.optimizer.calculation_activities.execute_commands.<name>.enable
+
+.. _enable_50:
+
+enable
+======
+
+.. _enable_50_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`execute_commands <execute_commands>`\ ``["name"]``.\ :ref:`enable <enable_50>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`calculation <calculation>`.\ :ref:`calculation_activities <calculation_activities>`.\ :ref:`execute_commands <execute_commands_1>`\ ``["name"]``.\ :ref:`enable <enable_50>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`execute_commands <execute_commands_2>`\ ``["name"]``.\ :ref:`enable <enable_50>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`.\ :ref:`execute_commands <execute_commands_2>`\ ``["name"]``.\ :ref:`enable <enable_50>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_50
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <enable_50_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.execute_commands["name"].enable = True
+

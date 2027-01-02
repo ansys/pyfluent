@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _parametric_coordinates:
+
+parametric_coordinates
+======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parametric_coordinates
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.extrude_face_zone_para(face_zone="name", normal_distance=1.0, parametric_coordinates=[1.0])
+

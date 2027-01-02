@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.contact_solution_controls.amg, solution.controls.contact_solution_controls.amg, solver_session.settings.solution.controls.contact_solution_controls.amg.enforce_laplace_coarsening, solution.controls.contact_solution_controls.amg.enforce_laplace_coarsening, solver_session.settings.solution.controls.contact_solution_controls.amg.increase_pre_sweeps, solution.controls.contact_solution_controls.amg.increase_pre_sweeps, solver_session.settings.solution.controls.contact_solution_controls.amg.pre_sweeps, solution.controls.contact_solution_controls.amg.pre_sweeps, solver_session.settings.solution.controls.contact_solution_controls.amg.specify_coarsening_rate, solution.controls.contact_solution_controls.amg.specify_coarsening_rate
+
+.. _amg:
+
+amg
+===
+
+.. _amg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`contact_solution_controls <contact_solution_controls>`.\ :ref:`amg <amg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.amg
+
+.. rubric:: Attributes
+
+==============================================================   ====================================================
+
+Attribute                                                                                                     Summary
+
+==============================================================   ====================================================
+:ref:`enforce_laplace_coarsening <enforce_laplace_coarsening>`   Enable/disable the use of laplace coarsening in AMG.
+
+:ref:`increase_pre_sweeps <increase_pre_sweeps>`                           Enable/disable increase in AMG pre-sweeps.
+
+:ref:`pre_sweeps <pre_sweeps>`                                                          The number of AMG pre-sweeps.
+
+:ref:`specify_coarsening_rate <specify_coarsening_rate>`                                         AMG coarsening rate.
+
+==============================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.contact_solution_controls.amg.enforce_laplace_coarsening = True
+   solver_session.settings.solution.controls.contact_solution_controls.amg.increase_pre_sweeps = True
+   solver_session.settings.solution.controls.contact_solution_controls.amg.pre_sweeps = 1
+

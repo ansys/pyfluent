@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>, design.design_tool.design_conditions.definitions.prescribed_profile.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>.name, design.design_tool.design_conditions.definitions.prescribed_profile.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>.surfaces, design.design_tool.design_conditions.definitions.prescribed_profile.<name>.surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>.location, design.design_tool.design_conditions.definitions.prescribed_profile.<name>.location, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>.deformation_profile, design.design_tool.design_conditions.definitions.prescribed_profile.<name>.deformation_profile, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>.factor, design.design_tool.design_conditions.definitions.prescribed_profile.<name>.factor, solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile.<name>.parameters, design.design_tool.design_conditions.definitions.prescribed_profile.<name>.parameters, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.name, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.surfaces, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.location, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.location, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.deformation_profile, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.deformation_profile, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.factor, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.factor, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.parameters, design.parameterize_and_explore.design_conditions.definitions.prescribed_profile.<name>.parameters, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.surfaces, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.location, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.location, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.deformation_profile, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.deformation_profile, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.factor, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.factor, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.parameters, design.gradient_based.design_tool.design_conditions.definitions.prescribed_profile.<name>.parameters
+
+.. _prescribed_profile_item:
+
+prescribed_profile_item
+=======================
+
+.. _prescribed_profile_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`prescribed_profile <prescribed_profile>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`prescribed_profile <prescribed_profile>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`prescribed_profile <prescribed_profile>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.prescribed_profile_item
+
+.. rubric:: Attributes
+
+================================================   ==================================
+
+Attribute                                                                     Summary
+
+================================================   ==================================
+:ref:`deformation_profile <deformation_profile>`      Prescribed deformation profile.
+
+:ref:`factor <factor_3>`                                   Prescribed scaling factor.
+
+:ref:`location <location_6>`                                              The object.
+
+:ref:`name <name_5>`                                              Name of the object.
+
+:ref:`parameters <parameters_11>`                  Parameters for prescribed profile.
+
+:ref:`surfaces <surfaces_1>`                                                 Surface.
+
+================================================   ==================================
+
+.. rubric:: Methods
+
+===========================   =========================
+
+Method                                          Summary
+
+===========================   =========================
+:ref:`display <display_18>`   Display design condition.
+
+===========================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <prescribed_profile_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile["name"].deformation_profile = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile["name"].name = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile["name"].surfaces = ["name"]
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.prescribed_profile["name"].display()
+

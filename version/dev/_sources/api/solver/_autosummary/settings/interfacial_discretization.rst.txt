@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization, setup.models.multiphase.phase_interaction.interfacial_discretization, solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.phase_localized_compressive_scheme, setup.models.multiphase.phase_interaction.interfacial_discretization.phase_localized_compressive_scheme, solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter, setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter
+
+.. _interfacial_discretization:
+
+interfacial_discretization
+==========================
+
+.. _interfacial_discretization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`interfacial_discretization <interfacial_discretization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interfacial_discretization
+
+.. rubric:: Attributes
+
+==============================================================================   ===================================
+
+Attribute                                                                                                    Summary
+
+==============================================================================   ===================================
+:ref:`phase_localized_compressive_scheme <phase_localized_compressive_scheme>`   Phase localized compressive scheme.
+
+:ref:`slope_limiter <slope_limiter>`                                                                  Slope limiter.
+
+==============================================================================   ===================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.phase_localized_compressive_scheme = True
+

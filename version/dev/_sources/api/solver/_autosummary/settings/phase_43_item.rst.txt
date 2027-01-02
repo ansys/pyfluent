@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>, setup.boundary_conditions.periodic.<name>.phase.<name>, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.periodic, setup.boundary_conditions.periodic.<name>.phase.<name>.periodic, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry
+
+.. _phase_43_item:
+
+phase_item
+==========
+
+.. _phase_43_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`phase <phase_43>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_43_item
+
+.. rubric:: Attributes
+
+============================   =================================================
+
+Attribute                                                                Summary
+
+============================   =================================================
+:ref:`geometry <geometry_9>`             Geometry settings for periodic threads.
+
+:ref:`periodic <periodic_1>`   Periodic boundary condition settings for threads.
+
+============================   =================================================
+

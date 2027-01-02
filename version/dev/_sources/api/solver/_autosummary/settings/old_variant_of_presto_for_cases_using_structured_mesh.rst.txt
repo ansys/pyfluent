@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_variant_of_presto_for_cases_using_structured_mesh, solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_variant_of_presto_for_cases_using_structured_mesh
+
+.. _old_variant_of_presto_for_cases_using_structured_mesh:
+
+old_variant_of_presto_for_cases_using_structured_mesh
+=====================================================
+
+.. _old_variant_of_presto_for_cases_using_structured_mesh_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`default_controls <default_controls>`.\ :ref:`revert_to_pre_r20_1_default_settings <revert_to_pre_r20_1_default_settings>`.\ :ref:`old_variant_of_presto_for_cases_using_structured_mesh <old_variant_of_presto_for_cases_using_structured_mesh>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.old_variant_of_presto_for_cases_using_structured_mesh
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.default_controls.revert_to_pre_r20_1_default_settings.old_variant_of_presto_for_cases_using_structured_mesh = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cl_zone.anode_cl_material, setup.models.echemistry.electrolysis.anode.anode_cl_zone.anode_cl_material
+
+.. _anode_cl_material:
+
+anode_cl_material
+=================
+
+.. _anode_cl_material_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`anode <anode>`.\ :ref:`anode_cl_zone <anode_cl_zone>`.\ :ref:`anode_cl_material <anode_cl_material>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_cl_material
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.anode.anode_cl_zone.anode_cl_material = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.imbalance.options.print_to_console, solution.monitor.imbalance.options.print_to_console
+
+.. _print_to_console_1:
+
+print_to_console
+================
+
+.. _print_to_console_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`imbalance <imbalance>`.\ :ref:`options <options_14>`.\ :ref:`print_to_console <print_to_console_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.print_to_console_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.imbalance.options.print_to_console = "off"  # one of: off, summary, detailed
+

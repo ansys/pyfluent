@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.project.simulation.run, file.project.simulation.run
+
+.. _run:
+
+run
+===
+
+.. _run_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`project <project>`.\ :ref:`simulation <simulation>`.\ :ref:`run <run>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.run
+
+.. rubric:: Methods
+
+========================================   ===========================================
+
+Method                                                                         Summary
+
+========================================   ===========================================
+:ref:`delete <delete_1>`                       Delete the named run and all its files.
+
+:ref:`new_run <new_run>`                   Create a new run in the current simulation.
+
+:ref:`set_as_current <set_as_current_1>`                 Set the named run as current.
+
+========================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.simulation.run.delete(run_name="name")
+
+   solver_session.settings.file.project.simulation.run.new_run()
+
+   solver_session.settings.file.project.simulation.run.set_as_current(run_name="name")
+
+   solver_session.settings.file.project.simulation.run = "name"
+

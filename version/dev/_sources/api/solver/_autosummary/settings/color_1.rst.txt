@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves.<name>.line.color, solution.monitor.residual.curves.<name>.line.color, solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file.color, solution.monitor.residual.curves.<name>.line_in_file.color, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line.color, solution.monitor.report_plots.<name>.curves.<name>.line.color, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file.color, solution.monitor.report_plots.<name>.curves.<name>.line_in_file.color, solver_session.settings.results.plot.histogram.curves.line.color, results.plot.histogram.curves.line.color, solver_session.settings.results.plot.histogram.curves.line_in_file.color, results.plot.histogram.curves.line_in_file.color, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line.color, results.plot.cumulative_plot.<name>.curves.line.color, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file.color, results.plot.cumulative_plot.<name>.curves.line_in_file.color, solver_session.settings.results.plot.solution_plot.curves.<name>.line.color, results.plot.solution_plot.curves.<name>.line.color, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file.color, results.plot.solution_plot.curves.<name>.line_in_file.color, solver_session.settings.results.plot.plot.curves.<name>.line.color, results.plot.plot.curves.<name>.line.color, solver_session.settings.results.plot.plot.curves.<name>.line_in_file.color, results.plot.plot.curves.<name>.line_in_file.color, solver_session.settings.results.plot.plot_from_file.curves.<name>.line.color, results.plot.plot_from_file.curves.<name>.line.color, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file.color, results.plot.plot_from_file.curves.<name>.line_in_file.color, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line.color, results.plot.plot_from_file_list.curves.<name>.line.color, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file.color, results.plot.plot_from_file_list.curves.<name>.line_in_file.color, solver_session.settings.results.plot.profile_data.curves.line.color, results.plot.profile_data.curves.line.color, solver_session.settings.results.plot.profile_data.curves.line_in_file.color, results.plot.profile_data.curves.line_in_file.color, solver_session.settings.results.plot.interpolated_data.curves.line.color, results.plot.interpolated_data.curves.line.color, solver_session.settings.results.plot.interpolated_data.curves.line_in_file.color, results.plot.interpolated_data.curves.line_in_file.color, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line.color, design.sensitivity_analysis.monitors.curves.<name>.line.color, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file.color, design.sensitivity_analysis.monitors.curves.<name>.line_in_file.color
+
+.. _color_1:
+
+color
+=====
+
+.. _color_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line <line>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line <line>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`line <line>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`line <line>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line <line>`.\ :ref:`color <color_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`.\ :ref:`color <color_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.color_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <color_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.curves["name"].line.color = "blue"  # one of: blue, brown, classic pink, copper, cyan, dark blue, dark gray, dark green, dark red, flush orange, foreground, grayish blue, green, lavender gray, light blue, light gray, light green, light red, light yellow, lime green, magenta, maroon, monte carlo green, orange, pink, red, salmon, scarlet red, silver, tan, teal, yellow
+

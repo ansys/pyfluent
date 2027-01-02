@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.distorted_mesh_handling.sided_metrics, solution.methods.stabilization_tools.distorted_mesh_handling.sided_metrics
+
+.. _sided_metrics:
+
+sided_metrics
+=============
+
+.. _sided_metrics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`distorted_mesh_handling <distorted_mesh_handling>`.\ :ref:`sided_metrics <sided_metrics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sided_metrics
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.distorted_mesh_handling.sided_metrics = True
+

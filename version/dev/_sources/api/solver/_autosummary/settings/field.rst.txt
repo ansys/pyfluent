@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.surface.<name>.field, solution.report_definitions.surface.<name>.field, solver_session.settings.solution.report_definitions.volume.<name>.field, solution.report_definitions.volume.<name>.field, solver_session.settings.results.graphics.pathline.<name>.style_attribute.ribbon.field, results.graphics.pathline.<name>.style_attribute.ribbon.field
+
+.. _field:
+
+field
+=====
+
+.. _field_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`field <field>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`field <field>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute>`.\ :ref:`ribbon <ribbon>`.\ :ref:`field <field>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.field
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <field_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.surface["name"].field = "name"
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.number_of_passes, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.number_of_passes, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.rows_per_pass, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.rows_per_pass, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.columns_per_pass, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.columns_per_pass
+
+.. _layout:
+
+layout
+======
+
+.. _layout_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`.\ :ref:`layout <layout>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.layout
+
+.. rubric:: Attributes
+
+==========================================   ======================================================================
+
+Attribute                                                                                                   Summary
+
+==========================================   ======================================================================
+:ref:`columns_per_pass <columns_per_pass>`                     Number of tube columns per pass. Must be at least 1.
+
+:ref:`number_of_passes <number_of_passes>`   Number of auxiliary fluid passes through the core. Must be at least 1.
+
+:ref:`rows_per_pass <rows_per_pass>`                              Number of tube rows per pass. Must be at least 1.
+
+==========================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.layout.columns_per_pass = 1
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.layout.number_of_passes = 1
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.layout.rows_per_pass = 1
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.impedance_data_fitting.export_data, setup.general.impedance_data_fitting.export_data
+
+.. _export_data:
+
+export_data
+===========
+
+.. _export_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`impedance_data_fitting <impedance_data_fitting>`.\ :ref:`export_data <export_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_data
+
+.. rubric:: Arguments
+
+============================   =========================================
+
+Argument                                                         Summary
+
+============================   =========================================
+:ref:`data_file <data_file>`   The output file path for the fitted data.
+
+============================   =========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.impedance_data_fitting.export_data(data_file="data-file-name")
+

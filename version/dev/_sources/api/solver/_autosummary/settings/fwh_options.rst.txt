@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.fwh_options, setup.models.acoustics.fwh_options, solver_session.settings.setup.models.acoustics.fwh_options.on_the_fly, setup.models.acoustics.fwh_options.on_the_fly, solver_session.settings.setup.models.acoustics.fwh_options.far_field_density, setup.models.acoustics.fwh_options.far_field_density, solver_session.settings.setup.models.acoustics.fwh_options.far_field_sound_speed, setup.models.acoustics.fwh_options.far_field_sound_speed, solver_session.settings.setup.models.acoustics.fwh_options.reference_acoustic_pressure, setup.models.acoustics.fwh_options.reference_acoustic_pressure, solver_session.settings.setup.models.acoustics.fwh_options.timesteps_per_revolution, setup.models.acoustics.fwh_options.timesteps_per_revolution, solver_session.settings.setup.models.acoustics.fwh_options.revolutions, setup.models.acoustics.fwh_options.revolutions, solver_session.settings.setup.models.acoustics.fwh_options.correlation_length_2d, setup.models.acoustics.fwh_options.correlation_length_2d, solver_session.settings.setup.models.acoustics.fwh_options.convection, setup.models.acoustics.fwh_options.convection, solver_session.settings.setup.models.acoustics.fwh_options.auto_prune, setup.models.acoustics.fwh_options.auto_prune
+
+.. _fwh_options:
+
+fwh_options
+===========
+
+.. _fwh_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`fwh_options <fwh_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fwh_options
+
+.. rubric:: Attributes
+
+================================================================   ============================================================================================
+
+Attribute                                                                                                                                               Summary
+
+================================================================   ============================================================================================
+:ref:`auto_prune <auto_prune>`                                                                             Enable/disable auto-pruning of the receiver signals.
+
+:ref:`convection <convection>`                                                                                                                 Entering object.
+
+:ref:`correlation_length_2d <correlation_length_2d>`                                                        The source correlation length for a 2D calculation.
+
+:ref:`far_field_density <far_field_density>`                                                                                             The far-field density.
+
+:ref:`far_field_sound_speed <far_field_sound_speed>`                                                                                 The far-field sound speed.
+
+:ref:`on_the_fly <on_the_fly>`                                     Enable/disable computing acoustic signals simultaneously with the transient flow simulation.
+
+:ref:`reference_acoustic_pressure <reference_acoustic_pressure>`                                          The reference acoustic pressure to compute SPL in dB.
+
+:ref:`revolutions <revolutions>`                                                                                                     The number of revolutions.
+
+:ref:`timesteps_per_revolution <timesteps_per_revolution>`                                                              The number of timesteps per revolution.
+
+================================================================   ============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.fwh_options.auto_prune = True
+   solver_session.settings.setup.models.acoustics.fwh_options.correlation_length_2d = 1.0
+   solver_session.settings.setup.models.acoustics.fwh_options.far_field_density = 1.0
+   solver_session.settings.setup.models.acoustics.fwh_options.far_field_sound_speed = 1.0
+   solver_session.settings.setup.models.acoustics.fwh_options.on_the_fly = True
+   solver_session.settings.setup.models.acoustics.fwh_options.reference_acoustic_pressure = 1.0
+   solver_session.settings.setup.models.acoustics.fwh_options.revolutions = 1
+   solver_session.settings.setup.models.acoustics.fwh_options.timesteps_per_revolution = 1
+

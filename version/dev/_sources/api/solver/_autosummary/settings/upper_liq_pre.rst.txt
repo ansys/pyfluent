@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.parameters.upper_liq_pre, setup.models.pemfc.parameters.upper_liq_pre
+
+.. _upper_liq_pre:
+
+upper_liq_pre
+=============
+
+.. _upper_liq_pre_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`.\ :ref:`upper_liq_pre <upper_liq_pre>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.upper_liq_pre
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.parameters.upper_liq_pre = 1.0
+

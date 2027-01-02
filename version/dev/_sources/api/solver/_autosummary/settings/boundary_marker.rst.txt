@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.display_states.<name>.boundary_marker, results.graphics.views.display_states.<name>.boundary_marker
+
+.. _boundary_marker:
+
+boundary_marker
+===============
+
+.. _boundary_marker_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`display_states <display_states>`\ ``["name"]``.\ :ref:`boundary_marker <boundary_marker>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.boundary_marker
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.display_states["name"].boundary_marker = "enable"  # one of: enable, disable, dont-save
+

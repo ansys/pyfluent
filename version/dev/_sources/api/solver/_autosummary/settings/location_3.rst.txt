@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.<name>.location, setup.turbomachinery.periodic_instances.<name>.location, solver_session.settings.setup.turbomachinery.periodic_instances.<name>.location.physics, setup.turbomachinery.periodic_instances.<name>.location.physics, solver_session.settings.setup.turbomachinery.periodic_instances.<name>.location.surfaces, setup.turbomachinery.periodic_instances.<name>.location.surfaces, solver_session.settings.setup.turbomachinery.periodic_instances.<name>.location.geometry, setup.turbomachinery.periodic_instances.<name>.location.geometry, solver_session.settings.results.graphics.periodic_instances.<name>.location, results.graphics.periodic_instances.<name>.location, solver_session.settings.results.graphics.periodic_instances.<name>.location.physics, results.graphics.periodic_instances.<name>.location.physics, solver_session.settings.results.graphics.periodic_instances.<name>.location.surfaces, results.graphics.periodic_instances.<name>.location.surfaces, solver_session.settings.results.graphics.periodic_instances.<name>.location.geometry, results.graphics.periodic_instances.<name>.location.geometry
+
+.. _location_3:
+
+location
+========
+
+.. _location_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`location <location_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`location <location_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.location_3
+
+.. rubric:: Attributes
+
+============================   =======================
+
+Attribute                                      Summary
+
+============================   =======================
+:ref:`geometry <geometry>`         The geometry names.
+
+:ref:`physics <physics>`            The physics names.
+
+:ref:`surfaces <surfaces_8>`   The user-surface names.
+
+============================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <location_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].location.geometry = ["name"]
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].location.physics = ["name"]
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].location.surfaces = ["name"]
+

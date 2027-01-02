@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate, setup.models.multiphase.wet_steam_settings.droplet_growth_rate, solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.option, setup.models.multiphase.wet_steam_settings.droplet_growth_rate.option, solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_alpha, setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_alpha, solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_beta, setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_beta
+
+.. _droplet_growth_rate:
+
+droplet_growth_rate
+===================
+
+.. _droplet_growth_rate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`wet_steam_settings <wet_steam_settings>`.\ :ref:`droplet_growth_rate <droplet_growth_rate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.droplet_growth_rate
+
+.. rubric:: Attributes
+
+================================   =======================================================
+
+Attribute                                                                          Summary
+
+================================   =======================================================
+:ref:`option <option_4>`                     The formula to model the droplet growth rate.
+
+:ref:`young_alpha <young_alpha>`   Parameter Alpha for Young model of droplet growth rate.
+
+:ref:`young_beta <young_beta>`      Parameter Beta for Young model of droplet growth rate.
+
+================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.option = "hill"  # one of: hill, young
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_alpha = 1.0
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.droplet_growth_rate.young_beta = 1.0
+

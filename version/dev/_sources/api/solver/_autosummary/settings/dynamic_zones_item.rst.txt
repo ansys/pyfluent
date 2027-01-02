@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>, setup.dynamic_mesh.dynamic_zones.<name>, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.name, setup.dynamic_mesh.dynamic_zones.<name>.name, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.zone, setup.dynamic_mesh.dynamic_zones.<name>.zone, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.physics_region, setup.dynamic_mesh.dynamic_zones.<name>.physics_region, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.type, setup.dynamic_mesh.dynamic_zones.<name>.type, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion, setup.dynamic_mesh.dynamic_zones.<name>.motion, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing, setup.dynamic_mesh.dynamic_zones.<name>.meshing, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry, setup.dynamic_mesh.dynamic_zones.<name>.geometry, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.solver, setup.dynamic_mesh.dynamic_zones.<name>.solver
+
+.. _dynamic_zones_item:
+
+dynamic_zones_item
+==================
+
+.. _dynamic_zones_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dynamic_zones_item
+
+.. rubric:: Attributes
+
+========================================   ================================================
+
+Attribute                                                                           Summary
+
+========================================   ================================================
+:ref:`geometry <geometry_11>`                                             'geometry' child.
+
+:ref:`meshing <meshing>`                                                   'meshing' child.
+
+:ref:`motion <motion>`                                                      'motion' child.
+
+:ref:`name <name_5>`                                                    Name of the object.
+
+:ref:`physics_region <physics_region_1>`                           The physics region name.
+
+:ref:`solver <solver_1>`                                                    'solver' child.
+
+:ref:`type <type_15>`                      The zone associated with this dynamic mesh zone.
+
+:ref:`zone <zone_4>`                                                         The zone name.
+
+========================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].name = "name"
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].physics_region = "name"
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].type = "stationary"  # one of: stationary, rigid-body, deforming, user-defined, system-coupling, intrinsic-fsi
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].zone = "name"
+

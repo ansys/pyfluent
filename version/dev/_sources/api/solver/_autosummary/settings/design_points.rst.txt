@@ -1,0 +1,102 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points, parameter_workspace.parametric_studies.<name>.design_points
+
+.. _design_points:
+
+design_points
+=============
+
+.. _design_points_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`design_points <design_points>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design_points
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==========================================================================   =======================================================
+
+Method                                                                                                                       Summary
+
+==========================================================================   =======================================================
+:ref:`abort <abort_1>`                                                                                        Abort Design Point(s).
+
+:ref:`abort_all_concurrent_dps <abort_all_concurrent_dps>`                                       Abort All Concurrent Design Points.
+
+:ref:`clear_generated_data <clear_generated_data>`                                                             Clear Generated Data.
+
+:ref:`connect_to_web_session <connect_to_web_session>`                                 Connect to Web Interface of the Design Point.
+
+:ref:`download_output_files <download_output_files_1>`                                                        Download Output Files.
+
+:ref:`duplicate <duplicate_1>`                                                                               Duplicate Design Point.
+
+:ref:`interrupt <interrupt_4>`                                                                            Interrupt Design Point(s).
+
+:ref:`interrupt_all_concurrent_dps <interrupt_all_concurrent_dps>`                           Interrupt All Concurrent Design Points.
+
+:ref:`load_case_data <load_case_data>`                                       Loads relevant case/data file for current design point.
+
+:ref:`refresh_status_of_concurrent_dps <refresh_status_of_concurrent_dps>`               Refresh Status of Concurrent Design Points.
+
+:ref:`set_as_current <set_as_current_3>`                                                                   Set current design point.
+
+:ref:`status_of_all_dps <status_of_all_dps>`                                                            Status of All Design Points.
+
+:ref:`update_all <update_all>`                                                                              Update All Design Point.
+
+:ref:`update_current <update_current>`                                                                  Update Current Design Point.
+
+:ref:`update_selected <update_selected>`                                                              Update Selected Design Points.
+
+==========================================================================   =======================================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.abort(design_points=["name"])
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.abort_all_concurrent_dps()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.clear_generated_data(design_points=["name"])
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.connect_to_web_session(design_points=["name"])
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.download_output_files(design_points=["name"])
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.duplicate(design_point="name")
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.interrupt(design_points=["name"])
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.interrupt_all_concurrent_dps()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.load_case_data()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.refresh_status_of_concurrent_dps()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.set_as_current(design_point="name")
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.status_of_all_dps()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.update_all()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.update_current()
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.update_selected(design_points=["name"])
+
+   names = solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.get_object_names()
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points["name"]
+

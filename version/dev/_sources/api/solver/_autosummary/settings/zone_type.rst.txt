@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.zone_type, mesh.modify_zones.zone_type
+
+.. _zone_type:
+
+zone_type
+=========
+
+.. _zone_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`zone_type <zone_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_type
+
+.. rubric:: Arguments
+
+================================   ===================
+
+Argument                                       Summary
+
+================================   ===================
+:ref:`new_type <new_type>`         Give new zone type.
+
+:ref:`zone_names <zone_names_4>`         Zone id/name.
+
+================================   ===================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # new_type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.mesh.modify_zones.zone_type(zone_names=["name"], new_type="axis")
+

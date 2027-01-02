@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.options.liquid_energy_diffusion, setup.models.species.options.liquid_energy_diffusion
+
+.. _liquid_energy_diffusion:
+
+liquid_energy_diffusion
+=======================
+
+.. _liquid_energy_diffusion_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`options <options_2>`.\ :ref:`liquid_energy_diffusion <liquid_energy_diffusion>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.liquid_energy_diffusion
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.options.liquid_energy_diffusion = True
+

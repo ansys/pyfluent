@@ -1,0 +1,74 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.material.<name>, results.graphics.material.<name>, solver_session.settings.results.graphics.material.<name>.name, results.graphics.material.<name>.name, solver_session.settings.results.graphics.material.<name>.diffuse_texture, results.graphics.material.<name>.diffuse_texture, solver_session.settings.results.graphics.material.<name>.base_color, results.graphics.material.<name>.base_color, solver_session.settings.results.graphics.material.<name>.specular_texture, results.graphics.material.<name>.specular_texture, solver_session.settings.results.graphics.material.<name>.specular_color, results.graphics.material.<name>.specular_color, solver_session.settings.results.graphics.material.<name>.environment_texture, results.graphics.material.<name>.environment_texture, solver_session.settings.results.graphics.material.<name>.bump_texture, results.graphics.material.<name>.bump_texture, solver_session.settings.results.graphics.material.<name>.emissive_color, results.graphics.material.<name>.emissive_color, solver_session.settings.results.graphics.material.<name>.reflectivity, results.graphics.material.<name>.reflectivity, solver_session.settings.results.graphics.material.<name>.transparency, results.graphics.material.<name>.transparency, solver_session.settings.results.graphics.material.<name>.glossiness, results.graphics.material.<name>.glossiness, solver_session.settings.results.graphics.material.<name>.texture_transform, results.graphics.material.<name>.texture_transform, solver_session.settings.results.graphics.material.<name>.editable, results.graphics.material.<name>.editable, solver_session.settings.results.graphics.material.<name>.type, results.graphics.material.<name>.type
+
+.. _material_9_item:
+
+material_item
+=============
+
+.. _material_9_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_9_item
+
+.. rubric:: Attributes
+
+================================================   ======================================================================
+
+Attribute                                                                                                         Summary
+
+================================================   ======================================================================
+:ref:`base_color <base_color>`                                                  Specifies the bulk color of the material.
+
+:ref:`bump_texture <bump_texture>`                                                                  'bump_texture' child.
+
+:ref:`diffuse_texture <diffuse_texture>`                                                         'diffuse_texture' child.
+
+:ref:`editable <editable>`                                                                              'editable' child.
+
+:ref:`emissive_color <emissive_color>`                                     Specifies the color emitted from the material.
+
+:ref:`environment_texture <environment_texture>`                                             'environment_texture' child.
+
+:ref:`glossiness <glossiness>`                                                 Specifies how glossy the material appears.
+
+:ref:`name <name_2>`                                                                                        'name' child.
+
+:ref:`reflectivity <reflectivity>`                                         Specifies how reflective the material appears.
+
+:ref:`specular_color <specular_color>`                        Specifies the highlight color seen due to lighting effects.
+
+:ref:`specular_texture <specular_texture>`                                                      'specular_texture' child.
+
+:ref:`texture_transform <texture_transform>`       Provides options for modifying the appearance of the material texture.
+
+:ref:`transparency <transparency_1>`                                      Specifies how transparent the material appears.
+
+:ref:`type <type_27>`                                                                                       'type' child.
+
+================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material["name"].base_color = [1]
+   solver_session.settings.results.graphics.material["name"].editable = True
+   solver_session.settings.results.graphics.material["name"].emissive_color = [1]
+   solver_session.settings.results.graphics.material["name"].glossiness = 1.0
+   solver_session.settings.results.graphics.material["name"].name = "name"
+   solver_session.settings.results.graphics.material["name"].reflectivity = 1.0
+   solver_session.settings.results.graphics.material["name"].specular_color = [1]
+   solver_session.settings.results.graphics.material["name"].transparency = 1.0
+   solver_session.settings.results.graphics.material["name"].type = "name"
+

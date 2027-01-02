@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.compute_resources, solution.run_calculation.compute_resources
+
+.. _compute_resources:
+
+compute_resources
+=================
+
+.. _compute_resources_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`compute_resources <compute_resources>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_resources
+   :show-inheritance:
+
+.. rubric:: Methods
+
+==============================================   ====================================
+
+Method                                                                        Summary
+
+==============================================   ====================================
+:ref:`add <add_8>`                                             Add Computer Resource.
+
+:ref:`disconnect_current <disconnect_current>`   Disconnect Current Compute Resource.
+
+:ref:`get_current <get_current>`                        Get Current Compute Resource.
+
+:ref:`set_current <set_current>`                        Set Current Compute Resource.
+
+==============================================   ====================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.compute_resources.add(name="name", url="name", default_cluster=True)
+
+   solver_session.settings.solution.run_calculation.compute_resources.disconnect_current()
+
+   solver_session.settings.solution.run_calculation.compute_resources.get_current()
+
+   solver_session.settings.solution.run_calculation.compute_resources.set_current(name="name", username="name", password="name")
+
+   names = solver_session.settings.solution.run_calculation.compute_resources.get_object_names()
+   solver_session.settings.solution.run_calculation.compute_resources["name"]
+

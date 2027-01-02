@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.orient_profile, setup.profiles.orient_profile, solver_session.settings.setup.profiles.orient_profile.profile_name, setup.profiles.orient_profile.profile_name, solver_session.settings.setup.profiles.orient_profile.new_profile_name, setup.profiles.orient_profile.new_profile_name, solver_session.settings.setup.profiles.orient_profile.number_of_fields, setup.profiles.orient_profile.number_of_fields, solver_session.settings.setup.profiles.orient_profile.direction_vector, setup.profiles.orient_profile.direction_vector, solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row1, setup.profiles.orient_profile.rotation_matrix_row1, solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row2, setup.profiles.orient_profile.rotation_matrix_row2, solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row3, setup.profiles.orient_profile.rotation_matrix_row3, solver_session.settings.setup.profiles.orient_profile.field_entries, setup.profiles.orient_profile.field_entries
+
+.. _orient_profile:
+
+orient_profile
+==============
+
+.. _orient_profile_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`orient_profile <orient_profile>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.orient_profile
+
+.. rubric:: Attributes
+
+==================================================   =========================================
+
+Attribute                                                                              Summary
+
+==================================================   =========================================
+:ref:`direction_vector <direction_vector_1>`                 Direction vector for orientation.
+
+:ref:`field_entries <field_entries_1>`                           List of orient field entries.
+
+:ref:`new_profile_name <new_profile_name_1>`         Base name for the newly oriented profile.
+
+:ref:`number_of_fields <number_of_fields>`                             Count of field entries.
+
+:ref:`profile_name <profile_name_3>`                   Name of the original profile to orient.
+
+:ref:`rotation_matrix_row1 <rotation_matrix_row1>`               First row of rotation matrix.
+
+:ref:`rotation_matrix_row2 <rotation_matrix_row2>`              Second row of rotation matrix.
+
+:ref:`rotation_matrix_row3 <rotation_matrix_row3>`               Third row of rotation matrix.
+
+==================================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.orient_profile.direction_vector = [1.0]
+   solver_session.settings.setup.profiles.orient_profile.new_profile_name = "name"
+   solver_session.settings.setup.profiles.orient_profile.number_of_fields = 1
+   solver_session.settings.setup.profiles.orient_profile.profile_name = "name"
+   solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row1 = [1.0]
+   solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row2 = [1.0]
+   solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row3 = [1.0]
+

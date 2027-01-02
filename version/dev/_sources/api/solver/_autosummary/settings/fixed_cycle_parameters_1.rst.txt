@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.pre_sweeps, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.pre_sweeps, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.post_sweeps, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.post_sweeps, solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.max_cycle, solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.max_cycle
+
+.. _fixed_cycle_parameters_1:
+
+fixed_cycle_parameters
+======================
+
+.. _fixed_cycle_parameters_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`amg_controls <amg_controls>`.\ :ref:`scalar_parameters <scalar_parameters>`.\ :ref:`fixed_cycle_parameters <fixed_cycle_parameters_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fixed_cycle_parameters_1
+
+.. rubric:: Attributes
+
+================================   ============================================
+
+Attribute                                                               Summary
+
+================================   ============================================
+:ref:`max_cycle <max_cycle>`                          Maximum number of cycles.
+
+:ref:`post_sweeps <post_sweeps>`   Number of post-relaxations for fixed cycles.
+
+:ref:`pre_sweeps <pre_sweeps_1>`    Number of pre-relaxations for fixed cycles.
+
+================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.max_cycle = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.post_sweeps = 1
+   solver_session.settings.solution.controls.advanced.multi_grid.amg_controls.scalar_parameters.fixed_cycle_parameters.pre_sweeps = 1
+

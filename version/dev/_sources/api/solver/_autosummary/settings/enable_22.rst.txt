@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.enable, setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.enable
+
+.. _enable_22:
+
+enable
+======
+
+.. _enable_22_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`non_reflecting_bc <non_reflecting_bc>`.\ :ref:`turbo_specific_nrbc <turbo_specific_nrbc>`.\ :ref:`enable <enable_22>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_22
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.non_reflecting_bc.turbo_specific_nrbc.enable = True
+

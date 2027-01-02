@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.pseudo_time_stabilization, solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.pseudo_time_stabilization
+
+.. _pseudo_time_stabilization:
+
+pseudo_time_stabilization
+=========================
+
+.. _pseudo_time_stabilization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`solution_stabilization <solution_stabilization_2>`.\ :ref:`additional_stabilization_controls <additional_stabilization_controls>`.\ :ref:`pseudo_time_stabilization <pseudo_time_stabilization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pseudo_time_stabilization
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.pseudo_time_stabilization = True
+

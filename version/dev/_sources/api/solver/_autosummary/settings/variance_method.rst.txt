@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.premix.variance_settings.variance_method, setup.models.species.partially_premixed_model_options.premix.variance_settings.variance_method
+
+.. _variance_method:
+
+variance_method
+===============
+
+.. _variance_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`premix <premix>`.\ :ref:`variance_settings <variance_settings>`.\ :ref:`variance_method <variance_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.variance_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.premix.variance_settings.variance_method = "solve"  # one of: solve, algebraic, hybrid
+

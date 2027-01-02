@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _primary_window_id:
+
+primary_window_id
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.primary_window_id
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.view_sync.start(primary_window_id="name")
+

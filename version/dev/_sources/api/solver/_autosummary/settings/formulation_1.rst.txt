@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.pseudo_time_method.formulation, solution.methods.pseudo_time_method.formulation, solver_session.settings.solution.methods.pseudo_time_method.formulation.coupled_solver, solution.methods.pseudo_time_method.formulation.coupled_solver, solver_session.settings.solution.methods.pseudo_time_method.formulation.segregated_solver, solution.methods.pseudo_time_method.formulation.segregated_solver, solver_session.settings.solution.methods.pseudo_time_method.formulation.density_based_solver, solution.methods.pseudo_time_method.formulation.density_based_solver
+
+.. _formulation_1:
+
+formulation
+===========
+
+.. _formulation_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`pseudo_time_method <pseudo_time_method>`.\ :ref:`formulation <formulation_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.formulation_1
+
+.. rubric:: Attributes
+
+==================================================   =============================================================
+
+Attribute                                                                                                  Summary
+
+==================================================   =============================================================
+:ref:`coupled_solver <coupled_solver>`               Pseudo time step size formulation for the pseudo time method.
+
+:ref:`density_based_solver <density_based_solver>`   Pseudo time step size formulation for the pseudo time method.
+
+:ref:`segregated_solver <segregated_solver>`         Pseudo time step size formulation for the pseudo time method.
+
+==================================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.pseudo_time_method.formulation.coupled_solver = "off"  # one of: off, global-time-step, local-time-step
+   solver_session.settings.solution.methods.pseudo_time_method.formulation.density_based_solver = "off"  # one of: off, global-time-step, local-time-step
+   solver_session.settings.solution.methods.pseudo_time_method.formulation.segregated_solver = "off"  # one of: off, global-time-step, local-time-step
+

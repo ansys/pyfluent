@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temp_rfname, solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temp_rfname
+
+.. _temp_rfname_1:
+
+temp_rfname
+===========
+
+.. _temp_rfname_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`divergence_tracker <divergence_tracker>`.\ :ref:`temp_rfname <temp_rfname_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.temp_rfname_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.divergence_tracker.temp_rfname = "name"
+

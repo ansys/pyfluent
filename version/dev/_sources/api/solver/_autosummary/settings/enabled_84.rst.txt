@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.enabled, design.enabled, solver_session.settings.design.gradient_based.enabled, design.gradient_based.enabled, solver_session.settings.design.geometry.enabled, design.geometry.enabled
+
+.. _enabled_84:
+
+enabled
+=======
+
+.. _enabled_84_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`enabled <enabled_84>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`enabled <enabled_84>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`geometry <geometry_14>`.\ :ref:`enabled <enabled_84>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_84
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <enabled_84_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.enabled = True
+

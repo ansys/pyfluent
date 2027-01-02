@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control, setup.models.discrete_phase.numerics.tracking.accuracy_control, solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.enabled, setup.models.discrete_phase.numerics.tracking.accuracy_control.enabled, solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.tolerance, setup.models.discrete_phase.numerics.tracking.accuracy_control.tolerance, solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.max_num_refinements, setup.models.discrete_phase.numerics.tracking.accuracy_control.max_num_refinements, solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.step_size_fraction, setup.models.discrete_phase.numerics.tracking.accuracy_control.step_size_fraction
+
+.. _accuracy_control:
+
+accuracy_control
+================
+
+.. _accuracy_control_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`tracking <tracking_1>`.\ :ref:`accuracy_control <accuracy_control>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.accuracy_control
+
+.. rubric:: Attributes
+
+================================================   ========================================================================
+
+Attribute                                                                                                           Summary
+
+================================================   ========================================================================
+:ref:`enabled <enabled_15>`                              Enables automatic numerical accuracy control of particle tracking.
+
+:ref:`max_num_refinements <max_num_refinements>`                 Sets the maximum number of adaptive time step refinements.
+
+:ref:`step_size_fraction <step_size_fraction>`     Limits how many cells a particle may cross in a single integration step.
+
+:ref:`tolerance <tolerance_1>`                                         Sets the error tolerance for adaptive time stepping.
+
+================================================   ========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.enabled = True
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.max_num_refinements = 1
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.step_size_fraction = 1.0
+   solver_session.settings.setup.models.discrete_phase.numerics.tracking.accuracy_control.tolerance = 1.0
+

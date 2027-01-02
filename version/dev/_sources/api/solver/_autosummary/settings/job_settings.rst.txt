@@ -1,0 +1,136 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_settings, solution.run_calculation.remote_compute.job_settings, solver_session.settings.solution.run_calculation.remote_compute.job_settings.job_name, solution.run_calculation.remote_compute.job_settings.job_name, solver_session.settings.solution.run_calculation.remote_compute.job_settings.precision, solution.run_calculation.remote_compute.job_settings.precision, solver_session.settings.solution.run_calculation.remote_compute.job_settings.capability, solution.run_calculation.remote_compute.job_settings.capability, solver_session.settings.solution.run_calculation.remote_compute.job_settings.number_of_processes, solution.run_calculation.remote_compute.job_settings.number_of_processes, solver_session.settings.solution.run_calculation.remote_compute.job_settings.use_gpu_solver, solution.run_calculation.remote_compute.job_settings.use_gpu_solver, solver_session.settings.solution.run_calculation.remote_compute.job_settings.number_of_gpus_per_node, solution.run_calculation.remote_compute.job_settings.number_of_gpus_per_node, solver_session.settings.solution.run_calculation.remote_compute.job_settings.total_number_of_gpus, solution.run_calculation.remote_compute.job_settings.total_number_of_gpus, solver_session.settings.solution.run_calculation.remote_compute.job_settings.additional_arguments, solution.run_calculation.remote_compute.job_settings.additional_arguments, solver_session.settings.solution.run_calculation.remote_compute.job_settings.advanced_gpu_setup, solution.run_calculation.remote_compute.job_settings.advanced_gpu_setup, solver_session.settings.solution.run_calculation.remote_compute.job_settings.launch_web_server, solution.run_calculation.remote_compute.job_settings.launch_web_server, solver_session.settings.solution.run_calculation.remote_compute.job_settings.web_server_token, solution.run_calculation.remote_compute.job_settings.web_server_token, solver_session.settings.solution.run_calculation.remote_compute.job_settings.maximum_execution_time, solution.run_calculation.remote_compute.job_settings.maximum_execution_time, solver_session.settings.solution.run_calculation.remote_compute.job_settings.exclusive, solution.run_calculation.remote_compute.job_settings.exclusive, solver_session.settings.solution.run_calculation.remote_compute.job_settings.number_of_processes_per_node, solution.run_calculation.remote_compute.job_settings.number_of_processes_per_node, solver_session.settings.solution.run_calculation.remote_compute.job_settings.mpi_type, solution.run_calculation.remote_compute.job_settings.mpi_type, solver_session.settings.solution.run_calculation.remote_compute.job_settings.interconnect_type, solution.run_calculation.remote_compute.job_settings.interconnect_type, solver_session.settings.solution.run_calculation.remote_compute.job_settings.current_queue, solution.run_calculation.remote_compute.job_settings.current_queue, solver_session.settings.solution.run_calculation.remote_compute.job_settings.keep_all_output_files, solution.run_calculation.remote_compute.job_settings.keep_all_output_files, solver_session.settings.solution.run_calculation.remote_compute.job_settings.keep_specific_output_files, solution.run_calculation.remote_compute.job_settings.keep_specific_output_files, solver_session.settings.solution.run_calculation.remote_compute.job_settings.list_of_output_files, solution.run_calculation.remote_compute.job_settings.list_of_output_files, solver_session.settings.solution.run_calculation.remote_compute.job_settings.file_types_to_monitor, solution.run_calculation.remote_compute.job_settings.file_types_to_monitor, solver_session.settings.solution.run_calculation.remote_compute.job_settings.upload_associated_files_only, solution.run_calculation.remote_compute.job_settings.upload_associated_files_only, solver_session.settings.solution.run_calculation.remote_compute.job_settings.upload_all_files_from_working_directory, solution.run_calculation.remote_compute.job_settings.upload_all_files_from_working_directory, solver_session.settings.solution.run_calculation.remote_compute.job_settings.use_default_journal, solution.run_calculation.remote_compute.job_settings.use_default_journal, solver_session.settings.solution.run_calculation.remote_compute.job_settings.use_custom_journal, solution.run_calculation.remote_compute.job_settings.use_custom_journal, solver_session.settings.solution.run_calculation.remote_compute.job_settings.custom_journal_path, solution.run_calculation.remote_compute.job_settings.custom_journal_path, solver_session.settings.solution.run_calculation.remote_compute.job_settings.auto_generate_simulation_report, solution.run_calculation.remote_compute.job_settings.auto_generate_simulation_report, solver_session.settings.solution.run_calculation.remote_compute.job_settings.export_sim_report_as_html, solution.run_calculation.remote_compute.job_settings.export_sim_report_as_html, solver_session.settings.solution.run_calculation.remote_compute.job_settings.export_sim_report_as_pdf, solution.run_calculation.remote_compute.job_settings.export_sim_report_as_pdf, solver_session.settings.solution.run_calculation.remote_compute.job_settings.export_sim_report_as_ppt, solution.run_calculation.remote_compute.job_settings.export_sim_report_as_ppt, solver_session.settings.solution.run_calculation.remote_compute.job_settings.save_case_file_before_upload, solution.run_calculation.remote_compute.job_settings.save_case_file_before_upload, solver_session.settings.solution.run_calculation.remote_compute.job_settings.upload_data_file, solution.run_calculation.remote_compute.job_settings.upload_data_file, solver_session.settings.solution.run_calculation.remote_compute.job_settings.save_data_file_before_upload, solution.run_calculation.remote_compute.job_settings.save_data_file_before_upload
+
+.. _job_settings:
+
+job_settings
+============
+
+.. _job_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_settings <job_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.job_settings
+
+.. rubric:: Attributes
+
+========================================================================================   ==========================================================================
+
+Attribute                                                                                                                                                     Summary
+
+========================================================================================   ==========================================================================
+:ref:`additional_arguments <additional_arguments>`                                                                                              Additional Arguments.
+
+:ref:`advanced_gpu_setup <advanced_gpu_setup>`                                                                                                Use Advanced GPU Setup.
+
+:ref:`auto_generate_simulation_report <auto_generate_simulation_report>`                                                             Auto-generate simulation report.
+
+:ref:`capability <capability>`                                                                                                                            Capability.
+
+:ref:`current_queue <current_queue>`                                                                                                                   Current Queue.
+
+:ref:`custom_journal_path <custom_journal_path>`                                                                    Path of custom journal for remote job submission.
+
+:ref:`exclusive <exclusive>`                                                                                                                               Exclusive.
+
+:ref:`export_sim_report_as_html <export_sim_report_as_html>`                                                                        Export simulation report as HTML.
+
+:ref:`export_sim_report_as_pdf <export_sim_report_as_pdf>`                                                                           Export simulation report as PDF.
+
+:ref:`export_sim_report_as_ppt <export_sim_report_as_ppt>`                                                                           Export simulation report as PPT.
+
+:ref:`file_types_to_monitor <file_types_to_monitor>`                                                                    List of output files to monitor job progress.
+
+:ref:`interconnect_type <interconnect_type>`                                                                                                       Interconnect Type.
+
+:ref:`job_name <job_name>`                                                                                                                                  Job Name.
+
+:ref:`keep_all_output_files <keep_all_output_files>`                                                                         Keep all output files of completed jobs.
+
+:ref:`keep_specific_output_files <keep_specific_output_files>`                                                          Keep specific output files of completed jobs.
+
+:ref:`launch_web_server <launch_web_server>`                                                                                                       Launch Web Server.
+
+:ref:`list_of_output_files <list_of_output_files>`                                                                   List of output files to keep for completed jobs.
+
+:ref:`maximum_execution_time <maximum_execution_time>`                                                                                        Maximum Execution Time.
+
+:ref:`mpi_type <mpi_type>`                                                                                                                                  MPI Type.
+
+:ref:`number_of_gpus_per_node <number_of_gpus_per_node>`                                                                                     Number of GPUs Per Node.
+
+:ref:`number_of_processes <number_of_processes>`                                                                                                 Number of Processes.
+
+:ref:`number_of_processes_per_node <number_of_processes_per_node>`                                                                      Number of Processes per Node.
+
+:ref:`precision <precision_1>`                                                                                                                             Precision.
+
+:ref:`save_case_file_before_upload <save_case_file_before_upload>`                         Specifies whether to save case file before uploading it to remote cluster.
+
+:ref:`save_data_file_before_upload <save_data_file_before_upload>`                         Specifies whether to save data file before uploading it to remote cluster.
+
+:ref:`total_number_of_gpus <total_number_of_gpus>`                                                                                              Total Number of GPUs.
+
+:ref:`upload_all_files_from_working_directory <upload_all_files_from_working_directory>`                                 Upload all the files from working directory.
+
+:ref:`upload_associated_files_only <upload_associated_files_only>`                                                        Upload files associated with the case only.
+
+:ref:`upload_data_file <upload_data_file>`                                                                   Specifies whether to upload data file to remote cluster.
+
+:ref:`use_custom_journal <use_custom_journal>`                                                                          Use custom journal for remote job submission.
+
+:ref:`use_default_journal <use_default_journal>`                                                                       Use default journal for remote job submission.
+
+:ref:`use_gpu_solver <use_gpu_solver>`                                                                                                                Use GPU Solver.
+
+:ref:`web_server_token <web_server_token>`                                                                                                          Web Server Token.
+
+========================================================================================   ==========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.additional_arguments = "name"
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.advanced_gpu_setup = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.auto_generate_simulation_report = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.capability = "CFD HPC Ultimate"  # one of: CFD HPC Ultimate, CFD Enterprise, CFD Premium
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.current_queue = "name"
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.custom_journal_path = "name"
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.exclusive = "Use Cluster Default"  # one of: Use Cluster Default, Yes, No
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.export_sim_report_as_html = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.export_sim_report_as_pdf = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.export_sim_report_as_ppt = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.file_types_to_monitor = "name"
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.interconnect_type = "default"  # one of: default, ethernet, ethernet.efa, infiniband, infiniband.ofed
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.job_name = "name"
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.keep_all_output_files = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.keep_specific_output_files = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.launch_web_server = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.list_of_output_files = "name"
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.maximum_execution_time = 1.0
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.mpi_type = "default"  # one of: default, msmpi, openmpi, intel
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.number_of_gpus_per_node = 1
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.number_of_processes = 1
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.number_of_processes_per_node = 1
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.precision = "Single"  # one of: Single, Double
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.save_case_file_before_upload = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.save_data_file_before_upload = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.total_number_of_gpus = 1
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.upload_all_files_from_working_directory = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.upload_associated_files_only = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.upload_data_file = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.use_custom_journal = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.use_default_journal = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.use_gpu_solver = True
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.web_server_token = "name"
+

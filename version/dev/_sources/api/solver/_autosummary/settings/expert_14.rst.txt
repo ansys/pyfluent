@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.expert, design.utilities.expert, solver_session.settings.design.utilities.expert.diagnosis, design.utilities.expert.diagnosis, solver_session.settings.design.utilities.expert.match_fluent_flux_type, design.utilities.expert.match_fluent_flux_type, solver_session.settings.design.gradient_based.utilities.expert, design.gradient_based.utilities.expert, solver_session.settings.design.gradient_based.utilities.expert.diagnosis, design.gradient_based.utilities.expert.diagnosis, solver_session.settings.design.gradient_based.utilities.expert.match_fluent_flux_type, design.gradient_based.utilities.expert.match_fluent_flux_type
+
+.. _expert_14:
+
+expert
+======
+
+.. _expert_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`expert <expert_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_14
+
+.. rubric:: Attributes
+
+======================================================   ===========================================================
+
+Attribute                                                                                                    Summary
+
+======================================================   ===========================================================
+:ref:`diagnosis <diagnosis>`                                                             Diagnosis utilities object.
+
+:ref:`match_fluent_flux_type <match_fluent_flux_type>`   Match the flux type between flow solver and adjoint solver.
+
+======================================================   ===========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <expert_14_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.utilities.expert.match_fluent_flux_type = True
+

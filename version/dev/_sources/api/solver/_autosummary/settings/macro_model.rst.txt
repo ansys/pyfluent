@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model, setup.models.heat_exchanger.<name>.macro_model, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.connectivity, setup.models.heat_exchanger.<name>.macro_model.connectivity, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores, setup.models.heat_exchanger.<name>.macro_model.cores, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid, setup.models.heat_exchanger.<name>.macro_model.auxiliary_fluid, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid, setup.models.heat_exchanger.<name>.macro_model.supplementary_auxiliary_fluid, solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.primary_fluid_flow_direction, setup.models.heat_exchanger.<name>.macro_model.primary_fluid_flow_direction
+
+.. _macro_model:
+
+macro_model
+===========
+
+.. _macro_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.macro_model
+
+.. rubric:: Attributes
+
+====================================================================   ======================================================================================================================
+
+Attribute                                                                                                                                                                             Summary
+
+====================================================================   ======================================================================================================================
+:ref:`auxiliary_fluid <auxiliary_fluid>`                                                                                                     Auxiliary fluid properties for a heat exchanger.
+
+:ref:`connectivity <connectivity>`                                                                                       Configure serial chain connections between heat exchanger instances.
+
+:ref:`cores <cores>`                                                                                                           Heat exchanger cores. Each core corresponds to one fluid zone.
+
+:ref:`primary_fluid_flow_direction <primary_fluid_flow_direction>`     The direction of primary fluid flow relative to the zone. Read-only for ungrouped single-core models (always "depth").
+
+:ref:`supplementary_auxiliary_fluid <supplementary_auxiliary_fluid>`                                            Configure supplementary auxiliary fluid stream for multi-core heat exchanger.
+
+====================================================================   ======================================================================================================================
+
+.. rubric:: Methods
+
+================================================   =============================================================================
+
+Method                                                                                                                   Summary
+
+================================================   =============================================================================
+:ref:`print_stream_layout <print_stream_layout>`   Display the serial chain topology for all connected heat exchanger instances.
+
+================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.primary_fluid_flow_direction = "depth"  # one of: depth, width, height
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.print_stream_layout()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.model, setup.models.turbulence.model
+
+.. _model_2:
+
+model
+=====
+
+.. _model_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`model <model_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.model = "laminar"  # one of: laminar, mixing-length, ke1e, inviscid, spalart-allmaras, reynolds-stress, transition-sst, scale-adaptive-simulation, detached-eddy-simulation, large-eddy-simulation, k-kl-w, k-epsilon, v2f, zero-equation-hvac, k-omega
+

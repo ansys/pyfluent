@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.customized_udf.create_customized_addon_lib, setup.models.sofc.customized_udf.create_customized_addon_lib, solver_session.settings.setup.models.pemfc.customized_udf.create_customized_addon_lib, setup.models.pemfc.customized_udf.create_customized_addon_lib
+
+.. _create_customized_addon_lib:
+
+create_customized_addon_lib
+===========================
+
+.. _create_customized_addon_lib_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`customized_udf <customized_udf>`.\ :ref:`create_customized_addon_lib <create_customized_addon_lib>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`customized_udf <customized_udf_1>`.\ :ref:`create_customized_addon_lib <create_customized_addon_lib>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_customized_addon_lib
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <create_customized_addon_lib_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.customized_udf.create_customized_addon_lib()
+

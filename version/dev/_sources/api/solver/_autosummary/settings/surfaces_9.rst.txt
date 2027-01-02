@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.mesh.<name>.locations.surfaces, solution.report_definitions.mesh.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.surface.<name>.locations.surfaces, solution.report_definitions.surface.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.volume.<name>.locations.surfaces, solution.report_definitions.volume.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.force.<name>.locations.surfaces, solution.report_definitions.force.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.lift.<name>.locations.surfaces, solution.report_definitions.lift.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.drag.<name>.locations.surfaces, solution.report_definitions.drag.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.moment.<name>.locations.surfaces, solution.report_definitions.moment.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.flux.<name>.locations.surfaces, solution.report_definitions.flux.<name>.locations.surfaces, solver_session.settings.solution.report_definitions.injection.<name>.locations.surfaces, solution.report_definitions.injection.<name>.locations.surfaces, solver_session.settings.solution.cell_registers.<name>.type.boundary.locations.surfaces, solution.cell_registers.<name>.type.boundary.locations.surfaces, solver_session.settings.solution.cell_registers.<name>.type.yplus_star.locations.surfaces, solution.cell_registers.<name>.type.yplus_star.locations.surfaces, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar.locations.surfaces, solution.cell_registers.<name>.type.yplus_ystar.locations.surfaces, solver_session.settings.results.graphics.mesh.<name>.locations.surfaces, results.graphics.mesh.<name>.locations.surfaces, solver_session.settings.results.graphics.contour.<name>.locations.surfaces, results.graphics.contour.<name>.locations.surfaces, solver_session.settings.results.graphics.vector.<name>.locations.surfaces, results.graphics.vector.<name>.locations.surfaces, solver_session.settings.results.graphics.pathline.<name>.from_location.surfaces, results.graphics.pathline.<name>.from_location.surfaces, solver_session.settings.results.graphics.pathline.<name>.on_location.surfaces, results.graphics.pathline.<name>.on_location.surfaces, solver_session.settings.results.graphics.lic.<name>.locations.surfaces, results.graphics.lic.<name>.locations.surfaces, solver_session.settings.results.graphics.olic.<name>.locations.surfaces, results.graphics.olic.<name>.locations.surfaces, solver_session.settings.results.plot.xy_plot.<name>.locations.surfaces, results.plot.xy_plot.<name>.locations.surfaces, solver_session.settings.results.plot.cumulative_plot.<name>.locations.surfaces, results.plot.cumulative_plot.<name>.locations.surfaces
+
+.. _surfaces_9:
+
+surfaces
+========
+
+.. _surfaces_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`mesh <mesh_1>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`surface <surface_1>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`volume <volume_3>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`force <force>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`lift <lift_1>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`drag <drag_1>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`moment <moment>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`injection <injection_2>`\ ``["name"]``.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`boundary <boundary_4>`.\ :ref:`locations <locations_5>`.\ :ref:`surfaces <surfaces_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <surfaces_9_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.mesh["name"].locations.surfaces = ["name"]
+

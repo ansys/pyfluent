@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.axisymmetric.axis_stabilization, solution.methods.axisymmetric.axis_stabilization
+
+.. _axis_stabilization:
+
+axis_stabilization
+==================
+
+.. _axis_stabilization_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`axisymmetric <axisymmetric>`.\ :ref:`axis_stabilization <axis_stabilization>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_stabilization
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.axisymmetric.axis_stabilization = True
+

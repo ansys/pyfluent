@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.std_constant, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.std_constant
+
+.. _std_constant:
+
+std_constant
+============
+
+.. _std_constant_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`inspector <inspector>`.\ :ref:`outlier <outlier>`.\ :ref:`std_constant <std_constant>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.std_constant
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.std_constant = 1.0
+

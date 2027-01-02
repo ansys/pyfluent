@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _component_name:
+
+component_name
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.component_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.table_file_manager.read_matrix_data_file(file_name="data-file-name", component_name="name")
+

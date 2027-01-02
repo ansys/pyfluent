@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.under_relaxation.<name>, design.sensitivity_analysis.controls.advancement_controls.under_relaxation.<name>
+
+.. _under_relaxation_3_item:
+
+under_relaxation_item
+=====================
+
+.. _under_relaxation_3_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`advancement_controls <advancement_controls>`.\ :ref:`under_relaxation <under_relaxation_3>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.under_relaxation_3_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.advancement_controls.under_relaxation["name"] = 1.0
+

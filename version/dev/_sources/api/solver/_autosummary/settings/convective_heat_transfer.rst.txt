@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer, setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.enabled, setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.enabled, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.turbulent_approximation, setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.turbulent_approximation, solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.unheated_length, setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.unheated_length
+
+.. _convective_heat_transfer:
+
+convective_heat_transfer
+========================
+
+.. _convective_heat_transfer_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`wall_film <wall_film>`.\ :ref:`convective_heat_transfer <convective_heat_transfer>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convective_heat_transfer
+
+.. rubric:: Attributes
+
+========================================================   ====================================================================================================================
+
+Attribute                                                                                                                                                               Summary
+
+========================================================   ====================================================================================================================
+:ref:`enabled <enabled_12>`                                                                                    Enables convection and conduction in film-to-wall heat transfer.
+
+:ref:`turbulent_approximation <turbulent_approximation>`                                                         Uses a turbulent heat transfer approximation in the wall film.
+
+:ref:`unheated_length <unheated_length>`                   Sets the distance from particle injection / wall impact before heat transfer modeling begins in the wall film model.
+
+========================================================   ====================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.turbulent_approximation = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.wall_film.convective_heat_transfer.unheated_length = 1.0
+

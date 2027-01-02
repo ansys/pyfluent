@@ -1,0 +1,90 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions, setup.cell_zone_conditions, solver_session.settings.setup.cell_zone_conditions.fluid, setup.cell_zone_conditions.fluid, solver_session.settings.setup.cell_zone_conditions.solid, setup.cell_zone_conditions.solid, solver_session.settings.setup.cell_zone_conditions.wrapped_solid, setup.cell_zone_conditions.wrapped_solid
+
+.. _cell_zone_conditions:
+
+cell_zone_conditions
+====================
+
+.. _cell_zone_conditions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_zone_conditions
+
+.. rubric:: Attributes
+
+====================================   ===================================================
+
+Attribute                                                                          Summary
+
+====================================   ===================================================
+:ref:`fluid <fluid_1>`                            Settings for cell zone condition object.
+
+:ref:`solid <solid_2>`                            Settings for cell zone condition object.
+
+:ref:`wrapped_solid <wrapped_solid>`   Wrapped solid with its material region assignments.
+
+====================================   ===================================================
+
+.. rubric:: Methods
+
+====================================================================================   =============================================================================================
+
+Method                                                                                                                                                                       Summary
+
+====================================================================================   =============================================================================================
+:ref:`activate_cell_zone <activate_cell_zone>`                                                                                                               Activate a cell thread.
+
+:ref:`adjacency <adjacency>`                                                             Rename options to be performed on selected cell zone(s) and corresponding adjacent face(s).
+
+:ref:`convert_all_solid_mrf_to_solid_motion <convert_all_solid_mrf_to_solid_motion>`                           Change all solid zones motion specification from MRF to solid motion.
+
+:ref:`copy <copy_1>`                                                                                                                       Copy boundary conditions to another zone.
+
+:ref:`copy_mesh_to_mrf_motion <copy_mesh_to_mrf_motion>`                               Copy motion variable values for origin, axis and velocities from Mesh Motion to Frame Motion.
+
+:ref:`copy_mrf_to_mesh_motion <copy_mrf_to_mesh_motion>`                               Copy motion variable values for origin, axis and velocities from Frame Motion to Mesh Motion.
+
+:ref:`dual_potential_zone <dual_potential_zone>`                                                                                                     Dual-potential zone assignment.
+
+:ref:`mrf_to_sliding_mesh <mrf_to_sliding_mesh>`                                                                               Change motion specification from MRF to sliding mesh.
+
+:ref:`set_zone_type <set_zone_type>`                                                                                                                                Set a zone type.
+
+====================================================================================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.activate_cell_zone(cell_zone_list=["name"])
+
+   # renaming_choice: one of: Adjacency, Wildcard, Fluent Naming Convention, Add Suffix, Add Prefix
+   solver_session.settings.setup.cell_zone_conditions.adjacency(cellzones=["name"], adjacent_faces=["name"], rename_cellzones=True, rename_adjacent_face_zones=True, renaming_choice="Adjacency", abbreviate_type=True, exclude_custom_name=True, suffix_prefix="name", from_string="name", to_string="name", rename_shadow_zone=True)
+
+   solver_session.settings.setup.cell_zone_conditions.convert_all_solid_mrf_to_solid_motion()
+
+   solver_session.settings.setup.cell_zone_conditions.copy(from_="name", to=["name"], verbosity=True)
+
+   solver_session.settings.setup.cell_zone_conditions.copy_mesh_to_mrf_motion(zone_name="name", overwrite=True)
+
+   solver_session.settings.setup.cell_zone_conditions.copy_mrf_to_mesh_motion(zone_name="name", overwrite=True)
+
+   # detect_type: one of: auto-detection, manual-selection
+   solver_session.settings.setup.cell_zone_conditions.dual_potential_zone(detect_type="auto-detection", dual_zone=["name"], exclusion_zone=["name"], electrode_zone=["name"], electrolyte_zone=["name"])
+
+   solver_session.settings.setup.cell_zone_conditions.mrf_to_sliding_mesh(cell_zones=["name"], cell_zone_name="name", matching=True)
+
+   # new_type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.cell_zone_conditions.set_zone_type(zone_list=["name"], new_type="axis")
+

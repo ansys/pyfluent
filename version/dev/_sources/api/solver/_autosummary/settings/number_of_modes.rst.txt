@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _number_of_modes:
+
+number_of_modes
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.number_of_modes
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based.goal_based_error_indicator(skip_initial=True, initial_iterations=1, adjoint_iterations=1, number_of_modes=1, smoothing_steps=1, reset_history=True, print_history=True)
+

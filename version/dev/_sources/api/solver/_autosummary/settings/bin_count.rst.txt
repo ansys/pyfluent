@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.bin_count, setup.boundary_conditions.settings.pressure_outlet.bin_count
+
+.. _bin_count:
+
+bin_count
+=========
+
+.. _bin_count_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`.\ :ref:`pressure_outlet <pressure_outlet_2>`.\ :ref:`bin_count <bin_count>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bin_count
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.bin_count = 1
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _enable_24:
+
+enable
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_24
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.periodic_displacements.set_fast_mesh_smoothing(enable=True)
+

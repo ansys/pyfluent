@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.neighbor_correction_itr, solution.controls.zonal_pbns_solution_controls.neighbor_correction_itr
+
+.. _neighbor_correction_itr:
+
+neighbor_correction_itr
+=======================
+
+.. _neighbor_correction_itr_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`neighbor_correction_itr <neighbor_correction_itr>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.neighbor_correction_itr
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.neighbor_correction_itr = 1
+

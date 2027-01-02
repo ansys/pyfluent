@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced.coolant_channel, setup.models.pemfc.advanced.coolant_channel, solver_session.settings.setup.models.pemfc.advanced.coolant_channel.enabled, setup.models.pemfc.advanced.coolant_channel.enabled, solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_zone_list, setup.models.pemfc.advanced.coolant_channel.coolant_zone_list, solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_locations, setup.models.pemfc.advanced.coolant_channel.coolant_locations, solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_density, setup.models.pemfc.advanced.coolant_channel.coolant_density
+
+.. _coolant_channel:
+
+coolant_channel
+===============
+
+.. _coolant_channel_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`coolant_channel <coolant_channel>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coolant_channel
+
+.. rubric:: Attributes
+
+============================================   ========================
+
+Attribute                                                       Summary
+
+============================================   ========================
+:ref:`coolant_density <coolant_density>`       Coolant Density (kg/m3).
+
+:ref:`coolant_locations <coolant_locations>`         The physics names.
+
+:ref:`coolant_zone_list <coolant_zone_list>`        Coolant cell zones.
+
+:ref:`enabled <enabled_47>`                    Enable Coolant Channels.
+
+============================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_density = 1.0
+   solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_locations = ["name"]
+   solver_session.settings.setup.models.pemfc.advanced.coolant_channel.coolant_zone_list = ["name"]
+   solver_session.settings.setup.models.pemfc.advanced.coolant_channel.enabled = True
+

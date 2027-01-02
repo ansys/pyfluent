@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry.mole_fraction_ref.molef_ref_o2, setup.models.sofc.electrochemistry.mole_fraction_ref.molef_ref_o2
+
+.. _molef_ref_o2:
+
+molef_ref_o2
+============
+
+.. _molef_ref_o2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`.\ :ref:`mole_fraction_ref <mole_fraction_ref>`.\ :ref:`molef_ref_o2 <molef_ref_o2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.molef_ref_o2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrochemistry.mole_fraction_ref.molef_ref_o2 = 1.0
+

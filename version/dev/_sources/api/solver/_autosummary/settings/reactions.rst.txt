@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.reactions, setup.models.species.reactions, solver_session.settings.setup.models.species.reactions.enable_volumetric_reactions, setup.models.species.reactions.enable_volumetric_reactions, solver_session.settings.setup.models.species.reactions.backward_compatibility, setup.models.species.reactions.backward_compatibility, solver_session.settings.setup.models.species.reactions.enable_wall_surface, setup.models.species.reactions.enable_wall_surface, solver_session.settings.setup.models.species.reactions.enable_particle_reactions, setup.models.species.reactions.enable_particle_reactions, solver_session.settings.setup.models.species.reactions.enable_electrochemical_surface, setup.models.species.reactions.enable_electrochemical_surface
+
+.. _reactions:
+
+reactions
+=========
+
+.. _reactions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`reactions <reactions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reactions
+
+.. rubric:: Attributes
+
+======================================================================   ===========================================================================================
+
+Attribute                                                                                                                                                    Summary
+
+======================================================================   ===========================================================================================
+:ref:`backward_compatibility <backward_compatibility>`                   Apply or revert changes related to chemical reactions between different versions of Fluent.
+
+:ref:`enable_electrochemical_surface <enable_electrochemical_surface>`                                             Enable/disable electrochemical surface reactions.
+
+:ref:`enable_particle_reactions <enable_particle_reactions>`                                                                      Enable/disable particle reactions.
+
+:ref:`enable_volumetric_reactions <enable_volumetric_reactions>`                                                                Enable/disable volumetric reactions.
+
+:ref:`enable_wall_surface <enable_wall_surface>`                                                                              Enable/disable wall surface reactions.
+
+======================================================================   ===========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.reactions.backward_compatibility = "name"
+   solver_session.settings.setup.models.species.reactions.enable_electrochemical_surface = True
+   solver_session.settings.setup.models.species.reactions.enable_particle_reactions = True
+   solver_session.settings.setup.models.species.reactions.enable_volumetric_reactions = True
+   solver_session.settings.setup.models.species.reactions.enable_wall_surface = True
+

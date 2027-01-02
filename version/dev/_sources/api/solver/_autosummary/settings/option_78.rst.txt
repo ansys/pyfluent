@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.range.option, results.graphics.pathline.<name>.range.option, solver_session.settings.results.graphics.particle_track.<name>.range.option, results.graphics.particle_track.<name>.range.option, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range.option, results.graphics.particle_track.<name>.style_attribute.sphere_settings.options.variable.range.option
+
+.. _option_78:
+
+option
+======
+
+.. _option_78_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`range <range_5>`.\ :ref:`option <option_78>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`range <range_5>`.\ :ref:`option <option_78>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute_1>`.\ :ref:`sphere_settings <sphere_settings>`.\ :ref:`options <options_21>`.\ :ref:`variable <variable_1>`.\ :ref:`range <range_5>`.\ :ref:`option <option_78>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_78
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <option_78_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].range.option = "name"
+

@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.b, setup.materials.fluid.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.fluid.<name>.viscosity.blottner_curve_fit.b, setup.materials.fluid.<name>.viscosity.blottner_curve_fit.b, solver_session.settings.setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.b, setup.materials.fluid.<name>.viscosity.gupta_curve_fit_viscosity.b, solver_session.settings.setup.materials.fluid.<name>.thermal_conductivity.gupta_curve_fit_conductivity.b, setup.materials.fluid.<name>.thermal_conductivity.gupta_curve_fit_conductivity.b, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.b, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.blottner_curve_fit.b, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.blottner_curve_fit.b, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.b, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.gupta_curve_fit_viscosity.b, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.thermal_conductivity.gupta_curve_fit_conductivity.b, setup.materials.mixture.<name>.species.volumetric_species.<name>.thermal_conductivity.gupta_curve_fit_conductivity.b, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.b, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.blottner_curve_fit.b, setup.materials.mixture.<name>.species.material.<name>.viscosity.blottner_curve_fit.b, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.b, setup.materials.mixture.<name>.species.material.<name>.viscosity.gupta_curve_fit_viscosity.b, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.thermal_conductivity.gupta_curve_fit_conductivity.b, setup.materials.mixture.<name>.species.material.<name>.thermal_conductivity.gupta_curve_fit_conductivity.b, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.b, setup.materials.mixture.<name>.viscosity.power_law.b
+
+.. _b:
+
+b
+=
+
+.. _b_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`blottner_curve_fit <blottner_curve_fit>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`gupta_curve_fit_viscosity <gupta_curve_fit_viscosity>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_1>`.\ :ref:`gupta_curve_fit_conductivity <gupta_curve_fit_conductivity>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`blottner_curve_fit <blottner_curve_fit>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`gupta_curve_fit_viscosity <gupta_curve_fit_viscosity>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_1>`.\ :ref:`gupta_curve_fit_conductivity <gupta_curve_fit_conductivity>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`.\ :ref:`b <b>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`blottner_curve_fit <blottner_curve_fit>`.\ :ref:`b <b>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.b
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <b_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.b = 1.0
+

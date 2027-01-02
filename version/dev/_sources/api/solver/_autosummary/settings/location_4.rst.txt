@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.location, solution.run_calculation.data_sampling_options.data_sets.<name>.location, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.location.physics, solution.run_calculation.data_sampling_options.data_sets.<name>.location.physics, solver_session.settings.design.observables.definitions.force.<name>.location, design.observables.definitions.force.<name>.location, solver_session.settings.design.observables.definitions.force.<name>.location.physics, design.observables.definitions.force.<name>.location.physics, solver_session.settings.design.observables.definitions.moment_of_force.<name>.location, design.observables.definitions.moment_of_force.<name>.location, solver_session.settings.design.observables.definitions.moment_of_force.<name>.location.physics, design.observables.definitions.moment_of_force.<name>.location.physics, solver_session.settings.design.observables.definitions.swirl.<name>.location, design.observables.definitions.swirl.<name>.location, solver_session.settings.design.observables.definitions.swirl.<name>.location.physics, design.observables.definitions.swirl.<name>.location.physics, solver_session.settings.design.observables.definitions.surface_integral.<name>.location, design.observables.definitions.surface_integral.<name>.location, solver_session.settings.design.observables.definitions.surface_integral.<name>.location.physics, design.observables.definitions.surface_integral.<name>.location.physics, solver_session.settings.design.observables.definitions.volume_integral.<name>.location, design.observables.definitions.volume_integral.<name>.location, solver_session.settings.design.observables.definitions.volume_integral.<name>.location.physics, design.observables.definitions.volume_integral.<name>.location.physics, solver_session.settings.design.gradient_based.observables.definitions.force.<name>.location, design.gradient_based.observables.definitions.force.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.force.<name>.location.physics, design.gradient_based.observables.definitions.force.<name>.location.physics, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.location, design.gradient_based.observables.definitions.moment_of_force.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.location.physics, design.gradient_based.observables.definitions.moment_of_force.<name>.location.physics, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.location, design.gradient_based.observables.definitions.swirl.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.swirl.<name>.location.physics, design.gradient_based.observables.definitions.swirl.<name>.location.physics, solver_session.settings.design.gradient_based.observables.definitions.surface_integral.<name>.location, design.gradient_based.observables.definitions.surface_integral.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.surface_integral.<name>.location.physics, design.gradient_based.observables.definitions.surface_integral.<name>.location.physics, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.location, design.gradient_based.observables.definitions.volume_integral.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.volume_integral.<name>.location.physics, design.gradient_based.observables.definitions.volume_integral.<name>.location.physics
+
+.. _location_4:
+
+location
+========
+
+.. _location_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling_options <data_sampling_options>`.\ :ref:`data_sets <data_sets>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`force <force_1>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`swirl <swirl>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`surface_integral <surface_integral>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`volume_integral <volume_integral_1>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`force <force_1>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`swirl <swirl>`\ ``["name"]``.\ :ref:`location <location_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`surface_integral <surface_integral>`\ ``["name"]``.\ :ref:`location <location_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.location_4
+
+.. rubric:: Attributes
+
+========================   ==================
+
+Attribute                             Summary
+
+========================   ==================
+:ref:`physics <physics>`   The physics names.
+
+========================   ==================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <location_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].location.physics = ["name"]
+

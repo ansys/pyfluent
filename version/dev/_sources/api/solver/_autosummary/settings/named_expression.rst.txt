@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.output_parameters.named_expressions.<name>.named_expression, parameter_workspace.parameters.output_parameters.named_expressions.<name>.named_expression
+
+.. _named_expression:
+
+named_expression
+================
+
+.. _named_expression_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`output_parameters <output_parameters>`.\ :ref:`named_expressions <named_expressions_1>`\ ``["name"]``.\ :ref:`named_expression <named_expression>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.named_expression
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.named_expressions["name"].named_expression = "name"
+

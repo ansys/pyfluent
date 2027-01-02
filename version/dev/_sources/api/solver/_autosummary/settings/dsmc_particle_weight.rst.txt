@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.dsmc_particle_weight, parallel.partition.set.dsmc_particle_weight, solver_session.settings.parallel.partition.set.dsmc_particle_weight.use, parallel.partition.set.dsmc_particle_weight.use, solver_session.settings.parallel.partition.set.dsmc_particle_weight.user_defined, parallel.partition.set.dsmc_particle_weight.user_defined, solver_session.settings.parallel.partition.set.dsmc_particle_weight.value, parallel.partition.set.dsmc_particle_weight.value
+
+.. _dsmc_particle_weight:
+
+dsmc_particle_weight
+====================
+
+.. _dsmc_particle_weight_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`dsmc_particle_weight <dsmc_particle_weight>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dsmc_particle_weight
+
+.. rubric:: Attributes
+
+=====================================   =========================================================
+
+Attribute                                                                                 Summary
+
+=====================================   =========================================================
+:ref:`use <use_2>`                          Enable DSMC particle number weights for partitioning.
+
+:ref:`user_defined <user_defined_23>`   Use user defined value for DSMC particle number weights?.
+
+:ref:`value <value_50>`                      User defined value for DSMC particle number weights.
+
+=====================================   =========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.dsmc_particle_weight.use = True
+   solver_session.settings.parallel.partition.set.dsmc_particle_weight.user_defined = True
+   solver_session.settings.parallel.partition.set.dsmc_particle_weight.value = 1.0
+

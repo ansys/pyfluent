@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.number_of_fuel_streams, setup.models.species.nox.nox_chemistry.fuel_stream.number_of_fuel_streams
+
+.. _number_of_fuel_streams:
+
+number_of_fuel_streams
+======================
+
+.. _number_of_fuel_streams_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`nox_chemistry <nox_chemistry>`.\ :ref:`fuel_stream <fuel_stream>`.\ :ref:`number_of_fuel_streams <number_of_fuel_streams>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.number_of_fuel_streams
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.nox_chemistry.fuel_stream.number_of_fuel_streams = 1
+

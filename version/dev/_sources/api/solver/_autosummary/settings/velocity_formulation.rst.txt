@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.solver.velocity_formulation, setup.general.solver.velocity_formulation, solver_session.settings.solution.methods.expert.velocity_formulation, solution.methods.expert.velocity_formulation
+
+.. _velocity_formulation:
+
+velocity_formulation
+====================
+
+.. _velocity_formulation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`solver <solver>`.\ :ref:`velocity_formulation <velocity_formulation>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`expert <expert_7>`.\ :ref:`velocity_formulation <velocity_formulation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.velocity_formulation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <velocity_formulation_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.solver.velocity_formulation = "relative"  # one of: relative, absolute
+

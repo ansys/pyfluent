@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.distance, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.distance, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance
+
+.. _distance_1:
+
+distance
+========
+
+.. _distance_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``.\ :ref:`distance <distance_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``.\ :ref:`distance <distance_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``.\ :ref:`distance <distance_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.distance_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <distance_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].distance = 1.0
+

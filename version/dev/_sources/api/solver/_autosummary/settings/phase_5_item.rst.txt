@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>, setup.physics.volumes.solid.<name>.phase.<name>, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.general, setup.physics.volumes.solid.<name>.phase.<name>.general, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.reference_frame, setup.physics.volumes.solid.<name>.phase.<name>.reference_frame, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.mesh_motion, setup.physics.volumes.solid.<name>.phase.<name>.mesh_motion, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.sources, setup.physics.volumes.solid.<name>.phase.<name>.sources, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.fixed_values, setup.physics.volumes.solid.<name>.phase.<name>.fixed_values, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.material_orientation, setup.physics.volumes.solid.<name>.phase.<name>.material_orientation, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.disabled, setup.physics.volumes.solid.<name>.phase.<name>.disabled, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.internal, setup.physics.volumes.solid.<name>.phase.<name>.internal
+
+.. _phase_5_item:
+
+phase_item
+==========
+
+.. _phase_5_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_5_item
+
+.. rubric:: Attributes
+
+==================================================   ==================================================================
+
+Attribute                                                                                                       Summary
+
+==================================================   ==================================================================
+:ref:`disabled <disabled_1>`                                     Allows to change disabled model variables or settings.
+
+:ref:`fixed_values <fixed_values>`                           Allows to change fixed-values model variables or settings.
+
+:ref:`general <general_3>`                                        Allows to change general model variables or settings.
+
+:ref:`internal <internal>`                                       Allows to change internal model variables or settings.
+
+:ref:`material_orientation <material_orientation>`   Allows to change material-orientation model variables or settings.
+
+:ref:`mesh_motion <mesh_motion_1>`                            Allows to change mesh-motion model variables or settings.
+
+:ref:`reference_frame <reference_frame_3>`                Allows to change reference-frame model variables or settings.
+
+:ref:`solid_motion <solid_motion>`                           Allows to change solid-motion model variables or settings.
+
+:ref:`sources <sources_1>`                                                             Source terms for this cell zone.
+
+==================================================   ==================================================================
+

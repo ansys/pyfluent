@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_a, setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_a
+
+.. _anode_alpha_a_2:
+
+anode_alpha_a
+=============
+
+.. _anode_alpha_a_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrochemistry <electrochemistry>`.\ :ref:`bv_symmetry_factor <bv_symmetry_factor>`.\ :ref:`anode_alpha_a <anode_alpha_a_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_alpha_a_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrochemistry.bv_symmetry_factor.anode_alpha_a = 1.0
+

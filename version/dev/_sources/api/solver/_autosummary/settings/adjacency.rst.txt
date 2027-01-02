@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adjacency, mesh.adjacency, solver_session.settings.setup.cell_zone_conditions.adjacency, setup.cell_zone_conditions.adjacency
+
+.. _adjacency:
+
+adjacency
+=========
+
+.. _adjacency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adjacency <adjacency>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`adjacency <adjacency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.adjacency
+
+.. rubric:: Arguments
+
+==============================================================   ========================================================================================
+
+Argument                                                                                                                                          Summary
+
+==============================================================   ========================================================================================
+:ref:`abbreviate_type <abbreviate_type>`                                          Abbreviate type in renaming selected cell zone(s) and adjacent face(s).
+
+:ref:`adjacent_faces <adjacent_faces>`                                 Adjacent face zones corresponding to the selected cell zone(s) to update the name.
+
+:ref:`cellzones <cellzones_2>`                                            Cell zone(s) to access their adjacent face zone information and/or update name.
+
+:ref:`exclude_custom_name <exclude_custom_name>`                              Exclude custom name in renaming selected cell zone(s) and adjacent face(s).
+
+:ref:`from_string <from_string>`                                                 The string to be replaced in selected cell zone(s) and adjacent face(s).
+
+:ref:`rename_adjacent_face_zones <rename_adjacent_face_zones>`           Option to rename adjacent face zones corresponding to the selected cell zone(s).
+
+:ref:`rename_cellzones <rename_cellzones>`                                                                        Option to rename selected cell zone(s).
+
+:ref:`rename_shadow_zone <rename_shadow_zone>`                   Choice for Rename shadow zone while renaming selected cell zone(s) and adjacent face(s).
+
+:ref:`renaming_choice <renaming_choice>`                                                  Renaming choice for selected cell zone(s) and adjacent face(s).
+
+:ref:`suffix_prefix <suffix_prefix>`                                      Suffix/prefix string to be added to selected cell zone(s) and adjacent face(s).
+
+:ref:`to_string <to_string>`                                                    The string to replace with in selected cell zone(s) and adjacent face(s).
+
+==============================================================   ========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <adjacency_access>` listed above.
+
+.. code-block:: python
+
+   # renaming_choice: one of: Adjacency, Wildcard, Fluent Naming Convention, Add Suffix, Add Prefix
+   solver_session.settings.mesh.adjacency(cellzones=["name"], adjacent_faces=["name"], rename_cellzones=True, rename_adjacent_face_zones=True, renaming_choice="Adjacency", abbreviate_type=True, exclude_custom_name=True, suffix_prefix="name", from_string="name", to_string="name", rename_shadow_zone=True)
+

@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.read, file.read
+
+.. _read:
+
+read
+====
+
+.. _read_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`read <read>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read
+
+.. rubric:: Arguments
+
+============================================   ==============================================================================================
+
+Argument                                                                                                                              Summary
+
+============================================   ==============================================================================================
+:ref:`file_name <file_name_1_9>`                                                                                    Path of the file to read.
+
+:ref:`file_type <file_type_1>`                                                                                      The type of file to read.
+
+:ref:`lightweight_setup <lightweight_setup>`   Read case in lightweight mode? This option is available only for cases with lightweight setup.
+
+:ref:`pdf_file_name <pdf_file_name>`                                                                            Path of the PDF file to read.
+
+============================================   ==============================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # file_type: one of: case, case-data, data, mesh
+   solver_session.settings.file.read(file_type="case", file_name="file-name", pdf_file_name="report.pdf", lightweight_setup=True)
+

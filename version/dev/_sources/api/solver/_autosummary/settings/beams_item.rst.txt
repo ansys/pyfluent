@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.optics.beams.<name>, setup.models.optics.beams.<name>, solver_session.settings.setup.models.optics.beams.<name>.name, setup.models.optics.beams.<name>.name, solver_session.settings.setup.models.optics.beams.<name>.ap_face_zone, setup.models.optics.beams.<name>.ap_face_zone, solver_session.settings.setup.models.optics.beams.<name>.beam_length, setup.models.optics.beams.<name>.beam_length, solver_session.settings.setup.models.optics.beams.<name>.ray_points_count, setup.models.optics.beams.<name>.ray_points_count, solver_session.settings.setup.models.optics.beams.<name>.beam_vector, setup.models.optics.beams.<name>.beam_vector
+
+.. _beams_item:
+
+beams_item
+==========
+
+.. _beams_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`optics <optics>`.\ :ref:`beams <beams>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.beams_item
+
+.. rubric:: Attributes
+
+==========================================   ===========================================================
+
+Attribute                                                                                        Summary
+
+==========================================   ===========================================================
+:ref:`ap_face_zone <ap_face_zone_1>`         The wall face zone to specify the optical aperture surface.
+
+:ref:`beam_length <beam_length>`                                 The length of optical beam propagation.
+
+:ref:`beam_vector <beam_vector>`                          The components of the beam propagation vector.
+
+:ref:`name <name_5>`                                                                 Name of the object.
+
+:ref:`ray_points_count <ray_points_count>`     The number of grid point in each ray of the optical beam.
+
+==========================================   ===========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.beams["name"].ap_face_zone = "name"
+   solver_session.settings.setup.models.optics.beams["name"].beam_length = 1.0
+   solver_session.settings.setup.models.optics.beams["name"].beam_vector = [1.0]
+   solver_session.settings.setup.models.optics.beams["name"].name = "name"
+   solver_session.settings.setup.models.optics.beams["name"].ray_points_count = 1
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options.background.environment_image, results.graphics.raytracing_options.background.environment_image
+
+.. _environment_image:
+
+environment_image
+=================
+
+.. _environment_image_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`.\ :ref:`background <background_3>`.\ :ref:`environment_image <environment_image>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.environment_image
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.background.environment_image = "None"  # one of: None, Alps Field Midday, Auto Shop, Evening Sky, Grassy Park With Trees, Highway Midday, Industrial Workshop II, Industrial Workshop, Mixed Texture Studio Apartment, Night Sky With Ground, Snowy Path
+

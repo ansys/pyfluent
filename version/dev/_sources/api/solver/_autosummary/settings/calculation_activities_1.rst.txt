@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.calculation_activities, design.optimizer.calculation_activities, solver_session.settings.design.optimizer.calculation_activities.monitor, design.optimizer.calculation_activities.monitor, solver_session.settings.design.optimizer.calculation_activities.autosave, design.optimizer.calculation_activities.autosave, solver_session.settings.design.optimizer.calculation_activities.execute_commands, design.optimizer.calculation_activities.execute_commands, solver_session.settings.design.gradient_based.optimizer.calculation_activities, design.gradient_based.optimizer.calculation_activities, solver_session.settings.design.gradient_based.optimizer.calculation_activities.monitor, design.gradient_based.optimizer.calculation_activities.monitor, solver_session.settings.design.gradient_based.optimizer.calculation_activities.autosave, design.gradient_based.optimizer.calculation_activities.autosave, solver_session.settings.design.gradient_based.optimizer.calculation_activities.execute_commands, design.gradient_based.optimizer.calculation_activities.execute_commands
+
+.. _calculation_activities_1:
+
+calculation_activities
+======================
+
+.. _calculation_activities_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`calculation_activities <calculation_activities_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.calculation_activities_1
+
+.. rubric:: Attributes
+
+============================================   ======================================
+
+Attribute                                                                     Summary
+
+============================================   ======================================
+:ref:`autosave <autosave_1>`                              Optimizer reporting object.
+
+:ref:`execute_commands <execute_commands_2>`    Execute commands during optimization.
+
+:ref:`monitor <monitor_4>`                     Calculation activities monitor object.
+
+============================================   ======================================
+

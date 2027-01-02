@@ -1,0 +1,39 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.histogram.curves, results.plot.histogram.curves, solver_session.settings.results.plot.histogram.curves.line, results.plot.histogram.curves.line, solver_session.settings.results.plot.histogram.curves.line_in_file, results.plot.histogram.curves.line_in_file, solver_session.settings.results.plot.histogram.curves.marker, results.plot.histogram.curves.marker, solver_session.settings.results.plot.histogram.curves.marker_in_file, results.plot.histogram.curves.marker_in_file, solver_session.settings.results.plot.cumulative_plot.<name>.curves, results.plot.cumulative_plot.<name>.curves, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line, results.plot.cumulative_plot.<name>.curves.line, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file, results.plot.cumulative_plot.<name>.curves.line_in_file, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker, results.plot.cumulative_plot.<name>.curves.marker, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker_in_file, results.plot.cumulative_plot.<name>.curves.marker_in_file, solver_session.settings.results.plot.profile_data.curves, results.plot.profile_data.curves, solver_session.settings.results.plot.profile_data.curves.line, results.plot.profile_data.curves.line, solver_session.settings.results.plot.profile_data.curves.line_in_file, results.plot.profile_data.curves.line_in_file, solver_session.settings.results.plot.profile_data.curves.marker, results.plot.profile_data.curves.marker, solver_session.settings.results.plot.profile_data.curves.marker_in_file, results.plot.profile_data.curves.marker_in_file, solver_session.settings.results.plot.interpolated_data.curves, results.plot.interpolated_data.curves, solver_session.settings.results.plot.interpolated_data.curves.line, results.plot.interpolated_data.curves.line, solver_session.settings.results.plot.interpolated_data.curves.line_in_file, results.plot.interpolated_data.curves.line_in_file, solver_session.settings.results.plot.interpolated_data.curves.marker, results.plot.interpolated_data.curves.marker, solver_session.settings.results.plot.interpolated_data.curves.marker_in_file, results.plot.interpolated_data.curves.marker_in_file
+
+.. _curves_2:
+
+curves
+======
+
+.. _curves_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`profile_data <profile_data>`.\ :ref:`curves <curves_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`interpolated_data <interpolated_data>`.\ :ref:`curves <curves_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.curves_2
+
+.. rubric:: Attributes
+
+======================================   ===================================
+
+Attribute                                                            Summary
+
+======================================   ===================================
+:ref:`line <line>`                                Parameters for plot lines.
+
+:ref:`line_in_file <line_in_file>`         Parameters for plot lines (file).
+
+:ref:`marker <marker>`                          Parameters for data markers.
+
+:ref:`marker_in_file <marker_in_file>`   Parameters for data markers (file).
+
+======================================   ===================================
+

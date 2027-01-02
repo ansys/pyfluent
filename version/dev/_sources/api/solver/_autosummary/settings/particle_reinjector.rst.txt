@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.particle_reinjector, setup.models.discrete_phase.injections.<name>.particle_reinjector, solver_session.settings.setup.models.discrete_phase.injections.<name>.particle_reinjector.enable, setup.models.discrete_phase.injections.<name>.particle_reinjector.enable, solver_session.settings.setup.models.discrete_phase.injections.<name>.particle_reinjector.time_delay, setup.models.discrete_phase.injections.<name>.particle_reinjector.time_delay
+
+.. _particle_reinjector:
+
+particle_reinjector
+===================
+
+.. _particle_reinjector_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`particle_reinjector <particle_reinjector>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_reinjector
+
+.. rubric:: Attributes
+
+==============================   ==================================================
+
+Attribute                                                                   Summary
+
+==============================   ==================================================
+:ref:`enable <enable_13>`        Use this injection ONLY for particle reinjection?.
+
+:ref:`time_delay <time_delay>`            The time delay for particle reinjection:.
+
+==============================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].particle_reinjector.enable = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].particle_reinjector.time_delay = 1.0
+

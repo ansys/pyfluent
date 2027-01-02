@@ -1,0 +1,95 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence, setup.models.turbulence, solver_session.settings.setup.models.turbulence.model, setup.models.turbulence.model, solver_session.settings.setup.models.turbulence.spalart_allmaras, setup.models.turbulence.spalart_allmaras, solver_session.settings.setup.models.turbulence.reynolds_stress_model, setup.models.turbulence.reynolds_stress_model, solver_session.settings.setup.models.turbulence.rans, setup.models.turbulence.rans, solver_session.settings.setup.models.turbulence.rstress, setup.models.turbulence.rstress, solver_session.settings.setup.models.turbulence.k_epsilon_model, setup.models.turbulence.k_epsilon_model, solver_session.settings.setup.models.turbulence.k_omega_model, setup.models.turbulence.k_omega_model, solver_session.settings.setup.models.turbulence.k_omega, setup.models.turbulence.k_omega, solver_session.settings.setup.models.turbulence.geko, setup.models.turbulence.geko, solver_session.settings.setup.models.turbulence.k_epsilon, setup.models.turbulence.k_epsilon, solver_session.settings.setup.models.turbulence.earsm, setup.models.turbulence.earsm, solver_session.settings.setup.models.turbulence.subgrid_scale_model, setup.models.turbulence.subgrid_scale_model, solver_session.settings.setup.models.turbulence.les, setup.models.turbulence.les, solver_session.settings.setup.models.turbulence.near_wall_treatment, setup.models.turbulence.near_wall_treatment, solver_session.settings.setup.models.turbulence.des, setup.models.turbulence.des, solver_session.settings.setup.models.turbulence.transition_model, setup.models.turbulence.transition_model, solver_session.settings.setup.models.turbulence.hybrid_rans_les, setup.models.turbulence.hybrid_rans_les, solver_session.settings.setup.models.turbulence.sbes, setup.models.turbulence.sbes, solver_session.settings.setup.models.turbulence.user_defined_transition, setup.models.turbulence.user_defined_transition, solver_session.settings.setup.models.turbulence.options, setup.models.turbulence.options, solver_session.settings.setup.models.turbulence.multiphase_turbulence, setup.models.turbulence.multiphase_turbulence, solver_session.settings.setup.models.turbulence.turbulence_expert, setup.models.turbulence.turbulence_expert, solver_session.settings.setup.models.turbulence.transition, setup.models.turbulence.transition, solver_session.settings.setup.models.turbulence.transition_sst, setup.models.turbulence.transition_sst, solver_session.settings.setup.models.turbulence.user_defined_functions, setup.models.turbulence.user_defined_functions
+
+.. _turbulence:
+
+turbulence
+==========
+
+.. _turbulence_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulence
+
+.. rubric:: Attributes
+
+========================================================   =======================================================================================================
+
+Attribute                                                                                                                                                  Summary
+
+========================================================   =======================================================================================================
+:ref:`des <des>`                                                                                                                                      DES options.
+
+:ref:`earsm <earsm>`                                                                                                                      The EARSM model options.
+
+:ref:`geko <geko>`                                                                                                                        The GEKO options object.
+
+:ref:`hybrid_rans_les <hybrid_rans_les>`                                                                                   Enable/disable a hybrid RANS-LES model.
+
+:ref:`k_epsilon <k_epsilon>`                                                                                                              K-epsilon model options.
+
+:ref:`k_epsilon_model <k_epsilon_model>`                                                                                                          K-epsilon model.
+
+:ref:`k_omega <k_omega>`                                                                                                                    K-omega model options.
+
+:ref:`k_omega_model <k_omega_model>`                                                                                                                K-omega model.
+
+:ref:`les <les>`                                                                                                                                LES model options.
+
+:ref:`model <model_2>`                                                                                                                              Viscous Model.
+
+:ref:`multiphase_turbulence <multiphase_turbulence>`                                                                          Multiphase turbulence model options.
+
+:ref:`near_wall_treatment <near_wall_treatment>`                                                                                   The near wall treatment object.
+
+:ref:`options <options_1>`                                                                                                              The viscous model options.
+
+:ref:`rans <rans>`                                                                                                                             RANS model options.
+
+:ref:`reynolds_stress_model <reynolds_stress_model>`                                                                                Reynolds Stress Model Options.
+
+:ref:`rstress <rstress>`                                                                                                            Reynolds Stress Model options.
+
+:ref:`sbes <sbes>`                                                                                                                                   SBES options.
+
+:ref:`spalart_allmaras <spalart_allmaras>`                                                                                         Spalart-Allmaras model options.
+
+:ref:`subgrid_scale_model <subgrid_scale_model>`                                                                                              Subgrid scale model.
+
+:ref:`transition <transition>`                                                                                                       The transition model options.
+
+:ref:`transition_model <transition_model>`                                                  Enable/disable a transition model to account for transitional effects.
+
+:ref:`transition_sst <transition_sst>`                                                                                                     Transition-SST options.
+
+:ref:`turbulence_expert <turbulence_expert>`                                                                                      Turbulence expert model options.
+
+:ref:`user_defined_functions <user_defined_functions>`     User-defined functions to define the turbulent viscosity and the turbulent Prandtl and Schmidt numbers.
+
+:ref:`user_defined_transition <user_defined_transition>`                                                                     User-defined transition correlations.
+
+========================================================   =======================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.hybrid_rans_les = "stress-blended-eddy-simulation"  # one of: stress-blended-eddy-simulation, none
+   solver_session.settings.setup.models.turbulence.k_epsilon_model = "standard"  # one of: standard, realizable, rng, easm, low-re
+   solver_session.settings.setup.models.turbulence.k_omega_model = "standard"  # one of: standard, geko, bsl, sst, easm, wj-geko-earsm, wj-bsl-earsm
+   solver_session.settings.setup.models.turbulence.model = "laminar"  # one of: laminar, mixing-length, ke1e, inviscid, spalart-allmaras, reynolds-stress, transition-sst, scale-adaptive-simulation, detached-eddy-simulation, large-eddy-simulation, k-kl-w, k-epsilon, v2f, zero-equation-hvac, k-omega
+   solver_session.settings.setup.models.turbulence.rans = "spalart-allmaras"  # one of: spalart-allmaras, realizable-k-epsilon, sst-k-omega
+   solver_session.settings.setup.models.turbulence.reynolds_stress_model = "rsm-linear-pressure-strain"  # one of: rsm-linear-pressure-strain, rsm-ssg-pressure-strain, rsm-omega-based, rsm-geko-based, rsm-bsl-based
+   solver_session.settings.setup.models.turbulence.subgrid_scale_model = "les-subgrid-smagorinsky"  # one of: les-subgrid-smagorinsky, les-subgrid-rng, les-subgrid-wale, les-subgrid-wmles, les-subgrid-wmles-s_minus_omega, les-subgrid-tke, les-subgrid-vreman, les-subgrid-sigma
+   solver_session.settings.setup.models.turbulence.transition_model = "none"  # one of: none, gamma-algebraic, gamma-transport-eqn
+

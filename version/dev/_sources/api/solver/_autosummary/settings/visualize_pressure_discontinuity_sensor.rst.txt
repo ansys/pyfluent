@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.high_speed_numerics.visualize_pressure_discontinuity_sensor, solution.methods.high_speed_numerics.visualize_pressure_discontinuity_sensor
+
+.. _visualize_pressure_discontinuity_sensor:
+
+visualize_pressure_discontinuity_sensor
+=======================================
+
+.. _visualize_pressure_discontinuity_sensor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`high_speed_numerics <high_speed_numerics>`.\ :ref:`visualize_pressure_discontinuity_sensor <visualize_pressure_discontinuity_sensor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.visualize_pressure_discontinuity_sensor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.high_speed_numerics.visualize_pressure_discontinuity_sensor = True
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _register_with_project:
+
+register_with_project
+=====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.register_with_project
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.write_case_data(file_name="data-file-name", register_with_project=True, write_in_new_simulation=True)
+

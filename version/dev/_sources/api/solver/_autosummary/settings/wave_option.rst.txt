@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.wave_option, setup.physics.boundaries.velocity_inlet.<name>.multiphase.wave_option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.wave_option, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.wave_option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.wave_option, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.wave_option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.wave_option, setup.boundary_conditions.velocity_inlet.<name>.multiphase.wave_option
+
+.. _wave_option:
+
+wave_option
+===========
+
+.. _wave_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_option <wave_option>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_option <wave_option>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_option <wave_option>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_option <wave_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wave_option
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <wave_option_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.wave_option = "Shallow/Intermediate Waves"  # one of: Shallow/Intermediate Waves, Short Gravity Waves, Shallow Waves, None
+

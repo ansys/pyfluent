@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.by_type, results.graphics.colors.by_type, solver_session.settings.results.graphics.colors.by_type.only_list_case_boundaries, results.graphics.colors.by_type.only_list_case_boundaries, solver_session.settings.results.graphics.colors.by_type.use_inherent_material_color, results.graphics.colors.by_type.use_inherent_material_color, solver_session.settings.results.graphics.colors.by_type.type_name, results.graphics.colors.by_type.type_name
+
+.. _by_type:
+
+by_type
+=======
+
+.. _by_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`by_type <by_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.by_type
+
+.. rubric:: Attributes
+
+================================================================   ============================================================
+
+Attribute                                                                                                               Summary
+
+================================================================   ============================================================
+:ref:`only_list_case_boundaries <only_list_case_boundaries>`       Only list the boundary types that are assigned in this case.
+
+:ref:`type_name <type_name>`                                                  The zone type to specify colors and/or materials.
+
+:ref:`use_inherent_material_color <use_inherent_material_color>`                Use inherent material color for boundary zones.
+
+================================================================   ============================================================
+
+.. rubric:: Methods
+
+======================   ==============================================
+
+Method                                                          Summary
+
+======================   ==============================================
+:ref:`reset <reset_3>`   Reset colors and/or materials to the defaults.
+
+======================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.by_type.only_list_case_boundaries = True
+   solver_session.settings.results.graphics.colors.by_type.use_inherent_material_color = True
+
+   solver_session.settings.results.graphics.colors.by_type.reset()
+

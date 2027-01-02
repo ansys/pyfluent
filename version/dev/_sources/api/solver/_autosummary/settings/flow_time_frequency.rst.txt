@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.solution_animations.<name>.flow_time_frequency, solution.calculation_activity.solution_animations.<name>.flow_time_frequency
+
+.. _flow_time_frequency:
+
+flow_time_frequency
+===================
+
+.. _flow_time_frequency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`solution_animations <solution_animations>`\ ``["name"]``.\ :ref:`flow_time_frequency <flow_time_frequency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_time_frequency
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].flow_time_frequency = 1.0
+

@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.objectives.objectives.<index>.value, design.optimizer.objectives.objectives.<index>.value, solver_session.settings.design.optimizer.objectives.definitions.<name>.value, design.optimizer.objectives.definitions.<name>.value, solver_session.settings.design.gradient_based.optimizer.objectives.objectives.<index>.value, design.gradient_based.optimizer.objectives.objectives.<index>.value, solver_session.settings.design.gradient_based.optimizer.objectives.definitions.<name>.value, design.gradient_based.optimizer.objectives.definitions.<name>.value
+
+.. _value_43:
+
+value
+=====
+
+.. _value_43_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`objectives <objectives_2>`\ ``[0]``.\ :ref:`value <value_43>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`definitions <definitions_3>`\ ``["name"]``.\ :ref:`value <value_43>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`objectives <objectives_2>`\ ``[0]``.\ :ref:`value <value_43>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`objectives <objectives_1>`.\ :ref:`definitions <definitions_3>`\ ``["name"]``.\ :ref:`value <value_43>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_43
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <value_43_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.objectives.objectives[0].value = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value.option.option, solution.cell_registers.<name>.type.field_value.option.option
+
+.. _option_69:
+
+option
+======
+
+.. _option_69_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`option <option_68>`.\ :ref:`option <option_69>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_69
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.option.option = "name"
+

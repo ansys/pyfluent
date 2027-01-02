@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.outflow.<name>.momentum.flowrate_frac, setup.physics.boundaries.outflow.<name>.momentum.flowrate_frac, solver_session.settings.setup.physics.boundaries.outflow.<name>.phase.<name>.momentum.flowrate_frac, setup.physics.boundaries.outflow.<name>.phase.<name>.momentum.flowrate_frac, solver_session.settings.setup.boundary_conditions.outflow.<name>.phase.<name>.momentum.flowrate_frac, setup.boundary_conditions.outflow.<name>.phase.<name>.momentum.flowrate_frac, solver_session.settings.setup.boundary_conditions.outflow.<name>.momentum.flowrate_frac, setup.boundary_conditions.outflow.<name>.momentum.flowrate_frac
+
+.. _flowrate_frac:
+
+flowrate_frac
+=============
+
+.. _flowrate_frac_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outflow <outflow>`\ ``["name"]``.\ :ref:`momentum <momentum_6>`.\ :ref:`flowrate_frac <flowrate_frac>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outflow <outflow>`\ ``["name"]``.\ :ref:`phase <phase_17>`\ ``["name"]``.\ :ref:`momentum <momentum_6>`.\ :ref:`flowrate_frac <flowrate_frac>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outflow <outflow_1>`\ ``["name"]``.\ :ref:`phase <phase_41>`\ ``["name"]``.\ :ref:`momentum <momentum_6>`.\ :ref:`flowrate_frac <flowrate_frac>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outflow <outflow_1>`\ ``["name"]``.\ :ref:`momentum <momentum_6>`.\ :ref:`flowrate_frac <flowrate_frac>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flowrate_frac
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <flowrate_frac_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.outflow["name"].momentum.flowrate_frac = 1.0
+

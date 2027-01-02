@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.i0_lpl, setup.models.battery.tool_kits.standalone_echem_model.i0_lpl
+
+.. _i0_lpl:
+
+i0_lpl
+======
+
+.. _i0_lpl_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`standalone_echem_model <standalone_echem_model>`.\ :ref:`i0_lpl <i0_lpl>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.i0_lpl
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model.i0_lpl = 1.0
+

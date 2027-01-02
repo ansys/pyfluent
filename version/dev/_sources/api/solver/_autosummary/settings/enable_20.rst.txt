@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.disabled.enable, setup.cell_zone_conditions.fluid.<name>.phase.<name>.disabled.enable, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.disabled.enable, setup.cell_zone_conditions.fluid.<name>.disabled.enable, solver_session.settings.setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.enable, setup.cell_zone_conditions.solid.<name>.phase.<name>.solid_motion.enable, solver_session.settings.setup.cell_zone_conditions.solid.<name>.solid_motion.enable, setup.cell_zone_conditions.solid.<name>.solid_motion.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.disabled.enable, setup.physics.volumes.fluid.<name>.disabled.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.disabled.enable, setup.physics.volumes.fluid.<name>.phase.<name>.disabled.enable, solver_session.settings.setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.enable, setup.physics.volumes.fluid.<name>.netm_solid_region.solid_motion.enable, solver_session.settings.setup.physics.volumes.solid.<name>.solid_motion.enable, setup.physics.volumes.solid.<name>.solid_motion.enable, solver_session.settings.setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.enable, setup.physics.volumes.solid.<name>.phase.<name>.solid_motion.enable, solver_session.settings.setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.enable, setup.physics.volumes.solid.<name>.netm_solid_region.solid_motion.enable
+
+.. _enable_20:
+
+enable
+======
+
+.. _enable_20_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`disabled <disabled>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`disabled <disabled>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`phase <phase_3>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`solid <solid_2>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`disabled <disabled>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`disabled <disabled>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`solid_motion <solid_motion>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`phase <phase_5>`\ ``["name"]``.\ :ref:`solid_motion <solid_motion>`.\ :ref:`enable <enable_20>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`netm_solid_region <netm_solid_region>`.\ :ref:`solid_motion <solid_motion>`.\ :ref:`enable <enable_20>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_20
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <enable_20_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].disabled.enable = True
+

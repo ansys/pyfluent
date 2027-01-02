@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.cathode.cathode_ca_zone.cathode_ca_b, setup.models.pemfc.cathode.cathode_ca_zone.cathode_ca_b
+
+.. _cathode_ca_b:
+
+cathode_ca_b
+============
+
+.. _cathode_ca_b_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`cathode <cathode_1>`.\ :ref:`cathode_ca_zone <cathode_ca_zone>`.\ :ref:`cathode_ca_b <cathode_ca_b>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_ca_b
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.cathode.cathode_ca_zone.cathode_ca_b = 1.0
+

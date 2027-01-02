@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.function_hooks.solar_transmissivity, setup.user_defined.function_hooks.solar_transmissivity
+
+.. _solar_transmissivity:
+
+solar_transmissivity
+====================
+
+.. _solar_transmissivity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`function_hooks <function_hooks>`.\ :ref:`solar_transmissivity <solar_transmissivity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solar_transmissivity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.function_hooks.solar_transmissivity = "name"
+

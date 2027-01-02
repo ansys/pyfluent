@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.optics, setup.models.optics, solver_session.settings.setup.models.optics.enable, setup.models.optics.enable, solver_session.settings.setup.models.optics.beams, setup.models.optics.beams, solver_session.settings.setup.models.optics.statistics, setup.models.optics.statistics, solver_session.settings.setup.models.optics.sampling_iterations, setup.models.optics.sampling_iterations, solver_session.settings.setup.models.optics.index_of_refraction, setup.models.optics.index_of_refraction, solver_session.settings.setup.models.optics.report, setup.models.optics.report, solver_session.settings.setup.models.optics.verbosity, setup.models.optics.verbosity
+
+.. _optics:
+
+optics
+======
+
+.. _optics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`optics <optics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.optics
+
+.. rubric:: Attributes
+
+================================================   =============================================
+
+Attribute                                                                                Summary
+
+================================================   =============================================
+:ref:`beams <beams>`                                                   The optical beams object.
+
+:ref:`enable <enable_14>`                                     Enable/disable aero-optical model.
+
+:ref:`index_of_refraction <index_of_refraction>`    The model parameters of index of refraction.
+
+:ref:`report <report>`                             Write aero-optical reports for optical beams.
+
+:ref:`sampling_iterations <sampling_iterations>`     The sampling iterations of flow quantities.
+
+:ref:`statistics <statistics>`                                            The statistics object.
+
+:ref:`verbosity <verbosity_4>`                              The verbosity of the model messages.
+
+================================================   =============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.enable = True
+   solver_session.settings.setup.models.optics.index_of_refraction = 1.0
+   solver_session.settings.setup.models.optics.report = True
+   solver_session.settings.setup.models.optics.sampling_iterations = 1
+   solver_session.settings.setup.models.optics.verbosity = 1
+

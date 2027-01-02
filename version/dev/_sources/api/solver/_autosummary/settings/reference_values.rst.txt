@@ -1,0 +1,93 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_values, setup.reference_values, solver_session.settings.setup.reference_values.area, setup.reference_values.area, solver_session.settings.setup.reference_values.depth, setup.reference_values.depth, solver_session.settings.setup.reference_values.density, setup.reference_values.density, solver_session.settings.setup.reference_values.enthalpy, setup.reference_values.enthalpy, solver_session.settings.setup.reference_values.length, setup.reference_values.length, solver_session.settings.setup.reference_values.pressure, setup.reference_values.pressure, solver_session.settings.setup.reference_values.temperature, setup.reference_values.temperature, solver_session.settings.setup.reference_values.yplus, setup.reference_values.yplus, solver_session.settings.setup.reference_values.velocity, setup.reference_values.velocity, solver_session.settings.setup.reference_values.viscosity, setup.reference_values.viscosity, solver_session.settings.setup.reference_values.ratio_of_specific_heats, setup.reference_values.ratio_of_specific_heats, solver_session.settings.setup.reference_values.zone, setup.reference_values.zone, solver_session.settings.setup.reference_values.volume, setup.reference_values.volume
+
+.. _reference_values:
+
+reference_values
+================
+
+.. _reference_values_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_values <reference_values>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reference_values
+
+.. rubric:: Attributes
+
+========================================================   ==========================================================
+
+Attribute                                                                                                     Summary
+
+========================================================   ==========================================================
+:ref:`area <area_2>`                                                                Reference area for normalization.
+
+:ref:`density <density_9>`                                                       Reference density for normalization.
+
+:ref:`depth <depth_1>`                                                        Reference depth for volume calculation.
+
+:ref:`enthalpy <enthalpy>`                                 Reference enthalpy for enthalpy damping and normalization.
+
+:ref:`length <length_4>`                                                          Reference length for normalization.
+
+:ref:`pressure <pressure>`                                                      Reference pressure for normalization.
+
+:ref:`ratio_of_specific_heats <ratio_of_specific_heats>`                                     Ratio of specific heats.
+
+:ref:`temperature <temperature_5>`                                           Reference temperature for normalization.
+
+:ref:`velocity <velocity_2>`                                                    Reference velocity for normalization.
+
+:ref:`viscosity <viscosity_3>`                                                 Reference viscosity for normalization.
+
+:ref:`volume <volume_2>`                                                                            Reference volume.
+
+:ref:`yplus <yplus>`                                                               Reference yplus for normalization.
+
+:ref:`zone <zone_5>`                                                                                  Reference zone.
+
+========================================================   ==========================================================
+
+.. rubric:: Methods
+
+================================   ================================================================================================
+
+Method                                                                                                                      Summary
+
+================================   ================================================================================================
+:ref:`compute <compute_1>`         Initiates automatic computation of reference values based on selected zones and flow conditions.
+
+:ref:`list_values <list_values>`                                Displays all current reference values being used in the simulation.
+
+================================   ================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_values.area = 1.0
+   solver_session.settings.setup.reference_values.density = 1.0
+   solver_session.settings.setup.reference_values.depth = 1.0
+   solver_session.settings.setup.reference_values.enthalpy = 1.0
+   solver_session.settings.setup.reference_values.length = 1.0
+   solver_session.settings.setup.reference_values.pressure = 1.0
+   solver_session.settings.setup.reference_values.ratio_of_specific_heats = 1.0
+   solver_session.settings.setup.reference_values.temperature = 1.0
+   solver_session.settings.setup.reference_values.velocity = 1.0
+   solver_session.settings.setup.reference_values.viscosity = 1.0
+   solver_session.settings.setup.reference_values.volume = "name"
+   solver_session.settings.setup.reference_values.yplus = 1.0
+   solver_session.settings.setup.reference_values.zone = "name"
+
+   solver_session.settings.setup.reference_values.compute(from_zone_type="name", from_physics_type="name", from_zone_name="name", from_physics_name="name", phase="name")
+
+   solver_session.settings.setup.reference_values.list_values()
+

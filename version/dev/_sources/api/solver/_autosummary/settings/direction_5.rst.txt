@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup.dynamic_injection.<index>.direction, setup.boundary_conditions.perforated_wall.model_setup.injection.<index>.dynamic_setup.dynamic_injection.<index>.direction
+
+.. _direction_5:
+
+direction
+=========
+
+.. _direction_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`model_setup <model_setup>`.\ :ref:`injection <injection_1>`\ ``[0]``.\ :ref:`dynamic_setup <dynamic_setup>`.\ :ref:`dynamic_injection <dynamic_injection>`\ ``[0]``.\ :ref:`direction <direction_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection[0].dynamic_setup.dynamic_injection[0].direction = [1.0]
+

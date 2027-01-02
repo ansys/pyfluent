@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_postprocessing, setup.models.battery.advanced_models.udf_hooks.p2d_postprocessing
+
+.. _p2d_postprocessing:
+
+p2d_postprocessing
+==================
+
+.. _p2d_postprocessing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`udf_hooks <udf_hooks>`.\ :ref:`p2d_postprocessing <p2d_postprocessing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.p2d_postprocessing
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.udf_hooks.p2d_postprocessing = "name"
+

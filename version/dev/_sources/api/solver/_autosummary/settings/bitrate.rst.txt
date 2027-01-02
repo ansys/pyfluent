@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.video.advance_quality.bitrate, results.animations.playback.video.advance_quality.bitrate
+
+.. _bitrate:
+
+bitrate
+=======
+
+.. _bitrate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`video <video_1>`.\ :ref:`advance_quality <advance_quality>`.\ :ref:`bitrate <bitrate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bitrate
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.video.advance_quality.bitrate = 1
+

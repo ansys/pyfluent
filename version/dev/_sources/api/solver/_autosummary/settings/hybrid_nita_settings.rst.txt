@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings, solution.methods.nita_expert_controls.hybrid_nita_settings, solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings.multi_phase_setting, solution.methods.nita_expert_controls.hybrid_nita_settings.multi_phase_setting, solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings.single_phase_setting, solution.methods.nita_expert_controls.hybrid_nita_settings.single_phase_setting
+
+.. _hybrid_nita_settings:
+
+hybrid_nita_settings
+====================
+
+.. _hybrid_nita_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`nita_expert_controls <nita_expert_controls>`.\ :ref:`hybrid_nita_settings <hybrid_nita_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.hybrid_nita_settings
+
+.. rubric:: Attributes
+
+==================================================   ==================================
+
+Attribute                                                                       Summary
+
+==================================================   ==================================
+:ref:`multi_phase_setting <multi_phase_setting>`      Hybrid NITA for multi-phase flow.
+
+:ref:`single_phase_setting <single_phase_setting>`   Hybrid NITA for single phase flow.
+
+==================================================   ==================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings.single_phase_setting = "no-hybrid-nita-settings"  # one of: no-hybrid-nita-settings, constant-density-flow, variable-density-flow
+

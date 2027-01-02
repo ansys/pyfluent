@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.axes.x.show_minor_gridlines, solution.monitor.residual.axes.x.show_minor_gridlines, solver_session.settings.solution.monitor.residual.axes.y.show_minor_gridlines, solution.monitor.residual.axes.y.show_minor_gridlines, solver_session.settings.solution.monitor.report_plots.<name>.axes.x.show_minor_gridlines, solution.monitor.report_plots.<name>.axes.x.show_minor_gridlines, solver_session.settings.solution.monitor.report_plots.<name>.axes.y.show_minor_gridlines, solution.monitor.report_plots.<name>.axes.y.show_minor_gridlines, solver_session.settings.results.plot.histogram.axes.x.show_minor_gridlines, results.plot.histogram.axes.x.show_minor_gridlines, solver_session.settings.results.plot.histogram.axes.y.show_minor_gridlines, results.plot.histogram.axes.y.show_minor_gridlines, solver_session.settings.results.plot.cumulative_plot.<name>.axes.x.show_minor_gridlines, results.plot.cumulative_plot.<name>.axes.x.show_minor_gridlines, solver_session.settings.results.plot.cumulative_plot.<name>.axes.y.show_minor_gridlines, results.plot.cumulative_plot.<name>.axes.y.show_minor_gridlines, solver_session.settings.results.plot.solution_plot.axes.x.show_minor_gridlines, results.plot.solution_plot.axes.x.show_minor_gridlines, solver_session.settings.results.plot.solution_plot.axes.y.show_minor_gridlines, results.plot.solution_plot.axes.y.show_minor_gridlines, solver_session.settings.results.plot.plot.axes.x.show_minor_gridlines, results.plot.plot.axes.x.show_minor_gridlines, solver_session.settings.results.plot.plot.axes.y.show_minor_gridlines, results.plot.plot.axes.y.show_minor_gridlines, solver_session.settings.results.plot.plot_from_file.axes.x.show_minor_gridlines, results.plot.plot_from_file.axes.x.show_minor_gridlines, solver_session.settings.results.plot.plot_from_file.axes.y.show_minor_gridlines, results.plot.plot_from_file.axes.y.show_minor_gridlines, solver_session.settings.results.plot.plot_from_file_list.axes.x.show_minor_gridlines, results.plot.plot_from_file_list.axes.x.show_minor_gridlines, solver_session.settings.results.plot.plot_from_file_list.axes.y.show_minor_gridlines, results.plot.plot_from_file_list.axes.y.show_minor_gridlines, solver_session.settings.results.plot.profile_data.axes.x.show_minor_gridlines, results.plot.profile_data.axes.x.show_minor_gridlines, solver_session.settings.results.plot.profile_data.axes.y.show_minor_gridlines, results.plot.profile_data.axes.y.show_minor_gridlines, solver_session.settings.results.plot.interpolated_data.axes.x.show_minor_gridlines, results.plot.interpolated_data.axes.x.show_minor_gridlines, solver_session.settings.results.plot.interpolated_data.axes.y.show_minor_gridlines, results.plot.interpolated_data.axes.y.show_minor_gridlines
+
+.. _show_minor_gridlines:
+
+show_minor_gridlines
+====================
+
+.. _show_minor_gridlines_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`show_minor_gridlines <show_minor_gridlines>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.show_minor_gridlines
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <show_minor_gridlines_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.axes.x.show_minor_gridlines = True
+

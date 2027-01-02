@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.x_axis_data.x_axis_direction.x_component, results.plot.xy_plot.<name>.x_axis_data.x_axis_direction.x_component, solver_session.settings.results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.x_component, results.plot.xy_plot.<name>.y_axis_data.y_axis_direction.x_component
+
+.. _x_component_1:
+
+x_component
+===========
+
+.. _x_component_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`x_axis_data <x_axis_data>`.\ :ref:`x_axis_direction <x_axis_direction>`.\ :ref:`x_component <x_component_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`y_axis_data <y_axis_data>`.\ :ref:`y_axis_direction <y_axis_direction>`.\ :ref:`x_component <x_component_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_component_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <x_component_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].x_axis_data.x_axis_direction.x_component = 1
+

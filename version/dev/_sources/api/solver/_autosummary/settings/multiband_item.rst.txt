@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.multiband.<name>, setup.models.radiation.multiband.<name>, solver_session.settings.setup.models.radiation.multiband.<name>.name, setup.models.radiation.multiband.<name>.name, solver_session.settings.setup.models.radiation.multiband.<name>.start, setup.models.radiation.multiband.<name>.start, solver_session.settings.setup.models.radiation.multiband.<name>.end, setup.models.radiation.multiband.<name>.end
+
+.. _multiband_item:
+
+multiband_item
+==============
+
+.. _multiband_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`multiband <multiband>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiband_item
+
+.. rubric:: Attributes
+
+======================   ====================================
+
+Attribute                                             Summary
+
+======================   ====================================
+:ref:`end <end>`           End of wavelength interval (mu m).
+
+:ref:`name <name_5>`                      Name of the object.
+
+:ref:`start <start_2>`   Start of wavelength interval (mu m).
+
+======================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.multiband["name"].end = 1.0
+   solver_session.settings.setup.models.radiation.multiband["name"].name = "name"
+   solver_session.settings.setup.models.radiation.multiband["name"].start = 1.0
+

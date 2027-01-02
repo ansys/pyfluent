@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _interface_zones_1:
+
+interface_zones
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interface_zones_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.auto_create(pair_all=True, one_to_one_pairs=True, interface_zones=["name"], create=True, name="name", apply_mapped=True, static_interface=True)
+

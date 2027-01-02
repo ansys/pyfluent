@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>, solution.calculation_activity.automatic_exports.ascii.<name>, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.name, solution.calculation_activity.automatic_exports.ascii.<name>.name, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.scope, solution.calculation_activity.automatic_exports.ascii.<name>.scope, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.surfaces, solution.calculation_activity.automatic_exports.ascii.<name>.surfaces, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.cell_centered, solution.calculation_activity.automatic_exports.ascii.<name>.cell_centered, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.delimiter, solution.calculation_activity.automatic_exports.ascii.<name>.delimiter, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.quantities, solution.calculation_activity.automatic_exports.ascii.<name>.quantities, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.frequency_of, solution.calculation_activity.automatic_exports.ascii.<name>.frequency_of, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.frequency, solution.calculation_activity.automatic_exports.ascii.<name>.frequency, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.flow_frequency, solution.calculation_activity.automatic_exports.ascii.<name>.flow_frequency, solver_session.settings.solution.calculation_activity.automatic_exports.ascii.<name>.file_name, solution.calculation_activity.automatic_exports.ascii.<name>.file_name
+
+.. _ascii_1_item:
+
+ascii_item
+==========
+
+.. _ascii_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`ascii <ascii_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ascii_1_item
+
+.. rubric:: Attributes
+
+========================================   =====================================================
+
+Attribute                                                                                Summary
+
+========================================   =====================================================
+:ref:`cell_centered <cell_centered>`       Specifies whether export the cell center data values.
+
+:ref:`delimiter <delimiter>`                                The delimiter separating the fields.
+
+:ref:`file_name <file_name_29>`                                         The file name to export.
+
+:ref:`flow_frequency <flow_frequency_1>`                                       Export Frequency.
+
+:ref:`frequency <frequency_9>`                                                 Export Frequency.
+
+:ref:`frequency_of <frequency_of_3>`                   Export data every (Time Step, Flow Time).
+
+:ref:`name <name_5>`                                                         Name of the object.
+
+:ref:`quantities <quantities>`                                 The list of quantities to export.
+
+:ref:`scope <scope_4>`                           The scope of the export (surface, full domain).
+
+:ref:`surfaces <surfaces_1>`                                                            Surface.
+
+========================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].cell_centered = True
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].delimiter = "comma"  # one of: comma, space
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].file_name = "file-name"
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].flow_frequency = 1.0
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].frequency = 1
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].frequency_of = "Time Step"  # one of: Time Step, Flow Time
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].name = "name"
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].quantities = ["name"]
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].scope = "full-domain"  # one of: full-domain, surface-select
+   solver_session.settings.solution.calculation_activity.automatic_exports.ascii["name"].surfaces = ["name"]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.accuracy_control.tolerance, results.graphics.pathline.<name>.accuracy_control.tolerance
+
+.. _tolerance_4:
+
+tolerance
+=========
+
+.. _tolerance_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`accuracy_control <accuracy_control_1>`.\ :ref:`tolerance <tolerance_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tolerance_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].accuracy_control.tolerance = 1.0
+

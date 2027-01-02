@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.source_term_settings.impl_mom_cplg_enabled, setup.models.discrete_phase.numerics.source_term_settings.impl_mom_cplg_enabled
+
+.. _impl_mom_cplg_enabled:
+
+impl_mom_cplg_enabled
+=====================
+
+.. _impl_mom_cplg_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`source_term_settings <source_term_settings>`.\ :ref:`impl_mom_cplg_enabled <impl_mom_cplg_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.impl_mom_cplg_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.source_term_settings.impl_mom_cplg_enabled = True
+

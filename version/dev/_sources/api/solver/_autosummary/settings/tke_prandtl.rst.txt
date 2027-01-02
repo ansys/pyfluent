@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.user_defined_functions.tke_prandtl, setup.models.turbulence.user_defined_functions.tke_prandtl
+
+.. _tke_prandtl:
+
+tke_prandtl
+===========
+
+.. deprecated:: Ansys Fluent 2026 R1
+
+.. _tke_prandtl_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`user_defined_functions <user_defined_functions>`.\ :ref:`tke_prandtl <tke_prandtl>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tke_prandtl
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.user_defined_functions.tke_prandtl = "name"
+

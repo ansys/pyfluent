@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.rendering_options.color_map_alignment, results.graphics.views.rendering_options.color_map_alignment
+
+.. _color_map_alignment:
+
+color_map_alignment
+===================
+
+.. _color_map_alignment_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`rendering_options <rendering_options>`.\ :ref:`color_map_alignment <color_map_alignment>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.color_map_alignment
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.rendering_options.color_map_alignment = "left"  # one of: left, right, top, bottom
+

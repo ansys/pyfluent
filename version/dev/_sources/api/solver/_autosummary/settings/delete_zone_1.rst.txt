@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.contact_resistance.delete_zone, setup.models.battery.advanced_models.contact_resistance.delete_zone
+
+.. _delete_zone_1:
+
+delete_zone
+===========
+
+.. _delete_zone_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`contact_resistance <contact_resistance>`.\ :ref:`delete_zone <delete_zone_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_zone_1
+
+.. rubric:: Arguments
+
+==============================   ====================================================
+
+Argument                                                                      Summary
+
+==============================   ====================================================
+:ref:`face_name <face_name_1>`   Object name when deleting a thread-real-pair object.
+
+==============================   ====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance.delete_zone(face_name="name")
+

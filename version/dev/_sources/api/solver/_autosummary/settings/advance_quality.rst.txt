@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.video.advance_quality, results.animations.playback.video.advance_quality, solver_session.settings.results.animations.playback.video.advance_quality.bitrate_scale, results.animations.playback.video.advance_quality.bitrate_scale, solver_session.settings.results.animations.playback.video.advance_quality.enable_h264, results.animations.playback.video.advance_quality.enable_h264, solver_session.settings.results.animations.playback.video.advance_quality.bitrate, results.animations.playback.video.advance_quality.bitrate, solver_session.settings.results.animations.playback.video.advance_quality.compression_method, results.animations.playback.video.advance_quality.compression_method, solver_session.settings.results.animations.playback.video.advance_quality.keyframe, results.animations.playback.video.advance_quality.keyframe
+
+.. _advance_quality:
+
+advance_quality
+===============
+
+.. _advance_quality_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`video <video_1>`.\ :ref:`advance_quality <advance_quality>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.advance_quality
+
+.. rubric:: Attributes
+
+==============================================   ================================================================
+
+Attribute                                                                                                 Summary
+
+==============================================   ================================================================
+:ref:`bitrate <bitrate>`                                       Video bitrate(kbits/sec) for exporting video file.
+
+:ref:`bitrate_scale <bitrate_scale>`             Mp4 bitrate scale - Best-64000 High-32000 Medium-16000 Low-8000.
+
+:ref:`compression_method <compression_method>`                       Compression methode for Microsoft AVI movie.
+
+:ref:`enable_h264 <enable_h264>`                                                              H264 encoding flag.
+
+:ref:`keyframe <keyframe>`                                          Video keyframe rate for exporting video file.
+
+==============================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.video.advance_quality.bitrate = 1
+   solver_session.settings.results.animations.playback.video.advance_quality.bitrate_scale = "best"  # one of: best, high, medium, low, Best, High, Medium, Low
+   solver_session.settings.results.animations.playback.video.advance_quality.compression_method = "mjpeg"  # one of: mjpeg, raw, mpeg4v2
+   solver_session.settings.results.animations.playback.video.advance_quality.enable_h264 = True
+   solver_session.settings.results.animations.playback.video.advance_quality.keyframe = 1
+

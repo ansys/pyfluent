@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.project.open, file.project.open
+
+.. _open_1:
+
+open
+====
+
+.. _open_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`project <project>`.\ :ref:`open <open_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open_1
+
+.. rubric:: Arguments
+
+============================================================   ===================================================================
+
+Argument                                                                                                                   Summary
+
+============================================================   ===================================================================
+:ref:`load_current_case_or_mesh <load_current_case_or_mesh>`   Whether to load the case/mesh registered as current in the project.
+
+:ref:`project_file_name <project_file_name_1_1>`                                      The path of the Fluent project file to open.
+
+============================================================   ===================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.project.open(load_current_case_or_mesh=True, project_file_name="file-name")
+

@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.recirculation_outlet, setup.boundary_conditions.recirculation_outlet
+
+.. _recirculation_outlet_2:
+
+recirculation_outlet
+====================
+
+.. _recirculation_outlet_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_outlet <recirculation_outlet_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.recirculation_outlet_2
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.boundary_conditions.recirculation_outlet.get_object_names()
+   solver_session.settings.setup.boundary_conditions.recirculation_outlet["name"]
+

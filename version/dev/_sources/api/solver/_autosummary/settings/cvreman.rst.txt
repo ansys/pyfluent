@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.les.coefficients.cvreman, setup.models.turbulence.les.coefficients.cvreman
+
+.. _cvreman:
+
+cvreman
+=======
+
+.. _cvreman_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`les <les>`.\ :ref:`coefficients <coefficients_6>`.\ :ref:`cvreman <cvreman>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cvreman
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.les.coefficients.cvreman = 1.0
+

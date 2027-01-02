@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.make_phaselag_from_boundaries, setup.mesh_interfaces.make_phaselag_from_boundaries
+
+.. _make_phaselag_from_boundaries:
+
+make_phaselag_from_boundaries
+=============================
+
+.. _make_phaselag_from_boundaries_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`make_phaselag_from_boundaries <make_phaselag_from_boundaries>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.make_phaselag_from_boundaries
+
+.. rubric:: Arguments
+
+========================================   ===============================================
+
+Argument                                                                           Summary
+
+========================================   ===============================================
+:ref:`angle <angle_5>`                                                     Rotation angle.
+
+:ref:`interface_name <interface_name_1>`             The name for this phaselag interface.
+
+:ref:`side_1 <side_1>`                     Id/name of zone to convert to phase lag side 1.
+
+:ref:`side_2 <side_2>`                     Id/name of zone to convert to phase lag side 2.
+
+========================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.make_phaselag_from_boundaries(side_1="name", side_2="name", angle=1.0, interface_name="name")
+

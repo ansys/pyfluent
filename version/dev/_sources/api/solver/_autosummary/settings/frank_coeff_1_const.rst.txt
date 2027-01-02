@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.forces.lift.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.lift.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.wall_lubrication.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.wall_lubrication.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.turb_dispersion.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.turb_dispersion.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.turb_interaction.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.turb_interaction.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.virtual_mass.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.virtual_mass.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.slip_velocity.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.slip_velocity.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.forces.surface_tension.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.forces.surface_tension.<index>.frank_coeff_1_const, solver_session.settings.setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter.<index>.frank_coeff_1_const, setup.models.multiphase.phase_interaction.interfacial_discretization.slope_limiter.<index>.frank_coeff_1_const
+
+.. _frank_coeff_1_const:
+
+frank_coeff_1_const
+===================
+
+.. _frank_coeff_1_const_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`lift <lift>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`wall_lubrication <wall_lubrication>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`turb_dispersion <turb_dispersion>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`turb_interaction <turb_interaction>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`virtual_mass <virtual_mass>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`slip_velocity <slip_velocity>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`surface_tension <surface_tension>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`interfacial_discretization <interfacial_discretization>`.\ :ref:`slope_limiter <slope_limiter>`\ ``[0]``.\ :ref:`frank_coeff_1_const <frank_coeff_1_const>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.frank_coeff_1_const
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <frank_coeff_1_const_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.lift[0].frank_coeff_1_const = 1.0
+

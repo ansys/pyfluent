@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.species_permeation.permeation_n, setup.models.echemistry.electrolysis.electrolyte.species_permeation.permeation_n
+
+.. _permeation_n:
+
+permeation_n
+============
+
+.. _permeation_n_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`electrolyte <electrolyte>`.\ :ref:`species_permeation <species_permeation>`.\ :ref:`permeation_n <permeation_n>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.permeation_n
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.species_permeation.permeation_n = 1
+

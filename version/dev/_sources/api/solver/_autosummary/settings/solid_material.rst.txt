@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.solid_material, setup.cell_zone_conditions.fluid.<name>.phase.<name>.porous_zone.solid_material, solver_session.settings.setup.cell_zone_conditions.fluid.<name>.porous_zone.solid_material, setup.cell_zone_conditions.fluid.<name>.porous_zone.solid_material, solver_session.settings.setup.physics.volumes.fluid.<name>.porous_zone.solid_material, setup.physics.volumes.fluid.<name>.porous_zone.solid_material, solver_session.settings.setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.solid_material, setup.physics.volumes.fluid.<name>.phase.<name>.porous_zone.solid_material
+
+.. _solid_material:
+
+solid_material
+==============
+
+.. _solid_material_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`phase <phase_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`solid_material <solid_material>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`fluid <fluid_1>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`solid_material <solid_material>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`solid_material <solid_material>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`phase <phase_4>`\ ``["name"]``.\ :ref:`porous_zone <porous_zone>`.\ :ref:`solid_material <solid_material>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solid_material
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <solid_material_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.fluid["name"].phase["name"].porous_zone.solid_material = "name"
+

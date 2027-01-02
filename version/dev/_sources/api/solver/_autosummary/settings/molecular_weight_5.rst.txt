@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.molecular_weight, setup.materials.droplet_particle.<name>.molecular_weight, solver_session.settings.setup.materials.droplet_particle.<name>.molecular_weight.option, setup.materials.droplet_particle.<name>.molecular_weight.option, solver_session.settings.setup.materials.droplet_particle.<name>.molecular_weight.value, setup.materials.droplet_particle.<name>.molecular_weight.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight, setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.molecular_weight.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.molecular_weight, setup.materials.particle_mixture.<name>.species.material.<name>.molecular_weight, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.molecular_weight.option, setup.materials.particle_mixture.<name>.species.material.<name>.molecular_weight.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.molecular_weight.value, setup.materials.particle_mixture.<name>.species.material.<name>.molecular_weight.value
+
+.. _molecular_weight_5:
+
+molecular_weight
+================
+
+.. _molecular_weight_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`molecular_weight <molecular_weight_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`molecular_weight <molecular_weight_5>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`molecular_weight <molecular_weight_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.molecular_weight_5
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <molecular_weight_5_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].molecular_weight.option = "name"
+   solver_session.settings.setup.materials.droplet_particle["name"].molecular_weight.value = 1.0
+

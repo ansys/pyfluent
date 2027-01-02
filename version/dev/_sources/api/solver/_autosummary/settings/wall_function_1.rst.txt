@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _wall_function_1:
+
+wall_function
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_function_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.taitherm(file_name="file-name", surface_name_list=["name"], wall_function=True, htc_on_walls=True)
+

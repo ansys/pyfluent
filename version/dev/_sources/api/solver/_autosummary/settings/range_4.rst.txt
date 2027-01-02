@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.iso_clip.<name>.range, results.surfaces.iso_clip.<name>.range, solver_session.settings.results.surfaces.iso_clip.<name>.range.minimum, results.surfaces.iso_clip.<name>.range.minimum, solver_session.settings.results.surfaces.iso_clip.<name>.range.maximum, results.surfaces.iso_clip.<name>.range.maximum
+
+.. _range_4:
+
+range
+=====
+
+.. _range_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`iso_clip <iso_clip>`\ ``["name"]``.\ :ref:`range <range_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.range_4
+
+.. rubric:: Attributes
+
+==========================   ====================================================================================
+
+Attribute                                                                                                 Summary
+
+==========================   ====================================================================================
+:ref:`maximum <maximum_5>`   Indicates the maximum value of the selected field variable in the selected surfaces.
+
+:ref:`minimum <minimum_5>`   Indicates the minimum value of the selected field variable in the selected surfaces.
+
+==========================   ====================================================================================
+
+.. rubric:: Methods
+
+==========================   =============================================================================================
+
+Method                                                                                                             Summary
+
+==========================   =============================================================================================
+:ref:`compute <compute_7>`   Sets minimum and maximum to the current minimum and maximum values for the selected surfaces.
+
+==========================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.iso_clip["name"].range.maximum = 1.0
+   solver_session.settings.results.surfaces.iso_clip["name"].range.minimum = 1.0
+
+   solver_session.settings.results.surfaces.iso_clip["name"].range.compute()
+

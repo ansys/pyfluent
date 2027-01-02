@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.models.generalized_forces.objects, setup.turbomachinery.models.generalized_forces.objects
+
+.. _objects:
+
+objects
+=======
+
+.. _objects_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`models <models_1>`.\ :ref:`generalized_forces <generalized_forces>`.\ :ref:`objects <objects>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.objects
+   :show-inheritance:
+
+.. rubric:: Methods
+
+================================   ======================================================================
+
+Method                                                                                            Summary
+
+================================   ======================================================================
+:ref:`process_all <process_all>`   Process all generalized forces objects by recreating and mapping them.
+
+================================   ======================================================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.process_all()
+
+   names = solver_session.settings.setup.turbomachinery.models.generalized_forces.objects.get_object_names()
+   solver_session.settings.setup.turbomachinery.models.generalized_forces.objects["name"]
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.plot_from_file_list.file_list, results.plot.plot_from_file_list.file_list
+
+.. _file_list:
+
+file_list
+=========
+
+.. _file_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file_list <plot_from_file_list>`.\ :ref:`file_list <file_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_list
+
+.. rubric:: Arguments
+
+==================================   =============
+
+Argument                                   Summary
+
+==================================   =============
+:ref:`filenames <filenames>`            File name.
+
+:ref:`legend_title <legend_title>`   Legend title.
+
+:ref:`plot_title <plot_title>`         Plot title.
+
+==================================   =============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.plot_from_file_list.file_list(filenames=["file-name"], plot_title="name", legend_title="name")
+

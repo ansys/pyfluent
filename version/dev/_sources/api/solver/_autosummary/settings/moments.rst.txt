@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.population_balance.moments, results.report.population_balance.moments
+
+.. _moments:
+
+moments
+=======
+
+.. _moments_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`population_balance <population_balance_1>`.\ :ref:`moments <moments>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.moments
+
+.. rubric:: Arguments
+
+======================================   ========================================================================================
+
+Argument                                                                                                                  Summary
+
+======================================   ========================================================================================
+:ref:`file_name <file_name_27>`                                                            The name you want the file saved with.
+
+:ref:`num_of_moments <num_of_moments>`   Number of moments to be calculated. The first moment is always the number density (N_i).
+
+:ref:`surface_list <surface_list>`                                                                                       Surface.
+
+:ref:`volume_list <volume_list>`                                                                             Cell zone name list.
+
+:ref:`write_to_file <write_to_file_4>`                                                      Specifies whether to write to a file.
+
+======================================   ========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.population_balance.moments(surface_list=["name"], volume_list=["name"], num_of_moments=1, write_to_file=True, file_name="file-name")
+

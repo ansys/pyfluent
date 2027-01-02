@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.averaged_turbulent_parameters, solution.initialization.hybrid_init_options.turbulent_setting.averaged_turbulent_parameters
+
+.. _averaged_turbulent_parameters:
+
+averaged_turbulent_parameters
+=============================
+
+.. _averaged_turbulent_parameters_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`hybrid_init_options <hybrid_init_options>`.\ :ref:`turbulent_setting <turbulent_setting>`.\ :ref:`averaged_turbulent_parameters <averaged_turbulent_parameters>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.averaged_turbulent_parameters
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting.averaged_turbulent_parameters = True
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.scene_animation.write_animation, results.animations.scene_animation.write_animation
+
+.. _write_animation_1:
+
+write_animation
+===============
+
+.. _write_animation_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`scene_animation <scene_animation>`.\ :ref:`write_animation <write_animation_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_animation_1
+
+.. rubric:: Arguments
+
+==================================   ===============================================
+
+Argument                                                                     Summary
+
+==================================   ===============================================
+:ref:`file_name <file_name_36>`            The file name for saving scene animation.
+
+:ref:`format_name <format_name_1>`   Export animation playback in the chosen format.
+
+==================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # format_name: one of: keyframes, picture-files, video
+   solver_session.settings.results.animations.scene_animation.write_animation(format_name="keyframes", file_name="name")
+

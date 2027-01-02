@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.sphere_slice.<name>, results.surfaces.sphere_slice.<name>, solver_session.settings.results.surfaces.sphere_slice.<name>.name, results.surfaces.sphere_slice.<name>.name, solver_session.settings.results.surfaces.sphere_slice.<name>.center, results.surfaces.sphere_slice.<name>.center, solver_session.settings.results.surfaces.sphere_slice.<name>.radius, results.surfaces.sphere_slice.<name>.radius
+
+.. _sphere_slice_item:
+
+sphere_slice_item
+=================
+
+.. _sphere_slice_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`sphere_slice <sphere_slice>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sphere_slice_item
+
+.. rubric:: Attributes
+
+========================   ============================================
+
+Attribute                                                       Summary
+
+========================   ============================================
+:ref:`center <center_2>`   The XYZ coordinates of center of the sphere.
+
+:ref:`name <name_5>`                                Name of the object.
+
+:ref:`radius <radius_1>`                      The radius of the sphere.
+
+========================   ============================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.sphere_slice["name"].center = [1.0]
+   solver_session.settings.results.surfaces.sphere_slice["name"].name = "name"
+   solver_session.settings.results.surfaces.sphere_slice["name"].radius = 1.0
+
+   solver_session.settings.results.surfaces.sphere_slice["name"].display()
+

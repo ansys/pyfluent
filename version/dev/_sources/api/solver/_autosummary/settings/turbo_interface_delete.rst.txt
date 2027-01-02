@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.turbo_interface_delete, setup.mesh_interfaces.turbo_interface_delete
+
+.. _turbo_interface_delete:
+
+turbo_interface_delete
+======================
+
+.. _turbo_interface_delete_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`turbo_interface_delete <turbo_interface_delete>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbo_interface_delete
+
+.. rubric:: Arguments
+
+========================================   ===================================
+
+Argument                                                               Summary
+
+========================================   ===================================
+:ref:`delete_all_intf <delete_all_intf>`           Delete all mesh interfaces.
+
+:ref:`name <name_32>`                      Mesh interface names to be deleted.
+
+========================================   ===================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.turbo_interface_delete(delete_all_intf=True, name=["name"])
+

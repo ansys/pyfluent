@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list, setup.models.multiphase.phase_interaction.reactions_list
+
+.. _reactions_list:
+
+reactions_list
+==============
+
+.. _reactions_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`reactions_list <reactions_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reactions_list
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list.resize(size=1)
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.reactions_list[0]
+

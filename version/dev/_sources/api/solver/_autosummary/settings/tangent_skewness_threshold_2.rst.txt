@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.tangent_skewness_threshold, solution.methods.poor_mesh_numerics.tangent_skewness_threshold
+
+.. _tangent_skewness_threshold_2:
+
+tangent_skewness_threshold
+==========================
+
+.. _tangent_skewness_threshold_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`tangent_skewness_threshold <tangent_skewness_threshold_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tangent_skewness_threshold_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.tangent_skewness_threshold = 1.0
+

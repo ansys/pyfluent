@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.volumes.<name>.home_options.range_options.type, results.graphics.volumes.<name>.home_options.range_options.type
+
+.. _type_26:
+
+type
+====
+
+.. _type_26_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`volumes <volumes_4>`\ ``["name"]``.\ :ref:`home_options <home_options>`.\ :ref:`range_options <range_options_3>`.\ :ref:`type <type_26>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.type_26
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.volumes["name"].home_options.range_options.type = "global"  # one of: global, local, custom
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jref, setup.models.echemistry.electrolysis.parameters.anode_jref, solver_session.settings.setup.models.pemfc.parameters.anode_jref, setup.models.pemfc.parameters.anode_jref
+
+.. _anode_jref:
+
+anode_jref
+==========
+
+.. _anode_jref_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`parameters <parameters_4>`.\ :ref:`anode_jref <anode_jref>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`.\ :ref:`anode_jref <anode_jref>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_jref
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <anode_jref_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.parameters.anode_jref = 1.0
+

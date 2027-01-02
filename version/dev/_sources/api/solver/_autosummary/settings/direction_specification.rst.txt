@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.direction_specification, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.direction_specification, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.direction_specification, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.direction_specification, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.direction_specification, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet.direction_specification, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.direction_specification, setup.physics.boundaries.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.direction_specification, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.direction_specification, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.direction_specification, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.direction_specification, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.direction_specification, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.direction_specification, setup.boundary_conditions.recirculation_inlet.<name>.phase.<name>.recirculation_inlet.direction_specification, solver_session.settings.setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.direction_specification, setup.boundary_conditions.recirculation_inlet.<name>.recirculation_inlet.direction_specification
+
+.. _direction_specification:
+
+direction_specification
+=======================
+
+.. _direction_specification_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``.\ :ref:`phase <phase_26>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`phase <phase_50>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`direction_specification <direction_specification>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`recirculation_inlet <recirculation_inlet_2>`\ ``["name"]``.\ :ref:`recirculation_inlet <recirculation_inlet_1>`.\ :ref:`direction_specification <direction_specification>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_specification
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <direction_specification_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.direction_specification = "Direction Vector"  # one of: Direction Vector, Normal to Boundary
+

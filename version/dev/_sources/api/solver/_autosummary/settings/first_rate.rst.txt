@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate.pre_exponential_factor, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate.pre_exponential_factor, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate.activation_energy, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate.activation_energy, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate.weighting_factor, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate.weighting_factor
+
+.. _first_rate:
+
+first_rate
+==========
+
+.. _first_rate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`devolatilization_model <devolatilization_model>`.\ :ref:`two_competing_rates <two_competing_rates>`.\ :ref:`first_rate <first_rate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.first_rate
+
+.. rubric:: Attributes
+
+======================================================   =======================
+
+Attribute                                                                Summary
+
+======================================================   =======================
+:ref:`activation_energy <activation_energy_3>`                Activation energy.
+
+:ref:`pre_exponential_factor <pre_exponential_factor>`   Pre-exponential factor.
+
+:ref:`weighting_factor <weighting_factor>`                     Weighting factor.
+
+======================================================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.two_competing_rates.first_rate.activation_energy = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.two_competing_rates.first_rate.pre_exponential_factor = 1.0
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.two_competing_rates.first_rate.weighting_factor = 1.0
+

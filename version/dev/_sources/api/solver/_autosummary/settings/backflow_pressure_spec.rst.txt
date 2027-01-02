@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.momentum.backflow_pressure_spec, setup.physics.boundaries.exhaust_fan.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.momentum.backflow_pressure_spec, setup.physics.boundaries.exhaust_fan.<name>.phase.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.momentum.backflow_pressure_spec, setup.physics.boundaries.outlet_vent.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.phase.<name>.momentum.backflow_pressure_spec, setup.physics.boundaries.outlet_vent.<name>.phase.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.momentum.backflow_pressure_spec, setup.physics.boundaries.pressure_outlet.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.momentum.backflow_pressure_spec, setup.physics.boundaries.pressure_outlet.<name>.phase.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.momentum.backflow_pressure_spec, setup.boundary_conditions.exhaust_fan.<name>.phase.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.boundary_conditions.exhaust_fan.<name>.momentum.backflow_pressure_spec, setup.boundary_conditions.exhaust_fan.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.phase.<name>.momentum.backflow_pressure_spec, setup.boundary_conditions.outlet_vent.<name>.phase.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.boundary_conditions.outlet_vent.<name>.momentum.backflow_pressure_spec, setup.boundary_conditions.outlet_vent.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.momentum.backflow_pressure_spec, setup.boundary_conditions.pressure_outlet.<name>.phase.<name>.momentum.backflow_pressure_spec, solver_session.settings.setup.boundary_conditions.pressure_outlet.<name>.momentum.backflow_pressure_spec, setup.boundary_conditions.pressure_outlet.<name>.momentum.backflow_pressure_spec
+
+.. _backflow_pressure_spec:
+
+backflow_pressure_spec
+======================
+
+.. _backflow_pressure_spec_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`phase <phase_7>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`momentum <momentum_7>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_18>`\ ``["name"]``.\ :ref:`momentum <momentum_7>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_outlet <pressure_outlet>`\ ``["name"]``.\ :ref:`momentum <momentum_10>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_outlet <pressure_outlet>`\ ``["name"]``.\ :ref:`phase <phase_23>`\ ``["name"]``.\ :ref:`momentum <momentum_10>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`phase <phase_31>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`exhaust_fan <exhaust_fan_1>`\ ``["name"]``.\ :ref:`momentum <momentum_1>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outlet_vent <outlet_vent_1>`\ ``["name"]``.\ :ref:`phase <phase_42>`\ ``["name"]``.\ :ref:`momentum <momentum_7>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`outlet_vent <outlet_vent_1>`\ ``["name"]``.\ :ref:`momentum <momentum_7>`.\ :ref:`backflow_pressure_spec <backflow_pressure_spec>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.backflow_pressure_spec
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <backflow_pressure_spec_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.exhaust_fan["name"].momentum.backflow_pressure_spec = "Total Pressure"  # one of: Total Pressure, Static Pressure
+

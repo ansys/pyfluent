@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.solution_steering, solution.run_calculation.solution_steering, solver_session.settings.solution.run_calculation.solution_steering.enable, solution.run_calculation.solution_steering.enable, solver_session.settings.solution.run_calculation.solution_steering.flow_type, solution.run_calculation.solution_steering.flow_type, solver_session.settings.solution.run_calculation.solution_steering.first_to_second_order_blending, solution.run_calculation.solution_steering.first_to_second_order_blending, solver_session.settings.solution.run_calculation.solution_steering.use_fmg, solution.run_calculation.solution_steering.use_fmg
+
+.. _solution_steering:
+
+solution_steering
+=================
+
+.. _solution_steering_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`solution_steering <solution_steering>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_steering
+
+.. rubric:: Attributes
+
+========================================================================   ======================================================================
+
+Attribute                                                                                                                                 Summary
+
+========================================================================   ======================================================================
+:ref:`enable <enable_52>`                                                                     Enable solution steering for density-based solver?.
+
+:ref:`first_to_second_order_blending <first_to_second_order_blending_2>`   Solution steering first- to second-order blending [min=0.0 - max=1.0].
+
+:ref:`flow_type <flow_type>`                                                                                              Solution steering type.
+
+:ref:`use_fmg <use_fmg>`                                                                                        Enable FMG for solution steering.
+
+========================================================================   ======================================================================
+
+.. rubric:: Methods
+
+============================   ===========================
+
+Method                                             Summary
+
+============================   ===========================
+:ref:`settings <settings_4>`   Solution Steering Settings.
+
+============================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.solution_steering.enable = True
+   solver_session.settings.solution.run_calculation.solution_steering.first_to_second_order_blending = 1.0
+   solver_session.settings.solution.run_calculation.solution_steering.flow_type = "incompressible"  # one of: incompressible, subsonic, transonic, supersonic, hypersonic
+   solver_session.settings.solution.run_calculation.solution_steering.use_fmg = True
+
+   solver_session.settings.solution.run_calculation.solution_steering.settings(explicit_relaxation=1.0, initial_iterations=1, pre_iterations=1, cfl_update_frequency=1, cfl_start=1.0, cfl_max=1.0, ramp=True, ramp_it=1)
+

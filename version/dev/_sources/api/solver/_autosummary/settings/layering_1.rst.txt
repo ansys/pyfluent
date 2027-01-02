@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.layering, parallel.partition.set.layering, solver_session.settings.parallel.partition.set.layering.use_layering, parallel.partition.set.layering.use_layering, solver_session.settings.parallel.partition.set.layering.base_face_zone_for_partitioning, parallel.partition.set.layering.base_face_zone_for_partitioning
+
+.. _layering_1:
+
+layering
+========
+
+.. _layering_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`layering <layering_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.layering_1
+
+.. rubric:: Attributes
+
+========================================================================   ================================
+
+Attribute                                                                                           Summary
+
+========================================================================   ================================
+:ref:`base_face_zone_for_partitioning <base_face_zone_for_partitioning>`   Base face zone for partitioning.
+
+:ref:`use_layering <use_layering>`                                           Use layering for partitioning.
+
+========================================================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.layering.base_face_zone_for_partitioning = [1]
+   solver_session.settings.parallel.partition.set.layering.use_layering = True
+

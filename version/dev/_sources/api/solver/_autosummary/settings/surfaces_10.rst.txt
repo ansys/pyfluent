@@ -1,0 +1,134 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces, results.surfaces, solver_session.settings.results.surfaces.point_surface, results.surfaces.point_surface, solver_session.settings.results.surfaces.line_surface, results.surfaces.line_surface, solver_session.settings.results.surfaces.rake_surface, results.surfaces.rake_surface, solver_session.settings.results.surfaces.plane_surface, results.surfaces.plane_surface, solver_session.settings.results.surfaces.iso_surface, results.surfaces.iso_surface, solver_session.settings.results.surfaces.iso_clip, results.surfaces.iso_clip, solver_session.settings.results.surfaces.zone_surface, results.surfaces.zone_surface, solver_session.settings.results.surfaces.partition_surface, results.surfaces.partition_surface, solver_session.settings.results.surfaces.transform_surface, results.surfaces.transform_surface, solver_session.settings.results.surfaces.imprint_surface, results.surfaces.imprint_surface, solver_session.settings.results.surfaces.plane_slice, results.surfaces.plane_slice, solver_session.settings.results.surfaces.sphere_slice, results.surfaces.sphere_slice, solver_session.settings.results.surfaces.quadric_surface, results.surfaces.quadric_surface, solver_session.settings.results.surfaces.surface_cells, results.surfaces.surface_cells, solver_session.settings.results.surfaces.expression_volume, results.surfaces.expression_volume, solver_session.settings.results.surfaces.wrapped_body_surface, results.surfaces.wrapped_body_surface, solver_session.settings.results.surfaces.wrapped_part_surface, results.surfaces.wrapped_part_surface, solver_session.settings.results.surfaces.wrapped_solid_region_surface, results.surfaces.wrapped_solid_region_surface, solver_session.settings.results.surfaces.group_surface, results.surfaces.group_surface
+
+.. _surfaces_10:
+
+surfaces
+========
+
+.. _surfaces_10_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surfaces_10
+
+.. rubric:: Attributes
+
+==================================================================   =========================================================================================================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                                                                              Summary
+
+==================================================================   =========================================================================================================================================================================================================================================================================================================
+:ref:`expression_volume <expression_volume>`                                                                                                                                                                                                                                                         Provides access to creating new and editing existing expression-surfaces.
+
+:ref:`group_surface <group_surface>`                                                                                                                                                                                                                                                                      Provides access to creating new group and ungroup existing surfaces.
+
+:ref:`imprint_surface <imprint_surface>`                                                                                                               Provides access to creating new and editing existing imprint surfaces. You can import a custom surface representing the region of interest (.stl, .msh, or .cas format) and imprint this surface into the current mesh.
+
+:ref:`iso_clip <iso_clip>`                                                                                                                                              Provides access to creating new and editing existing clip surfaces. The clipped surface consists of those points on the selected surface where the scalar field values are within the specified range.
+
+:ref:`iso_surface <iso_surface>`                                                                                                                                                                                  Provides access to creating new and editing existing iso-surfaces. These surfaces can be iso-valued sections of an existing surface or of the entire domain.
+
+:ref:`line_surface <line_surface>`                                                                                                                                                                                                                                                                         Provides access to creating new and editing existing line surfaces.
+
+:ref:`partition_surface <partition_surface>`                                                                                                                                                                                                                                                          Provides access to creating new and editing existing partition surfaces.
+
+:ref:`plane_slice <plane_slice>`                                                                                                                                                                                                                                                                            Provides access to creating new and editing existing plane slices.
+
+:ref:`plane_surface <plane_surface>`                                                                                                                                                                                                                                                                                                          The attributes of plane surface.
+
+:ref:`point_surface <point_surface>`                                                                                                                                                                                                                                                     Provides access to creating point surfaces (surfaces containing a single data point).
+
+:ref:`quadric_surface <quadric_surface>`                             Provides access to creating new and editing existing quadric surfaces. You can display data on a general quadric surface where you can specify the surface by entering the coefficients of the quadric function that defines it. This feature provides you with an explicit method for defining surfaces.
+
+:ref:`rake_surface <rake_surface>`                                                                                                                                                                                                                                                                         Provides access to creating new and editing existing rake surfaces.
+
+:ref:`sphere_slice <sphere_slice>`                                                                                                                                                                                                                                                                         Provides access to creating new and editing existing sphere slices.
+
+:ref:`surface_cells <surface_cells>`                                                                                                                                                                                                                                                                                          Extract all cells intersected by a data surface.
+
+:ref:`transform_surface <transform_surface>`                                                                                                       Provides access to creating new and editing existing transform surfaces. You can create a new transform surface by rotating and/or translating an existing surface and/or by specifying a constant normal distance from it.
+
+:ref:`wrapped_body_surface <wrapped_body_surface>`                                                                                                                                                                                                                                                   Provides access to creating new and editing existing expression-surfaces.
+
+:ref:`wrapped_part_surface <wrapped_part_surface>`                                                                                                                                                                                                                                                   Provides access to creating new and editing existing expression-surfaces.
+
+:ref:`wrapped_solid_region_surface <wrapped_solid_region_surface>`                                                                                                                                                                                                                                   Provides access to creating new and editing existing expression-surfaces.
+
+:ref:`zone_surface <zone_surface>`                                                                                                                                                                                                                                                                         Provides access to creating new and editing existing zone surfaces.
+
+==================================================================   =========================================================================================================================================================================================================================================================================================================
+
+.. rubric:: Methods
+
+================================================================================   ===================================================================
+
+Method                                                                                                                                         Summary
+
+================================================================================   ===================================================================
+:ref:`create_group_surfaces <create_group_surfaces>`                                                                       Create a group of surfaces.
+
+:ref:`create_multiple_iso_surfaces <create_multiple_iso_surfaces>`                  Provides access to creating new and editing multiple iso-surfaces.
+
+:ref:`create_multiple_plane_surfaces <create_multiple_plane_surfaces>`                                        Specify the attributes of plane surface.
+
+:ref:`create_multiple_zone_surfaces <create_multiple_zone_surfaces>`               Provides access to creating new and editing multiple zone surfaces.
+
+:ref:`create_surfaces_from_wrapped_bodies <create_surfaces_from_wrapped_bodies>`                        Create surfaces for the selected wrapped body.
+
+:ref:`create_surfaces_from_wrapped_parts <create_surfaces_from_wrapped_parts>`                          Create surfaces for the seleted wrapped parts.
+
+:ref:`delete <delete_11>`                                                                                                    Delete specified objects.
+
+:ref:`external_surface <external_surface>`                                                                                           External Surface.
+
+:ref:`reset_zone_surfaces <reset_zone_surfaces>`                                   Recreates missing surface zones by resetting the case surface list.
+
+:ref:`set_rendering_priority <set_rendering_priority>`                                                             Set the surface rendering priority.
+
+:ref:`split_surface <split_surface>`                                                                                                    Split Surface.
+
+:ref:`ungroup_surfaces <ungroup_surfaces>`                                                                        Ungroup previously-grouped surfaces.
+
+================================================================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.create_group_surfaces(surfaces=["name"], name="name")
+
+   solver_session.settings.results.surfaces.create_multiple_iso_surfaces(field="name", name="name", surfaces=["name"], zones=["name"], min=1.0, max=1.0, iso_value=1.0, no_of_surfaces=1, spacing=1.0)
+
+   # method: one of: yz-plane, zx-plane, xy-plane, point-and-normal
+   # normal_computation_method: one of: normal, compute-from-surface, compute-from-view-plane
+   solver_session.settings.results.surfaces.create_multiple_plane_surfaces(method="yz-plane", name_format="name", x=1.0, y=1.0, z=1.0, point=[1.0], normal_computation_method="normal", surface_aligned_normal="name", normal=[1.0], p0=[1.0], p1=[1.0], p2=[1.0], bounded=True, sample_points=True, edges=[1], surfaces=1, spacing=1.0)
+
+   solver_session.settings.results.surfaces.create_multiple_zone_surfaces(zone_names=["name"])
+
+   solver_session.settings.results.surfaces.create_surfaces_from_wrapped_bodies(auto_name=True, prefix="name", wrapped_body_names=["name"])
+
+   solver_session.settings.results.surfaces.create_surfaces_from_wrapped_parts(auto_name=True, prefix="name", wrapped_part_names=["name"])
+
+   solver_session.settings.results.surfaces.delete(name_list=["name"])
+
+   # unit: one of: m, cm, mm, in, ft
+   solver_session.settings.results.surfaces.external_surface(auto_name=True, surf_name="name", stl_filename="file-name", unit="m", split_surface=True, zones=["name"])
+
+   solver_session.settings.results.surfaces.reset_zone_surfaces()
+
+   solver_session.settings.results.surfaces.set_rendering_priority(surface="name", priority="name")
+
+   solver_session.settings.results.surfaces.split_surface(auto_name=True, surf_name_prefix="name", surface=["name"])
+
+   solver_session.settings.results.surfaces.ungroup_surfaces(surface="name")
+

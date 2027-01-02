@@ -1,0 +1,93 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.wall.<name>, setup.boundary_conditions.wall.<name>, solver_session.settings.setup.boundary_conditions.wall.<name>.name, setup.boundary_conditions.wall.<name>.name, solver_session.settings.setup.boundary_conditions.wall.<name>.phase, setup.boundary_conditions.wall.<name>.phase, solver_session.settings.setup.boundary_conditions.wall.<name>.adjacent_zone, setup.boundary_conditions.wall.<name>.adjacent_zone, solver_session.settings.setup.boundary_conditions.wall.<name>.shadow_zone, setup.boundary_conditions.wall.<name>.shadow_zone, solver_session.settings.setup.boundary_conditions.wall.<name>.momentum, setup.boundary_conditions.wall.<name>.momentum, solver_session.settings.setup.boundary_conditions.wall.<name>.turbulence, setup.boundary_conditions.wall.<name>.turbulence, solver_session.settings.setup.boundary_conditions.wall.<name>.thermal, setup.boundary_conditions.wall.<name>.thermal, solver_session.settings.setup.boundary_conditions.wall.<name>.radiation, setup.boundary_conditions.wall.<name>.radiation, solver_session.settings.setup.boundary_conditions.wall.<name>.species, setup.boundary_conditions.wall.<name>.species, solver_session.settings.setup.boundary_conditions.wall.<name>.discrete_phase, setup.boundary_conditions.wall.<name>.discrete_phase, solver_session.settings.setup.boundary_conditions.wall.<name>.wall_film, setup.boundary_conditions.wall.<name>.wall_film, solver_session.settings.setup.boundary_conditions.wall.<name>.multiphase, setup.boundary_conditions.wall.<name>.multiphase, solver_session.settings.setup.boundary_conditions.wall.<name>.potential, setup.boundary_conditions.wall.<name>.potential, solver_session.settings.setup.boundary_conditions.wall.<name>.structure, setup.boundary_conditions.wall.<name>.structure, solver_session.settings.setup.boundary_conditions.wall.<name>.uds, setup.boundary_conditions.wall.<name>.uds, solver_session.settings.setup.boundary_conditions.wall.<name>.icing, setup.boundary_conditions.wall.<name>.icing, solver_session.settings.setup.boundary_conditions.wall.<name>.ablation, setup.boundary_conditions.wall.<name>.ablation, solver_session.settings.setup.boundary_conditions.wall.<name>.geometry, setup.boundary_conditions.wall.<name>.geometry
+
+.. _wall_1_item:
+
+wall_item
+=========
+
+.. _wall_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`wall <wall_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_1_item
+
+.. rubric:: Attributes
+
+========================================   =============================================================
+
+Attribute                                                                                        Summary
+
+========================================   =============================================================
+:ref:`ablation <ablation_1>`                      Allows to change ablation model variables or settings.
+
+:ref:`adjacent_zone <adjacent_zone>`                 Displays the adjacent cell zone for this face zone.
+
+:ref:`discrete_phase <discrete_phase_1>`               Allows to change DPM model variables or settings.
+
+:ref:`geometry <geometry_8>`                      Allows to change geometry model variables or settings.
+
+:ref:`icing <icing>`                                 Allows to change icing model variables or settings.
+
+:ref:`momentum <momentum>`                        Allows to change momentum model variables or settings.
+
+:ref:`multiphase <multiphase_3>`                Allows to change multiphase model variables or settings.
+
+:ref:`name <name_5>`                                                                 Name of the object.
+
+:ref:`phase <phase_53>`                    Provides an object description for phase-specific conditions.
+
+:ref:`potential <potential>`                     Allows to change potential model variables or settings.
+
+:ref:`radiation <radiation_1>`                           Radiation settings for this boundary-condition.
+
+:ref:`shadow_zone <shadow_zone_1>`                  Displays the coupled shadow zone for this wall zone.
+
+:ref:`species <species_8>`                         Allows to change species model variables or settings.
+
+:ref:`structure <structure_1>`                   Allows to change structure model variables or settings.
+
+:ref:`thermal <thermal>`                           Allows to change thermal model variables or settings.
+
+:ref:`turbulence <turbulence_1>`                Allows to change turbulence model variables or settings.
+
+:ref:`uds <uds>`                                       Allows to change UDS model variables or settings.
+
+:ref:`wall_film <wall_film_1>`                                Wall Film Settings for boundary-condition.
+
+========================================   =============================================================
+
+.. rubric:: Methods
+
+======================================   ==================================================================================================================
+
+Method                                                                                                                                              Summary
+
+======================================   ==================================================================================================================
+:ref:`create_surface <create_surface>`                                                                                    Create surface for selected zone.
+
+:ref:`display <display_2>`               Show the selected zone surface. If the surface does not exist, this command creates it first and then displays it.
+
+======================================   ==================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.wall["name"].adjacent_zone = "name"
+   solver_session.settings.setup.boundary_conditions.wall["name"].name = "name"
+   solver_session.settings.setup.boundary_conditions.wall["name"].shadow_zone = "name"
+
+   solver_session.settings.setup.boundary_conditions.wall["name"].create_surface()
+
+   solver_session.settings.setup.boundary_conditions.wall["name"].display()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings.single_phase_setting, solution.methods.nita_expert_controls.hybrid_nita_settings.single_phase_setting
+
+.. _single_phase_setting:
+
+single_phase_setting
+====================
+
+.. _single_phase_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`nita_expert_controls <nita_expert_controls>`.\ :ref:`hybrid_nita_settings <hybrid_nita_settings>`.\ :ref:`single_phase_setting <single_phase_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.single_phase_setting
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.nita_expert_controls.hybrid_nita_settings.single_phase_setting = "no-hybrid-nita-settings"  # one of: no-hybrid-nita-settings, constant-density-flow, variable-density-flow
+

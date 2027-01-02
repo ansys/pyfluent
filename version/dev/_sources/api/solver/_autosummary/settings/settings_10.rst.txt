@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings, design.optimizer.turbulence_model_design_tool.model.settings, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.smooth_sensitivities, design.optimizer.turbulence_model_design_tool.model.settings.smooth_sensitivities, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.activation_function, design.optimizer.turbulence_model_design_tool.model.settings.activation_function, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology, design.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology, solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.input_features, design.optimizer.turbulence_model_design_tool.model.settings.input_features, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.smooth_sensitivities, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.smooth_sensitivities, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.activation_function, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.activation_function, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.neural_network_topology, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.input_features, design.gradient_based.optimizer.turbulence_model_design_tool.model.settings.input_features
+
+.. _settings_10:
+
+settings
+========
+
+.. _settings_10_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`settings <settings_10>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`settings <settings_10>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.settings_10
+
+.. rubric:: Attributes
+
+========================================================   =================================================================
+
+Attribute                                                                                                            Summary
+
+========================================================   =================================================================
+:ref:`activation_function <activation_function>`                                                        Activation function.
+
+:ref:`input_features <input_features>`                                     The number of neural network nodes at each layer.
+
+:ref:`neural_network_topology <neural_network_topology>`            The number of neural network nodes at each hidden layer.
+
+:ref:`smooth_sensitivities <smooth_sensitivities>`         Smooth the sensitivities of design variables during optimization.
+
+========================================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <settings_10_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.activation_function = "tanh"  # one of: tanh, softsign, relu, leaky-relu, logistic
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.input_features = ["name"]
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.settings.smooth_sensitivities = True
+

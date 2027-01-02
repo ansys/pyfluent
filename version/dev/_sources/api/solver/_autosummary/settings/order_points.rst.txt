@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _order_points:
+
+order_points
+============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.order_points
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.plot.plot(node_values=True, file_name="file-name", order_points=True, y_axis_direction_vector=True, direction_along_y_axis=[1.0], y_axis_curve_length=True, y_axis_function="name", reverse_direction_along_y_axis=True, x_axis_direction_vector=True, direction_along_x_axis=[1.0], x_axis_curve_length=True, x_axis_function="name", reverse_direction_along_x_axis=True, surfaces=["name"], geometry=["name"])
+

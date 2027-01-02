@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.lennard_jones_energy, setup.materials.fluid.<name>.lennard_jones_energy, solver_session.settings.setup.materials.fluid.<name>.lennard_jones_energy.option, setup.materials.fluid.<name>.lennard_jones_energy.option, solver_session.settings.setup.materials.fluid.<name>.lennard_jones_energy.value, setup.materials.fluid.<name>.lennard_jones_energy.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_energy, setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_energy, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_energy.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_energy.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_energy.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_energy.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy.option, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy.value, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_energy.value
+
+.. _lennard_jones_energy:
+
+lennard_jones_energy
+====================
+
+.. _lennard_jones_energy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`lennard_jones_energy <lennard_jones_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`lennard_jones_energy <lennard_jones_energy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`lennard_jones_energy <lennard_jones_energy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lennard_jones_energy
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <lennard_jones_energy_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].lennard_jones_energy.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].lennard_jones_energy.value = 1.0
+

@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.heat_exchanger, results.report.heat_exchanger
+
+.. _heat_exchanger_1:
+
+heat_exchanger
+==============
+
+.. _heat_exchanger_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`heat_exchanger <heat_exchanger_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.heat_exchanger_1
+
+.. rubric:: Methods
+
+========================================================   ===========================
+
+Method                                                                         Summary
+
+========================================================   ===========================
+:ref:`computed_heat_rejection <computed_heat_rejection>`   Print total heat rejection.
+
+:ref:`inlet_temperature <inlet_temperature_1>`                Print inlet temperature.
+
+:ref:`mass_flow_rate <mass_flow_rate_5>`                         Print mass flow rate.
+
+:ref:`outlet_temperature <outlet_temperature>`               Print outlet temperature.
+
+:ref:`specific_heat <specific_heat_6>`                      Print fluid specific heat.
+
+========================================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.computed_heat_rejection(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.inlet_temperature(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.mass_flow_rate(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.outlet_temperature(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+
+   # fluid_zone: one of: primary, auxiliary
+   # report_type: one of: area-weighted-average, mass-weighted-average
+   solver_session.settings.results.report.heat_exchanger.specific_heat(heat_exchanger="name", fluid_zone="primary", boundary_zone="name", report_type="area-weighted-average", write_to_file=True, file_name="file-name", append_file=True)
+
+   solver_session.settings.results.report.heat_exchanger = "name"
+

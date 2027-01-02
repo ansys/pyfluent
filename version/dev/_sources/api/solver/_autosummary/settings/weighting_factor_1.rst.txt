@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.gradient_options.least_squares.weighting_factor, solution.controls.gradient_options.least_squares.weighting_factor
+
+.. _weighting_factor_1:
+
+weighting_factor
+================
+
+.. _weighting_factor_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`gradient_options <gradient_options>`.\ :ref:`least_squares <least_squares>`.\ :ref:`weighting_factor <weighting_factor_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.weighting_factor_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.gradient_options.least_squares.weighting_factor = "unweighted"  # one of: unweighted, inverse-distance, inverse-distance-squared
+

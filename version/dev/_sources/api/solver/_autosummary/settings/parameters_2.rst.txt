@@ -1,0 +1,107 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters, setup.models.species.partially_premixed_model_options.flamelet.parameters, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_flamelet, setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_flamelet, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_mixture_fraction_space, setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_mixture_fraction_space, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_progress_variable, setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_progress_variable, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.maximum_number_of_flamelets, setup.models.species.partially_premixed_model_options.flamelet.parameters.maximum_number_of_flamelets, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_stoichiometric, setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_stoichiometric, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.minimum_scalar_dissipation, setup.models.species.partially_premixed_model_options.flamelet.parameters.minimum_scalar_dissipation, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_enthalpy, setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_enthalpy, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.nonadiabatic_flamelet, setup.models.species.partially_premixed_model_options.flamelet.parameters.nonadiabatic_flamelet, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet, setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet_mixture_fraction_value, setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet_mixture_fraction_value, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.initial_scalar_dissipation, setup.models.species.partially_premixed_model_options.flamelet.parameters.initial_scalar_dissipation, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_multiplier, setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_multiplier, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_step, setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_step, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.udf_flamelet, setup.models.species.partially_premixed_model_options.flamelet.parameters.udf_flamelet, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.option, setup.models.species.partially_premixed_model_options.flamelet.parameters.option
+
+.. _parameters_2:
+
+parameters
+==========
+
+.. _parameters_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`flamelet <flamelet>`.\ :ref:`parameters <parameters_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_2
+
+.. rubric:: Attributes
+
+==================================================================================================   ======================================================
+
+Attribute                                                                                                                                           Summary
+
+==================================================================================================   ======================================================
+:ref:`fully_premix_flamelet <fully_premix_flamelet>`                                                                                    Fully Premixed FGM.
+
+:ref:`fully_premix_flamelet_mixture_fraction_value <fully_premix_flamelet_mixture_fraction_value>`          Mixture Fraction Value For Flamelet Generation.
+
+:ref:`initial_scalar_dissipation <initial_scalar_dissipation>`                                                                  Initial Scalar Dissipation.
+
+:ref:`maximum_number_of_flamelets <maximum_number_of_flamelets>`                                                               Maximum Number of Flamelets.
+
+:ref:`minimum_scalar_dissipation <minimum_scalar_dissipation>`                                             Minimum Scalar Dissipation (Multiplier of Xsto).
+
+:ref:`nonadiabatic_flamelet <nonadiabatic_flamelet>`                                                                                Nonadiabatic Flamelets.
+
+:ref:`number_grid_points_enthalpy <number_grid_points_enthalpy>`                                                   Number of Grid Points in Enthalpy Space.
+
+:ref:`number_grid_points_flamelet <number_grid_points_flamelet>`                                                         Number of Grid Points in flamelet.
+
+:ref:`number_grid_points_mixture_fraction_space <number_grid_points_mixture_fraction_space>`               Number of Grid Points in Mixture Fraction Space.
+
+:ref:`number_grid_points_progress_variable <number_grid_points_progress_variable>`                        Number of Grid Points in Reaction Progress Space.
+
+:ref:`option <option_27>`                                                                                                                              UDF.
+
+:ref:`scalar_dissipation_multiplier <scalar_dissipation_multiplier>`                                                         Scalar Dissipation Multiplier.
+
+:ref:`scalar_dissipation_step <scalar_dissipation_step>`                                                                           Scalar Dissipation Step.
+
+:ref:`scalar_dissipation_stoichiometric <scalar_dissipation_stoichiometric>`                         Scalar Dissipation at Stoichiometric Mixture Fraction.
+
+:ref:`udf_flamelet <udf_flamelet>`                                                                                        User Defined Flamelet Parameters.
+
+==================================================================================================   ======================================================
+
+.. rubric:: Methods
+
+==============================================   =======================================
+
+Method                                                                           Summary
+
+==============================================   =======================================
+:ref:`calc_fla <calc_fla>`                                          Calculate Flamelets.
+
+:ref:`edit_c_grid_button <edit_c_grid_button>`   Open editor for flamelet c-grid points.
+
+:ref:`edit_f_grid_button <edit_f_grid_button>`   Open editor for flamelet f-grid points.
+
+:ref:`write_flamelet_cmd <write_flamelet_cmd>`                    Write a flamelet file.
+
+==============================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.fully_premix_flamelet_mixture_fraction_value = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.initial_scalar_dissipation = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.maximum_number_of_flamelets = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.minimum_scalar_dissipation = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.nonadiabatic_flamelet = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_enthalpy = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_flamelet = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_mixture_fraction_space = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.number_grid_points_progress_variable = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.option = "name"
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_multiplier = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_step = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.scalar_dissipation_stoichiometric = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.udf_flamelet = True
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.calc_fla()
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.edit_c_grid_button(edit_c_grid_settings="name")
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.edit_f_grid_button(edit_f_grid_settings="name")
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.write_flamelet_cmd(write_flamelet_file="file-name")
+

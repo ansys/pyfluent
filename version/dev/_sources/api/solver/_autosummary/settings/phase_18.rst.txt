@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.phase, setup.physics.boundaries.outlet_vent.<name>.phase
+
+.. _phase_18:
+
+phase
+=====
+
+.. _phase_18_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`outlet_vent <outlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_18>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_18
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.physics.boundaries.outlet_vent["name"].phase.get_object_names()
+   solver_session.settings.setup.physics.boundaries.outlet_vent["name"].phase["name"]
+

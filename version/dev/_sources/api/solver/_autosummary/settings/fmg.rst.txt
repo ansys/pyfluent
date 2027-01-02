@@ -1,0 +1,73 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.fmg, solution.initialization.fmg, solver_session.settings.solution.initialization.fmg.fmg_courant_number, solution.initialization.fmg.fmg_courant_number, solver_session.settings.solution.initialization.fmg.enable_fmg_verbose, solution.initialization.fmg.enable_fmg_verbose, solver_session.settings.solution.initialization.fmg.viscous_terms, solution.initialization.fmg.viscous_terms, solver_session.settings.solution.initialization.fmg.species_reactions, solution.initialization.fmg.species_reactions, solver_session.settings.solution.initialization.fmg.turbulent_viscosity_ratio, solution.initialization.fmg.turbulent_viscosity_ratio
+
+.. _fmg:
+
+fmg
+===
+
+.. _fmg_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`fmg <fmg>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fmg
+
+.. rubric:: Attributes
+
+==============================================================   ==============================================================
+
+Attribute                                                                                                               Summary
+
+==============================================================   ==============================================================
+:ref:`enable_fmg_verbose <enable_fmg_verbose>`                                                      Enable/disable FMG verbose.
+
+:ref:`fmg_courant_number <fmg_courant_number>`                                                              FMG Courant number.
+
+:ref:`species_reactions <species_reactions>`                     Enable species volumetric reactions during FMG initialization.
+
+:ref:`turbulent_viscosity_ratio <turbulent_viscosity_ratio_2>`        Turbulent viscosity ratio used during FMG initialization.
+
+:ref:`viscous_terms <viscous_terms>`                                            Enable viscous terms during FMG initialization.
+
+==============================================================   ==============================================================
+
+.. rubric:: Methods
+
+============================================   ================================================================================
+
+Method                                                                                                                  Summary
+
+============================================   ================================================================================
+:ref:`customize <customize>`                                                                    Enter FMG customization object.
+
+:ref:`fmg_initialize <fmg_initialize>`                                Initialize using the full-multigrid initialization (FMG).
+
+:ref:`reset_to_defaults <reset_to_defaults>`   Resets all Full Multigrid (FMG) initialization settings to their default values.
+
+============================================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.fmg.enable_fmg_verbose = True
+   solver_session.settings.solution.initialization.fmg.fmg_courant_number = 1.0
+   solver_session.settings.solution.initialization.fmg.species_reactions = True
+   solver_session.settings.solution.initialization.fmg.turbulent_viscosity_ratio = 1.0
+   solver_session.settings.solution.initialization.fmg.viscous_terms = True
+
+   solver_session.settings.solution.initialization.fmg.customize(multi_level_grid=1, residual_reduction=[1.0], cycle_count=[1.0])
+
+   solver_session.settings.solution.initialization.fmg.fmg_initialize()
+
+   solver_session.settings.solution.initialization.fmg.reset_to_defaults()
+

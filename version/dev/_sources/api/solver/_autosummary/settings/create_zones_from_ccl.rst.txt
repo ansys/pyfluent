@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.import_.create_zones_from_ccl, file.import_.create_zones_from_ccl
+
+.. _create_zones_from_ccl:
+
+create_zones_from_ccl
+=====================
+
+.. _create_zones_from_ccl_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`import_ <import_>`.\ :ref:`create_zones_from_ccl <create_zones_from_ccl>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_zones_from_ccl
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.import_.create_zones_from_ccl = True
+

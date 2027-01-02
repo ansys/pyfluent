@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.droplet_particle.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.droplet_particle.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.droplet_particle.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.droplet_particle.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.particle_mixture.<name>.species.particle_species.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.particle_mixture.<name>.species.material.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.particle_mixture.<name>.species.material.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.particle_mixture.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.particle_mixture.<name>.vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity, solver_session.settings.setup.materials.particle_mixture.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity, setup.materials.particle_mixture.<name>.vaporization_model.convection_diffusion_controlled.use_vapor_species_heat_capacity
+
+.. _use_vapor_species_heat_capacity:
+
+use_vapor_species_heat_capacity
+===============================
+
+.. _use_vapor_species_heat_capacity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`diffusion_controlled <diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`diffusion_controlled <diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`diffusion_controlled <diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`diffusion_controlled <diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`vaporization_model <vaporization_model>`.\ :ref:`convection_diffusion_controlled <convection_diffusion_controlled>`.\ :ref:`use_vapor_species_heat_capacity <use_vapor_species_heat_capacity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_vapor_species_heat_capacity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <use_vapor_species_heat_capacity_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.droplet_particle["name"].vaporization_model.diffusion_controlled.use_vapor_species_heat_capacity = True
+

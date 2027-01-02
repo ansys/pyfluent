@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.video.pixel_size.width, results.graphics.windows.video.pixel_size.width
+
+.. _width_3:
+
+width
+=====
+
+.. _width_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`video <video>`.\ :ref:`pixel_size <pixel_size>`.\ :ref:`width <width_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.width_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.video.pixel_size.width = 1
+

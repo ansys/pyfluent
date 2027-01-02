@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.transient_post_processing.animation, transient_post_processing.animation
+
+.. _animation:
+
+animation
+=========
+
+.. _animation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`transient_post_processing <transient_post_processing>`.\ :ref:`animation <animation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.animation
+
+.. rubric:: Arguments
+
+========================   =================================================
+
+Argument                                                             Summary
+
+========================   =================================================
+:ref:`animate <animate>`   Animation object name(s) for transient animation.
+
+========================   =================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.animation(animate=["name"])
+

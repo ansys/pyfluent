@@ -1,0 +1,88 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone, setup.models.pemfc.cathode.cathode_gdl_zone, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_zone_list, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_zone_list, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_locations, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_locations, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_update, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_update, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_material, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_material, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_porosity, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_porosity, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_permeability, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_permeability, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_angle, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_angle, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_angle_hi, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_angle_hi, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_fraction, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_fraction, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_brugg_coeff, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_brugg_coeff, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_waterremoval, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_waterremoval, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_a, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_a, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_b, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_b, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_c, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_c, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_condensation, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_condensation, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_evaporation, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_evaporation, solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_poresize, setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_poresize
+
+.. _cathode_gdl_zone:
+
+cathode_gdl_zone
+================
+
+.. _cathode_gdl_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`cathode <cathode_1>`.\ :ref:`cathode_gdl_zone <cathode_gdl_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_gdl_zone
+
+.. rubric:: Attributes
+
+==========================================================   =======================================
+
+Attribute                                                                                    Summary
+
+==========================================================   =======================================
+:ref:`cathode_gdl_a <cathode_gdl_a>`                                           GDL Js Coefficient_a.
+
+:ref:`cathode_gdl_angle <cathode_gdl_angle>`                    H-phobic Contact Angle (>90 degree).
+
+:ref:`cathode_gdl_angle_hi <cathode_gdl_angle_hi>`              H-philic Contact Angle (<90 degree).
+
+:ref:`cathode_gdl_b <cathode_gdl_b>`                                           GDL Js Coefficient_b.
+
+:ref:`cathode_gdl_brugg_coeff <cathode_gdl_brugg_coeff>`                      Bruggeman Coefficient.
+
+:ref:`cathode_gdl_c <cathode_gdl_c>`                                           GDL Js Coefficient_c.
+
+:ref:`cathode_gdl_condensation <cathode_gdl_condensation>`       Condensation Rate Constant for GDL.
+
+:ref:`cathode_gdl_evaporation <cathode_gdl_evaporation>`          Evaporation Rate Constant for GDL.
+
+:ref:`cathode_gdl_fraction <cathode_gdl_fraction>`                           H-philic Pore Fraction.
+
+:ref:`cathode_gdl_locations <cathode_gdl_locations>`                              The physics names.
+
+:ref:`cathode_gdl_material <cathode_gdl_material>`             Cathode gas diffusion layer material.
+
+:ref:`cathode_gdl_permeability <cathode_gdl_permeability>`               Absolute Permeability (m2).
+
+:ref:`cathode_gdl_poresize <cathode_gdl_poresize>`                            Pore Size [m] for GDL.
+
+:ref:`cathode_gdl_porosity <cathode_gdl_porosity>`                                         Porosity.
+
+:ref:`cathode_gdl_update <cathode_gdl_update>`                    Use Collective Boundary Condition.
+
+:ref:`cathode_gdl_waterremoval <cathode_gdl_waterremoval>`            GDL Water Removal Coef. (s/m).
+
+:ref:`cathode_gdl_zone_list <cathode_gdl_zone_list>`         Cathode gas diffusion layer cell zones.
+
+==========================================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_a = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_angle = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_angle_hi = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_b = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_brugg_coeff = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_c = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_condensation = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_evaporation = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_fraction = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_locations = ["name"]
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_material = "name"
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_permeability = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_poresize = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_porosity = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_update = True
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_waterremoval = 1.0
+   solver_session.settings.setup.models.pemfc.cathode.cathode_gdl_zone.cathode_gdl_zone_list = ["name"]
+

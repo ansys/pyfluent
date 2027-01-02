@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.wall_surface_options.surface_reaction_solid_fraction, setup.models.species.wall_surface_options.surface_reaction_solid_fraction
+
+.. _surface_reaction_solid_fraction:
+
+surface_reaction_solid_fraction
+===============================
+
+.. _surface_reaction_solid_fraction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`wall_surface_options <wall_surface_options>`.\ :ref:`surface_reaction_solid_fraction <surface_reaction_solid_fraction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_reaction_solid_fraction
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.wall_surface_options.surface_reaction_solid_fraction = 1.0
+

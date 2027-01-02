@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.modified_setting_options.write_user_setting, results.report.modified_setting_options.write_user_setting
+
+.. _write_user_setting:
+
+write_user_setting
+==================
+
+.. _write_user_setting_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`modified_setting_options <modified_setting_options>`.\ :ref:`write_user_setting <write_user_setting>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_user_setting
+
+.. rubric:: Arguments
+
+===============================   ========================================================
+
+Argument                                                                           Summary
+
+===============================   ========================================================
+:ref:`file_name <file_name_44>`   Writes all user-modified settings to the specified file.
+
+===============================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.modified_setting_options.write_user_setting(file_name="file-name")
+

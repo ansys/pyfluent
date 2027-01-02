@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_change.preview.export_stl, design.design_tool.design_change.preview.export_stl, solver_session.settings.design.parameterize_and_explore.design_change.preview.export_stl, design.parameterize_and_explore.design_change.preview.export_stl, solver_session.settings.design.gradient_based.design_tool.design_change.preview.export_stl, design.gradient_based.design_tool.design_change.preview.export_stl
+
+.. _export_stl:
+
+export_stl
+==========
+
+.. _export_stl_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`preview <preview_1>`.\ :ref:`export_stl <export_stl>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_change <design_change>`.\ :ref:`preview <preview_1>`.\ :ref:`export_stl <export_stl>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_change <design_change>`.\ :ref:`preview <preview_1>`.\ :ref:`export_stl <export_stl>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_stl
+
+.. rubric:: Arguments
+
+===============================   ========================================================
+
+Argument                                                                           Summary
+
+===============================   ========================================================
+:ref:`file_name <file_name_59>`   Export specified surfaces from 3D cases as an .stl file.
+
+===============================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <export_stl_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_change.preview.export_stl(file_name="file-name")
+

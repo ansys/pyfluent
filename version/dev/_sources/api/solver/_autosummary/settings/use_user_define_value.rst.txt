@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.solid_thread_weight.use_user_define_value, parallel.partition.set.solid_thread_weight.use_user_define_value
+
+.. _use_user_define_value:
+
+use_user_define_value
+=====================
+
+.. _use_user_define_value_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`solid_thread_weight <solid_thread_weight>`.\ :ref:`use_user_define_value <use_user_define_value>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_user_define_value
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.solid_thread_weight.use_user_define_value = True
+

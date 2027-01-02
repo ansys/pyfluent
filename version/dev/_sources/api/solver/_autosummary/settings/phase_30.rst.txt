@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.axis.<name>.phase, setup.boundary_conditions.axis.<name>.phase, solver_session.settings.setup.boundary_conditions.degassing.<name>.phase, setup.boundary_conditions.degassing.<name>.phase, solver_session.settings.setup.boundary_conditions.geometry.<name>.phase, setup.boundary_conditions.geometry.<name>.phase, solver_session.settings.setup.boundary_conditions.overset.<name>.phase, setup.boundary_conditions.overset.<name>.phase, solver_session.settings.setup.boundary_conditions.shadow.<name>.phase, setup.boundary_conditions.shadow.<name>.phase, solver_session.settings.setup.boundary_conditions.symmetry.<name>.phase, setup.boundary_conditions.symmetry.<name>.phase
+
+.. _phase_30:
+
+phase
+=====
+
+.. _phase_30_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`axis <axis_7>`\ ``["name"]``.\ :ref:`phase <phase_30>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`degassing <degassing_1>`\ ``["name"]``.\ :ref:`phase <phase_30>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`geometry <geometry_10>`\ ``["name"]``.\ :ref:`phase <phase_30>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`overset <overset_2>`\ ``["name"]``.\ :ref:`phase <phase_30>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`shadow <shadow_1>`\ ``["name"]``.\ :ref:`phase <phase_30>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`symmetry <symmetry_1>`\ ``["name"]``.\ :ref:`phase <phase_30>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_30
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <phase_30_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.boundary_conditions.axis["name"].phase.get_object_names()
+   solver_session.settings.setup.boundary_conditions.axis["name"].phase["name"]
+

@@ -1,0 +1,74 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location, setup.models.discrete_phase.injections.<name>.initial_values.location, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.injection_surfaces, setup.models.discrete_phase.injections.<name>.initial_values.location.injection_surfaces, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.from_location, setup.models.discrete_phase.injections.<name>.initial_values.location.from_location, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.randomized_positions_enabled, setup.models.discrete_phase.injections.<name>.initial_values.location.randomized_positions_enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.number_of_streams, setup.models.discrete_phase.injections.<name>.initial_values.location.number_of_streams, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.x, setup.models.discrete_phase.injections.<name>.initial_values.location.x, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.x_2, setup.models.discrete_phase.injections.<name>.initial_values.location.x_2, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.y, setup.models.discrete_phase.injections.<name>.initial_values.location.y, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.y_2, setup.models.discrete_phase.injections.<name>.initial_values.location.y_2, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.z, setup.models.discrete_phase.injections.<name>.initial_values.location.z, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.z_2, setup.models.discrete_phase.injections.<name>.initial_values.location.z_2, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.azimuthal_start_angle, setup.models.discrete_phase.injections.<name>.initial_values.location.azimuthal_start_angle, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.azimuthal_stop_angle, setup.models.discrete_phase.injections.<name>.initial_values.location.azimuthal_stop_angle, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.location.spatial_staggering, setup.models.discrete_phase.injections.<name>.initial_values.location.spatial_staggering
+
+.. _location_1:
+
+location
+========
+
+.. _location_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`location <location_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.location_1
+
+.. rubric:: Attributes
+
+==================================================================   ========================================
+
+Attribute                                                                                             Summary
+
+==================================================================   ========================================
+:ref:`azimuthal_start_angle <azimuthal_start_angle>`                                   Azimuthal Start Angle.
+
+:ref:`azimuthal_stop_angle <azimuthal_stop_angle>`                                      Azimuthal Stop Angle.
+
+:ref:`from_location <from_location>`                                                    Help  utl locations .
+
+:ref:`injection_surfaces <injection_surfaces>`                                     The injection surface(s):.
+
+:ref:`number_of_streams <number_of_streams>`                                          The number of streams:.
+
+:ref:`randomized_positions_enabled <randomized_positions_enabled>`                Randomize starting points?.
+
+:ref:`spatial_staggering <spatial_staggering>`                       Enable and configure spatial staggering.
+
+:ref:`x <x_2>`                                                                                    X-Position.
+
+:ref:`x_2 <x_2_1>`                                                                           Last X-Position.
+
+:ref:`y <y_2>`                                                                                    Y-Position.
+
+:ref:`y_2 <y_2_1>`                                                                           Last Y-Position.
+
+:ref:`z <z_2>`                                                                                    Z-Position.
+
+:ref:`z_2 <z_2_1>`                                                                           Last Z-Position.
+
+==================================================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.azimuthal_start_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.azimuthal_stop_angle = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.injection_surfaces = ["name"]
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.number_of_streams = 1
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.randomized_positions_enabled = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.x = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.x_2 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.y = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.y_2 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.z = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.location.z_2 = 1.0
+

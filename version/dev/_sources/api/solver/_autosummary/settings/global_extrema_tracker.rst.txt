@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.enable, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.enable, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.velocity, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.velocity, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.temperature, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.temperature, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.density, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.density, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.pressure, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.pressure, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.cfl, solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.cfl
+
+.. _global_extrema_tracker:
+
+global_extrema_tracker
+======================
+
+.. _global_extrema_tracker_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`global_extrema_tracker <global_extrema_tracker>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.global_extrema_tracker
+
+.. rubric:: Attributes
+
+==================================   ===================================================================================
+
+Attribute                                                                                                        Summary
+
+==================================   ===================================================================================
+:ref:`cfl <cfl>`                                    Track global maximum/minimum CFL number during transient simulation.
+
+:ref:`density <density_10>`                                      Track global maximum/minimum density during simulation.
+
+:ref:`enable <enable_45>`                     Enable global extrema tracker to monitor min/max values during simulation.
+
+:ref:`pressure <pressure_1>`                                    Track global maximum/minimum pressure during simulation.
+
+:ref:`temperature <temperature_6>`   Track global maximum/minimum temperature during simulation (requires energy model).
+
+:ref:`velocity <velocity_3>`                                    Track global maximum/minimum velocity during simulation.
+
+==================================   ===================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.cfl = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.density = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.enable = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.pressure = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.temperature = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.global_extrema_tracker.velocity = True
+

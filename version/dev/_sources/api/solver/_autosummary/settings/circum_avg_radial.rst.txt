@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.circum_avg_radial, results.plot.circum_avg_radial
+
+.. _circum_avg_radial:
+
+circum_avg_radial
+=================
+
+.. _circum_avg_radial_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`circum_avg_radial <circum_avg_radial>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.circum_avg_radial
+
+.. rubric:: Arguments
+
+==========================================   ============================================================
+
+Argument                                                                                          Summary
+
+==========================================   ============================================================
+:ref:`field <field_2>`                                                                The field variable.
+
+:ref:`file_name <file_name_35>`                                    Type in the desired file name to save.
+
+:ref:`method <method_21>`                                          The method you want to use to compute.
+
+:ref:`number_of_bands <number_of_bands_1>`   The number of divisions of the field variable to be plotted.
+
+:ref:`order_point <order_point>`                                 Specifies whether to reorder the points.
+
+:ref:`surface <surface_4>`                                                                       Surface.
+
+==========================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # method: one of: area-weighted, mass-weighted
+   solver_session.settings.results.plot.circum_avg_radial(field="name", surface="name", number_of_bands=1, method="area-weighted", file_name="file-name", order_point=True)
+

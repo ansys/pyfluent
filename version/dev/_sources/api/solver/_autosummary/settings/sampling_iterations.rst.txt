@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.optics.sampling_iterations, setup.models.optics.sampling_iterations
+
+.. _sampling_iterations:
+
+sampling_iterations
+===================
+
+.. _sampling_iterations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`optics <optics>`.\ :ref:`sampling_iterations <sampling_iterations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sampling_iterations
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.sampling_iterations = 1
+

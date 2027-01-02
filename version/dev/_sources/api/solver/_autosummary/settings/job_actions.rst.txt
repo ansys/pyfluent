@@ -1,0 +1,91 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_actions, solution.run_calculation.remote_compute.job_actions, solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing, solution.run_calculation.remote_compute.job_actions.remote_post_processing
+
+.. _job_actions:
+
+job_actions
+===========
+
+.. _job_actions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.job_actions
+
+.. rubric:: Attributes
+
+======================================================   ===============================
+
+Attribute                                                                        Summary
+
+======================================================   ===============================
+:ref:`remote_post_processing <remote_post_processing>`   Remote Post-Processing Actions.
+
+======================================================   ===============================
+
+.. rubric:: Methods
+
+======================================================================   =======================================
+
+Method                                                                                                   Summary
+
+======================================================================   =======================================
+:ref:`abort <abort>`                                                                                  Abort Job.
+
+:ref:`connect_to_web_ui <connect_to_web_ui>`                                          Connect to Web UI for Job.
+
+:ref:`delete_files_from_the_cluster <delete_files_from_the_cluster>`              Delete files from the cluster.
+
+:ref:`delete_job <delete_job>`                                                   Delete Job from Remote Cluster.
+
+:ref:`delete_project <delete_project>`                                       Delete Project from Remote Cluster.
+
+:ref:`download_output_files <download_output_files>`                          Download all output files for Job.
+
+:ref:`download_specific_output_files <download_specific_output_files>`   Download specific output files for Job.
+
+:ref:`get_list_of_files <get_list_of_files>`                             Get list of input/output files for Job.
+
+:ref:`interrupt <interrupt_1>`                                                                    Interrupt Job.
+
+:ref:`open_in_web_portal <open_in_web_portal>`                                           Open job in Web Portal.
+
+:ref:`rerun <rerun>`                                                                                  Rerun Job.
+
+======================================================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.abort(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.connect_to_web_ui(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.delete_files_from_the_cluster(project_id="name", job_id="name", list_of_files_to_delete=["name"], input_files=True)
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.delete_job(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.delete_project(project_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.download_output_files(project_id="name", job_id="name", overwrite_if_dir_exists=True)
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.download_specific_output_files(project_id="name", job_id="name", list_of_files_to_download=["name"], overwrite_if_dir_exists=True)
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.get_list_of_files(project_id="name", job_id="name", input_files=True)
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.interrupt(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.open_in_web_portal(project_id="name", job_id="name")
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.rerun(project_id="name", job_id="name")
+

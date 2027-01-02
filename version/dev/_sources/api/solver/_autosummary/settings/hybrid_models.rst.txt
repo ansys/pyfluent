@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.hybrid_models, setup.models.multiphase.hybrid_models, solver_session.settings.setup.models.multiphase.hybrid_models.coupled_level_set, setup.models.multiphase.hybrid_models.coupled_level_set, solver_session.settings.setup.models.multiphase.hybrid_models.multi_fluid_vof, setup.models.multiphase.hybrid_models.multi_fluid_vof, solver_session.settings.setup.models.multiphase.hybrid_models.dense_discrete_phase, setup.models.multiphase.hybrid_models.dense_discrete_phase
+
+.. _hybrid_models:
+
+hybrid_models
+=============
+
+.. _hybrid_models_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`hybrid_models <hybrid_models>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.hybrid_models
+
+.. rubric:: Attributes
+
+==================================================   ==================================
+
+Attribute                                                                       Summary
+
+==================================================   ==================================
+:ref:`coupled_level_set <coupled_level_set>`                         Coupled level set.
+
+:ref:`dense_discrete_phase <dense_discrete_phase>`   Dense Discrete Phase Model (DDPM).
+
+:ref:`multi_fluid_vof <multi_fluid_vof>`                         Multi fluid vof model.
+
+==================================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.hybrid_models.dense_discrete_phase = True
+   solver_session.settings.setup.models.multiphase.hybrid_models.multi_fluid_vof = True
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_stage.<index>, solution.controls.advanced.multi_stage.<index>, solver_session.settings.solution.controls.advanced.multi_stage.<index>.coefficient, solution.controls.advanced.multi_stage.<index>.coefficient, solver_session.settings.solution.controls.advanced.multi_stage.<index>.update_dissipation, solution.controls.advanced.multi_stage.<index>.update_dissipation, solver_session.settings.solution.controls.advanced.multi_stage.<index>.update_viscous, solution.controls.advanced.multi_stage.<index>.update_viscous
+
+.. _multi_stage_item:
+
+multi_stage_item
+================
+
+.. _multi_stage_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_stage <multi_stage>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multi_stage_item
+
+.. rubric:: Attributes
+
+==============================================   =======================================
+
+Attribute                                                                        Summary
+
+==============================================   =======================================
+:ref:`coefficient <coefficient>`                                Multi-stage coefficient.
+
+:ref:`update_dissipation <update_dissipation>`   Update artificial dissipation at stage.
+
+:ref:`update_viscous <update_viscous>`                 Update viscous stresses at stage.
+
+==============================================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_stage[0].coefficient = 1.0
+   solver_session.settings.solution.controls.advanced.multi_stage[0].update_dissipation = True
+   solver_session.settings.solution.controls.advanced.multi_stage[0].update_viscous = True
+

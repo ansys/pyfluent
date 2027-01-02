@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.operating_density, setup.general.operating_conditions.operating_density, solver_session.settings.setup.general.operating_conditions.operating_density.enable, setup.general.operating_conditions.operating_density.enable, solver_session.settings.setup.general.operating_conditions.operating_density.method, setup.general.operating_conditions.operating_density.method, solver_session.settings.setup.general.operating_conditions.operating_density.value, setup.general.operating_conditions.operating_density.value
+
+.. _operating_density:
+
+operating_density
+=================
+
+.. _operating_density_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`operating_density <operating_density>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.operating_density
+
+.. rubric:: Attributes
+
+========================   ==============================================
+
+Attribute                                                         Summary
+
+========================   ==============================================
+:ref:`enable <enable_4>`       Enable/disable use of a operating density.
+
+:ref:`method <method>`     Operating density methods for multiphase flow.
+
+:ref:`value <value>`                                   Operating density.
+
+========================   ==============================================
+
+.. rubric:: Methods
+
+======================   ==============================
+
+Method                                          Summary
+
+======================   ==============================
+:ref:`print <print_1>`   Print operating density value.
+
+======================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.operating_density.enable = True
+   solver_session.settings.setup.general.operating_conditions.operating_density.method = "minimum-phase-averaged"  # one of: minimum-phase-averaged, primary-phase-averaged, mixture-averaged, user-input
+   solver_session.settings.setup.general.operating_conditions.operating_density.value = 1.0
+
+   solver_session.settings.setup.general.operating_conditions.operating_density.print()
+

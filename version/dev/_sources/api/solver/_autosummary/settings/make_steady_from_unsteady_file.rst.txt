@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.make_steady_from_unsteady_file, results.report.discrete_phase.histogram.reduction.setup_reduction.make_steady_from_unsteady_file
+
+.. _make_steady_from_unsteady_file:
+
+make_steady_from_unsteady_file
+==============================
+
+.. _make_steady_from_unsteady_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`.\ :ref:`setup_reduction <setup_reduction>`.\ :ref:`make_steady_from_unsteady_file <make_steady_from_unsteady_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.make_steady_from_unsteady_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.make_steady_from_unsteady_file = True
+

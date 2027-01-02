@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _gap_flow_x_velocity:
+
+gap_flow_x_velocity
+===================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gap_flow_x_velocity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.edit(gap_region_name="name", new_name="name", face_zone_ids=["name"], threshold=1.0, type="name", flow_modeling_method="name", sponge_resistance_type="name", sponge_gap_reynolds_number=1.0, sponge_gap_viscosity=1.0, sponge_local_stabilization="name", rom_flow_control_type="name", decelerated_customize_inputs="name", decelerated_scale_factor=1.0, decelerated_inertial_coefficient=1.0, decelerated_viscous_coefficient=1.0, decelerated_relative_velocity="name", resisted_customize_inputs="name", resisted_pressure_drop_formulation="name", resisted_correction_coefficient=1.0, resisted_gap_length=1.0, resisted_gap_width=1.0, resisted_relative_velocity="name", gap_flow_x_velocity=1.0, gap_flow_y_velocity=1.0, gap_flow_z_velocity=1.0, udf_source="name")
+

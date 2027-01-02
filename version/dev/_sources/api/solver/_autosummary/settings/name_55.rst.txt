@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _name_55:
+
+name
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_55
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # criteria: one of: <=, >=
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.criteria.add_constraint(name="name", expression="name", criteria="<=", limit=1.0)
+

@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.particle_summary, results.report.discrete_phase.particle_summary, solver_session.settings.results.report.particle_summary, results.report.particle_summary
+
+.. _particle_summary:
+
+particle_summary
+================
+
+.. _particle_summary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`particle_summary <particle_summary>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`particle_summary <particle_summary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_summary
+
+.. rubric:: Arguments
+
+========================================   ===================================================================================
+
+Argument                                                                                                               Summary
+
+========================================   ===================================================================================
+:ref:`injection_names <injection_names>`   The injection[s] whose in-domain particle parcels are to be included in the report.
+
+========================================   ===================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <particle_summary_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.particle_summary(injection_names=["name"])
+

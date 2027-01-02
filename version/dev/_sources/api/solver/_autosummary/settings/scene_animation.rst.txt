@@ -1,0 +1,72 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.scene_animation, results.animations.scene_animation, solver_session.settings.results.animations.scene_animation.set_custom_frames, results.animations.scene_animation.set_custom_frames
+
+.. _scene_animation:
+
+scene_animation
+===============
+
+.. _scene_animation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`scene_animation <scene_animation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scene_animation
+
+.. rubric:: Attributes
+
+==============================================   =======================================================
+
+Attribute                                                                                        Summary
+
+==============================================   =======================================================
+:ref:`set_custom_frames <set_custom_frames_1>`   Custom frames start, end, skip frames for video export.
+
+==============================================   =======================================================
+
+.. rubric:: Methods
+
+==================================================   =================================
+
+Method                                                                         Summary
+
+==================================================   =================================
+:ref:`add_keyframe <add_keyframe>`                                       Add keyframe.
+
+:ref:`delete_all_keyframes <delete_all_keyframes>`               Delete all keyframes.
+
+:ref:`delete_keyframe <delete_keyframe>`                            Delete a keyframe.
+
+:ref:`play <play_1>`                                          Play keyframe animation.
+
+:ref:`read_animation <read_animation>`               Load a scene animation from file.
+
+:ref:`write_animation <write_animation_1>`              Write keyframe Animation file.
+
+==================================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.scene_animation.add_keyframe(key=1)
+
+   solver_session.settings.results.animations.scene_animation.delete_all_keyframes()
+
+   solver_session.settings.results.animations.scene_animation.delete_keyframe(key=1)
+
+   solver_session.settings.results.animations.scene_animation.play(start_keyframe=1, end_keyframe=1, increment=1)
+
+   solver_session.settings.results.animations.scene_animation.read_animation(file_name="file-name")
+
+   # format_name: one of: keyframes, picture-files, video
+   solver_session.settings.results.animations.scene_animation.write_animation(format_name="keyframes", file_name="name")
+

@@ -1,0 +1,99 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation, solution.run_calculation, solver_session.settings.solution.run_calculation.dsmc, solution.run_calculation.dsmc, solver_session.settings.solution.run_calculation.parameters, solution.run_calculation.parameters, solver_session.settings.solution.run_calculation.pseudo_time_settings, solution.run_calculation.pseudo_time_settings, solver_session.settings.solution.run_calculation.adaptive_time_stepping, solution.run_calculation.adaptive_time_stepping, solver_session.settings.solution.run_calculation.cfl_based_adaptive_time_stepping, solution.run_calculation.cfl_based_adaptive_time_stepping, solver_session.settings.solution.run_calculation.solution_steering, solution.run_calculation.solution_steering, solver_session.settings.solution.run_calculation.time_step_count, solution.run_calculation.time_step_count, solver_session.settings.solution.run_calculation.transient_controls, solution.run_calculation.transient_controls, solver_session.settings.solution.run_calculation.options, solution.run_calculation.options, solver_session.settings.solution.run_calculation.pollutants, solution.run_calculation.pollutants, solver_session.settings.solution.run_calculation.data_sampling, solution.run_calculation.data_sampling, solver_session.settings.solution.run_calculation.data_sampling_options, solution.run_calculation.data_sampling_options, solver_session.settings.solution.run_calculation.residual_verbosity, solution.run_calculation.residual_verbosity, solver_session.settings.solution.run_calculation.compute_resources, solution.run_calculation.compute_resources, solver_session.settings.solution.run_calculation.remote_compute, solution.run_calculation.remote_compute
+
+.. _run_calculation:
+
+run_calculation
+===============
+
+.. _run_calculation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.run_calculation
+
+.. rubric:: Attributes
+
+==========================================================================   ==========================================================
+
+Attribute                                                                                                                       Summary
+
+==========================================================================   ==========================================================
+:ref:`adaptive_time_stepping <adaptive_time_stepping>`                                                   Adaptive time stepping object.
+
+:ref:`cfl_based_adaptive_time_stepping <cfl_based_adaptive_time_stepping>`                     CFL-based adaptive time stepping object.
+
+:ref:`compute_resources <compute_resources>`                                                                     Compute Resource List.
+
+:ref:`data_sampling <data_sampling>`                                                                              Data sampling object.
+
+:ref:`data_sampling_options <data_sampling_options>`                                Zone-Specific Data sampling options for statistics.
+
+:ref:`dsmc <dsmc>`                                                           Enable/disable Direct Simulation Monte Carlo (DSMC) model.
+
+:ref:`options <options_15>`                                                   Options for time stepping and extrapolation of variables.
+
+:ref:`parameters <parameters_9>`                                                                           Iteration parameters object.
+
+:ref:`pollutants <pollutants>`                                                                                       Pollutants object.
+
+:ref:`pseudo_time_settings <pseudo_time_settings>`                                                       The pseudo time method object.
+
+:ref:`remote_compute <remote_compute>`                                                                         Remote Compute Settings.
+
+:ref:`residual_verbosity <residual_verbosity>`                                                           The residual report verbosity.
+
+:ref:`solution_steering <solution_steering>`                                         Enable solution steering for density-based solver.
+
+:ref:`time_step_count <time_step_count_1>`                                                                               The time step.
+
+:ref:`transient_controls <transient_controls>`                                                               Transient controls object.
+
+==========================================================================   ==========================================================
+
+.. rubric:: Methods
+
+========================================================   =========================================
+
+Method                                                                                       Summary
+
+========================================================   =========================================
+:ref:`calculate <calculate>`                                                  Start run calculation.
+
+:ref:`dual_time_iterate <dual_time_iterate>`                            Perform unsteady iterations.
+
+:ref:`interrupt <interrupt>`                                               Interrupt the iterations.
+
+:ref:`iterate <iterate>`                                   Perform a specified number of iterations.
+
+:ref:`multistage_time_iterate <multistage_time_iterate>`                Perform unsteady iterations.
+
+========================================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.residual_verbosity = 1
+   solver_session.settings.solution.run_calculation.time_step_count = 1.0
+
+   solver_session.settings.solution.run_calculation.calculate()
+
+   solver_session.settings.solution.run_calculation.dual_time_iterate(total_period_count=1, time_step_count=1, total_time_step_count=1, total_time=1.0, incremental_time=1.0, max_iter_per_step=1, postprocess=True, post_iter_per_time_step_count=1)
+
+   # interrupt_at: one of: end of iteration, end of time-step
+   solver_session.settings.solution.run_calculation.interrupt(interrupt_at="end of iteration")
+
+   solver_session.settings.solution.run_calculation.iterate(iter_count=1)
+
+   solver_session.settings.solution.run_calculation.multistage_time_iterate(iter_count=1)
+

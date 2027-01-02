@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_frames.<name>, setup.reference_frames.<name>, solver_session.settings.setup.reference_frames.<name>.name, setup.reference_frames.<name>.name, solver_session.settings.setup.reference_frames.<name>.motion, setup.reference_frames.<name>.motion, solver_session.settings.setup.reference_frames.<name>.parent_ref_frame, setup.reference_frames.<name>.parent_ref_frame, solver_session.settings.setup.reference_frames.<name>.initial_state, setup.reference_frames.<name>.initial_state, solver_session.settings.setup.reference_frames.<name>.current_state, setup.reference_frames.<name>.current_state, solver_session.settings.setup.reference_frames.<name>.display_state, setup.reference_frames.<name>.display_state
+
+.. _reference_frames_item:
+
+reference_frames_item
+=====================
+
+.. _reference_frames_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_frames <reference_frames>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reference_frames_item
+
+.. rubric:: Attributes
+
+==========================================   ==========================================================
+
+Attribute                                                                                       Summary
+
+==========================================   ==========================================================
+:ref:`current_state <current_state>`                                                     Current state.
+
+:ref:`display_state <display_state>`         Specifies whether to display the current or initial state.
+
+:ref:`initial_state <initial_state>`           Properties for the initial state of the reference frame.
+
+:ref:`motion <motion_1>`                                                        Give motion properties.
+
+:ref:`name <name_5>`                                                                Name of the object.
+
+:ref:`parent_ref_frame <parent_ref_frame>`                                                      Parent.
+
+==========================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_frames["name"].display_state = "intitial"  # one of: intitial, current
+   solver_session.settings.setup.reference_frames["name"].name = "name"
+   solver_session.settings.setup.reference_frames["name"].parent_ref_frame = "name"
+

@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.axes, solution.monitor.residual.axes, solver_session.settings.solution.monitor.residual.axes.x, solution.monitor.residual.axes.x, solver_session.settings.solution.monitor.residual.axes.y, solution.monitor.residual.axes.y, solver_session.settings.solution.monitor.report_plots.<name>.axes, solution.monitor.report_plots.<name>.axes, solver_session.settings.solution.monitor.report_plots.<name>.axes.x, solution.monitor.report_plots.<name>.axes.x, solver_session.settings.solution.monitor.report_plots.<name>.axes.y, solution.monitor.report_plots.<name>.axes.y, solver_session.settings.results.plot.histogram.axes, results.plot.histogram.axes, solver_session.settings.results.plot.histogram.axes.x, results.plot.histogram.axes.x, solver_session.settings.results.plot.histogram.axes.y, results.plot.histogram.axes.y, solver_session.settings.results.plot.cumulative_plot.<name>.axes, results.plot.cumulative_plot.<name>.axes, solver_session.settings.results.plot.cumulative_plot.<name>.axes.x, results.plot.cumulative_plot.<name>.axes.x, solver_session.settings.results.plot.cumulative_plot.<name>.axes.y, results.plot.cumulative_plot.<name>.axes.y, solver_session.settings.results.plot.solution_plot.axes, results.plot.solution_plot.axes, solver_session.settings.results.plot.solution_plot.axes.x, results.plot.solution_plot.axes.x, solver_session.settings.results.plot.solution_plot.axes.y, results.plot.solution_plot.axes.y, solver_session.settings.results.plot.plot.axes, results.plot.plot.axes, solver_session.settings.results.plot.plot.axes.x, results.plot.plot.axes.x, solver_session.settings.results.plot.plot.axes.y, results.plot.plot.axes.y, solver_session.settings.results.plot.plot_from_file.axes, results.plot.plot_from_file.axes, solver_session.settings.results.plot.plot_from_file.axes.x, results.plot.plot_from_file.axes.x, solver_session.settings.results.plot.plot_from_file.axes.y, results.plot.plot_from_file.axes.y, solver_session.settings.results.plot.plot_from_file_list.axes, results.plot.plot_from_file_list.axes, solver_session.settings.results.plot.plot_from_file_list.axes.x, results.plot.plot_from_file_list.axes.x, solver_session.settings.results.plot.plot_from_file_list.axes.y, results.plot.plot_from_file_list.axes.y, solver_session.settings.results.plot.profile_data.axes, results.plot.profile_data.axes, solver_session.settings.results.plot.profile_data.axes.x, results.plot.profile_data.axes.x, solver_session.settings.results.plot.profile_data.axes.y, results.plot.profile_data.axes.y, solver_session.settings.results.plot.interpolated_data.axes, results.plot.interpolated_data.axes, solver_session.settings.results.plot.interpolated_data.axes.x, results.plot.interpolated_data.axes.x, solver_session.settings.results.plot.interpolated_data.axes.y, results.plot.interpolated_data.axes.y
+
+.. _axes:
+
+axes
+====
+
+.. _axes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot <plot_7>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file <plot_from_file>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file_list <plot_from_file_list>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`profile_data <profile_data>`.\ :ref:`axes <axes>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`interpolated_data <interpolated_data>`.\ :ref:`axes <axes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axes
+
+.. rubric:: Attributes
+
+==============   ==================
+
+Attribute                   Summary
+
+==============   ==================
+:ref:`x <x_7>`   X-axis properties.
+
+:ref:`y <y_7>`   Y-axis properties.
+
+==============   ==================
+

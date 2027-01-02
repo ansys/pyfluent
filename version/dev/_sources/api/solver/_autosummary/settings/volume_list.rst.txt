@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.population_balance.number_density.volume_list, results.report.population_balance.number_density.volume_list
+
+.. _volume_list:
+
+volume_list
+===========
+
+.. _volume_list_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`population_balance <population_balance_1>`.\ :ref:`number_density <number_density>`.\ :ref:`volume_list <volume_list>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.population_balance.number_density.volume_list = ["name"]
+

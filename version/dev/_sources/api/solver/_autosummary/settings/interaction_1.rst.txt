@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction, setup.models.discrete_phase.injections.<name>.interaction, solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction.evaporating_species, setup.models.discrete_phase.injections.<name>.interaction.evaporating_species, solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction.evaporating_stream, setup.models.discrete_phase.injections.<name>.interaction.evaporating_stream, solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction.continuous_phase, setup.models.discrete_phase.injections.<name>.interaction.continuous_phase, solver_session.settings.setup.models.discrete_phase.injections.<name>.interaction.volume_displacement, setup.models.discrete_phase.injections.<name>.interaction.volume_displacement
+
+.. _interaction_1:
+
+interaction
+===========
+
+.. _interaction_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`interaction <interaction_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interaction_1
+
+.. rubric:: Attributes
+
+==================================================   =============================================================================================
+
+Attribute                                                                                                                                  Summary
+
+==================================================   =============================================================================================
+:ref:`continuous_phase <continuous_phase>`                                                 The continuous phase that the injection interacts with.
+
+:ref:`evaporating_species <evaporating_species>`               The component of the continuous phase mixture that forms as the droplet evaporates.
+
+:ref:`evaporating_stream <evaporating_stream>`       The stream of the continuous phase PDF combustion model that forms as the droplet evaporates.
+
+:ref:`volume_displacement <volume_displacement_1>`                                                        Lagrangian volume displacement settings.
+
+==================================================   =============================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].interaction.continuous_phase = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].interaction.evaporating_species = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].interaction.evaporating_stream = "name"
+

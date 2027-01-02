@@ -1,0 +1,78 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.dsmc, solution.methods.dsmc, solver_session.settings.solution.methods.dsmc.enabled, solution.methods.dsmc.enabled, solver_session.settings.solution.methods.dsmc.reference_mean_collision_time, solution.methods.dsmc.reference_mean_collision_time, solver_session.settings.solution.methods.dsmc.time_step, solution.methods.dsmc.time_step, solver_session.settings.solution.methods.dsmc.sampling_begin_iteration, solution.methods.dsmc.sampling_begin_iteration, solver_session.settings.solution.methods.dsmc.real_to_simulated_particle_ratio, solution.methods.dsmc.real_to_simulated_particle_ratio, solver_session.settings.solution.methods.dsmc.collision_scheme, solution.methods.dsmc.collision_scheme, solver_session.settings.solution.methods.dsmc.collision_pair_selection, solution.methods.dsmc.collision_pair_selection, solver_session.settings.solution.methods.dsmc.target_number_of_particle_per_subcell, solution.methods.dsmc.target_number_of_particle_per_subcell, solver_session.settings.solution.methods.dsmc.advanced, solution.methods.dsmc.advanced, solver_session.settings.solution.controls.dsmc, solution.controls.dsmc, solver_session.settings.solution.controls.dsmc.enabled, solution.controls.dsmc.enabled, solver_session.settings.solution.controls.dsmc.reference_mean_collision_time, solution.controls.dsmc.reference_mean_collision_time, solver_session.settings.solution.controls.dsmc.time_step, solution.controls.dsmc.time_step, solver_session.settings.solution.controls.dsmc.sampling_begin_iteration, solution.controls.dsmc.sampling_begin_iteration, solver_session.settings.solution.controls.dsmc.real_to_simulated_particle_ratio, solution.controls.dsmc.real_to_simulated_particle_ratio, solver_session.settings.solution.controls.dsmc.collision_scheme, solution.controls.dsmc.collision_scheme, solver_session.settings.solution.controls.dsmc.collision_pair_selection, solution.controls.dsmc.collision_pair_selection, solver_session.settings.solution.controls.dsmc.target_number_of_particle_per_subcell, solution.controls.dsmc.target_number_of_particle_per_subcell, solver_session.settings.solution.controls.dsmc.advanced, solution.controls.dsmc.advanced, solver_session.settings.solution.run_calculation.dsmc, solution.run_calculation.dsmc, solver_session.settings.solution.run_calculation.dsmc.enabled, solution.run_calculation.dsmc.enabled, solver_session.settings.solution.run_calculation.dsmc.reference_mean_collision_time, solution.run_calculation.dsmc.reference_mean_collision_time, solver_session.settings.solution.run_calculation.dsmc.time_step, solution.run_calculation.dsmc.time_step, solver_session.settings.solution.run_calculation.dsmc.sampling_begin_iteration, solution.run_calculation.dsmc.sampling_begin_iteration, solver_session.settings.solution.run_calculation.dsmc.real_to_simulated_particle_ratio, solution.run_calculation.dsmc.real_to_simulated_particle_ratio, solver_session.settings.solution.run_calculation.dsmc.collision_scheme, solution.run_calculation.dsmc.collision_scheme, solver_session.settings.solution.run_calculation.dsmc.collision_pair_selection, solution.run_calculation.dsmc.collision_pair_selection, solver_session.settings.solution.run_calculation.dsmc.target_number_of_particle_per_subcell, solution.run_calculation.dsmc.target_number_of_particle_per_subcell, solver_session.settings.solution.run_calculation.dsmc.advanced, solution.run_calculation.dsmc.advanced
+
+.. _dsmc:
+
+dsmc
+====
+
+.. _dsmc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`dsmc <dsmc>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`dsmc <dsmc>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`dsmc <dsmc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.dsmc
+
+.. rubric:: Attributes
+
+====================================================================================   =================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                        Summary
+
+====================================================================================   =================================================================================================================================================
+:ref:`advanced <advanced_4>`                                                                                                                                                     Advanced Direct Simulation Monte Carlo (DSMC) settings.
+
+:ref:`collision_pair_selection <collision_pair_selection>`                                                                                                           Direct Simulation Monte Carlo (DSMC) collision pair selection type.
+
+:ref:`collision_scheme <collision_scheme>`                                                                                                                                   Direct Simulation Monte Carlo (DSMC) collision scheme type.
+
+:ref:`enabled <enabled_71>`                                                                                                                                                           Enable Direct Simulation Monte Carlo (DSMC) model.
+
+:ref:`real_to_simulated_particle_ratio <real_to_simulated_particle_ratio>`                                                                                        Direct Simulation Monte Carlo (DSMC) real to simulated particle ratio.
+
+:ref:`reference_mean_collision_time <reference_mean_collision_time>`                   Reference mean collision time computed from the initial conditions (temperature, pressure, species mass fractions) using the VHS collision model.
+
+:ref:`sampling_begin_iteration <sampling_begin_iteration>`                                                                                                                Direct Simulation Monte Carlo (DSMC) sampling begin iteration.
+
+:ref:`target_number_of_particle_per_subcell <target_number_of_particle_per_subcell>`                                                                        Target number of particle per subcell for transient adaptive subcell method.
+
+:ref:`time_step <time_step_1>`                                                                                                                                                           Direct Simulation Monte Carlo (DSMC) time step.
+
+====================================================================================   =================================================================================================================================================
+
+.. rubric:: Methods
+
+==============================================================   ================================
+
+Method                                                                                    Summary
+
+==============================================================   ================================
+:ref:`reset_macroscopic_solution <reset_macroscopic_solution>`   Zeroes the macroscopic solution.
+
+==============================================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <dsmc_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.dsmc.collision_pair_selection = "no-subcell"  # one of: no-subcell, transient-adaptive-subcell, virtual-subcell, nearest-neighbor, hybrid
+   solver_session.settings.solution.methods.dsmc.collision_scheme = "no-time-counter"  # one of: no-time-counter, time-counter, majorant-collision-frequency, simplified-bernoulli-trial, collision-free
+   solver_session.settings.solution.methods.dsmc.enabled = True
+   solver_session.settings.solution.methods.dsmc.real_to_simulated_particle_ratio = 1.0
+   solver_session.settings.solution.methods.dsmc.reference_mean_collision_time = 1.0
+   solver_session.settings.solution.methods.dsmc.sampling_begin_iteration = 1
+   solver_session.settings.solution.methods.dsmc.target_number_of_particle_per_subcell = 1
+   solver_session.settings.solution.methods.dsmc.time_step = 1.0
+
+   solver_session.settings.solution.methods.dsmc.reset_macroscopic_solution()
+

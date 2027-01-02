@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.zone_assignment.passive_zone_tab, setup.models.battery.zone_assignment.passive_zone_tab
+
+.. _passive_zone_tab:
+
+passive_zone_tab
+================
+
+.. _passive_zone_tab_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`zone_assignment <zone_assignment_1>`.\ :ref:`passive_zone_tab <passive_zone_tab>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.passive_zone_tab
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.zone_assignment.passive_zone_tab = ["name"]
+

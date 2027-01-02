@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _nps_min_po_loss:
+
+nps_min_po_loss
+===============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nps_min_po_loss
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.models.general_turbo_interface.expert.nps_minimize_po_loss(enabled_all=True, disabled_all=True, interface_name="name", nps_min_po_loss=True)
+

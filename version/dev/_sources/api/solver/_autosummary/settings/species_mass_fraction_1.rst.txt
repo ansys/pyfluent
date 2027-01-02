@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.species.species_mass_fraction, setup.physics.boundaries.inlet_vent.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.phase.<name>.species.species_mass_fraction, setup.physics.boundaries.inlet_vent.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.species.species_mass_fraction, setup.physics.boundaries.intake_fan.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.phase.<name>.species.species_mass_fraction, setup.physics.boundaries.intake_fan.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.species.species_mass_fraction, setup.physics.boundaries.mass_flow_inlet.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.species.species_mass_fraction, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.species.species_mass_fraction, setup.physics.boundaries.pressure_far_field.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.species.species_mass_fraction, setup.physics.boundaries.pressure_far_field.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.species.species_mass_fraction, setup.physics.boundaries.pressure_inlet.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.phase.<name>.species.species_mass_fraction, setup.physics.boundaries.pressure_inlet.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.species.species_mass_fraction, setup.physics.boundaries.velocity_inlet.<name>.species.species_mass_fraction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.species.species_mass_fraction, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.phase.<name>.species.species_mass_fraction, setup.boundary_conditions.inlet_vent.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.inlet_vent.<name>.species.species_mass_fraction, setup.boundary_conditions.inlet_vent.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.phase.<name>.species.species_mass_fraction, setup.boundary_conditions.intake_fan.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.intake_fan.<name>.species.species_mass_fraction, setup.boundary_conditions.intake_fan.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.species.species_mass_fraction, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.species.species_mass_fraction, setup.boundary_conditions.mass_flow_inlet.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.species.species_mass_fraction, setup.boundary_conditions.pressure_far_field.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.pressure_far_field.<name>.species.species_mass_fraction, setup.boundary_conditions.pressure_far_field.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.phase.<name>.species.species_mass_fraction, setup.boundary_conditions.pressure_inlet.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.pressure_inlet.<name>.species.species_mass_fraction, setup.boundary_conditions.pressure_inlet.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.species.species_mass_fraction, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.species.species_mass_fraction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.species.species_mass_fraction, setup.boundary_conditions.velocity_inlet.<name>.species.species_mass_fraction
+
+.. _species_mass_fraction_1:
+
+species_mass_fraction
+=====================
+
+.. _species_mass_fraction_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`species <species_10>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`phase <phase_9>`\ ``["name"]``.\ :ref:`species <species_10>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`species <species_10>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`phase <phase_10>`\ ``["name"]``.\ :ref:`species <species_10>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`species <species_11>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`species <species_11>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_far_field <pressure_far_field>`\ ``["name"]``.\ :ref:`species <species_13>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_far_field <pressure_far_field>`\ ``["name"]``.\ :ref:`phase <phase_21>`\ ``["name"]``.\ :ref:`species <species_13>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_inlet <pressure_inlet>`\ ``["name"]``.\ :ref:`species <species_10>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`pressure_inlet <pressure_inlet>`\ ``["name"]``.\ :ref:`phase <phase_22>`\ ``["name"]``.\ :ref:`species <species_10>`.\ :ref:`species_mass_fraction <species_mass_fraction_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_mass_fraction_1
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <species_mass_fraction_1_access>` listed above.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.physics.boundaries.inlet_vent["name"].species.species_mass_fraction.get_object_names()
+   solver_session.settings.setup.physics.boundaries.inlet_vent["name"].species.species_mass_fraction["name"]
+

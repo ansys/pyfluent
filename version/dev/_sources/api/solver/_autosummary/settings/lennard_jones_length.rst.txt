@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.lennard_jones_length, setup.materials.fluid.<name>.lennard_jones_length, solver_session.settings.setup.materials.fluid.<name>.lennard_jones_length.option, setup.materials.fluid.<name>.lennard_jones_length.option, solver_session.settings.setup.materials.fluid.<name>.lennard_jones_length.value, setup.materials.fluid.<name>.lennard_jones_length.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_length, setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_length, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_length.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_length.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_length.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.lennard_jones_length.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length.option, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length.value, setup.materials.mixture.<name>.species.material.<name>.lennard_jones_length.value
+
+.. _lennard_jones_length:
+
+lennard_jones_length
+====================
+
+.. _lennard_jones_length_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`lennard_jones_length <lennard_jones_length>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`lennard_jones_length <lennard_jones_length>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`lennard_jones_length <lennard_jones_length>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lennard_jones_length
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <lennard_jones_length_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].lennard_jones_length.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].lennard_jones_length.value = 1.0
+

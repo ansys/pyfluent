@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pulse.pulse_mode, results.graphics.pulse.pulse_mode
+
+.. _pulse_mode:
+
+pulse_mode
+==========
+
+.. _pulse_mode_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pulse <pulse>`.\ :ref:`pulse_mode <pulse_mode>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pulse_mode
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pulse.pulse_mode = "continuous"  # one of: continuous, single
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.model_parameters.electrolyte_thickness, setup.models.sofc.model_parameters.electrolyte_thickness
+
+.. _electrolyte_thickness_1:
+
+electrolyte_thickness
+=====================
+
+.. _electrolyte_thickness_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`model_parameters <model_parameters>`.\ :ref:`electrolyte_thickness <electrolyte_thickness_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electrolyte_thickness_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.model_parameters.electrolyte_thickness = 1.0
+

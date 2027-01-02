@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup, setup.boundary_conditions.perforated_wall.model_setup, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.ninjections, setup.boundary_conditions.perforated_wall.model_setup.ninjections, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.urf, setup.boundary_conditions.perforated_wall.model_setup.urf, solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.injection, setup.boundary_conditions.perforated_wall.model_setup.injection
+
+.. _model_setup:
+
+model_setup
+===========
+
+.. _model_setup_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`perforated_wall <perforated_wall>`.\ :ref:`model_setup <model_setup>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.model_setup
+
+.. rubric:: Attributes
+
+================================   =======================================================
+
+Attribute                                                                          Summary
+
+================================   =======================================================
+:ref:`injection <injection_1>`     The injection parameters for the perforated wall model.
+
+:ref:`ninjections <ninjections>`                       The number of injection boundaries.
+
+:ref:`urf <urf>`                                           The explicit relaxation factor.
+
+================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.ninjections = 1
+   solver_session.settings.setup.boundary_conditions.perforated_wall.model_setup.urf = 1.0
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.angular_velocity.x, setup.models.discrete_phase.injections.<name>.initial_values.angular_velocity.x
+
+.. _x_5:
+
+x
+=
+
+.. _x_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`angular_velocity <angular_velocity>`.\ :ref:`x <x_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.x_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.angular_velocity.x = 1.0
+

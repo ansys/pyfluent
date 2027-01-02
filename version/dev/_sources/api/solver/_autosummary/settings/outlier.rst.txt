@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.outlier_method, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.outlier_method, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.iqr_constant, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.iqr_constant, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.std_constant, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.std_constant, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.mad_constant, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.mad_constant, solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.controlled_limits, solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.controlled_limits
+
+.. _outlier:
+
+outlier
+=======
+
+.. _outlier_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`diagnostics_tools <diagnostics_tools>`.\ :ref:`inspector <inspector>`.\ :ref:`outlier <outlier>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.outlier
+
+.. rubric:: Attributes
+
+============================================   ==================================================================================
+
+Attribute                                                                                                                 Summary
+
+============================================   ==================================================================================
+:ref:`controlled_limits <controlled_limits>`                        Enable controlled-limits outlier filtering during inspection.
+
+:ref:`iqr_constant <iqr_constant>`                                           Constant multiplier for IQR-based outlier detection.
+
+:ref:`mad_constant <mad_constant>`                                           Constant multiplier for MAD-based outlier detection.
+
+:ref:`outlier_method <outlier_method>`         Statistical outlier detection method: 0=Off, 1=IQR, 2=STD, 3=Quality Based, 4=MAD.
+
+:ref:`std_constant <std_constant>`                            Constant multiplier for standard deviation-based outlier detection.
+
+============================================   ==================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.controlled_limits = True
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.iqr_constant = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.mad_constant = 1.0
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.outlier_method = "name"
+   solver_session.settings.solution.methods.stabilization_tools.diagnostics_tools.inspector.outlier.std_constant = 1.0
+

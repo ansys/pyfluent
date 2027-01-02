@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_legacy, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_legacy, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_vof_correction, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_vof_correction, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_freq_correction, solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_freq_correction
+
+.. _turbulent_interaction_troshko_hassan:
+
+turbulent_interaction_troshko_hassan
+====================================
+
+.. _turbulent_interaction_troshko_hassan_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`interphase_interactions <interphase_interactions>`.\ :ref:`turbulence_interaction <turbulence_interaction_1>`.\ :ref:`turbulent_interaction_troshko_hassan <turbulent_interaction_troshko_hassan>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulent_interaction_troshko_hassan
+
+.. rubric:: Attributes
+
+================================================   =======================================================================================================================
+
+Attribute                                                                                                                                                          Summary
+
+================================================   =======================================================================================================================
+:ref:`t_h_freq_correction <t_h_freq_correction>`     Applying the frequency correction to the Troshko-Hassan model in cases with the non-critical heat flux boiling model.
+
+:ref:`t_h_legacy <t_h_legacy>`                                                        Switching between the legacy and updated implementation of the Troshko-Hassan model.
+
+:ref:`t_h_vof_correction <t_h_vof_correction>`     Applying the volume fraction correction to the Troshko-Hassan model in cases with the dispersed-phase turbulence model.
+
+================================================   =======================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_freq_correction = True
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_legacy = True
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulence_interaction.turbulent_interaction_troshko_hassan.t_h_vof_correction = True
+

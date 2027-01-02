@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.delete, setup.mesh_interfaces.delete
+
+.. _delete_4:
+
+delete
+======
+
+.. _delete_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`delete <delete_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_4
+
+.. rubric:: Arguments
+
+=====================   ==================================
+
+Argument                                           Summary
+
+=====================   ==================================
+:ref:`name <name_30>`   Mesh interface name to be deleted.
+
+=====================   ==================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.delete(name="name")
+

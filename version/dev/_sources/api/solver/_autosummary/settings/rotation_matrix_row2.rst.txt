@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row2, setup.profiles.orient_profile.rotation_matrix_row2
+
+.. _rotation_matrix_row2:
+
+rotation_matrix_row2
+====================
+
+.. _rotation_matrix_row2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`orient_profile <orient_profile>`.\ :ref:`rotation_matrix_row2 <rotation_matrix_row2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotation_matrix_row2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.orient_profile.rotation_matrix_row2 = [1.0]
+

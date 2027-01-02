@@ -1,0 +1,80 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>, setup.physics.boundaries.recirculation_inlet.<name>, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.name, setup.physics.boundaries.recirculation_inlet.<name>.name, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.volume, setup.physics.boundaries.recirculation_inlet.<name>.volume, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.locations, setup.physics.boundaries.recirculation_inlet.<name>.locations, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet, setup.physics.boundaries.recirculation_inlet.<name>.recirculation_inlet, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.geometry, setup.physics.boundaries.recirculation_inlet.<name>.geometry, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.phase, setup.physics.boundaries.recirculation_inlet.<name>.phase, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.netm_solid_wall, setup.physics.boundaries.recirculation_inlet.<name>.netm_solid_wall
+
+.. _recirculation_inlet_item:
+
+recirculation_inlet_item
+========================
+
+.. _recirculation_inlet_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`recirculation_inlet <recirculation_inlet>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.recirculation_inlet_item
+
+.. rubric:: Attributes
+
+==================================================   =================================================================
+
+Attribute                                                                                                      Summary
+
+==================================================   =================================================================
+:ref:`geometry <geometry_8>`                                    Allows to change geometry model variables or settings.
+
+:ref:`locations <locations_2>`                                                                    Input location name.
+
+:ref:`name <name_5>`                                                                               Name of the object.
+
+:ref:`netm_solid_wall <netm_solid_wall>`                                          Define settings for NETM solid wall.
+
+:ref:`phase <phase_26>`                                                             Domain name to define settings on.
+
+:ref:`recirculation_inlet <recirculation_inlet_1>`   Allows to change recirculation-inlet model variables or settings.
+
+:ref:`volume <volume_1>`                                         Boudary object is associated with this volume object.
+
+==================================================   =================================================================
+
+.. rubric:: Methods
+
+==================================   ===========================================
+
+Method                                                                   Summary
+
+==================================   ===========================================
+:ref:`display <display_6>`                               Display physics object.
+
+:ref:`set_location <set_location>`                          Input location name.
+
+:ref:`set_type <set_type_3>`                  Change the type for this boundary.
+
+:ref:`split <split_1>`               Input boundary and location names to split.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].locations = ["name"]
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].name = "name"
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].volume = "name"
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].display()
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].set_location(locations=["name"])
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].set_type(type="axis")
+
+   solver_session.settings.setup.physics.boundaries.recirculation_inlet["name"].split(name="name", locations=["name"])
+

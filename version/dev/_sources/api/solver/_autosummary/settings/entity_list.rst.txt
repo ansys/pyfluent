@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _entity_list:
+
+entity_list
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.entity_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # parameter_type: one of: volume-heat, face-heat, face-temperature, output-cell-group, output-face-group, output-surface-group, output-point-group, output-report-definition-group, svd-rom-zones
+   solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool.add_rom_parameter(parameter_type="volume-heat", entity_list=["name"], group_value=1.0, individual_or_group=True, individual_value=True, value_list=[1.0], allow_profile=True, profile_file_name="file-name")
+

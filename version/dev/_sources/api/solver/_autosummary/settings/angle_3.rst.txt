@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.periodicity.angle, setup.physics.interfaces.<name>.periodicity.angle
+
+.. _angle_3:
+
+angle
+=====
+
+.. _angle_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`periodicity <periodicity>`.\ :ref:`angle <angle_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.angle_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].periodicity.angle = 1.0
+

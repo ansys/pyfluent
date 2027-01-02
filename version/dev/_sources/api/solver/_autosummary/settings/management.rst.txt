@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management, design.optimizer.turbulence_model_design_tool.model.management, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.management, design.gradient_based.optimizer.turbulence_model_design_tool.model.management
+
+.. _management:
+
+management
+==========
+
+.. _management_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`management <management>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`management <management>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.management
+
+.. rubric:: Methods
+
+========================================   ========================================================================================
+
+Method                                                                                                                      Summary
+
+========================================   ========================================================================================
+:ref:`clear_model <clear_model>`                                                                 Initialize the model coefficients.
+
+:ref:`export_model <export_model_1>`                                             Write the model setting and coefficient to a file.
+
+:ref:`import_model <import_model>`                                             Read the model setting and coefficients from a file.
+
+:ref:`validate_models <validate_models>`   Validate neural network models by running simulations and comparing objective functions.
+
+========================================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <management_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management.clear_model()
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management.export_model(file_name="file-name")
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management.import_model(file_name="file-name")
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management.validate_models(model_prefix="name", case_file="case.cas.h5", flow_iterations=1, reload_case=True, save_case=True)
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management = "name"
+

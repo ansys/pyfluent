@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.report_files.<name>.itr_index, solution.monitor.report_files.<name>.itr_index
+
+.. _itr_index:
+
+itr_index
+=========
+
+.. _itr_index_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_files <report_files>`\ ``["name"]``.\ :ref:`itr_index <itr_index>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.itr_index
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.report_files["name"].itr_index = "name"
+

@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.volumes, setup.physics.volumes, solver_session.settings.setup.physics.volumes.fluid, setup.physics.volumes.fluid, solver_session.settings.setup.physics.volumes.solid, setup.physics.volumes.solid
+
+.. _volumes:
+
+volumes
+=======
+
+.. _volumes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volumes
+
+.. rubric:: Attributes
+
+======================   ============
+
+Attribute                     Summary
+
+======================   ============
+:ref:`fluid <fluid_2>`   Thread-type.
+
+:ref:`solid <solid_3>`   Thread-type.
+
+======================   ============
+
+.. rubric:: Methods
+
+==================================   ========================================
+
+Method                                                                Summary
+
+==================================   ========================================
+:ref:`create <create_4>`                                   Create new volume.
+
+:ref:`list_physics <list_physics>`                   List volume information.
+
+:ref:`set_type <set_type>`           Input volume name(s) to change its type.
+
+==================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # type: one of: axis, degassing, exhaust-fan, fan, fluid, geometry, inlet-vent, intake-fan, interface, interior, mass-flow-inlet, mass-flow-outlet, network, network-end, outflow, outlet-vent, overset, periodic, porous-jump, pressure-far-field, pressure-inlet, pressure-outlet, radiator, rans-les-interface, recirculation-inlet, recirculation-outlet, shadow, solid, symmetry, velocity-inlet, wall
+   solver_session.settings.setup.physics.volumes.create(name="name", type="axis", locations=["name"])
+
+   solver_session.settings.setup.physics.volumes.list_physics()
+
+   # type: one of: fluid, solid
+   solver_session.settings.setup.physics.volumes.set_type(volume_names=["name"], type="fluid")
+

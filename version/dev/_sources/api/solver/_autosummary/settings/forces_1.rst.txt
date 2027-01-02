@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.forces, results.report.forces
+
+.. _forces_1:
+
+forces
+======
+
+.. _forces_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`forces <forces_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.forces_1
+
+.. rubric:: Arguments
+
+================================================   ============================================================
+
+Argument                                                                                                Summary
+
+================================================   ============================================================
+:ref:`append_data <append_data>`                             Specifies whether to append data to existing file.
+
+:ref:`coordinate_value <coordinate_value>`                                                The coordinate value.
+
+:ref:`direction_vector <direction_vector_3>`                        The XYZ components of the direction vector.
+
+:ref:`domain <domain_2>`                                                                            The domain.
+
+:ref:`file_name <file_name_27>`                                          The name you want the file saved with.
+
+:ref:`locations <locations>`                                                                        The object.
+
+:ref:`momentum_axis <momentum_axis>`                                     The XYZ components of the moment axis.
+
+:ref:`momentum_center <momentum_center>`                              The XYZ coordinates of the moment center.
+
+:ref:`option <option_87>`                          The type of report (Forces, Moments, or Center of Pressure).
+
+:ref:`pressure_coordinate <pressure_coordinate>`   The line on which the center of pressure will be calculated.
+
+:ref:`wall_zones <wall_zones_2>`                                                           Wall zone name list.
+
+:ref:`write_to_file <write_to_file_4>`                                    Specifies whether to write to a file.
+
+================================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # option: one of: forces, moments, center-of-pressure
+   # pressure_coordinate: one of: x, y, z
+   solver_session.settings.results.report.forces(option="forces", domain="name", locations="name", wall_zones=["name"], direction_vector=[1.0], momentum_center=[1.0], momentum_axis=[1.0], pressure_coordinate="x", coordinate_value=1.0, write_to_file=True, file_name="file-name", append_data=True)
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.compute, solution.report_definitions.compute
+
+.. _compute_3:
+
+compute
+=======
+
+.. _compute_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`compute <compute_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_3
+
+.. rubric:: Arguments
+
+================================   ========================================================
+
+Argument                                                                            Summary
+
+================================   ========================================================
+:ref:`report_defs <report_defs>`   Compute the net value of the selected report definition.
+
+================================   ========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.compute(report_defs=["name"])
+

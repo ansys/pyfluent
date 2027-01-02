@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.custom_field_functions.<name>.custom_field_function, results.custom_field_functions.<name>.custom_field_function
+
+.. _custom_field_function_1:
+
+custom_field_function
+=====================
+
+.. _custom_field_function_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`custom_field_functions <custom_field_functions_1>`\ ``["name"]``.\ :ref:`custom_field_function <custom_field_function_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.custom_field_function_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.custom_field_functions["name"].custom_field_function = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.list_all, setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.list_all
+
+.. _list_all:
+
+list_all
+========
+
+.. _list_all_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`energy <energy>`.\ :ref:`two_temperature <two_temperature>`.\ :ref:`translational_vibrational_energy_relaxation <translational_vibrational_energy_relaxation>`.\ :ref:`expert <expert>`.\ :ref:`list_all <list_all>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_all
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.energy.two_temperature.translational_vibrational_energy_relaxation.expert.list_all()
+

@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.turbulent_prandtl_numbers, setup.models.turbulence.options.turbulent_prandtl_numbers, solver_session.settings.setup.models.turbulence.options.turbulent_prandtl_numbers.energy_prandtl_number, setup.models.turbulence.options.turbulent_prandtl_numbers.energy_prandtl_number, solver_session.settings.setup.models.turbulence.options.turbulent_prandtl_numbers.wall_prandtl_number, setup.models.turbulence.options.turbulent_prandtl_numbers.wall_prandtl_number, solver_session.settings.setup.models.turbulence.options.turbulent_prandtl_numbers.turbulent_schmidt_number, setup.models.turbulence.options.turbulent_prandtl_numbers.turbulent_schmidt_number
+
+.. _turbulent_prandtl_numbers:
+
+turbulent_prandtl_numbers
+=========================
+
+.. _turbulent_prandtl_numbers_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`turbulent_prandtl_numbers <turbulent_prandtl_numbers>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulent_prandtl_numbers
+
+.. rubric:: Attributes
+
+==========================================================   =============================
+
+Attribute                                                                          Summary
+
+==========================================================   =============================
+:ref:`energy_prandtl_number <energy_prandtl_number>`            The energy Prandtl number.
+
+:ref:`turbulent_schmidt_number <turbulent_schmidt_number>`   The turbulent Schmidt number.
+
+:ref:`wall_prandtl_number <wall_prandtl_number>`                  The wall Prandtl number.
+
+==========================================================   =============================
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.recreate, setup.cell_zone_conditions.wrapped_solid.<name>.regions.recreate
+
+.. _recreate:
+
+recreate
+========
+
+.. _recreate_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`wrapped_solid <wrapped_solid>`\ ``["name"]``.\ :ref:`regions <regions>`.\ :ref:`recreate <recreate>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.recreate
+
+.. rubric:: Arguments
+
+==========================================   ===========================================================================
+
+Argument                                                                                                         Summary
+
+==========================================   ===========================================================================
+:ref:`creation_method <creation_method_1>`   Specifies whether solid regions are recreated one-per-part or one-per-body.
+
+==========================================   ===========================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions.recreate(creation_method="name")
+

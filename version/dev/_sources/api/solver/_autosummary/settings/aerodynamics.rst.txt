@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics, mesh.adapt.predefined_criteria.aerodynamics, solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.shock_indicator, mesh.adapt.predefined_criteria.aerodynamics.shock_indicator, solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based, mesh.adapt.predefined_criteria.aerodynamics.error_based
+
+.. _aerodynamics:
+
+aerodynamics
+============
+
+.. _aerodynamics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`predefined_criteria <predefined_criteria>`.\ :ref:`aerodynamics <aerodynamics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.aerodynamics
+
+.. rubric:: Attributes
+
+========================================   ===============================================
+
+Attribute                                                                          Summary
+
+========================================   ===============================================
+:ref:`error_based <error_based>`               The error-based predefined criteria object.
+
+:ref:`shock_indicator <shock_indicator>`   The shock-indicator predefined criteria object.
+
+========================================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.error_based = "name"
+   solver_session.settings.mesh.adapt.predefined_criteria.aerodynamics.shock_indicator = "name"
+

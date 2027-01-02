@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.continue_strategy_execution, solution.calculation_activity.case_modification.continue_strategy_execution
+
+.. _continue_strategy_execution:
+
+continue_strategy_execution
+===========================
+
+.. _continue_strategy_execution_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`continue_strategy_execution <continue_strategy_execution>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.continue_strategy_execution
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.case_modification.continue_strategy_execution()
+

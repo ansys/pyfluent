@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.server.grpc, server.grpc
+
+.. _grpc:
+
+grpc
+====
+
+.. _grpc_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`server <server>`.\ :ref:`grpc <grpc>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.grpc
+
+.. rubric:: Methods
+
+========================================================   ======================================
+
+Method                                                                                    Summary
+
+========================================================   ======================================
+:ref:`print_address <print_address>`                                   Print gRPC server address.
+
+:ref:`print_connected_clients <print_connected_clients>`   Print connected gRPC client addresses.
+
+:ref:`start <start_1>`                                                         Start gRPC server.
+
+:ref:`stop <stop_1>`                                                        Shutdown gRPC server.
+
+:ref:`write_or_reset_info <write_or_reset_info>`                 Write or reset gRPC server file.
+
+========================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.server.grpc.print_address()
+
+   solver_session.settings.server.grpc.print_connected_clients()
+
+   solver_session.settings.server.grpc.start(file_name="file-name")
+
+   solver_session.settings.server.grpc.stop()
+
+   solver_session.settings.server.grpc.write_or_reset_info(file_name="file-name", reset_info=True)
+
+   solver_session.settings.server.grpc = "name"
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.clear_all_particles, setup.models.discrete_phase.general_settings.unsteady_tracking.clear_all_particles, solver_session.settings.setup.models.discrete_phase.clear_all_particles, setup.models.discrete_phase.clear_all_particles
+
+.. _clear_all_particles:
+
+clear_all_particles
+===================
+
+.. _clear_all_particles_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`.\ :ref:`unsteady_tracking <unsteady_tracking>`.\ :ref:`clear_all_particles <clear_all_particles>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`clear_all_particles <clear_all_particles>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.clear_all_particles
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <clear_all_particles_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.clear_all_particles()
+

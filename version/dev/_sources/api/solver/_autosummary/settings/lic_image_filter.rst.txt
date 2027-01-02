@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.lic.<name>.lic_image_filter, results.graphics.lic.<name>.lic_image_filter, solver_session.settings.results.graphics.olic.<name>.lic_image_filter, results.graphics.olic.<name>.lic_image_filter
+
+.. _lic_image_filter:
+
+lic_image_filter
+================
+
+.. _lic_image_filter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`lic <lic>`\ ``["name"]``.\ :ref:`lic_image_filter <lic_image_filter>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`olic <olic>`\ ``["name"]``.\ :ref:`lic_image_filter <lic_image_filter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.lic_image_filter
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <lic_image_filter_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.lic["name"].lic_image_filter = "None"  # one of: None, Mild Sharpen, Strong Sharpen, Mild Emboss, Strong Emboss
+

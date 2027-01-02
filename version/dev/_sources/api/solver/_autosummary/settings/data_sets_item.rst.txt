@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>, solution.run_calculation.data_sampling_options.data_sets.<name>, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.zones, solution.run_calculation.data_sampling_options.data_sets.<name>.zones, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.location, solution.run_calculation.data_sampling_options.data_sets.<name>.location, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.min, solution.run_calculation.data_sampling_options.data_sets.<name>.min, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.max, solution.run_calculation.data_sampling_options.data_sets.<name>.max, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.mean, solution.run_calculation.data_sampling_options.data_sets.<name>.mean, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.rmse, solution.run_calculation.data_sampling_options.data_sets.<name>.rmse, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.moving_average, solution.run_calculation.data_sampling_options.data_sets.<name>.moving_average, solver_session.settings.solution.run_calculation.data_sampling_options.data_sets.<name>.average_over, solution.run_calculation.data_sampling_options.data_sets.<name>.average_over
+
+.. _data_sets_item:
+
+data_sets_item
+==============
+
+.. _data_sets_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling_options <data_sampling_options>`.\ :ref:`data_sets <data_sets>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.data_sets_item
+
+.. rubric:: Attributes
+
+======================================   ================================================
+
+Attribute                                                                         Summary
+
+======================================   ================================================
+:ref:`average_over <average_over_1>`        Number of data-points used in moving average.
+
+:ref:`location <location_4>`                                                  The object.
+
+:ref:`max <max_2>`                                Enable/disable computing maximum value.
+
+:ref:`mean <mean>`                                   Enable/disable computing mean value.
+
+:ref:`min <min_2>`                                Enable/disable computing minimum value.
+
+:ref:`moving_average <moving_average>`           Enable/disable computing moving average.
+
+:ref:`rmse <rmse>`                       Enable/disable computing root mean square error.
+
+:ref:`zones <zones_7>`                                                    Zone name list.
+
+======================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].average_over = 1
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].max = True
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].mean = True
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].min = True
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].moving_average = True
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].rmse = True
+   solver_session.settings.solution.run_calculation.data_sampling_options.data_sets["name"].zones = ["name"]
+

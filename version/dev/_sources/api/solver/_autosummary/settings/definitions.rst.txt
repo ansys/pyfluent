@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions, design.observables.definitions, solver_session.settings.design.observables.definitions.force, design.observables.definitions.force, solver_session.settings.design.observables.definitions.moment_of_force, design.observables.definitions.moment_of_force, solver_session.settings.design.observables.definitions.swirl, design.observables.definitions.swirl, solver_session.settings.design.observables.definitions.pressure_drop, design.observables.definitions.pressure_drop, solver_session.settings.design.observables.definitions.ratio, design.observables.definitions.ratio, solver_session.settings.design.observables.definitions.product, design.observables.definitions.product, solver_session.settings.design.observables.definitions.quadratic_penalty, design.observables.definitions.quadratic_penalty, solver_session.settings.design.observables.definitions.linear_combination, design.observables.definitions.linear_combination, solver_session.settings.design.observables.definitions.arithmetic_average, design.observables.definitions.arithmetic_average, solver_session.settings.design.observables.definitions.mean_variance, design.observables.definitions.mean_variance, solver_session.settings.design.observables.definitions.unary_operation, design.observables.definitions.unary_operation, solver_session.settings.design.observables.definitions.fixed_value, design.observables.definitions.fixed_value, solver_session.settings.design.observables.definitions.surface_integral, design.observables.definitions.surface_integral, solver_session.settings.design.observables.definitions.volume_integral, design.observables.definitions.volume_integral, solver_session.settings.design.gradient_based.observables.definitions, design.gradient_based.observables.definitions, solver_session.settings.design.gradient_based.observables.definitions.force, design.gradient_based.observables.definitions.force, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force, design.gradient_based.observables.definitions.moment_of_force, solver_session.settings.design.gradient_based.observables.definitions.swirl, design.gradient_based.observables.definitions.swirl, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop, design.gradient_based.observables.definitions.pressure_drop, solver_session.settings.design.gradient_based.observables.definitions.ratio, design.gradient_based.observables.definitions.ratio, solver_session.settings.design.gradient_based.observables.definitions.product, design.gradient_based.observables.definitions.product, solver_session.settings.design.gradient_based.observables.definitions.quadratic_penalty, design.gradient_based.observables.definitions.quadratic_penalty, solver_session.settings.design.gradient_based.observables.definitions.linear_combination, design.gradient_based.observables.definitions.linear_combination, solver_session.settings.design.gradient_based.observables.definitions.arithmetic_average, design.gradient_based.observables.definitions.arithmetic_average, solver_session.settings.design.gradient_based.observables.definitions.mean_variance, design.gradient_based.observables.definitions.mean_variance, solver_session.settings.design.gradient_based.observables.definitions.unary_operation, design.gradient_based.observables.definitions.unary_operation, solver_session.settings.design.gradient_based.observables.definitions.fixed_value, design.gradient_based.observables.definitions.fixed_value, solver_session.settings.design.gradient_based.observables.definitions.surface_integral, design.gradient_based.observables.definitions.surface_integral, solver_session.settings.design.gradient_based.observables.definitions.volume_integral, design.gradient_based.observables.definitions.volume_integral
+
+.. _definitions:
+
+definitions
+===========
+
+.. _definitions_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.definitions
+
+.. rubric:: Attributes
+
+==============================================   ==========================================
+
+Attribute                                                                           Summary
+
+==============================================   ==========================================
+:ref:`arithmetic_average <arithmetic_average>`   Arithmetic average observable definitions.
+
+:ref:`fixed_value <fixed_value>`                        Fixed value observable definitions.
+
+:ref:`force <force_1>`                                        Force observable definitions.
+
+:ref:`linear_combination <linear_combination>`   Linear combination observable definitions.
+
+:ref:`mean_variance <mean_variance>`                  Mean-variance observable definitions.
+
+:ref:`moment_of_force <moment_of_force>`            Moment of force observable definitions.
+
+:ref:`pressure_drop <pressure_drop_1>`                Pressure drop observable definitions.
+
+:ref:`product <product>`                                    Product observable definitions.
+
+:ref:`quadratic_penalty <quadratic_penalty>`      Quadratic penalty observable definitions.
+
+:ref:`ratio <ratio_2>`                                        Ratio observable definitions.
+
+:ref:`surface_integral <surface_integral>`         Surface integral observable definitions.
+
+:ref:`swirl <swirl>`                                          Swirl observable definitions.
+
+:ref:`unary_operation <unary_operation>`            Unary operation observable definitions.
+
+:ref:`volume_integral <volume_integral_1>`          Volume integral observable definitions.
+
+==============================================   ==========================================
+

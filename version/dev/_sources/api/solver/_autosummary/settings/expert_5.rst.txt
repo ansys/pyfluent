@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.gap_model.advanced_options.expert, setup.gap_model.advanced_options.expert
+
+.. _expert_5:
+
+expert
+======
+
+.. _expert_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`gap_model <gap_model>`.\ :ref:`advanced_options <advanced_options>`.\ :ref:`expert <expert_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_5
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.gap_model.advanced_options.expert = True
+

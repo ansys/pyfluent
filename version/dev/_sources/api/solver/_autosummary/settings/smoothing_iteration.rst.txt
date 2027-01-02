@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _smoothing_iteration:
+
+smoothing_iteration
+===================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.smoothing_iteration
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.smooth_partition(smoothing_iteration=1)
+

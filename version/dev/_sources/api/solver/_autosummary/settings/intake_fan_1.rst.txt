@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.intake_fan, setup.boundary_conditions.intake_fan
+
+.. _intake_fan_1:
+
+intake_fan
+==========
+
+.. _intake_fan_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`intake_fan <intake_fan_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.intake_fan_1
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.boundary_conditions.intake_fan.get_object_names()
+   solver_session.settings.setup.boundary_conditions.intake_fan["name"]
+

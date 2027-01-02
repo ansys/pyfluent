@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement, setup.models.discrete_phase.physical_models.volume_displacement, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.enabled, setup.models.discrete_phase.physical_models.volume_displacement.enabled, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.max_particle_phase_volume_fraction, setup.models.discrete_phase.physical_models.volume_displacement.max_particle_phase_volume_fraction, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.drag_scaling_enabled, setup.models.discrete_phase.physical_models.volume_displacement.drag_scaling_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.momentum_source_scaling_enabled, setup.models.discrete_phase.physical_models.volume_displacement.momentum_source_scaling_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.other_source_scaling_enabled, setup.models.discrete_phase.physical_models.volume_displacement.other_source_scaling_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.source_scaling_min_particle_phase_volume_fraction, setup.models.discrete_phase.physical_models.volume_displacement.source_scaling_min_particle_phase_volume_fraction
+
+.. _volume_displacement:
+
+volume_displacement
+===================
+
+.. _volume_displacement_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`volume_displacement <volume_displacement>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.volume_displacement
+
+.. rubric:: Attributes
+
+============================================================================================================   ==================================================================================================
+
+Attribute                                                                                                                                                                                                 Summary
+
+============================================================================================================   ==================================================================================================
+:ref:`drag_scaling_enabled <drag_scaling_enabled>`                                                                                                     Scales drag coefficient based on particle volume fraction.
+
+:ref:`enabled <enabled_11>`                                                                                                                                     Accounts for fluid volume displaced by particles.
+
+:ref:`max_particle_phase_volume_fraction <max_particle_phase_volume_fraction>`                                             Sets the maximum particle volume fraction used in the continuous phase (default 0.95).
+
+:ref:`momentum_source_scaling_enabled <momentum_source_scaling_enabled>`                                                                          Scales momentum source terms based on particle volume fraction.
+
+:ref:`other_source_scaling_enabled <other_source_scaling_enabled>`                                                                                   Scales other source terms based on particle volume fraction.
+
+:ref:`source_scaling_min_particle_phase_volume_fraction <source_scaling_min_particle_phase_volume_fraction>`   Sets the minimum particle volume fraction threshold below which DPM source scaling is not applied.
+
+============================================================================================================   ==================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.drag_scaling_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.max_particle_phase_volume_fraction = 1.0
+   solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.momentum_source_scaling_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.other_source_scaling_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.volume_displacement.source_scaling_min_particle_phase_volume_fraction = 1.0
+

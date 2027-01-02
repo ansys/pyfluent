@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _abbreviate_types:
+
+abbreviate_types
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.abbreviate_types
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.rename_by_adjacency(zone_name=["name"], abbreviate_types=True, exclude=True)
+

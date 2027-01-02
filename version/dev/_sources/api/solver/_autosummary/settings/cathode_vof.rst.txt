@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.p2d_model_settings.cathode_vof, setup.models.battery.p2d_model_settings.cathode_vof
+
+.. _cathode_vof:
+
+cathode_vof
+===========
+
+.. _cathode_vof_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_vof <cathode_vof>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cathode_vof
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.p2d_model_settings.cathode_vof = 1.0
+

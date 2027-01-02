@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_option.option_settings, setup.models.battery.solution_option.option_settings, solver_session.settings.setup.models.battery.solution_option.option_settings.joule_heat_in_passive_zone, setup.models.battery.solution_option.option_settings.joule_heat_in_passive_zone, solver_session.settings.setup.models.battery.solution_option.option_settings.joule_heat_in_active_zone, setup.models.battery.solution_option.option_settings.joule_heat_in_active_zone, solver_session.settings.setup.models.battery.solution_option.option_settings.echem_heat_enabled, setup.models.battery.solution_option.option_settings.echem_heat_enabled, solver_session.settings.setup.models.battery.solution_option.option_settings.number_substeps, setup.models.battery.solution_option.option_settings.number_substeps, solver_session.settings.setup.models.battery.solution_option.option_settings.current_urf, setup.models.battery.solution_option.option_settings.current_urf, solver_session.settings.setup.models.battery.solution_option.option_settings.voltage_correction_urf, setup.models.battery.solution_option.option_settings.voltage_correction_urf, solver_session.settings.setup.models.battery.solution_option.option_settings.q_correct_enabled, setup.models.battery.solution_option.option_settings.q_correct_enabled, solver_session.settings.setup.models.battery.solution_option.option_settings.heat_correct_table, setup.models.battery.solution_option.option_settings.heat_correct_table, solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat, setup.models.battery.solution_option.option_settings.entropic_heat
+
+.. _option_settings:
+
+option_settings
+===============
+
+.. _option_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_option <solution_option>`.\ :ref:`option_settings <option_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_settings
+
+.. rubric:: Attributes
+
+==============================================================   =====================================================
+
+Attribute                                                                                                      Summary
+
+==============================================================   =====================================================
+:ref:`current_urf <current_urf>`                                 Under-relaxation factor for exchange current density.
+
+:ref:`echem_heat_enabled <echem_heat_enabled>`                                              Enable E-chem heat source.
+
+:ref:`entropic_heat <entropic_heat>`                                            Define entropic heat related settings.
+
+:ref:`heat_correct_table <heat_correct_table>`                            Data table for heat release rate correction.
+
+:ref:`joule_heat_in_active_zone <joule_heat_in_active_zone>`                 Enable Joule heat source in active zones.
+
+:ref:`joule_heat_in_passive_zone <joule_heat_in_passive_zone>`              Enable Joule heat source in passive zones.
+
+:ref:`number_substeps <number_substeps>`                                    E-chem model sub-steps in a CFD time step.
+
+:ref:`q_correct_enabled <q_correct_enabled>`                                             Correcting heat release rate.
+
+:ref:`voltage_correction_urf <voltage_correction_urf>`                     Voltage correction under-relaxation factor.
+
+==============================================================   =====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.solution_option.option_settings.current_urf = 1.0
+   solver_session.settings.setup.models.battery.solution_option.option_settings.echem_heat_enabled = True
+   solver_session.settings.setup.models.battery.solution_option.option_settings.joule_heat_in_active_zone = True
+   solver_session.settings.setup.models.battery.solution_option.option_settings.joule_heat_in_passive_zone = True
+   solver_session.settings.setup.models.battery.solution_option.option_settings.number_substeps = 1
+   solver_session.settings.setup.models.battery.solution_option.option_settings.q_correct_enabled = True
+   solver_session.settings.setup.models.battery.solution_option.option_settings.voltage_correction_urf = 1.0
+

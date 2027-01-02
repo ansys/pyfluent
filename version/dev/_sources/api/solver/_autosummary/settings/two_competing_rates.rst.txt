@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.first_rate, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.second_rate, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates.second_rate
+
+.. _two_competing_rates:
+
+two_competing_rates
+===================
+
+.. _two_competing_rates_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`devolatilization_model <devolatilization_model>`.\ :ref:`two_competing_rates <two_competing_rates>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.two_competing_rates
+
+.. rubric:: Attributes
+
+================================   =====================
+
+Attribute                                        Summary
+
+================================   =====================
+:ref:`first_rate <first_rate>`      First rate settings.
+
+:ref:`second_rate <second_rate>`   Second rate settings.
+
+================================   =====================
+

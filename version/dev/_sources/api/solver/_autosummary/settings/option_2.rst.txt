@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.multi_layer_refinement.type.option, mesh.adapt.multi_layer_refinement.type.option, solver_session.settings.mesh.geometry.<name>.type.primitive.option, mesh.geometry.<name>.type.primitive.option, solver_session.settings.solution.cell_registers.<name>.type.volume.option, solution.cell_registers.<name>.type.volume.option, solver_session.settings.results.graphics.mesh.<name>.coloring.automatic.option, results.graphics.mesh.<name>.coloring.automatic.option, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.options.option, results.graphics.particle_track.<name>.filter_settings.options.option, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.option, results.plot.xy_plot.<name>.plot_direction.option, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.curve_length.option, results.plot.xy_plot.<name>.plot_direction.curve_length.option
+
+.. _option_2:
+
+option
+======
+
+.. _option_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`multi_layer_refinement <multi_layer_refinement>`.\ :ref:`type <type_2>`.\ :ref:`option <option_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`geometry <geometry_1>`\ ``["name"]``.\ :ref:`type <type_3>`.\ :ref:`primitive <primitive>`.\ :ref:`option <option_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`volume <volume_4>`.\ :ref:`option <option_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`coloring <coloring>`.\ :ref:`automatic <automatic>`.\ :ref:`option <option_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`filter_settings <filter_settings>`.\ :ref:`options <options_22>`.\ :ref:`option <option_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`plot_direction <plot_direction_1>`.\ :ref:`option <option_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`plot_direction <plot_direction_1>`.\ :ref:`curve_length <curve_length_1>`.\ :ref:`option <option_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <option_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.multi_layer_refinement.type.option = "name"
+

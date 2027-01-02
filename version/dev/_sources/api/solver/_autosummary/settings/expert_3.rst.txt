@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.parallel.expert, setup.models.discrete_phase.parallel.expert, solver_session.settings.setup.models.discrete_phase.parallel.expert.parallel_verbosity_level, setup.models.discrete_phase.parallel.expert.parallel_verbosity_level, solver_session.settings.setup.models.discrete_phase.parallel.expert.crossover_tolerance, setup.models.discrete_phase.parallel.expert.crossover_tolerance
+
+.. _expert_3:
+
+expert
+======
+
+.. _expert_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`parallel <parallel_1>`.\ :ref:`expert <expert_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_3
+
+.. rubric:: Attributes
+
+==========================================================   ==========================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                       Summary
+
+==========================================================   ==========================================================================================================================================================================================================================
+:ref:`crossover_tolerance <crossover_tolerance>`             Controls relocation after partition crossing (0 = no shift, 1 = move to cell center). Increase if particles get lost at partition boundaries. Only applicable for legacy "standard" tracking not high-resolution tracking.
+
+:ref:`parallel_verbosity_level <parallel_verbosity_level>`                                                          Sets the verbosity level for parallel DPM tracking diagnostics output. Primarily for debugging parallel tracking behavior; not recommended for routine simulations.
+
+==========================================================   ==========================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.parallel.expert.crossover_tolerance = 1.0
+   solver_session.settings.setup.models.discrete_phase.parallel.expert.parallel_verbosity_level = 1
+

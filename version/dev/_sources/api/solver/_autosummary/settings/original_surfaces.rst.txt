@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _original_surfaces:
+
+original_surfaces
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.original_surfaces
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_surfaces["name"].display_imported_surfaces(original_surfaces=["name"], imported_surfaces=["name"])
+

@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.parametric_project, file.parametric_project
+
+.. _parametric_project:
+
+parametric_project
+==================
+
+.. _parametric_project_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`parametric_project <parametric_project>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parametric_project
+
+.. rubric:: Methods
+
+==================================   ===================
+
+Method                                           Summary
+
+==================================   ===================
+:ref:`archive <archive>`                Archive Project.
+
+:ref:`new <new>`                     Create New Project.
+
+:ref:`open <open>`                         Open project.
+
+:ref:`save <save>`                         Save Project.
+
+:ref:`save_as <save_as>`                Save As Project.
+
+:ref:`save_as_copy <save_as_copy>`      Save As Project.
+
+==================================   ===================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.parametric_project.archive(archive_name="file-name")
+
+   solver_session.settings.file.parametric_project.new(project_file_name="file-name")
+
+   solver_session.settings.file.parametric_project.open(project_file_name="file-name", load_case=True)
+
+   solver_session.settings.file.parametric_project.save()
+
+   solver_session.settings.file.parametric_project.save_as(project_file_name="file-name")
+
+   solver_session.settings.file.parametric_project.save_as_copy(project_file_name="file-name", convert_to_managed=True)
+
+   solver_session.settings.file.parametric_project = "name"
+

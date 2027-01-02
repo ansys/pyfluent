@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.expert, setup.models.species.nox.expert, solver_session.settings.setup.models.species.nox.expert.include_additional_nox_species_equations, setup.models.species.nox.expert.include_additional_nox_species_equations, solver_session.settings.setup.models.species.nox.expert.no_species, setup.models.species.nox.expert.no_species, solver_session.settings.setup.models.species.nox.expert.hcn_species, setup.models.species.nox.expert.hcn_species, solver_session.settings.setup.models.species.nox.expert.nh3_species, setup.models.species.nox.expert.nh3_species, solver_session.settings.setup.models.species.nox.expert.n2o_species, setup.models.species.nox.expert.n2o_species, solver_session.settings.setup.models.species.nox.expert.urea_species, setup.models.species.nox.expert.urea_species, solver_session.settings.setup.models.species.nox.expert.hnco_species, setup.models.species.nox.expert.hnco_species, solver_session.settings.setup.models.species.nox.expert.nco_species, setup.models.species.nox.expert.nco_species
+
+.. _expert_2:
+
+expert
+======
+
+.. _expert_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`expert <expert_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_2
+
+.. rubric:: Attributes
+
+==========================================================================================   =================================================
+
+Attribute                                                                                                                              Summary
+
+==========================================================================================   =================================================
+:ref:`hcn_species <hcn_species>`                                                              Enable/disable additional hcn species equations.
+
+:ref:`hnco_species <hnco_species>`                                                           Enable/disable additional hnco species equations.
+
+:ref:`include_additional_nox_species_equations <include_additional_nox_species_equations>`    Enable/disable additional NOx species equations.
+
+:ref:`n2o_species <n2o_species>`                                                              Enable/disable additional n2o species equations.
+
+:ref:`nco_species <nco_species>`                                                              Enable/disable additional nco species equations.
+
+:ref:`nh3_species <nh3_species>`                                                              Enable/disable additional nh3 species equations.
+
+:ref:`no_species <no_species>`                                                                 Enable/disable additional no species equations.
+
+:ref:`urea_species <urea_species>`                                                             Enable/disable additional no species equations.
+
+==========================================================================================   =================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.expert.include_additional_nox_species_equations = True
+

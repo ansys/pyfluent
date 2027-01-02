@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.fmu_model_settings, setup.models.battery.fmu_model_settings, solver_session.settings.setup.models.battery.fmu_model_settings.energy_source_active, setup.models.battery.fmu_model_settings.energy_source_active, solver_session.settings.setup.models.battery.fmu_model_settings.tab_elec_current, setup.models.battery.fmu_model_settings.tab_elec_current
+
+.. _fmu_model_settings:
+
+fmu_model_settings
+==================
+
+.. _fmu_model_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`fmu_model_settings <fmu_model_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fmu_model_settings
+
+.. rubric:: Attributes
+
+====================================================   ====================================================
+
+Attribute                                                                                           Summary
+
+====================================================   ====================================================
+:ref:`energy_source_active <energy_source_active_1>`     Energy source for active zone in the FMU-coupling.
+
+:ref:`tab_elec_current <tab_elec_current_1>`           Electric current at terminal in FMU coupling method.
+
+====================================================   ====================================================
+

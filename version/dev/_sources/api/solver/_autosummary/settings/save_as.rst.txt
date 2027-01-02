@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.parametric_project.save_as, file.parametric_project.save_as
+
+.. _save_as:
+
+save_as
+=======
+
+.. _save_as_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`parametric_project <parametric_project>`.\ :ref:`save_as <save_as>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.save_as
+
+.. rubric:: Arguments
+
+==============================================   ============================================
+
+Argument                                                                              Summary
+
+==============================================   ============================================
+:ref:`project_file_name <project_file_name_2>`   The name of parametric project file to open.
+
+==============================================   ============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.parametric_project.save_as(project_file_name="file-name")
+

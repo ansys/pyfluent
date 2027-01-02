@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _name_28:
+
+name
+====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.name_28
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface.create_many_to_many_interfaces(name="name", zone1_list=["name"], zone2_list=["name"], mapped=True, enable_local_mapped_tolerance=True, use_local_edge_length_factor=True, local_relative_mapped_tolerance=1.0, local_absolute_mapped_tolerance=1.0, periodic=True, coupled=True, matching=True, static=True, ignore_area_difference=True)
+

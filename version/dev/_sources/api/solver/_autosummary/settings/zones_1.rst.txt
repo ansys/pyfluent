@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _zones_1:
+
+zones
+=====
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zones_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.zonal_phase_change(modify=True, zones=["name"], active_per_zone=["name"])
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.moss_brookes_non_coal.mbo_calpha, setup.models.species.soot.moss_brookes_non_coal.mbo_calpha
+
+.. _mbo_calpha:
+
+mbo_calpha
+==========
+
+.. _mbo_calpha_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`moss_brookes_non_coal <moss_brookes_non_coal>`.\ :ref:`mbo_calpha <mbo_calpha>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mbo_calpha
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.moss_brookes_non_coal.mbo_calpha = 1.0
+

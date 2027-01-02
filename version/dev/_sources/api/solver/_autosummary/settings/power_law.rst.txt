@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law, setup.materials.fluid.<name>.viscosity.power_law, solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.option, setup.materials.fluid.<name>.viscosity.power_law.option, solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.b, setup.materials.fluid.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.reference_viscosity, setup.materials.fluid.<name>.viscosity.power_law.reference_viscosity, solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.reference_temperature, setup.materials.fluid.<name>.viscosity.power_law.reference_temperature, solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.temperature_exponent, setup.materials.fluid.<name>.viscosity.power_law.temperature_exponent, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.b, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.reference_viscosity, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.reference_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.reference_temperature, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.temperature_exponent, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.temperature_exponent, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.option, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.b, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.reference_viscosity, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.reference_viscosity, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.reference_temperature, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.temperature_exponent, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.temperature_exponent, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law, setup.materials.mixture.<name>.viscosity.power_law, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.option, setup.materials.mixture.<name>.viscosity.power_law.option, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.b, setup.materials.mixture.<name>.viscosity.power_law.b, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.reference_viscosity, setup.materials.mixture.<name>.viscosity.power_law.reference_viscosity, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.reference_temperature, setup.materials.mixture.<name>.viscosity.power_law.reference_temperature, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.temperature_exponent, setup.materials.mixture.<name>.viscosity.power_law.temperature_exponent
+
+.. _power_law:
+
+power_law
+=========
+
+.. _power_law_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`viscosity <viscosity_1>`.\ :ref:`power_law <power_law>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.power_law
+
+.. rubric:: Attributes
+
+======================================================   ===========================
+
+Attribute                                                                    Summary
+
+======================================================   ===========================
+:ref:`b <b>`                                                          B coefficient.
+
+:ref:`option <option_48>`                                Sepcify coefficient method.
+
+:ref:`reference_temperature <reference_temperature_1>`    Reference temperature, T0.
+
+:ref:`reference_viscosity <reference_viscosity>`           Reference viscosity, mu0.
+
+:ref:`temperature_exponent <temperature_exponent>`          Temperature exponent, n.
+
+======================================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <power_law_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.b = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.option = "two-coefficient-method"  # one of: two-coefficient-method, three-coefficient-method
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.reference_temperature = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.reference_viscosity = 1.0
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.temperature_exponent = 1.0
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.options, design.design_tool.design_conditions.options, solver_session.settings.design.design_tool.design_conditions.options.list_surfaces_inside_region_only, design.design_tool.design_conditions.options.list_surfaces_inside_region_only, solver_session.settings.design.design_tool.design_conditions.options.display_settings, design.design_tool.design_conditions.options.display_settings, solver_session.settings.design.parameterize_and_explore.design_conditions.options, design.parameterize_and_explore.design_conditions.options, solver_session.settings.design.parameterize_and_explore.design_conditions.options.list_surfaces_inside_region_only, design.parameterize_and_explore.design_conditions.options.list_surfaces_inside_region_only, solver_session.settings.design.parameterize_and_explore.design_conditions.options.display_settings, design.parameterize_and_explore.design_conditions.options.display_settings, solver_session.settings.design.gradient_based.design_tool.design_conditions.options, design.gradient_based.design_tool.design_conditions.options, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.list_surfaces_inside_region_only, design.gradient_based.design_tool.design_conditions.options.list_surfaces_inside_region_only, solver_session.settings.design.gradient_based.design_tool.design_conditions.options.display_settings, design.gradient_based.design_tool.design_conditions.options.display_settings
+
+.. _options_27:
+
+options
+=======
+
+.. _options_27_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`options <options_27>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`options <options_27>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`options <options_27>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_27
+
+.. rubric:: Attributes
+
+==========================================================================   ==================================================
+
+Attribute                                                                                                               Summary
+
+==========================================================================   ==================================================
+:ref:`display_settings <display_settings>`                                                              Display options object.
+
+:ref:`list_surfaces_inside_region_only <list_surfaces_inside_region_only>`   List the surfaces inside the morphing region only.
+
+==========================================================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <options_27_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.options.list_surfaces_inside_region_only = True
+

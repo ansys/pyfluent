@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.function_hooks.wall_heat_flux, setup.user_defined.function_hooks.wall_heat_flux
+
+.. _wall_heat_flux:
+
+wall_heat_flux
+==============
+
+.. _wall_heat_flux_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`function_hooks <function_hooks>`.\ :ref:`wall_heat_flux <wall_heat_flux>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_heat_flux
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.function_hooks.wall_heat_flux = "name"
+

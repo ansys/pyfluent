@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.smoothed_density_stabilization_method, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.smoothed_density_stabilization_method, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.num_of_density_smoothing, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.num_of_density_smoothing, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.false_time_step_linearization, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.false_time_step_linearization, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls, solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.auto_dt_advanced_controls
+
+.. _pseudo_transient:
+
+pseudo_transient
+================
+
+.. _pseudo_transient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`advanced_stability_controls <advanced_stability_controls>`.\ :ref:`pseudo_transient <pseudo_transient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pseudo_transient
+
+.. rubric:: Attributes
+
+====================================================================================   ===============================================================
+
+Attribute                                                                                                                                      Summary
+
+====================================================================================   ===============================================================
+:ref:`auto_dt_advanced_controls <auto_dt_advanced_controls>`                           Automatic time-stepping controls for better solution stability.
+
+:ref:`false_time_step_linearization <false_time_step_linearization>`                                False time-step linearization for added stability.
+
+:ref:`num_of_density_smoothing <num_of_density_smoothing>`                                                               Number of density smoothings.
+
+:ref:`smoothed_density_stabilization_method <smoothed_density_stabilization_method>`       Enable/disable smoothed density for momentum stabilization.
+
+====================================================================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.false_time_step_linearization = True
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.num_of_density_smoothing = 1
+   solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.pseudo_transient.smoothed_density_stabilization_method = True
+

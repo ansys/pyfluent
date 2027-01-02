@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling.enabled, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling.enabled, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling.option, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.tabulated_size.randomized_sampling.option
+
+.. _randomized_sampling:
+
+randomized_sampling
+===================
+
+.. _randomized_sampling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`particle_size <particle_size>`.\ :ref:`tabulated_size <tabulated_size>`.\ :ref:`randomized_sampling <randomized_sampling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.randomized_sampling
+
+.. rubric:: Attributes
+
+===========================   =======================================
+
+Attribute                                                     Summary
+
+===========================   =======================================
+:ref:`enabled <enabled_22>`           Use accumulated mass fraction?.
+
+:ref:`option <option_36>`     How to randomize the particle diameter.
+
+===========================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.randomized_sampling.enabled = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.tabulated_size.randomized_sampling.option = "name"
+

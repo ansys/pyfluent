@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.axisymmetric.alternative_axisymmetric_formulation, solution.methods.axisymmetric.alternative_axisymmetric_formulation
+
+.. _alternative_axisymmetric_formulation:
+
+alternative_axisymmetric_formulation
+====================================
+
+.. _alternative_axisymmetric_formulation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`axisymmetric <axisymmetric>`.\ :ref:`alternative_axisymmetric_formulation <alternative_axisymmetric_formulation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.alternative_axisymmetric_formulation
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.axisymmetric.alternative_axisymmetric_formulation = True
+

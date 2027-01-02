@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme, design.sensitivity_analysis.controls.stabilization.first_scheme, solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.method, design.sensitivity_analysis.controls.stabilization.first_scheme.method, solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.auto_detection, design.sensitivity_analysis.controls.stabilization.first_scheme.auto_detection, solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.iterations, design.sensitivity_analysis.controls.stabilization.first_scheme.iterations, solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.dissipation, design.sensitivity_analysis.controls.stabilization.first_scheme.dissipation
+
+.. _first_scheme:
+
+first_scheme
+============
+
+.. _first_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`first_scheme <first_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.first_scheme
+
+.. rubric:: Attributes
+
+======================================   ====================================================================================================================
+
+Attribute                                                                                                                                             Summary
+
+======================================   ====================================================================================================================
+:ref:`auto_detection <auto_detection>`   When enabled the first scheme will be used until divergence or slow convergence in the adjoint residual is detected.
+
+:ref:`dissipation <dissipation>`                                                                        The dissipation method stabilization controls object.
+
+:ref:`iterations <iterations_3>`                                                                  Iterations to be run before switching to the second scheme.
+
+:ref:`method <method_23>`                                                                               None: Solves adjoint equations with no stabilization.
+
+======================================   ====================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.auto_detection = True
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.iterations = 1
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.method = "name"
+

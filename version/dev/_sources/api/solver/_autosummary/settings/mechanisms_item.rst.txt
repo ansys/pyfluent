@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.mechanisms.<name>, setup.models.echemistry.electrolysis.mechanisms.<name>, solver_session.settings.setup.models.echemistry.electrolysis.mechanisms.<name>.name, setup.models.echemistry.electrolysis.mechanisms.<name>.name, solver_session.settings.setup.models.echemistry.electrolysis.mechanisms.<name>.reactions, setup.models.echemistry.electrolysis.mechanisms.<name>.reactions
+
+.. _mechanisms_item:
+
+mechanisms_item
+===============
+
+.. _mechanisms_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`mechanisms <mechanisms>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mechanisms_item
+
+.. rubric:: Attributes
+
+==============================   ==============================================
+
+Attribute                                                               Summary
+
+==============================   ==============================================
+:ref:`name <name_5>`                                        Name of the object.
+
+:ref:`reactions <reactions_2>`   The reactions that are part of this mechanism.
+
+==============================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.mechanisms["name"].name = "name"
+   solver_session.settings.setup.models.echemistry.electrolysis.mechanisms["name"].reactions = ["name"]
+

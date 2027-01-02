@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general.blade_pitch_angles.blade_pitch_cyclic_sin, setup.models.virtual_blade_model.rotor.<name>.general.blade_pitch_angles.blade_pitch_cyclic_sin
+
+.. _blade_pitch_cyclic_sin:
+
+blade_pitch_cyclic_sin
+======================
+
+.. _blade_pitch_cyclic_sin_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``.\ :ref:`general <general_1>`.\ :ref:`blade_pitch_angles <blade_pitch_angles>`.\ :ref:`blade_pitch_cyclic_sin <blade_pitch_cyclic_sin>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.blade_pitch_cyclic_sin
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].general.blade_pitch_angles.blade_pitch_cyclic_sin = 1.0
+

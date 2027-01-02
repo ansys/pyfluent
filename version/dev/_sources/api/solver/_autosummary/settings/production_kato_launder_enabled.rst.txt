@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.production_kato_launder_enabled, setup.models.turbulence.options.production_kato_launder_enabled
+
+.. _production_kato_launder_enabled:
+
+production_kato_launder_enabled
+===============================
+
+.. _production_kato_launder_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`production_kato_launder_enabled <production_kato_launder_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.production_kato_launder_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.production_kato_launder_enabled = True
+

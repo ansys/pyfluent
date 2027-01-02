@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.open_designs_in_optislang_postprocessor, parameter_workspace.parametric_studies.<name>.optislang_capabilities.open_designs_in_optislang_postprocessor
+
+.. _open_designs_in_optislang_postprocessor:
+
+open_designs_in_optislang_postprocessor
+=======================================
+
+.. _open_designs_in_optislang_postprocessor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`open_designs_in_optislang_postprocessor <open_designs_in_optislang_postprocessor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open_designs_in_optislang_postprocessor
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.open_designs_in_optislang_postprocessor()
+

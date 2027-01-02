@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.solid_thread_weight, parallel.partition.set.solid_thread_weight, solver_session.settings.parallel.partition.set.solid_thread_weight.use, parallel.partition.set.solid_thread_weight.use, solver_session.settings.parallel.partition.set.solid_thread_weight.use_user_define_value, parallel.partition.set.solid_thread_weight.use_user_define_value, solver_session.settings.parallel.partition.set.solid_thread_weight.value, parallel.partition.set.solid_thread_weight.value
+
+.. _solid_thread_weight:
+
+solid_thread_weight
+===================
+
+.. _solid_thread_weight_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`solid_thread_weight <solid_thread_weight>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solid_thread_weight
+
+.. rubric:: Attributes
+
+====================================================   =================================================
+
+Attribute                                                                                        Summary
+
+====================================================   =================================================
+:ref:`use <use>`                                             Use solid thread weights for partitioning?.
+
+:ref:`use_user_define_value <use_user_define_value>`   Use user defined value for solid thread weights?.
+
+:ref:`value <value_48>`                                     User defined value for solid thread weights.
+
+====================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.solid_thread_weight.use = True
+   solver_session.settings.parallel.partition.set.solid_thread_weight.use_user_define_value = True
+   solver_session.settings.parallel.partition.set.solid_thread_weight.value = 1.0
+

@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual, solution.monitor.residual, solver_session.settings.solution.monitor.residual.equations, solution.monitor.residual.equations, solver_session.settings.solution.monitor.residual.options, solution.monitor.residual.options, solver_session.settings.solution.monitor.residual.axes, solution.monitor.residual.axes, solver_session.settings.solution.monitor.residual.curves, solution.monitor.residual.curves
+
+.. _residual:
+
+residual
+========
+
+.. _residual_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.residual
+
+.. rubric:: Attributes
+
+==============================   ===============================================================================================================================
+
+Attribute                                                                                                                                                Summary
+
+==============================   ===============================================================================================================================
+:ref:`axes <axes>`                                                                                                                              Axes-properties.
+
+:ref:`curves <curves>`                                                                                                                    Parameters for curves.
+
+:ref:`equations <equations_1>`   The various equations that can be monitored. For example, continuity, x-velocity, y-velocity, z-velocity, energy, k, and omega.
+
+:ref:`options <options_13>`                                                                                                     Options for reporting residuals.
+
+==============================   ===============================================================================================================================
+
+.. rubric:: Methods
+
+================================   =================================================================
+
+Method                                                                                       Summary
+
+================================   =================================================================
+:ref:`plot <plot>`                                                                   Plot residuals.
+
+:ref:`renormalize <renormalize>`                            Renormalize residuals by maximum values.
+
+:ref:`reset <reset_1>`             Delete the residual history and reset iteration counter to unity.
+
+:ref:`write <write_3>`                                                      Write residuals to file.
+
+================================   =================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.plot()
+
+   solver_session.settings.solution.monitor.residual.renormalize()
+
+   solver_session.settings.solution.monitor.residual.reset()
+
+   solver_session.settings.solution.monitor.residual.write(file_name="file-name")
+

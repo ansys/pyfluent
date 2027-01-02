@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.periodic_instances.<name>.axis_origin, setup.turbomachinery.periodic_instances.<name>.axis_origin, solver_session.settings.results.graphics.periodic_instances.<name>.axis_origin, results.graphics.periodic_instances.<name>.axis_origin
+
+.. _axis_origin_4:
+
+axis_origin
+===========
+
+.. _axis_origin_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`axis_origin <axis_origin_4>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`periodic_instances <periodic_instances>`\ ``["name"]``.\ :ref:`axis_origin <axis_origin_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axis_origin_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <axis_origin_4_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.periodic_instances["name"].axis_origin = [1.0]
+

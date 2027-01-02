@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.read_pdf, file.read_pdf
+
+.. _read_pdf:
+
+read_pdf
+========
+
+.. _read_pdf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`read_pdf <read_pdf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_pdf
+
+.. rubric:: Arguments
+
+=================================   ====================================================================
+
+Argument                                                                                         Summary
+
+=================================   ====================================================================
+:ref:`file_name <file_name_1_16>`   The name of the PDF file to read. Default is the last used PDF file.
+
+=================================   ====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.read_pdf(file_name="report.pdf")
+

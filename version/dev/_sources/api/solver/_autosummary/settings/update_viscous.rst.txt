@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_stage.<index>.update_viscous, solution.controls.advanced.multi_stage.<index>.update_viscous
+
+.. _update_viscous:
+
+update_viscous
+==============
+
+.. _update_viscous_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_stage <multi_stage>`\ ``[0]``.\ :ref:`update_viscous <update_viscous>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.update_viscous
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_stage[0].update_viscous = True
+

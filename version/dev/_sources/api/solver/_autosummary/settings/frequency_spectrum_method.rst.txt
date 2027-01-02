@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.frequency_spectrum_method, setup.physics.boundaries.velocity_inlet.<name>.multiphase.frequency_spectrum_method, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.frequency_spectrum_method, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.frequency_spectrum_method, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.frequency_spectrum_method, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.frequency_spectrum_method, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.frequency_spectrum_method, setup.boundary_conditions.velocity_inlet.<name>.multiphase.frequency_spectrum_method
+
+.. _frequency_spectrum_method:
+
+frequency_spectrum_method
+=========================
+
+.. _frequency_spectrum_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`frequency_spectrum_method <frequency_spectrum_method>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`frequency_spectrum_method <frequency_spectrum_method>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`frequency_spectrum_method <frequency_spectrum_method>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`frequency_spectrum_method <frequency_spectrum_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.frequency_spectrum_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <frequency_spectrum_method_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.frequency_spectrum_method = "Pierson-Moskowitz Spectrum"  # one of: Pierson-Moskowitz Spectrum, Jonswap Spectrum, TMA Spectrum
+

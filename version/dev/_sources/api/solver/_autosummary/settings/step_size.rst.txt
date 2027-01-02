@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.accuracy_control.step_size, results.graphics.pathline.<name>.accuracy_control.step_size
+
+.. _step_size:
+
+step_size
+=========
+
+.. _step_size_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`accuracy_control <accuracy_control_1>`.\ :ref:`step_size <step_size>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.step_size
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].accuracy_control.step_size = 1.0
+

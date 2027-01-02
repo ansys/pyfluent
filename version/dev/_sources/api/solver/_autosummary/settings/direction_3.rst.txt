@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.axis.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.axis.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.degassing.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.degassing.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.exhaust_fan.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.fan.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.fan.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.geometry.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.geometry.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.inlet_vent.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.intake_fan.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.interface.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.interface.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.interior.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.interior.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.mass_flow_inlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.mass_flow_outlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.network.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.network.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.network_end.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.network_end.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.outflow.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.outflow.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.outlet_vent.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.overset.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.overset.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.periodic.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.periodic.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.porous_jump.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.pressure_far_field.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.pressure_inlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.pressure_outlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.radiator.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.radiator.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.rans_les_interface.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.recirculation_inlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.recirculation_outlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.recirculation_outlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.shadow.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.shadow.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.symmetry.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.symmetry.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.velocity_inlet.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.boundaries.wall.<name>.momentum.direction, setup.physics.boundaries.wall.<name>.momentum.direction, solver_session.settings.setup.physics.boundaries.wall.<name>.phase.<name>.momentum.direction, setup.physics.boundaries.wall.<name>.phase.<name>.momentum.direction, solver_session.settings.setup.physics.boundaries.wall.<name>.netm_solid_wall.momentum.direction, setup.physics.boundaries.wall.<name>.netm_solid_wall.momentum.direction, solver_session.settings.setup.physics.interfaces.<name>.overlapping_boundaries.<name>.momentum.direction, setup.physics.interfaces.<name>.overlapping_boundaries.<name>.momentum.direction, solver_session.settings.setup.boundary_conditions.wall.<name>.phase.<name>.momentum.direction, setup.boundary_conditions.wall.<name>.phase.<name>.momentum.direction, solver_session.settings.setup.boundary_conditions.wall.<name>.momentum.direction, setup.boundary_conditions.wall.<name>.momentum.direction
+
+.. _direction_3:
+
+direction
+=========
+
+.. _direction_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interior <interior>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`netm_solid_wall <netm_solid_wall>`.\ :ref:`momentum <momentum>`.\ :ref:`direction <direction_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_3
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <direction_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.axis["name"].netm_solid_wall.momentum.direction.list_properties(object_at=1)
+
+   solver_session.settings.setup.physics.boundaries.axis["name"].netm_solid_wall.momentum.direction.resize(size=1)
+
+   solver_session.settings.setup.physics.boundaries.axis["name"].netm_solid_wall.momentum.direction[0]
+

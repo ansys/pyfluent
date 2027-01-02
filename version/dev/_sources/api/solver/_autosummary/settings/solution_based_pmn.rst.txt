@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn, solution.methods.poor_mesh_numerics.solution_based_pmn, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.enable, solution.methods.poor_mesh_numerics.solution_based_pmn.enable, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_primary_solution_limits, solution.methods.poor_mesh_numerics.solution_based_pmn.mark_primary_solution_limits, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_velocity_limit, solution.methods.poor_mesh_numerics.solution_based_pmn.mark_velocity_limit, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.velocity_limit, solution.methods.poor_mesh_numerics.solution_based_pmn.velocity_limit, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_cfl_limit, solution.methods.poor_mesh_numerics.solution_based_pmn.mark_cfl_limit, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_limit, solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_limit, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_cfl_jump, solution.methods.poor_mesh_numerics.solution_based_pmn.mark_cfl_jump, solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_jump, solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_jump
+
+.. _solution_based_pmn:
+
+solution_based_pmn
+==================
+
+.. _solution_based_pmn_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`solution_based_pmn <solution_based_pmn>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_based_pmn
+
+.. rubric:: Attributes
+
+==================================================================   ==============================================
+
+Attribute                                                                                                   Summary
+
+==================================================================   ==============================================
+:ref:`cfl_jump <cfl_jump>`                                                    CFL jump threshold for marking cells.
+
+:ref:`cfl_limit <cfl_limit>`                                                           CFL limit for marking cells.
+
+:ref:`enable <enable_37>`                                                          Enable solution based treatment.
+
+:ref:`mark_cfl_jump <mark_cfl_jump>`                                 Mark cells exceeding CFL jump in neighborhood.
+
+:ref:`mark_cfl_limit <mark_cfl_limit>`                                              Mark cells exceeding CFL limit.
+
+:ref:`mark_primary_solution_limits <mark_primary_solution_limits>`            Mark cells violating solution limits.
+
+:ref:`mark_velocity_limit <mark_velocity_limit>`                               Mark cells exceeding velocity limit.
+
+:ref:`velocity_limit <velocity_limit>`                                            Velocity limit for marking cells.
+
+==================================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_jump = 1.0
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.cfl_limit = 1.0
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.enable = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_cfl_jump = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_cfl_limit = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_primary_solution_limits = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.mark_velocity_limit = True
+   solver_session.settings.solution.methods.poor_mesh_numerics.solution_based_pmn.velocity_limit = 1.0
+

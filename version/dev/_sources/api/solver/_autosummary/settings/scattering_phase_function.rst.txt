@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.scattering_phase_function, setup.materials.fluid.<name>.scattering_phase_function, solver_session.settings.setup.materials.fluid.<name>.scattering_phase_function.option, setup.materials.fluid.<name>.scattering_phase_function.option, solver_session.settings.setup.materials.fluid.<name>.scattering_phase_function.value, setup.materials.fluid.<name>.scattering_phase_function.value, solver_session.settings.setup.materials.fluid.<name>.scattering_phase_function.delta_eddington, setup.materials.fluid.<name>.scattering_phase_function.delta_eddington, solver_session.settings.setup.materials.fluid.<name>.scattering_phase_function.user_defined_function, setup.materials.fluid.<name>.scattering_phase_function.user_defined_function, solver_session.settings.setup.materials.solid.<name>.scattering_phase_function, setup.materials.solid.<name>.scattering_phase_function, solver_session.settings.setup.materials.solid.<name>.scattering_phase_function.option, setup.materials.solid.<name>.scattering_phase_function.option, solver_session.settings.setup.materials.solid.<name>.scattering_phase_function.value, setup.materials.solid.<name>.scattering_phase_function.value, solver_session.settings.setup.materials.solid.<name>.scattering_phase_function.delta_eddington, setup.materials.solid.<name>.scattering_phase_function.delta_eddington, solver_session.settings.setup.materials.solid.<name>.scattering_phase_function.user_defined_function, setup.materials.solid.<name>.scattering_phase_function.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.delta_eddington, setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.delta_eddington, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.user_defined_function, setup.materials.mixture.<name>.species.volumetric_species.<name>.scattering_phase_function.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function, setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.option, setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.value, setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.delta_eddington, setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.delta_eddington, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.user_defined_function, setup.materials.mixture.<name>.species.material.<name>.scattering_phase_function.user_defined_function, solver_session.settings.setup.materials.mixture.<name>.scattering_phase_function, setup.materials.mixture.<name>.scattering_phase_function, solver_session.settings.setup.materials.mixture.<name>.scattering_phase_function.option, setup.materials.mixture.<name>.scattering_phase_function.option, solver_session.settings.setup.materials.mixture.<name>.scattering_phase_function.value, setup.materials.mixture.<name>.scattering_phase_function.value, solver_session.settings.setup.materials.mixture.<name>.scattering_phase_function.delta_eddington, setup.materials.mixture.<name>.scattering_phase_function.delta_eddington, solver_session.settings.setup.materials.mixture.<name>.scattering_phase_function.user_defined_function, setup.materials.mixture.<name>.scattering_phase_function.user_defined_function
+
+.. _scattering_phase_function:
+
+scattering_phase_function
+=========================
+
+.. _scattering_phase_function_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`scattering_phase_function <scattering_phase_function>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`scattering_phase_function <scattering_phase_function>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`scattering_phase_function <scattering_phase_function>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`scattering_phase_function <scattering_phase_function>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`scattering_phase_function <scattering_phase_function>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scattering_phase_function
+
+.. rubric:: Attributes
+
+======================================================   ===================================================
+
+Attribute                                                                                            Summary
+
+======================================================   ===================================================
+:ref:`delta_eddington <delta_eddington>`                 Scattering phase function Delta Eddington settings.
+
+:ref:`option <option_47>`                                                          Material property method.
+
+:ref:`user_defined_function <user_defined_function_1>`                       User-defined property function.
+
+:ref:`value <value_25>`                                               Constant or expression property value.
+
+======================================================   ===================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <scattering_phase_function_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].scattering_phase_function.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].scattering_phase_function.user_defined_function = "name"
+   solver_session.settings.setup.materials.fluid["name"].scattering_phase_function.value = 1.0
+

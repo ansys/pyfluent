@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.support_for_std_track_data_read_enabled, setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.support_for_std_track_data_read_enabled
+
+.. _support_for_std_track_data_read_enabled:
+
+support_for_std_track_data_read_enabled
+=======================================
+
+.. _support_for_std_track_data_read_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`high_res_tracking <high_res_tracking>`.\ :ref:`particle_relocation <particle_relocation>`.\ :ref:`support_for_std_track_data_read_enabled <support_for_std_track_data_read_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.support_for_std_track_data_read_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.particle_relocation.support_for_std_track_data_read_enabled = True
+

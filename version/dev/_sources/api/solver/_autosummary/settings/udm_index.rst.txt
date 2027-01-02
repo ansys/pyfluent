@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.udm_index, setup.models.system_coupling.user_defined_coupling_variables_via_udm.<index>.udm_index
+
+.. _udm_index:
+
+udm_index
+=========
+
+.. _udm_index_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`user_defined_coupling_variables_via_udm <user_defined_coupling_variables_via_udm>`\ ``[0]``.\ :ref:`udm_index <udm_index>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.udm_index
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.user_defined_coupling_variables_via_udm[0].udm_index = 1
+

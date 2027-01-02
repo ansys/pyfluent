@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.reorder, mesh.reorder
+
+.. _reorder:
+
+reorder
+=======
+
+.. _reorder_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`reorder <reorder>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reorder
+
+.. rubric:: Methods
+
+======================================   =================================================
+
+Method                                                                             Summary
+
+======================================   =================================================
+:ref:`band_width <band_width>`                                       Print cell bandwidth.
+
+:ref:`reorder_domain <reorder_domain>`   Reorder cells and faces by reverse Cuthill-McKee.
+
+:ref:`reorder_zones <reorder_zones>`             Reorder zones by partition, type, and id.
+
+======================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.reorder.band_width()
+
+   solver_session.settings.mesh.reorder.reorder_domain()
+
+   solver_session.settings.mesh.reorder.reorder_zones()
+
+   solver_session.settings.mesh.reorder = "name"
+

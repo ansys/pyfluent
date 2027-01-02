@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.degrees_of_freedom, setup.materials.fluid.<name>.degrees_of_freedom, solver_session.settings.setup.materials.fluid.<name>.degrees_of_freedom.option, setup.materials.fluid.<name>.degrees_of_freedom.option, solver_session.settings.setup.materials.fluid.<name>.degrees_of_freedom.value, setup.materials.fluid.<name>.degrees_of_freedom.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.degrees_of_freedom, setup.materials.mixture.<name>.species.volumetric_species.<name>.degrees_of_freedom, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.degrees_of_freedom.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.degrees_of_freedom.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.degrees_of_freedom.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.degrees_of_freedom.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom, setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom.option, setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom.value, setup.materials.mixture.<name>.species.material.<name>.degrees_of_freedom.value
+
+.. _degrees_of_freedom:
+
+degrees_of_freedom
+==================
+
+.. _degrees_of_freedom_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`degrees_of_freedom <degrees_of_freedom>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`degrees_of_freedom <degrees_of_freedom>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`degrees_of_freedom <degrees_of_freedom>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.degrees_of_freedom
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <degrees_of_freedom_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].degrees_of_freedom.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].degrees_of_freedom.value = 1.0
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.stabilization_tools.contingency_tools.delete_invalid_cells, solution.methods.stabilization_tools.contingency_tools.delete_invalid_cells
+
+.. _delete_invalid_cells:
+
+delete_invalid_cells
+====================
+
+.. _delete_invalid_cells_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`stabilization_tools <stabilization_tools>`.\ :ref:`contingency_tools <contingency_tools>`.\ :ref:`delete_invalid_cells <delete_invalid_cells>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_invalid_cells
+
+.. rubric:: Arguments
+
+==========================   ==========================================================================================================================
+
+Argument                                                                                                                                        Summary
+
+==========================   ==========================================================================================================================
+:ref:`augment <augment_1>`                                            Augment the cell list to avoid otherwise dangling cells because of cell deletion.
+
+:ref:`mode <mode_3>`         Full: current stabilization singularity criteria. Light: non-positive volume, left-handed faces, and zero-area faces only.
+
+==========================   ==========================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.stabilization_tools.contingency_tools.delete_invalid_cells(mode="name", augment=True)
+

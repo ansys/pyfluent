@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.options, results.graphics.pathline.<name>.options, solver_session.settings.results.graphics.pathline.<name>.options.oil_flow, results.graphics.pathline.<name>.options.oil_flow, solver_session.settings.results.graphics.pathline.<name>.options.reverse, results.graphics.pathline.<name>.options.reverse, solver_session.settings.results.graphics.pathline.<name>.options.node_values, results.graphics.pathline.<name>.options.node_values, solver_session.settings.results.graphics.pathline.<name>.options.relative, results.graphics.pathline.<name>.options.relative
+
+.. _options_19:
+
+options
+=======
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _options_19_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`options <options_19>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_19
+
+.. rubric:: Attributes
+
+==================================   =====================================================================================================================================================================
+
+Attribute                                                                                                                                                                                          Summary
+
+==================================   =====================================================================================================================================================================
+:ref:`node_values <node_values_2>`                              Specifies that node values should be interpolated to compute the scalar field at a particle location. This option is turned on by default.
+
+:ref:`oil_flow <oil_flow>`           Toggles between regular pathlines and oil-flow pathlines. When this option is selected, pathlines are constrained to lie on the zone(s) selected in the On Zone list.
+
+:ref:`relative <relative_1>`                                                                                                               Display the pathlines relative to the rotating reference frame.
+
+:ref:`reverse <reverse>`                                                                                   Specifies that each particle path is traced back in time. This option is turned off by default.
+
+==================================   =====================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].options.node_values = True
+   solver_session.settings.results.graphics.pathline["name"].options.oil_flow = True
+   solver_session.settings.results.graphics.pathline["name"].options.relative = True
+   solver_session.settings.results.graphics.pathline["name"].options.reverse = True
+

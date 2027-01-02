@@ -1,0 +1,92 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.set, mesh.adapt.set, solver_session.settings.mesh.adapt.set.adaption_method, mesh.adapt.set.adaption_method, solver_session.settings.mesh.adapt.set.prismatic_boundary_zones, mesh.adapt.set.prismatic_boundary_zones, solver_session.settings.mesh.adapt.set.cell_zones, mesh.adapt.set.cell_zones, solver_session.settings.mesh.adapt.set.dynamic_adaption_frequency, mesh.adapt.set.dynamic_adaption_frequency, solver_session.settings.mesh.adapt.set.verbosity, mesh.adapt.set.verbosity, solver_session.settings.mesh.adapt.set.encapsulate_children, mesh.adapt.set.encapsulate_children, solver_session.settings.mesh.adapt.set.maximum_refinement_level, mesh.adapt.set.maximum_refinement_level, solver_session.settings.mesh.adapt.set.minimum_edge_length, mesh.adapt.set.minimum_edge_length, solver_session.settings.mesh.adapt.set.minimum_cell_quality, mesh.adapt.set.minimum_cell_quality, solver_session.settings.mesh.adapt.set.maximum_cell_count, mesh.adapt.set.maximum_cell_count, solver_session.settings.mesh.adapt.set.additional_refinement_layers, mesh.adapt.set.additional_refinement_layers, solver_session.settings.mesh.adapt.set.prismatic_adaption, mesh.adapt.set.prismatic_adaption, solver_session.settings.mesh.adapt.set.prismatic_split_ratio, mesh.adapt.set.prismatic_split_ratio, solver_session.settings.mesh.adapt.set.overset_adapt_dead_cells, mesh.adapt.set.overset_adapt_dead_cells
+
+.. _set:
+
+set
+===
+
+.. _set_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`set <set>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set
+
+.. rubric:: Attributes
+
+==================================================================   =============================================================================================================
+
+Attribute                                                                                                                                                                  Summary
+
+==================================================================   =============================================================================================================
+:ref:`adaption_method <adaption_method>`                                                                                                                      The adaption method.
+
+:ref:`additional_refinement_layers <additional_refinement_layers>`                                                            The number of additional cell layers for refinement.
+
+:ref:`cell_zones <cell_zones_3>`                                     Cell zones to be used for marking adaption. An empty list implies that all zones are considered for adaption.
+
+:ref:`dynamic_adaption_frequency <dynamic_adaption_frequency>`                                                                                     Frequency for dynamic adaption.
+
+:ref:`encapsulate_children <encapsulate_children>`                                                                 Encapsulate all children of parent cells on the same partition.
+
+:ref:`maximum_cell_count <maximum_cell_count>`                                                                               Limit on the maximum number of cells during adaption.
+
+:ref:`maximum_refinement_level <maximum_refinement_level>`                                                                                Maximum level of refinement in the mesh.
+
+:ref:`minimum_cell_quality <minimum_cell_quality>`                                                                   Limit on the minimum cell orthogonal quality during adaption.
+
+:ref:`minimum_edge_length <minimum_edge_length>`                                                                  Limit on the minimum effective edge-length of cells in the mesh.
+
+:ref:`overset_adapt_dead_cells <overset_adapt_dead_cells>`                                                                       Enables adaption of dead cells in overset meshes.
+
+:ref:`prismatic_adaption <prismatic_adaption>`                                                                            Enable/Disable anisotropic adaption for prismatic cells.
+
+:ref:`prismatic_boundary_zones <prismatic_boundary_zones>`                                                      The boundary zones to specify directions for prismatic refinement.
+
+:ref:`prismatic_split_ratio <prismatic_split_ratio>`                                                                The split ratio for anisotropic refinement of prismatic cells.
+
+:ref:`verbosity <verbosity>`                                                                                                                               The adaption verbosity.
+
+==================================================================   =============================================================================================================
+
+.. rubric:: Methods
+
+==========================================   ===============================
+
+Method                                                               Summary
+
+==========================================   ===============================
+:ref:`dynamic_adaption <dynamic_adaption>`   Adapt the mesh during solution.
+
+==========================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.set.adaption_method = "hanging-node"  # one of: hanging-node, puma-2.5d, puma
+   solver_session.settings.mesh.adapt.set.additional_refinement_layers = 1
+   solver_session.settings.mesh.adapt.set.cell_zones = ["name"]
+   solver_session.settings.mesh.adapt.set.dynamic_adaption_frequency = 1
+   solver_session.settings.mesh.adapt.set.encapsulate_children = True
+   solver_session.settings.mesh.adapt.set.maximum_cell_count = 1
+   solver_session.settings.mesh.adapt.set.maximum_refinement_level = 1
+   solver_session.settings.mesh.adapt.set.minimum_cell_quality = 1.0
+   solver_session.settings.mesh.adapt.set.minimum_edge_length = 1.0
+   solver_session.settings.mesh.adapt.set.overset_adapt_dead_cells = True
+   solver_session.settings.mesh.adapt.set.prismatic_adaption = True
+   solver_session.settings.mesh.adapt.set.prismatic_boundary_zones = ["name"]
+   solver_session.settings.mesh.adapt.set.prismatic_split_ratio = 1.0
+   solver_session.settings.mesh.adapt.set.verbosity = 1
+
+   solver_session.settings.mesh.adapt.set.dynamic_adaption(enable=True)
+

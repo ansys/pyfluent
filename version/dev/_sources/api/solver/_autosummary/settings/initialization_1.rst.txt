@@ -1,0 +1,138 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization, solution.initialization, solver_session.settings.solution.initialization.initialization_type, solution.initialization.initialization_type, solver_session.settings.solution.initialization.lpfm, solution.initialization.lpfm, solver_session.settings.solution.initialization.reference_frame, solution.initialization.reference_frame, solver_session.settings.solution.initialization.initial_operating_pressure, solution.initialization.initial_operating_pressure, solver_session.settings.solution.initialization.defaults, solution.initialization.defaults, solver_session.settings.solution.initialization.localized_turb_init, solution.initialization.localized_turb_init, solver_session.settings.solution.initialization.hybrid_init_options, solution.initialization.hybrid_init_options, solver_session.settings.solution.initialization.patch, solution.initialization.patch, solver_session.settings.solution.initialization.open_channel_auto_init, solution.initialization.open_channel_auto_init, solver_session.settings.solution.initialization.fmg, solution.initialization.fmg, solver_session.settings.solution.initialization.enable_profile_memory_flushing, solution.initialization.enable_profile_memory_flushing, solver_session.settings.solution.initialization.species_selection, solution.initialization.species_selection
+
+.. _initialization_1:
+
+initialization
+==============
+
+.. _initialization_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.initialization_1
+
+.. rubric:: Attributes
+
+======================================================================   ============================================================================================
+
+Attribute                                                                                                                                                     Summary
+
+======================================================================   ============================================================================================
+:ref:`defaults <defaults>`                                                                                                                           Defaults object.
+
+:ref:`enable_profile_memory_flushing <enable_profile_memory_flushing>`                                  Flush profile memory using zero values during initialization.
+
+:ref:`fmg <fmg>`                                                                                                    The set full-multigrid for initialization object.
+
+:ref:`hybrid_init_options <hybrid_init_options>`                                                                       The settings for hybrid initialization method.
+
+:ref:`initial_operating_pressure <initial_operating_pressure>`                                 The initial operating pressure for floating operating pressure method.
+
+:ref:`initialization_type <initialization_type>`                                                                                                 Initialization type.
+
+:ref:`localized_turb_init <localized_turb_init>`                         Localized initialization of turbulent flow variables for VOF/Mixture multiphase flow models.
+
+:ref:`lpfm <lpfm>`                                                                                                   The settings for the LPFM initialization method.
+
+:ref:`open_channel_auto_init <open_channel_auto_init>`                                                                         Open channel automatic initialization.
+
+:ref:`patch <patch>`                                                                                                                                    Patch object.
+
+:ref:`reference_frame <reference_frame_11>`                                                                                     Reference frame absolute or relative.
+
+:ref:`species_selection <species_selection>`                                                  Manage species selection for boundary conditions during initialization.
+
+======================================================================   ============================================================================================
+
+.. rubric:: Methods
+
+==============================================================   ==================================================================================================
+
+Method                                                                                                                                                      Summary
+
+==============================================================   ==================================================================================================
+:ref:`compute_defaults <compute_defaults>`                                                                                   Compute default values from selection.
+
+:ref:`dpm_reset <dpm_reset>`                                                                                             Reset discrete phase source terms to zero.
+
+:ref:`hybrid_initialize <hybrid_initialize>`                                                                     Initialize using the hybrid initialization method.
+
+:ref:`init_acoustics_options <init_acoustics_options>`                                                           Specify number of timesteps for ramping of sources
+
+:ref:`init_flow_statistics <init_flow_statistics>`                                                                                           Initialize statistics.
+
+:ref:`init_lwf <init_lwf>`                                       Initialize Lagrangian wall film on all wall zones for which corresponding settings have been made.
+
+:ref:`init_turb_vel_fluctuations <init_turb_vel_fluctuations>`                                                          Initialize turbulent velocity fluctuations.
+
+:ref:`initialize <initialize_1>`                                                                             Start initialization with current initialization type.
+
+:ref:`levelset_auto_init <levelset_auto_init>`                                                                          Levelset function automatic initialization.
+
+:ref:`list_defaults <list_defaults>`                                                                                                           List default values.
+
+:ref:`lpfm_initialize <lpfm_initialize>`                                                                           Initialize using the LPFM initialization method.
+
+:ref:`lwf_reset <lwf_reset>`                                                                 Delete wall film particles and initialize wall film variables to zero.
+
+:ref:`reset_initialization <reset_initialization>`                                                       Reset all initialization values to their default settings.
+
+:ref:`show_iterations_sampled <show_iterations_sampled>`              Display the amount of simulated iterations covered by the data sampled for steady statistics.
+
+:ref:`show_time_sampled <show_time_sampled>`                              Display the amount of simulated time covered by the data sampled for unsteady statistics.
+
+:ref:`standard_initialize <standard_initialize>`                                                         Initialize the flow field with the current default values.
+
+==============================================================   ==================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.enable_profile_memory_flushing = True
+   solver_session.settings.solution.initialization.initial_operating_pressure = 1.0
+   solver_session.settings.solution.initialization.initialization_type = "standard"  # one of: standard, hybrid, lpfm, hybrid
+   solver_session.settings.solution.initialization.reference_frame = "relative"  # one of: relative, absolute
+
+   solver_session.settings.solution.initialization.compute_defaults(from_zone_type="name", from_zone_name="name", phase="name")
+
+   solver_session.settings.solution.initialization.dpm_reset()
+
+   solver_session.settings.solution.initialization.hybrid_initialize()
+
+   solver_session.settings.solution.initialization.init_acoustics_options(set_ramping_length=True, time_step_count=1)
+
+   solver_session.settings.solution.initialization.init_flow_statistics()
+
+   solver_session.settings.solution.initialization.init_lwf()
+
+   solver_session.settings.solution.initialization.init_turb_vel_fluctuations()
+
+   solver_session.settings.solution.initialization.initialize()
+
+   solver_session.settings.solution.initialization.levelset_auto_init()
+
+   solver_session.settings.solution.initialization.list_defaults()
+
+   solver_session.settings.solution.initialization.lpfm_initialize()
+
+   solver_session.settings.solution.initialization.lwf_reset()
+
+   solver_session.settings.solution.initialization.reset_initialization()
+
+   solver_session.settings.solution.initialization.show_iterations_sampled()
+
+   solver_session.settings.solution.initialization.show_time_sampled()
+
+   solver_session.settings.solution.initialization.standard_initialize()
+

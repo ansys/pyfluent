@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.geometry.reconstruct_geometry, mesh.adapt.geometry.reconstruct_geometry
+
+.. _reconstruct_geometry:
+
+reconstruct_geometry
+====================
+
+.. _reconstruct_geometry_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`geometry <geometry_2>`.\ :ref:`reconstruct_geometry <reconstruct_geometry>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reconstruct_geometry
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.geometry.reconstruct_geometry = True
+

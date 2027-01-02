@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _skewness_reported_cells:
+
+skewness_reported_cells
+=======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.skewness_reported_cells
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # improve_tangent_skewness_method: one of: off, face-based, cell-based, boundary-stack
+   solver_session.settings.solution.methods.poor_mesh_numerics.improve_tangent_skewness(improve_tangent_skewness_method="off", skewness_threshold=1.0, skewness_delta_factor=1.0, skewness_gamma_factor=1.0, skewness_verbosity_level=1, skewness_neighbors=True, skewness_reported_cells=1)
+

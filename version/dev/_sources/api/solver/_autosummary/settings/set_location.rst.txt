@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.volumes.fluid.<name>.set_location, setup.physics.volumes.fluid.<name>.set_location, solver_session.settings.setup.physics.volumes.solid.<name>.set_location, setup.physics.volumes.solid.<name>.set_location, solver_session.settings.setup.physics.boundaries.axis.<name>.set_location, setup.physics.boundaries.axis.<name>.set_location, solver_session.settings.setup.physics.boundaries.degassing.<name>.set_location, setup.physics.boundaries.degassing.<name>.set_location, solver_session.settings.setup.physics.boundaries.exhaust_fan.<name>.set_location, setup.physics.boundaries.exhaust_fan.<name>.set_location, solver_session.settings.setup.physics.boundaries.fan.<name>.set_location, setup.physics.boundaries.fan.<name>.set_location, solver_session.settings.setup.physics.boundaries.geometry.<name>.set_location, setup.physics.boundaries.geometry.<name>.set_location, solver_session.settings.setup.physics.boundaries.inlet_vent.<name>.set_location, setup.physics.boundaries.inlet_vent.<name>.set_location, solver_session.settings.setup.physics.boundaries.intake_fan.<name>.set_location, setup.physics.boundaries.intake_fan.<name>.set_location, solver_session.settings.setup.physics.boundaries.interface.<name>.set_location, setup.physics.boundaries.interface.<name>.set_location, solver_session.settings.setup.physics.boundaries.interior.<name>.set_location, setup.physics.boundaries.interior.<name>.set_location, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.set_location, setup.physics.boundaries.mass_flow_inlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.set_location, setup.physics.boundaries.mass_flow_outlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.network.<name>.set_location, setup.physics.boundaries.network.<name>.set_location, solver_session.settings.setup.physics.boundaries.network_end.<name>.set_location, setup.physics.boundaries.network_end.<name>.set_location, solver_session.settings.setup.physics.boundaries.outflow.<name>.set_location, setup.physics.boundaries.outflow.<name>.set_location, solver_session.settings.setup.physics.boundaries.outlet_vent.<name>.set_location, setup.physics.boundaries.outlet_vent.<name>.set_location, solver_session.settings.setup.physics.boundaries.overset.<name>.set_location, setup.physics.boundaries.overset.<name>.set_location, solver_session.settings.setup.physics.boundaries.periodic.<name>.set_location, setup.physics.boundaries.periodic.<name>.set_location, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.set_location, setup.physics.boundaries.porous_jump.<name>.set_location, solver_session.settings.setup.physics.boundaries.pressure_far_field.<name>.set_location, setup.physics.boundaries.pressure_far_field.<name>.set_location, solver_session.settings.setup.physics.boundaries.pressure_inlet.<name>.set_location, setup.physics.boundaries.pressure_inlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.pressure_outlet.<name>.set_location, setup.physics.boundaries.pressure_outlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.radiator.<name>.set_location, setup.physics.boundaries.radiator.<name>.set_location, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.set_location, setup.physics.boundaries.rans_les_interface.<name>.set_location, solver_session.settings.setup.physics.boundaries.recirculation_inlet.<name>.set_location, setup.physics.boundaries.recirculation_inlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.recirculation_outlet.<name>.set_location, setup.physics.boundaries.recirculation_outlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.shadow.<name>.set_location, setup.physics.boundaries.shadow.<name>.set_location, solver_session.settings.setup.physics.boundaries.symmetry.<name>.set_location, setup.physics.boundaries.symmetry.<name>.set_location, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.set_location, setup.physics.boundaries.velocity_inlet.<name>.set_location, solver_session.settings.setup.physics.boundaries.wall.<name>.set_location, setup.physics.boundaries.wall.<name>.set_location
+
+.. _set_location:
+
+set_location
+============
+
+.. _set_location_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`fluid <fluid_2>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`volumes <volumes>`.\ :ref:`solid <solid_3>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`axis <axis_6>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`degassing <degassing>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`exhaust_fan <exhaust_fan>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`fan <fan>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`geometry <geometry_7>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`inlet_vent <inlet_vent>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`intake_fan <intake_fan>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`interface <interface>`\ ``["name"]``.\ :ref:`set_location <set_location>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_location
+
+.. rubric:: Arguments
+
+==============================   ====================
+
+Argument                                      Summary
+
+==============================   ====================
+:ref:`locations <locations_2>`   Input location name.
+
+==============================   ====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <set_location_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.volumes.fluid["name"].set_location(locations=["name"])
+

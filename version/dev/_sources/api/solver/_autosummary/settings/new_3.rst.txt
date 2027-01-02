@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.material.new, results.graphics.material.new
+
+.. _new_3:
+
+new
+===
+
+.. _new_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`material <material_9>`.\ :ref:`new <new_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.new_3
+
+.. rubric:: Arguments
+
+====================================   =====================================================================
+
+Argument                                                                                             Summary
+
+====================================   =====================================================================
+:ref:`base_mat_name <base_mat_name>`   Name of the base material from which you want to create new material.
+
+:ref:`name <name_50>`                                               Name of the material you want to create.
+
+====================================   =====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.material.new(name="name", base_mat_name="name")
+

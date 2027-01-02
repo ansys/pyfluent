@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option.cell_distance, solution.cell_registers.<name>.type.boundary.distance_option.cell_distance
+
+.. _cell_distance_1:
+
+cell_distance
+=============
+
+.. _cell_distance_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`boundary <boundary_4>`.\ :ref:`distance_option <distance_option>`.\ :ref:`cell_distance <cell_distance_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_distance_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.boundary.distance_option.cell_distance = 1
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.point_surface.<name>.point, results.surfaces.point_surface.<name>.point, solver_session.settings.results.surfaces.plane_surface.<name>.point, results.surfaces.plane_surface.<name>.point
+
+.. _point_3:
+
+point
+=====
+
+.. _point_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`point_surface <point_surface>`\ ``["name"]``.\ :ref:`point <point_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`plane_surface <plane_surface>`\ ``["name"]``.\ :ref:`point <point_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.point_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <point_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.point_surface["name"].point = [1.0]
+

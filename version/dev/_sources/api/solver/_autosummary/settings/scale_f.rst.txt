@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.vector.<name>.scale.scale_f, results.graphics.vector.<name>.scale.scale_f
+
+.. _scale_f:
+
+scale_f
+=======
+
+.. _scale_f_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`vector <vector_1>`\ ``["name"]``.\ :ref:`scale <scale_4>`.\ :ref:`scale_f <scale_f>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scale_f
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.vector["name"].scale.scale_f = 1.0
+

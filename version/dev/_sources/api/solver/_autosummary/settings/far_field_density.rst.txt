@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.acoustics.fwh_options.far_field_density, setup.models.acoustics.fwh_options.far_field_density
+
+.. _far_field_density:
+
+far_field_density
+=================
+
+.. _far_field_density_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`acoustics <acoustics>`.\ :ref:`fwh_options <fwh_options>`.\ :ref:`far_field_density <far_field_density>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.far_field_density
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.fwh_options.far_field_density = 1.0
+

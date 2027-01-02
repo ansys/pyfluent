@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.solution_animations.<name>.storage_type, solution.calculation_activity.solution_animations.<name>.storage_type
+
+.. _storage_type:
+
+storage_type
+============
+
+.. _storage_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`solution_animations <solution_animations>`\ ``["name"]``.\ :ref:`storage_type <storage_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.storage_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].storage_type = "none"  # one of: none, memory, ppm, hsf, tiff, png, jpeg
+

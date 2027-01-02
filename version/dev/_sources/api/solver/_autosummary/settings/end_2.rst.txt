@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _end_2:
+
+end
+===
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.end_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.timestep_selector.custom.uniform(begin=1, end=1, increment=1)
+

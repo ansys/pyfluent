@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.plot, results.graphics.pathline.<name>.plot, solver_session.settings.results.graphics.pathline.<name>.plot.enabled, results.graphics.pathline.<name>.plot.enabled, solver_session.settings.results.graphics.pathline.<name>.plot.x_axis_function, results.graphics.pathline.<name>.plot.x_axis_function, solver_session.settings.results.graphics.pathline.<name>.plot.to_file_enabled, results.graphics.pathline.<name>.plot.to_file_enabled, solver_session.settings.results.graphics.pathline.<name>.plot.file_name, results.graphics.pathline.<name>.plot.file_name, solver_session.settings.results.graphics.particle_track.<name>.plot, results.graphics.particle_track.<name>.plot, solver_session.settings.results.graphics.particle_track.<name>.plot.enabled, results.graphics.particle_track.<name>.plot.enabled, solver_session.settings.results.graphics.particle_track.<name>.plot.x_axis_function, results.graphics.particle_track.<name>.plot.x_axis_function, solver_session.settings.results.graphics.particle_track.<name>.plot.to_file_enabled, results.graphics.particle_track.<name>.plot.to_file_enabled, solver_session.settings.results.graphics.particle_track.<name>.plot.file_name, results.graphics.particle_track.<name>.plot.file_name
+
+.. _plot_6:
+
+plot
+====
+
+.. _plot_6_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`plot <plot_6>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`plot <plot_6>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_6
+
+.. rubric:: Attributes
+
+========================================   =====================================================================
+
+Attribute                                                                                                Summary
+
+========================================   =====================================================================
+:ref:`enabled <enabled_78>`                Specifies whether you would like to write the XY plot data to a file.
+
+:ref:`file_name <file_name_30>`                                 The name of a file to write the XY plot data to.
+
+:ref:`to_file_enabled <to_file_enabled>`   Specifies whether you would like to write the XY plot data to a file.
+
+:ref:`x_axis_function <x_axis_function>`                               The variable to be plotted on the X-axis.
+
+========================================   =====================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <plot_6_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].plot.enabled = True
+   solver_session.settings.results.graphics.pathline["name"].plot.file_name = "name"
+   solver_session.settings.results.graphics.pathline["name"].plot.to_file_enabled = True
+   solver_session.settings.results.graphics.pathline["name"].plot.x_axis_function = "Time"  # one of: Time, Path Length
+

@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_ocv.value, setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_ocv.value, solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.anode_ocv.value, setup.models.echemistry.lithium_battery.butler_volmer_rate.anode_ocv.value, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.tplus.value, setup.models.echemistry.lithium_battery.material_property.tplus.value, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.activity_term.value, setup.models.echemistry.lithium_battery.material_property.activity_term.value, solver_session.settings.setup.models.echemistry.electrolysis.electrolyte.mem_cond.value, setup.models.echemistry.electrolysis.electrolyte.mem_cond.value, solver_session.settings.setup.models.battery.p2d_model_settings.anode_ds.value, setup.models.battery.p2d_model_settings.anode_ds.value, solver_session.settings.setup.models.battery.p2d_model_settings.anode_sigma.value, setup.models.battery.p2d_model_settings.anode_sigma.value, solver_session.settings.setup.models.battery.p2d_model_settings.anode_ocv.value, setup.models.battery.p2d_model_settings.anode_ocv.value, solver_session.settings.setup.models.battery.p2d_model_settings.anode_entropic_coef.value, setup.models.battery.p2d_model_settings.anode_entropic_coef.value, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_ds.value, setup.models.battery.p2d_model_settings.cathode_ds.value, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_sigma.value, setup.models.battery.p2d_model_settings.cathode_sigma.value, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_ocv.value, setup.models.battery.p2d_model_settings.cathode_ocv.value, solver_session.settings.setup.models.battery.p2d_model_settings.cathode_entropic_coef.value, setup.models.battery.p2d_model_settings.cathode_entropic_coef.value, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_de.value, setup.models.battery.p2d_model_settings.electrolyte_de.value, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_t_plus.value, setup.models.battery.p2d_model_settings.electrolyte_t_plus.value, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_sigma.value, setup.models.battery.p2d_model_settings.electrolyte_sigma.value, solver_session.settings.setup.models.battery.p2d_model_settings.electrolyte_activity.value, setup.models.battery.p2d_model_settings.electrolyte_activity.value
+
+.. _value_15:
+
+value
+=====
+
+.. _value_15_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`butler_volmer_rate <butler_volmer_rate>`.\ :ref:`cathode_ocv <cathode_ocv>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`butler_volmer_rate <butler_volmer_rate>`.\ :ref:`anode_ocv <anode_ocv>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`material_property <material_property>`.\ :ref:`tplus <tplus>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`material_property <material_property>`.\ :ref:`activity_term <activity_term>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`electrolyte <electrolyte>`.\ :ref:`mem_cond <mem_cond>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_ds <anode_ds>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_sigma <anode_sigma>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_ocv <anode_ocv_1>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`anode_entropic_coef <anode_entropic_coef>`.\ :ref:`value <value_15>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`cathode_ds <cathode_ds>`.\ :ref:`value <value_15>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_15
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <value_15_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.butler_volmer_rate.cathode_ocv.value = 1.0
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls.<name>, solution.controls.zonal_pbns_solution_controls.mg_controls.<name>, solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.cycle_type, solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.cycle_type, solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.pseudo_cycle_type, solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.pseudo_cycle_type, solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.dual_ts_cycle_type, solution.controls.zonal_pbns_solution_controls.mg_controls.<name>.dual_ts_cycle_type
+
+.. _mg_controls_item:
+
+mg_controls_item
+================
+
+.. _mg_controls_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`zonal_pbns_solution_controls <zonal_pbns_solution_controls>`.\ :ref:`mg_controls <mg_controls>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mg_controls_item
+
+.. rubric:: Attributes
+
+==============================================   =============================
+
+Attribute                                                              Summary
+
+==============================================   =============================
+:ref:`cycle_type <cycle_type>`                           Multigrid cycle type.
+
+:ref:`dual_ts_cycle_type <dual_ts_cycle_type>`   Multigrid dual-ts cycle type.
+
+:ref:`pseudo_cycle_type <pseudo_cycle_type>`      Multigrid pseudo cycle type.
+
+==============================================   =============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls["name"].cycle_type = "flexible-cycle"  # one of: flexible-cycle, v-cycle, w-cycle, f-cycle
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls["name"].dual_ts_cycle_type = "flexible-cycle"  # one of: flexible-cycle, v-cycle, w-cycle, f-cycle
+   solver_session.settings.solution.controls.zonal_pbns_solution_controls.mg_controls["name"].pseudo_cycle_type = "flexible-cycle"  # one of: flexible-cycle, v-cycle, w-cycle, f-cycle
+

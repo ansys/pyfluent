@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _remove_inputs:
+
+remove_inputs
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.remove_inputs
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # units: one of: mm, cm, m, in, ft
+   solver_session.settings.design.design_tool.design_change.export.cad(base_cad="file-name", base_stl="file-name", new_stl="file-name", new_cad="file-name", cad_feature_tolerance=1.0, units="mm", detach_bodies=True, remove_inputs=True, new_body_suffix="name")
+

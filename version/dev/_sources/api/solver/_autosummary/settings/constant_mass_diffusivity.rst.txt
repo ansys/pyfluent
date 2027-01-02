@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.mixture.<name>.mass_diffusivity.constant_mass_diffusivity, setup.materials.mixture.<name>.mass_diffusivity.constant_mass_diffusivity
+
+.. _constant_mass_diffusivity:
+
+constant_mass_diffusivity
+=========================
+
+.. _constant_mass_diffusivity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`mass_diffusivity <mass_diffusivity>`.\ :ref:`constant_mass_diffusivity <constant_mass_diffusivity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.constant_mass_diffusivity
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.mixture["name"].mass_diffusivity.constant_mass_diffusivity = 1.0
+

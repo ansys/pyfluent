@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.turbulent_prandtl_numbers.energy_prandtl_number.option, setup.models.turbulence.options.turbulent_prandtl_numbers.energy_prandtl_number.option
+
+.. _option_14:
+
+option
+======
+
+.. _option_14_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`turbulent_prandtl_numbers <turbulent_prandtl_numbers>`.\ :ref:`energy_prandtl_number <energy_prandtl_number>`.\ :ref:`option <option_14>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_14
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.turbulent_prandtl_numbers.energy_prandtl_number.option = "constant"  # one of: constant, user-defined
+

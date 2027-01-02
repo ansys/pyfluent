@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.structure.options, setup.models.structure.options, solver_session.settings.setup.models.structure.options.thermal_effects, setup.models.structure.options.thermal_effects
+
+.. _options_4:
+
+options
+=======
+
+.. _options_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`structure <structure>`.\ :ref:`options <options_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_4
+
+.. rubric:: Attributes
+
+==========================================   =================================
+
+Attribute                                                              Summary
+
+==========================================   =================================
+:ref:`thermal_effects <thermal_effects_1>`   Enable structure thermal effects.
+
+==========================================   =================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.structure.options.thermal_effects = True
+

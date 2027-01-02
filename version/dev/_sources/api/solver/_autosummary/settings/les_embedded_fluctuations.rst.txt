@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.turbulence.les_embedded_fluctuations, setup.physics.boundaries.rans_les_interface.<name>.turbulence.les_embedded_fluctuations, solver_session.settings.setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.turbulence.les_embedded_fluctuations, setup.physics.boundaries.rans_les_interface.<name>.phase.<name>.turbulence.les_embedded_fluctuations, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.phase.<name>.turbulence.les_embedded_fluctuations, setup.boundary_conditions.rans_les_interface.<name>.phase.<name>.turbulence.les_embedded_fluctuations, solver_session.settings.setup.boundary_conditions.rans_les_interface.<name>.turbulence.les_embedded_fluctuations, setup.boundary_conditions.rans_les_interface.<name>.turbulence.les_embedded_fluctuations
+
+.. _les_embedded_fluctuations:
+
+les_embedded_fluctuations
+=========================
+
+.. _les_embedded_fluctuations_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`rans_les_interface <rans_les_interface>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`les_embedded_fluctuations <les_embedded_fluctuations>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`rans_les_interface <rans_les_interface>`\ ``["name"]``.\ :ref:`phase <phase_25>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`les_embedded_fluctuations <les_embedded_fluctuations>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`rans_les_interface <rans_les_interface_1>`\ ``["name"]``.\ :ref:`phase <phase_49>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`les_embedded_fluctuations <les_embedded_fluctuations>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`rans_les_interface <rans_les_interface_1>`\ ``["name"]``.\ :ref:`turbulence <turbulence_6>`.\ :ref:`les_embedded_fluctuations <les_embedded_fluctuations>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.les_embedded_fluctuations
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <les_embedded_fluctuations_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.rans_les_interface["name"].turbulence.les_embedded_fluctuations = "No Perturbations"  # one of: No Perturbations, Spectral Synthesizer, Vortex Method
+

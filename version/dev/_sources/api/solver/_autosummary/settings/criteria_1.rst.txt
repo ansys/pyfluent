@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.criteria, parameter_workspace.parametric_studies.<name>.optislang_capabilities.optimize.criteria
+
+.. _criteria_1:
+
+criteria
+========
+
+.. _criteria_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`optislang_capabilities <optislang_capabilities>`.\ :ref:`optimize <optimize_1>`.\ :ref:`criteria <criteria_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.criteria_1
+   :show-inheritance:
+
+.. rubric:: Methods
+
+======================================   ===============
+
+Method                                           Summary
+
+======================================   ===============
+:ref:`add_constraint <add_constraint>`   Add Constraint.
+
+:ref:`add_objective <add_objective>`      Add Objective.
+
+======================================   ===============
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # criteria: one of: <=, >=
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.criteria.add_constraint(name="name", expression="name", criteria="<=", limit=1.0)
+
+   # criteria: one of: MIN, MAX
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.criteria.add_objective(name="name", expression="name", criteria="MIN")
+
+   names = solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.criteria.get_object_names()
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.optimize.criteria["name"]
+

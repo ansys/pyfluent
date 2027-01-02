@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.pybamm_model_settings.config_file, setup.models.battery.pybamm_model_settings.config_file
+
+.. _config_file:
+
+config_file
+===========
+
+.. _config_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`pybamm_model_settings <pybamm_model_settings>`.\ :ref:`config_file <config_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.config_file
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.pybamm_model_settings.config_file = "file-name"
+

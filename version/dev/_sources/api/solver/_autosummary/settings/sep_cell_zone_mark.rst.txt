@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.modify_zones.sep_cell_zone_mark, mesh.modify_zones.sep_cell_zone_mark
+
+.. _sep_cell_zone_mark:
+
+sep_cell_zone_mark
+==================
+
+.. _sep_cell_zone_mark_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`modify_zones <modify_zones>`.\ :ref:`sep_cell_zone_mark <sep_cell_zone_mark>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sep_cell_zone_mark
+
+.. rubric:: Arguments
+
+========================================   ============================================================
+
+Argument                                                                                        Summary
+
+========================================   ============================================================
+:ref:`cell_zone_name <cell_zone_name_1>`                                                 The zone name.
+
+:ref:`move_faces <move_faces>`             Specifies whether to move faces during cell zone separation.
+
+:ref:`register <register>`                                    Registers a new cell zone for separation.
+
+========================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.modify_zones.sep_cell_zone_mark(cell_zone_name="name", register="name", move_faces=True)
+

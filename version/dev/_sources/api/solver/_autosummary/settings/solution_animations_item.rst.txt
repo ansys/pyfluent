@@ -1,0 +1,92 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.solution_animations.<name>, solution.calculation_activity.solution_animations.<name>, solver_session.settings.solution.calculation_activity.solution_animations.<name>.name, solution.calculation_activity.solution_animations.<name>.name, solver_session.settings.solution.calculation_activity.solution_animations.<name>.use_raytracing, solution.calculation_activity.solution_animations.<name>.use_raytracing, solver_session.settings.solution.calculation_activity.solution_animations.<name>.animate_on, solution.calculation_activity.solution_animations.<name>.animate_on, solver_session.settings.solution.calculation_activity.solution_animations.<name>.frequency_of, solution.calculation_activity.solution_animations.<name>.frequency_of, solver_session.settings.solution.calculation_activity.solution_animations.<name>.frequency, solution.calculation_activity.solution_animations.<name>.frequency, solver_session.settings.solution.calculation_activity.solution_animations.<name>.flow_time_frequency, solution.calculation_activity.solution_animations.<name>.flow_time_frequency, solver_session.settings.solution.calculation_activity.solution_animations.<name>.last_flow_time, solution.calculation_activity.solution_animations.<name>.last_flow_time, solver_session.settings.solution.calculation_activity.solution_animations.<name>.storage_type, solution.calculation_activity.solution_animations.<name>.storage_type, solver_session.settings.solution.calculation_activity.solution_animations.<name>.storage_dir, solution.calculation_activity.solution_animations.<name>.storage_dir, solver_session.settings.solution.calculation_activity.solution_animations.<name>.window_id, solution.calculation_activity.solution_animations.<name>.window_id, solver_session.settings.solution.calculation_activity.solution_animations.<name>.view, solution.calculation_activity.solution_animations.<name>.view, solver_session.settings.solution.calculation_activity.solution_animations.<name>.append_filename, solution.calculation_activity.solution_animations.<name>.append_filename, solver_session.settings.solution.calculation_activity.solution_animations.<name>.append_filename_with, solution.calculation_activity.solution_animations.<name>.append_filename_with, solver_session.settings.solution.calculation_activity.solution_animations.<name>.appended_flowtime_precision, solution.calculation_activity.solution_animations.<name>.appended_flowtime_precision
+
+.. _solution_animations_item:
+
+solution_animations_item
+========================
+
+.. _solution_animations_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`solution_animations <solution_animations>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_animations_item
+
+.. rubric:: Attributes
+
+================================================================   ==================================================================================================================================
+
+Attribute                                                                                                                                                                                     Summary
+
+================================================================   ==================================================================================================================================
+:ref:`animate_on <animate_on>`                                                                                  A graphics object to animate. The images will be captured at the specified frequency.
+
+:ref:`append_filename <append_filename>`                                                                      Append the time-step, flow-time, or iteration number to the animation image file names.
+
+:ref:`append_filename_with <append_filename_with>`                                      Specifies whether the time-step, flow-time, or iteration number is appended to the animation image file name.
+
+:ref:`appended_flowtime_precision <appended_flowtime_precision>`                                                               The number of decimal places included in the appended flow-time value.
+
+:ref:`flow_time_frequency <flow_time_frequency>`                                                                                             How much flow-time must pass before images are captured.
+
+:ref:`frequency <frequency_7>`                                                                                                      The timestep/iteration number after which image will be captured.
+
+:ref:`frequency_of <frequency_of_2>`                                                                                  Specifies whether images are saved based on time-step, flow-time, or iteration.
+
+:ref:`last_flow_time <last_flow_time>`                                                                                                                                        'last_flow_time' child.
+
+:ref:`name <name_42>`                                                                                                                                                           A name for an object.
+
+:ref:`storage_dir <storage_dir_1>`                                 The directory where animation images are stored using either an absolute or relative (./) path to currently opened case directory.
+
+:ref:`storage_type <storage_type>`                                                                                                                                        The image format file type.
+
+:ref:`use_raytracing <use_raytracing>`                                                  Specifies whether to export animation images using realistic raytracer rendering (computationally expensive).
+
+:ref:`view <view>`                                                                                      Specifies whether the view is based on the animation object or from the stored list of views.
+
+:ref:`window_id <window_id>`                                                                                                                          Window id to display recording image object at.
+
+================================================================   ==================================================================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================================================================
+
+Method                                                                                   Summary
+
+===========================   ==================================================================
+:ref:`display <display_11>`   Displays the selected graphics object type in the graphics viewer.
+
+===========================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].animate_on = "name"
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].append_filename = True
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].append_filename_with = "time-step"  # one of: time-step, flow-time, iteration, adjoint-iteration, design-iteration
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].appended_flowtime_precision = 1
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].flow_time_frequency = 1.0
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].frequency = 1
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].frequency_of = "time-step"  # one of: time-step, flow-time, iteration, adjoint-iteration, design-iteration
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].last_flow_time = 1.0
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].name = "name"
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].storage_dir = "name"
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].storage_type = "none"  # one of: none, memory, ppm, hsf, tiff, png, jpeg
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].use_raytracing = True
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].view = "name"
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].window_id = 1
+
+   solver_session.settings.solution.calculation_activity.solution_animations["name"].display()
+

@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry, setup.models.echemistry, solver_session.settings.setup.models.echemistry.enabled, setup.models.echemistry.enabled, solver_session.settings.setup.models.echemistry.joule_heating, setup.models.echemistry.joule_heating, solver_session.settings.setup.models.echemistry.li_battery_enabled, setup.models.echemistry.li_battery_enabled, solver_session.settings.setup.models.echemistry.electrochemical_devices_enabled, setup.models.echemistry.electrochemical_devices_enabled, solver_session.settings.setup.models.echemistry.lithium_battery, setup.models.echemistry.lithium_battery, solver_session.settings.setup.models.echemistry.electrolysis, setup.models.echemistry.electrolysis
+
+.. _echemistry:
+
+echemistry
+==========
+
+.. _echemistry_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.echemistry
+
+.. rubric:: Attributes
+
+========================================================================   ==============================================
+
+Attribute                                                                                                         Summary
+
+========================================================================   ==============================================
+:ref:`electrochemical_devices_enabled <electrochemical_devices_enabled>`             Enable the echemistry-related model.
+
+:ref:`electrolysis <electrolysis>`                                                  The Electrochemical Devices settings.
+
+:ref:`enabled <enabled_29>`                                                          Enable the electric potential model.
+
+:ref:`joule_heating <joule_heating>`                                            Include Joule heating in energy equation.
+
+:ref:`li_battery_enabled <li_battery_enabled>`                             Enable the detailed lithium-ion battery model.
+
+:ref:`lithium_battery <lithium_battery>`                                                         Up li-ion battery model.
+
+========================================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrochemical_devices_enabled = True
+   solver_session.settings.setup.models.echemistry.enabled = True
+   solver_session.settings.setup.models.echemistry.joule_heating = True
+   solver_session.settings.setup.models.echemistry.li_battery_enabled = True
+

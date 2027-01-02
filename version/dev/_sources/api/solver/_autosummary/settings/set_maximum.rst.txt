@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.set_maximum, results.report.discrete_phase.histogram.reduction.setup_reduction.set_maximum
+
+.. _set_maximum:
+
+set_maximum
+===========
+
+.. _set_maximum_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`.\ :ref:`setup_reduction <setup_reduction>`.\ :ref:`set_maximum <set_maximum>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_maximum
+
+.. rubric:: Arguments
+
+================================   ==============================================================================================
+
+Argument                                                                                                                  Summary
+
+================================   ==============================================================================================
+:ref:`max_val <max_val>`           The maximum value of the range to be considered for a specific variable in the data reduction.
+
+:ref:`sample_var <sample_var_2>`                                  Pick a sample variable for setting the histogram maximum value.
+
+================================   ==============================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.set_maximum(sample_var="name", max_val=1.0)
+

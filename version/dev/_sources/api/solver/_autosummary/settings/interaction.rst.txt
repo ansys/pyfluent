@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings.interaction, setup.models.discrete_phase.general_settings.interaction, solver_session.settings.setup.models.discrete_phase.general_settings.interaction.enabled, setup.models.discrete_phase.general_settings.interaction.enabled, solver_session.settings.setup.models.discrete_phase.general_settings.interaction.iteration_interval, setup.models.discrete_phase.general_settings.interaction.iteration_interval
+
+.. _interaction:
+
+interaction
+===========
+
+.. _interaction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`.\ :ref:`interaction <interaction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interaction
+
+.. rubric:: Attributes
+
+================================================   ==========================================================================================================
+
+Attribute                                                                                                                                             Summary
+
+================================================   ==========================================================================================================
+:ref:`enabled <enabled_8>`                              Enables two-way coupling so that particles affect the continuous phase. Disable for one-way coupling.
+
+:ref:`iteration_interval <iteration_interval_1>`   Sets the number of flow solver iterations between DPM updates. For steady or unsteady simulations, values 
+
+================================================   ==========================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.interaction.enabled = True
+   solver_session.settings.setup.models.discrete_phase.general_settings.interaction.iteration_interval = 1
+

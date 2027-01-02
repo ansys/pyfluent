@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active.<name>.profile, setup.models.battery.cht_model_settings.energy_source_active.<name>.profile
+
+.. _profile_2:
+
+profile
+=======
+
+.. _profile_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`cht_model_settings <cht_model_settings>`.\ :ref:`energy_source_active <energy_source_active>`\ ``["name"]``.\ :ref:`profile <profile_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profile_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.cht_model_settings.energy_source_active["name"].profile = "file-name"
+

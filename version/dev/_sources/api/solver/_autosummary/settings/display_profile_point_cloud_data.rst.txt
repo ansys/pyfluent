@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.profiles.display_profile_point_cloud_data, setup.profiles.display_profile_point_cloud_data
+
+.. _display_profile_point_cloud_data:
+
+display_profile_point_cloud_data
+================================
+
+.. _display_profile_point_cloud_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`profiles <profiles>`.\ :ref:`display_profile_point_cloud_data <display_profile_point_cloud_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.display_profile_point_cloud_data
+
+.. rubric:: Arguments
+
+======================================   ===============
+
+Argument                                         Summary
+
+======================================   ===============
+:ref:`field_contour <field_contour>`     Field contour?.
+
+:ref:`field_variable <field_variable>`   Field variable.
+
+:ref:`profile_name <profile_name_4>`       Profile name.
+
+======================================   ===============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.profiles.display_profile_point_cloud_data(profile_name="name", field_contour=True, field_variable="name")
+

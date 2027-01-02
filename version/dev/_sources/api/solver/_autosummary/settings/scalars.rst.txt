@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.user_defined.scalars, setup.user_defined.scalars, solver_session.settings.setup.user_defined.scalars.inlet_diffusion, setup.user_defined.scalars.inlet_diffusion, solver_session.settings.setup.user_defined.scalars.diffusion_long, setup.user_defined.scalars.diffusion_long, solver_session.settings.setup.user_defined.scalars.scalar, setup.user_defined.scalars.scalar
+
+.. _scalars:
+
+scalars
+=======
+
+.. _scalars_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`user_defined <user_defined_1>`.\ :ref:`scalars <scalars>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.scalars
+
+.. rubric:: Attributes
+
+==========================================   ===============================
+
+Attribute                                                            Summary
+
+==========================================   ===============================
+:ref:`diffusion_long <diffusion_long>`              The diffusion long name.
+
+:ref:`inlet_diffusion <inlet_diffusion_3>`   Enable/disable inlet diffusion.
+
+:ref:`scalar <scalar>`                          User-defined scalar options.
+
+==========================================   ===============================
+
+.. rubric:: Methods
+
+========================   ===========================================
+
+Method                                                         Summary
+
+========================   ===========================================
+:ref:`update <update_3>`   Update UDS model with the current settings.
+
+========================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.user_defined.scalars.diffusion_long = True
+   solver_session.settings.setup.user_defined.scalars.inlet_diffusion = True
+
+   solver_session.settings.setup.user_defined.scalars.update()
+

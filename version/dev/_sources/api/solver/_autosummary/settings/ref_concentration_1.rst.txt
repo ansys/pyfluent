@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _ref_concentration_1:
+
+ref_concentration
+=================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ref_concentration_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.reactions["name"].edit_product(index=1, phase="name", species="name", stoich_coeff=1.0, rate_exponent=1.0, ref_concentration=1.0)
+

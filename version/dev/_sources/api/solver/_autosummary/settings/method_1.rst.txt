@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.method, setup.models.radiation.s2s.viewfactor_settings.method
+
+.. _method_1:
+
+method
+======
+
+.. _method_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`s2s <s2s>`.\ :ref:`viewfactor_settings <viewfactor_settings>`.\ :ref:`method <method_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.s2s.viewfactor_settings.method = "adaptive"  # one of: adaptive, hemi-cube, ray-tracing
+

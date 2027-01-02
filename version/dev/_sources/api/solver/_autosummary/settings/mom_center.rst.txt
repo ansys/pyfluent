@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.moment.<name>.mom_center, solution.report_definitions.moment.<name>.mom_center
+
+.. _mom_center:
+
+mom_center
+==========
+
+.. _mom_center_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`moment <moment>`\ ``["name"]``.\ :ref:`mom_center <mom_center>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mom_center
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.report_definitions.moment["name"].mom_center = [1.0]
+

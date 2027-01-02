@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.near_wall_treatment.wall_omega_treatment, setup.models.turbulence.near_wall_treatment.wall_omega_treatment
+
+.. _wall_omega_treatment:
+
+wall_omega_treatment
+====================
+
+.. _wall_omega_treatment_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`near_wall_treatment <near_wall_treatment>`.\ :ref:`wall_omega_treatment <wall_omega_treatment>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_omega_treatment
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.near_wall_treatment.wall_omega_treatment = "correlation"  # one of: correlation, tabulated, tabulated-ref-cfx
+

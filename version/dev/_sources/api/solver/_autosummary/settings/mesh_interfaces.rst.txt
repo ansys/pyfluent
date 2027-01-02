@@ -1,0 +1,148 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces, setup.mesh_interfaces, solver_session.settings.setup.mesh_interfaces.interface, setup.mesh_interfaces.interface, solver_session.settings.setup.mesh_interfaces.auto_options, setup.mesh_interfaces.auto_options, solver_session.settings.setup.mesh_interfaces.turbo_interface, setup.mesh_interfaces.turbo_interface, solver_session.settings.setup.mesh_interfaces.verbosity, setup.mesh_interfaces.verbosity, solver_session.settings.setup.mesh_interfaces.enforce_continuity_after_bc, setup.mesh_interfaces.enforce_continuity_after_bc, solver_session.settings.setup.mesh_interfaces.coupled_interfaces_inherit_bcs, setup.mesh_interfaces.coupled_interfaces_inherit_bcs, solver_session.settings.setup.mesh_interfaces.enable_si_with_nodes, setup.mesh_interfaces.enable_si_with_nodes, solver_session.settings.setup.mesh_interfaces.enforce_coupled_wall_between_solids, setup.mesh_interfaces.enforce_coupled_wall_between_solids, solver_session.settings.setup.mesh_interfaces.enable_visualization_of_interfaces, setup.mesh_interfaces.enable_visualization_of_interfaces, solver_session.settings.setup.mesh_interfaces.mapped_interface_options, setup.mesh_interfaces.mapped_interface_options, solver_session.settings.setup.mesh_interfaces.non_conformal_interface_numerics, setup.mesh_interfaces.non_conformal_interface_numerics, solver_session.settings.setup.mesh_interfaces.lean_memory_mode, setup.mesh_interfaces.lean_memory_mode
+
+.. _mesh_interfaces:
+
+mesh_interfaces
+===============
+
+.. _mesh_interfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mesh_interfaces
+
+.. rubric:: Attributes
+
+================================================================================   ==================================================================
+
+Attribute                                                                                                                                     Summary
+
+================================================================================   ==================================================================
+:ref:`auto_options <auto_options>`                                                                                               Auto-options object.
+
+:ref:`coupled_interfaces_inherit_bcs <coupled_interfaces_inherit_bcs>`                 Copy wall boundary conditions to resulting coupled interfaces.
+
+:ref:`enable_si_with_nodes <enable_si_with_nodes>`                                                              Enable sliding interfaces with nodes.
+
+:ref:`enable_visualization_of_interfaces <enable_visualization_of_interfaces>`                                     Display facets on mesh interfaces.
+
+:ref:`enforce_continuity_after_bc <enforce_continuity_after_bc>`                   Across the interface, enforces continuity over boundary condition.
+
+:ref:`enforce_coupled_wall_between_solids <enforce_coupled_wall_between_solids>`                        Create coupled wall interface between solids.
+
+:ref:`interface <interface_3>`                                                                                                Create mesh interfaces.
+
+:ref:`lean_memory_mode <lean_memory_mode>`                                         Enable lean memory mode for non-conformal mesh interface creation.
+
+:ref:`mapped_interface_options <mapped_interface_options>`                                                       The mapped-interface-options object.
+
+:ref:`non_conformal_interface_numerics <non_conformal_interface_numerics>`                                    Setting non-conformal numerics options.
+
+:ref:`turbo_interface <turbo_interface>`                                                                                     Create turbo interfaces.
+
+:ref:`verbosity <verbosity_9>`                                                                                              Mesh interface verbosity.
+
+================================================================================   ==================================================================
+
+.. rubric:: Methods
+
+==================================================================================   ================================================================================================================================
+
+Method                                                                                                                                                                                                        Summary
+
+==================================================================================   ================================================================================================================================
+:ref:`auto_create <auto_create_1>`                                                                                                     Automatically pair and create mesh interfaces for some or all interface zones.
+
+:ref:`create <create_8>`                                                                                                                                                                     Create a mesh interface.
+
+:ref:`create_manually <create_manually>`                                                                     Create one-to-one interfaces between two groups of boundary zones even if they do not currently overlap.
+
+:ref:`delete <delete_4>`                                                                                                                                                                     Delete a mesh interface.
+
+:ref:`delete_all <delete_all>`                                                                                                                                                            Delete all mesh interfaces.
+
+:ref:`delete_interfaces_with_small_overlap <delete_interfaces_with_small_overlap>`                                                                   Delete mesh interfaces that have a size under a specified value.
+
+:ref:`display <display_8>`                                                                                                                                                     Display specified mesh interface zone.
+
+:ref:`improve_quality <improve_quality_1>`                                                                                                                                            Improve mesh interface quality.
+
+:ref:`list <list_3>`                                                                                                                                                                        List all mesh-interfaces.
+
+:ref:`make_phaselag_from_boundaries <make_phaselag_from_boundaries>`                                                                                                               Make interface zones phase lagged.
+
+:ref:`make_phaselag_from_periodic <make_phaselag_from_periodic>`                                                                                                          Convert periodic interface to phase lagged.
+
+:ref:`non_overlapping_zone_name <non_overlapping_zone_name_1>`                                                                                      Get non-overlapping zone name from the associated interface zone.
+
+:ref:`one_to_one_pairing <one_to_one_pairing>`                                                                                                                 Use the default one-to-one interface creation method?.
+
+:ref:`remove_left_handed_interface_faces <remove_left_handed_interface_faces>`                                                                               Remove left-handed faces during mesh interface creation.
+
+:ref:`transfer_motion_across_interfaces <transfer_motion_across_interfaces>`         Transfer motion from one side of the interface to the other when only one side undergoes user-defined or system-coupling motion.
+
+:ref:`turbo_interface_delete <turbo_interface_delete>`                                                                                                                                        Delete mesh interfaces.
+
+:ref:`turbo_interface_health_check <turbo_interface_health_check>`                                                                                                        Check General Turbo Interface health check.
+
+==================================================================================   ================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.coupled_interfaces_inherit_bcs = True
+   solver_session.settings.setup.mesh_interfaces.enable_si_with_nodes = True
+   solver_session.settings.setup.mesh_interfaces.enable_visualization_of_interfaces = True
+   solver_session.settings.setup.mesh_interfaces.enforce_continuity_after_bc = True
+   solver_session.settings.setup.mesh_interfaces.enforce_coupled_wall_between_solids = True
+   solver_session.settings.setup.mesh_interfaces.lean_memory_mode = True
+   solver_session.settings.setup.mesh_interfaces.mapped_interface_options = "name"
+   solver_session.settings.setup.mesh_interfaces.non_conformal_interface_numerics = "name"
+   solver_session.settings.setup.mesh_interfaces.verbosity = 1
+
+   solver_session.settings.setup.mesh_interfaces.auto_create(pair_all=True, one_to_one_pairs=True, interface_zones=["name"], create=True, name="name", apply_mapped=True, static_interface=True)
+
+   solver_session.settings.setup.mesh_interfaces.create(si_name="name", all_bnd=True, zone_ids=["name"], exclude_pair=True, exclude_zone_ids=["name"], zone1_list=["name"], zone2_list=["name"], mapped=True, enable_local_mapped_tolerance=True, use_local_edge_length_factor=True, local_relative_mapped_tolerance=1.0, local_absolute_mapped_tolerance=1.0, periodic=True, coupled=True, matching=True, static=True, ignore_area_difference=True)
+
+   solver_session.settings.setup.mesh_interfaces.create_manually(name="name", zone_list_1=["name"], zone_list_2=["name"], matching=True, ignore_area_difference=True)
+
+   solver_session.settings.setup.mesh_interfaces.delete(name="name")
+
+   solver_session.settings.setup.mesh_interfaces.delete_all()
+
+   solver_session.settings.setup.mesh_interfaces.delete_interfaces_with_small_overlap(delete=True, overlapping_area_threshold=1.0, overlapping_percentage_threshold=1.0)
+
+   solver_session.settings.setup.mesh_interfaces.display(zones=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.improve_quality(check_mapped_interface_quality=True, proceed=True, tol_percentage_increment=1.0)
+
+   solver_session.settings.setup.mesh_interfaces.list()
+
+   solver_session.settings.setup.mesh_interfaces.make_phaselag_from_boundaries(side_1="name", side_2="name", angle=1.0, interface_name="name")
+
+   solver_session.settings.setup.mesh_interfaces.make_phaselag_from_periodic(periodic_zone_name="name")
+
+   solver_session.settings.setup.mesh_interfaces.non_overlapping_zone_name(zone_name="name")
+
+   solver_session.settings.setup.mesh_interfaces.one_to_one_pairing(one_to_one_interface=True, proceed=True, delete_empty=True)
+
+   solver_session.settings.setup.mesh_interfaces.remove_left_handed_interface_faces(enable=True, update=True)
+
+   # option_name: one of: transfer-displacements, project-nodes
+   solver_session.settings.setup.mesh_interfaces.transfer_motion_across_interfaces(enabled=True, option_name="transfer-displacements")
+
+   solver_session.settings.setup.mesh_interfaces.turbo_interface_delete(delete_all_intf=True, name=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.turbo_interface_health_check(name=["name"])
+

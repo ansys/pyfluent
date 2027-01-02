@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _surface_names_4:
+
+surface_names
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.surface_names_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.surface_integrals.volume_flow_rate(surface_names=["name"], locations="name", cust_vec_func="name", report_of="name", current_domain="name", write_to_file=True, file_name="file-name", append_data=True)
+

@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.polyhedra, mesh.polyhedra, solver_session.settings.mesh.polyhedra.options, mesh.polyhedra.options
+
+.. _polyhedra:
+
+polyhedra
+=========
+
+.. _polyhedra_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`polyhedra <polyhedra>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.polyhedra
+
+.. rubric:: Attributes
+
+========================   ===============
+
+Attribute                          Summary
+
+========================   ===============
+:ref:`options <options>`   Options object.
+
+========================   ===============
+
+.. rubric:: Methods
+
+==============================================================   ===================================================================================================================
+
+Method                                                                                                                                                                       Summary
+
+==============================================================   ===================================================================================================================
+:ref:`convert_domain <convert_domain>`                                                                                                     Convert entire domain to polyhedra cells.
+
+:ref:`convert_hanging_node_zones <convert_hanging_node_zones>`                                               Convert selected cell zones with hanging nodes and faces to polyhedra. 
+
+:ref:`convert_hanging_nodes <convert_hanging_nodes>`                                                                        Convert cells with hanging nodes and faces to polyhedra.
+
+:ref:`convert_skewed_cells <convert_skewed_cells>`               Accesses options to convert highly skewed cells into polyhedral cells to improve mesh quality and solver stability.
+
+==============================================================   ===================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # boundary_layer_option: one of: always-preserve, never-preserve, cancel
+   solver_session.settings.mesh.polyhedra.convert_domain(structured_mesh_option=True, face_hierarchy_option=True, reinitialize_option=True, boundary_layer_option="always-preserve", dynamic_mesh_option=True, heat_exchanger_option=True, multiple_shadow_nodes_option=True, inconsistent_periodic_option=True)
+
+   solver_session.settings.mesh.polyhedra.convert_hanging_node_zones()
+
+   solver_session.settings.mesh.polyhedra.convert_hanging_nodes()
+
+   solver_session.settings.mesh.polyhedra.convert_skewed_cells(cell_thread_list=["name"], max_cell_skewness=1.0, convert_skewed_cells=True)
+

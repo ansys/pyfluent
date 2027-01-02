@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.quadratic_penalty.<name>.normalization, design.observables.definitions.quadratic_penalty.<name>.normalization, solver_session.settings.design.gradient_based.observables.definitions.quadratic_penalty.<name>.normalization, design.gradient_based.observables.definitions.quadratic_penalty.<name>.normalization
+
+.. _normalization_1:
+
+normalization
+=============
+
+.. _normalization_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`quadratic_penalty <quadratic_penalty>`\ ``["name"]``.\ :ref:`normalization <normalization_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`quadratic_penalty <quadratic_penalty>`\ ``["name"]``.\ :ref:`normalization <normalization_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.normalization_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <normalization_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.quadratic_penalty["name"].normalization = 1.0
+

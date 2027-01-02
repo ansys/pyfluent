@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based, setup.models.species.partially_premixed_model_options.flamelet.refine_based, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based.stoichiometric_mixture_fraction, setup.models.species.partially_premixed_model_options.flamelet.refine_based.stoichiometric_mixture_fraction, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based.user_mixture_fraction, setup.models.species.partially_premixed_model_options.flamelet.refine_based.user_mixture_fraction, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based.user_mixture_fraction_value, setup.models.species.partially_premixed_model_options.flamelet.refine_based.user_mixture_fraction_value
+
+.. _refine_based:
+
+refine_based
+============
+
+.. _refine_based_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`flamelet <flamelet>`.\ :ref:`refine_based <refine_based>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.refine_based
+
+.. rubric:: Attributes
+
+==========================================================================   =========================================
+
+Attribute                                                                                                      Summary
+
+==========================================================================   =========================================
+:ref:`stoichiometric_mixture_fraction <stoichiometric_mixture_fraction_1>`   Enable/disable Automated Grid Refinement.
+
+:ref:`user_mixture_fraction <user_mixture_fraction>`                                 Specified mixture fraction level.
+
+:ref:`user_mixture_fraction_value <user_mixture_fraction_value>`                      Specified mixture fraction alue.
+
+==========================================================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based.stoichiometric_mixture_fraction = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based.user_mixture_fraction = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based.user_mixture_fraction_value = 1.0
+

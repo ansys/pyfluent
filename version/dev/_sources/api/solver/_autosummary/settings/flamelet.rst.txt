@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet, setup.models.species.partially_premixed_model_options.flamelet, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters, setup.models.species.partially_premixed_model_options.flamelet.parameters, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.include_equilibrium, setup.models.species.partially_premixed_model_options.flamelet.include_equilibrium, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.pdf_include_equilibrium, setup.models.species.partially_premixed_model_options.flamelet.pdf_include_equilibrium, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.automatic_refinement, setup.models.species.partially_premixed_model_options.flamelet.automatic_refinement, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.initial_number_grids, setup.models.species.partially_premixed_model_options.flamelet.initial_number_grids, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.maximum_number_grids, setup.models.species.partially_premixed_model_options.flamelet.maximum_number_grids, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.maximum_change_value_ratio, setup.models.species.partially_premixed_model_options.flamelet.maximum_change_value_ratio, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.maximum_change_slope_ratio, setup.models.species.partially_premixed_model_options.flamelet.maximum_change_slope_ratio, solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.refine_based, setup.models.species.partially_premixed_model_options.flamelet.refine_based
+
+.. _flamelet:
+
+flamelet
+========
+
+.. _flamelet_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`flamelet <flamelet>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flamelet
+
+.. rubric:: Attributes
+
+==============================================================   =================================================
+
+Attribute                                                                                                  Summary
+
+==============================================================   =================================================
+:ref:`automatic_refinement <automatic_refinement>`                       Enable/disable Automated Grid Refinement.
+
+:ref:`include_equilibrium <include_equilibrium>`                                     Include Equilibrium Flamelet.
+
+:ref:`initial_number_grids <initial_number_grids>`                      Initial Number of Grid Points in Flamelet.
+
+:ref:`maximum_change_slope_ratio <maximum_change_slope_ratio>`                      Maximum Change in Slope Ratio.
+
+:ref:`maximum_change_value_ratio <maximum_change_value_ratio>`                      Maximum Change in Value Ratio.
+
+:ref:`maximum_number_grids <maximum_number_grids>`                      Maximum Number of Grid Points in Flamelet.
+
+:ref:`parameters <parameters_2>`                                                          PDF Flamelet Parameters.
+
+:ref:`pdf_include_equilibrium <pdf_include_equilibrium>`                             Include Equilibrium Flamelet.
+
+:ref:`refine_based <refine_based>`                               Auto Refine Flamelet in Mixture Fraction Options.
+
+==============================================================   =================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.automatic_refinement = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.include_equilibrium = True
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.initial_number_grids = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.maximum_change_slope_ratio = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.maximum_change_value_ratio = 1.0
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.maximum_number_grids = 1
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.pdf_include_equilibrium = True
+

@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions, design.design_tool.morpher.numerics.rbf.freeform_motions, solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity, design.design_tool.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity, solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.solving_primary_morpher, design.design_tool.morpher.numerics.rbf.freeform_motions.solving_primary_morpher, solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.kernel_type, design.design_tool.morpher.numerics.rbf.freeform_motions.kernel_type, solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.max_iterations, design.design_tool.morpher.numerics.rbf.freeform_motions.max_iterations, solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.linear_solver, design.design_tool.morpher.numerics.rbf.freeform_motions.linear_solver, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions, design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity, design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.solving_primary_morpher, design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.solving_primary_morpher, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.kernel_type, design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.kernel_type, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.max_iterations, design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.max_iterations, solver_session.settings.design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.linear_solver, design.parameterize_and_explore.morpher.numerics.rbf.freeform_motions.linear_solver, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions, design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity, design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.solving_primary_morpher, design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.solving_primary_morpher, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.kernel_type, design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.kernel_type, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.max_iterations, design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.max_iterations, solver_session.settings.design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.linear_solver, design.gradient_based.design_tool.morpher.numerics.rbf.freeform_motions.linear_solver
+
+.. _freeform_motions_1:
+
+freeform_motions
+================
+
+.. _freeform_motions_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`rbf <rbf>`.\ :ref:`freeform_motions <freeform_motions_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`rbf <rbf>`.\ :ref:`freeform_motions <freeform_motions_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`morpher <morpher>`.\ :ref:`numerics <numerics_1>`.\ :ref:`rbf <rbf>`.\ :ref:`freeform_motions <freeform_motions_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.freeform_motions_1
+
+.. rubric:: Attributes
+
+========================================================   ===================================================================================================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                                                              Summary
+
+========================================================   ===================================================================================================================================================================================================================================================================================================
+:ref:`kernel_type <kernel_type_1>`                                                                                                                                                                        The basis function of the radial basis function, which has a strong effect on the speed of convergence, mesh quality, and smoothness of deformation.
+
+:ref:`linear_solver <linear_solver>`                                                                                                                                                                                                                                                                                        RBF linear solver settings object.
+
+:ref:`mask_shape_sensitivity <mask_shape_sensitivity>`                                                                      When enabled, this option will mask the shape sensitivity along the fixed surfaces to reduce the freeform deformation. This improves the deformation smoothness by reducing the need for correction during the secondary morphing.
+
+:ref:`max_iterations <max_iterations_2>`                                                                                                                                                                                                                                                                          Freeform motion RBF maximum main iterations.
+
+:ref:`solving_primary_morpher <solving_primary_morpher>`   When enabled, this option specifies the standard morphing method (primary morpher) to calculate an initial approximation for the constraint equations. The radial basis function (secondary morpher) then enforces the design constraint by refining the approximation of the constraint equations.
+
+========================================================   ===================================================================================================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <freeform_motions_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.kernel_type = "biharmonic"  # one of: biharmonic, inverse-multiquadric
+   solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.mask_shape_sensitivity = True
+   solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.max_iterations = 1
+   solver_session.settings.design.design_tool.morpher.numerics.rbf.freeform_motions.solving_primary_morpher = True
+

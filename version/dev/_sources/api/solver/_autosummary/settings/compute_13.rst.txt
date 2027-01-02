@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _compute_13:
+
+compute
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_13
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # process: one of: expansion, compression
+   # ratio: one of: total-to-total, total-to-static, static-to-static
+   solver_session.settings.results.report.efficiency.polytropic(inlets=["name"], outlets=["name"], process="expansion", ratio="total-to-total", add_expression=True, expression_name="name", compute=True)
+

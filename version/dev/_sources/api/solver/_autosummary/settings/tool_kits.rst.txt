@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits, setup.models.battery.tool_kits, solver_session.settings.setup.models.battery.tool_kits.standalone_echem_model, setup.models.battery.tool_kits.standalone_echem_model, solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool, setup.models.battery.tool_kits.parameter_estimation_tool, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit, setup.models.battery.tool_kits.rom_tool_kit, solver_session.settings.setup.models.battery.tool_kits.pack_builder, setup.models.battery.tool_kits.pack_builder
+
+.. _tool_kits:
+
+tool_kits
+=========
+
+.. _tool_kits_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tool_kits
+
+.. rubric:: Attributes
+
+============================================================   ===========================
+
+Attribute                                                                          Summary
+
+============================================================   ===========================
+:ref:`pack_builder <pack_builder>`                             Battery pack builder setup.
+
+:ref:`parameter_estimation_tool <parameter_estimation_tool>`    Parameter estimation tool.
+
+:ref:`rom_tool_kit <rom_tool_kit>`                                          ROM tool kits.
+
+:ref:`standalone_echem_model <standalone_echem_model>`         Run standalone echem model.
+
+============================================================   ===========================
+

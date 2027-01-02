@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.geometry.add, setup.models.virtual_blade_model.rotor.<name>.geometry.add, solver_session.settings.results.scene.<name>.graphics_objects.add, results.scene.<name>.graphics_objects.add
+
+.. _add_7:
+
+add
+===
+
+.. _add_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``.\ :ref:`geometry <geometry_6>`.\ :ref:`add <add_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`scene <scene>`\ ``["name"]``.\ :ref:`graphics_objects <graphics_objects>`.\ :ref:`add <add_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.add_7
+
+.. rubric:: Arguments
+
+=====================   ===================
+
+Argument                            Summary
+
+=====================   ===================
+:ref:`name <name_10>`   Object name to add.
+
+=====================   ===================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <add_7_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].geometry.add(name="name")
+

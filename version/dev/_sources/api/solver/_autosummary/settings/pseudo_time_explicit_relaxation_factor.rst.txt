@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.pseudo_time_explicit_relaxation_factor, solution.controls.pseudo_time_explicit_relaxation_factor, solver_session.settings.solution.controls.pseudo_time_explicit_relaxation_factor.local_dt_dualts_relax, solution.controls.pseudo_time_explicit_relaxation_factor.local_dt_dualts_relax, solver_session.settings.solution.controls.pseudo_time_explicit_relaxation_factor.global_dt_pseudo_relax, solution.controls.pseudo_time_explicit_relaxation_factor.global_dt_pseudo_relax
+
+.. _pseudo_time_explicit_relaxation_factor:
+
+pseudo_time_explicit_relaxation_factor
+======================================
+
+.. _pseudo_time_explicit_relaxation_factor_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`pseudo_time_explicit_relaxation_factor <pseudo_time_explicit_relaxation_factor>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pseudo_time_explicit_relaxation_factor
+
+.. rubric:: Attributes
+
+======================================================   ===================================
+
+Attribute                                                                            Summary
+
+======================================================   ===================================
+:ref:`global_dt_pseudo_relax <global_dt_pseudo_relax>`   Global time step relaxation factor.
+
+:ref:`local_dt_dualts_relax <local_dt_dualts_relax>`      Local time step relaxation factor.
+
+======================================================   ===================================
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.by_surface.list_surfaces_by_material, results.graphics.colors.by_surface.list_surfaces_by_material
+
+.. _list_surfaces_by_material:
+
+list_surfaces_by_material
+=========================
+
+.. _list_surfaces_by_material_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`by_surface <by_surface>`.\ :ref:`list_surfaces_by_material <list_surfaces_by_material>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_surfaces_by_material
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.by_surface.list_surfaces_by_material()
+

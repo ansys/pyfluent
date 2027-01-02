@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.options, results.graphics.particle_track.<name>.options, solver_session.settings.results.graphics.particle_track.<name>.options.node_values, results.graphics.particle_track.<name>.options.node_values
+
+.. _options_20:
+
+options
+=======
+
+.. _options_20_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`options <options_20>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_20
+
+.. rubric:: Attributes
+
+==================================   ==========================================================================================================================================
+
+Attribute                                                                                                                                                               Summary
+
+==================================   ==========================================================================================================================================
+:ref:`node_values <node_values_2>`   Specifies that node values should be interpolated to compute the scalar field at a particle location. This option is turned on by default.
+
+==================================   ==========================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].options.node_values = True
+

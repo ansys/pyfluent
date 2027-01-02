@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.formation_enthalpy, setup.materials.fluid.<name>.formation_enthalpy, solver_session.settings.setup.materials.fluid.<name>.formation_enthalpy.option, setup.materials.fluid.<name>.formation_enthalpy.option, solver_session.settings.setup.materials.fluid.<name>.formation_enthalpy.value, setup.materials.fluid.<name>.formation_enthalpy.value, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.formation_enthalpy, setup.materials.mixture.<name>.species.volumetric_species.<name>.formation_enthalpy, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.formation_enthalpy.option, setup.materials.mixture.<name>.species.volumetric_species.<name>.formation_enthalpy.option, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.formation_enthalpy.value, setup.materials.mixture.<name>.species.volumetric_species.<name>.formation_enthalpy.value, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy, setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy.option, setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy.option, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy.value, setup.materials.mixture.<name>.species.material.<name>.formation_enthalpy.value, solver_session.settings.setup.materials.droplet_particle.<name>.formation_enthalpy, setup.materials.droplet_particle.<name>.formation_enthalpy, solver_session.settings.setup.materials.droplet_particle.<name>.formation_enthalpy.option, setup.materials.droplet_particle.<name>.formation_enthalpy.option, solver_session.settings.setup.materials.droplet_particle.<name>.formation_enthalpy.value, setup.materials.droplet_particle.<name>.formation_enthalpy.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy, setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy.option, setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy.value, setup.materials.particle_mixture.<name>.species.particle_species.<name>.formation_enthalpy.value, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.formation_enthalpy, setup.materials.particle_mixture.<name>.species.material.<name>.formation_enthalpy, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.formation_enthalpy.option, setup.materials.particle_mixture.<name>.species.material.<name>.formation_enthalpy.option, solver_session.settings.setup.materials.particle_mixture.<name>.species.material.<name>.formation_enthalpy.value, setup.materials.particle_mixture.<name>.species.material.<name>.formation_enthalpy.value
+
+.. _formation_enthalpy:
+
+formation_enthalpy
+==================
+
+.. _formation_enthalpy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`formation_enthalpy <formation_enthalpy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`formation_enthalpy <formation_enthalpy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`formation_enthalpy <formation_enthalpy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`droplet_particle <droplet_particle>`\ ``["name"]``.\ :ref:`formation_enthalpy <formation_enthalpy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`\ ``["name"]``.\ :ref:`formation_enthalpy <formation_enthalpy>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`material <material_5>`\ ``["name"]``.\ :ref:`formation_enthalpy <formation_enthalpy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.formation_enthalpy
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <formation_enthalpy_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].formation_enthalpy.option = "name"
+   solver_session.settings.setup.materials.fluid["name"].formation_enthalpy.value = 1.0
+

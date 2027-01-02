@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.colors.outlet_faces, results.graphics.colors.outlet_faces
+
+.. _outlet_faces:
+
+outlet_faces
+============
+
+.. _outlet_faces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`colors <colors>`.\ :ref:`outlet_faces <outlet_faces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.outlet_faces
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.colors.outlet_faces = "name"
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.value, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.value, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.value, setup.models.turbulence.k_epsilon.coefficients.tke_prandtl_number.value
+
+.. _value_2:
+
+value
+=====
+
+.. _value_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`.\ :ref:`tke_prandtl_number <tke_prandtl_number>`.\ :ref:`value <value_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_epsilon <k_epsilon>`.\ :ref:`coefficients <coefficients_5>`.\ :ref:`tke_prandtl_number <tke_prandtl_number>`.\ :ref:`value <value_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.value_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <value_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number.value = 1.0
+

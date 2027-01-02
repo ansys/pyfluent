@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set, parallel.multidomain.conjugate_heat_transfer.set, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.coupling, parallel.multidomain.conjugate_heat_transfer.set.coupling, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup, parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup, solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session, parallel.multidomain.conjugate_heat_transfer.set.helper_session
+
+.. _set_5:
+
+set
+===
+
+.. _set_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_5
+
+.. rubric:: Attributes
+
+==================================================   =============================================================================
+
+Attribute                                                                                                                  Summary
+
+==================================================   =============================================================================
+:ref:`coupling <coupling>`                                                      The coupling method and when coupling takes place.
+
+:ref:`helper_session <helper_session>`               Setup session mode (single/multiple) for multidomain conjugate heat transfer.
+
+:ref:`helper_session_setup <helper_session_setup>`                   Setup helper session for multidomain conjugate heat transfer.
+
+==================================================   =============================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session = True
+

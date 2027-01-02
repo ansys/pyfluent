@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves.<name>.line.weight, solution.monitor.residual.curves.<name>.line.weight, solver_session.settings.solution.monitor.residual.curves.<name>.line_in_file.weight, solution.monitor.residual.curves.<name>.line_in_file.weight, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line.weight, solution.monitor.report_plots.<name>.curves.<name>.line.weight, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.line_in_file.weight, solution.monitor.report_plots.<name>.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.histogram.curves.line.weight, results.plot.histogram.curves.line.weight, solver_session.settings.results.plot.histogram.curves.line_in_file.weight, results.plot.histogram.curves.line_in_file.weight, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line.weight, results.plot.cumulative_plot.<name>.curves.line.weight, solver_session.settings.results.plot.cumulative_plot.<name>.curves.line_in_file.weight, results.plot.cumulative_plot.<name>.curves.line_in_file.weight, solver_session.settings.results.plot.solution_plot.curves.<name>.line.weight, results.plot.solution_plot.curves.<name>.line.weight, solver_session.settings.results.plot.solution_plot.curves.<name>.line_in_file.weight, results.plot.solution_plot.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.plot.curves.<name>.line.weight, results.plot.plot.curves.<name>.line.weight, solver_session.settings.results.plot.plot.curves.<name>.line_in_file.weight, results.plot.plot.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.plot_from_file.curves.<name>.line.weight, results.plot.plot_from_file.curves.<name>.line.weight, solver_session.settings.results.plot.plot_from_file.curves.<name>.line_in_file.weight, results.plot.plot_from_file.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line.weight, results.plot.plot_from_file_list.curves.<name>.line.weight, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.line_in_file.weight, results.plot.plot_from_file_list.curves.<name>.line_in_file.weight, solver_session.settings.results.plot.profile_data.curves.line.weight, results.plot.profile_data.curves.line.weight, solver_session.settings.results.plot.profile_data.curves.line_in_file.weight, results.plot.profile_data.curves.line_in_file.weight, solver_session.settings.results.plot.interpolated_data.curves.line.weight, results.plot.interpolated_data.curves.line.weight, solver_session.settings.results.plot.interpolated_data.curves.line_in_file.weight, results.plot.interpolated_data.curves.line_in_file.weight, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line.weight, design.sensitivity_analysis.monitors.curves.<name>.line.weight, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.line_in_file.weight, design.sensitivity_analysis.monitors.curves.<name>.line_in_file.weight
+
+.. _weight_2:
+
+weight
+======
+
+.. _weight_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line <line>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line <line>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`line <line>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`line <line>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`line_in_file <line_in_file>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line <line>`.\ :ref:`weight <weight_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`line_in_file <line_in_file>`.\ :ref:`weight <weight_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.weight_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <weight_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.curves["name"].line.weight = 1.0
+

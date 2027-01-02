@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _mod_timesteps:
+
+mod_timesteps
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mod_timesteps
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # mod_execution_option: one of: Time Steps, Flow Time
+   solver_session.settings.solution.calculation_activity.case_modification.automatic_case_modification.add_edit(mod_name="name", mod_exists=True, mod_active=True, mod_execution_option="Time Steps", mod_iterations=1, mod_timesteps=1, mod_flowtime=1.0, mod_python=True, mod_command="name")
+

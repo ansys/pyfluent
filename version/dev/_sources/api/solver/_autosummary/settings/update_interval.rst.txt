@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.implicit_update.update_interval, setup.dynamic_mesh.options.implicit_update.update_interval
+
+.. _update_interval:
+
+update_interval
+===============
+
+.. _update_interval_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`implicit_update <implicit_update>`.\ :ref:`update_interval <update_interval>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.update_interval
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.implicit_update.update_interval = 1
+

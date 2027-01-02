@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction.x_axis, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction.x_axis, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction.y_axis, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction.y_axis, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction.z_axis, setup.models.discrete_phase.injections.<name>.initial_values.atomizer.direction.z_axis
+
+.. _direction_2:
+
+direction
+=========
+
+.. _direction_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`atomizer <atomizer>`.\ :ref:`direction <direction_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.direction_2
+
+.. rubric:: Attributes
+
+======================   =======
+
+Attribute                Summary
+
+======================   =======
+:ref:`x_axis <x_axis>`   X-Axis.
+
+:ref:`y_axis <y_axis>`   Y-Axis.
+
+:ref:`z_axis <z_axis>`   Z-Axis.
+
+======================   =======
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.direction.x_axis = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.direction.y_axis = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.atomizer.direction.z_axis = 1.0
+

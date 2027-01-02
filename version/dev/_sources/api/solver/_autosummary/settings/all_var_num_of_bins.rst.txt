@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _all_var_num_of_bins:
+
+all_var_num_of_bins
+===================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.all_var_num_of_bins
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.all_variables_number_of_bins(all_var_num_of_bins=1)
+

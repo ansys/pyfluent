@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.virtual_blade_model.rotor.<name>, setup.models.virtual_blade_model.rotor.<name>, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.name, setup.models.virtual_blade_model.rotor.<name>.name, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.general, setup.models.virtual_blade_model.rotor.<name>.general, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.geometry, setup.models.virtual_blade_model.rotor.<name>.geometry, solver_session.settings.setup.models.virtual_blade_model.rotor.<name>.trimming, setup.models.virtual_blade_model.rotor.<name>.trimming
+
+.. _rotor_item:
+
+rotor_item
+==========
+
+.. _rotor_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`virtual_blade_model <virtual_blade_model>`.\ :ref:`rotor <rotor>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rotor_item
+
+.. rubric:: Attributes
+
+============================   =============================================
+
+Attribute                                                            Summary
+
+============================   =============================================
+:ref:`general <general_1>`     Menu to define the rotor general information.
+
+:ref:`geometry <geometry_6>`                                    Main object.
+
+:ref:`name <name_9>`                                      The name of rotor.
+
+:ref:`trimming <trimming>`             Menu to define rotor trimming set-up.
+
+============================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.virtual_blade_model.rotor["name"].name = "name"
+

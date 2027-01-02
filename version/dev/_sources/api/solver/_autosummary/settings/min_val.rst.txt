@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _min_val:
+
+min_val
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.min_val
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.set_minimum(sample_var="name", min_val=1.0)
+

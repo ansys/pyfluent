@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.start_journal, file.start_journal
+
+.. _start_journal:
+
+start_journal
+=============
+
+.. _start_journal_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`start_journal <start_journal>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.start_journal
+
+.. rubric:: Arguments
+
+==============================   ======================================
+
+Argument                                                        Summary
+
+==============================   ======================================
+:ref:`file_name <file_name_4>`   The name of the journal file to write.
+
+==============================   ======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.start_journal(file_name="journal.jou")
+

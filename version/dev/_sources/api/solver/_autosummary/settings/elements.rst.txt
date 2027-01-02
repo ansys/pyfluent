@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements, setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.global_settings, setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.global_settings, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.smooth_elements, setup.dynamic_mesh.dynamic_zones.<name>.meshing.smoothing.elements.smooth_elements
+
+.. _elements:
+
+elements
+========
+
+.. _elements_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`meshing <meshing>`.\ :ref:`smoothing <smoothing_2>`.\ :ref:`elements <elements>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.elements
+
+.. rubric:: Attributes
+
+========================================   ========================
+
+Attribute                                                   Summary
+
+========================================   ========================
+:ref:`global_settings <global_settings>`   'global_settings' child.
+
+:ref:`smooth_elements <smooth_elements>`   'smooth_elements' child.
+
+========================================   ========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.smoothing.elements.global_settings = True
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].meshing.smoothing.elements.smooth_elements = "tet-in-tet"  # one of: tet-in-tet, tet-in-mixed, tri-in-tri, tri-in-mixed, all
+

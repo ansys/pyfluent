@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _periodic_zone_name_1:
+
+periodic_zone_name
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.periodic_zone_name_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.make_phaselag_from_periodic(periodic_zone_name="name")
+

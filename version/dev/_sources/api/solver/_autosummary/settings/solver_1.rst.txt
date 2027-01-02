@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.solver, setup.dynamic_mesh.dynamic_zones.<name>.solver, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.solver.stabilization, setup.dynamic_mesh.dynamic_zones.<name>.solver.stabilization
+
+.. _solver_1:
+
+solver
+======
+
+.. _solver_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`solver <solver_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solver_1
+
+.. rubric:: Attributes
+
+====================================   ======================
+
+Attribute                                             Summary
+
+====================================   ======================
+:ref:`stabilization <stabilization>`   'stabilization' child.
+
+====================================   ======================
+

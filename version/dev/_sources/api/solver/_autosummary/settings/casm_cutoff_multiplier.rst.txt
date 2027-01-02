@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier, solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier
+
+.. _casm_cutoff_multiplier:
+
+casm_cutoff_multiplier
+======================
+
+.. _casm_cutoff_multiplier_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`pseudo_time_method <pseudo_time_method>`.\ :ref:`convergence_acceleration_for_stretched_meshes <convergence_acceleration_for_stretched_meshes_1>`.\ :ref:`casm_cutoff_multiplier <casm_cutoff_multiplier>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.casm_cutoff_multiplier
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier = 1.0
+

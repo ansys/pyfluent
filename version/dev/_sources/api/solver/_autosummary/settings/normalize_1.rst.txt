@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.options.normalize, solution.monitor.residual.options.normalize
+
+.. _normalize_1:
+
+normalize
+=========
+
+.. _normalize_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`options <options_13>`.\ :ref:`normalize <normalize_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.normalize_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.options.normalize = True
+

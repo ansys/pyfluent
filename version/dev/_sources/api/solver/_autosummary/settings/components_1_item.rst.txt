@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.components.<name>, setup.models.discrete_phase.injections.<name>.initial_values.components.<name>, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.components.<name>.mass_fraction, setup.models.discrete_phase.injections.<name>.initial_values.components.<name>.mass_fraction, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.components.<name>.evaporating_species, setup.models.discrete_phase.injections.<name>.initial_values.components.<name>.evaporating_species, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.components.<name>.evaporating_stream, setup.models.discrete_phase.injections.<name>.initial_values.components.<name>.evaporating_stream
+
+.. _components_1_item:
+
+components_item
+===============
+
+.. _components_1_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`components <components_1>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.components_1_item
+
+.. rubric:: Attributes
+
+==================================================   ======================================================================
+
+Attribute                                                                                                           Summary
+
+==================================================   ======================================================================
+:ref:`evaporating_species <evaporating_species_1>`                         Pick the evaporating species for this component.
+
+:ref:`evaporating_stream <evaporating_stream_1>`                            Pick the evaporating stream for this component.
+
+:ref:`mass_fraction <mass_fraction>`                 The initial mass fraction of this component in the injected particles.
+
+==================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.components["name"].evaporating_species = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.components["name"].evaporating_stream = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.components["name"].mass_fraction = 1.0
+

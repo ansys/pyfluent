@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species, setup.models.species, solver_session.settings.setup.models.species.model, setup.models.species.model, solver_session.settings.setup.models.species.options, setup.models.species.options, solver_session.settings.setup.models.species.reactions, setup.models.species.reactions, solver_session.settings.setup.models.species.chemistry_solver, setup.models.species.chemistry_solver, solver_session.settings.setup.models.species.wall_surface_options, setup.models.species.wall_surface_options, solver_session.settings.setup.models.species.turb_chem_interaction_options, setup.models.species.turb_chem_interaction_options, solver_session.settings.setup.models.species.species_transport_expert_options, setup.models.species.species_transport_expert_options, solver_session.settings.setup.models.species.edc_options, setup.models.species.edc_options, solver_session.settings.setup.models.species.tfm_options, setup.models.species.tfm_options, solver_session.settings.setup.models.species.integration_parameters, setup.models.species.integration_parameters, solver_session.settings.setup.models.species.partially_premixed_model_options, setup.models.species.partially_premixed_model_options, solver_session.settings.setup.models.species.partially_premixed_combustion_parameters, setup.models.species.partially_premixed_combustion_parameters, solver_session.settings.setup.models.species.water_corrosion_pre, setup.models.species.water_corrosion_pre, solver_session.settings.setup.models.species.nox, setup.models.species.nox, solver_session.settings.setup.models.species.soot, setup.models.species.soot, solver_session.settings.setup.models.species.inert_model, setup.models.species.inert_model
+
+.. _species:
+
+species
+=======
+
+.. _species_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species
+
+.. rubric:: Attributes
+
+==========================================================================================   ==============================================================================================================================
+
+Attribute                                                                                                                                                                                                           Summary
+
+==========================================================================================   ==============================================================================================================================
+:ref:`chemistry_solver <chemistry_solver>`                                                                                                                                                                Chemistry solver.
+
+:ref:`edc_options <edc_options>`                                                                                                                                                                         EDC model options.
+
+:ref:`inert_model <inert_model>`                                                                                                                                  Inert model for non-premixed/partial-premixed combustion.
+
+:ref:`integration_parameters <integration_parameters>`                                                                                                                         Species model integration parameters option.
+
+:ref:`model <model_6>`                                                                                                                                                                                       Species model.
+
+:ref:`nox <nox>`                                                                                                                                                                                          NOx model object.
+
+:ref:`options <options_2>`                                                                                                                                                                    Species model options object.
+
+:ref:`partially_premixed_combustion_parameters <partially_premixed_combustion_parameters>`                                                                                        Partially Premixed Combustion Parameters.
+
+:ref:`partially_premixed_model_options <partially_premixed_model_options>`                                                                                                                Partially Premixed Model Options.
+
+:ref:`reactions <reactions>`                                                                                                                                                                                     Reactions.
+
+:ref:`soot <soot>`                                                                                                                                                            Configure soot model settings and parameters.
+
+:ref:`species_transport_expert_options <species_transport_expert_options>`                                                                                                                Species transport expert options.
+
+:ref:`tfm_options <tfm_options>`                                                                                                                                                                         TFM model options.
+
+:ref:`turb_chem_interaction_options <turb_chem_interaction_options>`                         The options for turbulence-chemistry interaction, which influence how turbulence affects chemical reactions in the simulation.
+
+:ref:`wall_surface_options <wall_surface_options>`                                                                                                                                           Wall surface reaction options.
+
+:ref:`water_corrosion_pre <water_corrosion_pre>`                                                                                                                                        Water corrosion preprocessing tool.
+
+==========================================================================================   ==============================================================================================================================
+
+.. rubric:: Methods
+
+======================================   =================
+
+Method                                             Summary
+
+======================================   =================
+:ref:`import_chemkin <import_chemkin>`   Import Mechanism.
+
+======================================   =================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.chemistry_solver = "relax-to-equilibrium"  # one of: relax-to-equilibrium, none-direct-source, stiff-solver, chemkin-cfd-solver
+
+   solver_session.settings.setup.models.species.import_chemkin(kinetics_input_file="file-name", thermodb_input_file="file-name", surf_mech=True, trans_prop=True, trans_input_file="file-name", surfchem_input_file="file-name", name="name")
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.adapt.set.maximum_cell_count, mesh.adapt.set.maximum_cell_count
+
+.. _maximum_cell_count:
+
+maximum_cell_count
+==================
+
+.. _maximum_cell_count_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`adapt <adapt>`.\ :ref:`set <set>`.\ :ref:`maximum_cell_count <maximum_cell_count>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.maximum_cell_count
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.adapt.set.maximum_cell_count = 1
+

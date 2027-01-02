@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _intf_type:
+
+intf_type
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.intf_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces.create(name="name", boundary_1="name", boundary_2="name", periodicity="name", intf_type="name", mesh_connectivity="name")
+

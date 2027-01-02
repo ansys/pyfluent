@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.visualize_output_options, file.export.visualize_output_options
+
+.. _visualize_output_options:
+
+visualize_output_options
+========================
+
+.. _visualize_output_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`visualize_output_options <visualize_output_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.visualize_output_options
+
+.. rubric:: Arguments
+
+============================================   ==============================================================
+
+Argument                                                                                              Summary
+
+============================================   ==============================================================
+:ref:`cell_centered <cell_centered>`                    Specifies whether export the cell center data values.
+
+:ref:`cell_zones <cell_zones>`                                                           Cell zone name list.
+
+:ref:`quantities <quantities>`                                              The list of quantities to export.
+
+:ref:`quantities_select <quantities_select>`                                         The variables to export.
+
+:ref:`scope <scope_1>`                         The scope of the export (volume, surface, surface-and-volume).
+
+:ref:`surfaces <surfaces_1>`                                                                         Surface.
+
+============================================   ==============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # scope: one of: surface-select, volume-select, surface-and-volume-select, all-surface-and-volume-select
+   # quantities_select: one of: default, custom
+   solver_session.settings.file.export.visualize_output_options(scope="surface-select", cell_zones=["name"], surfaces=["name"], quantities_select="default", cell_centered=True, quantities=["name"])
+

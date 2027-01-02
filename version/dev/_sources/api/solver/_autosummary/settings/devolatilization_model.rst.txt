@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model, setup.materials.combusting_particle.<name>.devolatilization_model, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.option, setup.materials.combusting_particle.<name>.devolatilization_model.option, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.value, setup.materials.combusting_particle.<name>.devolatilization_model.value, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.single_rate, setup.materials.combusting_particle.<name>.devolatilization_model.single_rate, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates, setup.materials.combusting_particle.<name>.devolatilization_model.two_competing_rates, solver_session.settings.setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model, setup.materials.combusting_particle.<name>.devolatilization_model.cpd_model
+
+.. _devolatilization_model:
+
+devolatilization_model
+======================
+
+.. _devolatilization_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`devolatilization_model <devolatilization_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.devolatilization_model
+
+.. rubric:: Attributes
+
+================================================   ======================================
+
+Attribute                                                                         Summary
+
+================================================   ======================================
+:ref:`cpd_model <cpd_model>`                                          CPD Model settings.
+
+:ref:`option <option_47>`                                       Material property method.
+
+:ref:`single_rate <single_rate>`                              Single rate model settings.
+
+:ref:`two_competing_rates <two_competing_rates>`       Two competing rate model settings.
+
+:ref:`value <value_25>`                            Constant or expression property value.
+
+================================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.option = "name"
+   solver_session.settings.setup.materials.combusting_particle["name"].devolatilization_model.value = 1.0
+

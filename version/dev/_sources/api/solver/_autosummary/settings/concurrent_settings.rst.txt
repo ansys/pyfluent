@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings, parameter_workspace.parametric_studies.<name>.concurrent_settings, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.remote_project_name, parameter_workspace.parametric_studies.<name>.concurrent_settings.remote_project_name, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.current_endpoint, parameter_workspace.parametric_studies.<name>.concurrent_settings.current_endpoint, solver_session.settings.parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing, parameter_workspace.parametric_studies.<name>.concurrent_settings.licensing
+
+.. _concurrent_settings:
+
+concurrent_settings
+===================
+
+.. _concurrent_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`concurrent_settings <concurrent_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.concurrent_settings
+
+.. rubric:: Attributes
+
+================================================   ====================
+
+Attribute                                                       Summary
+
+================================================   ====================
+:ref:`current_endpoint <current_endpoint>`            Current Endpoint.
+
+:ref:`licensing <licensing>`                                 Licensing.
+
+:ref:`remote_project_name <remote_project_name>`   Name of the Project.
+
+================================================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].concurrent_settings.current_endpoint = "name"
+   solver_session.settings.parameter_workspace.parametric_studies["name"].concurrent_settings.remote_project_name = "name"
+

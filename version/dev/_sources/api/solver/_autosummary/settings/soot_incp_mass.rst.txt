@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.soot.soot_process_parameters.soot_incp_mass, setup.models.species.soot.soot_process_parameters.soot_incp_mass
+
+.. _soot_incp_mass:
+
+soot_incp_mass
+==============
+
+.. _soot_incp_mass_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`soot <soot>`.\ :ref:`soot_process_parameters <soot_process_parameters>`.\ :ref:`soot_incp_mass <soot_incp_mass>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.soot_incp_mass
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.soot.soot_process_parameters.soot_incp_mass = 1.0
+

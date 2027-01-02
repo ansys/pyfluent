@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.option.free_stream_particles, results.graphics.particle_track.<name>.option.free_stream_particles
+
+.. _free_stream_particles_1:
+
+free_stream_particles
+=====================
+
+.. _free_stream_particles_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`option <option_80>`.\ :ref:`free_stream_particles <free_stream_particles_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.free_stream_particles_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].option.free_stream_particles = True
+

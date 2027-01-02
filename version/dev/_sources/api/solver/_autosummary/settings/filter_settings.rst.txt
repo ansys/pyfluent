@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.filter_settings, results.graphics.particle_track.<name>.filter_settings, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.field, results.graphics.particle_track.<name>.filter_settings.field, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.options, results.graphics.particle_track.<name>.filter_settings.options, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.enabled, results.graphics.particle_track.<name>.filter_settings.enabled, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.filter_minimum, results.graphics.particle_track.<name>.filter_settings.filter_minimum, solver_session.settings.results.graphics.particle_track.<name>.filter_settings.filter_maximum, results.graphics.particle_track.<name>.filter_settings.filter_maximum
+
+.. _filter_settings:
+
+filter_settings
+===============
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _filter_settings_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`filter_settings <filter_settings>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.filter_settings
+
+.. rubric:: Attributes
+
+======================================   ======================================
+
+Attribute                                                               Summary
+
+======================================   ======================================
+:ref:`enabled <enabled_80>`              Enable or disable the particle filter.
+
+:ref:`field <field_9>`                             How to filter the particles.
+
+:ref:`filter_maximum <filter_maximum>`        The maximum value for the filter.
+
+:ref:`filter_minimum <filter_minimum>`        The minimum value for the filter.
+
+:ref:`options <options_22>`                                    'options' child.
+
+======================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.enabled = True
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.field = "name"
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.filter_maximum = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].filter_settings.filter_minimum = 1.0
+

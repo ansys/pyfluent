@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling, setup.models.system_coupling.radiation_boundary_coupling, solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.activate_radiation_boundary_coupling_model, setup.models.system_coupling.radiation_boundary_coupling.activate_radiation_boundary_coupling_model, solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.specify_boundary_zones_to_activate, setup.models.system_coupling.radiation_boundary_coupling.specify_boundary_zones_to_activate, solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.specify_boundary_zones_to_deactivate, setup.models.system_coupling.radiation_boundary_coupling.specify_boundary_zones_to_deactivate
+
+.. _radiation_boundary_coupling:
+
+radiation_boundary_coupling
+===========================
+
+.. _radiation_boundary_coupling_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`system_coupling <system_coupling>`.\ :ref:`radiation_boundary_coupling <radiation_boundary_coupling>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.radiation_boundary_coupling
+
+.. rubric:: Attributes
+
+==============================================================================================   =======================================================
+
+Attribute                                                                                                                                        Summary
+
+==============================================================================================   =======================================================
+:ref:`activate_radiation_boundary_coupling_model <activate_radiation_boundary_coupling_model>`   Activate/Deactivate of Radiation BC Coupling Variables.
+
+:ref:`specify_boundary_zones_to_activate <specify_boundary_zones_to_activate>`                                     Activate Radiation BC Coupling zones.
+
+:ref:`specify_boundary_zones_to_deactivate <specify_boundary_zones_to_deactivate>`                               Deactivate Radiation BC Coupling zones.
+
+==============================================================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.activate_radiation_boundary_coupling_model = True
+   solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.specify_boundary_zones_to_activate = ["name"]
+   solver_session.settings.setup.models.system_coupling.radiation_boundary_coupling.specify_boundary_zones_to_deactivate = ["name"]
+

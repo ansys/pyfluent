@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls, setup.models.discrete_phase.tracking.step_size_controls, solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls.option, setup.models.discrete_phase.tracking.step_size_controls.option, solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls.length_scale, setup.models.discrete_phase.tracking.step_size_controls.length_scale, solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls.step_length_factor, setup.models.discrete_phase.tracking.step_size_controls.step_length_factor
+
+.. _step_size_controls:
+
+step_size_controls
+==================
+
+.. _step_size_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`tracking <tracking>`.\ :ref:`step_size_controls <step_size_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.step_size_controls
+
+.. rubric:: Attributes
+
+==============================================   =============================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                              Summary
+
+==============================================   =============================================================================================================================================================================
+:ref:`length_scale <length_scale>`                                                                                                                                                        Sets the characteristic step length.
+
+:ref:`option <option_31>`                        Selects how the initial tracking step size is determined. Step size can be controlled by a characteristic length scale or by a scaling factor applied to the local cell size.
+
+:ref:`step_length_factor <step_length_factor>`                                                                                  Sets the scaling factor applied to the local cell size for obtaining the tracking step length.
+
+==============================================   =============================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls.length_scale = 1.0
+   solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls.option = "name"
+   solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls.step_length_factor = 1
+

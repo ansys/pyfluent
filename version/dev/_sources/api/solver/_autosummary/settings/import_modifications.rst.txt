@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.import_modifications, solution.calculation_activity.case_modification.import_modifications
+
+.. _import_modifications:
+
+import_modifications
+====================
+
+.. _import_modifications_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`import_modifications <import_modifications>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_modifications
+
+.. rubric:: Arguments
+
+=================================   =============
+
+Argument                                  Summary
+
+=================================   =============
+:ref:`file_name <file_name_1_37>`   TSV filename.
+
+=================================   =============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.case_modification.import_modifications(file_name="file-name")
+

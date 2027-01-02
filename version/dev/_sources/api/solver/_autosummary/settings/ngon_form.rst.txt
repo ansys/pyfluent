@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _ngon_form:
+
+ngon_form
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ngon_form
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # scope: one of: full-domain, volume-select, surface-select
+   # format_class: one of: hdf5, adf
+   solver_session.settings.file.export.cgns(file_name="file-name", ngon_form=True, scope="full-domain", cell_zones=["name"], surfaces=["name"], cell_centered=True, format_class="hdf5", quantities=["name"])
+

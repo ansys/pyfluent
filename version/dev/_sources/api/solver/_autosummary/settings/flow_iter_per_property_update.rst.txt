@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.flow_iter_per_property_update, setup.models.species.partially_premixed_combustion_parameters.flow_iter_per_property_update
+
+.. _flow_iter_per_property_update:
+
+flow_iter_per_property_update
+=============================
+
+.. _flow_iter_per_property_update_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_combustion_parameters <partially_premixed_combustion_parameters>`.\ :ref:`flow_iter_per_property_update <flow_iter_per_property_update>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flow_iter_per_property_update
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_combustion_parameters.flow_iter_per_property_update = 1.0
+

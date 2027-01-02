@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings.advanced.batch_thread_update, setup.boundary_conditions.settings.advanced.batch_thread_update
+
+.. _batch_thread_update:
+
+batch_thread_update
+===================
+
+.. _batch_thread_update_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`.\ :ref:`advanced <advanced_3>`.\ :ref:`batch_thread_update <batch_thread_update>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.batch_thread_update
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.advanced.batch_thread_update = True
+

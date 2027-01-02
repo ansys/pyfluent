@@ -1,0 +1,91 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows, results.graphics.windows, solver_session.settings.results.graphics.windows.axes, results.graphics.windows.axes, solver_session.settings.results.graphics.windows.main, results.graphics.windows.main, solver_session.settings.results.graphics.windows.scale, results.graphics.windows.scale, solver_session.settings.results.graphics.windows.text, results.graphics.windows.text, solver_session.settings.results.graphics.windows.video, results.graphics.windows.video, solver_session.settings.results.graphics.windows.xy, results.graphics.windows.xy, solver_session.settings.results.graphics.windows.logo, results.graphics.windows.logo, solver_session.settings.results.graphics.windows.ruler, results.graphics.windows.ruler, solver_session.settings.results.graphics.windows.logo_color, results.graphics.windows.logo_color
+
+.. _windows:
+
+windows
+=======
+
+.. _windows_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.windows
+
+.. rubric:: Attributes
+
+==============================   =========================================================
+
+Attribute                                                                          Summary
+
+==============================   =========================================================
+:ref:`axes <axes_3>`                                       The axes window options object.
+
+:ref:`logo <logo>`               Enable/disable visibility of the logo in graphics window.
+
+:ref:`logo_color <logo_color>`                                  Logo color to white/black.
+
+:ref:`main <main>`                                    The main view window options object.
+
+:ref:`ruler <ruler_1>`                                    Enable/disable ruler visibility.
+
+:ref:`scale <scale_9>`                              The color scale window options object.
+
+:ref:`text <text_1>`                                       The text window options object.
+
+:ref:`video <video>`                                      The video window options object.
+
+:ref:`xy <xy>`                                         The X-Y plot window options object.
+
+==============================   =========================================================
+
+.. rubric:: Methods
+
+==================================================   ===================================================================
+
+Method                                                                                                           Summary
+
+==================================================   ===================================================================
+:ref:`aspect_ratio <aspect_ratio>`                                            Set the aspect ratio of the active window.
+
+:ref:`close_window <close_window>`                                                         Close a user graphics window.
+
+:ref:`close_window_by_name <close_window_by_name>`                         Close a reserved graphics window by its name.
+
+:ref:`open_window <open_window>`                                                            Open a user graphics window.
+
+:ref:`set_window <set_window>`                                       Set a user graphics window to be the active window.
+
+:ref:`set_window_by_name <set_window_by_name>`       Set a reserved graphics window to be the active window by its name.
+
+==================================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.logo = True
+   solver_session.settings.results.graphics.windows.logo_color = "white"  # one of: white, black
+   solver_session.settings.results.graphics.windows.ruler = True
+
+   solver_session.settings.results.graphics.windows.aspect_ratio(width=1.0, height=1.0)
+
+   solver_session.settings.results.graphics.windows.close_window(window_id=1)
+
+   solver_session.settings.results.graphics.windows.close_window_by_name(window_name="name")
+
+   solver_session.settings.results.graphics.windows.open_window(window_id=1)
+
+   solver_session.settings.results.graphics.windows.set_window(window_id=1)
+
+   solver_session.settings.results.graphics.windows.set_window_by_name(window_name="name")
+

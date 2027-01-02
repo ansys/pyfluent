@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.wall_distance_method, mesh.wall_distance_method
+
+.. _wall_distance_method:
+
+wall_distance_method
+====================
+
+.. _wall_distance_method_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`wall_distance_method <wall_distance_method>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.wall_distance_method
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.wall_distance_method = "geometric"  # one of: geometric, transport-eqn
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer, solution.controls.advanced.anisotropic_solid_heat_transfer, solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.relaxation, solution.controls.advanced.anisotropic_solid_heat_transfer.relaxation, solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.flux, solution.controls.advanced.anisotropic_solid_heat_transfer.flux, solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.gradient, solution.controls.advanced.anisotropic_solid_heat_transfer.gradient
+
+.. _anisotropic_solid_heat_transfer:
+
+anisotropic_solid_heat_transfer
+===============================
+
+.. _anisotropic_solid_heat_transfer_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`anisotropic_solid_heat_transfer <anisotropic_solid_heat_transfer>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anisotropic_solid_heat_transfer
+
+.. rubric:: Attributes
+
+================================   ============================================================
+
+Attribute                                                                               Summary
+
+================================   ============================================================
+:ref:`flux <flux>`                            The heat flux calculation method for solid zones.
+
+:ref:`gradient <gradient>`         The temperature gradient calculation method for solid zones.
+
+:ref:`relaxation <relaxation_1>`                The under-relaxation for heat flux coefficient.
+
+================================   ============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.flux = "boundary-stabilized-implicit"  # one of: boundary-stabilized-implicit, stabilized-implicit, standard, enhanced-implicit, perpendicular-parallel
+   solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.gradient = "standard"  # one of: standard, local-neighbors
+   solver_session.settings.solution.controls.advanced.anisotropic_solid_heat_transfer.relaxation = 1.0
+

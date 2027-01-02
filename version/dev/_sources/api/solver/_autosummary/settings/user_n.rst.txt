@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _user_n:
+
+user_n
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.user_n
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.parameter_estimation_tool.thermal_abuse_fitting.fine_tune_parameter(user_a=1.0, user_e=1.0, user_m=1.0, user_n=1.0)
+

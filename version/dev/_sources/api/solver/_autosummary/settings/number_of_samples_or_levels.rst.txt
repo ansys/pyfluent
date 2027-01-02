@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _number_of_samples_or_levels:
+
+number_of_samples_or_levels
+===========================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.number_of_samples_or_levels
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.create_doe(sampling_type="name", number_of_samples_or_levels=1, delete_existing_dps=True)
+

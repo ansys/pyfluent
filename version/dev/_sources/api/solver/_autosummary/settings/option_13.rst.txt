@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.corner_flow_correction.ccorner.option, setup.models.turbulence.options.corner_flow_correction.ccorner.option
+
+.. _option_13:
+
+option
+======
+
+.. _option_13_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`corner_flow_correction <corner_flow_correction>`.\ :ref:`ccorner <ccorner>`.\ :ref:`option <option_13>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_13
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.corner_flow_correction.ccorner.option = "constant"  # one of: constant, expression, adjoint-model, user-defined
+

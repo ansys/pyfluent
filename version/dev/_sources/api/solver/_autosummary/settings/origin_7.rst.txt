@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.interfaces.<name>.periodicity.origin, setup.physics.interfaces.<name>.periodicity.origin
+
+.. _origin_7:
+
+origin
+======
+
+.. _origin_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`periodicity <periodicity>`.\ :ref:`origin <origin_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.origin_7
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.interfaces["name"].periodicity.origin = [1.0]
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.set.dsmc_particle_weight.use, parallel.partition.set.dsmc_particle_weight.use
+
+.. _use_2:
+
+use
+===
+
+.. _use_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`set <set_3>`.\ :ref:`dsmc_particle_weight <dsmc_particle_weight>`.\ :ref:`use <use_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.set.dsmc_particle_weight.use = True
+

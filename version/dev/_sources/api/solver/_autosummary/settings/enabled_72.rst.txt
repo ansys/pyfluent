@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.localized_turb_init.enabled, solution.initialization.localized_turb_init.enabled
+
+.. _enabled_72:
+
+enabled
+=======
+
+.. _enabled_72_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`localized_turb_init <localized_turb_init>`.\ :ref:`enabled <enabled_72>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_72
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.initialization.localized_turb_init.enabled = True
+

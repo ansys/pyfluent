@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _edit_c_grid_settings:
+
+edit_c_grid_settings
+====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.edit_c_grid_settings
+
+.. rubric:: Attributes
+
+==============================================   ===========================================================
+
+Attribute                                                                                            Summary
+
+==============================================   ===========================================================
+:ref:`edit_distribution <edit_distribution_1>`    Enable editing of the progress variable grid distribution.
+
+:ref:`grid_points <grid_points_1>`               Edit progress variable grid points for flamelet generation.
+
+==============================================   ===========================================================
+
+.. rubric:: Methods
+
+==================================================   =========================================
+
+Method                                                                                 Summary
+
+==================================================   =========================================
+:ref:`read_grid_from_file <read_grid_from_file_1>`   Read c-grid distribution from an XY file.
+
+:ref:`write_grid_to_file <write_grid_to_file_1>`      Write c-grid distribution to an XY file.
+
+==================================================   =========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.edit_distribution = True
+   solver_session.settings.grid_points = [1.0]
+
+   solver_session.settings.read_grid_from_file(grid_file="file-name")
+
+   solver_session.settings.write_grid_to_file(grid_file="file-name")
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.flamelet.parameters.edit_c_grid_button(edit_c_grid_settings="name")
+

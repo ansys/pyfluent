@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_0.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_0.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_1.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_1.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_2.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_01.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_01.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_12.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_12.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_02.option, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym.shear_modulus_02.option, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_01.option, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_01.option, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_12.option, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_12.option, solver_session.settings.setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_02.option, setup.materials.solid.<name>.struct_poisson_ratio.orthotropic_structure_nu.poisson_ratio_02.option, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.option, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_0.option, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_1.option, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_1.option, solver_session.settings.setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_2.option, setup.materials.solid.<name>.struct_thermal_expansion.orthotropic_structure_te.thermal_expansion_2.option
+
+.. _option_51:
+
+option
+======
+
+.. _option_51_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`youngs_modulus_0 <youngs_modulus_0>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`youngs_modulus_1 <youngs_modulus_1>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`youngs_modulus_2 <youngs_modulus_2>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`shear_modulus_01 <shear_modulus_01>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`shear_modulus_12 <shear_modulus_12>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`.\ :ref:`orthotropic_structure_ym <orthotropic_structure_ym>`.\ :ref:`shear_modulus_02 <shear_modulus_02>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_poisson_ratio <struct_poisson_ratio>`.\ :ref:`orthotropic_structure_nu <orthotropic_structure_nu>`.\ :ref:`poisson_ratio_01 <poisson_ratio_01>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_poisson_ratio <struct_poisson_ratio>`.\ :ref:`orthotropic_structure_nu <orthotropic_structure_nu>`.\ :ref:`poisson_ratio_12 <poisson_ratio_12>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_poisson_ratio <struct_poisson_ratio>`.\ :ref:`orthotropic_structure_nu <orthotropic_structure_nu>`.\ :ref:`poisson_ratio_02 <poisson_ratio_02>`.\ :ref:`option <option_51>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_thermal_expansion <struct_thermal_expansion>`.\ :ref:`orthotropic_structure_te <orthotropic_structure_te>`.\ :ref:`thermal_expansion_0 <thermal_expansion_0>`.\ :ref:`option <option_51>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_51
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <option_51_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.orthotropic_structure_ym.youngs_modulus_0.option = "name"
+

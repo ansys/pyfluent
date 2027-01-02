@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.scene_animation.delete_all_keyframes, results.animations.scene_animation.delete_all_keyframes
+
+.. _delete_all_keyframes:
+
+delete_all_keyframes
+====================
+
+.. _delete_all_keyframes_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`scene_animation <scene_animation>`.\ :ref:`delete_all_keyframes <delete_all_keyframes>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_all_keyframes
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.scene_animation.delete_all_keyframes()
+

@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset, setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, setup.physics.boundaries.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset, setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf, setup.boundary_conditions.velocity_inlet.<name>.multiphase.shallow_wave_inputs.<index>.offset.udf
+
+.. _offset_7:
+
+offset
+======
+
+.. _offset_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`shallow_wave_inputs <shallow_wave_inputs>`\ ``[0]``.\ :ref:`offset <offset_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`shallow_wave_inputs <shallow_wave_inputs>`\ ``[0]``.\ :ref:`offset <offset_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`shallow_wave_inputs <shallow_wave_inputs>`\ ``[0]``.\ :ref:`offset <offset_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`shallow_wave_inputs <shallow_wave_inputs>`\ ``[0]``.\ :ref:`offset <offset_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.offset_7
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <offset_7_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.shallow_wave_inputs[0].offset.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.shallow_wave_inputs[0].offset.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.shallow_wave_inputs[0].offset.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.shallow_wave_inputs[0].offset.udf = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.shallow_wave_inputs[0].offset.value = 1.0
+

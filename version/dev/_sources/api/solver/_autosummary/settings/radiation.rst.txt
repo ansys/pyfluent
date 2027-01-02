@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation, setup.models.radiation, solver_session.settings.setup.models.radiation.model, setup.models.radiation.model, solver_session.settings.setup.models.radiation.discrete_ordinates, setup.models.radiation.discrete_ordinates, solver_session.settings.setup.models.radiation.monte_carlo, setup.models.radiation.monte_carlo, solver_session.settings.setup.models.radiation.s2s, setup.models.radiation.s2s, solver_session.settings.setup.models.radiation.multiband, setup.models.radiation.multiband, solver_session.settings.setup.models.radiation.solve_frequency, setup.models.radiation.solve_frequency, solver_session.settings.setup.models.radiation.solar_load, setup.models.radiation.solar_load, solver_session.settings.setup.models.radiation.solar_calculator, setup.models.radiation.solar_calculator
+
+.. _radiation:
+
+radiation
+=========
+
+.. _radiation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.radiation
+
+.. rubric:: Attributes
+
+==============================================   ======================================================
+
+Attribute                                                                                       Summary
+
+==============================================   ======================================================
+:ref:`discrete_ordinates <discrete_ordinates>`   Enable/disable the discrete ordinates radiation model.
+
+:ref:`model <model_4>`                                                      Activate a radiation model.
+
+:ref:`monte_carlo <monte_carlo>`                        Enable/disable the Monte Carlo radiation model.
+
+:ref:`multiband <multiband>`                                                    Multi-band information.
+
+:ref:`s2s <s2s>`                                 Enable/disable the Surface to Surface radiation model.
+
+:ref:`solar_calculator <solar_calculator>`                               Settings for solar calculator.
+
+:ref:`solar_load <solar_load>`                                             Activate a solar load model.
+
+:ref:`solve_frequency <solve_frequency>`                                     Radiation solve frequency.
+
+==============================================   ======================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.model = "none"  # one of: none, p1, s2s, discrete-ordinates, monte-carlo
+

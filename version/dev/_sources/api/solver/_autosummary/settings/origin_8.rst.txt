@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.cylinder_def.origin, setup.dynamic_mesh.dynamic_zones.<name>.geometry.cylinder_def.origin, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.origin, setup.dynamic_mesh.dynamic_zones.<name>.geometry.surf_rev_def.origin, solver_session.settings.solution.report_definitions.injection.<name>.origin, solution.report_definitions.injection.<name>.origin
+
+.. _origin_8:
+
+origin
+======
+
+.. _origin_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`cylinder_def <cylinder_def>`.\ :ref:`origin <origin_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`geometry <geometry_11>`.\ :ref:`surf_rev_def <surf_rev_def>`.\ :ref:`origin <origin_8>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`injection <injection_2>`\ ``["name"]``.\ :ref:`origin <origin_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.origin_8
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <origin_8_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].geometry.cylinder_def.origin = [1.0]
+

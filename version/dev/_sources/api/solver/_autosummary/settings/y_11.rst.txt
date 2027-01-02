@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cartesian.conditions.y, design.design_tool.region.cartesian.conditions.y, solver_session.settings.design.design_tool.region.cartesian.conditions.y.points, design.design_tool.region.cartesian.conditions.y.points, solver_session.settings.design.design_tool.region.cartesian.conditions.y.motion_enabled, design.design_tool.region.cartesian.conditions.y.motion_enabled, solver_session.settings.design.design_tool.region.cartesian.conditions.y.invariant, design.design_tool.region.cartesian.conditions.y.invariant, solver_session.settings.design.design_tool.region.cartesian.conditions.y.invariant_expert_controls, design.design_tool.region.cartesian.conditions.y.invariant_expert_controls, solver_session.settings.design.design_tool.region.cartesian.conditions.y.symmetric, design.design_tool.region.cartesian.conditions.y.symmetric, solver_session.settings.design.design_tool.region.cartesian.conditions.y.custom_plane, design.design_tool.region.cartesian.conditions.y.custom_plane, solver_session.settings.design.design_tool.region.cartesian.conditions.y.periodicity, design.design_tool.region.cartesian.conditions.y.periodicity, solver_session.settings.design.design_tool.region.cylindrical.conditions.y, design.design_tool.region.cylindrical.conditions.y, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.points, design.design_tool.region.cylindrical.conditions.y.points, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.motion_enabled, design.design_tool.region.cylindrical.conditions.y.motion_enabled, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.invariant, design.design_tool.region.cylindrical.conditions.y.invariant, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.invariant_expert_controls, design.design_tool.region.cylindrical.conditions.y.invariant_expert_controls, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.symmetric, design.design_tool.region.cylindrical.conditions.y.symmetric, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.custom_plane, design.design_tool.region.cylindrical.conditions.y.custom_plane, solver_session.settings.design.design_tool.region.cylindrical.conditions.y.periodicity, design.design_tool.region.cylindrical.conditions.y.periodicity, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y, design.parameterize_and_explore.region.cartesian.conditions.y, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.points, design.parameterize_and_explore.region.cartesian.conditions.y.points, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.motion_enabled, design.parameterize_and_explore.region.cartesian.conditions.y.motion_enabled, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.invariant, design.parameterize_and_explore.region.cartesian.conditions.y.invariant, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.invariant_expert_controls, design.parameterize_and_explore.region.cartesian.conditions.y.invariant_expert_controls, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.symmetric, design.parameterize_and_explore.region.cartesian.conditions.y.symmetric, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.custom_plane, design.parameterize_and_explore.region.cartesian.conditions.y.custom_plane, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.y.periodicity, design.parameterize_and_explore.region.cartesian.conditions.y.periodicity, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y, design.parameterize_and_explore.region.cylindrical.conditions.y, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.points, design.parameterize_and_explore.region.cylindrical.conditions.y.points, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.motion_enabled, design.parameterize_and_explore.region.cylindrical.conditions.y.motion_enabled, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.invariant, design.parameterize_and_explore.region.cylindrical.conditions.y.invariant, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.invariant_expert_controls, design.parameterize_and_explore.region.cylindrical.conditions.y.invariant_expert_controls, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.symmetric, design.parameterize_and_explore.region.cylindrical.conditions.y.symmetric, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.custom_plane, design.parameterize_and_explore.region.cylindrical.conditions.y.custom_plane, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.y.periodicity, design.parameterize_and_explore.region.cylindrical.conditions.y.periodicity, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y, design.gradient_based.design_tool.region.cartesian.conditions.y, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.points, design.gradient_based.design_tool.region.cartesian.conditions.y.points, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.motion_enabled, design.gradient_based.design_tool.region.cartesian.conditions.y.motion_enabled, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.invariant, design.gradient_based.design_tool.region.cartesian.conditions.y.invariant, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.invariant_expert_controls, design.gradient_based.design_tool.region.cartesian.conditions.y.invariant_expert_controls, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.symmetric, design.gradient_based.design_tool.region.cartesian.conditions.y.symmetric, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.custom_plane, design.gradient_based.design_tool.region.cartesian.conditions.y.custom_plane, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.y.periodicity, design.gradient_based.design_tool.region.cartesian.conditions.y.periodicity, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y, design.gradient_based.design_tool.region.cylindrical.conditions.y, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.points, design.gradient_based.design_tool.region.cylindrical.conditions.y.points, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.motion_enabled, design.gradient_based.design_tool.region.cylindrical.conditions.y.motion_enabled, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.invariant, design.gradient_based.design_tool.region.cylindrical.conditions.y.invariant, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.invariant_expert_controls, design.gradient_based.design_tool.region.cylindrical.conditions.y.invariant_expert_controls, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.symmetric, design.gradient_based.design_tool.region.cylindrical.conditions.y.symmetric, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.custom_plane, design.gradient_based.design_tool.region.cylindrical.conditions.y.custom_plane, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.y.periodicity, design.gradient_based.design_tool.region.cylindrical.conditions.y.periodicity
+
+.. _y_11:
+
+y
+=
+
+.. _y_11_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`y <y_11>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`y <y_11>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`y <y_11>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`y <y_11>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`y <y_11>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`y <y_11>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.y_11
+
+.. rubric:: Attributes
+
+============================================================   ==========================================
+
+Attribute                                                                                         Summary
+
+============================================================   ==========================================
+:ref:`custom_plane <custom_plane>`                                                 Custom symmetry plane.
+
+:ref:`invariant <invariant>`                                   Enable motion of points in this direction.
+
+:ref:`invariant_expert_controls <invariant_expert_controls>`      Advanced settings for invariant motion.
+
+:ref:`motion_enabled <motion_enabled>`                         Enable motion of points in this direction.
+
+:ref:`periodicity <periodicity_1>`                                       Periodicity of region condition.
+
+:ref:`points <points>`                                                                  Number of points.
+
+:ref:`symmetric <symmetric>`                                                  Symmetric region condition.
+
+============================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <y_11_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cartesian.conditions.y.invariant = True
+   solver_session.settings.design.design_tool.region.cartesian.conditions.y.motion_enabled = True
+   solver_session.settings.design.design_tool.region.cartesian.conditions.y.periodicity = 1
+   solver_session.settings.design.design_tool.region.cartesian.conditions.y.points = 1
+   solver_session.settings.design.design_tool.region.cartesian.conditions.y.symmetric = True
+

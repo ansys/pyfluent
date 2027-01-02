@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.rstress.coefficients.c2prime_ps, setup.models.turbulence.rstress.coefficients.c2prime_ps
+
+.. _c2prime_ps:
+
+c2prime_ps
+==========
+
+.. _c2prime_ps_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`rstress <rstress>`.\ :ref:`coefficients <coefficients_3>`.\ :ref:`c2prime_ps <c2prime_ps>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.c2prime_ps
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.rstress.coefficients.c2prime_ps = 1.0
+

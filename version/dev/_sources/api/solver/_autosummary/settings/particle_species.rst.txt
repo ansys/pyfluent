@@ -1,0 +1,35 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.particle_mixture.<name>.species.particle_species, setup.materials.particle_mixture.<name>.species.particle_species
+
+.. _particle_species:
+
+particle_species
+================
+
+.. deprecated:: Ansys Fluent 2024 R2
+
+.. _particle_species_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`species <species_7>`.\ :ref:`particle_species <particle_species>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_species
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.setup.materials.particle_mixture["name"].species.particle_species.get_object_names()
+   solver_session.settings.setup.materials.particle_mixture["name"].species.particle_species["name"]
+

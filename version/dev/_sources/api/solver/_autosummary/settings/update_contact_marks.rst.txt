@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.update_contact_marks, setup.dynamic_mesh.options.contact_detection.flow_control.update_contact_marks
+
+.. _update_contact_marks:
+
+update_contact_marks
+====================
+
+.. _update_contact_marks_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`contact_detection <contact_detection>`.\ :ref:`flow_control <flow_control>`.\ :ref:`update_contact_marks <update_contact_marks>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.update_contact_marks
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.contact_detection.flow_control.update_contact_marks()
+

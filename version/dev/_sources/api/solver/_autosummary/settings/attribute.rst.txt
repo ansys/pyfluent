@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.quadric_surface.<name>.attribute, results.surfaces.quadric_surface.<name>.attribute
+
+.. _attribute:
+
+attribute
+=========
+
+.. _attribute_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`quadric_surface <quadric_surface>`\ ``["name"]``.\ :ref:`attribute <attribute>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.attribute
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.quadric_surface["name"].attribute = [1.0]
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.number_of_bins, results.report.discrete_phase.histogram.reduction.setup_reduction.number_of_bins
+
+.. _number_of_bins_1:
+
+number_of_bins
+==============
+
+.. _number_of_bins_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`reduction <reduction>`.\ :ref:`setup_reduction <setup_reduction>`.\ :ref:`number_of_bins <number_of_bins_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.number_of_bins_1
+
+.. rubric:: Arguments
+
+================================   =================================================================================
+
+Argument                                                                                                     Summary
+
+================================   =================================================================================
+:ref:`num_bins <num_bins>`              The number of bins to be used for a specific variable in the data reduction.
+
+:ref:`sample_var <sample_var_4>`   Pick a sample variable for which to set the number of bins in the data reduction.
+
+================================   =================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.number_of_bins(sample_var="name", num_bins=1)
+

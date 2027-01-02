@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.earsm, setup.models.turbulence.earsm, solver_session.settings.setup.models.turbulence.earsm.cmu, setup.models.turbulence.earsm.cmu, solver_session.settings.setup.models.turbulence.earsm.a1, setup.models.turbulence.earsm.a1, solver_session.settings.setup.models.turbulence.earsm.a3, setup.models.turbulence.earsm.a3, solver_session.settings.setup.models.turbulence.earsm.a4, setup.models.turbulence.earsm.a4, solver_session.settings.setup.models.turbulence.earsm.c1prime, setup.models.turbulence.earsm.c1prime, solver_session.settings.setup.models.turbulence.earsm.neq, setup.models.turbulence.earsm.neq, solver_session.settings.setup.models.turbulence.earsm.cdiff, setup.models.turbulence.earsm.cdiff
+
+.. _earsm:
+
+earsm
+=====
+
+.. _earsm_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`earsm <earsm>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.earsm
+
+.. rubric:: Attributes
+
+========================   =================================
+
+Attribute                                            Summary
+
+========================   =================================
+:ref:`a1 <a1_1>`                The WJ-EARSM coefficient A1.
+
+:ref:`a3 <a3>`                  The WJ-EARSM coefficient A3.
+
+:ref:`a4 <a4>`                  The WJ-EARSM coefficient A4.
+
+:ref:`c1prime <c1prime>`   The WJ-EARSM coefficient C1prime.
+
+:ref:`cdiff <cdiff>`         The WJ-EARSM coefficient Cdiff.
+
+:ref:`cmu <cmu>`                  The model coefficient Cmu.
+
+:ref:`neq <neq>`               The WJ-EARSM coefficient Neq.
+
+========================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.earsm.a1 = 1.0
+   solver_session.settings.setup.models.turbulence.earsm.a3 = 1.0
+   solver_session.settings.setup.models.turbulence.earsm.a4 = 1.0
+   solver_session.settings.setup.models.turbulence.earsm.c1prime = 1.0
+   solver_session.settings.setup.models.turbulence.earsm.cdiff = 1.0
+   solver_session.settings.setup.models.turbulence.earsm.cmu = 1.0
+   solver_session.settings.setup.models.turbulence.earsm.neq = 1.0
+

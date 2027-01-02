@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _write_grid_to_file:
+
+write_grid_to_file
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_grid_to_file
+
+.. rubric:: Arguments
+
+==============================   =======================================
+
+Argument                                                         Summary
+
+==============================   =======================================
+:ref:`grid_file <grid_file_1>`   Output XY file for f-grid distribution.
+
+==============================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings(grid_file="file-name")
+

@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables, design.optimizer.turbulence_model_design_tool.design_variables, solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.selection, design.optimizer.turbulence_model_design_tool.design_variables.selection, solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.options, design.optimizer.turbulence_model_design_tool.design_variables.options, solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.limits, design.optimizer.turbulence_model_design_tool.design_variables.limits, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.selection, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.selection, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.options, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.options, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.limits, design.gradient_based.optimizer.turbulence_model_design_tool.design_variables.limits
+
+.. _design_variables:
+
+design_variables
+================
+
+.. _design_variables_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`design_variables <design_variables>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`design_variables <design_variables>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design_variables
+
+.. rubric:: Attributes
+
+==============================   ==========================================
+
+Attribute                                                           Summary
+
+==============================   ==========================================
+:ref:`limits <limits_1>`                            Design variable limits.
+
+:ref:`options <options_28>`      Turbulence model design variables options.
+
+:ref:`selection <selection_3>`       Turbulence design variables selection.
+
+==============================   ==========================================
+
+.. rubric:: Methods
+
+================================   ========================================================
+
+Method                                                                              Summary
+
+================================   ========================================================
+:ref:`initialize <initialize_3>`   Initialize the design variables with the current values.
+
+================================   ========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <design_variables_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.selection = ["SV_ADJOINT_GEKO_CSEP"]  # one of: SV_ADJOINT_GEKO_CSEP, SV_ADJOINT_GEKO_CMIX, SV_ADJOINT_GEKO_CNW, SV_ADJOINT_GEKO_BF, SV_ADJOINT_CCURV, SV_ADJOINT_CCORNER, SV_ML_TKE_COEF, SV_ML_OMEGA_COEF, SV_ML_WJ_EARSM_BETA1, SV_ML_WJ_EARSM_BETA3, SV_ML_WJ_EARSM_BETA4, SV_ML_WJ_EARSM_BETA6
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.design_variables.initialize()
+

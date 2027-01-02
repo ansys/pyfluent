@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.min_diam, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.min_diam, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.max_diam, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.max_diam, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.mean_diam, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.mean_diam, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.spread, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.spread, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.number_of_diameters, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.number_of_diameters
+
+.. _rosin_rammler:
+
+rosin_rammler
+=============
+
+.. _rosin_rammler_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`particle_size <particle_size>`.\ :ref:`rosin_rammler <rosin_rammler>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rosin_rammler
+
+.. rubric:: Attributes
+
+================================================   ====================
+
+Attribute                                                       Summary
+
+================================================   ====================
+:ref:`max_diam <max_diam>`                               Max. Diameter.
+
+:ref:`mean_diam <mean_diam>`                             Mean Diameter.
+
+:ref:`min_diam <min_diam>`                               Min. Diameter.
+
+:ref:`number_of_diameters <number_of_diameters>`   Number of Diameters.
+
+:ref:`spread <spread>`                                Spread Parameter.
+
+================================================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.rosin_rammler.max_diam = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.rosin_rammler.mean_diam = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.rosin_rammler.min_diam = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.rosin_rammler.number_of_diameters = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.rosin_rammler.spread = 1.0
+

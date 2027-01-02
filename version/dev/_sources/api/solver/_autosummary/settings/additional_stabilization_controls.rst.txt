@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls, solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.blended_compressive_scheme, solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.blended_compressive_scheme, solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.pseudo_time_stabilization, solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.pseudo_time_stabilization
+
+.. _additional_stabilization_controls:
+
+additional_stabilization_controls
+=================================
+
+.. _additional_stabilization_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`solution_stabilization <solution_stabilization_2>`.\ :ref:`additional_stabilization_controls <additional_stabilization_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.additional_stabilization_controls
+
+.. rubric:: Attributes
+
+==============================================================   =====================================================================================
+
+Attribute                                                                                                                                      Summary
+
+==============================================================   =====================================================================================
+:ref:`blended_compressive_scheme <blended_compressive_scheme>`                                      Blended Compressive discretization scheme for VOF.
+
+:ref:`pseudo_time_stabilization <pseudo_time_stabilization>`     Pseudo-Time Momentum stabilization and False Time Step Linearization methods for VOF.
+
+==============================================================   =====================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.blended_compressive_scheme = True
+   solver_session.settings.solution.methods.multiphase_numerics.solution_stabilization.additional_stabilization_controls.pseudo_time_stabilization = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.parameters.time_steps_per_period, solution.run_calculation.parameters.time_steps_per_period
+
+.. _time_steps_per_period:
+
+time_steps_per_period
+=====================
+
+.. _time_steps_per_period_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`parameters <parameters_9>`.\ :ref:`time_steps_per_period <time_steps_per_period>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.time_steps_per_period
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.parameters.time_steps_per_period = 1
+

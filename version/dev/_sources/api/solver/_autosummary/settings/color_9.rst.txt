@@ -1,0 +1,31 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.curves.<name>.marker.color, results.graphics.pathline.<name>.curves.<name>.marker.color, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.marker.color, results.graphics.particle_track.<name>.curves.<name>.marker.color, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.marker.color, results.plot.xy_plot.<name>.curves.<name>.marker.color
+
+.. _color_9:
+
+color
+=====
+
+.. _color_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`.\ :ref:`color <color_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`.\ :ref:`color <color_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`marker <marker_2>`.\ :ref:`color <color_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.color_9
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <color_9_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].marker.color = "blue"  # one of: blue, brown, classic pink, copper, cyan, dark blue, dark gray, dark green, dark red, flush orange, foreground, grayish blue, green, lavender gray, light blue, light gray, light green, light red, light yellow, lime green, magenta, maroon, monte carlo green, orange, pink, red, salmon, scarlet red, silver, tan, teal, yellow
+

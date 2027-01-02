@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.transfer_motion_across_interfaces, setup.mesh_interfaces.transfer_motion_across_interfaces
+
+.. _transfer_motion_across_interfaces:
+
+transfer_motion_across_interfaces
+=================================
+
+.. _transfer_motion_across_interfaces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`transfer_motion_across_interfaces <transfer_motion_across_interfaces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.transfer_motion_across_interfaces
+
+.. rubric:: Arguments
+
+================================   ===============================================
+
+Argument                                                                   Summary
+
+================================   ===============================================
+:ref:`enabled <enabled_59>`        Enable motion transfer across mesh interfaces?.
+
+:ref:`option_name <option_name>`                                    Transfer type.
+
+================================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # option_name: one of: transfer-displacements, project-nodes
+   solver_session.settings.setup.mesh_interfaces.transfer_motion_across_interfaces(enabled=True, option_name="transfer-displacements")
+

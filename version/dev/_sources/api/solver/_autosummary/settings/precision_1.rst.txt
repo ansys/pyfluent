@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_settings.precision, solution.run_calculation.remote_compute.job_settings.precision
+
+.. _precision_1:
+
+precision
+=========
+
+.. _precision_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_settings <job_settings>`.\ :ref:`precision <precision_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.precision_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.precision = "Single"  # one of: Single, Double
+

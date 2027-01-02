@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.option, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.option, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.value, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.value, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.profile_name, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.profile_name, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.field_name, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.field_name, solver_session.settings.setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.udf, setup.cell_zone_conditions.wrapped_solid.<name>.regions.<name>.sources.terms.<name>.<index>.udf
+
+.. _terms_1_item_item:
+
+terms_item_item
+===============
+
+.. _terms_1_item_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`cell_zone_conditions <cell_zone_conditions>`.\ :ref:`wrapped_solid <wrapped_solid>`\ ``["name"]``.\ :ref:`regions <regions>`\ ``["name"]``.\ :ref:`sources <sources_2>`.\ :ref:`terms <terms_1>`\ ``["name"]``\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.terms_1_item_item
+
+.. rubric:: Attributes
+
+====================================   ======================================
+
+Attribute                                                             Summary
+
+====================================   ======================================
+:ref:`field_name <field_name_1>`          Field name for source term profile.
+
+:ref:`option <option_55>`                           Source term input option.
+
+:ref:`profile_name <profile_name_1>`            Profile name for source term.
+
+:ref:`udf <udf_2>`                     User-defined function for source term.
+
+:ref:`value <value_27>`                                    Source term value.
+
+====================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].sources.terms["name"][0].field_name = "name"
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].sources.terms["name"][0].option = "name"
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].sources.terms["name"][0].profile_name = "name"
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].sources.terms["name"][0].udf = "name"
+   solver_session.settings.setup.cell_zone_conditions.wrapped_solid["name"].regions["name"].sources.terms["name"][0].value = 1.0
+

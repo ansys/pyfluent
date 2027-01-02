@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.summary, results.report.summary
+
+.. _summary:
+
+summary
+=======
+
+.. _summary_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`summary <summary>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.summary
+
+.. rubric:: Arguments
+
+======================================   =====================================================
+
+Argument                                                                               Summary
+
+======================================   =====================================================
+:ref:`file_name <file_name_47>`          The name you want the report summary file saved with.
+
+:ref:`write_to_file <write_to_file_7>`           Specifies whether to write summary to a file.
+
+======================================   =====================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.summary(write_to_file=True, file_name="file-name")
+

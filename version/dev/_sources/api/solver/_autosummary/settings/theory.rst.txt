@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.multiphase.wave_group_inputs.<index>.theory, setup.physics.boundaries.velocity_inlet.<name>.multiphase.wave_group_inputs.<index>.theory, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.wave_group_inputs.<index>.theory, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.multiphase.wave_group_inputs.<index>.theory, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.wave_group_inputs.<index>.theory, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.multiphase.wave_group_inputs.<index>.theory, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.multiphase.wave_group_inputs.<index>.theory, setup.boundary_conditions.velocity_inlet.<name>.multiphase.wave_group_inputs.<index>.theory
+
+.. _theory:
+
+theory
+======
+
+.. _theory_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_group_inputs <wave_group_inputs>`\ ``[0]``.\ :ref:`theory <theory>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_group_inputs <wave_group_inputs>`\ ``[0]``.\ :ref:`theory <theory>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_group_inputs <wave_group_inputs>`\ ``[0]``.\ :ref:`theory <theory>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_8>`.\ :ref:`wave_group_inputs <wave_group_inputs>`\ ``[0]``.\ :ref:`theory <theory>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.theory
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <theory_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].multiphase.wave_group_inputs[0].theory = "First Order Airy"  # one of: First Order Airy, Second Order Stokes, Third Order Stokes, Fourth Order Stokes, Fifth Order Stokes
+

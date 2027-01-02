@@ -1,0 +1,68 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.plot.plot, results.plot.plot.plot
+
+.. _plot_12:
+
+plot
+====
+
+.. _plot_12_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot <plot_7>`.\ :ref:`plot <plot_12>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_12
+
+.. rubric:: Arguments
+
+======================================================================   =========================================================
+
+Argument                                                                                                                   Summary
+
+======================================================================   =========================================================
+:ref:`direction_along_x_axis <direction_along_x_axis>`                                                 The direction along x axis.
+
+:ref:`direction_along_y_axis <direction_along_y_axis>`                                                 The direction along y axis.
+
+:ref:`file_name <file_name_27>`                                                             The name you want the file saved with.
+
+:ref:`geometry <geometry_13>`                                                                      Geometry or user surface names.
+
+:ref:`node_values <node_values_7>`                                                       Specifies whether to include node values.
+
+:ref:`order_points <order_points>`                                                              Specifies whether to order points.
+
+:ref:`reverse_direction_along_x_axis <reverse_direction_along_x_axis>`         Specifies whether to provide the reverse direction.
+
+:ref:`reverse_direction_along_y_axis <reverse_direction_along_y_axis>`         Specifies whether to provide the reverse direction.
+
+:ref:`surfaces <surfaces_17>`                                                                                      The surface(s).
+
+:ref:`x_axis_curve_length <x_axis_curve_length>`                             Specifies whether to provide the X Axis curve length.
+
+:ref:`x_axis_direction_vector <x_axis_direction_vector>`                 Specifies whether to provide the X Axis direction vector.
+
+:ref:`x_axis_function <x_axis_function_3>`                                                                              The field.
+
+:ref:`y_axis_curve_length <y_axis_curve_length>`                             Specifies whether to provide the Y Axis curve length.
+
+:ref:`y_axis_direction_vector <y_axis_direction_vector>`                 Specifies whether to provide the Y Axis direction vector.
+
+:ref:`y_axis_function <y_axis_function_2>`                                                                              The field.
+
+======================================================================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.plot.plot(node_values=True, file_name="file-name", order_points=True, y_axis_direction_vector=True, direction_along_y_axis=[1.0], y_axis_curve_length=True, y_axis_function="name", reverse_direction_along_y_axis=True, x_axis_direction_vector=True, direction_along_x_axis=[1.0], x_axis_curve_length=True, x_axis_function="name", reverse_direction_along_x_axis=True, surfaces=["name"], geometry=["name"])
+

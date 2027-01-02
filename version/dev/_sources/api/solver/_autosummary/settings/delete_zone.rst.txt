@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.electrolysis.advanced.contact_resis.delete_zone, setup.models.echemistry.electrolysis.advanced.contact_resis.delete_zone, solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.delete_zone, setup.models.sofc.electrolyte_porous.tortuosity_interface.delete_zone, solver_session.settings.setup.models.sofc.electrolyte_porous.pore_size_interface.delete_zone, setup.models.sofc.electrolyte_porous.pore_size_interface.delete_zone, solver_session.settings.setup.models.sofc.electric_field.conductive_regions.delete_zone, setup.models.sofc.electric_field.conductive_regions.delete_zone, solver_session.settings.setup.models.sofc.electric_field.contact_resistance_regions.delete_zone, setup.models.sofc.electric_field.contact_resistance_regions.delete_zone, solver_session.settings.setup.models.pemfc.advanced.contact_resis.delete_zone, setup.models.pemfc.advanced.contact_resis.delete_zone
+
+.. _delete_zone:
+
+delete_zone
+===========
+
+.. _delete_zone_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`electrolysis <electrolysis>`.\ :ref:`advanced <advanced_1>`.\ :ref:`contact_resis <contact_resis>`.\ :ref:`delete_zone <delete_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`tortuosity_interface <tortuosity_interface>`.\ :ref:`delete_zone <delete_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`pore_size_interface <pore_size_interface>`.\ :ref:`delete_zone <delete_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`conductive_regions <conductive_regions>`.\ :ref:`delete_zone <delete_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electric_field <electric_field>`.\ :ref:`contact_resistance_regions <contact_resistance_regions>`.\ :ref:`delete_zone <delete_zone>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`contact_resis <contact_resis_1>`.\ :ref:`delete_zone <delete_zone>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_zone
+
+.. rubric:: Arguments
+
+============================   ===============================
+
+Argument                                               Summary
+
+============================   ===============================
+:ref:`face_name <face_name>`   Pick a zone you want to delete.
+
+============================   ===============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <delete_zone_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.electrolysis.advanced.contact_resis.delete_zone(face_name="name")
+

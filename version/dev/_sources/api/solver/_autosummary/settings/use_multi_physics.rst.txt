@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.load_balance.physical_models.use_multi_physics, parallel.load_balance.physical_models.use_multi_physics
+
+.. _use_multi_physics:
+
+use_multi_physics
+=================
+
+.. _use_multi_physics_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`load_balance <load_balance>`.\ :ref:`physical_models <physical_models_2>`.\ :ref:`use_multi_physics <use_multi_physics>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_multi_physics
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.load_balance.physical_models.use_multi_physics = True
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.thread_number_control.fixed_thread_number, parallel.thread_number_control.fixed_thread_number
+
+.. _fixed_thread_number:
+
+fixed_thread_number
+===================
+
+.. _fixed_thread_number_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`thread_number_control <thread_number_control>`.\ :ref:`fixed_thread_number <fixed_thread_number>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fixed_thread_number
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.thread_number_control.fixed_thread_number = 1
+

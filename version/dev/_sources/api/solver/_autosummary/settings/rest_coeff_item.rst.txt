@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.forces.rest_coeff.<index>, setup.models.multiphase.phase_interaction.forces.rest_coeff.<index>
+
+.. _rest_coeff_item:
+
+rest_coeff_item
+===============
+
+.. _rest_coeff_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`forces <forces>`.\ :ref:`rest_coeff <rest_coeff>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rest_coeff_item
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.forces.rest_coeff[0] = 1.0
+

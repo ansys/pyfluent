@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.mesh_interfaces.interface, setup.mesh_interfaces.interface
+
+.. _interface_3:
+
+interface
+=========
+
+.. _interface_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`mesh_interfaces <mesh_interfaces>`.\ :ref:`interface <interface_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interface_3
+   :show-inheritance:
+
+.. rubric:: Methods
+
+========================================================================   ======================================
+
+Method                                                                                                    Summary
+
+========================================================================   ======================================
+:ref:`create_many_to_many_interfaces <create_many_to_many_interfaces>`                    Create mesh interfaces.
+
+:ref:`display <display_8>`                                                 Display specified mesh interface zone.
+
+:ref:`display_interfaces <display_interfaces>`                                            Display mesh interface.
+
+:ref:`display_interfaces_with_parents <display_interfaces_with_parents>`      Display mesh interface with parent.
+
+========================================================================   ======================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.mesh_interfaces.interface.create_many_to_many_interfaces(name="name", zone1_list=["name"], zone2_list=["name"], mapped=True, enable_local_mapped_tolerance=True, use_local_edge_length_factor=True, local_relative_mapped_tolerance=1.0, local_absolute_mapped_tolerance=1.0, periodic=True, coupled=True, matching=True, static=True, ignore_area_difference=True)
+
+   solver_session.settings.setup.mesh_interfaces.interface.display(zones=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.interface.display_interfaces(interface_zones=["name"])
+
+   solver_session.settings.setup.mesh_interfaces.interface.display_interfaces_with_parents(interface_zones=["name"])
+
+   names = solver_session.settings.setup.mesh_interfaces.interface.get_object_names()
+   solver_session.settings.setup.mesh_interfaces.interface["name"]
+

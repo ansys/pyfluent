@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _import_files_enabled:
+
+import_files_enabled
+====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_files_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ntgk_model_settings.raw_data(import_files_enabled=True, number_of_files=1, files=["data-file-name"], capacify_fade_enabled=True)
+

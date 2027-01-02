@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type, solution.cell_registers.<name>.type, solver_session.settings.solution.cell_registers.<name>.type.option, solution.cell_registers.<name>.type.option, solver_session.settings.solution.cell_registers.<name>.type.hexahedron, solution.cell_registers.<name>.type.hexahedron, solver_session.settings.solution.cell_registers.<name>.type.sphere, solution.cell_registers.<name>.type.sphere, solver_session.settings.solution.cell_registers.<name>.type.cylinder, solution.cell_registers.<name>.type.cylinder, solver_session.settings.solution.cell_registers.<name>.type.boundary, solution.cell_registers.<name>.type.boundary, solver_session.settings.solution.cell_registers.<name>.type.limiters, solution.cell_registers.<name>.type.limiters, solver_session.settings.solution.cell_registers.<name>.type.field_value, solution.cell_registers.<name>.type.field_value, solver_session.settings.solution.cell_registers.<name>.type.residual, solution.cell_registers.<name>.type.residual, solver_session.settings.solution.cell_registers.<name>.type.volume, solution.cell_registers.<name>.type.volume, solver_session.settings.solution.cell_registers.<name>.type.yplus_star, solution.cell_registers.<name>.type.yplus_star, solver_session.settings.solution.cell_registers.<name>.type.yplus_ystar, solution.cell_registers.<name>.type.yplus_ystar
+
+.. _type_23:
+
+type
+====
+
+.. _type_23_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.type_23
+
+.. rubric:: Attributes
+
+==================================   ================================
+
+Attribute                                                     Summary
+
+==================================   ================================
+:ref:`boundary <boundary_4>`                        'boundary' child.
+
+:ref:`cylinder <cylinder_1>`                        'cylinder' child.
+
+:ref:`field_value <field_value>`                 'field_value' child.
+
+:ref:`hexahedron <hexahedron>`                    'hexahedron' child.
+
+:ref:`limiters <limiters>`                          'limiters' child.
+
+:ref:`option <option_66>`            The type for this cell register.
+
+:ref:`residual <residual_1>`                        'residual' child.
+
+:ref:`sphere <sphere_1>`                              'sphere' child.
+
+:ref:`volume <volume_4>`                              'volume' child.
+
+:ref:`yplus_star <yplus_star>`                    'yplus_star' child.
+
+:ref:`yplus_ystar <yplus_ystar_1>`               'yplus_ystar' child.
+
+==================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.limiters = "name"
+   solver_session.settings.solution.cell_registers["name"].type.option = "name"
+

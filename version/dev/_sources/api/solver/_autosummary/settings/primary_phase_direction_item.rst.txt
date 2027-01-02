@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.option, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.value, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.profile_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.field_name, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction.<index>.udf
+
+.. _primary_phase_direction_item:
+
+primary_phase_direction_item
+============================
+
+.. _primary_phase_direction_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`.\ :ref:`primary_phase_direction <primary_phase_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`.\ :ref:`primary_phase_direction <primary_phase_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`.\ :ref:`primary_phase_direction <primary_phase_direction>`\ ``[0]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`.\ :ref:`primary_phase_direction <primary_phase_direction>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.primary_phase_direction_item
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <primary_phase_direction_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.primary_phase_velocity_inputs.primary_phase_direction[0].field_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.primary_phase_velocity_inputs.primary_phase_direction[0].option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.primary_phase_velocity_inputs.primary_phase_direction[0].profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.primary_phase_velocity_inputs.primary_phase_direction[0].udf = "name"
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.primary_phase_velocity_inputs.primary_phase_direction[0].value = 1.0
+

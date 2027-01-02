@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.swelling_model.soc_ref, setup.models.battery.advanced_models.swelling_model.soc_ref
+
+.. _soc_ref:
+
+soc_ref
+=======
+
+.. _soc_ref_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`swelling_model <swelling_model_1>`.\ :ref:`soc_ref <soc_ref>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.soc_ref
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.swelling_model.soc_ref = 1.0
+

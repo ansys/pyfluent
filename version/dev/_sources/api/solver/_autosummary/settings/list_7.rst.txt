@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.output_parameters.list, parameter_workspace.parameters.output_parameters.list
+
+.. _list_7:
+
+list
+====
+
+.. _list_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`output_parameters <output_parameters>`.\ :ref:`list <list_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.list_7
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.list()
+

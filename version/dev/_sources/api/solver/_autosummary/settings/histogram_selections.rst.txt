@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.histogram_selections, results.report.discrete_phase.histogram.histogram_selections, solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.sample, results.report.discrete_phase.histogram.histogram_selections.sample, solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.variable_to_sample, results.report.discrete_phase.histogram.histogram_selections.variable_to_sample, solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.weighting_variable, results.report.discrete_phase.histogram.histogram_selections.weighting_variable, solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.correlation_variable, results.report.discrete_phase.histogram.histogram_selections.correlation_variable
+
+.. _histogram_selections:
+
+histogram_selections
+====================
+
+.. _histogram_selections_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`histogram_selections <histogram_selections>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.histogram_selections
+
+.. rubric:: Attributes
+
+==================================================   ======================================================================================
+
+Attribute                                                                                                                           Summary
+
+==================================================   ======================================================================================
+:ref:`correlation_variable <correlation_variable>`   Pick a second variable to calculate a histogram of its correlation with the first one.
+
+:ref:`sample <sample>`                                                                   Pick a loaded sample to then pick a variable from.
+
+:ref:`variable_to_sample <variable_to_sample>`                                  Pick a variable to calculate a distribution histogram from.
+
+:ref:`weighting_variable <weighting_variable>`                     Pick a weighting variable for the distribution histogram to be computed.
+
+==================================================   ======================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.correlation_variable = "name"
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.sample = "name"
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.variable_to_sample = "name"
+   solver_session.settings.results.report.discrete_phase.histogram.histogram_selections.weighting_variable = "name"
+

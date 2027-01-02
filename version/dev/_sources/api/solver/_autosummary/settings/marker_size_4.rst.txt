@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.rendering_options.marker_size, results.graphics.views.rendering_options.marker_size
+
+.. _marker_size_4:
+
+marker_size
+===========
+
+.. _marker_size_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`rendering_options <rendering_options>`.\ :ref:`marker_size <marker_size_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.marker_size_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.rendering_options.marker_size = 1.0
+

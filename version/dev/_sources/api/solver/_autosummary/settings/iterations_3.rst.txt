@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.iterations, design.sensitivity_analysis.controls.stabilization.first_scheme.iterations, solver_session.settings.design.sensitivity_analysis.controls.stabilization.second_scheme.iterations, design.sensitivity_analysis.controls.stabilization.second_scheme.iterations
+
+.. _iterations_3:
+
+iterations
+==========
+
+.. _iterations_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`first_scheme <first_scheme>`.\ :ref:`iterations <iterations_3>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`.\ :ref:`stabilization <stabilization_2>`.\ :ref:`second_scheme <second_scheme>`.\ :ref:`iterations <iterations_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iterations_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <iterations_3_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.sensitivity_analysis.controls.stabilization.first_scheme.iterations = 1
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.partition.method, parallel.partition.method
+
+.. _method_31:
+
+method
+======
+
+.. _method_31_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`partition <partition_3>`.\ :ref:`method <method_31>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.method_31
+
+.. rubric:: Arguments
+
+==========================================   =======================================
+
+Argument                                                                     Summary
+
+==========================================   =======================================
+:ref:`count <count_2>`                                         Number of partitions.
+
+:ref:`partition_method <partition_method>`   Sets partition method for partitioning.
+
+==========================================   =======================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.partition.method(partition_method="name", count=1)
+

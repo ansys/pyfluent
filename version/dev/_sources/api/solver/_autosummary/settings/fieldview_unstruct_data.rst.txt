@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.fieldview_unstruct_data, file.export.fieldview_unstruct_data
+
+.. _fieldview_unstruct_data:
+
+fieldview_unstruct_data
+=======================
+
+.. _fieldview_unstruct_data_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`fieldview_unstruct_data <fieldview_unstruct_data>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.fieldview_unstruct_data
+
+.. rubric:: Arguments
+
+==============================   =================================
+
+Argument                                                   Summary
+
+==============================   =================================
+:ref:`cellzones <cellzones>`         List of cell zones to export.
+
+:ref:`file_name <file_name_1>`    The desired file name to export.
+
+:ref:`quantities <quantities>`   The list of quantities to export.
+
+:ref:`surfaces <surfaces_2>`           List of surfaces to export.
+
+==============================   =================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.fieldview_unstruct_data(file_name="data-file-name", surfaces=["name"], cellzones=["name"], quantities=["name"])
+

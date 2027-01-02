@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat.two_tables, setup.models.battery.solution_option.option_settings.entropic_heat.two_tables
+
+.. _two_tables:
+
+two_tables
+==========
+
+.. _two_tables_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_option <solution_option>`.\ :ref:`option_settings <option_settings>`.\ :ref:`entropic_heat <entropic_heat>`.\ :ref:`two_tables <two_tables>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.two_tables
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.solution_option.option_settings.entropic_heat.two_tables = True
+

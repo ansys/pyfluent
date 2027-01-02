@@ -1,0 +1,95 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.plane_surface.<name>, results.surfaces.plane_surface.<name>, solver_session.settings.results.surfaces.plane_surface.<name>.name, results.surfaces.plane_surface.<name>.name, solver_session.settings.results.surfaces.plane_surface.<name>.method, results.surfaces.plane_surface.<name>.method, solver_session.settings.results.surfaces.plane_surface.<name>.x, results.surfaces.plane_surface.<name>.x, solver_session.settings.results.surfaces.plane_surface.<name>.y, results.surfaces.plane_surface.<name>.y, solver_session.settings.results.surfaces.plane_surface.<name>.z, results.surfaces.plane_surface.<name>.z, solver_session.settings.results.surfaces.plane_surface.<name>.point, results.surfaces.plane_surface.<name>.point, solver_session.settings.results.surfaces.plane_surface.<name>.normal_computation_method, results.surfaces.plane_surface.<name>.normal_computation_method, solver_session.settings.results.surfaces.plane_surface.<name>.surface_aligned_normal, results.surfaces.plane_surface.<name>.surface_aligned_normal, solver_session.settings.results.surfaces.plane_surface.<name>.normal, results.surfaces.plane_surface.<name>.normal, solver_session.settings.results.surfaces.plane_surface.<name>.p0, results.surfaces.plane_surface.<name>.p0, solver_session.settings.results.surfaces.plane_surface.<name>.p1, results.surfaces.plane_surface.<name>.p1, solver_session.settings.results.surfaces.plane_surface.<name>.p2, results.surfaces.plane_surface.<name>.p2, solver_session.settings.results.surfaces.plane_surface.<name>.bounded, results.surfaces.plane_surface.<name>.bounded, solver_session.settings.results.surfaces.plane_surface.<name>.sample_points, results.surfaces.plane_surface.<name>.sample_points, solver_session.settings.results.surfaces.plane_surface.<name>.edges, results.surfaces.plane_surface.<name>.edges
+
+.. _plane_surface_item:
+
+plane_surface_item
+==================
+
+.. _plane_surface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`plane_surface <plane_surface>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plane_surface_item
+
+.. rubric:: Attributes
+
+============================================================   ===========================================================================================
+
+Attribute                                                                                                                                          Summary
+
+============================================================   ===========================================================================================
+:ref:`bounded <bounded>`                                                                    Specifies whether the plane is bounded by its defining points.
+
+:ref:`edges <edges>`                                                                                                          The point density for edges.
+
+:ref:`method <method_19>`                                      The method you want to use to create the plane surface. The required inputs vary by method.
+
+:ref:`name <name_5>`                                                                                                                   Name of the object.
+
+:ref:`normal <normal_3>`                                                                                                 The XYZ components of the normal.
+
+:ref:`normal_computation_method <normal_computation_method>`                                                                The normal computation method.
+
+:ref:`p0 <p0_1>`                                                                The XYZ coordinates of Point 1 for the Three Points plane creation method.
+
+:ref:`p1 <p1_1>`                                                                The XYZ coordinates of Point 2 for the Three Points plane creation method.
+
+:ref:`p2 <p2>`                                                                  The XYZ coordinates of Point 3 for the Three Points plane creation method.
+
+:ref:`point <point_3>`                                                                                                   The XYZ coordinates of the point.
+
+:ref:`sample_points <sample_points>`                                  Specifies whether you want to specify a uniform distribution of points on the plane.
+
+:ref:`surface_aligned_normal <surface_aligned_normal>`                                              The surface you want to compute the normal components.
+
+:ref:`x <x_8>`                                                                              The location on the X-axis where the YZ plane will be created.
+
+:ref:`y <y_8>`                                                                              The location on the Y-axis where the ZX plane will be created.
+
+:ref:`z <z_8>`                                                                              The location on the Z-axis where the XY plane will be created.
+
+============================================================   ===========================================================================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.plane_surface["name"].bounded = True
+   solver_session.settings.results.surfaces.plane_surface["name"].edges = [1]
+   solver_session.settings.results.surfaces.plane_surface["name"].method = "yz-plane"  # one of: yz-plane, zx-plane, xy-plane, point-and-normal, three-points
+   solver_session.settings.results.surfaces.plane_surface["name"].name = "name"
+   solver_session.settings.results.surfaces.plane_surface["name"].normal = [1.0]
+   solver_session.settings.results.surfaces.plane_surface["name"].normal_computation_method = "normal"  # one of: normal, compute-from-surface, compute-from-view-plane
+   solver_session.settings.results.surfaces.plane_surface["name"].p0 = [1.0]
+   solver_session.settings.results.surfaces.plane_surface["name"].p1 = [1.0]
+   solver_session.settings.results.surfaces.plane_surface["name"].p2 = [1.0]
+   solver_session.settings.results.surfaces.plane_surface["name"].point = [1.0]
+   solver_session.settings.results.surfaces.plane_surface["name"].sample_points = True
+   solver_session.settings.results.surfaces.plane_surface["name"].surface_aligned_normal = "name"
+   solver_session.settings.results.surfaces.plane_surface["name"].x = 1.0
+   solver_session.settings.results.surfaces.plane_surface["name"].y = 1.0
+   solver_session.settings.results.surfaces.plane_surface["name"].z = 1.0
+
+   solver_session.settings.results.surfaces.plane_surface["name"].display()
+

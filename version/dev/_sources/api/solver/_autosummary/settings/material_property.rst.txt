@@ -1,0 +1,56 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.echemistry.lithium_battery.material_property, setup.models.echemistry.lithium_battery.material_property, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.cathode_cmax, setup.models.echemistry.lithium_battery.material_property.cathode_cmax, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.anode_cmax, setup.models.echemistry.lithium_battery.material_property.anode_cmax, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.cathode_c_init, setup.models.echemistry.lithium_battery.material_property.cathode_c_init, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.anode_c_init, setup.models.echemistry.lithium_battery.material_property.anode_c_init, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.electrolyte_c_init, setup.models.echemistry.lithium_battery.material_property.electrolyte_c_init, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.tplus, setup.models.echemistry.lithium_battery.material_property.tplus, solver_session.settings.setup.models.echemistry.lithium_battery.material_property.activity_term, setup.models.echemistry.lithium_battery.material_property.activity_term
+
+.. _material_property:
+
+material_property
+=================
+
+.. _material_property_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`echemistry <echemistry>`.\ :ref:`lithium_battery <lithium_battery>`.\ :ref:`material_property <material_property>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_property
+
+.. rubric:: Attributes
+
+==============================================   =================================
+
+Attribute                                                                  Summary
+
+==============================================   =================================
+:ref:`activity_term <activity_term>`                        Activity-related term.
+
+:ref:`anode_c_init <anode_c_init>`                     Initial Li+ conc. in anode.
+
+:ref:`anode_cmax <anode_cmax>`                             Max Li+ conc. in anode.
+
+:ref:`cathode_c_init <cathode_c_init>`               Initial Li+ conc. in cathode.
+
+:ref:`cathode_cmax <cathode_cmax>`                       Max Li+ conc. in cathode.
+
+:ref:`electrolyte_c_init <electrolyte_c_init>`   Initial Li+ conc. in electrolyte.
+
+:ref:`tplus <tplus>`                                       Transference number t+.
+
+==============================================   =================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.echemistry.lithium_battery.material_property.anode_c_init = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.material_property.anode_cmax = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.material_property.cathode_c_init = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.material_property.cathode_cmax = 1.0
+   solver_session.settings.setup.models.echemistry.lithium_battery.material_property.electrolyte_c_init = 1.0
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.discrete_phase.histogram.delete_sample, results.report.discrete_phase.histogram.delete_sample
+
+.. _delete_sample:
+
+delete_sample
+=============
+
+.. _delete_sample_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`discrete_phase <discrete_phase_6>`.\ :ref:`histogram <histogram_1>`.\ :ref:`delete_sample <delete_sample>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_sample
+
+.. rubric:: Arguments
+
+========================   ============================================================
+
+Argument                                                                        Summary
+
+========================   ============================================================
+:ref:`sample <sample_4>`   Pick which sample to delete from this Fluent session memory.
+
+========================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.delete_sample(sample="name")
+

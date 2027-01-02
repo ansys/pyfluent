@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves.<name>.marker.size, solution.monitor.residual.curves.<name>.marker.size, solver_session.settings.solution.monitor.residual.curves.<name>.marker_in_file.size, solution.monitor.residual.curves.<name>.marker_in_file.size, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker.size, solution.monitor.report_plots.<name>.curves.<name>.marker.size, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.size, solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.histogram.curves.marker.size, results.plot.histogram.curves.marker.size, solver_session.settings.results.plot.histogram.curves.marker_in_file.size, results.plot.histogram.curves.marker_in_file.size, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker.size, results.plot.cumulative_plot.<name>.curves.marker.size, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker_in_file.size, results.plot.cumulative_plot.<name>.curves.marker_in_file.size, solver_session.settings.results.plot.solution_plot.curves.<name>.marker.size, results.plot.solution_plot.curves.<name>.marker.size, solver_session.settings.results.plot.solution_plot.curves.<name>.marker_in_file.size, results.plot.solution_plot.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.plot.curves.<name>.marker.size, results.plot.plot.curves.<name>.marker.size, solver_session.settings.results.plot.plot.curves.<name>.marker_in_file.size, results.plot.plot.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker.size, results.plot.plot_from_file.curves.<name>.marker.size, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker_in_file.size, results.plot.plot_from_file.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker.size, results.plot.plot_from_file_list.curves.<name>.marker.size, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker_in_file.size, results.plot.plot_from_file_list.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.profile_data.curves.marker.size, results.plot.profile_data.curves.marker.size, solver_session.settings.results.plot.profile_data.curves.marker_in_file.size, results.plot.profile_data.curves.marker_in_file.size, solver_session.settings.results.plot.interpolated_data.curves.marker.size, results.plot.interpolated_data.curves.marker.size, solver_session.settings.results.plot.interpolated_data.curves.marker_in_file.size, results.plot.interpolated_data.curves.marker_in_file.size, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker.size, design.sensitivity_analysis.monitors.curves.<name>.marker.size, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.size, design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.size
+
+.. _size_1:
+
+size
+====
+
+.. _size_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker <marker>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker <marker>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`marker <marker>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`marker_in_file <marker_in_file>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`marker <marker>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`marker_in_file <marker_in_file>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker <marker>`.\ :ref:`size <size_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`.\ :ref:`size <size_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.size_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <size_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.curves["name"].marker.size = 1.0
+

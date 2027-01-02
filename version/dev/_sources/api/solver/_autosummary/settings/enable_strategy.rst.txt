@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.enable_strategy, solution.calculation_activity.case_modification.enable_strategy
+
+.. _enable_strategy:
+
+enable_strategy
+===============
+
+.. _enable_strategy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`enable_strategy <enable_strategy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enable_strategy
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.case_modification.enable_strategy = True
+

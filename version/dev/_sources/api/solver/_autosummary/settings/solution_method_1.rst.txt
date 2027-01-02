@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_method, setup.models.battery.solution_method
+
+.. _solution_method_1:
+
+solution_method
+===============
+
+.. _solution_method_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_method <solution_method_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_method_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.solution_method = "cht-coupling"  # one of: cht-coupling, fmu-cht-coupling, circuit-network, msmd, msmd-rom
+

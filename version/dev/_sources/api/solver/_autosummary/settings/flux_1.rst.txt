@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.report_definitions.flux, solution.report_definitions.flux
+
+.. _flux_1:
+
+flux
+====
+
+.. _flux_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`report_definitions <report_definitions>`.\ :ref:`flux <flux_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.flux_1
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.report_definitions.flux.get_object_names()
+   solver_session.settings.solution.report_definitions.flux["name"]
+

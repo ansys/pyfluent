@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit, setup.models.battery.tool_kits.rom_tool_kit, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool, setup.models.battery.tool_kits.rom_tool_kit.rom_data_creator_tool, solver_session.settings.setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation, setup.models.battery.tool_kits.rom_tool_kit.lti_rom_generation
+
+.. _rom_tool_kit:
+
+rom_tool_kit
+============
+
+.. _rom_tool_kit_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`rom_tool_kit <rom_tool_kit>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rom_tool_kit
+
+.. rubric:: Attributes
+
+====================================================   ==========================
+
+Attribute                                                                 Summary
+
+====================================================   ==========================
+:ref:`lti_rom_generation <lti_rom_generation>`         LTI-ROM Generator command.
+
+:ref:`rom_data_creator_tool <rom_data_creator_tool>`                Rom tool kit.
+
+====================================================   ==========================
+

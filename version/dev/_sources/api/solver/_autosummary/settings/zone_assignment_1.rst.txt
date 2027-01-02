@@ -1,0 +1,83 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.zone_assignment, setup.models.battery.zone_assignment, solver_session.settings.setup.models.battery.zone_assignment.active_zone, setup.models.battery.zone_assignment.active_zone, solver_session.settings.setup.models.battery.zone_assignment.active_locations, setup.models.battery.zone_assignment.active_locations, solver_session.settings.setup.models.battery.zone_assignment.passive_zone, setup.models.battery.zone_assignment.passive_zone, solver_session.settings.setup.models.battery.zone_assignment.passive_locations, setup.models.battery.zone_assignment.passive_locations, solver_session.settings.setup.models.battery.zone_assignment.passive_zone_tab, setup.models.battery.zone_assignment.passive_zone_tab, solver_session.settings.setup.models.battery.zone_assignment.virtual_connection, setup.models.battery.zone_assignment.virtual_connection, solver_session.settings.setup.models.battery.zone_assignment.virtual_connection_file, setup.models.battery.zone_assignment.virtual_connection_file, solver_session.settings.setup.models.battery.zone_assignment.positive_tab, setup.models.battery.zone_assignment.positive_tab, solver_session.settings.setup.models.battery.zone_assignment.positive_tab_locations, setup.models.battery.zone_assignment.positive_tab_locations, solver_session.settings.setup.models.battery.zone_assignment.negative_tab, setup.models.battery.zone_assignment.negative_tab, solver_session.settings.setup.models.battery.zone_assignment.negative_tab_locations, setup.models.battery.zone_assignment.negative_tab_locations
+
+.. _zone_assignment_1:
+
+zone_assignment
+===============
+
+.. _zone_assignment_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`zone_assignment <zone_assignment_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zone_assignment_1
+
+.. rubric:: Attributes
+
+========================================================   =============================
+
+Attribute                                                                        Summary
+
+========================================================   =============================
+:ref:`active_locations <active_locations>`                         Battery active zones.
+
+:ref:`active_zone <active_zone>`                                   Battery active zones.
+
+:ref:`negative_tab <negative_tab>`                            Negative terminal surface.
+
+:ref:`negative_tab_locations <negative_tab_locations>`        Negative terminal surface.
+
+:ref:`passive_locations <passive_locations>`                    Battery passive regions.
+
+:ref:`passive_zone <passive_zone>`                                        Passive zones.
+
+:ref:`passive_zone_tab <passive_zone_tab>`                       Tab conductive regions.
+
+:ref:`positive_tab <positive_tab>`                            Positive terminal surface.
+
+:ref:`positive_tab_locations <positive_tab_locations>`        Positive terminal surface.
+
+:ref:`virtual_connection <virtual_connection>`                   Use virtual connection.
+
+:ref:`virtual_connection_file <virtual_connection_file>`   Virtual connection file name.
+
+========================================================   =============================
+
+.. rubric:: Methods
+
+==========================================================   =====================================
+
+Method                                                                                     Summary
+
+==========================================================   =====================================
+:ref:`print_battery_connection <print_battery_connection>`   Print battery connection information.
+
+==========================================================   =====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.zone_assignment.active_locations = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.active_zone = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.negative_tab = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.negative_tab_locations = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.passive_locations = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.passive_zone = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.passive_zone_tab = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.positive_tab = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.positive_tab_locations = ["name"]
+   solver_session.settings.setup.models.battery.zone_assignment.virtual_connection = True
+   solver_session.settings.setup.models.battery.zone_assignment.virtual_connection_file = "file-name"
+
+   solver_session.settings.setup.models.battery.zone_assignment.print_battery_connection()
+

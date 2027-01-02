@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_option.cell_clustering, setup.models.battery.solution_option.cell_clustering, solver_session.settings.setup.models.battery.solution_option.cell_clustering.enabled, setup.models.battery.solution_option.cell_clustering.enabled, solver_session.settings.setup.models.battery.solution_option.cell_clustering.clustering_type, setup.models.battery.solution_option.cell_clustering.clustering_type, solver_session.settings.setup.models.battery.solution_option.cell_clustering.nx, setup.models.battery.solution_option.cell_clustering.nx, solver_session.settings.setup.models.battery.solution_option.cell_clustering.ny, setup.models.battery.solution_option.cell_clustering.ny, solver_session.settings.setup.models.battery.solution_option.cell_clustering.nz, setup.models.battery.solution_option.cell_clustering.nz, solver_session.settings.setup.models.battery.solution_option.cell_clustering.cluster_number, setup.models.battery.solution_option.cell_clustering.cluster_number, solver_session.settings.setup.models.battery.solution_option.cell_clustering.target_variable, setup.models.battery.solution_option.cell_clustering.target_variable, solver_session.settings.setup.models.battery.solution_option.cell_clustering.udf_name, setup.models.battery.solution_option.cell_clustering.udf_name
+
+.. _cell_clustering:
+
+cell_clustering
+===============
+
+.. _cell_clustering_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_option <solution_option>`.\ :ref:`cell_clustering <cell_clustering>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_clustering
+
+.. rubric:: Attributes
+
+========================================   ================================
+
+Attribute                                                           Summary
+
+========================================   ================================
+:ref:`cluster_number <cluster_number>`                      Cluster number.
+
+:ref:`clustering_type <clustering_type>`                   Clustering type.
+
+:ref:`enabled <enabled_33>`                         Enable cell clustering.
+
+:ref:`nx <nx>`                             Number of blocks in x direction.
+
+:ref:`ny <ny>`                             Number of blocks in y direction.
+
+:ref:`nz <nz>`                             Number of blocks in z direction.
+
+:ref:`target_variable <target_variable>`              Target variable name.
+
+:ref:`udf_name <udf_name_1>`                      Cell clustering udf name.
+
+========================================   ================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.cluster_number = 1
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.clustering_type = "static"  # one of: static, dynamic
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.enabled = True
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.nx = 1
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.ny = 1
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.nz = 1
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.target_variable = "voltage"  # one of: voltage, temperature, user-defined
+   solver_session.settings.setup.models.battery.solution_option.cell_clustering.udf_name = "name"
+

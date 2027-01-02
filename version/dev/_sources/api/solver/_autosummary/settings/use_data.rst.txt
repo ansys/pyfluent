@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _use_data:
+
+use_data
+========
+
+.. deprecated:: Ansys Fluent 2027 R1
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.use_data
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.submit_job(use_modified_case=True, use_data=True, use_modified_data=True)
+

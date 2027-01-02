@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.initialization.hybrid_init_options, solution.initialization.hybrid_init_options, solver_session.settings.solution.initialization.hybrid_init_options.general_settings, solution.initialization.hybrid_init_options.general_settings, solver_session.settings.solution.initialization.hybrid_init_options.turbulent_setting, solution.initialization.hybrid_init_options.turbulent_setting, solver_session.settings.solution.initialization.hybrid_init_options.species_setting, solution.initialization.hybrid_init_options.species_setting
+
+.. _hybrid_init_options:
+
+hybrid_init_options
+===================
+
+.. _hybrid_init_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`initialization <initialization_1>`.\ :ref:`hybrid_init_options <hybrid_init_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.hybrid_init_options
+
+.. rubric:: Attributes
+
+============================================   ==============================
+
+Attribute                                                             Summary
+
+============================================   ==============================
+:ref:`general_settings <general_settings_1>`     The general settings object.
+
+:ref:`species_setting <species_setting>`         The species settings object.
+
+:ref:`turbulent_setting <turbulent_setting>`   The turbulent settings object.
+
+============================================   ==============================
+

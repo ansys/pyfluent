@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _y_axis_label_alignment:
+
+y_axis_label_alignment
+======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.y_axis_label_alignment
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # y_axis_label_alignment: one of: axis-aligned, horizontal
+   solver_session.settings.results.plot.label_alignment(y_axis_label_alignment="axis-aligned")
+

@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.wet_steam_settings.zonal_phase_change, setup.models.multiphase.wet_steam_settings.zonal_phase_change
+
+.. _zonal_phase_change:
+
+zonal_phase_change
+==================
+
+.. _zonal_phase_change_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`wet_steam_settings <wet_steam_settings>`.\ :ref:`zonal_phase_change <zonal_phase_change>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.zonal_phase_change
+
+.. rubric:: Arguments
+
+========================================   =====================================================================================================================================================
+
+Argument                                                                                                                                                                                 Summary
+
+========================================   =====================================================================================================================================================
+:ref:`active_per_zone <active_per_zone>`   Per-zone activation flags ("yes" or "no"), one entry per selected zone. Only used from the Python API; the interactive TUI asks y/n per zone instead.
+
+:ref:`modify <modify>`                                                                                                    Confirm modification of the phase change state in specific cell zones.
+
+:ref:`zones <zones_1>`                                                                                                         Fluid cell zones in which the phase change state will be updated.
+
+========================================   =====================================================================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.wet_steam_settings.zonal_phase_change(modify=True, zones=["name"], active_per_zone=["name"])
+

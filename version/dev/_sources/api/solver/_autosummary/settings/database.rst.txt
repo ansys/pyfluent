@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.database, setup.materials.database, solver_session.settings.setup.materials.database.database_type, setup.materials.database.database_type, solver_session.settings.setup.materials.database.user_db_name, setup.materials.database.user_db_name, solver_session.settings.setup.materials.database.list_by_type, setup.materials.database.list_by_type
+
+.. _database:
+
+database
+========
+
+.. _database_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`database <database>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.database
+
+.. rubric:: Attributes
+
+====================================   ==================================
+
+Attribute                                                         Summary
+
+====================================   ==================================
+:ref:`database_type <database_type>`                   Material database.
+
+:ref:`list_by_type <list_by_type>`                Database material type.
+
+:ref:`user_db_name <user_db_name>`     Entery user-defined database name.
+
+====================================   ==================================
+
+.. rubric:: Methods
+
+==========================================   ==================================
+
+Method                                                                  Summary
+
+==========================================   ==================================
+:ref:`copy_by_formula <copy_by_formula>`     Copy database material by formula.
+
+:ref:`copy_by_name <copy_by_name>`              Copy database material by name.
+
+:ref:`copy_materials <copy_materials>`            Copy materials from database.
+
+:ref:`list_materials <list_materials_1>`               List database materials.
+
+:ref:`list_properties <list_properties_4>`   List database material properties.
+
+==========================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.database.database_type = "fluent-database"  # one of: fluent-database, granta-mds, user-defined
+   solver_session.settings.setup.materials.database.list_by_type = "all-type"  # one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.database.user_db_name = "file-name"
+
+   # type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.database.copy_by_formula(type="all-type", formula="name", new_name="name", new_formula="name")
+
+   # type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.database.copy_by_name(type="all-type", name="name", new_name="name", new_formula="name")
+
+   # database_type: one of: fluent-database, granta-mds, user-defined
+   # material_type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.database.copy_materials(database_type="fluent-database", user_db_name="file-name", material_type="all-type", copy_by_formula=True, material_names=["name"])
+
+   solver_session.settings.setup.materials.database.list_materials()
+
+   solver_session.settings.setup.materials.database.list_properties(name="name")
+

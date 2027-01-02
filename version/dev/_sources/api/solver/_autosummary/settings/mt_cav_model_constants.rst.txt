@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_schnerr_bub_num_den, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_schnerr_bub_num_den, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_bub_dia, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_bub_dia, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_nuc_site_vof, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_nuc_site_vof, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_evap_coeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_evap_coeff, solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_cond_coeff, setup.models.multiphase.phase_interaction.mass_transfer_list.<index>.mt_cav_group.mt_cav_model_constants.mt_cav_zwart_cond_coeff
+
+.. _mt_cav_model_constants:
+
+mt_cav_model_constants
+======================
+
+.. _mt_cav_model_constants_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`phase_interaction <phase_interaction>`.\ :ref:`mass_transfer_list <mass_transfer_list>`\ ``[0]``.\ :ref:`mt_cav_group <mt_cav_group>`.\ :ref:`mt_cav_model_constants <mt_cav_model_constants>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mt_cav_model_constants
+
+.. rubric:: Attributes
+
+==============================================================   ===============================
+
+Attribute                                                                                Summary
+
+==============================================================   ===============================
+:ref:`mt_cav_schnerr_bub_num_den <mt_cav_schnerr_bub_num_den>`            Bubble Number Density.
+
+:ref:`mt_cav_zwart_bub_dia <mt_cav_zwart_bub_dia>`                 Zwart bubble diameter/radius.
+
+:ref:`mt_cav_zwart_cond_coeff <mt_cav_zwart_cond_coeff>`         Zwart condensation coefficient.
+
+:ref:`mt_cav_zwart_evap_coeff <mt_cav_zwart_evap_coeff>`          Zwart evaporation coefficient.
+
+:ref:`mt_cav_zwart_nuc_site_vof <mt_cav_zwart_nuc_site_vof>`          Zwart nucleation site VOF.
+
+==============================================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_model_constants.mt_cav_schnerr_bub_num_den = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_model_constants.mt_cav_zwart_bub_dia = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_model_constants.mt_cav_zwart_cond_coeff = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_model_constants.mt_cav_zwart_evap_coeff = 1.0
+   solver_session.settings.setup.models.multiphase.phase_interaction.mass_transfer_list[0].mt_cav_group.mt_cav_model_constants.mt_cav_zwart_nuc_site_vof = 1.0
+

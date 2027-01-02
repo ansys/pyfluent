@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.quadratic_penalty.<name>.penalized_observable, design.observables.definitions.quadratic_penalty.<name>.penalized_observable, solver_session.settings.design.gradient_based.observables.definitions.quadratic_penalty.<name>.penalized_observable, design.gradient_based.observables.definitions.quadratic_penalty.<name>.penalized_observable
+
+.. _penalized_observable:
+
+penalized_observable
+====================
+
+.. _penalized_observable_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`quadratic_penalty <quadratic_penalty>`\ ``["name"]``.\ :ref:`penalized_observable <penalized_observable>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`quadratic_penalty <quadratic_penalty>`\ ``["name"]``.\ :ref:`penalized_observable <penalized_observable>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.penalized_observable
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <penalized_observable_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.quadratic_penalty["name"].penalized_observable = "name"
+

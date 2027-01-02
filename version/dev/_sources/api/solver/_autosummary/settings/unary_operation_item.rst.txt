@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.unary_operation.<name>, design.observables.definitions.unary_operation.<name>, solver_session.settings.design.observables.definitions.unary_operation.<name>.name, design.observables.definitions.unary_operation.<name>.name, solver_session.settings.design.observables.definitions.unary_operation.<name>.operator, design.observables.definitions.unary_operation.<name>.operator, solver_session.settings.design.observables.definitions.unary_operation.<name>.observable, design.observables.definitions.unary_operation.<name>.observable, solver_session.settings.design.gradient_based.observables.definitions.unary_operation.<name>, design.gradient_based.observables.definitions.unary_operation.<name>, solver_session.settings.design.gradient_based.observables.definitions.unary_operation.<name>.name, design.gradient_based.observables.definitions.unary_operation.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.unary_operation.<name>.operator, design.gradient_based.observables.definitions.unary_operation.<name>.operator, solver_session.settings.design.gradient_based.observables.definitions.unary_operation.<name>.observable, design.gradient_based.observables.definitions.unary_operation.<name>.observable
+
+.. _unary_operation_item:
+
+unary_operation_item
+====================
+
+.. _unary_operation_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`unary_operation <unary_operation>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`unary_operation <unary_operation>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unary_operation_item
+
+.. rubric:: Attributes
+
+================================   ===================
+
+Attribute                                      Summary
+
+================================   ===================
+:ref:`name <name_5>`               Name of the object.
+
+:ref:`observable <observable_1>`      Observable name.
+
+:ref:`operator <operator>`             Unary operator.
+
+================================   ===================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <unary_operation_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.unary_operation["name"].name = "name"
+   solver_session.settings.design.observables.definitions.unary_operation["name"].observable = "name"
+   solver_session.settings.design.observables.definitions.unary_operation["name"].operator = "1.0/"  # one of: 1.0/, abs, sqrt, sin, cos, tan, asin, acos, atan, ln, log10
+

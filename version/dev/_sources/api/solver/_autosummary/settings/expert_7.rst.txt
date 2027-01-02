@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.expert, solution.methods.expert, solver_session.settings.solution.methods.expert.reactions, solution.methods.expert.reactions, solver_session.settings.solution.methods.expert.reaction_source_term_relaxation_factor, solution.methods.expert.reaction_source_term_relaxation_factor, solver_session.settings.solution.methods.expert.implicit_bodyforce_treatment, solution.methods.expert.implicit_bodyforce_treatment, solver_session.settings.solution.methods.expert.velocity_formulation, solution.methods.expert.velocity_formulation, solver_session.settings.solution.methods.expert.physical_velocity_formulation, solution.methods.expert.physical_velocity_formulation, solver_session.settings.solution.methods.expert.disable_rhie_chow_flux, solution.methods.expert.disable_rhie_chow_flux, solver_session.settings.solution.methods.expert.presto_pressure_scheme, solution.methods.expert.presto_pressure_scheme, solver_session.settings.solution.methods.expert.first_to_second_order_blending, solution.methods.expert.first_to_second_order_blending, solver_session.settings.solution.methods.expert.alternate_diffusion_for_porous_region_solids, solution.methods.expert.alternate_diffusion_for_porous_region_solids
+
+.. _expert_7:
+
+expert
+======
+
+.. _expert_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`expert <expert_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_7
+
+.. rubric:: Attributes
+
+==================================================================================================   ======================================================================
+
+Attribute                                                                                                                                                           Summary
+
+==================================================================================================   ======================================================================
+:ref:`alternate_diffusion_for_porous_region_solids <alternate_diffusion_for_porous_region_solids>`      Enable/disable use of alternate diffusion for porous region solids.
+
+:ref:`disable_rhie_chow_flux <disable_rhie_chow_flux>`                                                            Use low order velocity interpolation in flux calculation.
+
+:ref:`first_to_second_order_blending <first_to_second_order_blending>`                                       1st-order to higher-order blending factor [min=0.0 - max=1.0].
+
+:ref:`implicit_bodyforce_treatment <implicit_bodyforce_treatment>`                                                            Enable/disable implicit body force treatment.
+
+:ref:`physical_velocity_formulation <physical_velocity_formulation>`                                  Enable/disable use of physical velocity formulation for porous media.
+
+:ref:`presto_pressure_scheme <presto_pressure_scheme>`                                                                  Limit high-order terms for PRESTO! pressure scheme.
+
+:ref:`reaction_source_term_relaxation_factor <reaction_source_term_relaxation_factor>`                                              Reaction source term relaxation factor.
+
+:ref:`reactions <reactions_4>`                                                                       Enable/disable the species reaction sources and set relaxation factor.
+
+:ref:`velocity_formulation <velocity_formulation>`                                                                                                    Velocity formulation.
+
+==================================================================================================   ======================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.expert.alternate_diffusion_for_porous_region_solids = True
+   solver_session.settings.solution.methods.expert.disable_rhie_chow_flux = True
+   solver_session.settings.solution.methods.expert.first_to_second_order_blending = 1.0
+   solver_session.settings.solution.methods.expert.implicit_bodyforce_treatment = True
+   solver_session.settings.solution.methods.expert.physical_velocity_formulation = True
+   solver_session.settings.solution.methods.expert.presto_pressure_scheme = True
+   solver_session.settings.solution.methods.expert.reaction_source_term_relaxation_factor = 1.0
+   solver_session.settings.solution.methods.expert.reactions = True
+   solver_session.settings.solution.methods.expert.velocity_formulation = "relative"  # one of: relative, absolute
+

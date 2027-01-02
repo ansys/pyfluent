@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.utilities.create_region_clip_surface, design.utilities.create_region_clip_surface, solver_session.settings.design.gradient_based.utilities.create_region_clip_surface, design.gradient_based.utilities.create_region_clip_surface
+
+.. _create_region_clip_surface:
+
+create_region_clip_surface
+==========================
+
+.. _create_region_clip_surface_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`utilities <utilities>`.\ :ref:`create_region_clip_surface <create_region_clip_surface>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`utilities <utilities>`.\ :ref:`create_region_clip_surface <create_region_clip_surface>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.create_region_clip_surface
+
+.. rubric:: Arguments
+
+============================================   ==================================================
+
+Argument                                                                                  Summary
+
+============================================   ==================================================
+:ref:`inclusion <inclusion>`                   Domain included inside or outside specified shape.
+
+:ref:`input_coordinates <input_coordinates>`                 Design variable minimum and maximum.
+
+:ref:`surface_name <surface_name_1>`                           Name of the surface to be created.
+
+:ref:`surfaces <surfaces_24>`                                                   Surfaces to clip.
+
+:ref:`type <type_29>`                                          Type of the surface to be created.
+
+============================================   ==================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <create_region_clip_surface_access>` listed above.
+
+.. code-block:: python
+
+   # type: one of: hexahedron, sphere, cylinder
+   # inclusion: one of: inside, outside
+   solver_session.settings.design.utilities.create_region_clip_surface(surface_name="name", type="hexahedron", inclusion="inside", input_coordinates=[1.0], surfaces=["name"])
+

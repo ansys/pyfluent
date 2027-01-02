@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _material_names:
+
+material_names
+==============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.material_names
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # database_type: one of: fluent-database, granta-mds, user-defined
+   # material_type: one of: all-type, fluid, solid, mixture, inert-particle, droplet-particle, combusting-particle, particle-mixture
+   solver_session.settings.setup.materials.copy_from_database(database_type="fluent-database", user_db_name="data-file-name", material_type="all-type", copy_by_formula=True, material_names=["name"])
+

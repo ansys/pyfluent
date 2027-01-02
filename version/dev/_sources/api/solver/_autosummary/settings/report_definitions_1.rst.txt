@@ -1,0 +1,50 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions, parameter_workspace.parameters.output_parameters.report_definitions
+
+.. _report_definitions_1:
+
+report_definitions
+==================
+
+.. _report_definitions_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parameters <parameters_15>`.\ :ref:`output_parameters <output_parameters>`.\ :ref:`report_definitions <report_definitions_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_definitions_1
+   :show-inheritance:
+
+.. rubric:: Methods
+
+============================================   =================================
+
+Method                                                                   Summary
+
+============================================   =================================
+:ref:`print_to_console <print_to_console_2>`   Print parameter value to console.
+
+:ref:`write_to_file <write_to_file_11>`           Write parameter value to file.
+
+============================================   =================================
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions.print_to_console(name="name")
+
+   solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions.write_to_file(param_name="name", file_name="file-name", append_data=True)
+
+   names = solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions.get_object_names()
+   solver_session.settings.parameter_workspace.parameters.output_parameters.report_definitions["name"]
+

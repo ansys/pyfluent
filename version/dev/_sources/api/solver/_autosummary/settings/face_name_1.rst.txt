@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _face_name_1:
+
+face_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.face_name_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.contact_resistance.delete_zone(face_name="name")
+

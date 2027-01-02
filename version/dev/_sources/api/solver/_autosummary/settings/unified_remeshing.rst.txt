@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.methods.remeshing.settings.unified_remeshing, setup.dynamic_mesh.methods.remeshing.settings.unified_remeshing
+
+.. _unified_remeshing:
+
+unified_remeshing
+=================
+
+.. _unified_remeshing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`methods <methods>`.\ :ref:`remeshing <remeshing>`.\ :ref:`settings <settings_2>`.\ :ref:`unified_remeshing <unified_remeshing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unified_remeshing
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.methods.remeshing.settings.unified_remeshing = True
+

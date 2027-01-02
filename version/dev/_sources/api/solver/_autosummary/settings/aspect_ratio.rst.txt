@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.aspect_ratio, results.graphics.windows.aspect_ratio
+
+.. _aspect_ratio:
+
+aspect_ratio
+============
+
+.. _aspect_ratio_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`aspect_ratio <aspect_ratio>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.aspect_ratio
+
+.. rubric:: Arguments
+
+========================   =================================================
+
+Argument                                                             Summary
+
+========================   =================================================
+:ref:`height <height_3>`   The height component of the windows aspect ratio.
+
+:ref:`width <width_4>`      The width component of the windows aspect ratio.
+
+========================   =================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.aspect_ratio(width=1.0, height=1.0)
+

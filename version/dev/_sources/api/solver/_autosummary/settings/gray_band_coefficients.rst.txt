@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.fluid.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.fluid.<name>.refractive_index.gray_band_coefficients, setup.materials.fluid.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.solid.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.solid.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.solid.<name>.refractive_index.gray_band_coefficients, setup.materials.solid.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.mixture.<name>.species.volumetric_species.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.gray_band_coefficients, setup.materials.mixture.<name>.species.volumetric_species.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.mixture.<name>.species.material.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.refractive_index.gray_band_coefficients, setup.materials.mixture.<name>.species.material.<name>.refractive_index.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.absorption_coefficient.gray_band_coefficients, setup.materials.mixture.<name>.absorption_coefficient.gray_band_coefficients, solver_session.settings.setup.materials.mixture.<name>.refractive_index.gray_band_coefficients, setup.materials.mixture.<name>.refractive_index.gray_band_coefficients
+
+.. _gray_band_coefficients:
+
+gray_band_coefficients
+======================
+
+.. _gray_band_coefficients_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`absorption_coefficient <absorption_coefficient_1>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`refractive_index <refractive_index>`.\ :ref:`gray_band_coefficients <gray_band_coefficients>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gray_band_coefficients
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <gray_band_coefficients_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].absorption_coefficient.gray_band_coefficients = [1.0]
+

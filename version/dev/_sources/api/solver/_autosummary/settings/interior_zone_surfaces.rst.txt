@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _interior_zone_surfaces:
+
+interior_zone_surfaces
+======================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.interior_zone_surfaces
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.export.ensight_gold(file_name="file-name", quantities=["name"], binary_format=True, cellzones=["name"], interior_zone_surfaces=["name"], cell_centered=True)
+

@@ -1,0 +1,21 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _profile_point_marker:
+
+profile_point_marker
+====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.profile_point_marker
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # profile_point_marker_color: one of: background, black, blue, cyan, dark blue, dark gray, dark green, dark red, foreground, green, light blue, light gray, light green, light red, light yellow, magenta, maroon, orange, pink, red, tan, white, yellow
+   solver_session.settings.setup.profiles.set_preference_profile_point_cloud_data(profile_point_marker="name", profile_point_marker_size=1.0, profile_point_marker_color="background")
+

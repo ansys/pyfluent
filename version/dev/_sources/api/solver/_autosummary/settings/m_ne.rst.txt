@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_ne, setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_ne
+
+.. _m_ne:
+
+m_ne
+====
+
+.. _m_ne_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`four_equation <four_equation>`.\ :ref:`m_ne <m_ne>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.m_ne
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.four_equation.m_ne = 1.0
+

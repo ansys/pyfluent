@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.poor_mesh_numerics.poor_mesh_numerics_on_register, solution.methods.poor_mesh_numerics.poor_mesh_numerics_on_register
+
+.. _poor_mesh_numerics_on_register:
+
+poor_mesh_numerics_on_register
+==============================
+
+.. _poor_mesh_numerics_on_register_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`poor_mesh_numerics <poor_mesh_numerics>`.\ :ref:`poor_mesh_numerics_on_register <poor_mesh_numerics_on_register>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.poor_mesh_numerics_on_register
+
+.. rubric:: Arguments
+
+==========================   =========================================================
+
+Argument                                                                       Summary
+
+==========================   =========================================================
+:ref:`enable <enable_40>`    Enable/disable poor mesh numerics on a specific register.
+
+:ref:`reg_name <reg_name>`                 The register to use for poor mesh numerics.
+
+==========================   =========================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.poor_mesh_numerics.poor_mesh_numerics_on_register(enable=True, reg_name="name")
+

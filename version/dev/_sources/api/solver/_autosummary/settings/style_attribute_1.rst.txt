@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.particle_track.<name>.style_attribute, results.graphics.particle_track.<name>.style_attribute, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.style, results.graphics.particle_track.<name>.style_attribute.style, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.line_width, results.graphics.particle_track.<name>.style_attribute.line_width, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.arrow_space, results.graphics.particle_track.<name>.style_attribute.arrow_space, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.arrow_scale, results.graphics.particle_track.<name>.style_attribute.arrow_scale, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.marker_size, results.graphics.particle_track.<name>.style_attribute.marker_size, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_size, results.graphics.particle_track.<name>.style_attribute.sphere_size, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_lod, results.graphics.particle_track.<name>.style_attribute.sphere_lod, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.radius, results.graphics.particle_track.<name>.style_attribute.radius, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.ribbon_settings, results.graphics.particle_track.<name>.style_attribute.ribbon_settings, solver_session.settings.results.graphics.particle_track.<name>.style_attribute.sphere_settings, results.graphics.particle_track.<name>.style_attribute.sphere_settings
+
+.. _style_attribute_1:
+
+style_attribute
+===============
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _style_attribute_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`style_attribute <style_attribute_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.style_attribute_1
+
+.. rubric:: Attributes
+
+========================================   ================================================================================
+
+Attribute                                                                                                           Summary
+
+========================================   ================================================================================
+:ref:`arrow_scale <arrow_scale>`                                                   The arrow scale for the pathline object.
+
+:ref:`arrow_space <arrow_space_1>`                                                              The spacing between arrows.
+
+:ref:`line_width <line_width_2>`                                           Determines the thickness of the particle tracks.
+
+:ref:`marker_size <marker_size_3>`                                   Determines the size of the markers in particle tracks.
+
+:ref:`radius <radius_5>`                                                                            Radius style attribute.
+
+:ref:`ribbon_settings <ribbon_settings>`                                              Change ribbon field and scale factor.
+
+:ref:`sphere_lod <sphere_lod_2>`           When selected sphere, set the sphere LOD to adjust the sphere rendering quality.
+
+:ref:`sphere_settings <sphere_settings>`                        When selected sphere as a track style, change the settings.
+
+:ref:`sphere_size <sphere_size>`                                                                 Define size of the sphere.
+
+:ref:`style <style_3>`                                                          From the particle track style list options.
+
+========================================   ================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.arrow_scale = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.arrow_space = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.line_width = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.marker_size = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.radius = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.sphere_lod = 1
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.sphere_size = 1.0
+   solver_session.settings.results.graphics.particle_track["name"].style_attribute.style = "name"
+

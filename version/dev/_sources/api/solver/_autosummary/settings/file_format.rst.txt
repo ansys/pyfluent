@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.automatic_exports.cgns.<name>.file_format, solution.calculation_activity.automatic_exports.cgns.<name>.file_format
+
+.. _file_format:
+
+file_format
+===========
+
+.. _file_format_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`automatic_exports <automatic_exports>`.\ :ref:`cgns <cgns_1>`\ ``["name"]``.\ :ref:`file_format <file_format>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_format
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.calculation_activity.automatic_exports.cgns["name"].file_format = "HDF5"  # one of: HDF5, ADF
+

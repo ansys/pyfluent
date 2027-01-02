@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_case_files, solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_case_files
+
+.. _get_list_of_case_files:
+
+get_list_of_case_files
+======================
+
+.. _get_list_of_case_files_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`.\ :ref:`remote_post_processing <remote_post_processing>`.\ :ref:`get_list_of_case_files <get_list_of_case_files>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.get_list_of_case_files
+
+.. rubric:: Arguments
+
+==============================   ===========
+
+Argument                             Summary
+
+==============================   ===========
+:ref:`job_id <job_id>`               Job ID.
+
+:ref:`project_id <project_id>`   Project ID.
+
+==============================   ===========
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.get_list_of_case_files(project_id="name", job_id="name")
+

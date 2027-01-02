@@ -1,0 +1,58 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.solve_frequency, setup.models.radiation.solve_frequency, solver_session.settings.setup.models.radiation.solve_frequency.method, setup.models.radiation.solve_frequency.method, solver_session.settings.setup.models.radiation.solve_frequency.time_step_interval, setup.models.radiation.solve_frequency.time_step_interval, solver_session.settings.setup.models.radiation.solve_frequency.time_interval, setup.models.radiation.solve_frequency.time_interval, solver_session.settings.setup.models.radiation.solve_frequency.iteration_interval, setup.models.radiation.solve_frequency.iteration_interval, solver_session.settings.setup.models.radiation.solve_frequency.maximum_radiation_iterations, setup.models.radiation.solve_frequency.maximum_radiation_iterations, solver_session.settings.setup.models.radiation.solve_frequency.residual_convergence_criteria, setup.models.radiation.solve_frequency.residual_convergence_criteria, solver_session.settings.setup.models.radiation.solve_frequency.number_of_histories, setup.models.radiation.solve_frequency.number_of_histories
+
+.. _solve_frequency:
+
+solve_frequency
+===============
+
+.. _solve_frequency_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`solve_frequency <solve_frequency>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solve_frequency
+
+.. rubric:: Attributes
+
+====================================================================   ============================================================================
+
+Attribute                                                                                                                                   Summary
+
+====================================================================   ============================================================================
+:ref:`iteration_interval <iteration_interval>`                                               Iteration interval at which to update radiation model.
+
+:ref:`maximum_radiation_iterations <maximum_radiation_iterations>`                                  Maximum Radiation Iterations(number of sweeps).
+
+:ref:`method <method_2>`                                               Specifies whether to update radiation-model based on time-step or flow-time.
+
+:ref:`number_of_histories <number_of_histories>`                                                                    The target number of histories.
+
+:ref:`residual_convergence_criteria <residual_convergence_criteria>`                                                Residual Convergence Criterion.
+
+:ref:`time_interval <time_interval>`                                                              Time interval at which to update radiation model.
+
+:ref:`time_step_interval <time_step_interval>`                                               Time-step interval at which to update radiation model.
+
+====================================================================   ============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.solve_frequency.iteration_interval = 1
+   solver_session.settings.setup.models.radiation.solve_frequency.maximum_radiation_iterations = 1
+   solver_session.settings.setup.models.radiation.solve_frequency.method = "time-step"  # one of: time-step, flow-time
+   solver_session.settings.setup.models.radiation.solve_frequency.number_of_histories = 1
+   solver_session.settings.setup.models.radiation.solve_frequency.residual_convergence_criteria = 1.0
+   solver_session.settings.setup.models.radiation.solve_frequency.time_interval = 1.0
+   solver_session.settings.setup.models.radiation.solve_frequency.time_step_interval = 1
+

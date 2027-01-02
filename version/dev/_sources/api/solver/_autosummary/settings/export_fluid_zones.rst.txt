@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _export_fluid_zones:
+
+export_fluid_zones
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.export_fluid_zones
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.acoustics.export_source_data.export_cgns_volumetric(export_fluid_zones=True)
+

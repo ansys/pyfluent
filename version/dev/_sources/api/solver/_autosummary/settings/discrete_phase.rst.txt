@@ -1,0 +1,63 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase, setup.models.discrete_phase, solver_session.settings.setup.models.discrete_phase.general_settings, setup.models.discrete_phase.general_settings, solver_session.settings.setup.models.discrete_phase.physical_models, setup.models.discrete_phase.physical_models, solver_session.settings.setup.models.discrete_phase.tracking, setup.models.discrete_phase.tracking, solver_session.settings.setup.models.discrete_phase.numerics, setup.models.discrete_phase.numerics, solver_session.settings.setup.models.discrete_phase.parallel, setup.models.discrete_phase.parallel, solver_session.settings.setup.models.discrete_phase.user_defined_functions, setup.models.discrete_phase.user_defined_functions, solver_session.settings.setup.models.discrete_phase.injections, setup.models.discrete_phase.injections
+
+.. _discrete_phase:
+
+discrete_phase
+==============
+
+.. _discrete_phase_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.discrete_phase
+
+.. rubric:: Attributes
+
+========================================================   ==============================================================================
+
+Attribute                                                                                                                         Summary
+
+========================================================   ==============================================================================
+:ref:`general_settings <general_settings>`                                    General configuration options for the discrete phase model.
+
+:ref:`injections <injections>`                                                                          Injection named object container.
+
+:ref:`numerics <numerics>`                                                             Configures numerical options for DPM calculations.
+
+:ref:`parallel <parallel_1>`                                                              Configures parallel particle tracking behavior.
+
+:ref:`physical_models <physical_models>`                                Enables and configures physical submodels for the discrete phase.
+
+:ref:`tracking <tracking>`                                                                 Controls integration of particle trajectories.
+
+:ref:`user_defined_functions <user_defined_functions_1>`   Registers user-defined functions (UDFs) for customizing the particle behavior.
+
+========================================================   ==============================================================================
+
+.. rubric:: Methods
+
+================================================   ================================================================
+
+Method                                                                                                      Summary
+
+================================================   ================================================================
+:ref:`clear_all_particles <clear_all_particles>`   Remove all currently tracked unsteady particles from the domain.
+
+================================================   ================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.clear_all_particles()
+

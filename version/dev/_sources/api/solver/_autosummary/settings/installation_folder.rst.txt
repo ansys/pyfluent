@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.pybamm_model_settings.installation_folder, setup.models.battery.pybamm_model_settings.installation_folder
+
+.. _installation_folder:
+
+installation_folder
+===================
+
+.. _installation_folder_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`pybamm_model_settings <pybamm_model_settings>`.\ :ref:`installation_folder <installation_folder>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.installation_folder
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.pybamm_model_settings.installation_folder = "name"
+

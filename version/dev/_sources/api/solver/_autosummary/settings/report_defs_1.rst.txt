@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.report_files.<name>.report_defs, solution.monitor.report_files.<name>.report_defs, solver_session.settings.solution.monitor.report_plots.<name>.report_defs, solution.monitor.report_plots.<name>.report_defs
+
+.. _report_defs_1:
+
+report_defs
+===========
+
+.. _report_defs_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_files <report_files>`\ ``["name"]``.\ :ref:`report_defs <report_defs_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`report_defs <report_defs_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_defs_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <report_defs_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.report_files["name"].report_defs = ["name"]
+

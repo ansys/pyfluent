@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.reference_values.compute, setup.reference_values.compute
+
+.. _compute_1:
+
+compute
+=======
+
+.. _compute_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`reference_values <reference_values>`.\ :ref:`compute <compute_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compute_1
+
+.. rubric:: Arguments
+
+============================================   ====================================================================================
+
+Argument                                                                                                                    Summary
+
+============================================   ====================================================================================
+:ref:`from_physics_name <from_physics_name>`                                                                   Physics region name.
+
+:ref:`from_physics_type <from_physics_type>`                                                                   Physics region type.
+
+:ref:`from_zone_name <from_zone_name>`                                     Specifies the zone name used to derive reference values.
+
+:ref:`from_zone_type <from_zone_type>`         Selects the type of zone (e.g., inlet, wall) from which to compute reference values.
+
+:ref:`phase <phase_54>`                             Chooses the phase (in multiphase flows) from which to compute reference values.
+
+============================================   ====================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.reference_values.compute(from_zone_type="name", from_physics_type="name", from_zone_name="name", from_physics_name="name", phase="name")
+

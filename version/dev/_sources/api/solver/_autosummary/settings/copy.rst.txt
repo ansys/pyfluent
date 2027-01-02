@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.optics.beams.copy, setup.models.optics.beams.copy
+
+.. _copy:
+
+copy
+====
+
+.. _copy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`optics <optics>`.\ :ref:`beams <beams>`.\ :ref:`copy <copy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.copy
+
+.. rubric:: Arguments
+
+======================================   ============================================================
+
+Argument                                                                                      Summary
+
+======================================   ============================================================
+:ref:`ap_face_zone <ap_face_zone>`       The wall face zones to specify the optical aperture surface.
+
+:ref:`beam_length <beam_length>`                              The length of optical beam propagation.
+
+:ref:`beam_name <beam_name>`                                     A unique name for each optical beam.
+
+:ref:`orig_beam_name <orig_beam_name>`                    The name for the optical beam to be copied.
+
+:ref:`ray_npoints <ray_npoints>`            The number of grid point in each ray of the optical beam.
+
+:ref:`x_beam_vector <x_beam_vector>`                  The x-component of the beam propagation vector.
+
+:ref:`y_beam_vector <y_beam_vector>`                  The y-component of the beam propagation vector.
+
+:ref:`z_beam_vector <z_beam_vector>`                  The z-component of the beam propagation vector.
+
+======================================   ============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.optics.beams.copy(orig_beam_name="name", beam_name="name", ap_face_zone="name", beam_length=1.0, ray_npoints=1, x_beam_vector=1.0, y_beam_vector=1.0, z_beam_vector=1.0)
+

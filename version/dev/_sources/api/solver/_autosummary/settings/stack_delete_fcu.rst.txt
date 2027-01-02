@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.advanced.stack_management.stack_delete_fcu, setup.models.pemfc.advanced.stack_management.stack_delete_fcu
+
+.. _stack_delete_fcu:
+
+stack_delete_fcu
+================
+
+.. _stack_delete_fcu_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`advanced <advanced_2>`.\ :ref:`stack_management <stack_management>`.\ :ref:`stack_delete_fcu <stack_delete_fcu>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.stack_delete_fcu
+
+.. rubric:: Arguments
+
+==========================   ============
+
+Argument                          Summary
+
+==========================   ============
+:ref:`fcu_name <fcu_name>`   Name of fcu.
+
+==========================   ============
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.advanced.stack_management.stack_delete_fcu(fcu_name="name")
+

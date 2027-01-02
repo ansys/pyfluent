@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.rows_per_pass, setup.models.heat_exchanger.<name>.macro_model.cores.<name>.geometry.layout.rows_per_pass
+
+.. _rows_per_pass:
+
+rows_per_pass
+=============
+
+.. _rows_per_pass_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`heat_exchanger <heat_exchanger>`\ ``["name"]``.\ :ref:`macro_model <macro_model>`.\ :ref:`cores <cores>`\ ``["name"]``.\ :ref:`geometry <geometry_4>`.\ :ref:`layout <layout>`.\ :ref:`rows_per_pass <rows_per_pass>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.rows_per_pass
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.heat_exchanger["name"].macro_model.cores["name"].geometry.layout.rows_per_pass = 1
+

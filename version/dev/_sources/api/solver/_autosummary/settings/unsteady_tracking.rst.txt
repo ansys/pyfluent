@@ -1,0 +1,65 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking, setup.models.discrete_phase.general_settings.unsteady_tracking, solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.enabled, setup.models.discrete_phase.general_settings.unsteady_tracking.enabled, solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.option, setup.models.discrete_phase.general_settings.unsteady_tracking.option, solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.create_particles_at, setup.models.discrete_phase.general_settings.unsteady_tracking.create_particles_at, solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.dpm_time_step_size, setup.models.discrete_phase.general_settings.unsteady_tracking.dpm_time_step_size, solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.number_of_time_steps, setup.models.discrete_phase.general_settings.unsteady_tracking.number_of_time_steps
+
+.. _unsteady_tracking:
+
+unsteady_tracking
+=================
+
+.. _unsteady_tracking_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`general_settings <general_settings>`.\ :ref:`unsteady_tracking <unsteady_tracking>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unsteady_tracking
+
+.. rubric:: Attributes
+
+==================================================   =========================================================================================================================================
+
+Attribute                                                                                                                                                                              Summary
+
+==================================================   =========================================================================================================================================
+:ref:`create_particles_at <create_particles_at>`                                                                   Chooses the time step for injecting new unsteady particles into the domain.
+
+:ref:`dpm_time_step_size <dpm_time_step_size>`                                                      Sets a separate particle time step size for advancing and/or injecting unsteady particles.
+
+:ref:`enabled <enabled_9>`                                                                                                                                 Enables unsteady particle tracking.
+
+:ref:`number_of_time_steps <number_of_time_steps>`   Sets the number of times particles are advanced in time. Should be kept at 1 unless particles can affext each other, e.g. in DDPM or DEM.
+
+:ref:`option <option_30>`                                                                                           Selects the time step for advancing unsteady particles through the domain.
+
+==================================================   =========================================================================================================================================
+
+.. rubric:: Methods
+
+================================================   ================================================================
+
+Method                                                                                                      Summary
+
+================================================   ================================================================
+:ref:`clear_all_particles <clear_all_particles>`   Remove all currently tracked unsteady particles from the domain.
+
+================================================   ================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.create_particles_at = "name"
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.dpm_time_step_size = 1.0
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.enabled = True
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.number_of_time_steps = 1
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.option = "name"
+
+   solver_session.settings.setup.models.discrete_phase.general_settings.unsteady_tracking.clear_all_particles()
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.simulation_reports.install_location, results.report.simulation_reports.install_location
+
+.. _install_location:
+
+install_location
+================
+
+.. _install_location_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`simulation_reports <simulation_reports>`.\ :ref:`install_location <install_location>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.install_location
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.simulation_reports.install_location = "name"
+

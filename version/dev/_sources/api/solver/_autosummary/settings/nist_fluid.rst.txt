@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.density.real_gas_nist.nist_fluid, setup.materials.fluid.<name>.density.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.fluid.<name>.viscosity.real_gas_nist.nist_fluid, setup.materials.fluid.<name>.viscosity.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.fluid.<name>.specific_heat.real_gas_nist.nist_fluid, setup.materials.fluid.<name>.specific_heat.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.fluid.<name>.thermal_conductivity.real_gas_nist.nist_fluid, setup.materials.fluid.<name>.thermal_conductivity.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.density.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.volumetric_species.<name>.density.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.specific_heat.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.volumetric_species.<name>.specific_heat.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.thermal_conductivity.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.volumetric_species.<name>.thermal_conductivity.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.density.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.material.<name>.density.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.material.<name>.viscosity.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.specific_heat.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.material.<name>.specific_heat.real_gas_nist.nist_fluid, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.thermal_conductivity.real_gas_nist.nist_fluid, setup.materials.mixture.<name>.species.material.<name>.thermal_conductivity.real_gas_nist.nist_fluid
+
+.. _nist_fluid:
+
+nist_fluid
+==========
+
+.. _nist_fluid_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`density <density_3>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_1>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_1>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`density <density_3>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`specific_heat <specific_heat_1>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`thermal_conductivity <thermal_conductivity_1>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`density <density_3>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`real_gas_nist <real_gas_nist>`.\ :ref:`nist_fluid <nist_fluid>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nist_fluid
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <nist_fluid_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].density.real_gas_nist.nist_fluid = "name"
+

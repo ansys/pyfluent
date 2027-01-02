@@ -1,0 +1,54 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.system, results.report.system
+
+.. _system_1:
+
+system
+======
+
+.. _system_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`system <system_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.system_1
+
+.. rubric:: Methods
+
+==========================================================   ===========================
+
+Method                                                                           Summary
+
+==========================================================   ===========================
+:ref:`print_gpgpu_statistics <print_gpgpu_statistics>`                GPGPU information.
+
+:ref:`print_process_statistics <print_process_statistics>`   Fluent process information.
+
+:ref:`print_system_statistics <print_system_statistics>`             System information.
+
+:ref:`print_time_statistics <print_time_statistics>`             Time usage information.
+
+==========================================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.system.print_gpgpu_statistics()
+
+   solver_session.settings.results.report.system.print_process_statistics()
+
+   solver_session.settings.results.report.system.print_system_statistics()
+
+   solver_session.settings.results.report.system.print_time_statistics()
+
+   solver_session.settings.results.report.system = "name"
+

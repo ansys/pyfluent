@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation, setup.models.battery.advanced_models.thermal_abuse_model.one_equation, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.data_type, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.data_type, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.a, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.a, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.e, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.e, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.m, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.m, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.n, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.n, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.alpha0, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.alpha0, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.rate_table, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw_table, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw_table, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw_udf, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw_udf, solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.udf_name, setup.models.battery.advanced_models.thermal_abuse_model.one_equation.udf_name
+
+.. _one_equation:
+
+one_equation
+============
+
+.. _one_equation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`one_equation <one_equation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.one_equation
+
+.. rubric:: Attributes
+
+==============================   ====================================================
+
+Attribute                                                                     Summary
+
+==============================   ====================================================
+:ref:`a <a>`                                 A value in the 1-eq thermal abuse model.
+
+:ref:`alpha0 <alpha0>`                  Alpha0 value in the 1-eq thermal abuse model.
+
+:ref:`data_type <data_type_3>`             Data type in the 1-eq thermal abuse model.
+
+:ref:`e <e>`                                 E value in the 1-eq thermal abuse model.
+
+:ref:`hw <hw>`                              Hw value in the 1-eq thermal abuse model.
+
+:ref:`hw_table <hw_table>`                  Hw value in the 1-eq thermal abuse model.
+
+:ref:`hw_udf <hw_udf>`                      Hw value in the 1-eq thermal abuse model.
+
+:ref:`m <m>`                                 M value in the 1-eq thermal abuse model.
+
+:ref:`n <n>`                                 N value in the 1-eq thermal abuse model.
+
+:ref:`rate_table <rate_table>`      Abuse rate table in the 1-eq thermal abuse model.
+
+:ref:`udf_name <udf_name_3>`     Abuse rate udf file in the 1-eq thermal abuse model.
+
+==============================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.a = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.alpha0 = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.data_type = "arrhenius"  # one of: arrhenius, table-data, udf
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.e = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw_table = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.hw_udf = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.m = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.n = 1.0
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.one_equation.udf_name = "name"
+

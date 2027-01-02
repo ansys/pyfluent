@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.partially_premixed_model_options.table.write_pdf_cmd, setup.models.species.partially_premixed_model_options.table.write_pdf_cmd
+
+.. _write_pdf_cmd:
+
+write_pdf_cmd
+=============
+
+.. _write_pdf_cmd_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`partially_premixed_model_options <partially_premixed_model_options>`.\ :ref:`table <table>`.\ :ref:`write_pdf_cmd <write_pdf_cmd>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.write_pdf_cmd
+
+.. rubric:: Arguments
+
+======================================   =======================
+
+Argument                                                 Summary
+
+======================================   =======================
+:ref:`binary <binary>`                   Write in binary format.
+
+:ref:`write_pdf_file <write_pdf_file>`            Name PDF File.
+
+======================================   =======================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.write_pdf_cmd(write_pdf_file="report.pdf", binary=True)
+

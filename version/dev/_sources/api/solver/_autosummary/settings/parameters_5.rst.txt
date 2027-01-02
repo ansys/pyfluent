@@ -1,0 +1,157 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.parameters, setup.models.pemfc.parameters, solver_session.settings.setup.models.pemfc.parameters.anode_jref, setup.models.pemfc.parameters.anode_jref, solver_session.settings.setup.models.pemfc.parameters.anode_cref, setup.models.pemfc.parameters.anode_cref, solver_session.settings.setup.models.pemfc.parameters.anode_exp, setup.models.pemfc.parameters.anode_exp, solver_session.settings.setup.models.pemfc.parameters.anode_ex_a, setup.models.pemfc.parameters.anode_ex_a, solver_session.settings.setup.models.pemfc.parameters.anode_ex_c, setup.models.pemfc.parameters.anode_ex_c, solver_session.settings.setup.models.pemfc.parameters.cathode_jref, setup.models.pemfc.parameters.cathode_jref, solver_session.settings.setup.models.pemfc.parameters.cathode_cref, setup.models.pemfc.parameters.cathode_cref, solver_session.settings.setup.models.pemfc.parameters.cathode_exp, setup.models.pemfc.parameters.cathode_exp, solver_session.settings.setup.models.pemfc.parameters.cathode_ex_a, setup.models.pemfc.parameters.cathode_ex_a, solver_session.settings.setup.models.pemfc.parameters.cathode_ex_c, setup.models.pemfc.parameters.cathode_ex_c, solver_session.settings.setup.models.pemfc.parameters.leak_current, setup.models.pemfc.parameters.leak_current, solver_session.settings.setup.models.pemfc.parameters.anode_stde, setup.models.pemfc.parameters.anode_stde, solver_session.settings.setup.models.pemfc.parameters.cathode_stde, setup.models.pemfc.parameters.cathode_stde, solver_session.settings.setup.models.pemfc.parameters.std_temp, setup.models.pemfc.parameters.std_temp, solver_session.settings.setup.models.pemfc.parameters.std_pre, setup.models.pemfc.parameters.std_pre, solver_session.settings.setup.models.pemfc.parameters.open_voltage, setup.models.pemfc.parameters.open_voltage, solver_session.settings.setup.models.pemfc.parameters.anode_entro, setup.models.pemfc.parameters.anode_entro, solver_session.settings.setup.models.pemfc.parameters.cathode_entro, setup.models.pemfc.parameters.cathode_entro, solver_session.settings.setup.models.pemfc.parameters.h2_diff, setup.models.pemfc.parameters.h2_diff, solver_session.settings.setup.models.pemfc.parameters.o2_diff, setup.models.pemfc.parameters.o2_diff, solver_session.settings.setup.models.pemfc.parameters.h2o_diff, setup.models.pemfc.parameters.h2o_diff, solver_session.settings.setup.models.pemfc.parameters.other_diff, setup.models.pemfc.parameters.other_diff, solver_session.settings.setup.models.pemfc.parameters.gas_diff_exp, setup.models.pemfc.parameters.gas_diff_exp, solver_session.settings.setup.models.pemfc.parameters.transfer_current_exp, setup.models.pemfc.parameters.transfer_current_exp, solver_session.settings.setup.models.pemfc.parameters.rk_exp, setup.models.pemfc.parameters.rk_exp, solver_session.settings.setup.models.pemfc.parameters.liquid_cov_exp, setup.models.pemfc.parameters.liquid_cov_exp, solver_session.settings.setup.models.pemfc.parameters.liquid_diss_const, setup.models.pemfc.parameters.liquid_diss_const, solver_session.settings.setup.models.pemfc.parameters.liquid_rho, setup.models.pemfc.parameters.liquid_rho, solver_session.settings.setup.models.pemfc.parameters.liquid_k, setup.models.pemfc.parameters.liquid_k, solver_session.settings.setup.models.pemfc.parameters.upper_liq_pre, setup.models.pemfc.parameters.upper_liq_pre, solver_session.settings.setup.models.pemfc.parameters.lower_liq_pre, setup.models.pemfc.parameters.lower_liq_pre, solver_session.settings.setup.models.pemfc.parameters.liq_diff, setup.models.pemfc.parameters.liq_diff, solver_session.settings.setup.models.pemfc.parameters.velocity_ratio, setup.models.pemfc.parameters.velocity_ratio, solver_session.settings.setup.models.pemfc.parameters.gas_diss_const, setup.models.pemfc.parameters.gas_diss_const, solver_session.settings.setup.models.pemfc.parameters.osmotic_coeff, setup.models.pemfc.parameters.osmotic_coeff, solver_session.settings.setup.models.pemfc.parameters.lam_a1, setup.models.pemfc.parameters.lam_a1, solver_session.settings.setup.models.pemfc.parameters.lam_s1, setup.models.pemfc.parameters.lam_s1, solver_session.settings.setup.models.pemfc.parameters.n2_cross_coeff, setup.models.pemfc.parameters.n2_cross_coeff, solver_session.settings.setup.models.pemfc.parameters.desublimation_rate, setup.models.pemfc.parameters.desublimation_rate, solver_session.settings.setup.models.pemfc.parameters.sublimation_rate, setup.models.pemfc.parameters.sublimation_rate
+
+.. _parameters_5:
+
+parameters
+==========
+
+.. _parameters_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.parameters_5
+
+.. rubric:: Attributes
+
+==================================================   ===========================================
+
+Attribute                                                                                Summary
+
+==================================================   ===========================================
+:ref:`anode_cref <anode_cref>`                          Anode Reference Concentration (kmol/m3).
+
+:ref:`anode_entro <anode_entro>`                             Anode Reaction Entropy (j/kgmol-k).
+
+:ref:`anode_ex_a <anode_ex_a>`                                    Anode Exchange Coefficient(a).
+
+:ref:`anode_ex_c <anode_ex_c>`                                    Anode Exchange Coefficient(c).
+
+:ref:`anode_exp <anode_exp>`                                       Anode Concentration Exponent.
+
+:ref:`anode_jref <anode_jref>`                           Anode Reference Current Density (A/m2).
+
+:ref:`anode_stde <anode_stde>`                                    Anode Half-Cell Potential (V).
+
+:ref:`cathode_cref <cathode_cref>`                    Cathode Reference Concentration (kmol/m3).
+
+:ref:`cathode_entro <cathode_entro>`                       Cathode Reaction Entropy (j/kgmol-k).
+
+:ref:`cathode_ex_a <cathode_ex_a>`                              Cathode Exchange Coefficient(a).
+
+:ref:`cathode_ex_c <cathode_ex_c>`                              Cathode Exchange Coefficient(c).
+
+:ref:`cathode_exp <cathode_exp>`                                 Cathode Concentration Exponent.
+
+:ref:`cathode_jref <cathode_jref>`                     Cathode Reference Current Density (A/m2).
+
+:ref:`cathode_stde <cathode_stde>`                              Cathode Half-Cell Potential (V).
+
+:ref:`desublimation_rate <desublimation_rate>`                               Desublimation Rate.
+
+:ref:`gas_diff_exp <gas_diff_exp>`                                   Exponent for Gas Diffusion.
+
+:ref:`gas_diss_const <gas_diss_const>`                    Dissolved<->Gas Phase Change Constant.
+
+:ref:`h2_diff <h2_diff>`                                        H2 Reference Diffusivity (m2/s).
+
+:ref:`h2o_diff <h2o_diff>`                                     H2O Reference Diffusivity (m2/s).
+
+:ref:`lam_a1 <lam_a1>`                                         Equilibrium Water Content at a=1.
+
+:ref:`lam_s1 <lam_s1>`                                         Equilibrium Water Content at s=1.
+
+:ref:`leak_current <leak_current>`                               Leakage Current Density (A/m2).
+
+:ref:`liq_diff <liq_diff>`                                       Liquid Diffusivity in Channels.
+
+:ref:`liquid_cov_exp <liquid_cov_exp>`                     Exponent for Ionomer Liquid Coverage.
+
+:ref:`liquid_diss_const <liquid_diss_const>`           Liquid<->Dissolved Phase Change Constant.
+
+:ref:`liquid_k <liquid_k>`                                          Liquid Thermal Conductivity.
+
+:ref:`liquid_rho <liquid_rho>`                                                   Liquid Density.
+
+:ref:`lower_liq_pre <lower_liq_pre>`                             Lower Limit of Liquid Pressure.
+
+:ref:`n2_cross_coeff <n2_cross_coeff>`                                      N2 Crossover Factor.
+
+:ref:`o2_diff <o2_diff>`                                        O2 Reference Diffusivity (m2/s).
+
+:ref:`open_voltage <open_voltage>`                                     Open-Circuit Voltage (V).
+
+:ref:`osmotic_coeff <osmotic_coeff>`                               Modification to Osmotic Drag.
+
+:ref:`other_diff <other_diff>`                       Other Species Reference Diffusivity (m2/s).
+
+:ref:`rk_exp <rk_exp>`                                       Exponent for Relative Permeability.
+
+:ref:`std_pre <std_pre>`                                           Standard State Pressure (Pa).
+
+:ref:`std_temp <std_temp>`                                       Standard State Temperature (K).
+
+:ref:`sublimation_rate <sublimation_rate>`                                     Sublimation Rate.
+
+:ref:`transfer_current_exp <transfer_current_exp>`                Exponent for Transfer Current.
+
+:ref:`upper_liq_pre <upper_liq_pre>`                             Upper Limit of Liquid Pressure.
+
+:ref:`velocity_ratio <velocity_ratio_1>`                       Ratio of V_liq/V_gas in Channels.
+
+==================================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.parameters.anode_cref = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.anode_entro = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.anode_ex_a = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.anode_ex_c = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.anode_exp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.anode_jref = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.anode_stde = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_cref = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_entro = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_ex_a = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_ex_c = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_exp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_jref = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.cathode_stde = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.desublimation_rate = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.gas_diff_exp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.gas_diss_const = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.h2_diff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.h2o_diff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.lam_a1 = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.lam_s1 = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.leak_current = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.liq_diff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.liquid_cov_exp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.liquid_diss_const = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.liquid_k = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.liquid_rho = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.lower_liq_pre = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.n2_cross_coeff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.o2_diff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.open_voltage = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.osmotic_coeff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.other_diff = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.rk_exp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.std_pre = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.std_temp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.sublimation_rate = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.transfer_current_exp = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.upper_liq_pre = 1.0
+   solver_session.settings.setup.models.pemfc.parameters.velocity_ratio = 1.0
+

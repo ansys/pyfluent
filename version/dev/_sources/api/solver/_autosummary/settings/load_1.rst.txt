@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.custom_field_functions.load, results.custom_field_functions.load
+
+.. _load_1:
+
+load
+====
+
+.. _load_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`custom_field_functions <custom_field_functions_1>`.\ :ref:`load <load_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.load_1
+
+.. rubric:: Arguments
+
+=================================   ==========
+
+Argument                               Summary
+
+=================================   ==========
+:ref:`file_name <file_name_1_38>`   File name.
+
+=================================   ==========
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.custom_field_functions.load(file_name="file-name")
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.sbes.coefficients.c_shielded_des, setup.models.turbulence.sbes.coefficients.c_shielded_des
+
+.. _c_shielded_des:
+
+c_shielded_des
+==============
+
+.. _c_shielded_des_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`sbes <sbes>`.\ :ref:`coefficients <coefficients_7>`.\ :ref:`c_shielded_des <c_shielded_des>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.c_shielded_des
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.sbes.coefficients.c_shielded_des = 1.0
+

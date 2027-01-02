@@ -1,0 +1,36 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.momentum.ecmf_reference_gauge_pressure, setup.physics.boundaries.mass_flow_inlet.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, setup.physics.boundaries.mass_flow_inlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, setup.boundary_conditions.mass_flow_inlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_inlet.<name>.momentum.ecmf_reference_gauge_pressure, setup.boundary_conditions.mass_flow_inlet.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.ecmf_reference_gauge_pressure, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.ecmf_reference_gauge_pressure
+
+.. _ecmf_reference_gauge_pressure:
+
+ecmf_reference_gauge_pressure
+=============================
+
+.. _ecmf_reference_gauge_pressure_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_inlet <mass_flow_inlet>`\ ``["name"]``.\ :ref:`phase <phase_13>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_37>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_inlet <mass_flow_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_4>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`ecmf_reference_gauge_pressure <ecmf_reference_gauge_pressure>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ecmf_reference_gauge_pressure
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <ecmf_reference_gauge_pressure_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_inlet["name"].momentum.ecmf_reference_gauge_pressure = 1.0
+

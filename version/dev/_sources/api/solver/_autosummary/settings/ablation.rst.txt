@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.ablation, setup.models.ablation, solver_session.settings.setup.models.ablation.enabled, setup.models.ablation.enabled
+
+.. _ablation:
+
+ablation
+========
+
+.. _ablation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`ablation <ablation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ablation
+
+.. rubric:: Attributes
+
+===========================   ======================
+
+Attribute                                    Summary
+
+===========================   ======================
+:ref:`enabled <enabled_28>`   Enable ablation model.
+
+===========================   ======================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.ablation.enabled = True
+

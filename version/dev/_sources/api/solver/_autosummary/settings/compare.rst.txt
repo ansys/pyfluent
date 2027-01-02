@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _compare:
+
+compare
+=======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.compare
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.transient_post_processing.compare_results(data_file1="name", data_file2="name", compare="name")
+

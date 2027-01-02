@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.general.operating_conditions.gravity, setup.general.operating_conditions.gravity, solver_session.settings.setup.general.operating_conditions.gravity.enable, setup.general.operating_conditions.gravity.enable, solver_session.settings.setup.general.operating_conditions.gravity.components, setup.general.operating_conditions.gravity.components, solver_session.settings.setup.general.operating_conditions.gravity.gravity_mrf_behavior, setup.general.operating_conditions.gravity.gravity_mrf_behavior
+
+.. _gravity:
+
+gravity
+=======
+
+.. _gravity_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`general <general>`.\ :ref:`operating_conditions <operating_conditions>`.\ :ref:`gravity <gravity>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gravity
+
+.. rubric:: Attributes
+
+==================================================   =========================================================================
+
+Attribute                                                                                                              Summary
+
+==================================================   =========================================================================
+:ref:`components <components>`                                        The components of the gravitational acceleration vector.
+
+:ref:`enable <enable_3>`                                                                           Gravitational acceleration.
+
+:ref:`gravity_mrf_behavior <gravity_mrf_behavior>`   Enable/disable the fix of gravity vector in a stationary reference frame.
+
+==================================================   =========================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.general.operating_conditions.gravity.components = [1.0]
+   solver_session.settings.setup.general.operating_conditions.gravity.enable = True
+   solver_session.settings.setup.general.operating_conditions.gravity.gravity_mrf_behavior = True
+

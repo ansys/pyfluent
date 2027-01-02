@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.production_limiter, setup.models.turbulence.options.production_limiter, solver_session.settings.setup.models.turbulence.options.production_limiter.enabled, setup.models.turbulence.options.production_limiter.enabled, solver_session.settings.setup.models.turbulence.options.production_limiter.clip_factor, setup.models.turbulence.options.production_limiter.clip_factor
+
+.. _production_limiter:
+
+production_limiter
+==================
+
+.. _production_limiter_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`production_limiter <production_limiter>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.production_limiter
+
+.. rubric:: Attributes
+
+================================   ======================================
+
+Attribute                                                         Summary
+
+================================   ======================================
+:ref:`clip_factor <clip_factor>`      Clip Factor for Production Limiter.
+
+:ref:`enabled <enabled_5>`         Enable/disable the Production Limiter.
+
+================================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.production_limiter.clip_factor = 1.0
+   solver_session.settings.setup.models.turbulence.options.production_limiter.enabled = True
+

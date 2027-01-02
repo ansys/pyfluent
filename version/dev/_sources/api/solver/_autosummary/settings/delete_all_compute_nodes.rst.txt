@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _delete_all_compute_nodes:
+
+delete_all_compute_nodes
+========================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_all_compute_nodes
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.network.kill_all_nodes(delete_all_compute_nodes=True)
+

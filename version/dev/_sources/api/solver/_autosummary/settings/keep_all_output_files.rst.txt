@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_settings.keep_all_output_files, solution.run_calculation.remote_compute.job_settings.keep_all_output_files, solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings.keep_all_output_files, solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings.keep_all_output_files
+
+.. _keep_all_output_files:
+
+keep_all_output_files
+=====================
+
+.. _keep_all_output_files_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_settings <job_settings>`.\ :ref:`keep_all_output_files <keep_all_output_files>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`.\ :ref:`remote_post_processing <remote_post_processing>`.\ :ref:`job_settings <job_settings_1>`.\ :ref:`keep_all_output_files <keep_all_output_files>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.keep_all_output_files
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <keep_all_output_files_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.keep_all_output_files = True
+

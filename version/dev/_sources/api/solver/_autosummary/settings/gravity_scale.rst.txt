@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.transient_controls.mp_specific_time_stepping.time_constraints.time_scale_options.gravity_scale, solution.run_calculation.transient_controls.mp_specific_time_stepping.time_constraints.time_scale_options.gravity_scale
+
+.. _gravity_scale:
+
+gravity_scale
+=============
+
+.. _gravity_scale_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`transient_controls <transient_controls>`.\ :ref:`mp_specific_time_stepping <mp_specific_time_stepping>`.\ :ref:`time_constraints <time_constraints>`.\ :ref:`time_scale_options <time_scale_options>`.\ :ref:`gravity_scale <gravity_scale>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.gravity_scale
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.transient_controls.mp_specific_time_stepping.time_constraints.time_scale_options.gravity_scale = True
+

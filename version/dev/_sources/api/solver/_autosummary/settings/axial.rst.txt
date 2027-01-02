@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.region.cartesian.conditions.axial, design.design_tool.region.cartesian.conditions.axial, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.points, design.design_tool.region.cartesian.conditions.axial.points, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.motion_enabled, design.design_tool.region.cartesian.conditions.axial.motion_enabled, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.invariant, design.design_tool.region.cartesian.conditions.axial.invariant, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.invariant_expert_controls, design.design_tool.region.cartesian.conditions.axial.invariant_expert_controls, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.symmetric, design.design_tool.region.cartesian.conditions.axial.symmetric, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.custom_plane, design.design_tool.region.cartesian.conditions.axial.custom_plane, solver_session.settings.design.design_tool.region.cartesian.conditions.axial.periodicity, design.design_tool.region.cartesian.conditions.axial.periodicity, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial, design.design_tool.region.cylindrical.conditions.axial, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.points, design.design_tool.region.cylindrical.conditions.axial.points, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.motion_enabled, design.design_tool.region.cylindrical.conditions.axial.motion_enabled, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.invariant, design.design_tool.region.cylindrical.conditions.axial.invariant, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.invariant_expert_controls, design.design_tool.region.cylindrical.conditions.axial.invariant_expert_controls, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.symmetric, design.design_tool.region.cylindrical.conditions.axial.symmetric, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.custom_plane, design.design_tool.region.cylindrical.conditions.axial.custom_plane, solver_session.settings.design.design_tool.region.cylindrical.conditions.axial.periodicity, design.design_tool.region.cylindrical.conditions.axial.periodicity, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial, design.parameterize_and_explore.region.cartesian.conditions.axial, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.points, design.parameterize_and_explore.region.cartesian.conditions.axial.points, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.motion_enabled, design.parameterize_and_explore.region.cartesian.conditions.axial.motion_enabled, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.invariant, design.parameterize_and_explore.region.cartesian.conditions.axial.invariant, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.invariant_expert_controls, design.parameterize_and_explore.region.cartesian.conditions.axial.invariant_expert_controls, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.symmetric, design.parameterize_and_explore.region.cartesian.conditions.axial.symmetric, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.custom_plane, design.parameterize_and_explore.region.cartesian.conditions.axial.custom_plane, solver_session.settings.design.parameterize_and_explore.region.cartesian.conditions.axial.periodicity, design.parameterize_and_explore.region.cartesian.conditions.axial.periodicity, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial, design.parameterize_and_explore.region.cylindrical.conditions.axial, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.points, design.parameterize_and_explore.region.cylindrical.conditions.axial.points, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.motion_enabled, design.parameterize_and_explore.region.cylindrical.conditions.axial.motion_enabled, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.invariant, design.parameterize_and_explore.region.cylindrical.conditions.axial.invariant, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.invariant_expert_controls, design.parameterize_and_explore.region.cylindrical.conditions.axial.invariant_expert_controls, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.symmetric, design.parameterize_and_explore.region.cylindrical.conditions.axial.symmetric, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.custom_plane, design.parameterize_and_explore.region.cylindrical.conditions.axial.custom_plane, solver_session.settings.design.parameterize_and_explore.region.cylindrical.conditions.axial.periodicity, design.parameterize_and_explore.region.cylindrical.conditions.axial.periodicity, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial, design.gradient_based.design_tool.region.cartesian.conditions.axial, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.points, design.gradient_based.design_tool.region.cartesian.conditions.axial.points, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.motion_enabled, design.gradient_based.design_tool.region.cartesian.conditions.axial.motion_enabled, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.invariant, design.gradient_based.design_tool.region.cartesian.conditions.axial.invariant, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.invariant_expert_controls, design.gradient_based.design_tool.region.cartesian.conditions.axial.invariant_expert_controls, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.symmetric, design.gradient_based.design_tool.region.cartesian.conditions.axial.symmetric, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.custom_plane, design.gradient_based.design_tool.region.cartesian.conditions.axial.custom_plane, solver_session.settings.design.gradient_based.design_tool.region.cartesian.conditions.axial.periodicity, design.gradient_based.design_tool.region.cartesian.conditions.axial.periodicity, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial, design.gradient_based.design_tool.region.cylindrical.conditions.axial, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.points, design.gradient_based.design_tool.region.cylindrical.conditions.axial.points, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.motion_enabled, design.gradient_based.design_tool.region.cylindrical.conditions.axial.motion_enabled, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.invariant, design.gradient_based.design_tool.region.cylindrical.conditions.axial.invariant, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.invariant_expert_controls, design.gradient_based.design_tool.region.cylindrical.conditions.axial.invariant_expert_controls, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.symmetric, design.gradient_based.design_tool.region.cylindrical.conditions.axial.symmetric, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.custom_plane, design.gradient_based.design_tool.region.cylindrical.conditions.axial.custom_plane, solver_session.settings.design.gradient_based.design_tool.region.cylindrical.conditions.axial.periodicity, design.gradient_based.design_tool.region.cylindrical.conditions.axial.periodicity
+
+.. _axial:
+
+axial
+=====
+
+.. _axial_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`axial <axial>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`axial <axial>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`axial <axial>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`axial <axial>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cartesian <cartesian>`.\ :ref:`conditions <conditions>`.\ :ref:`axial <axial>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`region <region>`.\ :ref:`cylindrical <cylindrical>`.\ :ref:`conditions <conditions>`.\ :ref:`axial <axial>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.axial
+
+.. rubric:: Attributes
+
+============================================================   ==========================================
+
+Attribute                                                                                         Summary
+
+============================================================   ==========================================
+:ref:`custom_plane <custom_plane>`                                                 Custom symmetry plane.
+
+:ref:`invariant <invariant>`                                   Enable motion of points in this direction.
+
+:ref:`invariant_expert_controls <invariant_expert_controls>`      Advanced settings for invariant motion.
+
+:ref:`motion_enabled <motion_enabled>`                         Enable motion of points in this direction.
+
+:ref:`periodicity <periodicity_1>`                                       Periodicity of region condition.
+
+:ref:`points <points>`                                                                  Number of points.
+
+:ref:`symmetric <symmetric>`                                                  Symmetric region condition.
+
+============================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <axial_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.region.cartesian.conditions.axial.invariant = True
+   solver_session.settings.design.design_tool.region.cartesian.conditions.axial.motion_enabled = True
+   solver_session.settings.design.design_tool.region.cartesian.conditions.axial.periodicity = 1
+   solver_session.settings.design.design_tool.region.cartesian.conditions.axial.points = 1
+   solver_session.settings.design.design_tool.region.cartesian.conditions.axial.symmetric = True
+

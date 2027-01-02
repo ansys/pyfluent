@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.moment_of_force.<name>, design.observables.definitions.moment_of_force.<name>, solver_session.settings.design.observables.definitions.moment_of_force.<name>.name, design.observables.definitions.moment_of_force.<name>.name, solver_session.settings.design.observables.definitions.moment_of_force.<name>.walls, design.observables.definitions.moment_of_force.<name>.walls, solver_session.settings.design.observables.definitions.moment_of_force.<name>.location, design.observables.definitions.moment_of_force.<name>.location, solver_session.settings.design.observables.definitions.moment_of_force.<name>.center, design.observables.definitions.moment_of_force.<name>.center, solver_session.settings.design.observables.definitions.moment_of_force.<name>.axis, design.observables.definitions.moment_of_force.<name>.axis, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>, design.gradient_based.observables.definitions.moment_of_force.<name>, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.name, design.gradient_based.observables.definitions.moment_of_force.<name>.name, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.walls, design.gradient_based.observables.definitions.moment_of_force.<name>.walls, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.location, design.gradient_based.observables.definitions.moment_of_force.<name>.location, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.center, design.gradient_based.observables.definitions.moment_of_force.<name>.center, solver_session.settings.design.gradient_based.observables.definitions.moment_of_force.<name>.axis, design.gradient_based.observables.definitions.moment_of_force.<name>.axis
+
+.. _moment_of_force_item:
+
+moment_of_force_item
+====================
+
+.. _moment_of_force_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`moment_of_force <moment_of_force>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.moment_of_force_item
+
+.. rubric:: Attributes
+
+============================   =========================
+
+Attribute                                        Summary
+
+============================   =========================
+:ref:`axis <axis_10>`            Rotation axis location.
+
+:ref:`center <center_3>`       Rotation center location.
+
+:ref:`location <location_4>`                 The object.
+
+:ref:`name <name_5>`                 Name of the object.
+
+:ref:`walls <walls>`                Wall zone name list.
+
+============================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <moment_of_force_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.moment_of_force["name"].axis = [1.0]
+   solver_session.settings.design.observables.definitions.moment_of_force["name"].center = [1.0]
+   solver_session.settings.design.observables.definitions.moment_of_force["name"].name = "name"
+   solver_session.settings.design.observables.definitions.moment_of_force["name"].walls = ["name"]
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _default_val:
+
+default_val
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.default_val
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].optislang_capabilities.set_inactive_parameter(name="name", default_val=1.0)
+

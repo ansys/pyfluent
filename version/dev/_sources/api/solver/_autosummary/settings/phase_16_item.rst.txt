@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>, setup.physics.boundaries.network_end.<name>.phase.<name>, solver_session.settings.setup.physics.boundaries.network_end.<name>.phase.<name>.network_end, setup.physics.boundaries.network_end.<name>.phase.<name>.network_end
+
+.. _phase_16_item:
+
+phase_item
+==========
+
+.. _phase_16_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`network_end <network_end>`\ ``["name"]``.\ :ref:`phase <phase_16>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_16_item
+
+.. rubric:: Attributes
+
+==================================   =========================================================
+
+Attribute                                                                              Summary
+
+==================================   =========================================================
+:ref:`network_end <network_end_1>`   Allows to change network-end model variables or settings.
+
+==================================   =========================================================
+

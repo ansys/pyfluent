@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings.pressure_outlet, setup.boundary_conditions.settings.pressure_outlet, solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.blending_factor, setup.boundary_conditions.settings.pressure_outlet.blending_factor, solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.bin_count, setup.boundary_conditions.settings.pressure_outlet.bin_count, solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.average_pressure, setup.boundary_conditions.settings.pressure_outlet.average_pressure
+
+.. _pressure_outlet_2:
+
+pressure_outlet
+===============
+
+.. _pressure_outlet_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`.\ :ref:`pressure_outlet <pressure_outlet_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pressure_outlet_2
+
+.. rubric:: Attributes
+
+==========================================   ================================================================================================
+
+Attribute                                                                                                                             Summary
+
+==========================================   ================================================================================================
+:ref:`average_pressure <average_pressure>`     Supress pressure average warning messages when average pressure is enabled with unsteady flow.
+
+:ref:`bin_count <bin_count>`                             The number of bins in to which the boundary is subdivided in radial or axial strips.
+
+:ref:`blending_factor <blending_factor_1>`   The pressure blend factor(f), blends between specified pressure and average pressure conditions.
+
+==========================================   ================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.average_pressure = True
+   solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.bin_count = 1
+   solver_session.settings.setup.boundary_conditions.settings.pressure_outlet.blending_factor = 1.0
+

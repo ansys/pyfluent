@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.o_model, setup.models.species.nox.nox_chemistry.thermal_parameters.o_model
+
+.. _o_model:
+
+o_model
+=======
+
+.. _o_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`nox <nox>`.\ :ref:`nox_chemistry <nox_chemistry>`.\ :ref:`thermal_parameters <thermal_parameters>`.\ :ref:`o_model <o_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.o_model
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.nox.nox_chemistry.thermal_parameters.o_model = "equilibrium"  # one of: equilibrium, partial-equilibrium, instantaneous
+

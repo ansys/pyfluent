@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix, setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix
+
+.. _translation_rotation_matrix:
+
+translation_rotation_matrix
+===========================
+
+.. _translation_rotation_matrix_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`tool_kits <tool_kits>`.\ :ref:`pack_builder <pack_builder>`.\ :ref:`translation_rotation_matrix <translation_rotation_matrix>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.translation_rotation_matrix
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix.resize(size=1)
+
+   solver_session.settings.setup.models.battery.tool_kits.pack_builder.translation_rotation_matrix[0]
+

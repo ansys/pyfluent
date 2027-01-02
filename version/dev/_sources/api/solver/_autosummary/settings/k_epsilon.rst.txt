@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_epsilon, setup.models.turbulence.k_epsilon, solver_session.settings.setup.models.turbulence.k_epsilon.differential_viscosity_model, setup.models.turbulence.k_epsilon.differential_viscosity_model, solver_session.settings.setup.models.turbulence.k_epsilon.swirl_dominated_flow, setup.models.turbulence.k_epsilon.swirl_dominated_flow, solver_session.settings.setup.models.turbulence.k_epsilon.coefficients, setup.models.turbulence.k_epsilon.coefficients
+
+.. _k_epsilon:
+
+k_epsilon
+=========
+
+.. _k_epsilon_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_epsilon <k_epsilon>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.k_epsilon
+
+.. rubric:: Attributes
+
+==================================================================   ================================================
+
+Attribute                                                                                                     Summary
+
+==================================================================   ================================================
+:ref:`coefficients <coefficients_5>`                                                              Coefficients group.
+
+:ref:`differential_viscosity_model <differential_viscosity_model>`   Enable/disable the differential-viscosity model.
+
+:ref:`swirl_dominated_flow <swirl_dominated_flow>`                    Enable/disable swirl corrections for rng-model.
+
+==================================================================   ================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_epsilon.differential_viscosity_model = True
+   solver_session.settings.setup.models.turbulence.k_epsilon.swirl_dominated_flow = True
+

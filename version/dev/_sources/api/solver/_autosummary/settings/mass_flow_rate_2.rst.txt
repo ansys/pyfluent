@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate, setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.scale_by_area, setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.scale_by_area, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.flow_rate, setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.flow_rate, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.flow_rate_2, setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.flow_rate_2, solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.total_flow_rate, setup.models.discrete_phase.injections.<name>.initial_values.mass_flow_rate.total_flow_rate
+
+.. _mass_flow_rate_2:
+
+mass_flow_rate
+==============
+
+.. _mass_flow_rate_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`mass_flow_rate <mass_flow_rate_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mass_flow_rate_2
+
+.. rubric:: Attributes
+
+========================================   ==============================
+
+Attribute                                                         Summary
+
+========================================   ==============================
+:ref:`flow_rate <flow_rate>`                                   Flow Rate.
+
+:ref:`flow_rate_2 <flow_rate_2>`                          Last Flow Rate.
+
+:ref:`scale_by_area <scale_by_area>`       Scale flow rate by face area?.
+
+:ref:`total_flow_rate <total_flow_rate>`                 Total Flow Rate.
+
+========================================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.mass_flow_rate.flow_rate = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.mass_flow_rate.flow_rate_2 = 1.0
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.mass_flow_rate.scale_by_area = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.mass_flow_rate.total_flow_rate = 1.0
+

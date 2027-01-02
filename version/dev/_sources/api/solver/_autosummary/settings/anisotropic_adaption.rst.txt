@@ -1,0 +1,71 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.mesh.anisotropic_adaption, mesh.anisotropic_adaption, solver_session.settings.mesh.anisotropic_adaption.operations, mesh.anisotropic_adaption.operations, solver_session.settings.mesh.anisotropic_adaption.iterations, mesh.anisotropic_adaption.iterations, solver_session.settings.mesh.anisotropic_adaption.fixed_zones, mesh.anisotropic_adaption.fixed_zones, solver_session.settings.mesh.anisotropic_adaption.indicator, mesh.anisotropic_adaption.indicator, solver_session.settings.mesh.anisotropic_adaption.target, mesh.anisotropic_adaption.target, solver_session.settings.mesh.anisotropic_adaption.maximum_anisotropic_ratio, mesh.anisotropic_adaption.maximum_anisotropic_ratio, solver_session.settings.mesh.anisotropic_adaption.minimum_edge_length, mesh.anisotropic_adaption.minimum_edge_length, solver_session.settings.mesh.anisotropic_adaption.minimum_cell_quality, mesh.anisotropic_adaption.minimum_cell_quality
+
+.. _anisotropic_adaption:
+
+anisotropic_adaption
+====================
+
+.. _anisotropic_adaption_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`mesh <mesh>`.\ :ref:`anisotropic_adaption <anisotropic_adaption>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anisotropic_adaption
+
+.. rubric:: Attributes
+
+============================================================   ===============================================================
+
+Attribute                                                                                                              Summary
+
+============================================================   ===============================================================
+:ref:`fixed_zones <fixed_zones>`                               The boundary zones to remain fixed during anisotropic adaption.
+
+:ref:`indicator <indicator>`                                      The indicator type and variable(s) for anisotropic adaption.
+
+:ref:`iterations <iterations>`                                                              The number of adaption iterations.
+
+:ref:`maximum_anisotropic_ratio <maximum_anisotropic_ratio>`                  The maximum anisotropic ratio for adapted cells.
+
+:ref:`minimum_cell_quality <minimum_cell_quality_1>`                   The minimum orthogonal quality bound for adapted cells.
+
+:ref:`minimum_edge_length <minimum_edge_length_1>`                                            The target minimum length scale.
+
+:ref:`operations <operations>`                                                     The anisotropic adaption operations object.
+
+:ref:`target <target>`                                                     The target type and value for anisotropic adaption.
+
+============================================================   ===============================================================
+
+.. rubric:: Methods
+
+================================   =============================================================
+
+Method                                                                                   Summary
+
+================================   =============================================================
+:ref:`adapt_mesh <adapt_mesh_1>`   Adapt the mesh based on specified anisotropic adaption setup.
+
+================================   =============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.anisotropic_adaption.fixed_zones = ["name"]
+   solver_session.settings.mesh.anisotropic_adaption.iterations = 1
+   solver_session.settings.mesh.anisotropic_adaption.maximum_anisotropic_ratio = 1.0
+   solver_session.settings.mesh.anisotropic_adaption.minimum_cell_quality = 1.0
+   solver_session.settings.mesh.anisotropic_adaption.minimum_edge_length = 1.0
+
+   solver_session.settings.mesh.anisotropic_adaption.adapt_mesh()
+

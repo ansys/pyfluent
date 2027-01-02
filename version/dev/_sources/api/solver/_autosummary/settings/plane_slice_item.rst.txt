@@ -1,0 +1,59 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.plane_slice.<name>, results.surfaces.plane_slice.<name>, solver_session.settings.results.surfaces.plane_slice.<name>.name, results.surfaces.plane_slice.<name>.name, solver_session.settings.results.surfaces.plane_slice.<name>.normal, results.surfaces.plane_slice.<name>.normal, solver_session.settings.results.surfaces.plane_slice.<name>.distance_from_origin, results.surfaces.plane_slice.<name>.distance_from_origin
+
+.. _plane_slice_item:
+
+plane_slice_item
+================
+
+.. _plane_slice_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`plane_slice <plane_slice>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plane_slice_item
+
+.. rubric:: Attributes
+
+==================================================   =================================
+
+Attribute                                                                      Summary
+
+==================================================   =================================
+:ref:`distance_from_origin <distance_from_origin>`       The distance from the origin.
+
+:ref:`name <name_5>`                                               Name of the object.
+
+:ref:`normal <normal_3>`                             The XYZ components of the normal.
+
+==================================================   =================================
+
+.. rubric:: Methods
+
+===========================   ==================
+
+Method                                   Summary
+
+===========================   ==================
+:ref:`display <display_12>`   Display a surface.
+
+===========================   ==================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.plane_slice["name"].distance_from_origin = 1.0
+   solver_session.settings.results.surfaces.plane_slice["name"].name = "name"
+   solver_session.settings.results.surfaces.plane_slice["name"].normal = [1.0]
+
+   solver_session.settings.results.surfaces.plane_slice["name"].display()
+

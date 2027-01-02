@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.species.phase_species_clipping_in_postprocessing, solution.methods.multiphase_numerics.species.phase_species_clipping_in_postprocessing
+
+.. _phase_species_clipping_in_postprocessing:
+
+phase_species_clipping_in_postprocessing
+========================================
+
+.. _phase_species_clipping_in_postprocessing_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`species <species_15>`.\ :ref:`phase_species_clipping_in_postprocessing <phase_species_clipping_in_postprocessing>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.phase_species_clipping_in_postprocessing
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.species.phase_species_clipping_in_postprocessing = True
+

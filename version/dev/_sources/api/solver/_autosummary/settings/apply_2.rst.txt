@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.views.display_states.apply, results.graphics.views.display_states.apply
+
+.. _apply_2:
+
+apply
+=====
+
+.. _apply_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`views <views>`.\ :ref:`display_states <display_states>`.\ :ref:`apply <apply_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.apply_2
+
+.. rubric:: Arguments
+
+================================   ============================
+
+Argument                                                Summary
+
+================================   ============================
+:ref:`state_name <state_name_1>`   Display state name to apply.
+
+================================   ============================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.views.display_states.apply(state_name="name")
+

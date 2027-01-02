@@ -1,0 +1,41 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management.import_model, design.optimizer.turbulence_model_design_tool.model.management.import_model, solver_session.settings.design.gradient_based.optimizer.turbulence_model_design_tool.model.management.import_model, design.gradient_based.optimizer.turbulence_model_design_tool.model.management.import_model
+
+.. _import_model:
+
+import_model
+============
+
+.. _import_model_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`management <management>`.\ :ref:`import_model <import_model>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`optimizer <optimizer>`.\ :ref:`turbulence_model_design_tool <turbulence_model_design_tool>`.\ :ref:`model <model_10>`.\ :ref:`management <management>`.\ :ref:`import_model <import_model>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.import_model
+
+.. rubric:: Arguments
+
+===============================   =====================
+
+Argument                                        Summary
+
+===============================   =====================
+:ref:`file_name <file_name_61>`   Model data file name.
+
+===============================   =====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <import_model_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.optimizer.turbulence_model_design_tool.model.management.import_model(file_name="file-name")
+

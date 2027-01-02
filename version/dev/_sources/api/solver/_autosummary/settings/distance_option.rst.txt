@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option, solution.cell_registers.<name>.type.boundary.distance_option, solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option.option, solution.cell_registers.<name>.type.boundary.distance_option.option, solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option.cell_distance, solution.cell_registers.<name>.type.boundary.distance_option.cell_distance, solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option.normal_distance, solution.cell_registers.<name>.type.boundary.distance_option.normal_distance, solver_session.settings.solution.cell_registers.<name>.type.boundary.distance_option.volume_distance, solution.cell_registers.<name>.type.boundary.distance_option.volume_distance
+
+.. _distance_option:
+
+distance_option
+===============
+
+.. _distance_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`boundary <boundary_4>`.\ :ref:`distance_option <distance_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.distance_option
+
+.. rubric:: Attributes
+
+==========================================   ===================================================================
+
+Attribute                                                                                                Summary
+
+==========================================   ===================================================================
+:ref:`cell_distance <cell_distance_1>`          The number of cell layers to mark from specified boundary zones.
+
+:ref:`normal_distance <normal_distance_1>`   The threshold distance to mark cells from specified boundary zones.
+
+:ref:`option <option_67>`                                                                   The distance method.
+
+:ref:`volume_distance <volume_distance>`                                                'volume_distance' child.
+
+==========================================   ===================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.boundary.distance_option.cell_distance = 1
+   solver_session.settings.solution.cell_registers["name"].type.boundary.distance_option.normal_distance = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.boundary.distance_option.option = "name"
+

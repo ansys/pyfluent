@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.eload_condition.eload_settings.eload_type, setup.models.battery.eload_condition.eload_settings.eload_type
+
+.. _eload_type:
+
+eload_type
+==========
+
+.. _eload_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`eload_condition <eload_condition>`.\ :ref:`eload_settings <eload_settings>`.\ :ref:`eload_type <eload_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.eload_type
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.eload_condition.eload_settings.eload_type = "specified-c-rate"  # one of: specified-c-rate, specified-system-current, specified-system-voltage, specified-system-power, specified-resistance, profile/data-table, set-in-bc-panel
+

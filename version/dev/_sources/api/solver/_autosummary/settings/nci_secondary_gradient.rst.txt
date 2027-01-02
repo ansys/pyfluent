@@ -1,0 +1,33 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.nci_secondary_gradient, solution.controls.advanced.nci_secondary_gradient
+
+.. _nci_secondary_gradient:
+
+nci_secondary_gradient
+======================
+
+.. _nci_secondary_gradient_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`nci_secondary_gradient <nci_secondary_gradient>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.nci_secondary_gradient
+   :show-inheritance:
+
+.. rubric:: Named objects
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   names = solver_session.settings.solution.controls.advanced.nci_secondary_gradient.get_object_names()
+   solver_session.settings.solution.controls.advanced.nci_secondary_gradient["name"]
+

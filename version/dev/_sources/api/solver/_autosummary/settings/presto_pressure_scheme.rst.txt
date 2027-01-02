@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.expert.presto_pressure_scheme, solution.methods.expert.presto_pressure_scheme
+
+.. _presto_pressure_scheme:
+
+presto_pressure_scheme
+======================
+
+.. _presto_pressure_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`expert <expert_7>`.\ :ref:`presto_pressure_scheme <presto_pressure_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.presto_pressure_scheme
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.expert.presto_pressure_scheme = True
+

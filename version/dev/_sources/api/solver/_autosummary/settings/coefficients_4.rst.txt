@@ -1,0 +1,60 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.k_omega.coefficients, setup.models.turbulence.k_omega.coefficients, solver_session.settings.setup.models.turbulence.k_omega.coefficients.a1, setup.models.turbulence.k_omega.coefficients.a1, solver_session.settings.setup.models.turbulence.k_omega.coefficients.alpha_star_inf, setup.models.turbulence.k_omega.coefficients.alpha_star_inf, solver_session.settings.setup.models.turbulence.k_omega.coefficients.alpha_inf, setup.models.turbulence.k_omega.coefficients.alpha_inf, solver_session.settings.setup.models.turbulence.k_omega.coefficients.beta_star_inf, setup.models.turbulence.k_omega.coefficients.beta_star_inf, solver_session.settings.setup.models.turbulence.k_omega.coefficients.beta_i, setup.models.turbulence.k_omega.coefficients.beta_i, solver_session.settings.setup.models.turbulence.k_omega.coefficients.tke_prandtl_number, setup.models.turbulence.k_omega.coefficients.tke_prandtl_number, solver_session.settings.setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number, setup.models.turbulence.k_omega.coefficients.sdr_prandtl_number, solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_omega_regime, setup.models.turbulence.k_omega.coefficients.k_omega_regime, solver_session.settings.setup.models.turbulence.k_omega.coefficients.k_epsilon_regime, setup.models.turbulence.k_omega.coefficients.k_epsilon_regime
+
+.. _coefficients_4:
+
+coefficients
+============
+
+.. _coefficients_4_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`k_omega <k_omega>`.\ :ref:`coefficients <coefficients_4>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.coefficients_4
+
+.. rubric:: Attributes
+
+==============================================   ==================================
+
+Attribute                                                                   Summary
+
+==============================================   ==================================
+:ref:`a1 <a1>`                                            The model coefficient a1.
+
+:ref:`alpha_inf <alpha_inf>`                       The model coefficient Alpha_inf.
+
+:ref:`alpha_star_inf <alpha_star_inf>`           The model coefficient Alpha\*_inf.
+
+:ref:`beta_i <beta_i>`                                The model coefficient Beta_i.
+
+:ref:`beta_star_inf <beta_star_inf>`              The model coefficient Beta\*_inf.
+
+:ref:`k_epsilon_regime <k_epsilon_regime>`           K-Epsilon regime coefficients.
+
+:ref:`k_omega_regime <k_omega_regime>`                 K-Omega regime coefficients.
+
+:ref:`sdr_prandtl_number <sdr_prandtl_number>`              The SDR Prandtl number.
+
+:ref:`tke_prandtl_number <tke_prandtl_number>`              The TKE Prandtl number.
+
+==============================================   ==================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.a1 = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.alpha_inf = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.alpha_star_inf = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.beta_i = 1.0
+   solver_session.settings.setup.models.turbulence.k_omega.coefficients.beta_star_inf = 1.0
+

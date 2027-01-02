@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.windows.open_window, results.graphics.windows.open_window
+
+.. _open_window:
+
+open_window
+===========
+
+.. _open_window_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`windows <windows>`.\ :ref:`open_window <open_window>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open_window
+
+.. rubric:: Arguments
+
+==============================   ================================================================
+
+Argument                                                                                  Summary
+
+==============================   ================================================================
+:ref:`window_id <window_id_1>`   Open a new graphics window using the specified unique window ID.
+
+==============================   ================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.windows.open_window(window_id=1)
+

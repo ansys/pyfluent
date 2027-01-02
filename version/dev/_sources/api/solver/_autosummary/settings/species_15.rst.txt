@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.species, solution.methods.multiphase_numerics.species, solver_session.settings.solution.methods.multiphase_numerics.species.vanishing_phase_scalar_alternate_treatment, solution.methods.multiphase_numerics.species.vanishing_phase_scalar_alternate_treatment, solver_session.settings.solution.methods.multiphase_numerics.species.phase_species_clipping_in_postprocessing, solution.methods.multiphase_numerics.species.phase_species_clipping_in_postprocessing
+
+.. _species_15:
+
+species
+=======
+
+.. _species_15_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`species <species_15>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.species_15
+
+.. rubric:: Attributes
+
+==============================================================================================   =======================================================================================================================================================================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                                                                                                                                                                                                                        Summary
+
+==============================================================================================   =======================================================================================================================================================================================================================================================================================================================================
+:ref:`phase_species_clipping_in_postprocessing <phase_species_clipping_in_postprocessing>`       Usually, in parts of the domain where a phase volume fraction is lower than the cut-off, postprocessing shows all species mass fractions and related field variables within that phase as zero. By disabling this option, you can e.g. verify the result of initializing or patching some mass fraction variable with a non-zero value.
+
+:ref:`vanishing_phase_scalar_alternate_treatment <vanishing_phase_scalar_alternate_treatment>`                                                                                                                                                                                                                                                                                   Enable vanishing phase alternate treatment for scalars.
+
+==============================================================================================   =======================================================================================================================================================================================================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.species.phase_species_clipping_in_postprocessing = True
+   solver_session.settings.solution.methods.multiphase_numerics.species.vanishing_phase_scalar_alternate_treatment = True
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof, setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof.enabled, setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof.enabled, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof.passive, setup.dynamic_mesh.dynamic_zones.<name>.motion.six_dof.passive
+
+.. _six_dof_1:
+
+six_dof
+=======
+
+.. _six_dof_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`six_dof <six_dof_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.six_dof_1
+
+.. rubric:: Attributes
+
+===========================   ================
+
+Attribute                              Summary
+
+===========================   ================
+:ref:`enabled <enabled_64>`   'enabled' child.
+
+:ref:`passive <passive>`      'passive' child.
+
+===========================   ================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.six_dof.enabled = True
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.six_dof.passive = True
+

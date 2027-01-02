@@ -1,0 +1,47 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, setup.physics.boundaries.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, solver_session.settings.setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, setup.physics.boundaries.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, setup.boundary_conditions.velocity_inlet.<name>.phase.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_velocity, solver_session.settings.setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction, setup.boundary_conditions.velocity_inlet.<name>.momentum.primary_phase_velocity_inputs.primary_phase_direction
+
+.. _primary_phase_velocity_inputs:
+
+primary_phase_velocity_inputs
+=============================
+
+.. _primary_phase_velocity_inputs_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`velocity_inlet <velocity_inlet>`\ ``["name"]``.\ :ref:`phase <phase_28>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`phase <phase_52>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`velocity_inlet <velocity_inlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_11>`.\ :ref:`primary_phase_velocity_inputs <primary_phase_velocity_inputs>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.primary_phase_velocity_inputs
+
+.. rubric:: Attributes
+
+================================================================================================   =============================================
+
+Attribute                                                                                                                                Summary
+
+================================================================================================   =============================================
+:ref:`primary_phase_direction <primary_phase_direction>`                                                     Primary phase direction components.
+
+:ref:`primary_phase_velocity <primary_phase_velocity>`                                                        Primary Phase: Velocity Magnitude.
+
+:ref:`primary_phase_velocity_specification_method <primary_phase_velocity_specification_method>`   Primary Phase: Velocity Specification Method.
+
+================================================================================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <primary_phase_velocity_inputs_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.velocity_inlet["name"].momentum.primary_phase_velocity_inputs.primary_phase_velocity_specification_method = "Magnitude and Direction"  # one of: Magnitude and Direction, Magnitude, Normal to Boundary, Power Law and Direction, Power Law, Normal to Boundary
+

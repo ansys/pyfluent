@@ -1,0 +1,94 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options.background, results.graphics.raytracing_options.background, solver_session.settings.results.graphics.raytracing_options.background.hide_environment_keep_effects, results.graphics.raytracing_options.background.hide_environment_keep_effects, solver_session.settings.results.graphics.raytracing_options.background.environment_image, results.graphics.raytracing_options.background.environment_image, solver_session.settings.results.graphics.raytracing_options.background.vertical, results.graphics.raytracing_options.background.vertical, solver_session.settings.results.graphics.raytracing_options.background.horizontal, results.graphics.raytracing_options.background.horizontal, solver_session.settings.results.graphics.raytracing_options.background.spin, results.graphics.raytracing_options.background.spin, solver_session.settings.results.graphics.raytracing_options.background.env_color, results.graphics.raytracing_options.background.env_color, solver_session.settings.results.graphics.raytracing_options.background.env_intensity, results.graphics.raytracing_options.background.env_intensity, solver_session.settings.results.graphics.raytracing_options.background.view_zoom, results.graphics.raytracing_options.background.view_zoom, solver_session.settings.results.graphics.raytracing_options.background.show_backplate, results.graphics.raytracing_options.background.show_backplate, solver_session.settings.results.graphics.raytracing_options.background.backplate_color, results.graphics.raytracing_options.background.backplate_color, solver_session.settings.results.graphics.raytracing_options.background.backplate_image, results.graphics.raytracing_options.background.backplate_image, solver_session.settings.results.graphics.raytracing_options.background.env_light_upvec, results.graphics.raytracing_options.background.env_light_upvec, solver_session.settings.results.graphics.raytracing_options.background.env_light_dirvec, results.graphics.raytracing_options.background.env_light_dirvec, solver_session.settings.results.graphics.raytracing_options.background.activate_env_ground, results.graphics.raytracing_options.background.activate_env_ground, solver_session.settings.results.graphics.raytracing_options.background.activate_env_ground_shadow, results.graphics.raytracing_options.background.activate_env_ground_shadow, solver_session.settings.results.graphics.raytracing_options.background.model_scale, results.graphics.raytracing_options.background.model_scale, solver_session.settings.results.graphics.raytracing_options.background.env_light_ground_height, results.graphics.raytracing_options.background.env_light_ground_height, solver_session.settings.results.graphics.raytracing_options.background.is_ground_shadow_at_fix_axis, results.graphics.raytracing_options.background.is_ground_shadow_at_fix_axis, solver_session.settings.results.graphics.raytracing_options.background.ground_shadow_axis, results.graphics.raytracing_options.background.ground_shadow_axis
+
+.. _background_3:
+
+background
+==========
+
+.. _background_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`.\ :ref:`background <background_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.background_3
+
+.. rubric:: Attributes
+
+====================================================================   =========================================================================================================================================
+
+Attribute                                                                                                                                                                                                Summary
+
+====================================================================   =========================================================================================================================================
+:ref:`activate_env_ground <activate_env_ground>`                       Specifies whether the displayed object location in the environment is fixed, so its location appears consistent as the object is rotated.
+
+:ref:`activate_env_ground_shadow <activate_env_ground_shadow>`                                                          Specifies whether the displayed objects cast a shadow based on the environment lighting.
+
+:ref:`backplate_color <backplate_color>`                                                                                                                                                    The backplate color.
+
+:ref:`backplate_image <backplate_image>`                                                                             The backplate image. This will override the backplate color unless the image is set : none.
+
+:ref:`env_color <env_color>`                                                                                                                                              The color of the environment lighting.
+
+:ref:`env_intensity <env_intensity>`                                                                                                                                  The intensity of the environment lighting.
+
+:ref:`env_light_dirvec <env_light_dirvec>`                                                                                                                      The direction vector for environmental lighting.
+
+:ref:`env_light_ground_height <env_light_ground_height>`                                                      The ground height. This is where the bottom of the environment will be projected and shadows cast.
+
+:ref:`env_light_upvec <env_light_upvec>`                                                                                                                 The up vector for environmental lighting in raytracing.
+
+:ref:`environment_image <environment_image>`                                                                                                               A 3D environment for the advanced raytracing display.
+
+:ref:`ground_shadow_axis <ground_shadow_axis>`                                                                                                                    An axis where ground shadow will be displayed.
+
+:ref:`hide_environment_keep_effects <hide_environment_keep_effects>`                           Specifies whether to hide the environment background while keeping the visual effects on the displayed object(s).
+
+:ref:`horizontal <horizontal>`                                                                                                              Rotate the environment horizontally by entering degrees of rotation.
+
+:ref:`is_ground_shadow_at_fix_axis <is_ground_shadow_at_fix_axis>`                                       Specifies whether to fix the shadow at specific axis and not the dynamically with environment rotation.
+
+:ref:`model_scale <model_scale>`                                                                                                                                                           The model scale in %.
+
+:ref:`show_backplate <show_backplate>`                                                                                        Specifies whether a backplate (image or color) is shown on top of the environment.
+
+:ref:`spin <spin>`                                                                                                         Spin/Rotate the environment along its view direction by entering degrees of rotation.
+
+:ref:`vertical <vertical>`                                                                                                                    Rotate the environment vertically by entering degrees of rotation.
+
+:ref:`view_zoom <view_zoom>`                                                                                                 The field of view, which is how much of the environment is visible as a background.
+
+====================================================================   =========================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.background.activate_env_ground = True
+   solver_session.settings.results.graphics.raytracing_options.background.activate_env_ground_shadow = True
+   solver_session.settings.results.graphics.raytracing_options.background.backplate_color = [1]
+   solver_session.settings.results.graphics.raytracing_options.background.backplate_image = "None"  # one of: None, Desert Road, Ground And Mostly Sky, Industrial Workshop Floor, Mountains At Night, Salt Flats, Space, Warehouse With Skylights, Water And Mostly Sky
+   solver_session.settings.results.graphics.raytracing_options.background.env_color = [1]
+   solver_session.settings.results.graphics.raytracing_options.background.env_intensity = 1
+   solver_session.settings.results.graphics.raytracing_options.background.env_light_dirvec = [1.0]
+   solver_session.settings.results.graphics.raytracing_options.background.env_light_ground_height = 1
+   solver_session.settings.results.graphics.raytracing_options.background.env_light_upvec = [1.0]
+   solver_session.settings.results.graphics.raytracing_options.background.environment_image = "None"  # one of: None, Alps Field Midday, Auto Shop, Evening Sky, Grassy Park With Trees, Highway Midday, Industrial Workshop II, Industrial Workshop, Mixed Texture Studio Apartment, Night Sky With Ground, Snowy Path
+   solver_session.settings.results.graphics.raytracing_options.background.ground_shadow_axis = "X"  # one of: X, -X, Y, -Y, Z, -Z
+   solver_session.settings.results.graphics.raytracing_options.background.hide_environment_keep_effects = True
+   solver_session.settings.results.graphics.raytracing_options.background.horizontal = 1
+   solver_session.settings.results.graphics.raytracing_options.background.is_ground_shadow_at_fix_axis = True
+   solver_session.settings.results.graphics.raytracing_options.background.model_scale = 1
+   solver_session.settings.results.graphics.raytracing_options.background.show_backplate = True
+   solver_session.settings.results.graphics.raytracing_options.background.spin = 1
+   solver_session.settings.results.graphics.raytracing_options.background.vertical = 1
+   solver_session.settings.results.graphics.raytracing_options.background.view_zoom = 1
+

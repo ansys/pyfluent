@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.set, parallel.set, solver_session.settings.parallel.set.partition_mask, parallel.set.partition_mask, solver_session.settings.parallel.set.verbosity, parallel.set.verbosity, solver_session.settings.parallel.set.time_out, parallel.set.time_out, solver_session.settings.parallel.set.fast_io, parallel.set.fast_io
+
+.. _set_2:
+
+set
+===
+
+.. _set_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`set <set_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.set_2
+
+.. rubric:: Attributes
+
+======================================   =======================
+
+Attribute                                                Summary
+
+======================================   =======================
+:ref:`fast_io <fast_io>`                    Use fast I/O option.
+
+:ref:`partition_mask <partition_mask>`           Partition mask.
+
+:ref:`time_out <time_out>`                Spawn timeout seconds.
+
+:ref:`verbosity <verbosity_24>`          The parallel verbosity.
+
+======================================   =======================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.set.fast_io = True
+   solver_session.settings.parallel.set.partition_mask = [1]
+   solver_session.settings.parallel.set.time_out = 1.0
+   solver_session.settings.parallel.set.verbosity = 1
+

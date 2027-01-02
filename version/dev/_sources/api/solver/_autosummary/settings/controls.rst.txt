@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.structure.controls, setup.models.structure.controls, solver_session.settings.setup.models.structure.controls.numerical_damping_factor, setup.models.structure.controls.numerical_damping_factor, solver_session.settings.setup.models.structure.controls.enhanced_strain, setup.models.structure.controls.enhanced_strain, solver_session.settings.setup.models.structure.controls.unsteady_damping_rayleigh, setup.models.structure.controls.unsteady_damping_rayleigh, solver_session.settings.setup.models.structure.controls.amg_stabilization, setup.models.structure.controls.amg_stabilization, solver_session.settings.setup.models.structure.controls.max_iter, setup.models.structure.controls.max_iter
+
+.. _controls:
+
+controls
+========
+
+.. _controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`structure <structure>`.\ :ref:`controls <controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.controls
+
+.. rubric:: Attributes
+
+============================================================   =======================================================
+
+Attribute                                                                                                      Summary
+
+============================================================   =======================================================
+:ref:`amg_stabilization <amg_stabilization>`                       The AMG stabilization method for structural solver.
+
+:ref:`enhanced_strain <enhanced_strain>`                                               Enable enhanced strain element.
+
+:ref:`max_iter <max_iter>`                                     The maximum number of iterations for structural solver.
+
+:ref:`numerical_damping_factor <numerical_damping_factor>`                               Structure damping parameters.
+
+:ref:`unsteady_damping_rayleigh <unsteady_damping_rayleigh>`           Enable/disable Newmark unsteady solution model.
+
+============================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.structure.controls.amg_stabilization = "bcgstab"  # one of: bcgstab, gmres, cg
+   solver_session.settings.setup.models.structure.controls.enhanced_strain = True
+   solver_session.settings.setup.models.structure.controls.max_iter = 1
+   solver_session.settings.setup.models.structure.controls.numerical_damping_factor = 1.0
+   solver_session.settings.setup.models.structure.controls.unsteady_damping_rayleigh = "Backward Euler"  # one of: Backward Euler, Newmark
+

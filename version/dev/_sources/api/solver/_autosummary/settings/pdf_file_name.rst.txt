@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _pdf_file_name:
+
+pdf_file_name
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.pdf_file_name
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.read_case_lightweight(file_name="case.cas.h5", pdf_file_name="report.pdf")
+

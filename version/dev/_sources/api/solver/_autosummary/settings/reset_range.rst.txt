@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _reset_range:
+
+reset_range
+===========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.reset_range
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.reset_min_and_max(sample_var="name", reset_range=True)
+

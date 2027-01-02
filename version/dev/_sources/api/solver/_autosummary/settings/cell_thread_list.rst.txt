@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _cell_thread_list:
+
+cell_thread_list
+================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cell_thread_list
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.mesh.polyhedra.convert_skewed_cells(cell_thread_list=["name"], max_cell_skewness=1.0, convert_skewed_cells=True)
+

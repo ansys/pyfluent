@@ -1,0 +1,44 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.tracking, setup.models.discrete_phase.tracking, solver_session.settings.setup.models.discrete_phase.tracking.max_num_steps, setup.models.discrete_phase.tracking.max_num_steps, solver_session.settings.setup.models.discrete_phase.tracking.step_size_controls, setup.models.discrete_phase.tracking.step_size_controls, solver_session.settings.setup.models.discrete_phase.tracking.advanced, setup.models.discrete_phase.tracking.advanced
+
+.. _tracking:
+
+tracking
+========
+
+.. _tracking_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`tracking <tracking>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tracking
+
+.. rubric:: Attributes
+
+==============================================   =====================================================================
+
+Attribute                                                                                                      Summary
+
+==============================================   =====================================================================
+:ref:`advanced <advanced>`                                Menu containing not frequently used (expert level) settings.
+
+:ref:`max_num_steps <max_num_steps>`             Sets the maximum number of trajectory integration steps per particle.
+
+:ref:`step_size_controls <step_size_controls>`          Configures trajectory step-size control for particle tracking.
+
+==============================================   =====================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.tracking.max_num_steps = 1
+

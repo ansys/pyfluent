@@ -1,0 +1,117 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report, results.report, solver_session.settings.results.report.simulation_reports, results.report.simulation_reports, solver_session.settings.results.report.discrete_phase, results.report.discrete_phase, solver_session.settings.results.report.fluxes, results.report.fluxes, solver_session.settings.results.report.flow, results.report.flow, solver_session.settings.results.report.modified_setting_options, results.report.modified_setting_options, solver_session.settings.results.report.population_balance, results.report.population_balance, solver_session.settings.results.report.heat_exchanger, results.report.heat_exchanger, solver_session.settings.results.report.system, results.report.system, solver_session.settings.results.report.surface_integrals, results.report.surface_integrals, solver_session.settings.results.report.volume_integrals, results.report.volume_integrals, solver_session.settings.results.report.phasic_integrals_enabled, results.report.phasic_integrals_enabled, solver_session.settings.results.report.efficiency, results.report.efficiency, solver_session.settings.results.report.porosity_weighted_integrals_enabled, results.report.porosity_weighted_integrals_enabled
+
+.. _report_2:
+
+report
+======
+
+.. _report_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.report_2
+
+.. rubric:: Attributes
+
+================================================================================   ==================================================================================================================
+
+Attribute                                                                                                                                                                                     Summary
+
+================================================================================   ==================================================================================================================
+:ref:`discrete_phase <discrete_phase_6>`                                                                      Access and configure reporting options for discrete phase (particle-based) simulations.
+
+:ref:`efficiency <efficiency>`                                                                                                                                                            The object.
+
+:ref:`flow <flow>`                                                                                                                                Print flow rate at boundaries for species, element.
+
+:ref:`fluxes <fluxes>`                                                                              Generate reports of mass, momentum, energy, and other flux quantities across selected boundaries.
+
+:ref:`heat_exchanger <heat_exchanger_1>`                                                                                                                                   The heat exchanger object.
+
+:ref:`modified_setting_options <modified_setting_options>`                                                                    Displays and manages user-modified settings compared to default values.
+
+:ref:`phasic_integrals_enabled <phasic_integrals_enabled>`                                                                                 Compute Integrals at Phase Level instead of Mixture Level.
+
+:ref:`population_balance <population_balance_1>`                                                                     Access tools to generate reports related to population balance modeling results.
+
+:ref:`porosity_weighted_integrals_enabled <porosity_weighted_integrals_enabled>`                                 Enable porosity weighting for Volume Integral and Mass Integral report calculations.
+
+:ref:`simulation_reports <simulation_reports>`                                     Provides access to simulation reports, allowing to generate, view, export, and manage reports for the simulations.
+
+:ref:`surface_integrals <surface_integrals>`                                                                                             Provides access to settings for reporting surface integrals.
+
+:ref:`system <system_1>`                                                                                                                                                               System object.
+
+:ref:`volume_integrals <volume_integrals>`                                                                               Provides access to volume integral reporting for cell zones and expressions.
+
+================================================================================   ==================================================================================================================
+
+.. rubric:: Methods
+
+==========================================================   ========================================================================================
+
+Method                                                                                                                                        Summary
+
+==========================================================   ========================================================================================
+:ref:`aero_optical_distortions <aero_optical_distortions>`                                                                      Optics report object.
+
+:ref:`forces <forces_1>`                                                                               Provides access to settings for force reports.
+
+:ref:`multiphase_summary <multiphase_summary>`                                                                Multiphase Summary and Recommendations.
+
+:ref:`particle_summary <particle_summary>`                                                            Print summary report for all current particles.
+
+:ref:`pathline_summary <pathline_summary>`                                                                            Print path-line-summary report.
+
+:ref:`projected_surface_area <projected_surface_area>`                          Print total area of the projection of a group of surfaces to a plane.
+
+:ref:`summary <summary>`                                                                                                        Print report summary.
+
+:ref:`vbm <vbm_1>`                                           Provides access to Virtual Balancing Machine (VBM) reporting for rotor dynamic analysis.
+
+==========================================================   ========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.flow = "name"
+   solver_session.settings.results.report.fluxes = "name"
+   solver_session.settings.results.report.heat_exchanger = "name"
+   solver_session.settings.results.report.modified_setting_options = "name"
+   solver_session.settings.results.report.phasic_integrals_enabled = True
+   solver_session.settings.results.report.porosity_weighted_integrals_enabled = True
+   solver_session.settings.results.report.surface_integrals = "name"
+   solver_session.settings.results.report.system = "name"
+   solver_session.settings.results.report.volume_integrals = "name"
+
+   solver_session.settings.results.report.aero_optical_distortions()
+
+   # option: one of: forces, moments, center-of-pressure
+   # pressure_coordinate: one of: x, y, z
+   solver_session.settings.results.report.forces(option="forces", domain="name", locations="name", wall_zones=["name"], direction_vector=[1.0], momentum_center=[1.0], momentum_axis=[1.0], pressure_coordinate="x", coordinate_value=1.0, write_to_file=True, file_name="file-name", append_data=True)
+
+   # verbosity_option: one of: basic, detailed, expert
+   solver_session.settings.results.report.multiphase_summary(verbosity_option="basic")
+
+   solver_session.settings.results.report.particle_summary(injection_names=["name"])
+
+   solver_session.settings.results.report.pathline_summary()
+
+   solver_session.settings.results.report.projected_surface_area(surfaces=["name"], min_feature_size=1.0, proj_plane_norm_comp=[1.0])
+
+   solver_session.settings.results.report.summary(write_to_file=True, file_name="file-name")
+
+   # output_quantity: one of: vbm-thrust, vbm-power, vbm-torque, vbm-roll-moment, vbm-pitch-moment, vbm-xp-force, vbm-yp-force
+   solver_session.settings.results.report.vbm(output_quantity="vbm-thrust", rotor_name="name", scale_output=True, write_to_file=True, file_name="file-name", append=True)
+

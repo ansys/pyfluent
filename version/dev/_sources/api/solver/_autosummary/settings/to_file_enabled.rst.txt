@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.plot.to_file_enabled, results.graphics.pathline.<name>.plot.to_file_enabled, solver_session.settings.results.graphics.particle_track.<name>.plot.to_file_enabled, results.graphics.particle_track.<name>.plot.to_file_enabled
+
+.. _to_file_enabled:
+
+to_file_enabled
+===============
+
+.. _to_file_enabled_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`plot <plot_6>`.\ :ref:`to_file_enabled <to_file_enabled>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`plot <plot_6>`.\ :ref:`to_file_enabled <to_file_enabled>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.to_file_enabled
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <to_file_enabled_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].plot.to_file_enabled = True
+

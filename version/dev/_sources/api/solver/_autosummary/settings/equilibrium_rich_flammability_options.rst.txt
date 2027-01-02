@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options, setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options, solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.equilibrium_rich_flammability, setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.equilibrium_rich_flammability, solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.rich_equivalence_ratio_limit, setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.rich_equivalence_ratio_limit, solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.exponential_factor_beta, setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.exponential_factor_beta
+
+.. _equilibrium_rich_flammability_options:
+
+equilibrium_rich_flammability_options
+=====================================
+
+.. _equilibrium_rich_flammability_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`species <species>`.\ :ref:`integration_parameters <integration_parameters>`.\ :ref:`relax_to_equilibrium_options <relax_to_equilibrium_options>`.\ :ref:`equilibrium_rich_flammability_options <equilibrium_rich_flammability_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.equilibrium_rich_flammability_options
+
+.. rubric:: Attributes
+
+====================================================================   ===================================================
+
+Attribute                                                                                                          Summary
+
+====================================================================   ===================================================
+:ref:`equilibrium_rich_flammability <equilibrium_rich_flammability>`   Enable/disable slow reaction rate in rich mixtures.
+
+:ref:`exponential_factor_beta <exponential_factor_beta>`                                    The Exponential factor (beta).
+
+:ref:`rich_equivalence_ratio_limit <rich_equivalence_ratio_limit>`                       The Rich equivalence ratio limit.
+
+====================================================================   ===================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.equilibrium_rich_flammability = True
+   solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.exponential_factor_beta = 1.0
+   solver_session.settings.setup.models.species.integration_parameters.relax_to_equilibrium_options.equilibrium_rich_flammability_options.rich_equivalence_ratio_limit = 1.0
+

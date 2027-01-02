@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces, setup.models.discrete_phase.physical_models.particle_forces, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.pressure_gradient_force, setup.models.discrete_phase.physical_models.particle_forces.pressure_gradient_force, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.pressure_force_enabled, setup.models.discrete_phase.physical_models.particle_forces.pressure_force_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force, setup.models.discrete_phase.physical_models.particle_forces.virtual_mass_force, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.saffman_lift_force_enabled, setup.models.discrete_phase.physical_models.particle_forces.saffman_lift_force_enabled, solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.thermophoretic_force_enabled, setup.models.discrete_phase.physical_models.particle_forces.thermophoretic_force_enabled
+
+.. _particle_forces:
+
+particle_forces
+===============
+
+.. _particle_forces_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`physical_models <physical_models>`.\ :ref:`particle_forces <particle_forces>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.particle_forces
+
+.. rubric:: Attributes
+
+==================================================================   ======================================================================================================================================================
+
+Attribute                                                                                                                                                                                                           Summary
+
+==================================================================   ======================================================================================================================================================
+:ref:`pressure_force_enabled <pressure_force_enabled>`               Includes pressure gradient force acting on particles. Relevant in strongly accelerating (curved) or non-uniform flows, especially for light particles.
+
+:ref:`pressure_gradient_force <pressure_gradient_force>`                                                                                                                 Legacy option retained for backward compatibility.
+
+:ref:`saffman_lift_force_enabled <saffman_lift_force_enabled>`                                  Includes Saffman lift force. Important in shear flows where velocity gradients induce lateral migration of small particles.
+
+:ref:`thermophoretic_force_enabled <thermophoretic_force_enabled>`         Includes thermophoretic force from temperature gradients. Important in strong temperature gradients, such as combustion or near heated surfaces.
+
+:ref:`virtual_mass_force <virtual_mass_force>`                       Configures the virtual mass force model. Important when particle density is comparable to or lower than fluid density (e.g., bubbles, light droplets).
+
+==================================================================   ======================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.pressure_force_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.pressure_gradient_force = "name"
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.saffman_lift_force_enabled = True
+   solver_session.settings.setup.models.discrete_phase.physical_models.particle_forces.thermophoretic_force_enabled = True
+

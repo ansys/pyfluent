@@ -1,0 +1,67 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.annotation.<name>, results.annotation.<name>, solver_session.settings.results.annotation.<name>.name, results.annotation.<name>.name, solver_session.settings.results.annotation.<name>.text, results.annotation.<name>.text, solver_session.settings.results.annotation.<name>.font_name, results.annotation.<name>.font_name, solver_session.settings.results.annotation.<name>.font_size, results.annotation.<name>.font_size, solver_session.settings.results.annotation.<name>.font_weight, results.annotation.<name>.font_weight, solver_session.settings.results.annotation.<name>.font_slant, results.annotation.<name>.font_slant, solver_session.settings.results.annotation.<name>.font_color, results.annotation.<name>.font_color, solver_session.settings.results.annotation.<name>.append_quantity, results.annotation.<name>.append_quantity, solver_session.settings.results.annotation.<name>.number_format, results.annotation.<name>.number_format, solver_session.settings.results.annotation.<name>.position, results.annotation.<name>.position
+
+.. _annotation_item:
+
+annotation_item
+===============
+
+.. _annotation_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`annotation <annotation>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.annotation_item
+
+.. rubric:: Attributes
+
+========================================   ===================================================================================================================================================
+
+Attribute                                                                                                                                                                              Summary
+
+========================================   ===================================================================================================================================================
+:ref:`append_quantity <append_quantity>`   Append the following values to the text: Date | Time | Version | Number of iterations | Number of timesteps | Flow time | <any defined expression>.
+
+:ref:`font_color <font_color>`                                                                                                                      Specifies the color of the displayed text.
+
+:ref:`font_name <font_name_1>`                                                                                                             Specifies the name of the font used in the display.
+
+:ref:`font_size <font_size_2>`                                                                                                                                        Specifies the font size.
+
+:ref:`font_slant <font_slant>`                                                                                                             Specifies whether the dislpayed text is italicized.
+
+:ref:`font_weight <font_weight>`                                                                                                                 Specifies whether the displayed text is bold.
+
+:ref:`name <name_51>`                                                                                                                               A suitable name for the annotation object.
+
+:ref:`number_format <number_format_2>`                                                           The number format and precision for the annotation text variable quantity (eg: %0.4e, %0.2f).
+
+:ref:`position <position_2>`                                                                                                  Specifies the annotation object position in the graphics window.
+
+:ref:`text <text_3>`                                                                                                                        Specifies the text that appears in the annotation.
+
+========================================   ===================================================================================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.annotation["name"].append_quantity = "None"  # one of: None, Date, Time, Version, No. of Iterations, No. of Timesteps, Flowtime
+   solver_session.settings.results.annotation["name"].font_color = "white"  # one of: white, black, red, darkRed, green, darkGreen, blue, darkBlue, cyan, darkCyan, magenta, darkMagenta, yellow, gray, darkGray
+   solver_session.settings.results.annotation["name"].font_name = "name"
+   solver_session.settings.results.annotation["name"].font_size = "6"  # one of: 6, 8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 48, 64
+   solver_session.settings.results.annotation["name"].font_slant = "Regular"  # one of: Regular, Italic
+   solver_session.settings.results.annotation["name"].font_weight = "Medium"  # one of: Medium, Bold
+   solver_session.settings.results.annotation["name"].name = "name"
+   solver_session.settings.results.annotation["name"].number_format = "name"
+   solver_session.settings.results.annotation["name"].position = ["name"]
+   solver_session.settings.results.annotation["name"].text = "name"
+

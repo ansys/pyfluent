@@ -1,0 +1,66 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.name, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.name, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.surfaces, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.surfaces, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.location, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.location, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal, design.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.name, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.name, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.surfaces, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.surfaces, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.location, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.location, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.distance, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.distance, solver_session.settings.design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.normal, design.parameterize_and_explore.design_conditions.definitions.bounded_by_plane.<name>.normal, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.name, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.name, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.surfaces, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.surfaces, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.location, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.location, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.distance, solver_session.settings.design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal, design.gradient_based.design_tool.design_conditions.definitions.bounded_by_plane.<name>.normal
+
+.. _bounded_by_plane_item:
+
+bounded_by_plane_item
+=====================
+
+.. _bounded_by_plane_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`parameterize_and_explore <parameterize_and_explore>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`design_tool <design_tool>`.\ :ref:`design_conditions <design_conditions>`.\ :ref:`definitions <definitions_2>`.\ :ref:`bounded_by_plane <bounded_by_plane>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.bounded_by_plane_item
+
+.. rubric:: Attributes
+
+============================   ===========================
+
+Attribute                                          Summary
+
+============================   ===========================
+:ref:`distance <distance_1>`   Plane distance from origin.
+
+:ref:`location <location_6>`                   The object.
+
+:ref:`name <name_5>`                   Name of the object.
+
+:ref:`normal <normal_5>`              Plane normal vector.
+
+:ref:`surfaces <surfaces_1>`                      Surface.
+
+============================   ===========================
+
+.. rubric:: Methods
+
+===========================   =========================
+
+Method                                          Summary
+
+===========================   =========================
+:ref:`display <display_18>`   Display design condition.
+
+===========================   =========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <bounded_by_plane_item_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].distance = 1.0
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].name = "name"
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].normal = [1.0]
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].surfaces = ["name"]
+
+   solver_session.settings.design.design_tool.design_conditions.definitions.bounded_by_plane["name"].display()
+

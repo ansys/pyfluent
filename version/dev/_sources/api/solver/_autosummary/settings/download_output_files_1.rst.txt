@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.download_output_files, parameter_workspace.parametric_studies.<name>.design_points.download_output_files
+
+.. _download_output_files_1:
+
+download_output_files
+=====================
+
+.. _download_output_files_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`design_points <design_points>`.\ :ref:`download_output_files <download_output_files_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.download_output_files_1
+
+.. rubric:: Arguments
+
+======================================   =====================
+
+Argument                                               Summary
+
+======================================   =====================
+:ref:`design_points <design_points_4>`   Design Point Name(s).
+
+======================================   =====================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.download_output_files(design_points=["name"])
+

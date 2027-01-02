@@ -1,0 +1,53 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrolyte_porous, setup.models.sofc.electrolyte_porous, solver_session.settings.setup.models.sofc.electrolyte_porous.anode_interface, setup.models.sofc.electrolyte_porous.anode_interface, solver_session.settings.setup.models.sofc.electrolyte_porous.anode_interface_locations, setup.models.sofc.electrolyte_porous.anode_interface_locations, solver_session.settings.setup.models.sofc.electrolyte_porous.cathode_interface, setup.models.sofc.electrolyte_porous.cathode_interface, solver_session.settings.setup.models.sofc.electrolyte_porous.cathode_interface_locations, setup.models.sofc.electrolyte_porous.cathode_interface_locations, solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface, setup.models.sofc.electrolyte_porous.tortuosity_interface, solver_session.settings.setup.models.sofc.electrolyte_porous.pore_size_interface, setup.models.sofc.electrolyte_porous.pore_size_interface
+
+.. _electrolyte_porous:
+
+electrolyte_porous
+==================
+
+.. _electrolyte_porous_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.electrolyte_porous
+
+.. rubric:: Attributes
+
+================================================================   ==================================================
+
+Attribute                                                                                                     Summary
+
+================================================================   ==================================================
+:ref:`anode_interface <anode_interface>`                             Anode electrode interfaces with the electrolyte.
+
+:ref:`anode_interface_locations <anode_interface_locations>`                                       The physics names.
+
+:ref:`cathode_interface <cathode_interface>`                       Cathode electrode interfaces with the electrolyte.
+
+:ref:`cathode_interface_locations <cathode_interface_locations>`                                   The physics names.
+
+:ref:`pore_size_interface <pore_size_interface>`                        Setup Knudsen diffusion zones and pore sizes.
+
+:ref:`tortuosity_interface <tortuosity_interface>`                                 Setup tortuosity zones and values.
+
+================================================================   ==================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrolyte_porous.anode_interface = ["name"]
+   solver_session.settings.setup.models.sofc.electrolyte_porous.anode_interface_locations = ["name"]
+   solver_session.settings.setup.models.sofc.electrolyte_porous.cathode_interface = ["name"]
+   solver_session.settings.setup.models.sofc.electrolyte_porous.cathode_interface_locations = ["name"]
+

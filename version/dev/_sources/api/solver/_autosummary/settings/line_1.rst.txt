@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.curves.<name>.line, results.graphics.pathline.<name>.curves.<name>.line, solver_session.settings.results.graphics.pathline.<name>.curves.<name>.line.pattern, results.graphics.pathline.<name>.curves.<name>.line.pattern, solver_session.settings.results.graphics.pathline.<name>.curves.<name>.line.weight, results.graphics.pathline.<name>.curves.<name>.line.weight, solver_session.settings.results.graphics.pathline.<name>.curves.<name>.line.color, results.graphics.pathline.<name>.curves.<name>.line.color, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.line, results.graphics.particle_track.<name>.curves.<name>.line, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.line.pattern, results.graphics.particle_track.<name>.curves.<name>.line.pattern, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.line.weight, results.graphics.particle_track.<name>.curves.<name>.line.weight, solver_session.settings.results.graphics.particle_track.<name>.curves.<name>.line.color, results.graphics.particle_track.<name>.curves.<name>.line.color, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.line, results.plot.xy_plot.<name>.curves.<name>.line, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.line.pattern, results.plot.xy_plot.<name>.curves.<name>.line.pattern, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.line.weight, results.plot.xy_plot.<name>.curves.<name>.line.weight, solver_session.settings.results.plot.xy_plot.<name>.curves.<name>.line.color, results.plot.xy_plot.<name>.curves.<name>.line.color
+
+.. _line_1:
+
+line
+====
+
+.. _line_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`line <line_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`line <line_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`curves <curves_1>`\ ``["name"]``.\ :ref:`line <line_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.line_1
+
+.. rubric:: Attributes
+
+==========================   ===============================================
+
+Attribute                                                            Summary
+
+==========================   ===============================================
+:ref:`color <color_8>`                 The display color for the curve line.
+
+:ref:`pattern <pattern_1>`         The line pattern for the specified curve.
+
+:ref:`weight <weight_5>`     The thickness of the line for the chosen curve.
+
+==========================   ===============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <line_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].line.color = "blue"  # one of: blue, brown, classic pink, copper, cyan, dark blue, dark gray, dark green, dark red, flush orange, foreground, grayish blue, green, lavender gray, light blue, light gray, light green, light red, light yellow, lime green, magenta, maroon, monte carlo green, orange, pink, red, salmon, scarlet red, silver, tan, teal, yellow
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].line.pattern = ""  # one of: , ----, - -, ...., -.-., -..-.., -..., -- -- , center, phantom
+   solver_session.settings.results.graphics.pathline["name"].curves["name"].line.weight = 1.0
+

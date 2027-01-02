@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.sensitivity_analysis.controls, design.sensitivity_analysis.controls, solver_session.settings.design.sensitivity_analysis.controls.advancement_controls, design.sensitivity_analysis.controls.advancement_controls, solver_session.settings.design.sensitivity_analysis.controls.stabilization, design.sensitivity_analysis.controls.stabilization
+
+.. _controls_2:
+
+controls
+========
+
+.. _controls_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`sensitivity_analysis <sensitivity_analysis>`.\ :ref:`controls <controls_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.controls_2
+
+.. rubric:: Attributes
+
+==================================================   ==========================================
+
+Attribute                                                                               Summary
+
+==================================================   ==========================================
+:ref:`advancement_controls <advancement_controls>`                 The adjoint controls object.
+
+:ref:`stabilization <stabilization_2>`               The adjoint stabilization controls object.
+
+==================================================   ==========================================
+

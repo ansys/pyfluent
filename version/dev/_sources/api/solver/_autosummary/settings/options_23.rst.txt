@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.options, results.plot.xy_plot.<name>.options, solver_session.settings.results.plot.xy_plot.<name>.options.node_values, results.plot.xy_plot.<name>.options.node_values, solver_session.settings.results.plot.xy_plot.<name>.options.position_on_x_axis, results.plot.xy_plot.<name>.options.position_on_x_axis, solver_session.settings.results.plot.xy_plot.<name>.options.position_on_y_axis, results.plot.xy_plot.<name>.options.position_on_y_axis
+
+.. _options_23:
+
+options
+=======
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _options_23_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`options <options_23>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.options_23
+
+.. rubric:: Attributes
+
+==============================================   ===========================
+
+Attribute                                                            Summary
+
+==============================================   ===========================
+:ref:`node_values <node_values_5>`                      'node_values' child.
+
+:ref:`position_on_x_axis <position_on_x_axis>`   'position_on_x_axis' child.
+
+:ref:`position_on_y_axis <position_on_y_axis>`   'position_on_y_axis' child.
+
+==============================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].options.node_values = True
+   solver_session.settings.results.plot.xy_plot["name"].options.position_on_x_axis = True
+   solver_session.settings.results.plot.xy_plot["name"].options.position_on_y_axis = True
+

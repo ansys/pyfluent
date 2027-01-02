@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer, solution.methods.multiphase_numerics.heat_mass_transfer, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.cavitation, solution.methods.multiphase_numerics.heat_mass_transfer.cavitation, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation, solution.methods.multiphase_numerics.heat_mass_transfer.evaporation_condensation, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.boiling, solution.methods.multiphase_numerics.heat_mass_transfer.boiling, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.area_density, solution.methods.multiphase_numerics.heat_mass_transfer.area_density, solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.alternative_energy_treatment, solution.methods.multiphase_numerics.heat_mass_transfer.alternative_energy_treatment
+
+.. _heat_mass_transfer_1:
+
+heat_mass_transfer
+==================
+
+.. _heat_mass_transfer_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`heat_mass_transfer <heat_mass_transfer_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.heat_mass_transfer_1
+
+.. rubric:: Attributes
+
+==================================================================   ========================================================================================
+
+Attribute                                                                                                                                             Summary
+
+==================================================================   ========================================================================================
+:ref:`alternative_energy_treatment <alternative_energy_treatment>`                          Alternative treatment of latent heat source due to mass transfer.
+
+:ref:`area_density <area_density_1>`                                                                                         Interfacial area density object.
+
+:ref:`boiling <boiling>`                                                                                                     Boiling advanced options object.
+
+:ref:`cavitation <cavitation>`                                       Enable/disable turbulent diffusion treatment between phases participating in cavitation.
+
+:ref:`evaporation_condensation <evaporation_condensation>`                                                  Evaporation-condensation advanced options object.
+
+==================================================================   ========================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.heat_mass_transfer.alternative_energy_treatment = True
+

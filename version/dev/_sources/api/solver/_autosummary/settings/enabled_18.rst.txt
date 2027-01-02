@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.enabled, setup.models.discrete_phase.numerics.high_res_tracking.enabled
+
+.. _enabled_18:
+
+enabled
+=======
+
+.. _enabled_18_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`numerics <numerics>`.\ :ref:`high_res_tracking <high_res_tracking>`.\ :ref:`enabled <enabled_18>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_18
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.numerics.high_res_tracking.enabled = True
+

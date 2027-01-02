@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.mesh.<name>.coloring.manual, results.graphics.mesh.<name>.coloring.manual, solver_session.settings.results.graphics.mesh.<name>.coloring.manual.faces, results.graphics.mesh.<name>.coloring.manual.faces, solver_session.settings.results.graphics.mesh.<name>.coloring.manual.edges, results.graphics.mesh.<name>.coloring.manual.edges, solver_session.settings.results.graphics.mesh.<name>.coloring.manual.nodes, results.graphics.mesh.<name>.coloring.manual.nodes, solver_session.settings.results.graphics.mesh.<name>.coloring.manual.material_color, results.graphics.mesh.<name>.coloring.manual.material_color
+
+.. _manual_1:
+
+manual
+======
+
+.. _manual_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`mesh <mesh_2>`\ ``["name"]``.\ :ref:`coloring <coloring>`.\ :ref:`manual <manual_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.manual_1
+
+.. rubric:: Attributes
+
+======================================   ============================================
+
+Attribute                                                                     Summary
+
+======================================   ============================================
+:ref:`edges <edges_2>`                                      The color for the edges..
+
+:ref:`faces <faces_2>`                                       The color for the faces.
+
+:ref:`material_color <material_color>`   The material type for the selected surfaces.
+
+:ref:`nodes <nodes_1>`                                               The nodes color.
+
+======================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.mesh["name"].coloring.manual.edges = "name"
+   solver_session.settings.results.graphics.mesh["name"].coloring.manual.faces = "name"
+   solver_session.settings.results.graphics.mesh["name"].coloring.manual.material_color = "name"
+   solver_session.settings.results.graphics.mesh["name"].coloring.manual.nodes = "name"
+

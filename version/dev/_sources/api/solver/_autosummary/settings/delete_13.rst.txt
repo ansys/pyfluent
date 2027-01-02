@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.animations.playback.delete, results.animations.playback.delete
+
+.. _delete_13:
+
+delete
+======
+
+.. _delete_13_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`animations <animations>`.\ :ref:`playback <playback>`.\ :ref:`delete <delete_13>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delete_13
+
+.. rubric:: Arguments
+
+================================   =============================================================
+
+Argument                                                                                 Summary
+
+================================   =============================================================
+:ref:`delete_all <delete_all_8>`   Yes: "Delete all animations", no: "Delete single animation.".
+
+:ref:`name <name_53>`                                                       Animation to delete.
+
+================================   =============================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.animations.playback.delete(delete_all=True, name="name")
+

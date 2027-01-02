@@ -1,0 +1,69 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.table_file_manager, file.table_file_manager, solver_session.settings.file.table_file_manager.rgp_saturation_properties, file.table_file_manager.rgp_saturation_properties
+
+.. _table_file_manager:
+
+table_file_manager
+==================
+
+.. _table_file_manager_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`table_file_manager <table_file_manager>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.table_file_manager
+
+.. rubric:: Attributes
+
+============================================================   ======================================================================================================================
+
+Attribute                                                                                                                                                                     Summary
+
+============================================================   ======================================================================================================================
+:ref:`rgp_saturation_properties <rgp_saturation_properties>`   RGP Material Saturation Properties Interface - Read and manage RGP material names for saturation property computation.
+
+============================================================   ======================================================================================================================
+
+.. rubric:: Methods
+
+====================================================   ====================================
+
+Method                                                                              Summary
+
+====================================================   ====================================
+:ref:`create_rgp_material <create_rgp_material>`       Create RGP material from table data.
+
+:ref:`display_table <display_table>`                                    Display table data.
+
+:ref:`read_matrix_data_file <read_matrix_data_file>`                 Read matrix data file.
+
+:ref:`read_rgp_file <read_rgp_file>`                                         Read RGP file.
+
+:ref:`read_table_file <read_table_file>`                          Read material table file.
+
+====================================================   ====================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.table_file_manager.rgp_saturation_properties = "name"
+
+   solver_session.settings.file.table_file_manager.create_rgp_material(material_name="name")
+
+   solver_session.settings.file.table_file_manager.display_table(table_id="name")
+
+   solver_session.settings.file.table_file_manager.read_matrix_data_file(file_name="data-file-name", component_name="name")
+
+   solver_session.settings.file.table_file_manager.read_rgp_file(file_name="file-name", component="name", table_name="name", save_in_case_file=True, create_update_rgp_material=True)
+
+   solver_session.settings.file.table_file_manager.read_table_file(file_name="file-name", save_in_case_file=True)
+

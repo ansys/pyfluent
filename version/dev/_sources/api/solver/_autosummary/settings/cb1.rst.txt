@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cb1, setup.models.turbulence.spalart_allmaras.coefficients.cb1
+
+.. _cb1:
+
+cb1
+===
+
+.. _cb1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`spalart_allmaras <spalart_allmaras>`.\ :ref:`coefficients <coefficients_2>`.\ :ref:`cb1 <cb1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cb1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.spalart_allmaras.coefficients.cb1 = 1.0
+

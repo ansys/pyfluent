@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus, setup.materials.solid.<name>.struct_youngs_modulus, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.option, setup.materials.solid.<name>.struct_youngs_modulus.option, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.value, setup.materials.solid.<name>.struct_youngs_modulus.value, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym, setup.materials.solid.<name>.struct_youngs_modulus.orthotropic_structure_ym, solver_session.settings.setup.materials.solid.<name>.struct_youngs_modulus.user_defined_function, setup.materials.solid.<name>.struct_youngs_modulus.user_defined_function
+
+.. _struct_youngs_modulus:
+
+struct_youngs_modulus
+=====================
+
+.. _struct_youngs_modulus_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`solid <solid>`\ ``["name"]``.\ :ref:`struct_youngs_modulus <struct_youngs_modulus>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.struct_youngs_modulus
+
+.. rubric:: Attributes
+
+==========================================================   ==============================================
+
+Attribute                                                                                           Summary
+
+==========================================================   ==============================================
+:ref:`option <option_47>`                                                         Material property method.
+
+:ref:`orthotropic_structure_ym <orthotropic_structure_ym>`   Orthotropic structure Youngs modulus settings.
+
+:ref:`user_defined_function <user_defined_function_1>`                      User-defined property function.
+
+:ref:`value <value_25>`                                              Constant or expression property value.
+
+==========================================================   ==============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.option = "name"
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.user_defined_function = "name"
+   solver_session.settings.setup.materials.solid["name"].struct_youngs_modulus.value = 1.0
+

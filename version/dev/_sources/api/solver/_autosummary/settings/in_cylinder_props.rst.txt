@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props, setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props.lift_stroke, setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props.lift_stroke, solver_session.settings.setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props.axis, setup.dynamic_mesh.dynamic_zones.<name>.motion.in_cylinder_props.axis
+
+.. _in_cylinder_props:
+
+in_cylinder_props
+=================
+
+.. _in_cylinder_props_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`dynamic_zones <dynamic_zones>`\ ``["name"]``.\ :ref:`motion <motion>`.\ :ref:`in_cylinder_props <in_cylinder_props>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.in_cylinder_props
+
+.. rubric:: Attributes
+
+================================   ====================
+
+Attribute                                       Summary
+
+================================   ====================
+:ref:`axis <axis_8>`                      'axis' child.
+
+:ref:`lift_stroke <lift_stroke>`   'lift_stroke' child.
+
+================================   ====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.in_cylinder_props.axis = [1.0]
+   solver_session.settings.setup.dynamic_mesh.dynamic_zones["name"].motion.in_cylinder_props.lift_stroke = 1.0
+

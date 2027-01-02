@@ -1,0 +1,64 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.p_v_controls, solution.controls.p_v_controls, solver_session.settings.solution.controls.p_v_controls.skewness_correction_itr_count, solution.controls.p_v_controls.skewness_correction_itr_count, solver_session.settings.solution.controls.p_v_controls.neighbor_correction_itr_count, solution.controls.p_v_controls.neighbor_correction_itr_count, solver_session.settings.solution.controls.p_v_controls.skewness_neighbor_coupling, solution.controls.p_v_controls.skewness_neighbor_coupling, solver_session.settings.solution.controls.p_v_controls.vof_correction_itr_count, solution.controls.p_v_controls.vof_correction_itr_count, solver_session.settings.solution.controls.p_v_controls.flow_courant_number, solution.controls.p_v_controls.flow_courant_number, solver_session.settings.solution.controls.p_v_controls.volume_fraction_courant_number, solution.controls.p_v_controls.volume_fraction_courant_number, solver_session.settings.solution.controls.p_v_controls.explicit_pressure_under_relaxation, solution.controls.p_v_controls.explicit_pressure_under_relaxation, solver_session.settings.solution.controls.p_v_controls.explicit_momentum_under_relaxation, solution.controls.p_v_controls.explicit_momentum_under_relaxation, solver_session.settings.solution.controls.p_v_controls.explicit_volume_fraction_under_relaxation, solution.controls.p_v_controls.explicit_volume_fraction_under_relaxation
+
+.. _p_v_controls:
+
+p_v_controls
+============
+
+.. _p_v_controls_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`p_v_controls <p_v_controls>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.p_v_controls
+
+.. rubric:: Attributes
+
+============================================================================================   ==========================================
+
+Attribute                                                                                                                         Summary
+
+============================================================================================   ==========================================
+:ref:`explicit_momentum_under_relaxation <explicit_momentum_under_relaxation>`                        Explicit momentum under-relaxation.
+
+:ref:`explicit_pressure_under_relaxation <explicit_pressure_under_relaxation>`                        Explicit pressure under-relaxation.
+
+:ref:`explicit_volume_fraction_under_relaxation <explicit_volume_fraction_under_relaxation>`   Explicit volume fraction under-relaxation.
+
+:ref:`flow_courant_number <flow_courant_number>`                                                                     Flow Courant number.
+
+:ref:`neighbor_correction_itr_count <neighbor_correction_itr_count_1>`                                Iterations for neighbor correction.
+
+:ref:`skewness_correction_itr_count <skewness_correction_itr_count_1>`                                Iterations for skewness correction.
+
+:ref:`skewness_neighbor_coupling <skewness_neighbor_coupling_2>`                                             Skewness-Neighbor Coupling?.
+
+:ref:`vof_correction_itr_count <vof_correction_itr_count>`                                                 Iterations for vof correction.
+
+:ref:`volume_fraction_courant_number <volume_fraction_courant_number>`                                    Volume fraction Courant number.
+
+============================================================================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.p_v_controls.explicit_momentum_under_relaxation = 1.0
+   solver_session.settings.solution.controls.p_v_controls.explicit_pressure_under_relaxation = 1.0
+   solver_session.settings.solution.controls.p_v_controls.explicit_volume_fraction_under_relaxation = 1.0
+   solver_session.settings.solution.controls.p_v_controls.flow_courant_number = 1.0
+   solver_session.settings.solution.controls.p_v_controls.neighbor_correction_itr_count = 1
+   solver_session.settings.solution.controls.p_v_controls.skewness_correction_itr_count = 1
+   solver_session.settings.solution.controls.p_v_controls.skewness_neighbor_coupling = True
+   solver_session.settings.solution.controls.p_v_controls.vof_correction_itr_count = 1
+   solver_session.settings.solution.controls.p_v_controls.volume_fraction_courant_number = 1.0
+

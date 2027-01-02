@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics, setup.physics, solver_session.settings.setup.physics.volumes, setup.physics.volumes, solver_session.settings.setup.physics.boundaries, setup.physics.boundaries, solver_session.settings.setup.physics.interfaces, setup.physics.interfaces
+
+.. _physics_1:
+
+physics
+=======
+
+.. _physics_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.physics_1
+
+.. rubric:: Attributes
+
+==============================   ===============================================
+
+Attribute                                                                Summary
+
+==============================   ===============================================
+:ref:`boundaries <boundaries>`   Defines physics boundaries for a volume region.
+
+:ref:`interfaces <interfaces>`                    Physics interface definitions.
+
+:ref:`volumes <volumes>`                                    Volumes definitions.
+
+==============================   ===============================================
+
+.. rubric:: Methods
+
+==========================================   =================================
+
+Method                                                                 Summary
+
+==========================================   =================================
+:ref:`restore_topology <restore_topology>`   Set the state of physics objects.
+
+==========================================   =================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.restore_topology(state="name")
+

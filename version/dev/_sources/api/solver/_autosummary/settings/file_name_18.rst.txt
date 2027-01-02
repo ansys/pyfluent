@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _file_name_18:
+
+file_name
+=========
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_name_18
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.ecm_model_settings.write_all_data_table(enabled=True, file_name="data-file-name")
+

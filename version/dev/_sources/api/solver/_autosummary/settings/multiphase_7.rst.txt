@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.multiphase, setup.physics.boundaries.mass_flow_outlet.<name>.multiphase, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.slip_velocity_specification, setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.slip_velocity_specification, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.phase_velocity_ratio, setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.phase_velocity_ratio, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.volume_fraction, setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.volume_fraction, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.granular_temperature, setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.granular_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.interfacial_area_concentration, setup.physics.boundaries.mass_flow_outlet.<name>.multiphase.interfacial_area_concentration, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.slip_velocity_specification, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.slip_velocity_specification, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.phase_velocity_ratio, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.phase_velocity_ratio, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.volume_fraction, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.volume_fraction, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.granular_temperature, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.granular_temperature, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.interfacial_area_concentration, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.multiphase.interfacial_area_concentration, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.slip_velocity_specification, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.slip_velocity_specification, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.phase_velocity_ratio, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.phase_velocity_ratio, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.volume_fraction, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.volume_fraction, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.granular_temperature, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.granular_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.interfacial_area_concentration, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.multiphase.interfacial_area_concentration, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.multiphase, setup.boundary_conditions.mass_flow_outlet.<name>.multiphase, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.slip_velocity_specification, setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.slip_velocity_specification, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.phase_velocity_ratio, setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.phase_velocity_ratio, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.volume_fraction, setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.volume_fraction, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.granular_temperature, setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.granular_temperature, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.interfacial_area_concentration, setup.boundary_conditions.mass_flow_outlet.<name>.multiphase.interfacial_area_concentration
+
+.. _multiphase_7:
+
+multiphase
+==========
+
+.. _multiphase_7_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`multiphase <multiphase_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`multiphase <multiphase_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`multiphase <multiphase_7>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`multiphase <multiphase_7>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.multiphase_7
+
+.. rubric:: Attributes
+
+======================================================================   ===================================
+
+Attribute                                                                                            Summary
+
+======================================================================   ===================================
+:ref:`granular_temperature <granular_temperature>`                                     Granular temperature.
+
+:ref:`interfacial_area_concentration <interfacial_area_concentration>`       Interfacial area concentration.
+
+:ref:`phase_velocity_ratio <phase_velocity_ratio>`                                    Phase Velocity Ratio .
+
+:ref:`slip_velocity_specification <slip_velocity_specification>`         Slip Velocity Specification Method.
+
+:ref:`volume_fraction <volume_fraction>`                                                    Volume Fraction.
+
+======================================================================   ===================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <multiphase_7_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].multiphase.slip_velocity_specification = "Velocity Ratio"  # one of: Velocity Ratio, Volume Fraction
+

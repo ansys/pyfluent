@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flow_specification, setup.physics.boundaries.mass_flow_outlet.<name>.momentum.mass_flow_specification, solver_session.settings.setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, setup.physics.boundaries.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, setup.boundary_conditions.mass_flow_outlet.<name>.phase.<name>.momentum.mass_flow_specification, solver_session.settings.setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flow_specification, setup.boundary_conditions.mass_flow_outlet.<name>.momentum.mass_flow_specification
+
+.. _mass_flow_specification_1:
+
+mass_flow_specification
+=======================
+
+.. _mass_flow_specification_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`mass_flow_specification <mass_flow_specification_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`mass_flow_outlet <mass_flow_outlet>`\ ``["name"]``.\ :ref:`phase <phase_14>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`mass_flow_specification <mass_flow_specification_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`phase <phase_38>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`mass_flow_specification <mass_flow_specification_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`mass_flow_outlet <mass_flow_outlet_1>`\ ``["name"]``.\ :ref:`momentum <momentum_5>`.\ :ref:`mass_flow_specification <mass_flow_specification_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mass_flow_specification_1
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <mass_flow_specification_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.mass_flow_outlet["name"].momentum.mass_flow_specification = "Mass Flow Rate"  # one of: Mass Flow Rate, Mass Flux, Mass Flux with Average Mass Flux, Exit Corrected Mass Flow Rate
+

@@ -1,0 +1,62 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.expert, solution.controls.advanced.expert, solver_session.settings.solution.controls.advanced.expert.spatial_discretization_limiter, solution.controls.advanced.expert.spatial_discretization_limiter, solver_session.settings.solution.controls.advanced.expert.pseudo_time_method_usage, solution.controls.advanced.expert.pseudo_time_method_usage, solver_session.settings.solution.controls.advanced.expert.linearized_mass_transfer_udf, solution.controls.advanced.expert.linearized_mass_transfer_udf, solver_session.settings.solution.controls.advanced.expert.singhal_cavitation_model, solution.controls.advanced.expert.singhal_cavitation_model, solver_session.settings.solution.controls.advanced.expert.wall_temp_alternate_formulation, solution.controls.advanced.expert.wall_temp_alternate_formulation, solver_session.settings.solution.controls.advanced.expert.save_cell_residuals, solution.controls.advanced.expert.save_cell_residuals, solver_session.settings.solution.controls.advanced.expert.keep_temporary_memory, solution.controls.advanced.expert.keep_temporary_memory, solver_session.settings.solution.controls.advanced.expert.allow_all_disc_schemes, solution.controls.advanced.expert.allow_all_disc_schemes, solver_session.settings.solution.controls.advanced.expert.explicit_under_relaxation_value, solution.controls.advanced.expert.explicit_under_relaxation_value
+
+.. _expert_13:
+
+expert
+======
+
+.. _expert_13_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`expert <expert_13>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.expert_13
+
+.. rubric:: Attributes
+
+========================================================================   ==================================================================
+
+Attribute                                                                                                                             Summary
+
+========================================================================   ==================================================================
+:ref:`allow_all_disc_schemes <allow_all_disc_schemes>`                     Enable/disable selection of all applicable discretization schemes.
+
+:ref:`explicit_under_relaxation_value <explicit_under_relaxation_value>`                                     Explicit under-relaxation value.
+
+:ref:`keep_temporary_memory <keep_temporary_memory>`                                                    Retention of temporary solver memory.
+
+:ref:`linearized_mass_transfer_udf <linearized_mass_transfer_udf>`          Enable/disable linearized mass transfer UDF for multiphase flows.
+
+:ref:`pseudo_time_method_usage <pseudo_time_method_usage>`                                         Pseudo time method expert settings object.
+
+:ref:`save_cell_residuals <save_cell_residuals>`                                                   Retain cell residuals for post-processing.
+
+:ref:`singhal_cavitation_model <singhal_cavitation_model>`                                     Enable/disable Singhal-et-al cavitation model.
+
+:ref:`spatial_discretization_limiter <spatial_discretization_limiter>`                                          The slope limiter set object.
+
+:ref:`wall_temp_alternate_formulation <wall_temp_alternate_formulation>`          Enable/disable alternate formulation for wall temperatures.
+
+========================================================================   ==================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.expert.allow_all_disc_schemes = True
+   solver_session.settings.solution.controls.advanced.expert.explicit_under_relaxation_value = 1.0
+   solver_session.settings.solution.controls.advanced.expert.keep_temporary_memory = True
+   solver_session.settings.solution.controls.advanced.expert.linearized_mass_transfer_udf = True
+   solver_session.settings.solution.controls.advanced.expert.save_cell_residuals = True
+   solver_session.settings.solution.controls.advanced.expert.singhal_cavitation_model = True
+   solver_session.settings.solution.controls.advanced.expert.wall_temp_alternate_formulation = True
+

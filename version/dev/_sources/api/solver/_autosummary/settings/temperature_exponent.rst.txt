@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.fluid.<name>.viscosity.power_law.temperature_exponent, setup.materials.fluid.<name>.viscosity.power_law.temperature_exponent, solver_session.settings.setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.temperature_exponent, setup.materials.mixture.<name>.species.volumetric_species.<name>.viscosity.power_law.temperature_exponent, solver_session.settings.setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.temperature_exponent, setup.materials.mixture.<name>.species.material.<name>.viscosity.power_law.temperature_exponent, solver_session.settings.setup.materials.mixture.<name>.viscosity.power_law.temperature_exponent, setup.materials.mixture.<name>.viscosity.power_law.temperature_exponent
+
+.. _temperature_exponent:
+
+temperature_exponent
+====================
+
+.. _temperature_exponent_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`fluid <fluid>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`.\ :ref:`temperature_exponent <temperature_exponent>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`volumetric_species <volumetric_species>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`.\ :ref:`temperature_exponent <temperature_exponent>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`species <species_6>`.\ :ref:`material <material_4>`\ ``["name"]``.\ :ref:`viscosity <viscosity>`.\ :ref:`power_law <power_law>`.\ :ref:`temperature_exponent <temperature_exponent>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`mixture <mixture>`\ ``["name"]``.\ :ref:`viscosity <viscosity_1>`.\ :ref:`power_law <power_law>`.\ :ref:`temperature_exponent <temperature_exponent>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.temperature_exponent
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <temperature_exponent_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.fluid["name"].viscosity.power_law.temperature_exponent = 1.0
+

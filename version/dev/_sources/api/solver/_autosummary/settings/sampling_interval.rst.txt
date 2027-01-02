@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.data_sampling.sampling_interval, solution.run_calculation.data_sampling.sampling_interval
+
+.. _sampling_interval:
+
+sampling_interval
+=================
+
+.. _sampling_interval_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`data_sampling <data_sampling>`.\ :ref:`sampling_interval <sampling_interval>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.sampling_interval
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.data_sampling.sampling_interval = 1
+

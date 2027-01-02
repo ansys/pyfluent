@@ -1,0 +1,26 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _ref_acoustic_pressure:
+
+ref_acoustic_pressure
+=====================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ref_acoustic_pressure
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # process_options: one of: Process Receiver, Process File Data
+   # plot: one of: FFT, Input Signal, None
+   # write: one of: Write FFT to File, Write FFT to Simulation Report, Write Input Signal
+   # fft_x_func: one of: frequency, strouhal-number, frequency-index, octave-band-full, one-third-full
+   # fft_y_func: one of: power-spectral-density, magnitude, db-sound-pressure-level, db-magnitude, a-weighted, b-weighted, c-weighted
+   # window: one of: none, hamming, hanning, bartlett, blackman
+   solver_session.settings.results.plot.fft(process_options="Process Receiver", receiver="name", filename="file-name", x_var="name", y_var="name", plot="FFT", write="Write FFT to File", output_filename="file-name", acoustics_analysis=True, ref_acoustic_pressure=1.0, fft_x_func="frequency", fft_y_func="power-spectral-density", modify_input_signal=True, window="none", subtract_mean=True, clip_to_range=True, x_axis_range=[1.0], signal_stat=[1.0], title="name", x_label="name", y_label="name")
+

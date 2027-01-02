@@ -1,0 +1,14 @@
+:orphan:
+
+.. _ref_solver_settings_classes:
+
+Direct-access settings classes
+==============================
+
+.. automodule:: ansys.fluent.core.solver
+    :members:
+    :show-inheritance:
+    :undoc-members:
+    :exclude-members: __weakref__, __dict__, using, Solver, SolverAero, SolverIcing, SolverLite, PrePost
+    :special-members: __init__, __new__
+    :autosummary:

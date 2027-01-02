@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.vof_numerics.unstructured_var_presto_scheme, solution.methods.vof_numerics.unstructured_var_presto_scheme
+
+.. _unstructured_var_presto_scheme:
+
+unstructured_var_presto_scheme
+==============================
+
+.. _unstructured_var_presto_scheme_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`vof_numerics <vof_numerics>`.\ :ref:`unstructured_var_presto_scheme <unstructured_var_presto_scheme>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.unstructured_var_presto_scheme
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.vof_numerics.unstructured_var_presto_scheme = True
+

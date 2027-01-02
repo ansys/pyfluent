@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans, setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.option, setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.option, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.value, setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.value, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.profile_name, setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.profile_name, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.field_name, setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.field_name, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.udf, setup.physics.boundaries.porous_jump.<name>.porous_jump.ir_trans.udf, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.option, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.option, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.value, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.value, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.profile_name, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.profile_name, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.field_name, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.field_name, solver_session.settings.setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.udf, setup.physics.boundaries.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.udf, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.option, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.option, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.value, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.value, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.profile_name, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.profile_name, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.field_name, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.field_name, solver_session.settings.setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.udf, setup.physics.interfaces.<name>.porous_jump_settings.porous_jump.ir_trans.udf, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans, setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.option, setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.option, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.value, setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.value, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.profile_name, setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.profile_name, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.field_name, setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.field_name, solver_session.settings.setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.udf, setup.physics.interfaces.<name>.radiator_settings.porous_jump.ir_trans.udf, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.option, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.option, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.value, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.value, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.profile_name, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.profile_name, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.field_name, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.field_name, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.udf, setup.boundary_conditions.porous_jump.<name>.phase.<name>.porous_jump.ir_trans.udf, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans, setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.option, setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.option, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.value, setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.value, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.profile_name, setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.profile_name, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.field_name, setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.field_name, solver_session.settings.setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.udf, setup.boundary_conditions.porous_jump.<name>.porous_jump.ir_trans.udf
+
+.. _ir_trans:
+
+ir_trans
+========
+
+.. _ir_trans_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`porous_jump <porous_jump>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`ir_trans <ir_trans>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`porous_jump <porous_jump>`\ ``["name"]``.\ :ref:`phase <phase_20>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`ir_trans <ir_trans>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`porous_jump_settings <porous_jump_settings>`.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`ir_trans <ir_trans>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`interfaces <interfaces>`\ ``["name"]``.\ :ref:`radiator_settings <radiator_settings>`.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`ir_trans <ir_trans>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`porous_jump <porous_jump_2>`\ ``["name"]``.\ :ref:`phase <phase_44>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`ir_trans <ir_trans>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`porous_jump <porous_jump_2>`\ ``["name"]``.\ :ref:`porous_jump <porous_jump_1>`.\ :ref:`ir_trans <ir_trans>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.ir_trans
+
+.. rubric:: Attributes
+
+==================================   ===========================================
+
+Attribute                                                                Summary
+
+==================================   ===========================================
+:ref:`field_name <field_name>`                            The name of the field.
+
+:ref:`option <option_53>`            How the boundary condition will be defined.
+
+:ref:`profile_name <profile_name>`                      The name of the profile.
+
+:ref:`udf <udf>`                          The name of the user-defined function.
+
+:ref:`value <value_26>`                         Value as constant or expression.
+
+==================================   ===========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <ir_trans_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.porous_jump["name"].porous_jump.ir_trans.field_name = "name"
+   solver_session.settings.setup.physics.boundaries.porous_jump["name"].porous_jump.ir_trans.option = "value"  # one of: value, profile, udf, none, no-file
+   solver_session.settings.setup.physics.boundaries.porous_jump["name"].porous_jump.ir_trans.profile_name = "name"
+   solver_session.settings.setup.physics.boundaries.porous_jump["name"].porous_jump.ir_trans.udf = "name"
+   solver_session.settings.setup.physics.boundaries.porous_jump["name"].porous_jump.ir_trans.value = 1.0
+

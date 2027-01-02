@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.plot.enabled, results.graphics.pathline.<name>.plot.enabled, solver_session.settings.results.graphics.particle_track.<name>.plot.enabled, results.graphics.particle_track.<name>.plot.enabled
+
+.. _enabled_78:
+
+enabled
+=======
+
+.. _enabled_78_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`plot <plot_6>`.\ :ref:`enabled <enabled_78>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`plot <plot_6>`.\ :ref:`enabled <enabled_78>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.enabled_78
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <enabled_78_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].plot.enabled = True
+

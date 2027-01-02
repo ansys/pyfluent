@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor, solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.courant_number_reduction, solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.courant_number_reduction, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.correction_reduction, solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.correction_reduction, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.correction_smoothing, solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.correction_smoothing, solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.species_correction_reduction, solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.species_correction_reduction
+
+.. _relaxation_factor_5:
+
+relaxation_factor
+=================
+
+.. _relaxation_factor_5_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`advanced <advanced_5>`.\ :ref:`multi_grid <multi_grid>`.\ :ref:`fas_mg_controls <fas_mg_controls>`.\ :ref:`relaxation_factor <relaxation_factor_5>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.relaxation_factor_5
+
+.. rubric:: Attributes
+
+==================================================================   ============================================
+
+Attribute                                                                                                 Summary
+
+==================================================================   ============================================
+:ref:`correction_reduction <correction_reduction>`                                  Correction relaxation factor.
+
+:ref:`correction_smoothing <correction_smoothing>`                                   Correction smoothing factor.
+
+:ref:`courant_number_reduction <courant_number_reduction>`           Coarse-grid Courant number reduction factor.
+
+:ref:`species_correction_reduction <species_correction_reduction>`                     Species relaxation factor.
+
+==================================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.correction_reduction = 1.0
+   solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.correction_smoothing = 1.0
+   solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.courant_number_reduction = 1.0
+   solver_session.settings.solution.controls.advanced.multi_grid.fas_mg_controls.relaxation_factor.species_correction_reduction = 1.0
+

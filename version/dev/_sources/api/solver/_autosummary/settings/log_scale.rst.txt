@@ -1,0 +1,38 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.axes.x.log_scale, solution.monitor.residual.axes.x.log_scale, solver_session.settings.solution.monitor.residual.axes.y.log_scale, solution.monitor.residual.axes.y.log_scale, solver_session.settings.solution.monitor.report_plots.<name>.axes.x.log_scale, solution.monitor.report_plots.<name>.axes.x.log_scale, solver_session.settings.solution.monitor.report_plots.<name>.axes.y.log_scale, solution.monitor.report_plots.<name>.axes.y.log_scale, solver_session.settings.results.plot.histogram.axes.x.log_scale, results.plot.histogram.axes.x.log_scale, solver_session.settings.results.plot.histogram.axes.y.log_scale, results.plot.histogram.axes.y.log_scale, solver_session.settings.results.plot.cumulative_plot.<name>.axes.x.log_scale, results.plot.cumulative_plot.<name>.axes.x.log_scale, solver_session.settings.results.plot.cumulative_plot.<name>.axes.y.log_scale, results.plot.cumulative_plot.<name>.axes.y.log_scale, solver_session.settings.results.plot.solution_plot.axes.x.log_scale, results.plot.solution_plot.axes.x.log_scale, solver_session.settings.results.plot.solution_plot.axes.y.log_scale, results.plot.solution_plot.axes.y.log_scale, solver_session.settings.results.plot.plot.axes.x.log_scale, results.plot.plot.axes.x.log_scale, solver_session.settings.results.plot.plot.axes.y.log_scale, results.plot.plot.axes.y.log_scale, solver_session.settings.results.plot.plot_from_file.axes.x.log_scale, results.plot.plot_from_file.axes.x.log_scale, solver_session.settings.results.plot.plot_from_file.axes.y.log_scale, results.plot.plot_from_file.axes.y.log_scale, solver_session.settings.results.plot.plot_from_file_list.axes.x.log_scale, results.plot.plot_from_file_list.axes.x.log_scale, solver_session.settings.results.plot.plot_from_file_list.axes.y.log_scale, results.plot.plot_from_file_list.axes.y.log_scale, solver_session.settings.results.plot.profile_data.axes.x.log_scale, results.plot.profile_data.axes.x.log_scale, solver_session.settings.results.plot.profile_data.axes.y.log_scale, results.plot.profile_data.axes.y.log_scale, solver_session.settings.results.plot.interpolated_data.axes.x.log_scale, results.plot.interpolated_data.axes.x.log_scale, solver_session.settings.results.plot.interpolated_data.axes.y.log_scale, results.plot.interpolated_data.axes.y.log_scale
+
+.. _log_scale:
+
+log_scale
+=========
+
+.. _log_scale_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`.\ :ref:`x <x_7>`.\ :ref:`log_scale <log_scale>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`axes <axes>`.\ :ref:`y <y_7>`.\ :ref:`log_scale <log_scale>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.log_scale
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <log_scale_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.axes.x.log_scale = True
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.combusting_particle.<name>.combustible_fraction, setup.materials.combusting_particle.<name>.combustible_fraction, solver_session.settings.setup.materials.combusting_particle.<name>.combustible_fraction.option, setup.materials.combusting_particle.<name>.combustible_fraction.option, solver_session.settings.setup.materials.combusting_particle.<name>.combustible_fraction.value, setup.materials.combusting_particle.<name>.combustible_fraction.value
+
+.. _combustible_fraction:
+
+combustible_fraction
+====================
+
+.. _combustible_fraction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`combusting_particle <combusting_particle>`\ ``["name"]``.\ :ref:`combustible_fraction <combustible_fraction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.combustible_fraction
+
+.. rubric:: Attributes
+
+=========================   ======================================
+
+Attribute                                                  Summary
+
+=========================   ======================================
+:ref:`option <option_47>`                Material property method.
+
+:ref:`value <value_25>`     Constant or expression property value.
+
+=========================   ======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.combusting_particle["name"].combustible_fraction.option = "name"
+   solver_session.settings.setup.materials.combusting_particle["name"].combustible_fraction.value = 1.0
+

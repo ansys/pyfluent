@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_option.option_settings.voltage_correction_urf, setup.models.battery.solution_option.option_settings.voltage_correction_urf
+
+.. _voltage_correction_urf:
+
+voltage_correction_urf
+======================
+
+.. _voltage_correction_urf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_option <solution_option>`.\ :ref:`option_settings <option_settings>`.\ :ref:`voltage_correction_urf <voltage_correction_urf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.voltage_correction_urf
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.solution_option.option_settings.voltage_correction_urf = 1.0
+

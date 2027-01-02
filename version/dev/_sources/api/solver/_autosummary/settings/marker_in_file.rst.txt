@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.monitor.residual.curves.<name>.marker_in_file, solution.monitor.residual.curves.<name>.marker_in_file, solver_session.settings.solution.monitor.residual.curves.<name>.marker_in_file.symbol, solution.monitor.residual.curves.<name>.marker_in_file.symbol, solver_session.settings.solution.monitor.residual.curves.<name>.marker_in_file.size, solution.monitor.residual.curves.<name>.marker_in_file.size, solver_session.settings.solution.monitor.residual.curves.<name>.marker_in_file.color, solution.monitor.residual.curves.<name>.marker_in_file.color, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker_in_file, solution.monitor.report_plots.<name>.curves.<name>.marker_in_file, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.symbol, solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.symbol, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.size, solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.size, solver_session.settings.solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.color, solution.monitor.report_plots.<name>.curves.<name>.marker_in_file.color, solver_session.settings.results.plot.histogram.curves.marker_in_file, results.plot.histogram.curves.marker_in_file, solver_session.settings.results.plot.histogram.curves.marker_in_file.symbol, results.plot.histogram.curves.marker_in_file.symbol, solver_session.settings.results.plot.histogram.curves.marker_in_file.size, results.plot.histogram.curves.marker_in_file.size, solver_session.settings.results.plot.histogram.curves.marker_in_file.color, results.plot.histogram.curves.marker_in_file.color, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker_in_file, results.plot.cumulative_plot.<name>.curves.marker_in_file, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker_in_file.symbol, results.plot.cumulative_plot.<name>.curves.marker_in_file.symbol, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker_in_file.size, results.plot.cumulative_plot.<name>.curves.marker_in_file.size, solver_session.settings.results.plot.cumulative_plot.<name>.curves.marker_in_file.color, results.plot.cumulative_plot.<name>.curves.marker_in_file.color, solver_session.settings.results.plot.solution_plot.curves.<name>.marker_in_file, results.plot.solution_plot.curves.<name>.marker_in_file, solver_session.settings.results.plot.solution_plot.curves.<name>.marker_in_file.symbol, results.plot.solution_plot.curves.<name>.marker_in_file.symbol, solver_session.settings.results.plot.solution_plot.curves.<name>.marker_in_file.size, results.plot.solution_plot.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.solution_plot.curves.<name>.marker_in_file.color, results.plot.solution_plot.curves.<name>.marker_in_file.color, solver_session.settings.results.plot.plot.curves.<name>.marker_in_file, results.plot.plot.curves.<name>.marker_in_file, solver_session.settings.results.plot.plot.curves.<name>.marker_in_file.symbol, results.plot.plot.curves.<name>.marker_in_file.symbol, solver_session.settings.results.plot.plot.curves.<name>.marker_in_file.size, results.plot.plot.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.plot.curves.<name>.marker_in_file.color, results.plot.plot.curves.<name>.marker_in_file.color, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker_in_file, results.plot.plot_from_file.curves.<name>.marker_in_file, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker_in_file.symbol, results.plot.plot_from_file.curves.<name>.marker_in_file.symbol, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker_in_file.size, results.plot.plot_from_file.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.plot_from_file.curves.<name>.marker_in_file.color, results.plot.plot_from_file.curves.<name>.marker_in_file.color, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker_in_file, results.plot.plot_from_file_list.curves.<name>.marker_in_file, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker_in_file.symbol, results.plot.plot_from_file_list.curves.<name>.marker_in_file.symbol, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker_in_file.size, results.plot.plot_from_file_list.curves.<name>.marker_in_file.size, solver_session.settings.results.plot.plot_from_file_list.curves.<name>.marker_in_file.color, results.plot.plot_from_file_list.curves.<name>.marker_in_file.color, solver_session.settings.results.plot.profile_data.curves.marker_in_file, results.plot.profile_data.curves.marker_in_file, solver_session.settings.results.plot.profile_data.curves.marker_in_file.symbol, results.plot.profile_data.curves.marker_in_file.symbol, solver_session.settings.results.plot.profile_data.curves.marker_in_file.size, results.plot.profile_data.curves.marker_in_file.size, solver_session.settings.results.plot.profile_data.curves.marker_in_file.color, results.plot.profile_data.curves.marker_in_file.color, solver_session.settings.results.plot.interpolated_data.curves.marker_in_file, results.plot.interpolated_data.curves.marker_in_file, solver_session.settings.results.plot.interpolated_data.curves.marker_in_file.symbol, results.plot.interpolated_data.curves.marker_in_file.symbol, solver_session.settings.results.plot.interpolated_data.curves.marker_in_file.size, results.plot.interpolated_data.curves.marker_in_file.size, solver_session.settings.results.plot.interpolated_data.curves.marker_in_file.color, results.plot.interpolated_data.curves.marker_in_file.color, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker_in_file, design.sensitivity_analysis.monitors.curves.<name>.marker_in_file, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.symbol, design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.symbol, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.size, design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.size, solver_session.settings.design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.color, design.sensitivity_analysis.monitors.curves.<name>.marker_in_file.color
+
+.. _marker_in_file:
+
+marker_in_file
+==============
+
+.. _marker_in_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`residual <residual>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`monitor <monitor>`.\ :ref:`report_plots <report_plots>`\ ``["name"]``.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`histogram <histogram>`.\ :ref:`curves <curves_2>`.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`cumulative_plot <cumulative_plot>`\ ``["name"]``.\ :ref:`curves <curves_2>`.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`solution_plot <solution_plot>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot <plot_7>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file <plot_from_file>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`plot_from_file_list <plot_from_file_list>`.\ :ref:`curves <curves>`\ ``["name"]``.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`profile_data <profile_data>`.\ :ref:`curves <curves_2>`.\ :ref:`marker_in_file <marker_in_file>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`interpolated_data <interpolated_data>`.\ :ref:`curves <curves_2>`.\ :ref:`marker_in_file <marker_in_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.marker_in_file
+
+.. rubric:: Attributes
+
+======================   ===================
+
+Attribute                            Summary
+
+======================   ===================
+:ref:`color <color_2>`    Data marker color.
+
+:ref:`size <size_1>`       Data marker size.
+
+:ref:`symbol <symbol>`   Data marker symbol.
+
+======================   ===================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <marker_in_file_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.monitor.residual.curves["name"].marker_in_file.color = "blue"  # one of: blue, brown, classic pink, copper, cyan, dark blue, dark gray, dark green, dark red, flush orange, foreground, grayish blue, green, lavender gray, light blue, light gray, light green, light red, light yellow, lime green, magenta, maroon, monte carlo green, orange, pink, red, salmon, scarlet red, silver, tan, teal, yellow
+   solver_session.settings.solution.monitor.residual.curves["name"].marker_in_file.size = 1.0
+   solver_session.settings.solution.monitor.residual.curves["name"].marker_in_file.symbol = "name"
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.anode.anode_gdl_zone.anode_gdl_c, setup.models.pemfc.anode.anode_gdl_zone.anode_gdl_c
+
+.. _anode_gdl_c:
+
+anode_gdl_c
+===========
+
+.. _anode_gdl_c_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`anode <anode_1>`.\ :ref:`anode_gdl_zone <anode_gdl_zone>`.\ :ref:`anode_gdl_c <anode_gdl_c>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.anode_gdl_c
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.anode.anode_gdl_zone.anode_gdl_c = 1.0
+

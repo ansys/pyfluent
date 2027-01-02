@@ -1,0 +1,32 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.solution_option, setup.models.battery.solution_option, solver_session.settings.setup.models.battery.solution_option.option_settings, setup.models.battery.solution_option.option_settings, solver_session.settings.setup.models.battery.solution_option.cell_clustering, setup.models.battery.solution_option.cell_clustering
+
+.. _solution_option:
+
+solution_option
+===============
+
+.. _solution_option_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`solution_option <solution_option>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.solution_option
+
+.. rubric:: Attributes
+
+========================================   ============================
+
+Attribute                                                       Summary
+
+========================================   ============================
+:ref:`cell_clustering <cell_clustering>`   Cell clustering information.
+
+:ref:`option_settings <option_settings>`       Solution option Setting.
+
+========================================   ============================
+

@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.parameters.update_interval, solution.run_calculation.parameters.update_interval
+
+.. _update_interval_3:
+
+update_interval
+===============
+
+.. _update_interval_3_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`parameters <parameters_9>`.\ :ref:`update_interval <update_interval_3>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.update_interval_3
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.parameters.update_interval = 1
+

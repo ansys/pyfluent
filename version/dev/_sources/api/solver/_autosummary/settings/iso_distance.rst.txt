@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.surfaces.transform_surface.<name>.iso_distance, results.surfaces.transform_surface.<name>.iso_distance
+
+.. _iso_distance:
+
+iso_distance
+============
+
+.. _iso_distance_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`surfaces <surfaces_10>`.\ :ref:`transform_surface <transform_surface>`\ ``["name"]``.\ :ref:`iso_distance <iso_distance>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.iso_distance
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.surfaces.transform_surface["name"].iso_distance = 1.0
+

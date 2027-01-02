@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation.abuse_rate_matrix, setup.models.battery.advanced_models.thermal_abuse_model.n_equation.abuse_rate_matrix
+
+.. _abuse_rate_matrix:
+
+abuse_rate_matrix
+=================
+
+.. _abuse_rate_matrix_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`advanced_models <advanced_models>`.\ :ref:`thermal_abuse_model <thermal_abuse_model>`.\ :ref:`n_equation <n_equation>`.\ :ref:`abuse_rate_matrix <abuse_rate_matrix>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.abuse_rate_matrix
+
+.. rubric:: Methods
+
+==========================================   ======================================
+
+Method                                                                      Summary
+
+==========================================   ======================================
+:ref:`list_properties <list_properties_2>`      List properties of selected object.
+
+:ref:`resize <resize>`                       Set number of objects for list-object.
+
+==========================================   ======================================
+
+.. rubric:: Items
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation.abuse_rate_matrix.list_properties(object_at=1)
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation.abuse_rate_matrix.resize(size=1)
+
+   solver_session.settings.setup.models.battery.advanced_models.thermal_abuse_model.n_equation.abuse_rate_matrix[0]
+

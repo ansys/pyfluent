@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.parametric_project.open, file.parametric_project.open
+
+.. _open:
+
+open
+====
+
+.. _open_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`parametric_project <parametric_project>`.\ :ref:`open <open>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.open
+
+.. rubric:: Arguments
+
+==============================================   ===========================================================================
+
+Argument                                                                                                             Summary
+
+==============================================   ===========================================================================
+:ref:`load_case <load_case>`                     Specifies whether to load the case file associated with the project or not.
+
+:ref:`project_file_name <project_file_name_1>`                                      The name of new parametric project file.
+
+==============================================   ===========================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.parametric_project.open(project_file_name="file-name", load_case=True)
+

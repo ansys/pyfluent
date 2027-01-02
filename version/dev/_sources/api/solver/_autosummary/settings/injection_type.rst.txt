@@ -1,0 +1,52 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type, setup.models.discrete_phase.injections.<name>.injection_type, solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type.option, setup.models.discrete_phase.injections.<name>.injection_type.option, solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type.cone_type, setup.models.discrete_phase.injections.<name>.injection_type.cone_type, solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type.mass_flux_distribution, setup.models.discrete_phase.injections.<name>.injection_type.mass_flux_distribution, solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type.inject_as_film, setup.models.discrete_phase.injections.<name>.injection_type.inject_as_film, solver_session.settings.setup.models.discrete_phase.injections.<name>.injection_type.file_name, setup.models.discrete_phase.injections.<name>.injection_type.file_name
+
+.. _injection_type:
+
+injection_type
+==============
+
+.. _injection_type_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`injection_type <injection_type>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.injection_type
+
+.. rubric:: Attributes
+
+======================================================   =============================================================================
+
+Attribute                                                                                                                      Summary
+
+======================================================   =============================================================================
+:ref:`cone_type <cone_type>`                                                                                               Cone Type:.
+
+:ref:`file_name <file_name_2_1>`                                                                                            File name.
+
+:ref:`inject_as_film <inject_as_film>`                                                                                Inject as film?.
+
+:ref:`mass_flux_distribution <mass_flux_distribution>`   Define the shape of the mass flux distribution across the cone cross section.
+
+:ref:`option <option_34>`                                                                                             Injection Type:.
+
+======================================================   =============================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].injection_type.cone_type = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].injection_type.file_name = "file-name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].injection_type.inject_as_film = True
+   solver_session.settings.setup.models.discrete_phase.injections["name"].injection_type.mass_flux_distribution = "name"
+   solver_session.settings.setup.models.discrete_phase.injections["name"].injection_type.option = "name"
+

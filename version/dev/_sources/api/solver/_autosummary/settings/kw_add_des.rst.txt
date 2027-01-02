@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.turbulence_expert.kw_add_des, setup.models.turbulence.turbulence_expert.kw_add_des
+
+.. _kw_add_des:
+
+kw_add_des
+==========
+
+.. _kw_add_des_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`turbulence_expert <turbulence_expert>`.\ :ref:`kw_add_des <kw_add_des>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.kw_add_des
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.turbulence_expert.kw_add_des = True
+

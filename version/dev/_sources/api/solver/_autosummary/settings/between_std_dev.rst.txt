@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.cell_registers.<name>.type.field_value.option.between_std_dev, solution.cell_registers.<name>.type.field_value.option.between_std_dev, solver_session.settings.solution.cell_registers.<name>.type.field_value.option.between_std_dev.lower, solution.cell_registers.<name>.type.field_value.option.between_std_dev.lower, solver_session.settings.solution.cell_registers.<name>.type.field_value.option.between_std_dev.upper, solution.cell_registers.<name>.type.field_value.option.between_std_dev.upper
+
+.. _between_std_dev:
+
+between_std_dev
+===============
+
+.. _between_std_dev_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`cell_registers <cell_registers>`\ ``["name"]``.\ :ref:`type <type_23>`.\ :ref:`field_value <field_value>`.\ :ref:`option <option_68>`.\ :ref:`between_std_dev <between_std_dev>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.between_std_dev
+
+.. rubric:: Attributes
+
+======================   =======================================
+
+Attribute                                                Summary
+
+======================   =======================================
+:ref:`lower <lower_1>`   The lower limit for standard deviation.
+
+:ref:`upper <upper_1>`   The upper limit for standard deviation.
+
+======================   =======================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.cell_registers["name"].type.field_value.option.between_std_dev.lower = 1.0
+   solver_session.settings.solution.cell_registers["name"].type.field_value.option.between_std_dev.upper = 1.0
+

@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.radiation.s2s.read_vf_file, setup.models.radiation.s2s.read_vf_file
+
+.. _read_vf_file:
+
+read_vf_file
+============
+
+.. _read_vf_file_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`radiation <radiation>`.\ :ref:`s2s <s2s>`.\ :ref:`read_vf_file <read_vf_file>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.read_vf_file
+
+.. rubric:: Arguments
+
+=================================   ===========================================
+
+Argument                                                                Summary
+
+=================================   ===========================================
+:ref:`file_name <file_name_1_23>`   Name of input file containing view factors.
+
+=================================   ===========================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.radiation.s2s.read_vf_file(file_name="file-name")
+

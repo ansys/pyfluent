@@ -1,0 +1,34 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling, solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling.coupled_vof, solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling.coupled_vof, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling.rhie_chow_flux, solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling.rhie_chow_flux, solver_session.settings.solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling.skewness_correction, solution.methods.multiphase_numerics.advanced_stability_controls.p_v_coupling.skewness_correction
+
+.. _p_v_coupling_1:
+
+p_v_coupling
+============
+
+.. _p_v_coupling_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`advanced_stability_controls <advanced_stability_controls>`.\ :ref:`p_v_coupling <p_v_coupling_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.p_v_coupling_1
+
+.. rubric:: Attributes
+
+================================================   ============================================================================================
+
+Attribute                                                                                                                               Summary
+
+================================================   ============================================================================================
+:ref:`coupled_vof <coupled_vof>`                                                                                Coupled VOF stability controls.
+
+:ref:`rhie_chow_flux <rhie_chow_flux>`             Enables Rhie-Chow interpolation to prevent pressure-velocity decoupling in multiphase flows.
+
+:ref:`skewness_correction <skewness_correction>`                             Skewness correction related stabiity controls for multiphase flow.
+
+================================================   ============================================================================================
+

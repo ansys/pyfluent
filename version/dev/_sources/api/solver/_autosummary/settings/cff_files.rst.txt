@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.cff_files, file.cff_files
+
+.. _cff_files:
+
+cff_files
+=========
+
+.. _cff_files_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`cff_files <cff_files>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.cff_files
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.file.cff_files = True
+

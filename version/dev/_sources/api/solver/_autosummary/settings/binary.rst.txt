@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _binary:
+
+binary
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.binary
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.species.partially_premixed_model_options.table.write_pdf_cmd(write_pdf_file="report.pdf", binary=True)
+

@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.pathline.<name>.plot.file_name, results.graphics.pathline.<name>.plot.file_name, solver_session.settings.results.graphics.particle_track.<name>.plot.file_name, results.graphics.particle_track.<name>.plot.file_name
+
+.. _file_name_30:
+
+file_name
+=========
+
+.. _file_name_30_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`pathline <pathline>`\ ``["name"]``.\ :ref:`plot <plot_6>`.\ :ref:`file_name <file_name_30>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`particle_track <particle_track>`\ ``["name"]``.\ :ref:`plot <plot_6>`.\ :ref:`file_name <file_name_30>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.file_name_30
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <file_name_30_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.pathline["name"].plot.file_name = "name"
+

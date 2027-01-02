@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.boundary_conditions.settings.advanced.delay_model_change_update, setup.boundary_conditions.settings.advanced.delay_model_change_update
+
+.. _delay_model_change_update:
+
+delay_model_change_update
+=========================
+
+.. _delay_model_change_update_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`settings <settings_1>`.\ :ref:`advanced <advanced_3>`.\ :ref:`delay_model_change_update <delay_model_change_update>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.delay_model_change_update
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.boundary_conditions.settings.advanced.delay_model_change_update = True
+

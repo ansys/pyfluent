@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof.<name>, solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof.<name>, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof.<name>.turb_disp_limit_lower_vof, solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof.<name>.turb_disp_limit_lower_vof, solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof.<name>.turb_disp_limit_upper_vof, solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof.<name>.turb_disp_limit_upper_vof
+
+.. _turbulent_dispersion_limit_vof_item:
+
+turbulent_dispersion_limit_vof_item
+===================================
+
+.. _turbulent_dispersion_limit_vof_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`multiphase_numerics <multiphase_numerics>`.\ :ref:`interphase_interactions <interphase_interactions>`.\ :ref:`turbulent_dispersion <turbulent_dispersion_1>`.\ :ref:`turbulent_dispersion_limit_vof <turbulent_dispersion_limit_vof>`\ ``["name"]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.turbulent_dispersion_limit_vof_item
+
+.. rubric:: Attributes
+
+============================================================   ==========================================================
+
+Attribute                                                                                                         Summary
+
+============================================================   ==========================================================
+:ref:`turb_disp_limit_lower_vof <turb_disp_limit_lower_vof>`   The lower volume fraction limit for the limiting function.
+
+:ref:`turb_disp_limit_upper_vof <turb_disp_limit_upper_vof>`   The upper volume fraction limit for the limiting function.
+
+============================================================   ==========================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof["name"].turb_disp_limit_lower_vof = 1.0
+   solver_session.settings.solution.methods.multiphase_numerics.interphase_interactions.turbulent_dispersion.turbulent_dispersion_limit_vof["name"].turb_disp_limit_upper_vof = 1.0
+

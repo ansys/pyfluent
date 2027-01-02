@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.report.flow.uds_flow, results.report.flow.uds_flow
+
+.. _uds_flow:
+
+uds_flow
+========
+
+.. _uds_flow_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`report <report_2>`.\ :ref:`flow <flow>`.\ :ref:`uds_flow <uds_flow>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.uds_flow
+
+.. rubric:: Arguments
+
+========================   ===========
+
+Argument                       Summary
+
+========================   ===========
+:ref:`domain <domain_2>`   The domain.
+
+========================   ===========
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.flow.uds_flow(domain="name")
+

@@ -1,0 +1,18 @@
+.. _ref_ansys_fluent_core_solver:
+
+ansys.fluent.core.solver
+========================
+
+Start at the :ref:`solver settings root <ref_root>`. Each solver session object exposes this hierarchy through its ``settings`` attribute. For example, if your session is named ``solver_session``, use ``solver_session.settings``. Use it to set up a case, run a calculation, and inspect results.
+
+To start Fluent, choose a :ref:`solver session <ref_ansys_fluent_core_solver_session>`. For a worked introduction, see the :ref:`solver settings guide <ref_solver_settings_guide>`.
+
+If you know the setting you need, look it up in the :doc:`direct-access settings catalog <settings_classes>`. For settings object types, units, or error messages, see :doc:`flobject`, :doc:`flunits`, or :doc:`error_message`.
+
+.. toctree::
+    :maxdepth: 2
+    :hidden:
+
+    session/session_contents
+    case_snapshot
+

@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _change_curr_sample:
+
+change_curr_sample
+==================
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.change_curr_sample
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.report.discrete_phase.histogram.reduction.setup_reduction.weighting_variable(change_curr_sample=True, sample="name")
+

@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options, setup.models.multiphase.advanced_formulation.explicit_expert_options, solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.sub_time_step_method, setup.models.multiphase.advanced_formulation.explicit_expert_options.sub_time_step_method, solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.solve_vof_every_iter, setup.models.multiphase.advanced_formulation.explicit_expert_options.solve_vof_every_iter, solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.vof_filtering, setup.models.multiphase.advanced_formulation.explicit_expert_options.vof_filtering
+
+.. _explicit_expert_options:
+
+explicit_expert_options
+=======================
+
+.. _explicit_expert_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`multiphase <multiphase_1>`.\ :ref:`advanced_formulation <advanced_formulation>`.\ :ref:`explicit_expert_options <explicit_expert_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.explicit_expert_options
+
+.. rubric:: Attributes
+
+==================================================   =====================
+
+Attribute                                                          Summary
+
+==================================================   =====================
+:ref:`solve_vof_every_iter <solve_vof_every_iter>`   Solve vof every iter.
+
+:ref:`sub_time_step_method <sub_time_step_method>`   Sub time step method.
+
+:ref:`vof_filtering <vof_filtering>`                  Vof-filtering-class.
+
+==================================================   =====================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.solve_vof_every_iter = True
+   solver_session.settings.setup.models.multiphase.advanced_formulation.explicit_expert_options.sub_time_step_method = "velocity Based"  # one of: velocity Based, flux Based, flux averaged, hybrid
+

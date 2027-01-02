@@ -1,0 +1,48 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.materials.particle_mixture.<name>.density, setup.materials.particle_mixture.<name>.density, solver_session.settings.setup.materials.particle_mixture.<name>.density.option, setup.materials.particle_mixture.<name>.density.option, solver_session.settings.setup.materials.particle_mixture.<name>.density.compressible_liquid, setup.materials.particle_mixture.<name>.density.compressible_liquid, solver_session.settings.setup.materials.particle_mixture.<name>.density.user_defined_function, setup.materials.particle_mixture.<name>.density.user_defined_function, solver_session.settings.setup.materials.particle_mixture.<name>.density.value, setup.materials.particle_mixture.<name>.density.value
+
+.. _density_8:
+
+density
+=======
+
+.. _density_8_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`materials <materials>`.\ :ref:`particle_mixture <particle_mixture>`\ ``["name"]``.\ :ref:`density <density_8>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.density_8
+
+.. rubric:: Attributes
+
+======================================================   ============================================
+
+Attribute                                                                                     Summary
+
+======================================================   ============================================
+:ref:`compressible_liquid <compressible_liquid>`         Compressible liquid density method settings.
+
+:ref:`option <option_47>`                                                   Material property method.
+
+:ref:`user_defined_function <user_defined_function_1>`                User-defined property function.
+
+:ref:`value <value_25>`                                        Constant or expression property value.
+
+======================================================   ============================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.materials.particle_mixture["name"].density.option = "name"
+   solver_session.settings.setup.materials.particle_mixture["name"].density.user_defined_function = "name"
+   solver_session.settings.setup.materials.particle_mixture["name"].density.value = 1.0
+

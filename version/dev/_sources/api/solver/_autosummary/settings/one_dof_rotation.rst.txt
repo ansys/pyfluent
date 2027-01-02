@@ -1,0 +1,57 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.enabled, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.enabled, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.axis, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.axis, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.center_of_rotation, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.center_of_rotation, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.preload, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.preload, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.spring_stiffness, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.spring_stiffness, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.constraint, solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.moment_of_inertia, setup.dynamic_mesh.options.six_dof.sdof_properties.<name>.one_dof_rotation.moment_of_inertia
+
+.. _one_dof_rotation:
+
+one_dof_rotation
+================
+
+.. _one_dof_rotation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`dynamic_mesh <dynamic_mesh>`.\ :ref:`options <options_8>`.\ :ref:`six_dof <six_dof>`.\ :ref:`sdof_properties <sdof_properties>`\ ``["name"]``.\ :ref:`one_dof_rotation <one_dof_rotation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.one_dof_rotation
+
+.. rubric:: Attributes
+
+==============================================   ===========================
+
+Attribute                                                            Summary
+
+==============================================   ===========================
+:ref:`axis <axis_8>`                                           'axis' child.
+
+:ref:`center_of_rotation <center_of_rotation>`   'center_of_rotation' child.
+
+:ref:`constraint <constraint_1>`                         'constraint' child.
+
+:ref:`enabled <enabled_64>`                                 'enabled' child.
+
+:ref:`moment_of_inertia <moment_of_inertia>`      'moment_of_inertia' child.
+
+:ref:`preload <preload>`                                    'preload' child.
+
+:ref:`spring_stiffness <spring_stiffness>`         'spring_stiffness' child.
+
+==============================================   ===========================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.axis = [1.0]
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.center_of_rotation = [1.0]
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.enabled = True
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.moment_of_inertia = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.preload = 1.0
+   solver_session.settings.setup.dynamic_mesh.options.six_dof.sdof_properties["name"].one_dof_rotation.spring_stiffness = 1.0
+

@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>, setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>, solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.zone_name, setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.zone_name, solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.physics_name, setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.physics_name, solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.value, setup.models.sofc.electrolyte_porous.tortuosity_interface.<index>.value
+
+.. _tortuosity_interface_item:
+
+tortuosity_interface_item
+=========================
+
+.. _tortuosity_interface_item_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`sofc <sofc>`.\ :ref:`electrolyte_porous <electrolyte_porous>`.\ :ref:`tortuosity_interface <tortuosity_interface>`\ ``[0]``
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.tortuosity_interface_item
+
+.. rubric:: Attributes
+
+==================================   ========================================
+
+Attribute                                                             Summary
+
+==================================   ========================================
+:ref:`physics_name <physics_name>`   Physics name in thread-real-pair object.
+
+:ref:`value <value_17>`                     Value in thread-real-pair object.
+
+:ref:`zone_name <zone_name_7>`          Zone name in thread-real-pair object.
+
+==================================   ========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface[0].physics_name = "name"
+   solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface[0].value = 1.0
+   solver_session.settings.setup.models.sofc.electrolyte_porous.tortuosity_interface[0].zone_name = "name"
+

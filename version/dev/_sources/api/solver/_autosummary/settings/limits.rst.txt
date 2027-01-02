@@ -1,0 +1,79 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.controls.limits, solution.controls.limits, solver_session.settings.solution.controls.limits.min_pressure, solution.controls.limits.min_pressure, solver_session.settings.solution.controls.limits.max_pressure, solution.controls.limits.max_pressure, solver_session.settings.solution.controls.limits.min_temperature, solution.controls.limits.min_temperature, solver_session.settings.solution.controls.limits.max_temperature, solution.controls.limits.max_temperature, solver_session.settings.solution.controls.limits.min_tke, solution.controls.limits.min_tke, solver_session.settings.solution.controls.limits.min_lam_tke, solution.controls.limits.min_lam_tke, solver_session.settings.solution.controls.limits.min_des_tke, solution.controls.limits.min_des_tke, solver_session.settings.solution.controls.limits.min_epsilon, solution.controls.limits.min_epsilon, solver_session.settings.solution.controls.limits.min_des_epsilon, solution.controls.limits.min_des_epsilon, solver_session.settings.solution.controls.limits.min_omega, solution.controls.limits.min_omega, solver_session.settings.solution.controls.limits.min_des_omega, solution.controls.limits.min_des_omega, solver_session.settings.solution.controls.limits.max_turb_visc_ratio, solution.controls.limits.max_turb_visc_ratio, solver_session.settings.solution.controls.limits.positivity_rate, solution.controls.limits.positivity_rate, solver_session.settings.solution.controls.limits.min_vol_frac_for_matrix_sol, solution.controls.limits.min_vol_frac_for_matrix_sol
+
+.. _limits:
+
+limits
+======
+
+.. _limits_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`controls <controls_1>`.\ :ref:`limits <limits>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.limits
+
+.. rubric:: Attributes
+
+================================================================   ====================================================
+
+Attribute                                                                                                       Summary
+
+================================================================   ====================================================
+:ref:`max_pressure <max_pressure>`                                                 Maximum allowable absolute pressure.
+
+:ref:`max_temperature <max_temperature>`                                                 Maximum allowable temperature.
+
+:ref:`max_turb_visc_ratio <max_turb_visc_ratio>`                   Maximum allowable turbulent/laminar viscosity ratio.
+
+:ref:`min_des_epsilon <min_des_epsilon>`                                                     Minimum allowable epsilon.
+
+:ref:`min_des_omega <min_des_omega>`                                                           Minimum allowable omega.
+
+:ref:`min_des_tke <min_des_tke>`                                                                   Minimum allowable k.
+
+:ref:`min_epsilon <min_epsilon>`                                                             Minimum allowable epsilon.
+
+:ref:`min_lam_tke <min_lam_tke>`                                                                  Minimum allowable kl.
+
+:ref:`min_omega <min_omega>`                                                                   Minimum allowable omega.
+
+:ref:`min_pressure <min_pressure>`                                   Minimum vapor pressure limit for cavitation model.
+
+:ref:`min_temperature <min_temperature_1>`                                               Minimum allowable temperature.
+
+:ref:`min_tke <min_tke>`                                                                           Minimum allowable k.
+
+:ref:`min_vol_frac_for_matrix_sol <min_vol_frac_for_matrix_sol>`                Minimum Vol. Frac. for Matrix Solution.
+
+:ref:`positivity_rate <positivity_rate>`                                                         Positivity Rate Limit.
+
+================================================================   ====================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.controls.limits.max_pressure = 1.0
+   solver_session.settings.solution.controls.limits.max_temperature = 1.0
+   solver_session.settings.solution.controls.limits.max_turb_visc_ratio = 1.0
+   solver_session.settings.solution.controls.limits.min_des_epsilon = 1.0
+   solver_session.settings.solution.controls.limits.min_des_omega = 1.0
+   solver_session.settings.solution.controls.limits.min_des_tke = 1.0
+   solver_session.settings.solution.controls.limits.min_epsilon = 1.0
+   solver_session.settings.solution.controls.limits.min_lam_tke = 1.0
+   solver_session.settings.solution.controls.limits.min_omega = 1.0
+   solver_session.settings.solution.controls.limits.min_pressure = 1.0
+   solver_session.settings.solution.controls.limits.min_temperature = 1.0
+   solver_session.settings.solution.controls.limits.min_tke = 1.0
+   solver_session.settings.solution.controls.limits.min_vol_frac_for_matrix_sol = 1.0
+   solver_session.settings.solution.controls.limits.positivity_rate = 1.0
+

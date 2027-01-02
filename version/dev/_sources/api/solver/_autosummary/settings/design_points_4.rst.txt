@@ -1,0 +1,20 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _design_points_4:
+
+design_points
+=============
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.design_points_4
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.download_output_files(design_points=["name"])
+

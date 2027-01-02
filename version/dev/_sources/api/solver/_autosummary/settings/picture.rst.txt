@@ -1,0 +1,96 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.picture, results.graphics.picture, solver_session.settings.results.graphics.picture.raytracer_image, results.graphics.picture.raytracer_image, solver_session.settings.results.graphics.picture.color_mode, results.graphics.picture.color_mode, solver_session.settings.results.graphics.picture.driver_options, results.graphics.picture.driver_options, solver_session.settings.results.graphics.picture.invert_background, results.graphics.picture.invert_background, solver_session.settings.results.graphics.picture.landscape, results.graphics.picture.landscape, solver_session.settings.results.graphics.picture.x_resolution, results.graphics.picture.x_resolution, solver_session.settings.results.graphics.picture.y_resolution, results.graphics.picture.y_resolution, solver_session.settings.results.graphics.picture.dpi, results.graphics.picture.dpi, solver_session.settings.results.graphics.picture.use_window_resolution, results.graphics.picture.use_window_resolution, solver_session.settings.results.graphics.picture.standard_resolution, results.graphics.picture.standard_resolution, solver_session.settings.results.graphics.picture.jpeg_hardcopy_quality, results.graphics.picture.jpeg_hardcopy_quality, solver_session.settings.results.graphics.picture.invert_normals_for_avz, results.graphics.picture.invert_normals_for_avz, solver_session.settings.results.graphics.picture.export_all_windows, results.graphics.picture.export_all_windows
+
+.. _picture:
+
+picture
+=======
+
+.. _picture_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`picture <picture>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.picture
+
+.. rubric:: Attributes
+
+======================================================   =====================================================================================================================================================================================
+
+Attribute                                                                                                                                                                                                                              Summary
+
+======================================================   =====================================================================================================================================================================================
+:ref:`color_mode <color_mode>`                                                                                                                                                                 The color mode for hardcopy and preview images.
+
+:ref:`dpi <dpi>`                                                                                                                                                                    The resolution in dots per inch (DPI) for hardcopy images.
+
+:ref:`driver_options <driver_options>`                                                                                                                                             Configure export drivers and related image capture options.
+
+:ref:`export_all_windows <export_all_windows>`                                                                                                                                  Enable to export all graphics windows when capturing an image.
+
+:ref:`invert_background <invert_background>`                                                                                                                              Enable to invert the graphics window background during image export.
+
+:ref:`invert_normals_for_avz <invert_normals_for_avz>`   In some cases, images exported to AVZ appear dark and do not match the true colors seen in the graphics window display. Enable :invert-normals-for-avz, if you experience this issue.
+
+:ref:`jpeg_hardcopy_quality <jpeg_hardcopy_quality>`                                                                                                                       0  : Saves lowest quality jpeg image, but with the least file size.
+
+:ref:`landscape <landscape>`                                                                                                          Enable to use landscape orientation for hardcopy images. If disabled, portrait orientation will be used.
+
+:ref:`raytracer_image <raytracer_image>`                                                                                                                                                  Enable advanced raytracing for hardcopy and preview.
+
+:ref:`standard_resolution <standard_resolution>`                                                                                                                                                             From pre-defined resolution list.
+
+:ref:`use_window_resolution <use_window_resolution>`                                                                         Use the currently active window resolution for hardcopy (ignores the x-resolution and y-resolution in this case).
+
+:ref:`x_resolution <x_resolution>`                                                                                                                                                    The horizontal resolution in pixels for exported images.
+
+:ref:`y_resolution <y_resolution>`                                                                                                                                                      The vertical resolution in pixels for exported images.
+
+======================================================   =====================================================================================================================================================================================
+
+.. rubric:: Methods
+
+========================================   ===============================================================
+
+Method                                                                                             Summary
+
+========================================   ===============================================================
+:ref:`list_color_mode <list_color_mode>`   View all available color modes supported by the image exporter.
+
+:ref:`preview <preview>`                                            Display a preview image of a hardcopy.
+
+:ref:`save_picture <save_picture_1>`                   Save the current graphics window as a picture file.
+
+========================================   ===============================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.picture.color_mode = "color"  # one of: color, gray-scale, mono
+   solver_session.settings.results.graphics.picture.dpi = 1
+   solver_session.settings.results.graphics.picture.export_all_windows = True
+   solver_session.settings.results.graphics.picture.invert_background = True
+   solver_session.settings.results.graphics.picture.invert_normals_for_avz = True
+   solver_session.settings.results.graphics.picture.jpeg_hardcopy_quality = 1
+   solver_session.settings.results.graphics.picture.landscape = True
+   solver_session.settings.results.graphics.picture.raytracer_image = True
+   solver_session.settings.results.graphics.picture.standard_resolution = "4K (3840x2160)"  # one of: 4K (3840x2160), 2K QHD (2560x1440), WUXGA (1920x1200), 1080p FHD (1920x1080), 720p HD (1280x720), 480p SD (854x480)
+   solver_session.settings.results.graphics.picture.use_window_resolution = True
+   solver_session.settings.results.graphics.picture.x_resolution = 1
+   solver_session.settings.results.graphics.picture.y_resolution = 1
+
+   solver_session.settings.results.graphics.picture.list_color_mode()
+
+   solver_session.settings.results.graphics.picture.preview()
+
+   solver_session.settings.results.graphics.picture.save_picture(file_name="file-name")
+

@@ -1,0 +1,49 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.high_order_term_relaxation, solution.methods.high_order_term_relaxation, solver_session.settings.solution.methods.high_order_term_relaxation.enable, solution.methods.high_order_term_relaxation.enable, solver_session.settings.solution.methods.high_order_term_relaxation.relaxation_factor, solution.methods.high_order_term_relaxation.relaxation_factor, solver_session.settings.solution.methods.high_order_term_relaxation.select_variables, solution.methods.high_order_term_relaxation.select_variables, solver_session.settings.solution.methods.high_order_term_relaxation.type, solution.methods.high_order_term_relaxation.type
+
+.. _high_order_term_relaxation:
+
+high_order_term_relaxation
+==========================
+
+.. _high_order_term_relaxation_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`high_order_term_relaxation <high_order_term_relaxation>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.high_order_term_relaxation
+
+.. rubric:: Attributes
+
+==============================================   ==========================================
+
+Attribute                                                                           Summary
+
+==============================================   ==========================================
+:ref:`enable <enable_30>`                        Enable/Disable High Order Term Relaxation.
+
+:ref:`relaxation_factor <relaxation_factor_3>`                           Relaxation factor.
+
+:ref:`select_variables <select_variables>`        Variables for high order term relaxation.
+
+:ref:`type <type_21>`                                           High order relaxation type.
+
+==============================================   ==========================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.high_order_term_relaxation.enable = True
+   solver_session.settings.solution.methods.high_order_term_relaxation.relaxation_factor = 1.0
+   solver_session.settings.solution.methods.high_order_term_relaxation.select_variables = "flow-variables"  # one of: flow-variables, all-variables
+   solver_session.settings.solution.methods.high_order_term_relaxation.type = "standard"  # one of: standard, modified
+

@@ -1,0 +1,43 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes, solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes, solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.convergence_acceleration_type, solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.convergence_acceleration_type, solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier, solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier
+
+.. _convergence_acceleration_for_stretched_meshes_1:
+
+convergence_acceleration_for_stretched_meshes
+=============================================
+
+.. _convergence_acceleration_for_stretched_meshes_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`methods <methods_2>`.\ :ref:`pseudo_time_method <pseudo_time_method>`.\ :ref:`convergence_acceleration_for_stretched_meshes <convergence_acceleration_for_stretched_meshes_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.convergence_acceleration_for_stretched_meshes_1
+
+.. rubric:: Attributes
+
+====================================================================   =========================================================================================
+
+Attribute                                                                                                                                                Summary
+
+====================================================================   =========================================================================================
+:ref:`casm_cutoff_multiplier <casm_cutoff_multiplier>`                 Sets the cutoff multiplier used in CASM for accelerating convergence in stretched meshes.
+
+:ref:`convergence_acceleration_type <convergence_acceleration_type>`                                                              Convergence acceleration type.
+
+====================================================================   =========================================================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.casm_cutoff_multiplier = 1.0
+   solver_session.settings.solution.methods.pseudo_time_method.convergence_acceleration_for_stretched_meshes.convergence_acceleration_type = "casm"  # one of: casm, enhanced-casm, disable-casm
+

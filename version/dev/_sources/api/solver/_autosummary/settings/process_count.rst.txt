@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.process_count, parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.process_count
+
+.. _process_count:
+
+process_count
+=============
+
+.. _process_count_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parallel <parallel>`.\ :ref:`multidomain <multidomain>`.\ :ref:`conjugate_heat_transfer <conjugate_heat_transfer>`.\ :ref:`set <set_5>`.\ :ref:`helper_session_setup <helper_session_setup>`.\ :ref:`process_count <process_count>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.process_count
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parallel.multidomain.conjugate_heat_transfer.set.helper_session_setup.process_count = 1
+

@@ -1,0 +1,42 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.options.corner_flow_correction, setup.models.turbulence.options.corner_flow_correction, solver_session.settings.setup.models.turbulence.options.corner_flow_correction.enabled, setup.models.turbulence.options.corner_flow_correction.enabled, solver_session.settings.setup.models.turbulence.options.corner_flow_correction.ccorner, setup.models.turbulence.options.corner_flow_correction.ccorner
+
+.. _corner_flow_correction:
+
+corner_flow_correction
+======================
+
+.. _corner_flow_correction_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`options <options_1>`.\ :ref:`corner_flow_correction <corner_flow_correction>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.corner_flow_correction
+
+.. rubric:: Attributes
+
+==========================   ===============================================
+
+Attribute                                                            Summary
+
+==========================   ===============================================
+:ref:`ccorner <ccorner>`     The corner flow correction coefficient CCORNER.
+
+:ref:`enabled <enabled_4>`        Enable/disable the corner flow correction.
+
+==========================   ===============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.options.corner_flow_correction.enabled = True
+

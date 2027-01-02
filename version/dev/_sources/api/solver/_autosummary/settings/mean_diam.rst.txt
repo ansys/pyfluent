@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.mean_diam, setup.models.discrete_phase.injections.<name>.initial_values.particle_size.rosin_rammler.mean_diam
+
+.. _mean_diam:
+
+mean_diam
+=========
+
+.. _mean_diam_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`discrete_phase <discrete_phase>`.\ :ref:`injections <injections>`\ ``["name"]``.\ :ref:`initial_values <initial_values>`.\ :ref:`particle_size <particle_size>`.\ :ref:`rosin_rammler <rosin_rammler>`.\ :ref:`mean_diam <mean_diam>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.mean_diam
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.discrete_phase.injections["name"].initial_values.particle_size.rosin_rammler.mean_diam = 1.0
+

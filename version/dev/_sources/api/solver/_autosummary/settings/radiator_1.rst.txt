@@ -1,0 +1,55 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator, setup.physics.boundaries.radiator.<name>.radiator, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.porous_jump_turb_wall_treatment, setup.physics.boundaries.radiator.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.loss_coefficient, setup.physics.boundaries.radiator.<name>.radiator.loss_coefficient, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.hc, setup.physics.boundaries.radiator.<name>.radiator.hc, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.t, setup.physics.boundaries.radiator.<name>.radiator.t, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.heat_flux, setup.physics.boundaries.radiator.<name>.radiator.heat_flux, solver_session.settings.setup.physics.boundaries.radiator.<name>.radiator.strength, setup.physics.boundaries.radiator.<name>.radiator.strength, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.loss_coefficient, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.loss_coefficient, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.hc, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.hc, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.t, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.t, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.heat_flux, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.heat_flux, solver_session.settings.setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.strength, setup.physics.boundaries.radiator.<name>.phase.<name>.radiator.strength, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.loss_coefficient, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.loss_coefficient, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.hc, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.hc, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.t, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.t, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.heat_flux, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.heat_flux, solver_session.settings.setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.strength, setup.boundary_conditions.radiator.<name>.phase.<name>.radiator.strength, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator, setup.boundary_conditions.radiator.<name>.radiator, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.porous_jump_turb_wall_treatment, setup.boundary_conditions.radiator.<name>.radiator.porous_jump_turb_wall_treatment, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.loss_coefficient, setup.boundary_conditions.radiator.<name>.radiator.loss_coefficient, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.hc, setup.boundary_conditions.radiator.<name>.radiator.hc, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.t, setup.boundary_conditions.radiator.<name>.radiator.t, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.heat_flux, setup.boundary_conditions.radiator.<name>.radiator.heat_flux, solver_session.settings.setup.boundary_conditions.radiator.<name>.radiator.strength, setup.boundary_conditions.radiator.<name>.radiator.strength
+
+.. _radiator_1:
+
+radiator
+========
+
+.. _radiator_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`radiator <radiator>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`radiator <radiator>`\ ``["name"]``.\ :ref:`phase <phase_24>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`radiator <radiator_2>`\ ``["name"]``.\ :ref:`phase <phase_48>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`radiator <radiator_2>`\ ``["name"]``.\ :ref:`radiator <radiator_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.radiator_1
+
+.. rubric:: Attributes
+
+========================================================================   ==============================
+
+Attribute                                                                                         Summary
+
+========================================================================   ==============================
+:ref:`hc <hc>`                                                                 Heat-Transfer-Coefficient.
+
+:ref:`heat_flux <heat_flux_1>`                                                                 Heat flux.
+
+:ref:`loss_coefficient <loss_coefficient>`                                              Loss Coefficient.
+
+:ref:`porous_jump_turb_wall_treatment <porous_jump_turb_wall_treatment>`   Enable/disable Wall Treatment.
+
+:ref:`strength <strength>`                                                                      Strength.
+
+:ref:`t <t>`                                                                                 Temperature.
+
+========================================================================   ==============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <radiator_1_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.radiator["name"].radiator.heat_flux = 1.0
+   solver_session.settings.setup.physics.boundaries.radiator["name"].radiator.porous_jump_turb_wall_treatment = True
+   solver_session.settings.setup.physics.boundaries.radiator["name"].radiator.t = 1.0
+

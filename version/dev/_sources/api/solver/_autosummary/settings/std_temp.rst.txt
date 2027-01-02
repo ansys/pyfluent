@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.pemfc.parameters.std_temp, setup.models.pemfc.parameters.std_temp
+
+.. _std_temp:
+
+std_temp
+========
+
+.. _std_temp_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`pemfc <pemfc>`.\ :ref:`parameters <parameters_5>`.\ :ref:`std_temp <std_temp>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.std_temp
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.pemfc.parameters.std_temp = 1.0
+

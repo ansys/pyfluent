@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.turbulence.transition.crossflow_transition.crsf, setup.models.turbulence.transition.crossflow_transition.crsf
+
+.. _crsf:
+
+crsf
+====
+
+.. _crsf_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`turbulence <turbulence>`.\ :ref:`transition <transition>`.\ :ref:`crossflow_transition <crossflow_transition>`.\ :ref:`crsf <crsf>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.crsf
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.turbulence.transition.crossflow_transition.crsf = 1.0
+

@@ -1,0 +1,22 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. _option_87:
+
+option
+======
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.option_87
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # option: one of: forces, moments, center-of-pressure
+   # pressure_coordinate: one of: x, y, z
+   solver_session.settings.results.report.forces(option="forces", domain="name", locations="name", wall_zones=["name"], direction_vector=[1.0], momentum_center=[1.0], momentum_axis=[1.0], pressure_coordinate="x", coordinate_value=1.0, write_to_file=True, file_name="file-name", append_data=True)
+

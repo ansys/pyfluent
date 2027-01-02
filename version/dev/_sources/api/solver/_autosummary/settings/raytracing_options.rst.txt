@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.graphics.raytracing_options, results.graphics.raytracing_options, solver_session.settings.results.graphics.raytracing_options.background, results.graphics.raytracing_options.background, solver_session.settings.results.graphics.raytracing_options.rendering, results.graphics.raytracing_options.rendering
+
+.. _raytracing_options:
+
+raytracing_options
+==================
+
+.. _raytracing_options_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`graphics <graphics_1>`.\ :ref:`raytracing_options <raytracing_options>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.raytracing_options
+
+.. rubric:: Attributes
+
+================================   ===================================================================================================
+
+Attribute                                                                                                                      Summary
+
+================================   ===================================================================================================
+:ref:`background <background_3>`   Ability to adjust various settings and effects for the realistic raytracing environment background.
+
+:ref:`rendering <rendering>`                                                            Ability to adjust raytracer rendering options.
+
+================================   ===================================================================================================
+
+.. rubric:: Methods
+
+==========================================================   =======================================================
+
+Method                                                                                                       Summary
+
+==========================================================   =======================================================
+:ref:`display_in_omniverse <display_in_omniverse>`                    Display the raytracing rendering in Omniverse.
+
+:ref:`display_live_preview <display_live_preview>`           Display the raytracing rendering for the active window.
+
+:ref:`usd_export_via_connector <usd_export_via_connector>`                      Export data for Omniverse rendering.
+
+==========================================================   =======================================================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.graphics.raytracing_options.display_in_omniverse(usd_output_file="name")
+
+   solver_session.settings.results.graphics.raytracing_options.display_live_preview()
+
+   solver_session.settings.results.graphics.raytracing_options.usd_export_via_connector(output_usd_path="file-name", surface_names=["name"], object_name="name", colormap_name="name", num_levels=1, min_value=1.0, max_value=1.0, node_values=True, field_name="name")
+

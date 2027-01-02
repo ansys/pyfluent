@@ -1,0 +1,45 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.calculation_activity.case_modification.execute_strategy, solution.calculation_activity.case_modification.execute_strategy
+
+.. _execute_strategy:
+
+execute_strategy
+================
+
+.. _execute_strategy_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`calculation_activity <calculation_activity>`.\ :ref:`case_modification <case_modification>`.\ :ref:`execute_strategy <execute_strategy>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.execute_strategy
+
+.. rubric:: Arguments
+
+==============================================================   =====================================================================================================
+
+Argument                                                                                                                                                       Summary
+
+==============================================================   =====================================================================================================
+:ref:`continue_with_current_mesh <continue_with_current_mesh>`   Reloading of the upstream mesh data is desired. Is it needed to continue with currently loaded mesh?.
+
+:ref:`discard_all_data <discard_all_data>`                                                                                                               Discard data.
+
+:ref:`save_mode <save_mode>`                                                                                                                                Save Mode.
+
+==============================================================   =====================================================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # save_mode: one of: current-only, current-and-future
+   solver_session.settings.solution.calculation_activity.case_modification.execute_strategy(save_mode="current-only", continue_with_current_mesh=True, discard_all_data=True)
+

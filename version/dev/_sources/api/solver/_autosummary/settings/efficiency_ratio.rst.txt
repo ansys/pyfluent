@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.turbomachinery.performance.efficiency_ratio, setup.turbomachinery.performance.efficiency_ratio
+
+.. _efficiency_ratio:
+
+efficiency_ratio
+================
+
+.. _efficiency_ratio_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`turbomachinery <turbomachinery>`.\ :ref:`performance <performance>`.\ :ref:`efficiency_ratio <efficiency_ratio>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.efficiency_ratio
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.turbomachinery.performance.efficiency_ratio = "total-to-total"  # one of: total-to-total, total-to-static, static-to-static
+

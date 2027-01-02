@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.solution.run_calculation.remote_compute.job_settings.total_number_of_gpus, solution.run_calculation.remote_compute.job_settings.total_number_of_gpus, solver_session.settings.solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings.total_number_of_gpus, solution.run_calculation.remote_compute.job_actions.remote_post_processing.job_settings.total_number_of_gpus
+
+.. _total_number_of_gpus:
+
+total_number_of_gpus
+====================
+
+.. _total_number_of_gpus_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_settings <job_settings>`.\ :ref:`total_number_of_gpus <total_number_of_gpus>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`solution <solution>`.\ :ref:`run_calculation <run_calculation>`.\ :ref:`remote_compute <remote_compute>`.\ :ref:`job_actions <job_actions>`.\ :ref:`remote_post_processing <remote_post_processing>`.\ :ref:`job_settings <job_settings_1>`.\ :ref:`total_number_of_gpus <total_number_of_gpus>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.total_number_of_gpus
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <total_number_of_gpus_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.solution.run_calculation.remote_compute.job_settings.total_number_of_gpus = 1
+

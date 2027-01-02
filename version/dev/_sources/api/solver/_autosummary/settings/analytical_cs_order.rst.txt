@@ -1,0 +1,29 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.models.battery.p2d_model_settings.analytical_cs_order, setup.models.battery.p2d_model_settings.analytical_cs_order
+
+.. _analytical_cs_order:
+
+analytical_cs_order
+===================
+
+.. _analytical_cs_order_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`models <models>`.\ :ref:`battery <battery>`.\ :ref:`p2d_model_settings <p2d_model_settings>`.\ :ref:`analytical_cs_order <analytical_cs_order>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.analytical_cs_order
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.setup.models.battery.p2d_model_settings.analytical_cs_order = 1
+

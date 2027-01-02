@@ -1,0 +1,51 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.file.export.patran_neutral, file.export.patran_neutral
+
+.. _patran_neutral:
+
+patran_neutral
+==============
+
+.. _patran_neutral_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`file <file>`.\ :ref:`export <export>`.\ :ref:`patran_neutral <patran_neutral>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.patran_neutral
+
+.. rubric:: Arguments
+
+================================================   =============================================
+
+Argument                                                                                 Summary
+
+================================================   =============================================
+:ref:`file_name <file_name_1>`                                  The desired file name to export.
+
+:ref:`loads <loads>`                                        The structural loads type to export.
+
+:ref:`quantities <quantities>`                                 The list of quantities to export.
+
+:ref:`structural_analysis <structural_analysis>`   Specifies whether structural analysis or not.
+
+:ref:`surfaces <surfaces_1>`                                                            Surface.
+
+:ref:`write_loads <write_loads>`                               Specifies whether to write loads.
+
+================================================   =============================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   # loads: one of: force, pressure, temperature, heat-flux, heat-transfer-coef
+   solver_session.settings.file.export.patran_neutral(file_name="file-name", surfaces=["name"], structural_analysis=True, write_loads=True, loads=["force"], quantities=["name"])
+

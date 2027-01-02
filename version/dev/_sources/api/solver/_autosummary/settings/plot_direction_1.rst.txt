@@ -1,0 +1,46 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.results.plot.xy_plot.<name>.plot_direction, results.plot.xy_plot.<name>.plot_direction, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.option, results.plot.xy_plot.<name>.plot_direction.option, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.direction_vector, results.plot.xy_plot.<name>.plot_direction.direction_vector, solver_session.settings.results.plot.xy_plot.<name>.plot_direction.curve_length, results.plot.xy_plot.<name>.plot_direction.curve_length
+
+.. _plot_direction_1:
+
+plot_direction
+==============
+
+.. deprecated:: Ansys Fluent 2025 R1
+
+.. _plot_direction_1_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`results <results>`.\ :ref:`plot <plot_5>`.\ :ref:`xy_plot <xy_plot>`\ ``["name"]``.\ :ref:`plot_direction <plot_direction_1>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.plot_direction_1
+
+.. rubric:: Attributes
+
+============================================   =========================
+
+Attribute                                                        Summary
+
+============================================   =========================
+:ref:`curve_length <curve_length_1>`               'curve_length' child.
+
+:ref:`direction_vector <direction_vector_2>`   'direction_vector' child.
+
+:ref:`option <option_2>`                                 'option' child.
+
+============================================   =========================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.results.plot.xy_plot["name"].plot_direction.option = "name"
+

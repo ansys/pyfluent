@@ -1,0 +1,61 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry, setup.physics.boundaries.periodic.<name>.geometry, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_disable, setup.physics.boundaries.periodic.<name>.geometry.geom_disable, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_dir_spec, setup.physics.boundaries.periodic.<name>.geometry.geom_dir_spec, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_dir_x, setup.physics.boundaries.periodic.<name>.geometry.geom_dir_x, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_dir_y, setup.physics.boundaries.periodic.<name>.geometry.geom_dir_y, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_dir_z, setup.physics.boundaries.periodic.<name>.geometry.geom_dir_z, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_levels, setup.physics.boundaries.periodic.<name>.geometry.geom_levels, solver_session.settings.setup.physics.boundaries.periodic.<name>.geometry.geom_bgthread, setup.physics.boundaries.periodic.<name>.geometry.geom_bgthread, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_disable, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_disable, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_spec, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_spec, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_x, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_x, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_y, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_y, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_z, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_dir_z, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_levels, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_levels, solver_session.settings.setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_bgthread, setup.physics.boundaries.periodic.<name>.phase.<name>.geometry.geom_bgthread, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_disable, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_disable, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_spec, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_spec, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_x, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_x, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_y, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_y, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_z, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_dir_z, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_levels, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_levels, solver_session.settings.setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_bgthread, setup.boundary_conditions.periodic.<name>.phase.<name>.geometry.geom_bgthread, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry, setup.boundary_conditions.periodic.<name>.geometry, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_disable, setup.boundary_conditions.periodic.<name>.geometry.geom_disable, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_dir_spec, setup.boundary_conditions.periodic.<name>.geometry.geom_dir_spec, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_dir_x, setup.boundary_conditions.periodic.<name>.geometry.geom_dir_x, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_dir_y, setup.boundary_conditions.periodic.<name>.geometry.geom_dir_y, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_dir_z, setup.boundary_conditions.periodic.<name>.geometry.geom_dir_z, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_levels, setup.boundary_conditions.periodic.<name>.geometry.geom_levels, solver_session.settings.setup.boundary_conditions.periodic.<name>.geometry.geom_bgthread, setup.boundary_conditions.periodic.<name>.geometry.geom_bgthread
+
+.. _geometry_9:
+
+geometry
+========
+
+.. _geometry_9_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`geometry <geometry_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`physics <physics_1>`.\ :ref:`boundaries <boundaries>`.\ :ref:`periodic <periodic>`\ ``["name"]``.\ :ref:`phase <phase_19>`\ ``["name"]``.\ :ref:`geometry <geometry_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`phase <phase_43>`\ ``["name"]``.\ :ref:`geometry <geometry_9>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`setup <setup>`.\ :ref:`boundary_conditions <boundary_conditions>`.\ :ref:`periodic <periodic_2>`\ ``["name"]``.\ :ref:`geometry <geometry_9>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.geometry_9
+
+.. rubric:: Attributes
+
+====================================   ===============================
+
+Attribute                                                      Summary
+
+====================================   ===============================
+:ref:`geom_bgthread <geom_bgthread>`                Background Thread.
+
+:ref:`geom_dir_spec <geom_dir_spec>`          Direction Specification.
+
+:ref:`geom_dir_x <geom_dir_x>`                            X Direction.
+
+:ref:`geom_dir_y <geom_dir_y>`                            Y Direction.
+
+:ref:`geom_dir_z <geom_dir_z>`                            Z Direction.
+
+:ref:`geom_disable <geom_disable>`     Disable Geometry Based Adption.
+
+:ref:`geom_levels <geom_levels>`                               Levels.
+
+====================================   ===============================
+
+.. rubric:: Examples
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <geometry_9_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_bgthread = 1
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_dir_spec = True
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_dir_x = 1.0
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_dir_y = 1.0
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_dir_z = 1.0
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_disable = True
+   solver_session.settings.setup.physics.boundaries.periodic["name"].geometry.geom_levels = 1
+

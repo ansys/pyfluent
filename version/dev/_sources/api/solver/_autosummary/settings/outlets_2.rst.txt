@@ -1,0 +1,30 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.design.observables.definitions.pressure_drop.<name>.outlets, design.observables.definitions.pressure_drop.<name>.outlets, solver_session.settings.design.gradient_based.observables.definitions.pressure_drop.<name>.outlets, design.gradient_based.observables.definitions.pressure_drop.<name>.outlets
+
+.. _outlets_2:
+
+outlets
+=======
+
+.. _outlets_2_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`pressure_drop <pressure_drop_1>`\ ``["name"]``.\ :ref:`outlets <outlets_2>`
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`design <design>`.\ :ref:`gradient_based <gradient_based>`.\ :ref:`observables <observables>`.\ :ref:`definitions <definitions>`.\ :ref:`pressure_drop <pressure_drop_1>`\ ``["name"]``.\ :ref:`outlets <outlets_2>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.outlets_2
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type. One access path is used here for brevity, but the same syntax applies to all :ref:`access paths <outlets_2_access>` listed above.
+
+.. code-block:: python
+
+   solver_session.settings.design.observables.definitions.pressure_drop["name"].outlets = ["name"]
+

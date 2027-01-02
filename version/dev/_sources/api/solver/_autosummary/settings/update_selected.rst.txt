@@ -1,0 +1,40 @@
+:orphan:
+:html_theme.sidebar_secondary.remove:
+
+.. meta::
+   :keywords: solver_session.settings.parameter_workspace.parametric_studies.<name>.design_points.update_selected, parameter_workspace.parametric_studies.<name>.design_points.update_selected
+
+.. _update_selected:
+
+update_selected
+===============
+
+.. _update_selected_access:
+
+.. rubric:: Access
+
+* :ref:`solver_session.settings <ref_root>`.\ :ref:`parameter_workspace <parameter_workspace>`.\ :ref:`parametric_studies <parametric_studies>`\ ``["name"]``.\ :ref:`design_points <design_points>`.\ :ref:`update_selected <update_selected>`
+
+.. autoclass:: ansys.fluent.core.generated.v272.solver.settings.update_selected
+
+.. rubric:: Arguments
+
+======================================   =========================================================================
+
+Argument                                                                                                   Summary
+
+======================================   =========================================================================
+:ref:`design_points <design_points_3>`   Updates selected design points by executing their associated simulations.
+
+======================================   =========================================================================
+
+.. rubric:: Example
+
+.. note::
+
+   Certain arguments cannot be combined. Refer to this section to see each argument's expected value and data type.
+
+.. code-block:: python
+
+   solver_session.settings.parameter_workspace.parametric_studies["name"].design_points.update_selected(design_points=["name"])
+
